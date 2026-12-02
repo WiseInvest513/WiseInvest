@@ -2798,5 +2798,381 @@
     "category": "宏观",
     "impact": "medium",
     "description": "美东11月27日股票常规交易于13:00结束，对应北京时间11月28日02:00；关注缩短交易时段下的流动性与订单执行。"
+  },
+  {
+    "date": "2026-11-30",
+    "time": "23:30",
+    "title": "美国11月达拉斯联储制造业调查",
+    "category": "经济数据",
+    "impact": "medium",
+    "description": "关注产出、新订单、就业与投入价格，观察制造业需求和成本压力是否同步变化。"
+  },
+  {
+    "date": "2026-12-01",
+    "time": "盘前",
+    "title": "蔚来（NIO）2026年第三季度财报",
+    "category": "美股财报",
+    "impact": "medium",
+    "description": "关注汽车毛利率、交付与车型结构、费用及现金储备，判断多品牌扩张的盈利和资金压力。"
+  },
+  {
+    "date": "2026-12-01",
+    "time": "23:00",
+    "title": "美国10月营建支出",
+    "category": "经济数据",
+    "impact": "medium",
+    "description": "关注住宅、制造业厂房与公共工程支出，观察房地产和企业固定资产投资对增长的贡献。"
+  },
+  {
+    "date": "2026-12-01",
+    "time": "23:00",
+    "title": "美国10月JOLTS职位空缺",
+    "category": "经济数据",
+    "impact": "high",
+    "description": "关注职位空缺、招聘率与主动离职率，区分劳动力需求降温和裁员压力，辅助判断美联储政策路径。"
+  },
+  {
+    "date": "2026-12-01",
+    "time": "23:00",
+    "title": "美国11月ISM制造业PMI",
+    "category": "经济数据",
+    "impact": "high",
+    "description": "关注新订单、就业和价格分项，判断工业需求、企业招聘与通胀压力对利率预期的影响。"
+  },
+  {
+    "date": "2026-12-01",
+    "time": "23:00",
+    "title": "美联储监管副主席鲍曼出席国会监管听证会",
+    "category": "宏观",
+    "impact": "medium",
+    "description": "关注银行资本、流动性与监管调整，评估政策变化对银行信贷供给、资本回报和金融板块的影响。"
+  },
+  {
+    "date": "2026-12-01",
+    "time": "盘后",
+    "title": "Rubrik（RBRK）2027财年第三季度财报",
+    "category": "美股财报",
+    "impact": "medium",
+    "description": "关注订阅ARR、客户扩张和自由现金流，评估数据安全与备份需求能否转化为可持续增长。"
+  },
+  {
+    "date": "2026-12-02",
+    "time": "盘前",
+    "title": "丰业银行（BNS）2026财年第四季度财报",
+    "category": "美股财报",
+    "impact": "medium",
+    "description": "关注贷款与存款增长、净息差、信贷拨备和资本回报，观察北美业务调整对盈利质量的影响。"
+  },
+  {
+    "date": "2026-12-02",
+    "time": "盘前",
+    "title": "梅西百货（M）2026年第三季度业绩电话会",
+    "category": "美股财报",
+    "impact": "medium",
+    "description": "电话会为北京时间12月2日21:00。关注同店销售、门店调整、库存和假日季展望，评估百货消费与促销压力。"
+  },
+  {
+    "date": "2026-12-02",
+    "time": "盘前",
+    "title": "蒙特利尔银行（BMO）2026财年第四季度财报",
+    "category": "美股财报",
+    "impact": "medium",
+    "description": "关注美国业务净息差、贷款损失拨备、资本市场收入及资本充足率，观察北美银行信用周期。"
+  },
+  {
+    "date": "2026-12-02",
+    "time": "21:15",
+    "title": "美国11月ADP私营部门就业报告",
+    "category": "经济数据",
+    "impact": "medium",
+    "description": "关注行业和企业规模对应的招聘变化及薪资增速，观察私人部门用工趋势；不将其等同于非农就业报告。"
+  },
+  {
+    "date": "2026-12-02",
+    "time": "盘后",
+    "title": "携程（TCOM）2026年第三季度财报",
+    "category": "美股财报",
+    "impact": "medium",
+    "description": "关注住宿、交通与国际业务收入、营销费用及利润率，判断出境游和全球在线旅游需求的持续性。"
+  },
+  {
+    "date": "2026-12-02",
+    "time": "盘后",
+    "title": "Asana（ASAN）2027财年第三季度财报",
+    "category": "美股财报",
+    "impact": "medium",
+    "description": "关注企业客户扩张、留存率、AI工作流采用与利润率，判断协作软件需求和提价的持续性。"
+  },
+  {
+    "date": "2026-12-02",
+    "time": "盘后",
+    "title": "Box（BOX）2027财年第三季度财报",
+    "category": "美股财报",
+    "impact": "medium",
+    "description": "关注订单、剩余履约义务、企业套餐升级及经营利润率，评估AI内容管理产品能否提高客户支出。"
+  },
+  {
+    "date": "2026-12-02",
+    "time": "盘后",
+    "title": "Credo（CRDO）2027财年第二季度财报",
+    "category": "美股财报",
+    "impact": "high",
+    "description": "关注高速铜缆、光互连需求、大客户收入集中度与毛利率，评估AI集群扩张对连接芯片产业链的拉动。"
+  },
+  {
+    "date": "2026-12-02",
+    "time": "盘后",
+    "title": "GitLab（GTLB）2027财年第三季度财报",
+    "category": "美股财报",
+    "impact": "medium",
+    "description": "关注大客户、净收入留存、AI产品付费采用和自由现金流，评估软件开发工具需求及商业化效率。"
+  },
+  {
+    "date": "2026-12-02",
+    "time": "盘后",
+    "title": "Marvell（MRVL）2027财年第三季度业绩电话会",
+    "category": "美股财报",
+    "impact": "high",
+    "description": "电话会为北京时间12月2日05:30。关注AI定制芯片、光互连收入与订单指引，判断数据中心投资向芯片供应商的传导。"
+  },
+  {
+    "date": "2026-12-02",
+    "time": "盘后",
+    "title": "MongoDB（MDB）2027财年第三季度财报",
+    "category": "美股财报",
+    "impact": "medium",
+    "description": "关注Atlas消费收入、大客户扩张和利润率，判断数据库需求及AI应用能否带动实际使用量增长。"
+  },
+  {
+    "date": "2026-12-02",
+    "time": "盘后",
+    "title": "NetApp（NTAP）2027财年第二季度财报",
+    "category": "美股财报",
+    "impact": "medium",
+    "description": "关注全闪存、混合云与公有云收入、毛利率和全年指引，观察企业存储更新及AI数据基础设施需求。"
+  },
+  {
+    "date": "2026-12-02",
+    "time": "盘后",
+    "title": "Okta（OKTA）2027财年第三季度财报",
+    "category": "美股财报",
+    "impact": "medium",
+    "description": "关注短期剩余履约义务、客户续约和AI身份安全需求，判断企业安全预算与收入可见度。"
+  },
+  {
+    "date": "2026-12-03",
+    "time": "盘前",
+    "title": "阿特斯（CSIQ）2026年第三季度业绩电话会",
+    "category": "美股财报",
+    "impact": "medium",
+    "description": "电话会为北京时间12月3日21:00。关注光伏组件价格、储能订单及交付、毛利率和现金流，判断新能源供应链盈利压力。"
+  },
+  {
+    "date": "2026-12-03",
+    "time": "盘前",
+    "title": "百富门（BF.B）2027财年第二季度财报",
+    "category": "美股财报",
+    "impact": "medium",
+    "description": "关注烈酒销量、渠道库存、区域需求及利润率，判断高端消费与经销商补库存的持续性。"
+  },
+  {
+    "date": "2026-12-03",
+    "time": "盘前",
+    "title": "道明银行（TD）2026财年第四季度财报",
+    "category": "美股财报",
+    "impact": "medium",
+    "description": "关注美国业务调整、存贷款规模、信用拨备与资本回报，判断经营约束和合规成本对盈利的影响。"
+  },
+  {
+    "date": "2026-12-03",
+    "time": "盘前",
+    "title": "荷美尔食品（HRL）2026财年第四季度财报",
+    "category": "美股财报",
+    "impact": "medium",
+    "description": "关注销量与定价、肉类成本、食品服务需求及新财年指引，判断必需消费品牌的利润修复能力。"
+  },
+  {
+    "date": "2026-12-03",
+    "time": "盘前",
+    "title": "加拿大帝国商业银行（CM）2026财年第四季度财报",
+    "category": "美股财报",
+    "impact": "medium",
+    "description": "关注加拿大按揭与美国商业银行业务、净息差和信贷拨备，观察家庭及企业融资压力向银行利润的传导。"
+  },
+  {
+    "date": "2026-12-03",
+    "time": "盘前",
+    "title": "加拿大皇家银行（RY）2026财年第四季度财报",
+    "category": "美股财报",
+    "impact": "medium",
+    "description": "关注净息差、财富管理和资本市场收入、贷款损失拨备及资本充足率，评估北美金融业务增长与信用风险。"
+  },
+  {
+    "date": "2026-12-03",
+    "time": "盘前",
+    "title": "克罗格（KR）2026年第三季度业绩电话会",
+    "category": "美股财报",
+    "impact": "medium",
+    "description": "电话会为北京时间12月3日21:00。关注剔除燃油的同店销售、自有品牌、线上履约成本与利润率，评估食品消费韧性。"
+  },
+  {
+    "date": "2026-12-03",
+    "time": "盘前",
+    "title": "Dollar General（DG）2026财年第三季度业绩电话会",
+    "category": "美股财报",
+    "impact": "medium",
+    "description": "电话会为北京时间12月3日22:00。关注客流、客单价、库存损耗和利润率，观察低收入家庭消费与折扣零售经营状况。"
+  },
+  {
+    "date": "2026-12-03",
+    "time": "盘前",
+    "title": "PVH（PVH）2026年第三季度财报",
+    "category": "美股财报",
+    "impact": "medium",
+    "description": "关注Calvin Klein与Tommy Hilfiger收入、渠道库存和毛利率，评估全球服装消费及品牌调整效果。"
+  },
+  {
+    "date": "2026-12-03",
+    "time": "21:30",
+    "title": "美国初请失业金人数",
+    "category": "经济数据",
+    "impact": "medium",
+    "description": "关注初请、续请与四周均值，并留意感恩节前后季节性扰动，判断裁员和再就业压力。"
+  },
+  {
+    "date": "2026-12-03",
+    "time": "23:00",
+    "title": "美国10月工厂订单",
+    "category": "经济数据",
+    "impact": "medium",
+    "description": "关注非国防资本品订单与出货、耐用品修正及非耐用品需求，判断企业设备投资和制造业订单质量。"
+  },
+  {
+    "date": "2026-12-03",
+    "time": "23:00",
+    "title": "美国11月ISM服务业PMI",
+    "category": "经济数据",
+    "impact": "high",
+    "description": "关注商业活动、新订单、就业与支付价格，观察服务业需求和价格黏性如何影响增长及降息预期。"
+  },
+  {
+    "date": "2026-12-03",
+    "time": "盘后",
+    "title": "American Eagle（AEO）2026财年第三季度财报",
+    "category": "美股财报",
+    "impact": "medium",
+    "description": "关注American Eagle与Aerie销售、促销力度、库存和假日季指引，判断服装消费趋势及毛利率压力。"
+  },
+  {
+    "date": "2026-12-03",
+    "time": "盘后",
+    "title": "Five Below（FIVE）2026财年第三季度财报",
+    "category": "美股财报",
+    "impact": "medium",
+    "description": "关注同店销售、客流、新店效率与假日季指引，判断折扣消费需求以及扩店对利润的影响。"
+  },
+  {
+    "date": "2026-12-03",
+    "time": "盘后",
+    "title": "Netskope（NTSK）2027财年第三季度财报",
+    "category": "美股财报",
+    "impact": "medium",
+    "description": "关注ARR、客户扩张、云安全订单和现金流，评估企业采用安全访问服务与AI安全产品的预算强度。"
+  },
+  {
+    "date": "2026-12-03",
+    "time": "盘后",
+    "title": "Salesforce（CRM）2027财年第三季度财报",
+    "category": "美股财报",
+    "impact": "high",
+    "description": "关注Agentforce付费采用、短期剩余履约义务、利润率与现金流，判断企业AI投入是否形成可验证的收入增量。"
+  },
+  {
+    "date": "2026-12-03",
+    "time": "盘后",
+    "title": "Snowflake（SNOW）2027财年第三季度财报",
+    "category": "美股财报",
+    "impact": "high",
+    "description": "关注产品收入、净收入留存、AI工作负载与收入指引，观察云数据消费复苏及AI变现节奏。"
+  },
+  {
+    "date": "2026-12-04",
+    "time": "21:30",
+    "title": "美国11月非农就业报告",
+    "category": "经济数据",
+    "impact": "high",
+    "description": "关注新增非农、失业率、劳动参与率、平均时薪及前值修正，综合判断劳动力供需与利率政策空间。"
+  },
+  {
+    "date": "2026-12-04",
+    "time": "23:00",
+    "title": "美国12月密歇根大学消费者信心初值",
+    "category": "经济数据",
+    "impact": "high",
+    "description": "关注消费者预期、购买意愿和一年及长期通胀预期，评估家庭消费韧性与通胀预期是否稳定。"
+  },
+  {
+    "date": "2026-12-04",
+    "time": "盘后",
+    "title": "CooperCompanies（COO）2026财年第四季度财报",
+    "category": "美股财报",
+    "impact": "medium",
+    "description": "关注隐形眼镜和生殖医疗业务有机增长、产品组合及毛利率，判断医疗器械需求和新财年盈利空间。"
+  },
+  {
+    "date": "2026-12-04",
+    "time": "盘后",
+    "title": "DocuSign（DOCU）2027财年第三季度财报",
+    "category": "美股财报",
+    "impact": "medium",
+    "description": "关注账单收入、客户续约、智能协议管理采用与现金流，判断电子签名之外的新产品增长质量。"
+  },
+  {
+    "date": "2026-12-04",
+    "time": "盘后",
+    "title": "Guidewire（GWRE）2027财年第一季度财报",
+    "category": "美股财报",
+    "impact": "medium",
+    "description": "关注云订阅ARR、保险客户迁移、实施进度和利润指引，评估保险软件转云对收入与费用的影响。"
+  },
+  {
+    "date": "2026-12-04",
+    "time": "盘后",
+    "title": "Samsara（IOT）2027财年第三季度财报",
+    "category": "美股财报",
+    "impact": "medium",
+    "description": "关注ARR、大客户采用、AI车队与运营产品收入及现金流，判断工业数字化投入的持续性。"
+  },
+  {
+    "date": "2026-12-04",
+    "time": "盘后",
+    "title": "SentinelOne（S）2027财年第三季度财报",
+    "category": "美股财报",
+    "impact": "medium",
+    "description": "关注ARR、新客户、云安全产品采用和经营利润率，评估安全平台竞争与增长投入回报。"
+  },
+  {
+    "date": "2026-12-04",
+    "time": "盘后",
+    "title": "UiPath（PATH）2027财年第三季度财报",
+    "category": "美股财报",
+    "impact": "medium",
+    "description": "关注ARR、净收入留存、智能体自动化订单与现金流，判断企业自动化支出及AI产品转化情况。"
+  },
+  {
+    "date": "2026-12-04",
+    "time": "盘后",
+    "title": "Ulta Beauty（ULTA）2026财年第三季度财报",
+    "category": "美股财报",
+    "impact": "medium",
+    "description": "关注同店客流、客单价、促销和毛利率及假日季展望，评估美妆消费与渠道竞争的变化。"
+  },
+  {
+    "date": "2026-12-04",
+    "time": "盘后",
+    "title": "Veeva（VEEV）2027财年第三季度财报",
+    "category": "美股财报",
+    "impact": "medium",
+    "description": "关注订阅收入、Vault CRM迁移、新订单与利润率，观察生命科学企业IT预算和平台转换节奏。"
   }
 ]
