@@ -42,6 +42,7 @@ export const subcategories: Subcategory[] = [
 ];
 
 export const categories: Category[] = [
+  { id: "offers",   name: "限时福利", emoji: "🎁" },
   { id: "web",      name: "Wise 网站", emoji: "🌐" },
   { id: "VIP",      name: "VIP", emoji: "🌟" },
   { id: "domestic", name: "国内理财", emoji: "🇨🇳" },

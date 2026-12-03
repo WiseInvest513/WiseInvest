@@ -117,6 +117,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/articles/broker/Y6pzcpBm",
+        destination: "/articles/offers/Y6pzcpBm",
+        permanent: true,
+      },
+      {
         // Prefer permanent apex→www when the request reaches the app.
         // If Vercel Domains already redirects apex with 307, change apex from
         // "Redirect" to an attached alias so this 308/301 can take effect.

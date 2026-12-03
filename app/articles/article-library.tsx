@@ -158,7 +158,7 @@ export function ArticleLibrary({ articles, view, categoryId, subcategoryId, sear
         </div>}
       </header>
 
-      {guide && <div className={styles.categoryLearningLayout}><section className={styles.categoryLearning} aria-labelledby="category-learning-heading">
+      {guide && categoryId !== "offers" && <div className={styles.categoryLearningLayout}><section className={styles.categoryLearning} aria-labelledby="category-learning-heading">
         <h2 id="category-learning-heading">{results.length > 0 ? "在这里，你可以学会" : "计划整理的学习方向"}</h2>
         <ul className={styles.categoryOutcomes}>
           {guide.outcomes.map(([heading, detail], index) => {
@@ -209,7 +209,7 @@ export function ArticleLibrary({ articles, view, categoryId, subcategoryId, sear
           <label className={styles.filterField}>
             <span>排序</span>
             <select aria-label="文章排序" value={sortOrder} onChange={event => onFiltersChange?.({ topic: filterTopic, sort: event.target.value as ArticleLibrarySort })}>
-              <option value="">{categoryId === "index" && !isSearching ? "学习顺序" : categoryId === "crypto" && !isSearching ? "推荐顺序" : "默认顺序"}</option>
+              <option value="">{(categoryId === "offers" && !isSearching) || filterTopic === "offers" ? "最近发布（默认）" : categoryId === "index" && !isSearching ? "学习顺序" : categoryId === "crypto" && !isSearching ? "推荐顺序" : "默认顺序"}</option>
               <option value="newest">最近发布</option>
               <option value="shortest">阅读时间从短到长</option>
               <option value="longest">阅读时间从长到短</option>
@@ -271,7 +271,7 @@ export function ArticleLibrary({ articles, view, categoryId, subcategoryId, sear
             </>
           ) : (
             <>
-              {guide && <div className={styles.categoryArticleHeading}><h2><BookOpen size={19} strokeWidth={1.6} aria-hidden="true" />{categoryId === "simcard" ? "全部教程" : "分类文章"} <span>({results.length})</span></h2><span>{results.length > 0 ? categoryId === "index" ? "按学习顺序排列 · 也可按问题查阅" : "了解主题 · 阅读文章 · 深入学习" : "内容筹备中"}</span></div>}
+              {guide && <div className={styles.categoryArticleHeading}><h2><BookOpen size={19} strokeWidth={1.6} aria-hidden="true" />{categoryId === "offers" ? "活动文章" : categoryId === "simcard" ? "全部教程" : "分类文章"} <span>({results.length})</span></h2><span>{results.length > 0 ? categoryId === "offers" ? "按发布时间从新到旧 · 查看文内活动期限" : categoryId === "index" ? "按学习顺序排列 · 也可按问题查阅" : "了解主题 · 阅读文章 · 深入学习" : "内容筹备中"}</span></div>}
               {category && !isSearching && subcategories.some(item => item.categoryId === categoryId) && (
                 <nav className={styles.subcategories} aria-label={`${category.name}分类`}>
                   <Link href={`/articles/${categoryId}`} aria-current={!subcategory ? "page" : undefined}>全部</Link>

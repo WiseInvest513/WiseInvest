@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, Crown } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, Crown } from "lucide-react";
 import styles from "./article-vip-footer.module.css";
 
 // Shared article footer: ordinary articles, series reading, and future articles use the same compact directory.
@@ -90,10 +90,10 @@ function PartnerRow({ partner }: { partner: Partner }) {
         <p className={styles.partnerBenefit}>{partner.benefit}</p>
         <div className={styles.partnerLinks}>
           <a href={partner.tutorial} target="_blank" rel="noopener noreferrer" aria-label={`${partner.name} ${partner.rebate ? "注册" : "开户"}教程`}>
-            {partner.rebate ? "注册教程" : "开户教程"}
+            <BookOpen size={13} aria-hidden="true" />{partner.rebate ? "注册教程" : "开户教程"}
           </a>
           <a className={styles.register} href={partner.registration ?? partner.tutorial} target="_blank" rel="noopener noreferrer" aria-label={`${partner.name} ${partner.action ?? "专属注册"}`}>
-            {partner.action ?? "专属注册"}<ArrowUpRight size={12} aria-hidden="true" />
+            {partner.action ?? "专属注册"}<ArrowUpRight size={13} aria-hidden="true" />
           </a>
         </div>
       </div>

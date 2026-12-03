@@ -10,6 +10,11 @@ export const articleCoverOmissions: Record<string, string> = {
 };
 
 export const articleCovers: Record<string, { src: string; alt: string; topics: string[] }> = {
+  "december-2026-account-rewards": {
+    src: "/images/articles/covers/december-2026-account-rewards.webp",
+    alt: "12月开户福利：致富、复星、腾达、BIT、BBAE与Kraken的入金奖励怎么拿",
+    topics: ["12月福利", "开户", "入金", "致富", "复星", "腾达", "BIT", "BBAE", "Kraken"],
+  },
   "overseas-start": {
     src: "/images/articles/covers/overseas-start.webp",
     alt: "出海准备，从这里开始：账号、下载、手机号与上网",

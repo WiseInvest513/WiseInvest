@@ -2,6 +2,7 @@
 const icon = (name: string) => `/images/articles/category-icons/${name}-ivory.webp`;
 
 export const articleCategoryIcons = {
+  offers: icon("offers"),
   domestic: icon("domestic"),
   index: icon("index"),
   strategy: icon("strategy"),

@@ -12,6 +12,12 @@ export interface CategoryGuide {
 const icon = (name: keyof typeof articleCategoryIcons) => articleCategoryIcons[name];
 
 export const categoryGuides: Record<string, CategoryGuide> = {
+  offers: {
+    group: "活动与福利", label: "按时间查阅", artwork: icon("offers"),
+    tagline: "每月活动、节日加码与限时优惠，集中在这里看。",
+    description: "按发布时间从新到旧整理开户入金奖励、节日活动与产品限时优惠。先看当期门槛、活动期限和领取方式，需要操作时再进入对应的长期教程。历史活动保留供查阅，是否仍可参与请看文内日期与规则。",
+    outcomes: [["查看当期活动", "按月份找到近期发布的福利汇总和节日加码。"], ["核对领取条件", "分清入金、交易、留存任务，以及不同奖励的有效期。"], ["衔接操作教程", "从活动文章进入已有开户和使用教程，按步骤完成操作。"]],
+  },
   transfers: {
     group: "开户与资金", label: "资金流转", artwork: icon("transfers"),
     tagline: "从转出到到账，弄清每一步的钱去了哪里。",

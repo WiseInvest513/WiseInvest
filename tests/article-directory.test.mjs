@@ -42,6 +42,9 @@ function createHarness() {
     if (name === 'next/link') return { __esModule: true, default: 'a' };
     if (name === 'next/image') return { __esModule: true, default: 'img' };
     if (name === '@/components/content-access-gate') return { ProtectedContentLink: 'a' };
+    if (name === './overseas-readiness-map') return { OverseasReadinessMap: 'OverseasReadinessMap' };
+    if (name === '@/components/vip-discovery-card') return { VipDiscoveryCard: 'VipDiscoveryCard' };
+    if (name === './series-progress') return { SeriesProgressPanel: 'SeriesProgressPanel', useReadableSeriesProgress: () => ({ readIds: [], isRead: () => false, snapshot: { readCount: 0, totalCount: 0, percentage: 0 } }) };
     if (name === '@radix-ui/react-dialog') return Object.fromEntries(['Root', 'Portal', 'Overlay', 'Content', 'Title', 'Close'].map(key => [key, `Dialog.${key}`]));
     if (name === '@radix-ui/react-tabs') return Object.fromEntries(['Root', 'List', 'Trigger', 'Content'].map(key => [key, `Tabs.${key}`]));
     if (name === 'lucide-react') return new Proxy({}, { get: (_, key) => `Icon.${String(key)}` });
@@ -107,9 +110,9 @@ function mockGlobal(context, name, value) {
   });
 }
 
-test('five topic groups include every category exactly once, with transfers under accounts', () => {
+test('topic groups include limited offers and every category exactly once, with transfers under accounts', () => {
   const { articleTopicGroups } = createHarness();
-  assert.deepEqual(articleTopicGroups.map(group => group.name), ['投资与市场', '加密与 Web3', '开户与资金', '工具与出海', 'Wise 指南']);
+  assert.deepEqual(articleTopicGroups.map(group => group.name), ['活动与福利', '投资与市场', '加密与 Web3', '开户与资金', '工具与出海', 'Wise 指南']);
   const mapped = articleTopicGroups.flatMap(group => group.categoryIds);
   assert.equal(mapped.length, categories.length);
   assert.equal(new Set(mapped).size, categories.length);
@@ -147,7 +150,7 @@ test('series context replaces category navigation with persistent chapters on de
   const seriesContext = {
     series: { id: 'sample', title: 'Sample series', chapters: [{ title: 'One' }, { title: 'Two' }] },
     articleId: 'one',
-    reading: { publishedCount: 1, chapters: [
+    reading: { publishedCount: 1, stages: [], overviewHref: '/articles/series/sample', chapters: [
       { title: 'One', articleId: 'one', index: 0, href: '/articles/outside/12345678?series=sample' },
       { title: 'Two', index: 1 },
     ] },
@@ -201,7 +204,7 @@ test('each accordion controls its own panel and desktop/mobile IDs stay unique',
   const tree = harness.render({ mobileOpen: true });
   const buttons = nodes(tree, node => node.type === 'button');
   const panels = nodes(tree, node => node.type === 'ul');
-  assert.equal(new Set(buttons.map(button => button.props['aria-controls'])).size, 10);
+  assert.equal(new Set(buttons.map(button => button.props['aria-controls'])).size, harness.articleTopicGroups.length * 2);
   // Capture each navigation render together because useId is scoped per instance.
   const nav = tree.props.children[0].props.children[1];
   const rendered = nav.type(nav.props);
@@ -210,7 +213,7 @@ test('each accordion controls its own panel and desktop/mobile IDs stay unique',
     assert.ok(panel);
     assert.equal(panel.props.hidden, !button.props['aria-expanded']);
   }
-  assert.equal(panels.length, 10);
+  assert.equal(panels.length, harness.articleTopicGroups.length * 2);
 });
 
 test('mobile navigation and Radix close callbacks all close the controlled drawer', () => {

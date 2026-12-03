@@ -46,7 +46,7 @@ export function filterArticleLibrary<T extends FilterableArticle>(articles: read
     const value = Date.parse(article.date ?? "");
     return Number.isFinite(value) ? value : -Infinity;
   };
-  if (options.sort === "newest") return filtered.sort((a, b) => date(b) - date(a));
+  if (options.sort === "newest" || (!options.sort && categoryId === "offers")) return filtered.sort((a, b) => date(b) - date(a));
   if (options.sort === "shortest" || options.sort === "longest") {
     const direction = options.sort === "shortest" ? 1 : -1;
     return filtered.sort((a, b) => {

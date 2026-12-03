@@ -8,6 +8,11 @@ import { ArticlesContent } from "../articles-content";
 export const dynamicParams = false;
 
 const categorySeo: Record<string, { title: string; description: string; keywords: string[] }> = {
+  offers: {
+    title: "限时福利：每月开户奖励、节日活动与产品优惠",
+    description: "按发布时间查阅 Wise Invest 每月福利汇总、节日加码和产品限时活动，核对入金门槛、留存期限、领取方式，再进入对应操作教程。",
+    keywords: ["限时福利", "每月福利", "开户奖励", "入金奖励", "节日活动"],
+  },
   transfers: {
     title: "出入金教程：账户转账、银行收款与结汇实操",
     description: "Wise Invest 出入金教程，整理 SafePal 汇款与建行结汇、SafePal 和众安入金盈透的实操，结合截图核对资金路径、付款附言、到账凭证与费用。",
@@ -99,6 +104,7 @@ export default async function CategoryPage(
   const subcategory = subcategories.find((item) => item.id === subcategoryId && item.categoryId === category.id);
   const allArticles = getAllArticles();
   const articles = allArticles.filter((article) => article.categoryId === category.id);
+  if (category.id === "offers") articles.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 
   const seo = categorySeo[category.id] ?? {
     title: `${category.name}文章教程合集`,

@@ -24,6 +24,7 @@ function load(relative) {
     if (name.endsWith('.module.css')) return { __esModule: true, default: new Proxy({}, { get: (_, key) => key }) };
     if (name === '@/components/content-access-gate') return { ProtectedContentLink: 'a' };
     if (name === '@/components/article-card') return { ArticleCard: 'ArticleCard' };
+    if (name === '@/components/vip-discovery-card') return { VipDiscoveryCard: 'VipDiscoveryCard' };
     if (name.startsWith('@/lib/')) return load(`${name.slice(2)}.ts`);
     if (name.startsWith('./')) return load(path.join(path.dirname(relative), `${name.slice(2)}.ts`));
     throw new Error(`Unexpected dependency: ${name}`);
@@ -63,9 +64,9 @@ test('all categories have distinct introductions, art and three concrete learnin
     assert.equal(text(heading(tree)), category.name);
     assert.equal(nodes(tree, n => n.type === 'img' && n.props.src === guide.artwork).length, 1);
     const outcomes = nodes(tree, n => n.props.className === 'categoryOutcomes')[0];
-    assert.equal(nodes(outcomes, n => n.type === 'li').length, 3);
+    assert.equal(nodes(outcomes, n => n.type === 'li').length, category.id === 'offers' ? 0 : 3);
     assert.ok(text(tree).includes(guide.description));
-    assert.ok(text(tree).includes('在这里，你可以学会'));
+    assert.equal(text(tree).includes('在这里，你可以学会'), category.id !== 'offers');
     assert.ok(!text(tree).includes('按自己的需要选择阅读'));
   }
 });
