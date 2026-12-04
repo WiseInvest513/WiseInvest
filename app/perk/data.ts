@@ -53,6 +53,7 @@ export type Perks2Section = {
   slug: string;
   index: string;
   title: string;
+  pageTitle?: string;
   eyebrow: string;
   description: string;
   summary: string;
@@ -619,9 +620,10 @@ export const perkSections: Perks2Section[] = [
     slug: "broker",
     index: "03",
     title: "券商",
+    pageTitle: "证券开户福利有哪些？港美股券商优惠怎么进",
     eyebrow: "Broker",
     description: "美资券商、港资券商、数字券商、链上美股和 A 股券商分开整理。",
-    summary: "适合要开户、入金、交易港美股、A 股或尝试链上美股的用户。",
+    summary: "港美股等券商的开户福利和邀请入口在这，具体活动和是否还能领，以页里当时的说明为准。",
     subcategories: [
       {
         slug: "us-broker",

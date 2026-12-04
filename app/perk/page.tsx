@@ -12,13 +12,13 @@ import styles from "./overview.module.css";
 import { entryGuides, topicGuides } from "./overview-guides";
 
 export const metadata: Metadata = {
-  title: "Wise Invest 福利中心：交易所返佣、港美股开户、境外银行与虚拟 U 卡入口",
-  description: "Wise Invest 福利中心，整理 Binance、OKX、Bybit、Bitget 等交易所返佣，BBAE、盈透、嘉信等美股券商开户，境外银行、虚拟 U 卡和出海工具入口。",
+  title: "开户福利、交易所返佣和 U 卡入口在哪看",
+  description: "港美股和美股券商开户福利、交易所返佣、境外银行和 U 卡入口集中在这一页，活动和是否还能领，以页里当时的说明为准。",
   keywords: ["Wise Invest 福利", "交易所返佣", "币安邀请码", "OKX 邀请码", "美股券商开户", "BBAE 证券开户", "盈透证券开户", "嘉信证券开户", "境外银行开户", "虚拟 U 卡"],
   alternates: { canonical: siteConfig.url("/perk") },
   openGraph: {
-    title: "Wise Invest 福利中心：交易所返佣、港美股开户、境外银行与虚拟 U 卡入口",
-    description: "整理交易所返佣、美股券商开户、境外银行、虚拟 U 卡和出海工具入口。",
+    title: "开户福利、交易所返佣和 U 卡入口在哪看",
+    description: "港美股和美股券商开户福利、交易所返佣、境外银行和 U 卡入口集中在这一页，活动和是否还能领，以页里当时的说明为准。",
     url: siteConfig.url("/perk"),
     siteName: siteConfig.name,
     type: "website",
@@ -26,8 +26,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Wise Invest 福利中心：交易所返佣、港美股开户、境外银行与虚拟 U 卡入口",
-    description: "整理交易所返佣、美股券商开户、境外银行、虚拟 U 卡和出海工具入口。",
+    title: "开户福利、交易所返佣和 U 卡入口在哪看",
+    description: "港美股和美股券商开户福利、交易所返佣、境外银行和 U 卡入口集中在这一页，活动和是否还能领，以页里当时的说明为准。",
     images: [siteConfig.defaultOgImage],
   },
 };

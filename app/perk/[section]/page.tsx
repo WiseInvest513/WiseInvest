@@ -168,15 +168,17 @@ export async function generateMetadata(
     "other-resources": ["AI 订阅", "海外工具", "API 中转", "虚拟 U 卡"],
   };
 
+  const pageTitle = section.pageTitle ?? `${section.title}福利`;
+
   return {
-    title: `${section.title}福利 - Wise Invest`,
+    title: `${pageTitle} - Wise Invest`,
     description: section.summary,
     keywords: ["Wise Invest", section.title, section.eyebrow, ...(sectionKeywords[section.slug] ?? [])],
     alternates: {
       canonical: siteConfig.url(`/perk/${section.slug}`),
     },
     openGraph: {
-      title: `${section.title}福利 - Wise Invest`,
+      title: `${pageTitle} - Wise Invest`,
       description: section.summary,
       url: siteConfig.url(`/perk/${section.slug}`),
       siteName: siteConfig.name,
@@ -184,7 +186,7 @@ export async function generateMetadata(
     },
     twitter: {
       card: "summary",
-      title: `${section.title}福利 - Wise Invest`,
+      title: `${pageTitle} - Wise Invest`,
       description: section.summary,
     },
   };
@@ -932,7 +934,7 @@ export default async function Perks2SectionPage(
                 {section.eyebrow}
               </p>
               <h1 className="mt-1 text-3xl font-black tracking-tight text-slate-950 dark:text-white">
-                {section.title}
+                {section.pageTitle ?? section.title}
               </h1>
               <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">
                 {section.summary}
