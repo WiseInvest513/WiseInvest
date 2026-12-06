@@ -198,7 +198,7 @@ export function Navbar() {
           <div className="hidden xl:block w-px h-5 bg-slate-200 dark:bg-slate-700 mx-1 shrink-0" />
 
           {/* Right actions */}
-          <button type="button" data-wise-kraken="">限时福利</button>
+          <button type="button" data-wise-community="">加入群聊</button>
           <div className="flex items-center gap-0.5 shrink-0">
             <button onClick={() => setSearchOpen(true)} className="hidden items-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-bold text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100 xl:inline-flex" title="搜索全站">
               <Search className="h-4 w-4 text-amber-600 dark:text-amber-400" />

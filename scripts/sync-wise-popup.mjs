@@ -3,8 +3,8 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 const main = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const root = process.env.WISE_SITES_ROOT || path.dirname(main);
-const assets = ["wise-popup.js", "kraken-logo.jpg"];
-const destinations = ["ewxtf/public", "chain/public", "crypto/public", "VIP/site/public", "sim/public", "hold/public", "IPO/public", "witness"];
+const assets = ["wise-popup.js"];
+const destinations = ["ewxtf/public", "chain/public", "crypto/public", "sim/public", "hold/public", "IPO/public", "witness"];
 const check = process.argv.includes("--check");
 let differs = false;
 for (const asset of assets) {
