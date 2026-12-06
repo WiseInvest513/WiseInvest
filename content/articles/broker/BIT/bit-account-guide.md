@@ -87,7 +87,7 @@ CRS 是否适用、账户信息是否需要申报或交换，要结合账户实�
 
 ## 二、完成开户：注册与身份认证
 
-> [注册 BIT 账户](https://invest.matrixport.com/newRegister/cn?invite_code=WISE666) · 邀请码：**WISE666**
+> [注册 BIT 账户](https://invest.matrixport.com/newRegister/cn?invite_code=WISE666) · 邀请码：**WISE666** · 福利：同步最新政策
 
 通过上方专属链接注册，提交前确认邀请码为 **WISE666**；完成平台注册后，再按下面步骤开通证券账户。
 

@@ -1,4 +1,4 @@
-// Public VIP brokerage channels plus the user-confirmed BIT exchange. Missing database
+// Confirmed partner accounts. BIT brokerage and BIT exchange have distinct IDs. Missing database
 // rows are created only when a user submits; existing admin settings win.
 export const additionalBindingPartners = [
   { slug: "fosun-securities", name: "复星证券", type: "BROKERAGE", tutorialHref: "/articles/broker/sQSbLRe8" },
@@ -6,6 +6,8 @@ export const additionalBindingPartners = [
   { slug: "tengda-securities", name: "腾达证券", type: "BROKERAGE", tutorialHref: "/articles/broker/4k1kTctf" },
   { slug: "bbae", name: "BBAE 证券", type: "BROKERAGE", tutorialHref: "/articles/broker/I0AIBXus" },
   { slug: "bit", name: "BIT 交易所", type: "EXCHANGE", tutorialHref: null },
+  { slug: "bit-securities", name: "BIT 证券", type: "BROKERAGE", tutorialHref: "/articles/broker/YgNQGO57" },
+  { slug: "kraken", name: "Kraken 海妖", type: "EXCHANGE", tutorialHref: "/articles/crypto/QWWO6E4L" },
   { slug: "other", name: "其他平台", type: "OTHER", tutorialHref: null },
 ] as const;
 

@@ -316,8 +316,8 @@ test('Bitget VIP invitation follows the first matching reference group, once per
   assert.equal(cardCount(html), 3);
   assert.ok(html.indexOf('data-vip-reference-prompt') > html.indexOf('Bitget 注册'));
   assert.ok(html.indexOf('data-vip-reference-prompt') < html.indexOf('正文继续'));
-  assert.match(html.replace(/<[^>]*>/g, ''), /通过 Bitget， 申请 Wise VIP/);
-  assert.match(html, /href="https:\/\/vip\.wise-invest\.org\/join"/);
+  assert.match(html.replace(/<[^>]*>/g, ''), /通过 Bitget，申请 Wise VIP/);
+  assert.ok(html.includes('href="/vip/apply?partner=bitget"'));
   assert.doesNotMatch(html, /aria-haspopup|aria-expanded|<button/);
   assert.doesNotMatch(html, /data-vip-reference-panel|data-article-vip-invitation/);
 });
@@ -343,13 +343,13 @@ test('Galaxy ETF tutorial and its references use brokerage copy and the Galaxy a
   const metadata = {...article, id: 'galaxy-etf-guide', categoryId: 'domestic'};
   const own = getArticleVipInvitation(metadata);
   assert.deepEqual(own, { platform: '银河证券', kind: 'broker' });
-  assert.equal(getArticleVipApplyHref(own), '/account/vip?apply=1&partner=galaxy-securities');
+  assert.equal(getArticleVipApplyHref(own), '/vip/apply?partner=galaxy-securities');
   const href = '/articles/domestic/o0RA5e1p?series=nasdaq-investing';
   const md = `[银河开户](${href}){card}`;
   const references = getArticleVipReferences(md, [metadata]);
   const html = renderToStaticMarkup(renderMarkdown(md, [], undefined, [metadata], [], undefined, { references }));
-  assert.match(html.replace(/<[^>]*>/g, ''), /通过 银河证券， 申请 Wise VIP/);
-  assert.match(html, /href="https:\/\/vip\.wise-invest\.org\/join"/);
+  assert.match(html.replace(/<[^>]*>/g, ''), /通过 银河证券，申请 Wise VIP/);
+  assert.ok(html.includes('href="/vip/apply?partner=galaxy-securities"'));
   assert.doesNotMatch(html, /账户 UID|合约交易/);
   assert.equal((html.match(/data-vip-reference-prompt/g) ?? []).length, 1);
 });
@@ -387,7 +387,8 @@ test('a multi-platform reference group has one light prompt and later duplicate 
   assert.equal(references.length, 2);
   const html = renderToStaticMarkup(renderMarkdown(content, [], undefined, metadata, [], undefined, {references}));
   assert.equal((html.match(/data-vip-reference-prompt/g) ?? []).length, 1);
-  assert.match(html.replace(/<[^>]*>/g, ''), /通过这些合作平台， 申请 Wise VIP/);
+  assert.match(html.replace(/<[^>]*>/g, ''), /通过这些合作平台，申请 Wise VIP/);
+  for (const partner of ['bitget', 'binance']) assert.ok(html.includes(`href="/vip/apply?partner=${partner}"`));
   assert.doesNotMatch(html, /data-article-vip-invitation|data-vip-reference-panel/);
 });
 

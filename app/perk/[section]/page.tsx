@@ -8,6 +8,7 @@ import {
   Banknote,
   BookOpen,
   Building2,
+  Crown,
   CheckCircle2,
   CircleHelp,
   ExternalLink,
@@ -43,6 +44,15 @@ import { VipDiscoveryCard } from "@/components/vip-discovery-card";
 import styles from "./section-intro.module.css";
 
 export const dynamicParams = false;
+export const dynamic = "force-dynamic";
+
+function ProductVipLink({ product }: { product: Perks2Product }) {
+  if (!product.vipApplyHref) return null;
+  return <Link href={product.vipApplyHref} aria-label={`通过${product.title}申请 Wise VIP`}
+    className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg px-2 text-xs font-bold text-amber-800 underline-offset-4 hover:underline dark:text-amber-300">
+    <Crown size={14} aria-hidden="true" />申请 Wise VIP
+  </Link>;
+}
 
 const sectionIcons: Record<string, LucideIcon> = {
   bank: Landmark,
@@ -251,9 +261,15 @@ function ProductCard({
             <span className="truncate whitespace-nowrap">{product.highlightValue}</span>
           </div>
         </div>
-        <div className="mt-2 line-clamp-2 text-[13px] font-black leading-5 text-slate-800 dark:text-slate-100">
+        <div className="mt-2 text-[13px] font-black leading-5 text-slate-800 dark:text-slate-100">
           {product.benefit}
         </div>
+        {product.benefitPolicy ? <details className="mt-2 text-xs leading-5 text-slate-600 dark:text-slate-300">
+          <summary className="cursor-pointer py-1 font-semibold text-amber-800 dark:text-amber-300">查看福利条件与期限</summary>
+          {product.benefitPolicy.period ? <p className="mt-2">{product.benefitPolicy.period}</p> : null}
+          <ul className="mt-2 space-y-2">{product.benefitPolicy.items.map(item => <li key={item.label}>{(item.value || item.label) && <><strong>{item.value} {item.label}</strong> · </>}{item.condition}</li>)}</ul>
+          {product.benefitPolicy.sourceHref ? <a className="mt-2 inline-block underline underline-offset-2" href={product.benefitPolicy.sourceHref} target="_blank" rel="noopener noreferrer">查看活动来源 ↗</a> : null}
+        </details> : null}
       </div>
     </div>
   );
@@ -298,6 +314,7 @@ function ProductCard({
           label={product.registerLabel ?? "去注册"}
         />
       )}
+      <ProductVipLink product={product} />
     </div>
   );
 
@@ -354,7 +371,7 @@ function ProductCard({
             </p>
             <div className="mt-2 flex flex-wrap gap-1.5 text-[10px] font-black text-slate-500 dark:text-slate-400">
               <span className="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 dark:border-slate-800 dark:bg-slate-900">
-                最后核验 {trustMeta.lastVerified}
+                {product.benefitPolicy ? "资料更新" : "最后核验"} {trustMeta.lastVerified}
               </span>
               <span className="rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-amber-700 dark:border-amber-800/60 dark:bg-amber-900/20 dark:text-amber-300">
                 {trustMeta.availability}
@@ -536,6 +553,7 @@ function CexComparisonTable({ products }: { products: Perks2Product[] }) {
                         </ProtectedContentLink>
                       )}
                       <RegisterRewardButton href={product.registerLink} label={product.registerLabel ?? "注册"} />
+                      <ProductVipLink product={product} />
                     </div>
                   </td>
                 </tr>

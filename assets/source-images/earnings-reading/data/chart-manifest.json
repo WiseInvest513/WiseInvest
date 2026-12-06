@@ -1,0 +1,227 @@
+[
+  {
+    "id": "micron-quarter-trend",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/micron-quarter-trend-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/micron-quarter-trend.json",
+    "sources": [
+      "https://investors.micron.com/news/press-release/2025/Micron-Technology-Inc--Reports-Results-for-the-Second-Quarter-of-Fiscal-2025-03-20-2025/",
+      "https://investors.micron.com/news/press-release/2025/Micron-Technology-Inc--Reports-Results-for-the-Third-Quarter-of-Fiscal-2025-06-25-2025/default.aspx",
+      "https://investors.micron.com/news/press-release/2025/Micron-Technology-Inc--Reports-Results-for-the-Fourth-Quarter-and-Full-Year-of-Fiscal-2025-09-23-2025/default.aspx"
+    ],
+    "classification": "official-data"
+  },
+  {
+    "id": "micron-cash-investment",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/micron-cash-investment-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/micron-cash-investment.json",
+    "sources": [
+      "https://investors.micron.com/news/press-release/2025/Micron-Technology-Inc--Reports-Results-for-the-Fourth-Quarter-and-Full-Year-of-Fiscal-2025-09-23-2025/default.aspx"
+    ],
+    "classification": "official-data"
+  },
+  {
+    "id": "broadcom-segment-growth",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/broadcom-segment-growth-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/broadcom-segment-growth.json",
+    "sources": [
+      "https://investors.broadcom.com/node/63716/pdf"
+    ],
+    "classification": "official-data"
+  },
+  {
+    "id": "broadcom-revenue-timing",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/broadcom-revenue-timing-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/broadcom-revenue-timing.json",
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm"
+    ],
+    "classification": "policy-diagram"
+  },
+  {
+    "id": "nvidia-compute-network",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/nvidia-compute-network-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/nvidia-compute-network.json",
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/nvda-20251026.htm"
+    ],
+    "classification": "official-data"
+  },
+  {
+    "id": "nvidia-margin-trend",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/nvidia-margin-trend-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/nvidia-margin-trend.json",
+    "sources": [
+      "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2026"
+    ],
+    "classification": "official-data"
+  },
+  {
+    "id": "nvidia-working-capital",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/nvidia-working-capital-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/nvidia-working-capital.json",
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/nvda-20251026.htm"
+    ],
+    "classification": "official-data"
+  },
+  {
+    "id": "microsoft-segment-map",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/microsoft-segment-map-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/microsoft-segment-map.json",
+    "sources": [
+      "https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q1/press-release-webcast"
+    ],
+    "classification": "official-data"
+  },
+  {
+    "id": "microsoft-capex-bridge",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/microsoft-capex-bridge-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/microsoft-capex-bridge.json",
+    "sources": [
+      "https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q1/cash-flows",
+      "https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q1"
+    ],
+    "classification": "official-data"
+  },
+  {
+    "id": "cloud-utilization-example",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/cloud-utilization-example-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/cloud-utilization-example.json",
+    "sources": [],
+    "classification": "hypothetical"
+  },
+  {
+    "id": "microsoft-profit-bridge",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/microsoft-profit-bridge-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/microsoft-profit-bridge.json",
+    "sources": [
+      "https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q1/income-statements"
+    ],
+    "classification": "official-data"
+  },
+  {
+    "id": "microsoft-operating-cash-bridge",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/microsoft-operating-cash-bridge-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/microsoft-operating-cash-bridge.json",
+    "sources": [
+      "https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q1/cash-flows"
+    ],
+    "classification": "official-data"
+  },
+  {
+    "id": "microsoft-total-cash-bridge",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/microsoft-total-cash-bridge-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/microsoft-total-cash-bridge.json",
+    "sources": [
+      "https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q1/cash-flows"
+    ],
+    "classification": "official-data"
+  },
+  {
+    "id": "expectations-four-comparisons",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/expectations-four-comparisons-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/expectations-four-comparisons.json",
+    "sources": [],
+    "classification": "hypothetical"
+  },
+  {
+    "id": "micron-guidance-review",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/micron-guidance-review-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/micron-guidance-review.json",
+    "sources": [
+      "https://investors.micron.com/news/press-release/2025/Micron-Technology-Inc--Reports-Results-for-the-Third-Quarter-of-Fiscal-2025-06-25-2025/default.aspx",
+      "https://investors.micron.com/news/press-release/2025/Micron-Technology-Inc--Reports-Results-for-the-Fourth-Quarter-and-Full-Year-of-Fiscal-2025-09-23-2025/default.aspx"
+    ],
+    "classification": "official-data"
+  },
+  {
+    "id": "earnings-valuation-example",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/earnings-valuation-example-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/earnings-valuation-example.json",
+    "sources": [],
+    "classification": "hypothetical"
+  },
+  {
+    "id": "fund-business-chain",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/fund-business-chain-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/fund-business-chain.json",
+    "sources": [],
+    "classification": "mechanism-diagram"
+  },
+  {
+    "id": "fund-disclosed-holdings",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/fund-disclosed-holdings-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/fund-disclosed-holdings.json",
+    "sources": [
+      "https://99fund.com/upload/20251027/202510271761551898422.pdf"
+    ],
+    "classification": "official-data"
+  },
+  {
+    "id": "fund-fx-premium",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/fund-fx-premium-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/fund-fx-premium.json",
+    "sources": [],
+    "classification": "hypothetical"
+  },
+  {
+    "id": "micron-review-cash",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/micron-review-cash-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/micron-review-cash.json",
+    "sources": [
+      "https://investors.micron.com/news/press-release/2025/Micron-Technology-Inc--Reports-Results-for-the-Second-Quarter-of-Fiscal-2025-03-20-2025/",
+      "https://investors.micron.com/news/press-release/2025/Micron-Technology-Inc--Reports-Results-for-the-Third-Quarter-of-Fiscal-2025-06-25-2025/default.aspx",
+      "https://investors.micron.com/news/press-release/2025/Micron-Technology-Inc--Reports-Results-for-the-Fourth-Quarter-and-Full-Year-of-Fiscal-2025-09-23-2025/default.aspx"
+    ],
+    "classification": "official-data"
+  },
+  {
+    "id": "quarterly-update-path",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/quarterly-update-path-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/quarterly-update-path.json",
+    "sources": [],
+    "classification": "method-diagram"
+  }
+]

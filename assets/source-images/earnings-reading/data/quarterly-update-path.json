@@ -1,0 +1,17 @@
+{
+  "id": "quarterly-update-path",
+  "kind": "method-diagram",
+  "sources": [],
+  "data": {
+    "steps": [
+      "freeze",
+      "new-results",
+      "compare"
+    ],
+    "outcomes": [
+      "supported",
+      "revise",
+      "insufficient-evidence"
+    ]
+  }
+}

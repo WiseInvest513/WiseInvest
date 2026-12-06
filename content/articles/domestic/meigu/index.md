@@ -126,7 +126,7 @@ Wise 与 iFAST 则要单独理解：**Wise 是支付服务，iFAST Global Bank �
 
 使用 Wise 渠道申请复星时，在注册阶段确认邀请关系。已确认的渠道权益是：**入金等值 10,000 港币，解锁免佣**。这里的免佣指对应佣金项目，不能理解为换汇、平台费和全部交易费用都取消。
 
-> [注册 复星证券 账户](https://h5.fotechwealth.com/pages/startAccount.html?channel=030005&aeCode=B2&invitationCode=AGVPK3&langType=zhCn) · 邀请码：**AGVPK3** · 福利：入金等值 10,000 港币，解锁免佣
+> [注册 复星证券 账户](https://h5.fotechwealth.com/pages/startAccount.html?channel=030005&aeCode=B2&invitationCode=AGVPK3&langType=zhCn) · 邀请码：**AGVPK3** · 福利：同步最新政策
 
 先开户，再按自己的银行进入入金步骤。站内这篇入金教程包含众安、iFAST 的操作示例；使用时仍从本人账户取得本次收款资料，不照抄旧图，也不把示例银行推广成全部银行都支持。
 
@@ -175,9 +175,9 @@ Wise 与 iFAST 则要单独理解：**Wise 是支付服务，iFAST Global Bank �
 
 BBAE 的教程把平台、经纪商与清算机构的分工一起讲了。决定申请以后，在 App 注册环节填写邀请码，再提交开户资料。
 
-> 注册 BBAE 账户 · 邀请码：**stiibsmu3** · 福利：首次入金 2,000 美元，领取 20 美元奖励
+> 注册 BBAE 账户 · 邀请码：**stiibsmu3** · 福利：同步最新政策
 
-这里保留的是 Wise 已确认的渠道条件：**首次入金 2,000 美元，领取 20 美元奖励**。奖励不是投资收益，也不应为了达到活动门槛，转入超出自己原定计划的金额。
+上方注册卡同步展示 Wise 当前确认的入金门槛、奖励与适用条件。奖励不是投资收益，也不应为了达到活动门槛，转入超出自己原定计划的金额。
 
 账户获批后，在 BBAE 资金页面选择自己的实际入金方式。使用国际电汇，就从当前页面获取银行资料及本人账户识别信息，通过同名银行账户汇出；提交以后，等待券商入账并检查可用现金。ACH 则要满足相应银行与绑定条件，不能把任意境外银行账号都填成美国 ACH 账户。
 
@@ -203,7 +203,7 @@ BIT 值得单独讲，是因为它把银行资金和稳定币入口连接到证�
 
 确认适用条件后，通过邀请入口注册，再进入证券开户流程，填写本人真实资料：
 
-> [注册 BIT 账户](https://invest.matrixport.com/newRegister/cn?invite_code=WISE666) · 邀请码：**WISE666**
+> [注册 BIT 账户](https://invest.matrixport.com/newRegister/cn?invite_code=WISE666) · 邀请码：**WISE666** · 福利：同步最新政策
 
 [BIT 开户与入金图解](/articles/broker/YgNQGO57){card}
 [BIT 产品比较与活动条件](/articles/broker/AEXjQDo5){card}
@@ -255,7 +255,7 @@ BIT 值得单独讲，是因为它把银行资金和稳定币入口连接到证�
 
 如果还需要学习币安主账户注册、认证和资金账户使用，可看下面的配套教程。它解决的是平台基础操作，并不替代上述证券产品开通。
 
-> [注册 币安 账户](https://www.bsmkweb.cc/register?ref=WISEBNB1) · 邀请码：**WISEBNB1** · 福利：永久 20% 交易手续费返佣
+> [注册 币安 账户](https://www.bsmkweb.cc/register?ref=WISEBNB1) · 邀请码：**WISEBNB1** · 福利：同步最新政策
 
 这里以及下方 OKX、Bitget 卡片的 **20% 是已确认的交易所邀请渠道返佣规则**。股票相关产品，包括证券、代币化股票和合约，其收费、活动及返佣适用范围需分别核对；不能由这张注册卡推导每一类股票相关交易都返佣 20%。
 
@@ -272,7 +272,7 @@ Bitget 的[Stock+ 官方教程](https://www.bitget.com/support/articles/12560603
 
 **交易所充值余额和证券账户余额需要分别看。**不要进入股票合约后，套用 Stock+ 的真实持股说明；也不要把某个限时费率活动当成长期费率。
 
-> [注册 Bitget 账户](https://partner.bitget.cafe/bg/8ax9wf4r) · 邀请码：**wise5130** · 福利：永久 20% 交易手续费返佣
+> [注册 Bitget 账户](https://partner.bitget.cafe/bg/8ax9wf4r) · 邀请码：**wise5130** · 福利：同步最新政策
 
 [Bitget 注册与基础使用](/articles/crypto/k3RVVcw4){card}
 
@@ -282,7 +282,7 @@ OKX 的[Unified Tokenized Stocks 说明](https://www.okx.com/help/unified-tokeni
 
 这里拿到的是相应代币化产品的价格敞口，不能直接套用证券账户的投票、分红或转仓预期；股票永续合约又是另一种产品。**没有相应入口时，先确认账户资格，不通过更改真实地区或身份资料去寻找入口。**
 
-> [注册 OKX 欧易 账户](https://www.vmutkhamuut.com/join/WISE6666) · 邀请码：**WISE6666** · 福利：永久 20% 交易手续费返佣
+> [注册 OKX 欧易 账户](https://www.vmutkhamuut.com/join/WISE6666) · 邀请码：**WISE6666** · 福利：同步最新政策
 
 [OKX 注册与基础使用](/articles/crypto/mAPQm7WZ){card}
 

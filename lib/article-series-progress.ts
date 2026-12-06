@@ -1,6 +1,7 @@
 /** Browser-local series reading progress (no account required). */
 
-export const SERIES_PROGRESS_STORAGE_KEY = "wise-series-read-v1";
+// v1 tracked opened pages. Preserve it, but never treat those visits as completed lessons.
+export const SERIES_PROGRESS_STORAGE_KEY = "wise-series-completed-v2";
 export const SERIES_PROGRESS_DISABLED_KEY = "wise-series-read-disabled";
 
 export type SeriesProgressSnapshot = {

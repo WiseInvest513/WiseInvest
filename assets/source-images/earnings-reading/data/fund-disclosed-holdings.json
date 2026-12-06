@@ -1,0 +1,30 @@
+{
+  "id": "fund-disclosed-holdings",
+  "kind": "official-data",
+  "sources": [
+    "https://99fund.com/upload/20251027/202510271761551898422.pdf"
+  ],
+  "data": {
+    "fund": "159660",
+    "as_of": "2025-09-30",
+    "published": "2025-10-28",
+    "labels": [
+      "英伟达 NVDA",
+      "微软 MSFT",
+      "苹果 AAPL",
+      "Alphabet",
+      "博通 AVGO"
+    ],
+    "pct_nav": [
+      9.55,
+      8.11,
+      7.96,
+      5.76,
+      5.4
+    ],
+    "alphabet_components": [
+      2.98,
+      2.78
+    ]
+  }
+}

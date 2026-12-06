@@ -1,5 +1,10 @@
 export type RegistrationBenefits = {
   kind?: "invitation";
+  updatedAt?: string;
+  rebate?: string;
+  highlightValue?: string;
+  sourceLabel?: string;
+  sourceHref?: string;
   summaryText?: string;
   title: string;
   period?: string;
@@ -57,13 +62,16 @@ export const articleRegistrationBenefits: Record<string, RegistrationBenefits> =
   // 2026-07 campaign figures are historical samples in the tutorial; card no longer treats them as current.
   "腾达证券": exclusiveInvitationBenefits,
   "致富证券": {
-    title: "Wise 开户权益",
-    items: [
-      { value: "免佣", label: "美股交易", condition: "填写 HN7787，入金等值 HK$10,000。" },
-      { value: "HK$300", label: "交易券及股票奖励", condition: "开户 7 天内入金 HK$10,000，留存 60 天并完成一笔港股或美股交易。" },
-    ],
-    note: "奖励由 HK$100 美股交易券与 HK$200 英伟达股票组成。",
+    title: "Wise 开户权益", summaryText: "入金等值 1 万港币，解锁美股免佣",
+    items: [{ value: "免佣", label: "美股交易", condition: "填写 HN7787，入金等值 HK$10,000；平台费与其他费用另计。" }],
   },
+  "复星证券": {
+    title: "Wise 开户权益", summaryText: "入金等值 1 万港币，解锁免佣",
+    items: [{ value: "免佣", label: "入金达标解锁", condition: "填写 AGVPK3，入金等值 HK$10,000；平台费与其他费用另计。" }],
+  },
+  BBAE: exclusiveInvitationBenefits,
+  BIT: exclusiveInvitationBenefits,
+  "银河证券": { title: "Wise 开户权益", summaryText: "入金 1.5 万元并留存 2 个月，ETF / LOF 可申请永久免五", items: [{ value: "ETF 免五", label: "渠道开户权益", condition: "通过对应开户指引办理，入金 1.5 万元并留存 2 个月后申请；适用 ETF / LOF，股票及其他费用分别计算。" }] },
   // March 2026 deposit-gift tiers are historical samples; card uses exclusive invitation copy.
   "蚂蚁银行澳门": exclusiveInvitationBenefits,
   // Original article excerpts retained in docs/reviews/article-referral-review.json.
@@ -160,7 +168,9 @@ export const articleRegistrationBenefits: Record<string, RegistrationBenefits> =
 export const registrationBenefitGaps: Record<string, string> = {
   StableStock: "原文列 20% 返现，返还基数、适用交易与领取方式待补充。",
   StockCoin: "原稿 OQTACJ 对应现货与合约 35% 返佣；有效期及适用地区待补充。",
-  "腾达证券": "2026 年 7 月免佣 / 现金卡 / 赴港加赠为历史示例；现行门槛与金额待在腾达活动页核对。",
+  "复星证券": "原海报高档交易任务的期限与有效交易细则须确认。",
+  BBAE: "本期渠道门槛已更新；本人资格、留存与领取期限须确认。",
+  "Kraken 海妖": "邀请奖励的参与期限、老账户资格与发放时间须确认。",
   "蚂蚁银行澳门": "2026 年 3 月入资赠股与高档实物、以及 4–6 月交易加赠均为历史示例；现行入资礼待在 App 核对。",
   "众安银行": "当前邀请专属奖励及 StockBack 上限待补充；旧邀请券包已于 2026 年 5 月 27 日结束。",
   "平安数字银行": "双 8% 存款迎新已结束；投资户券包门槛、兑换条件与是否仍开放待在 App 核对。",
@@ -172,3 +182,158 @@ export const registrationBenefitGaps: Record<string, string> = {
   "沉浸式翻译": "当前适用套餐及九折活动截止日期待补充。",
   XeSIM: "其他商品是否适用及优惠截止日期待补充。",
 };
+
+export const exchangeBenefits: RegistrationBenefits = {
+  summaryText: "永久 20% 交易手续费返佣", rebate: "20%", title: "Wise 专属返佣", period: "永久有效",
+  items: [{ value: "20%", label: "交易手续费返佣", condition: "通过 Wise 邀请渠道注册，确认邀请关系已绑定。" }],
+};
+
+// Maintain channel rewards here. Campaign end dates are admission deadlines,
+// not deadlines for existing participants' retention or redemption tasks.
+export type ChannelBenefitPolicy = {
+  id: string;
+  updatedAt: string;
+  startsOn: string;
+  endsOn?: string;
+  sourceLabel: string;
+  sourceHref: string;
+  benefits: RegistrationBenefits;
+};
+export const monthlyExchangeChannels = ["Binance 币安", "Bitget", "OKX 欧易", "Gate"] as const;
+const decemberArticle = "/articles/offers/Y6pzcpBm";
+export const channelBenefitPolicies: Record<string, ChannelBenefitPolicy[]> = {
+  // Add only verified monthly extras here; the permanent rebate is combined automatically.
+  "Binance 币安": [], Bitget: [], "OKX 欧易": [], Gate: [],
+  "致富证券": [{
+    id: "chief-2026-12", updatedAt: "2026-12-06", startsOn: "2026-12-01", endsOn: "2026-12-31",
+    sourceLabel: "致富官方开户活动", sourceHref: "https://www.chiefgroup.com.hk/cn/account/Index",
+    benefits: {
+      title: "12 月迎新奖励", period: "2026.12.01—12.31",
+      summaryText: "开户后 30 天内净入金 1 万港币并留存 30 天，三项券合计约 HK$388",
+      items: [
+        { value: "约 HK$388", label: "1 万港币档", condition: "活动期开户，30 天内净入金 1 万港币并留存 30 天：约 100 股票券＋88 入金券＋200 留存券。" },
+      ],
+      detailsHref: `${decemberArticle}#h-2`,
+    },
+  }],
+  "腾达证券": [{
+    id: "gigamoney-2026-12", updatedAt: "2026-12-03", startsOn: "2026-12-01", endsOn: "2026-12-31",
+    sourceLabel: "用户提供的 12 月活动海报与渠道说明", sourceHref: `${decemberArticle}#h-13`,
+    benefits: {
+      title: "12 月圣诞开户礼", period: "2026.12.01—12.31",
+      summaryText: "净入资 2 万／10 万／30 万港币，留存 30 天、90 天分领 1／2／4 股 ANT.US",
+      items: [
+        { value: "1／2／4 股", label: "ANT.US 赠股", condition: "净入资 2 万／10 万／30 万港币，分别在留存 30 天、90 天后领取一半；每天维持对应金额，各档累计数不叠加。" },
+      ],
+      detailsHref: `${decemberArticle}#h-13`,
+    },
+  }],
+  "复星证券": [{
+    id: "fosun-2026-12-channel", updatedAt: "2026-12-03", startsOn: "2026-12-03",
+    sourceLabel: "用户提供的渠道海报，完整期限待确认", sourceHref: `${decemberArticle}#h-8`,
+    benefits: {
+      title: "渠道免佣与任务奖励", period: "12 月渠道资料 · 完整期限待确认",
+      summaryText: "首次入金等值 1 万港币免佣；2 万档完成独立交易与留存任务，可解锁 HK$300 券",
+      items: [
+        { value: "免佣", label: "港股、美股及美股期权", condition: "首次入金等值 HK$10,000，填写 AGVPK3；免佣不等于所有交易费用全免。" },
+        { value: "HK$300", label: "2 万港币档现金券", condition: "20／30／50／200 港币四组券，分别完成 1／额外 2／额外 5／额外 16 笔有效交易；末组另需留存 30 天。" },
+      ],
+      note: "各券独立解锁；参加窗口、有效交易与卡券期限须在入金前确认，不把更高档宣传额度计入基础奖励。",
+      detailsHref: `${decemberArticle}#h-8`,
+    },
+  }, {
+    id: "fosun-2026-12-boost", updatedAt: "2026-12-06", startsOn: "2026-12-04", endsOn: "2026-12-20",
+    sourceLabel: "Wise 渠道确认的复星限时加码", sourceHref: `${decemberArticle}#h-8`,
+    benefits: {
+      title: "12 月开户加码", period: "2026.12.04—12.20",
+      summaryText: "新客开户并净入资 1 万港币，连续留存 5 个工作日，可领 HK$188 现金券",
+      items: [{ value: "HK$188", label: "加码现金券", condition: "新客开户并净入资 1 万港币，资金连续留存 5 个工作日即可领取。" }],
+      detailsHref: `${decemberArticle}#h-8`,
+    },
+  }],
+  BIT: [{
+    id: "bit-2026-12", updatedAt: "2026-12-03", startsOn: "2026-12-01", endsOn: "2027-01-03",
+    sourceLabel: "12 月 3 日整理的 BIT 官方规则（12 月 2 日版本）", sourceHref: "https://www.bit.com/zh/helpcenter/articles/18557248",
+    benefits: {
+      title: "12 月新人礼", highlightValue: "$50 起", period: "2026.12.01—2027.01.03",
+      summaryText: "净入金 $1,500／$3,000／$10,000，对应 $50／$100／$200 股票现金卡",
+      items: [
+        { value: "$50／100／200", label: "入金股票现金卡", condition: "首次入金后 14 天内净入金达 $1,500／3,000／10,000，再留存 30 天；取最高档不叠加，主动出金跌破门槛后不恢复。" },
+      ],
+      detailsHref: `${decemberArticle}#h-18`,
+    },
+  }],
+  BBAE: [{
+    id: "bbae-2026-12-channel", updatedAt: "2026-12-03", startsOn: "2026-12-03",
+    sourceLabel: "用户本期确认的 Wise 渠道口径", sourceHref: `${decemberArticle}#h-19`,
+    benefits: {
+      title: "渠道入金奖励", highlightValue: "$20",
+      summaryText: "绑定邀请码 stiibsmu3，入金等值 1 万港币，可领 20 美元",
+      items: [{ value: "", label: "", condition: "注册时填写邀请码 stiibsmu3，完成邀请绑定，入金等值 1 万港币，可领取 20 美元渠道奖励。" }],
+      detailsHref: `${decemberArticle}#h-19`,
+    },
+  }],
+  "Kraken 海妖": [{
+    id: "kraken-channel-2026-12", updatedAt: "2026-12-03", startsOn: "2026-12-03",
+    sourceLabel: "用户确认的 Wise 渠道说明", sourceHref: `${decemberArticle}#h-20`,
+    benefits: {
+      rebate: "20%", title: "Wise 渠道福利",
+      summaryText: "绑定邀请并完成身份审核，充值和交易各 100 USDC，可领 10 USDC",
+      items: [
+        { value: "10 USDC", label: "邀请奖励", condition: "填写 htsqfhfq 绑定邀请关系，完成身份审核、充值 100 USDC 及 100 USDC 交易。" },
+      ],
+      detailsHref: `${decemberArticle}#h-20`,
+    },
+  }],
+};
+
+export function channelBenefitDate(now: Date = new Date()): string {
+  return new Date(now.getTime() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
+}
+
+export function getChannelBenefits(name: string, now: Date = new Date()): RegistrationBenefits | undefined {
+  const today = channelBenefitDate(now);
+  const started = (channelBenefitPolicies[name] ?? []).filter(policy => policy.startsOn <= today);
+  const previous = started.sort((a, b) => b.startsOn.localeCompare(a.startsOn) || b.updatedAt.localeCompare(a.updatedAt))[0];
+  if (previous && (!previous.endsOn || previous.endsOn >= today)) return policyBenefits(name, previous);
+  const base = baseChannelBenefits(name);
+  if (!previous) return base;
+  return {
+    ...(base ?? exclusiveInvitationBenefits),
+    period: `上期报名已结束（${previous.endsOn}）`,
+    updatedAt: previous.updatedAt,
+    note: `上期活动报名已于 ${previous.endsOn} 结束。已参与者按原活动规则完成后续任务；新的限时奖励确认后再更新。${base?.note ? ` ${base.note}` : ""}`,
+    detailsHref: previous.benefits.detailsHref,
+    sourceLabel: previous.sourceLabel, sourceHref: previous.sourceHref,
+  };
+}
+
+export function resolveRegistrationBenefits(defaults: RegistrationBenefits | undefined, text?: string, coupon = false) {
+  return !text || text === defaults?.summaryText
+    ? defaults ?? (coupon ? undefined : exclusiveInvitationBenefits)
+    : undefined;
+}
+
+function baseChannelBenefits(name: string): RegistrationBenefits | undefined {
+  return (monthlyExchangeChannels as readonly string[]).includes(name) ? exchangeBenefits : articleRegistrationBenefits[name];
+}
+
+function policyBenefits(name: string, policy: ChannelBenefitPolicy): RegistrationBenefits {
+  const base = (monthlyExchangeChannels as readonly string[]).includes(name) ? exchangeBenefits : undefined;
+  return {
+    ...base, ...policy.benefits,
+    items: [...(base?.items ?? []), ...policy.benefits.items],
+    summaryText: base && policy.benefits.summaryText ? `${base.summaryText}；${policy.benefits.summaryText}` : policy.benefits.summaryText,
+    updatedAt: policy.updatedAt, sourceLabel: policy.sourceLabel, sourceHref: policy.sourceHref,
+  };
+}
+
+// An explicitly selected policy stays on that version in monthly archives.
+export function getRegistrationBenefitSnapshot(name: string, id: string, now: Date = new Date()): RegistrationBenefits | undefined {
+  const policy = channelBenefitPolicies[name]?.find(item => item.id === id);
+  if (!policy) return undefined;
+  const benefits = policyBenefits(name, policy);
+  return policy.endsOn && policy.endsOn < channelBenefitDate(now)
+    ? { ...benefits, period: `${benefits.period ?? ""} · 报名已结束`, note: `历史活动记录，已参与者按原期规则完成后续任务。${benefits.note ?? ""}` }
+    : benefits;
+}

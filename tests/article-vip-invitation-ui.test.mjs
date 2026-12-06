@@ -29,7 +29,7 @@ for (const [name, invitation] of [
     const html = renderToStaticMarkup(createElement(ArticleVipInvitation, { invitation }));
     assert.match(html, /Wise VIP/);
     assert.equal((html.match(/<a\b/g) ?? []).length, 2);
-    assert.match(html, /href="\/account\/vip\?apply=1/);
+    assert.match(html, /href="\/vip\/apply/);
     assert.match(html, /href="\/vip"/);
     assert.match(html, /target="_blank"/);
     assert.match(html, /rel="noopener noreferrer"/);
@@ -42,6 +42,6 @@ for (const [name, invitation] of [
 
 test('Bitget application selects the actual exchange; unknown products never become arbitrary parameters', () => {
   const { getArticleVipApplyHref } = require('../lib/article-vip-invitation.ts');
-  assert.equal(getArticleVipApplyHref({platform: 'Bitget', kind: 'exchange'}), '/account/vip?apply=1&partner=bitget');
-  assert.equal(getArticleVipApplyHref({platform: 'constructor', kind: 'broker'}), '/account/vip?apply=1');
+  assert.equal(getArticleVipApplyHref({platform: 'Bitget', kind: 'exchange'}), '/vip/apply?partner=bitget');
+  assert.equal(getArticleVipApplyHref({platform: 'constructor', kind: 'broker'}), '/vip/apply');
 });

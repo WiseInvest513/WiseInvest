@@ -14,7 +14,7 @@ const surfaces = [
   'app/perk/[section]/register-reward-button.tsx',
   'lib/perks-data.ts',
   'lib/identity/dev-preview-data.ts',
-  'app/account/vip/binding-form.tsx',
+  'app/vip/apply/page.tsx',
   'app/admin/vip/page.tsx',
 ];
 

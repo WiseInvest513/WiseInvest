@@ -1,0 +1,26 @@
+{
+  "id": "micron-review-cash",
+  "kind": "official-data",
+  "sources": [
+    "https://investors.micron.com/news/press-release/2025/Micron-Technology-Inc--Reports-Results-for-the-Second-Quarter-of-Fiscal-2025-03-20-2025/",
+    "https://investors.micron.com/news/press-release/2025/Micron-Technology-Inc--Reports-Results-for-the-Third-Quarter-of-Fiscal-2025-06-25-2025/default.aspx",
+    "https://investors.micron.com/news/press-release/2025/Micron-Technology-Inc--Reports-Results-for-the-Fourth-Quarter-and-Full-Year-of-Fiscal-2025-09-23-2025/default.aspx"
+  ],
+  "data": {
+    "margins": [
+      36.8,
+      37.7,
+      44.7
+    ],
+    "Q3_cash": [
+      4.61,
+      2.66,
+      1.95
+    ],
+    "Q4_cash": [
+      5.73,
+      4.93,
+      0.803
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "microsoft-profit-bridge",
+  "kind": "official-data",
+  "sources": [
+    "https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q1/income-statements"
+  ],
+  "data": {
+    "labels": [
+      "营业收入",
+      "收入成本",
+      "毛利润",
+      "营业费用",
+      "营业利润",
+      "非经营净费用",
+      "所得税",
+      "净利润"
+    ],
+    "values": [
+      77.673,
+      -24.043,
+      53.63,
+      -15.669,
+      37.961,
+      -3.66,
+      -6.554,
+      27.747
+    ],
+    "totalIndices": [
+      0,
+      2,
+      4,
+      7
+    ]
+  }
+}

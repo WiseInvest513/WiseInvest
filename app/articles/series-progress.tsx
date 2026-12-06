@@ -5,7 +5,6 @@ import {
   clearSeriesProgress,
   getSeriesProgressSnapshot,
   isSeriesProgressDisabled,
-  markSeriesArticleRead,
   readSeriesProgressIds,
   setSeriesProgressDisabled,
   type SeriesProgressSnapshot,
@@ -13,6 +12,8 @@ import {
 import type { ArticleSeries } from "@/lib/article-library";
 import type { SeriesReadingState } from "@/lib/article-series";
 import styles from "./series-reader.module.css";
+import { fetchAccountReadingProgress } from "@/lib/article-reading-progress-client";
+import type { ReadingRecord } from "@/lib/account-reading";
 
 export function getReadableSeriesArticleIds(
   series: Pick<ArticleSeries, "existingArticleId">,
@@ -64,30 +65,36 @@ export function useSeriesProgress(options: {
   unit?: "课" | "篇";
   markCurrent?: boolean;
 }) {
-  const { readableArticleIds, currentArticleId, unit = "课", markCurrent = true } = options;
+  const { readableArticleIds, currentArticleId, unit = "课" } = options;
   const [readIds, setReadIds] = useState<Set<string>>(() => new Set());
   const [disabled, setDisabled] = useState(false);
   const [ready, setReady] = useState(false);
+  const [account, setAccount] = useState(false);
 
   useEffect(() => {
-    const storage = browserStorage();
-    const off = isSeriesProgressDisabled(storage);
-    setDisabled(off);
-    setReadIds(off ? new Set() : readSeriesProgressIds(storage));
-    setReady(true);
+    let active = true;
+    const refresh = () => {
+      fetchAccountReadingProgress().then(records => {
+        if (!active) return;
+        setAccount(records !== null);
+        setDisabled(records === null && isSeriesProgressDisabled(browserStorage()));
+        setReadIds(records ? new Set(records.filter(r => r.completedAt).map(r => r.articleId)) : readSeriesProgressIds(browserStorage()));
+        setReady(true);
+      }).catch(() => { if (active) { setReadIds(new Set()); setReady(true); } });
+    };
+    const changed = (event: Event) => {
+      const record = (event as CustomEvent<ReadingRecord | undefined>).detail;
+      if (record) {
+        setAccount(true); setDisabled(false);
+        setReadIds(current => { const next = new Set(current); if (record.completedAt) next.add(record.articleId); else next.delete(record.articleId); return next; });
+      } else refresh();
+    };
+    refresh();
+    window.addEventListener("focus", refresh);
+    window.addEventListener("storage", refresh);
+    window.addEventListener("wise-reading-progress-changed", changed);
+    return () => { active = false; window.removeEventListener("focus", refresh); window.removeEventListener("storage", refresh); window.removeEventListener("wise-reading-progress-changed", changed); };
   }, []);
-
-  useEffect(() => {
-    if (!ready || disabled || !markCurrent || !currentArticleId) return;
-    if (!readableArticleIds.includes(currentArticleId)) return;
-    const next = markSeriesArticleRead(currentArticleId, browserStorage());
-    setReadIds(current => {
-      if (current.has(currentArticleId) && current.size === next.size) return current;
-      const merged = new Set(next);
-      if (current.size === merged.size && [...current].every(id => merged.has(id))) return current;
-      return merged;
-    });
-  }, [ready, disabled, markCurrent, currentArticleId, readableArticleIds]);
 
   const snapshot = useMemo(
     () => getSeriesProgressSnapshot(readableArticleIds, readIds, currentArticleId, unit),
@@ -97,6 +104,7 @@ export function useSeriesProgress(options: {
   const clear = useCallback(() => {
     clearSeriesProgress(browserStorage());
     setReadIds(new Set());
+    window.dispatchEvent(new CustomEvent("wise-reading-progress-changed"));
   }, []);
 
   const toggleDisabled = useCallback(() => {
@@ -110,11 +118,12 @@ export function useSeriesProgress(options: {
     } else {
       setReadIds(readSeriesProgressIds(storage));
     }
+    window.dispatchEvent(new CustomEvent("wise-reading-progress-changed"));
   }, [disabled]);
 
   const isRead = useCallback((articleId?: string) => Boolean(articleId && readIds.has(articleId)), [readIds]);
 
-  return { snapshot, ready, disabled, isRead, clear, toggleDisabled };
+  return { snapshot, ready, disabled, isRead, clear: account ? undefined : clear, toggleDisabled: account ? undefined : toggleDisabled };
 }
 
 export function SeriesProgressPanel({

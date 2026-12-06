@@ -10,6 +10,46 @@ export const articleCoverOmissions: Record<string, string> = {
 };
 
 export const articleCovers: Record<string, { src: string; alt: string; topics: string[] }> = {
+  "us-earnings-reading": {
+    src: "/images/articles/covers/us-earnings-reading.webp",
+    alt: "一份美股财报怎么读？从营收、利润到现金流与公司指引",
+    topics: ["财报","三张报表","公司指引"],
+  },
+  "earnings-expectations-guide": {
+    src: "/images/articles/covers/earnings-expectations-guide.webp",
+    alt: "财报“超预期”是什么意思？实际业绩、市场预期与公司指引怎么比较",
+    topics: ["实际业绩","市场预期","公司指引"],
+  },
+  "nasdaq-fund-company-earnings": {
+    src: "/images/articles/covers/nasdaq-fund-company-earnings.webp",
+    alt: "买的是纳指基金，为什么还要看英伟达、微软的财报？",
+    topics: ["指数权重","基金持仓","人民币净值"],
+  },
+  "quarterly-company-checklist": {
+    src: "/images/articles/covers/quarterly-company-checklist.webp",
+    alt: "看完财报之后做什么？建立自己的季度跟踪清单",
+    topics: ["季度跟踪","核验条件"],
+  },
+  "micron-business-earnings": {
+    src: "/images/articles/covers/micron-business-earnings.webp",
+    alt: "美光靠什么赚钱？从 DRAM、NAND 到 HBM，怎样读懂它的财报",
+    topics: ["存储","DRAM","NAND","HBM"],
+  },
+  "broadcom-business-earnings": {
+    src: "/images/articles/covers/broadcom-business-earnings.webp",
+    alt: "博通靠什么赚钱？定制芯片、网络与软件业务怎么拆开看",
+    topics: ["定制芯片","ASIC","网络","基础设施软件"],
+  },
+  "nvidia-business-earnings": {
+    src: "/images/articles/covers/nvidia-business-earnings.webp",
+    alt: "英伟达财报怎么看？从计算、网络到毛利率与现金回款",
+    topics: ["GPU","计算","网络","AI 基础设施"],
+  },
+  "microsoft-ai-earnings": {
+    src: "/images/articles/covers/microsoft-ai-earnings.webp",
+    alt: "微软的 AI 投入怎样变成收入？Azure、软件订阅与资本开支怎么读",
+    topics: ["云与平台","Azure","资本开支"],
+  },
   "december-2026-account-rewards": {
     src: "/images/articles/covers/december-2026-account-rewards.webp",
     alt: "12月开户福利：致富、复星、腾达、BIT、BBAE与Kraken的入金奖励怎么拿",

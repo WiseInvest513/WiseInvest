@@ -1,0 +1,18 @@
+{
+  "id": "nvidia-compute-network",
+  "kind": "official-data",
+  "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/nvda-20251026.htm"
+  ],
+  "data": {
+    "FY2025Q3": [
+      27.644,
+      3.127
+    ],
+    "FY2026Q3": [
+      43.028,
+      8.187
+    ],
+    "unit": "USD billions"
+  }
+}

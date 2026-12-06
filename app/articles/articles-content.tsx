@@ -16,6 +16,7 @@ import { extractToc, renderMarkdown, genUid } from "@/lib/article-renderer";
 import { ArticleExportButton } from "@/components/article-export-button";
 import { ArticleShareButton } from "@/components/article-share-button";
 import { ArticleReadingRegistration } from "@/components/article-reading-registration";
+import { ArticleCompletion } from "@/components/article-completion";
 import { createMeteredArticlePreview } from "@/lib/article-preview";
 import { ArticleReadingModeButton } from "@/components/article-reading-mode-button";
 import { ArticleMoreActions } from "@/components/article-more-actions";
@@ -429,8 +430,8 @@ export function ArticlesContent({
     : null, [selectedArticle, allArticles, initialSeriesId, initialMapRouteId]);
   const relatedArticles = readingRecommendations.articles;
   const vipInvitation = effectiveLockedContent ? null : getArticleVipInvitation(selectedArticle);
-  const vipReferences = useMemo(() => effectiveLockedContent || vipInvitation
-    ? [] : getArticleVipReferences(selectedContent ?? "", allArticles),
+  const vipReferences = useMemo(() => effectiveLockedContent
+    ? [] : getArticleVipReferences(selectedContent ?? "", allArticles).filter(reference => reference.invitation.platform !== vipInvitation?.platform),
   [effectiveLockedContent, vipInvitation, selectedContent, allArticles]);
   // One end-of-article story: next-step owns "what to read next"; related grid only when that block is absent.
   const showNextStep = Boolean(readingNextStep && !vipInvitation);
@@ -740,6 +741,8 @@ export function ArticlesContent({
                   <div data-reading-fade className={cn("pointer-events-none absolute inset-x-0 bottom-0 h-44", readingStyles.fade)} />
                 )}
               </div>
+
+              {!effectiveLockedContent && <ArticleCompletion key={selectedArticle.id} articleId={selectedArticle.id} />}
 
               {effectiveLockedContent && (
                 <section data-reading-lock className="mt-8 overflow-hidden rounded-3xl border border-amber-200 bg-gradient-to-br from-amber-50 via-white to-white p-5 shadow-sm dark:border-amber-900/60 dark:from-amber-950/30 dark:via-slate-900 dark:to-slate-950 md:p-6">

@@ -1,0 +1,8 @@
+{
+  "id": "fund-business-chain",
+  "kind": "mechanism-diagram",
+  "sources": [],
+  "data": {
+    "type": "conditional_business_and_holdings_relationship"
+  }
+}

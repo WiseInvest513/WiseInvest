@@ -1,3 +1,5 @@
+import { legacyChannelProduct } from "@/lib/channel-products";
+
 // ========== Perks Data ==========
 
 export interface Perk {
@@ -23,50 +25,32 @@ export interface Perk {
 
 export const perks: Perk[] = [
   // 加密货币
-  {
+  legacyChannelProduct("binance", {
     id: "binance",
     platform: "Binance",
     category: "Crypto",
     description: "全球领先的加密货币交易所",
-    benefit: "永久 20% 交易手续费返佣",
-    highlightValue: "20%",
     badge: "编辑推荐",
     featured: true,
     claimedCount: 3240,
-    code: "WISEBNB1",
-    link: "https://www.bsmkweb.cc/register?ref=WISEBNB1",
-    iconUrl: "https://www.binance.com",
-    tutorialLink: "/articles/crypto/GaM38JYk",
     color: "#F3BA2F",
-  },
-  {
+  }),
+  legacyChannelProduct("okx", {
     id: "okx",
     platform: "OKX",
     category: "Crypto",
     description: "全球知名数字资产交易平台",
-    benefit: "永久 20% 交易手续费返佣",
-    highlightValue: "20%",
     claimedCount: 1890,
-    code: "WISE6666",
-    link: "https://www.vmutkhamuut.com/join/WISE6666",
-    iconUrl: "https://www.okx.com",
-    tutorialLink: "/articles/crypto/mAPQm7WZ",
     color: "#000000",
-  },
-  {
+  }),
+  legacyChannelProduct("bitget", {
     id: "bitget",
     platform: "Bitget",
     category: "Crypto",
     description: "全球领先的加密货币衍生品交易平台",
-    benefit: "手续费减免 & 新用户注册专享福利",
-    highlightValue: "20%",
     claimedCount: 1120,
-    code: "wise5130",
-    link: "https://partner.bitget.cafe/bg/8ax9wf4r",
-    iconUrl: "https://www.bitget.com",
-    tutorialLink: "/articles/crypto/k3RVVcw4",
     color: "#03C87C",
-  },
+  }),
   {
     id: "bybit",
     platform: "Bybit",
@@ -81,21 +65,15 @@ export const perks: Perk[] = [
     tutorialLink: "/articles/crypto/e6utod7B",
     color: "#F8A33C",
   },
-  {
+  legacyChannelProduct("gate", {
     id: "gate",
     platform: "Gate",
     category: "Crypto",
     description: "老牌加密货币交易所，覆盖现货、合约、理财、Web3、Gate Card 和美股交易入口",
-    benefit: "交易返现 & 入金 1000U 并完成 10000U 合约交易后申请 VIP",
-    highlightValue: "20%",
     badge: "新上线",
     claimedCount: 560,
-    code: "WISEGGGG",
-    link: "https://www.wise-invest.org/articles/vcard/GUhygjYV",
-    iconUrl: "https://www.gate.com",
-    tutorialLink: "https://www.wise-invest.org/articles/vcard/GUhygjYV",
     color: "#2354E6",
-  },
+  }),
   // 银行服务
   {
     id: "wise",
@@ -199,36 +177,24 @@ export const perks: Perk[] = [
     tutorialLink: "/articles/broker/oWZtTL7V",
     color: "#FF6B35",
   },
-  {
+  legacyChannelProduct("fosun", {
     id: "futu",
     platform: "复星证券",
     category: "Stocks",
     description: "一站式港美股交易平台",
-    benefit: "开户即享交易优惠",
-    highlightValue: "开户礼",
     badge: "编辑推荐",
     featured: true,
     claimedCount: 520,
-    code: "AGVPK3",
-    link: "https://h5.fotechwealth.com/pages/startAccount.html?channel=030005&aeCode=B2&invitationCode=AGVPK3&langType=zhCn",
-    iconUrl: "https://www.futuhk.com",
-    tutorialLink: "/articles/broker/sQSbLRe8",
     color: "#1A1A1A",
-  },
-  {
+  }),
+  legacyChannelProduct("chief", {
     id: "chief-securities",
     platform: "致富证券",
     category: "Stocks",
     description: "香港本地老牌券商，支持港美股账户开设",
-    benefit: "使用邀请码开户，享专属开户流程与活动支持",
-    highlightValue: "专属",
     claimedCount: 180,
-    code: "HN7787",
-    link: "https://service.chiefgroup.com.hk/account-open/login?PromoCode=HN7787",
-    iconUrl: "https://www.chiefgroup.com.hk/",
-    tutorialLink: "/articles/broker/GaobLP0X",
     color: "#2563EB",
-  },
+  }),
   {
     id: "charles-schwab",
     platform: "嘉信理财",
@@ -349,19 +315,13 @@ export const perks: Perk[] = [
     color: "#2354E6",
   },
   // A 股券商
-  {
+  legacyChannelProduct("galaxy", {
     id: "china-galaxy",
     platform: "银河证券",
     category: "AStocks",
     description: "A股大型券商，ETF永久免五，多品种低佣",
-    benefit: "入金1.5万放2个月，ETF永久免五",
-    highlightValue: "永久免五",
     badge: "编辑推荐",
     claimedCount: 0,
-    code: null,
-    link: "https://www.chinastock.com.cn/",
-    iconUrl: "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9c/33/30/9c3330e7-b543-f9e6-65c3-bceeeac2d132/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/512x512bb.jpg",
-    tutorialLink: "/articles/domestic/o0RA5e1p",
     color: "#C8102E",
     contactWeChat: true,
     details: [
@@ -383,7 +343,7 @@ export const perks: Perk[] = [
       "新客理财：6%，5万28天",
       "Level2+智能交易VIP：新客3个月",
     ],
-  },
+  }),
   {
     id: "huatai-securities",
     platform: "华泰证券",

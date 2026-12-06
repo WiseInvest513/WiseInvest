@@ -1,0 +1,35 @@
+{
+  "id": "micron-guidance-review",
+  "kind": "official-data",
+  "sources": [
+    "https://investors.micron.com/news/press-release/2025/Micron-Technology-Inc--Reports-Results-for-the-Third-Quarter-of-Fiscal-2025-06-25-2025/default.aspx",
+    "https://investors.micron.com/news/press-release/2025/Micron-Technology-Inc--Reports-Results-for-the-Fourth-Quarter-and-Full-Year-of-Fiscal-2025-09-23-2025/default.aspx"
+  ],
+  "data": {
+    "metrics": [
+      [
+        "营业收入 · 十亿美元",
+        10.4,
+        10.7,
+        11.0,
+        11.315
+      ],
+      [
+        "GAAP 毛利率 · %",
+        40,
+        41,
+        42,
+        44.7
+      ],
+      [
+        "GAAP EPS · 美元",
+        2.14,
+        2.29,
+        2.44,
+        2.83
+      ]
+    ],
+    "guidance_date": "2025-06-25",
+    "actual_date": "2025-09-23"
+  }
+}

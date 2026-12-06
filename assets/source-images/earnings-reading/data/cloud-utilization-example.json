@@ -1,0 +1,23 @@
+{
+  "id": "cloud-utilization-example",
+  "kind": "hypothetical",
+  "sources": [],
+  "data": {
+    "hypothetical": true,
+    "capex": 100,
+    "life_years": 5,
+    "A": {
+      "revenue": 50,
+      "cash_cost": 25,
+      "profit": 5,
+      "cash_after_capex": -75
+    },
+    "B": {
+      "revenue": 30,
+      "cash_cost": 15,
+      "profit": -5,
+      "cash_after_capex": -85
+    },
+    "unit": "CNY 100 million"
+  }
+}

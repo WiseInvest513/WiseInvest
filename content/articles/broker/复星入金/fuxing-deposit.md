@@ -51,7 +51,7 @@ ok，话不多说，我们就即可开始本期的内容吧！
 
 还没有复星账户的朋友，可以先通过下方邀请入口开户；已有账户则继续看后面的入金步骤。
 
-> [注册 复星证券 账户](https://h5.fotechwealth.com/pages/startAccount.html?channel=030005&aeCode=B2&invitationCode=AGVPK3&langType=zhCn) · 邀请码：**AGVPK3** · 福利：入金等值 10,000 港币，解锁免佣
+> [注册 复星证券 账户](https://h5.fotechwealth.com/pages/startAccount.html?channel=030005&aeCode=B2&invitationCode=AGVPK3&langType=zhCn) · 邀请码：**AGVPK3** · 福利：同步最新政策
 
 ### 1、众安入金
 

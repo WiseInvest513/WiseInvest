@@ -20,13 +20,14 @@ export const brokerageChannels = [
   { name: "腾达证券", href: "/articles/broker/4k1kTctf", cta: "查看教程" },
   { name: "致富证券", href: "/articles/broker/GaobLP0X", cta: "查看教程" },
   { name: "复星证券", href: "/articles/broker/sQSbLRe8", cta: "查看教程" },
+  { name: "BIT 证券", href: "/articles/broker/YgNQGO57", cta: "查看教程" },
   { name: "BBAE 证券", href: `/articles/broker/${genUid("BBAE")}`, cta: "查看教程" },
 ];
-export const exchangeOrder = ["binance", "bitget", "bybit", "gate", "okx"];
+export const exchangeOrder = ["binance", "bitget", "bybit", "gate", "okx", "kraken"];
 export const joinSteps = [
   ["注册 Wise ID", "创建你的 Wise 账户，统一管理会员身份。"],
   ["使用 Wise 渠道", "选择自己需要的券商或交易所，确认合作与邀请关系。"],
-  ["完成账户条件", "券商开户、入金并激活；交易所入金 1000U 并完成 10000U 合约交易。"],
+  ["完成账户条件", "券商开户、入金并激活。海妖完成渠道邀请任务，其他交易所入金 1000U 并完成 10000U 合约交易。"],
   ["提交核验资料", "填写真实 UID / 账户 ID，以及注册时间；券商需注明名称。"],
   ["审核通过，加入 VIP", "人工核验通过后升级身份，在账户中心查看权益与进群方式。"],
 ];

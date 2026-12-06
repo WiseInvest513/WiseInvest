@@ -173,15 +173,13 @@ export function Navbar() {
 
           {/* Mobile: spacer + hamburger */}
           <div className="flex-1 xl:hidden" />
-          <a
-            href="https://vip.wise-invest.org/join"
+          <Link
+            href="/vip/apply"
             aria-label="加入 VIP"
-            target="_blank"
-            rel="noopener noreferrer"
             className="mr-1 inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-amber-50 px-2 text-xs font-semibold text-amber-700 transition-colors hover:bg-amber-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 dark:bg-amber-900/20 dark:text-amber-300 sm:px-3 xl:mr-2"
           >
             <Crown className="h-4 w-4" aria-hidden="true" /><span className="hidden sm:inline">加入 VIP</span>
-          </a>
+          </Link>
           <button
             className="xl:hidden p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors mr-1"
             onClick={() => setMobileMenuOpen(v => !v)}

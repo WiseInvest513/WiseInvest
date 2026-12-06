@@ -19,14 +19,14 @@ import {
   Sparkles,
   XCircle,
 } from "lucide-react";
-import { additionalBindingPartners, OTHER_BINDING_SLUG } from "@/lib/vip/binding-platforms";
-import { BindingForm } from "@/app/account/vip/binding-form";
+import { OTHER_BINDING_SLUG } from "@/lib/vip/binding-platforms";
+import { redirect } from "next/navigation";
+import { vipApplyPath } from "@/lib/article-vip-invitation";
 import { VipPagePrompts } from "@/app/account/vip/vip-page-prompts";
 import { CommunityDialogButton } from "@/components/community-dialog-button";
 import { CopyTextButton } from "@/components/copy-text-button";
 import { Button } from "@/components/ui/button";
 import { requireWiseUser } from "@/lib/identity/current-user";
-import { perks } from "@/lib/perks-data";
 import {
   getEntitlementBenefitDisplays,
   getEntitlementDisplay,
@@ -117,39 +117,6 @@ const memberVipBenefitPreview = [
   },
 ];
 
-type EnabledPartner = {
-  slug: string;
-  name: string;
-  type: keyof typeof partnerTypeLabels;
-  referralCode: string | null;
-  identifierLabel: string;
-  identifierPlaceholder: string;
-  vipPlusEligible: boolean;
-  vipPlusVolumeThreshold: { toString(): string } | string | null;
-  qualificationRules: {
-    metricType: string;
-    threshold: string | null;
-    period: string;
-    supportedTradingTypes: string;
-    description: string;
-  } | null;
-};
-
-function partnerFormProps(partners: EnabledPartner[]) {
-  return partners.map((partner) => ({
-    slug: partner.slug,
-    name: partner.name,
-    type: partner.type,
-    referralCode: partner.referralCode,
-    identifierLabel: partner.identifierLabel,
-    identifierPlaceholder: partner.identifierPlaceholder,
-    tutorialHref: partner.type === "EXCHANGE"
-      ? perks.find((perk) => perk.category === "Crypto" && perk.id === partner.slug)
-          ?.tutorialLink?.replace(/^https:\/\/www\.wise-invest\.org(?=\/)/, "") ?? additionalBindingPartners.find((item) => item.slug === partner.slug)?.tutorialHref ?? null
-      : additionalBindingPartners.find((item) => item.slug === partner.slug)?.tutorialHref ?? null,
-  }));
-}
-
 function getStatusTone(status: string) {
   if (status === "VERIFIED") return "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-300";
   if (status === "PENDING" || status === "NEEDS_REVIEW") return "bg-amber-50 text-amber-800 dark:bg-amber-950/30 dark:text-amber-200";
@@ -159,15 +126,12 @@ function getStatusTone(status: string) {
 
 export default async function AccountVipPage({ searchParams }: { searchParams: Promise<{ apply?: string; partner?: string }> }) {
   const params = await searchParams;
-  const applicationProps = {
-    initialOpen: params.apply === "1",
-    initialPartnerSlug: typeof params.partner === "string" ? params.partner : "",
-  };
+  if (params.apply === "1") redirect(vipApplyPath(typeof params.partner === "string" ? params.partner : undefined));
   const [user, partners] = await Promise.all([requireWiseUser(), getEnabledVipPartners()]);
   const enabledPartners = partners.map((partner) => ({
     ...partner,
     ...getPartnerDisplayConfig(partner),
-  })) as EnabledPartner[];
+  }));
   const currentTier = user.membershipTier as PublicMembershipTier;
   const currentTierIndex = getTierIndex(currentTier);
   const nextTier = getNextTier(currentTier);
@@ -237,7 +201,7 @@ export default async function AccountVipPage({ searchParams }: { searchParams: P
                     VIP 内容中心
                   </Link>
                 </Button>
-                <BindingForm partners={partnerFormProps(verificationPartners)} {...applicationProps} />
+                <Button asChild><Link href="/vip/apply">提交合作账户核验</Link></Button>
               </div>
             )}
             {currentTier === "MEMBER" && (
@@ -266,7 +230,7 @@ export default async function AccountVipPage({ searchParams }: { searchParams: P
                     ))}
                   </div>
                   <div className="mt-3">
-                    <BindingForm partners={partnerFormProps(verificationPartners)} {...applicationProps} />
+                    <Button asChild><Link href="/vip/apply">提交合作账户核验</Link></Button>
                   </div>
                 </div>
               </div>
@@ -310,11 +274,7 @@ export default async function AccountVipPage({ searchParams }: { searchParams: P
                 </p>
               </div>
               </div>
-              <BindingForm
-                partners={partnerFormProps(verificationPartners)}
-                triggerLabel="重新提交资料"
-                triggerClassName="w-full shrink-0 md:w-auto"
-              />
+              <Button asChild className="w-full shrink-0 md:w-auto"><Link href={vipApplyPath(latestNeedsReviewAccount.partner.slug)}>重新提交资料</Link></Button>
             </div>
           </section>
         ) : latestRejectedAccount ? (
@@ -329,11 +289,7 @@ export default async function AccountVipPage({ searchParams }: { searchParams: P
                 </p>
               </div>
               </div>
-              <BindingForm
-                partners={partnerFormProps(verificationPartners)}
-                triggerLabel="重新提交资料"
-                triggerClassName="w-full shrink-0 md:w-auto"
-              />
+              <Button asChild className="w-full shrink-0 md:w-auto"><Link href={vipApplyPath(latestRejectedAccount.partner.slug)}>重新提交资料</Link></Button>
             </div>
           </section>
         ) : null}
@@ -658,11 +614,7 @@ export default async function AccountVipPage({ searchParams }: { searchParams: P
                         {getPartnerAccountStatusLabel(account.status)}
                       </span>
                       {(account.status === "REJECTED" || account.status === "NEEDS_REVIEW") && (
-                        <BindingForm
-                          partners={partnerFormProps(verificationPartners)}
-                          triggerLabel="重新提交"
-                          triggerClassName="h-10 px-4 text-xs"
-                        />
+                        <Button asChild className="h-10 px-4 text-xs"><Link href={vipApplyPath(account.partner.slug)}>重新提交</Link></Button>
                       )}
                     </div>
                   </div>

@@ -1,0 +1,20 @@
+{
+  "id": "expectations-four-comparisons",
+  "kind": "hypothetical",
+  "sources": [],
+  "data": {
+    "hypothetical": true,
+    "current_actual": 105,
+    "current_consensus": 100,
+    "old_guidance": [
+      98,
+      102
+    ],
+    "next_consensus": 112,
+    "next_guidance": [
+      108,
+      114
+    ],
+    "unit": "USD 100 million"
+  }
+}

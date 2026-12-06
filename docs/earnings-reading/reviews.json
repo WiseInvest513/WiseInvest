@@ -1,0 +1,254 @@
+[
+  {
+    "id": "us-earnings-reading",
+    "revision": "depth-and-visuals-2026-12-06",
+    "planPath": ".article-drafts/earnings-depth-revision/plan.json",
+    "planSha256": "8ddf561e0bfe3136c062a24ba82b419282b00ddc494690ca17f08e571616879d",
+    "articleSha256": "96a089a8a129844c6873e798667d38eda650d59032e9e58785771f47ba8d5ca0",
+    "coverSha256": "936cbf679f5f0f2f7dbcc9074ddab385372393f24b8c51e3cf1a7d331ba08f33",
+    "bodyImages": [
+      {
+        "src": "/images/articles/earnings-reading/microsoft-profit-bridge.webp",
+        "sha256": "f0eb214e4be22a8482501ec7b877f23c9be51e927867cf66eaa94db48115b44a"
+      },
+      {
+        "src": "/images/articles/earnings-reading/statements-relationship.webp",
+        "sha256": "741428ad050189e822a307e570c41164f796c4ecd7d44304dcd610f479dafd59"
+      },
+      {
+        "src": "/images/articles/earnings-reading/microsoft-operating-cash-bridge.webp",
+        "sha256": "5849c4a9941bdb8f807341d2b64623a0ccae8181fc2e198330ca6d93e94b67ca"
+      },
+      {
+        "src": "/images/articles/earnings-reading/microsoft-total-cash-bridge.webp",
+        "sha256": "410da909955d8d294d8202ebe34aa9ae5064f9c46aa6f4c0a26fc8f43e0cab5a"
+      }
+    ],
+    "checks": {
+      "guide": "逐步复算营业利润、EPS、经营现金和现金余额；虚构服务交易连接三表，导读对应八节内容。",
+      "facts": "核对微软 FY2026 Q1 公告、利润表、资产负债表、现金流及电话会；77.673−24.043=53.630，53.630−15.669=37.961，税后27.747；现金桥45.057、总现金28.849均复算。服务交易100/70/40/30/3明确假设。",
+      "visuals": "四图：三表关系保留，新增利润桥、经营现金桥及现金余额桥。已看成图与实际桌面；图注不采用本项目不支持的单星号斜体。 所有新图已实际查看，使用完整原始右上角签名，原文件未改。",
+      "referrals": "无开户邀请码或福利承诺；站内延伸阅读均独立共享引用卡，外部原始资料为普通文字链接。",
+      "access": "保留原ID、路由和基础公开访问配置，未修改共享访客计数；全新匿名会话检查全文标题与全部正文图片，未部署或声称已验证线上状态。"
+    }
+  },
+  {
+    "id": "earnings-expectations-guide",
+    "revision": "depth-and-visuals-2026-12-06",
+    "planPath": ".article-drafts/earnings-depth-revision/plan.json",
+    "planSha256": "8ddf561e0bfe3136c062a24ba82b419282b00ddc494690ca17f08e571616879d",
+    "articleSha256": "ec23a8b05b78ab609dd886a043684dcffa660effad93105a0d76d37df532c581",
+    "coverSha256": "b0ab5c94545c36878de8a61aefddea2186a206a7f6fe19727367e24994e05309",
+    "bodyImages": [
+      {
+        "src": "/images/articles/earnings-reading/expectations-timeline.webp",
+        "sha256": "98925283819239abba12d681dd534826e45e81c9b09d99b94a1a47880c5aafa1"
+      },
+      {
+        "src": "/images/articles/earnings-reading/expectations-four-comparisons.webp",
+        "sha256": "e5f518d1303f8367f668c124e8ccc9c97ef1a1d11baf47d4bfa71ac93b1b882c"
+      },
+      {
+        "src": "/images/articles/earnings-reading/micron-guidance-review.webp",
+        "sha256": "84fe09ddd03e5e698e2c7e074df9c5c1f952380f445126a90cfc37311765aa56"
+      },
+      {
+        "src": "/images/articles/earnings-reading/earnings-valuation-example.webp",
+        "sha256": "7174f8ec81c9eb5943a29cc3f35fa3180a1f0f82f95cbdd98fb9b08404fdf469"
+      }
+    ],
+    "checks": {
+      "guide": "四种预期比较、真实旧指引复核、利润敏感性、GAAP调整和价格情景各有实算；不以只有概念定义替代教程。",
+      "facts": "美光Q3公告旧指引10.7±0.3、41%±1pp、2.29±0.15，与Q4实际11.315/44.7/2.83逐项核对；微软3.72/4.13确认口径。A公司、3.80预测、估值与利润敏感性均标为虚构；未获取市场一致预期不宣称超华尔街预期。",
+      "visuals": "四图：原时间图，虚构四比较、真实指引区间、假设估值图。区间与中点区别清楚，三种实际指标分别设刻度。 所有新图已实际查看，使用完整原始右上角签名，原文件未改。",
+      "referrals": "无开户邀请码或福利承诺；站内延伸阅读均独立共享引用卡，外部原始资料为普通文字链接。",
+      "access": "保留原ID、路由和基础公开访问配置，未修改共享访客计数；全新匿名会话检查全文标题与全部正文图片，未部署或声称已验证线上状态。"
+    }
+  },
+  {
+    "id": "nasdaq-fund-company-earnings",
+    "revision": "depth-and-visuals-2026-12-06",
+    "planPath": ".article-drafts/earnings-depth-revision/plan.json",
+    "planSha256": "8ddf561e0bfe3136c062a24ba82b419282b00ddc494690ca17f08e571616879d",
+    "articleSha256": "9a93912077118f4d7d545e5efd895275aef1e85f6f7f34ca9f4ef0927aa66b65",
+    "coverSha256": "0c57af8df67a55999d411c6bf9a0a0600b8d18275d125064de553a3337c40d56",
+    "bodyImages": [
+      {
+        "src": "/images/articles/earnings-reading/fund-business-chain.webp",
+        "sha256": "f7d100c5f3d480b4e53d97d3c10b01593782cc489c9d615a48173afe45d7e836"
+      },
+      {
+        "src": "/images/articles/earnings-reading/fund-disclosed-holdings.webp",
+        "sha256": "602937daaf5b2e3a6ce590368cab1a6d210fde937b25588689227d39ea99ebbb"
+      },
+      {
+        "src": "/images/articles/earnings-reading/fund-fx-premium.webp",
+        "sha256": "231211b0dda954d6b413ed60f1abbe50fd4f7e44468082738cfa2aedc57956d3"
+      }
+    ],
+    "checks": {
+      "guide": "经营共同驱动、真实披露持仓、贡献、汇率与溢价按传导展开；读者能复算实际权重和条件情景。",
+      "facts": "159660原始2025Q3报告核对日期、NVDA9.55/MSFT8.11/AAPL7.96/GOOGL2.98/GOOG2.78/AVGO5.40；五公司36.78%。季度实际7.94对8.02与教学情景分开。FX与溢价计算4.76%及−2.8589%；不宣称实时仓位。",
+      "visuals": "三图：经营与基金关系、五公司披露权重、汇率溢价。Alphabet合并公司风险而保留两个证券事实，图上明确比例分母和报告期。 所有新图已实际查看，使用完整原始右上角签名，原文件未改。",
+      "referrals": "无开户邀请码或福利承诺；站内延伸阅读均独立共享引用卡，外部原始资料为普通文字链接。",
+      "access": "保留原ID、路由和基础公开访问配置，未修改共享访客计数；全新匿名会话检查全文标题与全部正文图片，未部署或声称已验证线上状态。"
+    }
+  },
+  {
+    "id": "quarterly-company-checklist",
+    "revision": "depth-and-visuals-2026-12-06",
+    "planPath": ".article-drafts/earnings-depth-revision/plan.json",
+    "planSha256": "8ddf561e0bfe3136c062a24ba82b419282b00ddc494690ca17f08e571616879d",
+    "articleSha256": "18642a6abd7d9e147620472a4e66ffe6f5d860e69c59fb49b914f47a412ba5cc",
+    "coverSha256": "8effa4a3e4d453f3f078131b01fcbe4ac013e21d41e782c58ee2a564c7082b0d",
+    "bodyImages": [
+      {
+        "src": "/images/articles/earnings-reading/micron-guidance-review.webp",
+        "sha256": "84fe09ddd03e5e698e2c7e074df9c5c1f952380f445126a90cfc37311765aa56"
+      },
+      {
+        "src": "/images/articles/earnings-reading/micron-review-cash.webp",
+        "sha256": "0a4ad6cb925219b055092e6d7b32ddaf50d4b6d298f378f1efa8072c3e4bfaa5"
+      },
+      {
+        "src": "/images/articles/earnings-reading/quarterly-update-path.webp",
+        "sha256": "86d355262c40fdaac8c7994ef43777354d51428964e19898c3a93f0347670c20"
+      }
+    ],
+    "checks": {
+      "guide": "以美光Q3记录到Q4复核完成一轮闭环，支持与未支持项分开；完整已填表可作为模板。",
+      "facts": "Q3公告事实9.301/37.7%/4.61/2.66/1.95；Q4实际11.315/44.7%/5.73/4.93/0.803。经营改善但资本开支后现金下降均准确。部门Q3/Q4 CMBU3.386→4.543及58→59、MCBU3.255→3.760及24→36来自Q4重列表，未把年度机制直接拆成季度贡献。",
+      "visuals": "三图：旧指引对实际、毛利与现金不同节奏、判断更新路径。复核图共享同一准确数据源，未把后见信息装成事前预测。 所有新图已实际查看，使用完整原始右上角签名，原文件未改。",
+      "referrals": "无开户邀请码或福利承诺；站内延伸阅读均独立共享引用卡，外部原始资料为普通文字链接。",
+      "access": "保留原ID、路由和基础公开访问配置，未修改共享访客计数；全新匿名会话检查全文标题与全部正文图片，未部署或声称已验证线上状态。"
+    }
+  },
+  {
+    "id": "micron-business-earnings",
+    "revision": "depth-and-visuals-2026-12-06",
+    "planPath": ".article-drafts/earnings-depth-revision/plan.json",
+    "planSha256": "8ddf561e0bfe3136c062a24ba82b419282b00ddc494690ca17f08e571616879d",
+    "articleSha256": "035a15320d855fbc6709d8f049a7d2f88e8a6d8af3f3d60df7a060739e85bace",
+    "coverSha256": "7d369a1ce3293d9b71918edab13b50be2e9693ce1f28cccd5ba34ddf057c3144",
+    "bodyImages": [
+      {
+        "src": "/images/articles/earnings-reading/memory-family.webp",
+        "sha256": "16c0e074d61735d959c14f4c0354772d5475045a9e54b07f96c731c776fc5357"
+      },
+      {
+        "src": "/images/articles/earnings-reading/hbm-manufacturing.webp",
+        "sha256": "68950698f737dd209e444559b7a8d70f66c1d6c3cd4ce0bb626db6ff3f7060b8"
+      },
+      {
+        "src": "/images/articles/earnings-reading/micron-quarter-trend.webp",
+        "sha256": "1bb2910b12486c407eb13fea555f7e80cd5f3d19e7bdb0d07d2282f2122fef6e"
+      },
+      {
+        "src": "/images/articles/earnings-reading/micron-cash-investment.webp",
+        "sha256": "be602a534f68165f2fce204e6fcc9101b62b34a932fab46928c53a259f0fdc47"
+      }
+    ],
+    "checks": {
+      "guide": "补足制造模式、周期亏损、HBM制造与产能、四季度量价、部门盈利、竞争和现金回报；原有产品家族图保留。",
+      "facts": "FY2023官方公告核对155.4亿收入及58.3亿亏损；FY25四季8.709/8.053/9.301/11.315与毛利38.4/36.8/37.7/44.7；Q4毛利润5.054/3.508复算44.1%。年报核对HBM定义/量产/产能资源/竞争者，Q4部门与年度现金按公司口径；CMBU毛利不当作HBM单项毛利。",
+      "visuals": "四图：家族、制造、四季趋势、年度现金投入。制造是概念示意非官方工厂或实际规格；两幅数据图刻度、期间与公司口径清晰。已看手机截图，原始签名完整。 所有新图已实际查看，使用完整原始右上角签名，原文件未改。",
+      "referrals": "无开户邀请码或福利承诺；站内延伸阅读均独立共享引用卡，外部原始资料为普通文字链接。",
+      "access": "保留原ID、路由和基础公开访问配置，未修改共享访客计数；全新匿名会话检查全文标题与全部正文图片，未部署或声称已验证线上状态。"
+    }
+  },
+  {
+    "id": "broadcom-business-earnings",
+    "revision": "depth-and-visuals-2026-12-06",
+    "planPath": ".article-drafts/earnings-depth-revision/plan.json",
+    "planSha256": "8ddf561e0bfe3136c062a24ba82b419282b00ddc494690ca17f08e571616879d",
+    "articleSha256": "9fa3b26fc3a3f7e757c4116f69daaa6c38e22e8e5e5bd4fe7468fd988f8ddc95",
+    "coverSha256": "518edf4af3322a94e889c02a0dbab3fffbc4c61bcf6cf1efee2e2e680ddc0896",
+    "bodyImages": [
+      {
+        "src": "/images/articles/earnings-reading/broadcom-business-map.webp",
+        "sha256": "78866612adbecd1316543793e1ecae7ebf60043c029872ab28417d8ae76abe47"
+      },
+      {
+        "src": "/images/articles/earnings-reading/broadcom-revenue-timing.webp",
+        "sha256": "44058f31755ccdeba1a3d8b33640953713a113ee16452313fcf9e7152114577b"
+      },
+      {
+        "src": "/images/articles/earnings-reading/broadcom-segment-growth.webp",
+        "sha256": "1c484f4b8102f2cd01e28e740acd9fb071e492278e56759a380999366a9bbe7c"
+      }
+    ],
+    "checks": {
+      "guide": "客户自研与工程分工、定制规模门槛、网络、VMware、收入政策和股东成本形成连贯介绍。",
+      "facts": "FY25公告核对两分部年度及Q4值、现金275.37−6.23=269.14亿；年报核对VMware收购日、NRE按期履约、授权取消条款、78/46.01亿前期授权重列。技术与竞争用Broadcom/Marvell原始页面；明确更新页面不代表FY25已交付。开发成本是虚构，不猜客户项目金额。",
+      "visuals": "三图：生成业务地图、分部增长、收入确认政策。芯片与设备应用位置分开，软件不画成半导体后续步骤，标题说明与图片语义一致。桌面与手机无横向溢出。 所有新图已实际查看，使用完整原始右上角签名，原文件未改。",
+      "referrals": "无开户邀请码或福利承诺；站内延伸阅读均独立共享引用卡，外部原始资料为普通文字链接。",
+      "access": "保留原ID、路由和基础公开访问配置，未修改共享访客计数；全新匿名会话检查全文标题与全部正文图片，未部署或声称已验证线上状态。"
+    }
+  },
+  {
+    "id": "nvidia-business-earnings",
+    "revision": "depth-and-visuals-2026-12-06",
+    "planPath": ".article-drafts/earnings-depth-revision/plan.json",
+    "planSha256": "8ddf561e0bfe3136c062a24ba82b419282b00ddc494690ca17f08e571616879d",
+    "articleSha256": "ee03f91f4deb478a94359f346493af39389ce0450635360031cb28248f897e95",
+    "coverSha256": "cce9d4708e674dac5d0f05df06ad1560cc3d80c0eb253c78643df10fc6502972",
+    "bodyImages": [
+      {
+        "src": "/images/articles/earnings-reading/nvidia-system-map.webp",
+        "sha256": "f5cdc14629f9e0fd7d71791e41fe49f3c58bd7f7ba2f725cf356cac1ab45c9be"
+      },
+      {
+        "src": "/images/articles/earnings-reading/nvidia-compute-network.webp",
+        "sha256": "c6e8fbf99d253bd86b42c1205756d6ed6fede876f846500f7573908812bb9289"
+      },
+      {
+        "src": "/images/articles/earnings-reading/nvidia-margin-trend.webp",
+        "sha256": "1e452508460dfd880d100cc81c486c177067609d796749a9ec4dfa4a02decd99"
+      },
+      {
+        "src": "/images/articles/earnings-reading/nvidia-working-capital.webp",
+        "sha256": "7d8659721bddde5fb428e0add86d0f71c5be4304f04368cec3d63635deaca9f9"
+      }
+    ],
+    "checks": {
+      "guide": "产品使用、CUDA/Mellanox路径、GB200系统、网络规模、利润、营运资金和客户预算都有具体论证；不止列跟踪指标。",
+      "facts": "官方CUDA介绍、Mellanox完成公告、GB200产品页核对背景；Q3 10-Q计算43.028网络8.187、去年27.644/3.127、分部50.908与市场51.215分开。9个月77.107净利/66.530现金与时点应收库存分开。H20费用为Q1；匿名客户只保留比例，不猜名称。",
+      "visuals": "四图：系统示意、计算网络收入、三期毛利、营运资金。图示数量不冒充GB200规格，NVLink与机架间网络分开；数据图采用官方数值。已看深色文章正文截图。 所有新图已实际查看，使用完整原始右上角签名，原文件未改。",
+      "referrals": "无开户邀请码或福利承诺；站内延伸阅读均独立共享引用卡，外部原始资料为普通文字链接。",
+      "access": "保留原ID、路由和基础公开访问配置，未修改共享访客计数；全新匿名会话检查全文标题与全部正文图片，未部署或声称已验证线上状态。"
+    }
+  },
+  {
+    "id": "microsoft-ai-earnings",
+    "revision": "depth-and-visuals-2026-12-06",
+    "planPath": ".article-drafts/earnings-depth-revision/plan.json",
+    "planSha256": "8ddf561e0bfe3136c062a24ba82b419282b00ddc494690ca17f08e571616879d",
+    "articleSha256": "9288e6584a6841cf7ce35c2e3bd63acd8886bc5d2e69053839ca0a36441b151b",
+    "coverSha256": "845cbe069fab17d7b21c66d1272995ade2ddd2e35b99fb30907f84694f8f899a",
+    "bodyImages": [
+      {
+        "src": "/images/articles/earnings-reading/microsoft-segment-map.webp",
+        "sha256": "2cbe379623e9fa6528856cbb8ff4332c7913b0887f39db8a15014d97e7dcb6fa"
+      },
+      {
+        "src": "/images/articles/earnings-reading/cloud-utilization-example.webp",
+        "sha256": "cb012dc3846b3a4b7432cc99370a81d8e21b6b19f53d76ce17fc2e25eda82609"
+      },
+      {
+        "src": "/images/articles/earnings-reading/microsoft-capex-bridge.webp",
+        "sha256": "16c6c5545b3628f380744c9dff84646cb5d3d924b016b47f90ae916cf3e1389c"
+      },
+      {
+        "src": "/images/articles/earnings-reading/ai-investment-cycle.webp",
+        "sha256": "ff0498d09514fd6a37030ee57301ceab49a8e784597205ac03855a9b13a7a7ba"
+      }
+    ],
+    "checks": {
+      "guide": "云与软件两张账单、资本密度变化、收入范围、折旧算例、资本开支与利润回报逐层展开，导读对应实际内容。",
+      "facts": "三分部33.020/30.897/13.756与Cloud49.1交叉范围，Azure40/39核对公告。电话会34.9含租赁11.1，与现金19.394之间4.406仅算术余项；云毛利68及下一季预测66期间分开。设备100、五年折旧算例明确非微软参数；未反推Copilot或Azure利润。",
+      "visuals": "四图：分部范围、利用率假设、资本开支桥、既有变现流程。实际与假设在图内及图注标明，资本开支余项没有伪装成公司披露科目。 所有新图已实际查看，使用完整原始右上角签名，原文件未改。",
+      "referrals": "无开户邀请码或福利承诺；站内延伸阅读均独立共享引用卡，外部原始资料为普通文字链接。",
+      "access": "保留原ID、路由和基础公开访问配置，未修改共享访客计数；全新匿名会话检查全文标题与全部正文图片，未部署或声称已验证线上状态。"
+    }
+  }
+]

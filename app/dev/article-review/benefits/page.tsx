@@ -1,3 +1,4 @@
+import { registrationChannels } from "@/lib/registration-channels";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArticleRegistrationCard } from "@/components/article-registration-card";
@@ -5,12 +6,12 @@ import { getAllArticles, getArticleRoute } from "@/lib/articles";
 import { parseRegistrationCallout, type RegistrationCallout } from "@/lib/article-registration";
 import { isDevPreviewEnabled } from "@/lib/identity/dev-preview";
 import { getRegistrationBrand, type RegistrationBrand } from "@/lib/registration-brands";
-import { exclusiveInvitationBenefits } from "@/lib/registration-benefits";
+import { resolveRegistrationBenefits, getRegistrationBenefitSnapshot, getChannelBenefits, monthlyExchangeChannels, channelBenefitPolicies } from "@/lib/registration-benefits";
 import styles from "./benefits.module.css";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "文章邀请福利清单 | Wise Invest",
+  title: "渠道注册与福利维护清单 | Wise Invest",
   robots: { index: false, follow: false },
 };
 
@@ -39,7 +40,7 @@ function collectBenefits() {
       articleIds.add(article.id);
       const brand = getRegistrationBrand(card.href, card.title);
       const name = brand?.name ?? card.title;
-      const key = JSON.stringify([name, card.code ?? "", card.benefitText ?? ""]);
+      const key = JSON.stringify([name, card.code ?? "", card.benefitText ?? "", card.benefitPolicyId ?? ""]);
       const source = { title: article.title, href: getArticleRoute(article) };
       const existing = entries.get(key);
       if (existing) {
@@ -47,11 +48,7 @@ function collectBenefits() {
         continue;
       }
 
-      // Match the article component: explicit Markdown overrides a different
-      // brand default, while the same summary retains the structured details.
-      const benefits = !card.benefitText || card.benefitText === brand?.benefits?.summaryText
-        ? brand?.benefits ?? (card.codeLabel === "优惠码" ? undefined : exclusiveInvitationBenefits)
-        : undefined;
+      const benefits = resolveRegistrationBenefits(card.benefitPolicyId ? getRegistrationBenefitSnapshot(name, card.benefitPolicyId) : brand?.benefits, card.benefitText, card.codeLabel === "优惠码");
       const isGenericInvitation = benefits?.kind === "invitation";
       const hasBenefit = !isGenericInvitation && Boolean(benefits?.items.length || card.benefitText?.trim());
       const gap = brand?.benefitGap ?? (!hasBenefit && !isGenericInvitation ? "正文未写明具体奖励金额、比例及领取条件，待补充。" : undefined);
@@ -90,6 +87,7 @@ function BenefitRow({ entry }: { entry: BenefitEntry }) {
                 <p className={styles.condition}>{item.condition}</p>
               </li>)}
             </ul>
+            {entry.benefits.updatedAt ? <p className={styles.note}>资料更新：{entry.benefits.updatedAt} · {entry.benefits.sourceLabel}</p> : null}
             {entry.benefits.note ? <p className={styles.note}>{entry.benefits.note}</p> : null}
           </> : entry.card.benefitText ? <p>{entry.card.benefitText}</p> : <p className={styles.muted}>正文尚未提供可展示的具体福利。</p>}
         </div>
@@ -137,9 +135,28 @@ export default function ArticleBenefitsPage() {
       <header className={styles.header}>
         <a className={styles.backLink} href="/dev/article-review">← 返回文章审阅</a>
         <p className={styles.kicker}>WISE INVEST · 本地审阅</p>
-        <h1>文章邀请福利清单</h1>
-        <p>先看已有福利，再补缺少的金额、比例与领取条件。展开任一条，可以直接预览文章中使用的邀请卡。</p>
+        <h1>渠道注册与福利维护清单</h1>
+        <p>渠道福利集中维护于 lib/registration-benefits.ts，正文注册卡、福利页、推荐组件与文末入口读取同一份数据。展开可预览当前展示；限时活动文章保留当期快照。</p>
       </header>
+      <p className={styles.scope}>每月交易所加码维护：{monthlyExchangeChannels.map(name => `${name}（${channelBenefitPolicies[name].length} 期已录入）`).join("、")}。没有录入的月度奖励不会自动生成金额，固定返佣照常展示。</p>
+      <section className={styles.group} aria-labelledby="channel-directory">
+        <div className={styles.groupHeading}><h2 id="channel-directory">统一渠道资料</h2><p>福利维护：lib/registration-benefits.ts；邀请码、链接、图标与教程：lib/registration-channels.ts。本页只读预览，修改配置后各入口同步。</p></div>
+        {Object.entries(registrationChannels).map(([id, channel]) => {
+          const benefits = getChannelBenefits(channel.name);
+          return <details key={id} className={styles.row}>
+            <summary className="flex cursor-pointer list-none flex-wrap items-center gap-3 p-4">
+              <img src={channel.iconSrc} alt="" width={28} height={28} className="h-7 w-7 rounded-lg object-contain" />
+              <strong>{channel.name}</strong>
+              <span className="min-w-0 flex-1 text-sm">{benefits?.summaryText ?? benefits?.title}</span>
+              <span className="text-xs text-slate-500">{benefits?.period ?? "渠道权益"} · 展开</span>
+            </summary>
+            <div className={styles.previewContent}>
+              <ArticleRegistrationCard title={`注册 ${channel.name} 账户`} syncChannel />
+              <a href={channel.tutorial}>查看开户 / 注册教程 ↗</a>
+            </div>
+          </details>;
+        })}
+      </section>
       <dl className={styles.stats}>
         <div><dt>涉及文章</dt><dd>{articleCount}</dd></div>
         <div><dt>正文邀请卡</dt><dd>{cardCount}</dd></div>

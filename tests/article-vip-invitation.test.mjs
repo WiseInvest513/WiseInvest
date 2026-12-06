@@ -9,14 +9,14 @@ const { genUid } = require("../lib/article-uid.ts");
 
 // Exact local registration guides, not every article in these categories.
 const guides = [
-  { id: "biance-guide", categoryId: "crypto", platform: "Binance 币安", kind: "exchange", file: "crypto/biance/biance.md", uid: "GaM38JYk", title: "币安 Binance 注册与使用教程" },
-  { id: "okx-guide", categoryId: "crypto", platform: "OKX 欧易", kind: "exchange", file: "crypto/okx/okx.md", uid: "mAPQm7WZ", title: "OKX 欧易注册与买币教程" },
-  { id: "bitget-exchange", categoryId: "crypto", platform: "Bitget", kind: "exchange", file: "crypto/Bitget/bitget.md", uid: "k3RVVcw4", title: "Bitget 交易所使用教程：注册认证、链上入金与赚币产品" },
-  { id: "bybit-guide", categoryId: "crypto", platform: "Bybit", kind: "exchange", file: "crypto/bybit/bybit.md", uid: "e6utod7B", title: "Bybit 使用指南：资格核对、注册入金与活动规则" },
-  { id: "Gate-vcard", categoryId: "vcard", platform: "Gate", kind: "exchange", file: "vcard/Gate/Gate.md", uid: "GUhygjYV", title: "Gate Card" },
-  { id: "zhifu", categoryId: "broker", platform: "致富证券", kind: "broker", file: "broker/致富/zhifu.md", uid: "GaobLP0X", title: "致富证券开户指南" },
-  { id: "futu-broker", categoryId: "broker", platform: "复星证券", kind: "broker", file: "broker/fuxing/fuxing.md", uid: "sQSbLRe8", title: "复星证券开户教程" },
-  { id: "tengda-broker", categoryId: "broker", platform: "腾达证券", kind: "broker", file: "broker/腾达/腾达.md", uid: "4k1kTctf", title: "腾达证券 GigaMoney 开户与入金教程" },
+  { id: "biance-guide", categoryId: "crypto", platform: "Binance 币安", kind: "exchange", file: "crypto/biance/biance.md", uid: "GaM38JYk", title: "币安怎么买币？注册认证、C2C 入金与现货成交怎么核对" },
+  { id: "okx-guide", categoryId: "crypto", platform: "OKX 欧易", kind: "exchange", file: "crypto/okx/okx.md", uid: "mAPQm7WZ", title: "OKX 怎么买币？注册认证、C2C 订单与现货成交" },
+  { id: "bitget-exchange", categoryId: "crypto", platform: "Bitget", kind: "exchange", file: "crypto/Bitget/bitget.md", uid: "k3RVVcw4", title: "Bitget 怎么注册入金？认证、链上转入与赚币产品怎么看" },
+  { id: "bybit-guide", categoryId: "crypto", platform: "Bybit", kind: "exchange", file: "crypto/bybit/bybit.md", uid: "e6utod7B", title: "Bybit 还能注册吗？资格、入金与活动规则怎么核对" },
+  { id: "Gate-vcard", categoryId: "vcard", platform: "Gate", kind: "exchange", file: "vcard/Gate/Gate.md", uid: "GUhygjYV", title: "Gate卡怎么申请？费用、绑支付与 Apple Pay 怎么核对" },
+  { id: "zhifu", categoryId: "broker", platform: "致富证券", kind: "broker", file: "broker/致富/zhifu.md", uid: "GaobLP0X", title: "致富证券怎么开户？申请步骤与入金奖励怎么领" },
+  { id: "futu-broker", categoryId: "broker", platform: "复星证券", kind: "broker", file: "broker/fuxing/fuxing.md", uid: "sQSbLRe8", title: "复星证券怎么开户？材料、权限选择与申请步骤" },
+  { id: "tengda-broker", categoryId: "broker", platform: "腾达证券", kind: "broker", file: "broker/腾达/腾达.md", uid: "4k1kTctf", title: "腾达证券怎么开户入金？操作步骤与奖励条件" },
 ];
 
 for (const guide of guides) {

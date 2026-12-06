@@ -1,0 +1,29 @@
+{
+  "id": "micron-quarter-trend",
+  "kind": "official-data",
+  "sources": [
+    "https://investors.micron.com/news/press-release/2025/Micron-Technology-Inc--Reports-Results-for-the-Second-Quarter-of-Fiscal-2025-03-20-2025/",
+    "https://investors.micron.com/news/press-release/2025/Micron-Technology-Inc--Reports-Results-for-the-Third-Quarter-of-Fiscal-2025-06-25-2025/default.aspx",
+    "https://investors.micron.com/news/press-release/2025/Micron-Technology-Inc--Reports-Results-for-the-Fourth-Quarter-and-Full-Year-of-Fiscal-2025-09-23-2025/default.aspx"
+  ],
+  "data": {
+    "periods": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4"
+    ],
+    "revenue_usd_billions": [
+      8.709,
+      8.053,
+      9.301,
+      11.315
+    ],
+    "gaap_gross_margin_pct": [
+      38.4,
+      36.8,
+      37.7,
+      44.7
+    ]
+  }
+}

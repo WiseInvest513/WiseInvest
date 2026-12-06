@@ -1,0 +1,80 @@
+{
+  "checkedAt": "2026-12-06",
+  "baseUrl": "http://127.0.0.1:3002",
+  "session": "fresh anonymous browser contexts",
+  "articles": [
+    {
+      "id": "us-earnings-reading",
+      "status": 200,
+      "titleMatch": true,
+      "missingHeadings": [],
+      "overflow": false,
+      "unrenderedCardMarker": false,
+      "articleLinks": 45
+    },
+    {
+      "id": "earnings-expectations-guide",
+      "status": 200,
+      "titleMatch": true,
+      "missingHeadings": [],
+      "overflow": false,
+      "unrenderedCardMarker": false,
+      "articleLinks": 45
+    },
+    {
+      "id": "nasdaq-fund-company-earnings",
+      "status": 200,
+      "titleMatch": true,
+      "missingHeadings": [],
+      "overflow": false,
+      "unrenderedCardMarker": false,
+      "articleLinks": 48
+    },
+    {
+      "id": "quarterly-company-checklist",
+      "status": 200,
+      "titleMatch": true,
+      "missingHeadings": [],
+      "overflow": false,
+      "unrenderedCardMarker": false,
+      "articleLinks": 45
+    },
+    {
+      "id": "micron-business-earnings",
+      "status": 200,
+      "titleMatch": true,
+      "missingHeadings": [],
+      "overflow": false,
+      "unrenderedCardMarker": false,
+      "articleLinks": 45,
+      "mobileOverflow": false
+    },
+    {
+      "id": "broadcom-business-earnings",
+      "status": 200,
+      "titleMatch": true,
+      "missingHeadings": [],
+      "overflow": false,
+      "unrenderedCardMarker": false,
+      "articleLinks": 45
+    },
+    {
+      "id": "nvidia-business-earnings",
+      "status": 200,
+      "titleMatch": true,
+      "missingHeadings": [],
+      "overflow": false,
+      "unrenderedCardMarker": false,
+      "articleLinks": 45
+    },
+    {
+      "id": "microsoft-ai-earnings",
+      "status": 200,
+      "titleMatch": true,
+      "missingHeadings": [],
+      "overflow": false,
+      "unrenderedCardMarker": false,
+      "articleLinks": 46
+    }
+  ]
+}

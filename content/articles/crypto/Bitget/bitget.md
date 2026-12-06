@@ -43,7 +43,7 @@ imageLayout: portrait
 
 **准备好注册时，只点下面这一张邀请卡。** 邀请码和链接已经带好；福利总览也可先看 [Bitget 注册入口](/perk/crypto#product-bitget)。VIP 申请入口不是注册按钮。
 
-> [注册 Bitget 账户](https://partner.bitget.cafe/bg/8ax9wf4r) · 邀请码：**wise5130** · 福利：永久 20% 交易手续费返佣
+> [注册 Bitget 账户](https://partner.bitget.cafe/bg/8ax9wf4r) · 邀请码：**wise5130** · 福利：同步最新政策
 
 未自动填入时复制 **wise5130** 手动填写。VIP 服务群另有条件（入金 1000U、完成 10000U 合约交易后凭 UID 申请），与永久 20% 手续费返佣分开，不要为了进群去做不需要的交易。
 

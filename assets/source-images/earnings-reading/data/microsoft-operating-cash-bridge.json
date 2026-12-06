@@ -1,0 +1,29 @@
+{
+  "id": "microsoft-operating-cash-bridge",
+  "kind": "official-data",
+  "sources": [
+    "https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q1/cash-flows"
+  ],
+  "data": {
+    "labels": [
+      "净利润",
+      "折旧、摊销\n及其他",
+      "股份支付",
+      "应收变化",
+      "其他调整\n合并净额",
+      "经营现金流"
+    ],
+    "values": [
+      27.747,
+      13.061,
+      2.983,
+      16.49,
+      -15.224,
+      45.057
+    ],
+    "totalIndices": [
+      0,
+      5
+    ]
+  }
+}

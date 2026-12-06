@@ -209,7 +209,7 @@ QQQ 本身追踪纳斯达克 100 指数，覆盖在纳斯达克上市的 100 家
 
 [Crypto 用户如何投资真正的美股？BIT 产品介绍、开户与入金指南](/articles/broker/YgNQGO57){card}
 
-> [注册 BIT 账户](https://invest.matrixport.com/newRegister/cn?invite_code=WISE666) · 邀请码：**WISE666**
+> [注册 BIT 账户](https://invest.matrixport.com/newRegister/cn?invite_code=WISE666) · 邀请码：**WISE666** · 福利：同步最新政策
 
 通过链接注册后，提交前检查邀请码是否已带入；具体奖励与领取条件看卡片和对应教程，开户资格、账户费用及服务地区还需核对申请时的正式规则。
 

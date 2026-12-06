@@ -1,0 +1,20 @@
+{
+  "id": "nvidia-working-capital",
+  "kind": "official-data",
+  "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/nvda-20251026.htm"
+  ],
+  "data": {
+    "balance_start": [
+      23.065,
+      10.08
+    ],
+    "balance_end": [
+      33.391,
+      19.784
+    ],
+    "nine_month_net_income": 77.107,
+    "nine_month_cfo": 66.53,
+    "unit": "USD billions"
+  }
+}

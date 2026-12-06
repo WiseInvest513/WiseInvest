@@ -46,7 +46,7 @@ const discussionTopics = [
 export default async function VipPage() {
   const [tier, partners] = await Promise.all([getContentViewerTier(), getEnabledVipPartners()]);
   const isVip = tier === "VIP" || tier === "VIP_PLUS";
-  const accountHref = tier ? "/account/vip" : "/login?callbackUrl=/account/vip";
+  const accountHref = isVip ? "/account/vip" : "/vip/apply";
   // Brokerage keeps its unified submission flow. The database still controls verification availability.
   const hasBrokerage = partners.some(partner => partner.type === "BROKERAGE");
   const exchangePartners = partners.filter(partner => partner.type === "EXCHANGE").sort((a, b) => {
@@ -62,7 +62,7 @@ export default async function VipPage() {
             <h1 id="vip-title">看懂机会，也看清风险。<br /><span>和 Wise 一起，把投资聊透。</span></h1>
             <p className={styles.heroDescription}>从美股到加密，在群里持续讨论、跟踪与复盘。<br />有值得关注的方向，也有一起推敲判断的人。</p>
             <div className={styles.actions}>
-              {isVip ? <Link className={styles.primary} href="/account/vip">进入我的 VIP 中心<ArrowRight /></Link> : <a className={styles.primary} href="#how-it-works">了解加入方式<ArrowRight /></a>}
+              {isVip ? <Link className={styles.primary} href="/account/vip">进入我的 VIP 中心<ArrowRight /></Link> : <Link className={styles.primary} href="/vip/apply">申请 Wise VIP<ArrowRight /></Link>}
               <a className={styles.secondary} href="#vip-history">先看历史战绩<ArrowUpRight size={15} /></a>
             </div>
             <p className={styles.heroFootnote}>群内交流为主 · 网站与点位工具辅助</p>
@@ -115,11 +115,11 @@ export default async function VipPage() {
                 return <li key={partner.slug}><span>{partner.name}</span>{href ? <Link href={href} className={styles.textLink} aria-label={`${partner.name}：查看教程`}>查看教程<ArrowUpRight size={12} /></Link> : null}</li>;
               })}</ul>
               {exchangePartners.length === 0 ? <p className={styles.sectionIntro}>交易所账户核验暂未开放，请以账户中心为准。</p> : null}
-              <div className={styles.conditions}><strong>申请条件</strong><p>账户必须<strong className="!inline">绑定 Wise 邀请关系</strong>，并<strong className="!inline">入金 1000U、完成 10000U 合约交易</strong>后，再提交核验。</p></div><Link href="/perk/crypto" className={styles.textLink}>了解交易所合作渠道<ArrowUpRight size={15} /></Link>
+              <div className={styles.conditions}><strong>申请条件</strong><p>海妖完成渠道邀请任务后可提交 UID。其他交易所需<strong className="!inline">绑定 Wise 邀请关系</strong>，并<strong className="!inline">入金 1000U、完成 10000U 合约交易</strong>后，再提交核验。</p></div><Link href="/perk/crypto" className={styles.textLink}>了解交易所合作渠道<ArrowUpRight size={15} /></Link>
             </article>
           </div>
           <h3 className={styles.stepsTitle}>加入流程，只需 5 步。</h3><ol className={styles.steps}>{joinSteps.map(([title, description], index) => <li key={title}><span className={styles.stepNumber}>{String(index + 1).padStart(2, "0")}</span><h4>{title}</h4><p>{description}</p></li>)}</ol>
-          <div className={styles.joinCallout} data-vip-reveal><div><h3>已经准备好了？</h3><p>提交真实的合作账户，人工核验通过后即可加入。<br />不是填入邀请码，就自动获得 VIP。</p></div><Link className={styles.primary} href={accountHref}>{isVip ? "查看我的 VIP 权益" : tier ? "提交账户核验" : "登录并提交核验"}<ArrowRight /></Link></div>
+          <div className={styles.joinCallout} data-vip-reveal><div><h3>已经准备好了？</h3><p>提交真实的合作账户，人工核验通过后即可加入。<br />不是填入邀请码，就自动获得 VIP。</p></div><Link className={styles.primary} href={accountHref}>{isVip ? "查看我的 VIP 权益" : "提交账户核验"}<ArrowRight /></Link></div>
           <p className={styles.joinNote}><ShieldCheck size={15} />请选择自己真实需要、适合所在地区的账户，量力参与；无需为获得 VIP 使用杠杆或承担不适合自己的风险。</p>
         </section>
         <section id="svip" tabIndex={-1} aria-labelledby="svip-title" className={`${styles.section} ${styles.svipSection}`}>

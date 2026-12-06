@@ -80,6 +80,9 @@ function createHarness(context, tocDepth, articleId = article.id, articleContent
     if (name === 'next/link') return { __esModule: true, default: 'a' };
     if (name === 'next/navigation') return { usePathname: () => '/articles/broker/fixture', useRouter: () => ({ refresh() {} }) };
     if (name === 'lucide-react') return new Proxy({}, { get: (_, key) => `Icon.${String(key)}` });
+    if (name === '@/lib/articles') return { extractArticleBodyFaqs: () => [] };
+    if (name === '@/lib/article-preview') return { createMeteredArticlePreview: content => content };
+    if (name === '@/lib/registration-brands') return { getRegistrationBrand: () => undefined };
     if (name === '@/lib/articles-data') return { articles: [], categories: [], subcategories: [] };
     if (name === '@/lib/utils') return { cn: (...values) => values.filter(Boolean).join(' ') };
     if (name === '@/lib/article-uid') return { genUid: id => id };
@@ -88,11 +91,11 @@ function createHarness(context, tocDepth, articleId = article.id, articleContent
     if (name === '@/lib/article-series') return { getArticleSeries: () => undefined, isTopicSeriesArticle: () => false };
     if (name === '@/lib/article-library') return { articleSeries: [] };
     if (name === '@/lib/article-vip-invitation') return { getArticleVipInvitation: () => null, getArticleVipReferences: () => [] };
-    if (name === '@/lib/article-reading-recommendations') return { getArticleReadingRecommendations: () => ({ introduction: '', articles: [] }) };
+    if (name === '@/lib/article-reading-recommendations') return { getArticleReadingRecommendations: () => ({ introduction: '', articles: [] }), getArticleReadingNextStep: () => null };
     if (name === '@/components/use-article-library-navigation') return { useArticleLibraryNavigation: () => ({ searchQuery: '', setSearchQuery() {}, filterTopic: '', sortOrder: '', onFiltersChange() {} }) };
     if (name === '@/components/content-access-gate') return { ProtectedContentLink: 'a', useContentAccessGate: () => ({ guardHref() {}, dialog: null }) };
     if (name.endsWith('.module.css')) return { __esModule: true, default: new Proxy({}, { get: (_, key) => key }) };
-    if (name.startsWith('@/components/') || ['./article-directory', './article-library', './series-reader'].includes(name)) {
+    if (name.startsWith('@/components/') || ['./article-directory', './article-library', './series-reader', './article-next-step'].includes(name)) {
       return new Proxy({}, { get: (_, key) => `Component.${String(key)}` });
     }
     throw new Error(`Unexpected dependency: ${name}`);

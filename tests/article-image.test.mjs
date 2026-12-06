@@ -29,6 +29,8 @@ const renderer = load('lib/article-renderer.tsx', {
   '@/components/article-vip-invitation': { ArticleVipInvitation: () => null },
   '@/components/article-vip-reference-prompt': { ArticleVipReferencePrompt: () => null },
   '@/components/article-link-card': { ArticleLinkCard: () => null },
+  '@/lib/article-vip-invitation': { getArticleVipApplyHref: () => '/vip/apply', getRegistrationVipApplyHref: () => null },
+  '@/lib/registration-brands': { getRegistrationBrand: () => undefined },
   '@/lib/article-registration': { parseRegistrationCallout: () => null },
   '@/lib/article-uid': { genUid: value => value },
 });

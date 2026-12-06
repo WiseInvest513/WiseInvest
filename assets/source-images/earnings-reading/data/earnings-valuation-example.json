@@ -1,0 +1,18 @@
+{
+  "id": "earnings-valuation-example",
+  "kind": "hypothetical",
+  "sources": [],
+  "data": {
+    "hypothetical": true,
+    "before": {
+      "eps": 10,
+      "pe": 30,
+      "price": 300
+    },
+    "after": {
+      "eps": 10.5,
+      "pe": 27,
+      "price": 283.5
+    }
+  }
+}

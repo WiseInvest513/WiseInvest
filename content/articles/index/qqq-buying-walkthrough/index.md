@@ -196,7 +196,7 @@ Wise 对接的银河渠道方案是：**ETF / LOF 万 0.5，即 0.005%，每笔 
 
 注册时，用本人手机号完成验证，在页面上展开**“邀请码”**，填写 **AGVPK3**。如果是从邀请链接进入，提交前也检查一下是不是已经带上了这个码。
 
-> [注册 复星证券 账户](https://h5.fotechwealth.com/pages/startAccount.html?channel=030005&aeCode=B2&invitationCode=AGVPK3&langType=zhCn) · 邀请码：**AGVPK3** · 福利：入金等值 10,000 港币，解锁免佣
+> [注册 复星证券 账户](https://h5.fotechwealth.com/pages/startAccount.html?channel=030005&aeCode=B2&invitationCode=AGVPK3&langType=zhCn) · 邀请码：**AGVPK3** · 福利：同步最新政策
 
 ![复星原始开户图：下载星财富，展开“邀请码”并填写 AGVPK3，再进入开户；图中的开户方式按本人资格选择。](/images/articles/qqq-buying-walkthrough/22-fosun-invitation.webp)
 
@@ -212,7 +212,7 @@ Wise 对接的银河渠道方案是：**ETF / LOF 万 0.5，即 0.005%，每笔 
 
 打开 App，进入注册，填写本人手机号、验证码等资料，展开**“推荐码（可选）”**，填写 **HN7787**。这个位置要在提交注册之前检查，不要一直点下一步把它跳过去。
 
-> [注册 致富证券 账户](https://service.chiefgroup.com.hk/account-open/login?PromoCode=HN7787) · 邀请码：**HN7787** · 福利：入金等值 10,000 港币，解锁免佣
+> [注册 致富证券 账户](https://service.chiefgroup.com.hk/account-open/login?PromoCode=HN7787) · 邀请码：**HN7787** · 福利：同步最新政策
 
 ![致富原始注册图：从 App 下载、手机号注册，到推荐码 HN7787 和身份资料填写；旧图 App 名称为“致富通”。](/images/articles/qqq-buying-walkthrough/23-chief-invitation.webp)
 
@@ -272,15 +272,15 @@ Wise 对接的银河渠道方案是：**ETF / LOF 万 0.5，即 0.005%，每笔 
 
 注册页面里保留了**“邀请码 / 邀请代码”**一栏，在这里填写 **stiibsmu3**。字母全部小写，提交前看一遍，不要把图里的示例验证码当成自己的验证码。
 
-> 注册 BBAE 账户 · 邀请码：**stiibsmu3** · 福利：首次入金 2,000 美元，领取 20 美元奖励
+> 注册 BBAE 账户 · 邀请码：**stiibsmu3** · 福利：同步最新政策
 
-![BBAE 原始注册与邀请图：在邀请代码栏填写 stiibsmu3，绑定后首次入金 2,000 美元领取 20 美元渠道奖励。](/images/articles/qqq-buying-walkthrough/24-bbae-invitation.webp)
+![BBAE 历史注册与邀请图：在邀请代码栏填写 stiibsmu3；图内奖励门槛为旧版示例。](/images/articles/qqq-buying-walkthrough/24-bbae-invitation.webp)
 
-**图中的“2000U / 20U”是旧图的宣传写法，这里明确指 2,000 美元入金与 20 美元奖励，不是让大家向 BBAE 直接充 USDT。** 原图还保留了 Wise VIP 的介绍，需要了解这部分的朋友可以联系 Wise 核对服务安排；证券账户怎么开户、奖励怎么领取，仍按对应渠道流程处理。
+**图中的“2000U / 20U”是旧版美元入金与奖励示例，不能按旧图安排入金，也不是让大家向 BBAE 直接充 USDT。最新门槛与领取条件看上方同步更新的福利卡。** 原图还保留了 Wise VIP 的介绍，需要了解这部分的朋友可以联系 Wise 核对服务安排；证券账户怎么开户、奖励怎么领取，仍按对应渠道流程处理。
 
 绑定邀请码后，继续提交真实身份、地址和税务资料，完成证券账户申请，等待审核。海外券商的开户资格会受到居住地、税务居民身份和平台政策影响，不能把截图里的选择当成所有人的答案。
 
-关于奖励，顺序就是：**注册填 stiibsmu3 → 确认邀请关系 → 首次入金 2,000 美元 → 核对渠道奖励领取。** 完成后保留绑定与入金记录；如果不清楚当前领取方式，可以联系 Wise 核对，说明“BBAE 渠道奖励”；本文银河部分展示的也是 Wise 联系二维码，不用再去其他文章寻找联系方式。
+关于奖励，顺序就是：**注册填 stiibsmu3 → 确认邀请关系 → 按当前活动要求入金并完成留存等任务 → 核对渠道奖励领取。** 完成后保留绑定与入金记录；如果不清楚当前领取方式，可以联系 Wise 核对，说明“BBAE 渠道奖励”；本文银河部分展示的也是 Wise 联系二维码，不用再去其他文章寻找联系方式。
 
 账户获批后，在本人账户内获取实时收款资料，确认支持的同名银行汇款方式、币种和附言。发出美元以后，依次核对银行状态、券商入账记录、可用现金；如果选择转仓，则另按可转证券、双方券商与费用处理，不把转仓当现金汇款。
 
@@ -331,7 +331,7 @@ BBAE 普通美股 ETF 交易佣金为零，但还有平台费。**数量不少�
 
 原图里有一个**“是否有邀请人”**的步骤，选择“有”，在对应位置填写 **WISEBNB1**。从链接注册的朋友也检查一下，提交前确认邀请码已填入，注册后核对邀请关系，再按要求完成身份认证和账户安全设置。
 
-> [注册 币安 账户](https://www.bsmkweb.cc/register?ref=WISEBNB1) · 邀请码：**WISEBNB1** · 福利：永久 20% 交易手续费返佣
+> [注册 币安 账户](https://www.bsmkweb.cc/register?ref=WISEBNB1) · 邀请码：**WISEBNB1** · 福利：同步最新政策
 
 ![币安原始注册截图：下载、注册、密码、邀请人及身份认证。图中旧码 WISEBNB 少了末尾的 1，本次请填写 WISEBNB1。](/images/articles/qqq-buying-walkthrough/25-binance-original-registration.webp)
 
@@ -357,7 +357,7 @@ BBAE 普通美股 ETF 交易佣金为零，但还有平台费。**数量不少�
 
 在密码栏附近展开**“邀请码（可选）”**，填写 **wise5130**，字母全部小写。提交前确认，再按要求完成身份认证与安全设置。原图里的区号只是示例，联系方式按本人实际情况填。
 
-> [注册 Bitget 账户](https://partner.bitget.cafe/bg/8ax9wf4r) · 邀请码：**wise5130** · 福利：永久 20% 交易手续费返佣
+> [注册 Bitget 账户](https://partner.bitget.cafe/bg/8ax9wf4r) · 邀请码：**wise5130** · 福利：同步最新政策
 
 ![Bitget 原始注册图：填写手机号或邮箱、密码，在邀请码栏输入 wise5130。](/images/articles/qqq-buying-walkthrough/27-bitget-registration.webp)
 
@@ -387,7 +387,7 @@ BBAE 普通美股 ETF 交易佣金为零，但还有平台费。**数量不少�
 
 如果还没有账户，先打开下面的邀请注册入口，使用本人联系方式完成注册，确认邀请码是 **WISE666**。App 可以从 [BIT 官方下载页](https://www.bit.com/download)获取。登录后进入**证券业务 / 美股**，继续办理证券开户。
 
-> [注册 BIT 账户](https://invest.matrixport.com/newRegister/cn?invite_code=WISE666) · 邀请码：**WISE666**
+> [注册 BIT 账户](https://invest.matrixport.com/newRegister/cn?invite_code=WISE666) · 邀请码：**WISE666** · 福利：同步最新政策
 
 按照本人真实情况完成证券开户、身份和税务资料核验。现有图解展示了历史 App 端的证券认证入口，当前界面可能调整；要确认最后开通的是需要使用的证券业务。
 

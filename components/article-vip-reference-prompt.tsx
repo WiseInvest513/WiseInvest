@@ -1,19 +1,23 @@
 import { ArrowUpRight, Crown } from "lucide-react";
-import type { ArticleVipReference } from "@/lib/article-vip-invitation";
+import { getArticleVipApplyHref, type ArticleVipReference } from "@/lib/article-vip-invitation";
 import styles from "./article-vip-reference-prompt.module.css";
 
 export function ArticleVipReferencePrompt({ references }: { references: readonly ArticleVipReference[] }) {
   const reference = references[0];
   if (!reference) return null;
 
-  return <div className={styles.root} data-vip-reference-prompt>
-    <a href="https://vip.wise-invest.org/join" className={styles.trigger} aria-label="查看申请方式">
-      <span className={styles.emblem}><Crown size={27} strokeWidth={1.4} aria-hidden="true" /></span>
-      <span className={styles.copy}>
-        <span className={styles.triggerTitle}><span>{references.length === 1 ? `通过 ${reference.invitation.platform}，` : "通过这些合作平台，"}</span>{" "}<span>申请 Wise VIP</span></span>
-        <span className={styles.summary}>社群交流、市场投研、专属工具。已有合作账户可以申请，核验通过后开通。</span>
-      </span>
-      <span className={styles.cta}><span>查看申请方式</span><ArrowUpRight size={19} aria-hidden="true" /></span>
-    </a>
-  </div>;
+  const single = references.length === 1;
+  return <aside className={styles.root} data-vip-reference-prompt aria-label="合作账户申请 Wise VIP">
+    <div className={styles.trigger}>
+      <Crown size={22} strokeWidth={1.6} className={styles.emblem} aria-hidden="true" />
+      <div className={styles.copy}>
+        <strong className={styles.triggerTitle}>{single ? `通过 ${reference.invitation.platform}，申请 Wise VIP` : "通过这些合作平台，申请 Wise VIP"}</strong>
+        <p className={styles.summary}>可按上方教程通过 Wise 渠道{single && reference.invitation.kind === "broker" ? "开户" : "注册"}。已有合作账户且符合条件，可提交申请，核验通过后享会员社群、投研和工具。</p>
+        <div className={styles.actions}>
+          {references.map(({ invitation }) => <a key={invitation.platform} href={getArticleVipApplyHref(invitation)}
+            aria-label={`用${invitation.platform}账户申请 Wise VIP`}>{single ? "申请 VIP" : `用${invitation.platform}申请`} <ArrowUpRight size={14} aria-hidden="true" /></a>)}
+        </div>
+      </div>
+    </div>
+  </aside>;
 }

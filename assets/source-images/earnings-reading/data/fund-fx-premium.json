@@ -1,0 +1,17 @@
+{
+  "id": "fund-fx-premium",
+  "kind": "hypothetical",
+  "sources": [],
+  "data": {
+    "hypothetical": true,
+    "asset_return": 0.08,
+    "fx_return": -0.03,
+    "premium_start": 0.1,
+    "premium_end": 0.02,
+    "outputs_pct": [
+      8,
+      4.76,
+      -2.8589090909090786
+    ]
+  }
+}

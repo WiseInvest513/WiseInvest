@@ -1,0 +1,491 @@
+[
+  {
+    "id": "us-earnings-reading",
+    "kind": "cover",
+    "original": "assets/source-images/article-covers/us-earnings-reading-generated.png",
+    "branded": "assets/source-images/article-covers/us-earnings-reading.png",
+    "web": "public/images/articles/covers/us-earnings-reading.webp",
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "bytes": 14328,
+    "engine": "built-in image_gen",
+    "signature": "Original public/images/brand/wise-invest-signature.png composited intact at 16% width; rounded corners at 20% of signature height"
+  },
+  {
+    "id": "earnings-expectations-guide",
+    "kind": "cover",
+    "original": "assets/source-images/article-covers/earnings-expectations-guide-generated.png",
+    "branded": "assets/source-images/article-covers/earnings-expectations-guide.png",
+    "web": "public/images/articles/covers/earnings-expectations-guide.webp",
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "bytes": 15054,
+    "engine": "built-in image_gen",
+    "signature": "Original public/images/brand/wise-invest-signature.png composited intact at 16% width; rounded corners at 20% of signature height"
+  },
+  {
+    "id": "nasdaq-fund-company-earnings",
+    "kind": "cover",
+    "original": "assets/source-images/article-covers/nasdaq-fund-company-earnings-generated.png",
+    "branded": "assets/source-images/article-covers/nasdaq-fund-company-earnings.png",
+    "web": "public/images/articles/covers/nasdaq-fund-company-earnings.webp",
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "bytes": 16012,
+    "engine": "built-in image_gen",
+    "signature": "Original public/images/brand/wise-invest-signature.png composited intact at 16% width; rounded corners at 20% of signature height"
+  },
+  {
+    "id": "quarterly-company-checklist",
+    "kind": "cover",
+    "original": "assets/source-images/article-covers/quarterly-company-checklist-generated.png",
+    "branded": "assets/source-images/article-covers/quarterly-company-checklist.png",
+    "web": "public/images/articles/covers/quarterly-company-checklist.webp",
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "bytes": 13710,
+    "engine": "built-in image_gen",
+    "signature": "Original public/images/brand/wise-invest-signature.png composited intact at 16% width; rounded corners at 20% of signature height"
+  },
+  {
+    "id": "micron-business-earnings",
+    "kind": "cover",
+    "original": "assets/source-images/article-covers/micron-business-earnings-generated.png",
+    "branded": "assets/source-images/article-covers/micron-business-earnings.png",
+    "web": "public/images/articles/covers/micron-business-earnings.webp",
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "bytes": 13844,
+    "engine": "built-in image_gen",
+    "signature": "Original public/images/brand/wise-invest-signature.png composited intact at 16% width; rounded corners at 20% of signature height"
+  },
+  {
+    "id": "broadcom-business-earnings",
+    "kind": "cover",
+    "original": "assets/source-images/article-covers/broadcom-business-earnings-generated.png",
+    "branded": "assets/source-images/article-covers/broadcom-business-earnings.png",
+    "web": "public/images/articles/covers/broadcom-business-earnings.webp",
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "bytes": 15224,
+    "engine": "built-in image_gen",
+    "signature": "Original public/images/brand/wise-invest-signature.png composited intact at 16% width; rounded corners at 20% of signature height"
+  },
+  {
+    "id": "nvidia-business-earnings",
+    "kind": "cover",
+    "original": "assets/source-images/article-covers/nvidia-business-earnings-generated.png",
+    "branded": "assets/source-images/article-covers/nvidia-business-earnings.png",
+    "web": "public/images/articles/covers/nvidia-business-earnings.webp",
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "bytes": 13602,
+    "engine": "built-in image_gen",
+    "signature": "Original public/images/brand/wise-invest-signature.png composited intact at 16% width; rounded corners at 20% of signature height"
+  },
+  {
+    "id": "microsoft-ai-earnings",
+    "kind": "cover",
+    "original": "assets/source-images/article-covers/microsoft-ai-earnings-generated.png",
+    "branded": "assets/source-images/article-covers/microsoft-ai-earnings.png",
+    "web": "public/images/articles/covers/microsoft-ai-earnings.webp",
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "bytes": 14952,
+    "engine": "built-in image_gen",
+    "signature": "Original public/images/brand/wise-invest-signature.png composited intact at 16% width; rounded corners at 20% of signature height"
+  },
+  {
+    "id": "statements-relationship",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/statements-relationship-generated.png",
+    "branded": "assets/source-images/earnings-reading/statements-relationship.png",
+    "web": "public/images/articles/earnings-reading/statements-relationship.webp",
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "bytes": 18238,
+    "engine": "built-in image_gen",
+    "signature": "Original public/images/brand/wise-invest-signature.png composited intact at 16% width; rounded corners at 20% of signature height"
+  },
+  {
+    "id": "expectations-timeline",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/expectations-timeline-generated.png",
+    "branded": "assets/source-images/earnings-reading/expectations-timeline.png",
+    "web": "public/images/articles/earnings-reading/expectations-timeline.webp",
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "bytes": 22610,
+    "engine": "built-in image_gen",
+    "signature": "Original public/images/brand/wise-invest-signature.png composited intact at 16% width; rounded corners at 20% of signature height"
+  },
+  {
+    "id": "memory-family",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/memory-family-generated.png",
+    "branded": "assets/source-images/earnings-reading/memory-family.png",
+    "web": "public/images/articles/earnings-reading/memory-family.webp",
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "bytes": 25428,
+    "engine": "built-in image_gen",
+    "signature": "Original public/images/brand/wise-invest-signature.png composited intact at 16% width; rounded corners at 20% of signature height"
+  },
+  {
+    "id": "ai-investment-cycle",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/ai-investment-cycle-generated.png",
+    "branded": "assets/source-images/earnings-reading/ai-investment-cycle.png",
+    "web": "public/images/articles/earnings-reading/ai-investment-cycle.webp",
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "bytes": 34820,
+    "engine": "built-in image_gen",
+    "signature": "Original public/images/brand/wise-invest-signature.png composited intact at 16% width; rounded corners at 20% of signature height"
+  },
+  {
+    "id": "micron-quarter-trend",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/micron-quarter-trend-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/micron-quarter-trend.json",
+    "sources": [
+      "https://investors.micron.com/news/press-release/2025/Micron-Technology-Inc--Reports-Results-for-the-Second-Quarter-of-Fiscal-2025-03-20-2025/",
+      "https://investors.micron.com/news/press-release/2025/Micron-Technology-Inc--Reports-Results-for-the-Third-Quarter-of-Fiscal-2025-06-25-2025/default.aspx",
+      "https://investors.micron.com/news/press-release/2025/Micron-Technology-Inc--Reports-Results-for-the-Fourth-Quarter-and-Full-Year-of-Fiscal-2025-09-23-2025/default.aspx"
+    ],
+    "classification": "official-data",
+    "branded": "assets/source-images/earnings-reading/micron-quarter-trend.png",
+    "web": "public/images/articles/earnings-reading/micron-quarter-trend.webp",
+    "bytes": 35524,
+    "signature": "Intact original signature, top-right 16% width; rounded copy only; original unchanged"
+  },
+  {
+    "id": "micron-cash-investment",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/micron-cash-investment-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/micron-cash-investment.json",
+    "sources": [
+      "https://investors.micron.com/news/press-release/2025/Micron-Technology-Inc--Reports-Results-for-the-Fourth-Quarter-and-Full-Year-of-Fiscal-2025-09-23-2025/default.aspx"
+    ],
+    "classification": "official-data",
+    "branded": "assets/source-images/earnings-reading/micron-cash-investment.png",
+    "web": "public/images/articles/earnings-reading/micron-cash-investment.webp",
+    "bytes": 28768,
+    "signature": "Intact original signature, top-right 16% width; rounded copy only; original unchanged"
+  },
+  {
+    "id": "broadcom-segment-growth",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/broadcom-segment-growth-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/broadcom-segment-growth.json",
+    "sources": [
+      "https://investors.broadcom.com/node/63716/pdf"
+    ],
+    "classification": "official-data",
+    "branded": "assets/source-images/earnings-reading/broadcom-segment-growth.png",
+    "web": "public/images/articles/earnings-reading/broadcom-segment-growth.webp",
+    "bytes": 28556,
+    "signature": "Intact original signature, top-right 16% width; rounded copy only; original unchanged"
+  },
+  {
+    "id": "broadcom-revenue-timing",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/broadcom-revenue-timing-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/broadcom-revenue-timing.json",
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm"
+    ],
+    "classification": "policy-diagram",
+    "branded": "assets/source-images/earnings-reading/broadcom-revenue-timing.png",
+    "web": "public/images/articles/earnings-reading/broadcom-revenue-timing.webp",
+    "bytes": 41990,
+    "signature": "Intact original signature, top-right 16% width; rounded copy only; original unchanged"
+  },
+  {
+    "id": "nvidia-compute-network",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/nvidia-compute-network-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/nvidia-compute-network.json",
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/nvda-20251026.htm"
+    ],
+    "classification": "official-data",
+    "branded": "assets/source-images/earnings-reading/nvidia-compute-network.png",
+    "web": "public/images/articles/earnings-reading/nvidia-compute-network.webp",
+    "bytes": 30862,
+    "signature": "Intact original signature, top-right 16% width; rounded copy only; original unchanged"
+  },
+  {
+    "id": "nvidia-margin-trend",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/nvidia-margin-trend-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/nvidia-margin-trend.json",
+    "sources": [
+      "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2026"
+    ],
+    "classification": "official-data",
+    "branded": "assets/source-images/earnings-reading/nvidia-margin-trend.png",
+    "web": "public/images/articles/earnings-reading/nvidia-margin-trend.webp",
+    "bytes": 37854,
+    "signature": "Intact original signature, top-right 16% width; rounded copy only; original unchanged"
+  },
+  {
+    "id": "nvidia-working-capital",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/nvidia-working-capital-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/nvidia-working-capital.json",
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/nvda-20251026.htm"
+    ],
+    "classification": "official-data",
+    "branded": "assets/source-images/earnings-reading/nvidia-working-capital.png",
+    "web": "public/images/articles/earnings-reading/nvidia-working-capital.webp",
+    "bytes": 35412,
+    "signature": "Intact original signature, top-right 16% width; rounded copy only; original unchanged"
+  },
+  {
+    "id": "microsoft-segment-map",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/microsoft-segment-map-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/microsoft-segment-map.json",
+    "sources": [
+      "https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q1/press-release-webcast"
+    ],
+    "classification": "official-data",
+    "branded": "assets/source-images/earnings-reading/microsoft-segment-map.png",
+    "web": "public/images/articles/earnings-reading/microsoft-segment-map.webp",
+    "bytes": 33518,
+    "signature": "Intact original signature, top-right 16% width; rounded copy only; original unchanged"
+  },
+  {
+    "id": "microsoft-capex-bridge",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/microsoft-capex-bridge-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/microsoft-capex-bridge.json",
+    "sources": [
+      "https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q1/cash-flows",
+      "https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q1"
+    ],
+    "classification": "official-data",
+    "branded": "assets/source-images/earnings-reading/microsoft-capex-bridge.png",
+    "web": "public/images/articles/earnings-reading/microsoft-capex-bridge.webp",
+    "bytes": 30172,
+    "signature": "Intact original signature, top-right 16% width; rounded copy only; original unchanged"
+  },
+  {
+    "id": "cloud-utilization-example",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/cloud-utilization-example-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/cloud-utilization-example.json",
+    "sources": [],
+    "classification": "hypothetical",
+    "branded": "assets/source-images/earnings-reading/cloud-utilization-example.png",
+    "web": "public/images/articles/earnings-reading/cloud-utilization-example.webp",
+    "bytes": 33562,
+    "signature": "Intact original signature, top-right 16% width; rounded copy only; original unchanged"
+  },
+  {
+    "id": "microsoft-profit-bridge",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/microsoft-profit-bridge-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/microsoft-profit-bridge.json",
+    "sources": [
+      "https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q1/income-statements"
+    ],
+    "classification": "official-data",
+    "branded": "assets/source-images/earnings-reading/microsoft-profit-bridge.png",
+    "web": "public/images/articles/earnings-reading/microsoft-profit-bridge.webp",
+    "bytes": 32392,
+    "signature": "Intact original signature, top-right 16% width; rounded copy only; original unchanged"
+  },
+  {
+    "id": "microsoft-operating-cash-bridge",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/microsoft-operating-cash-bridge-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/microsoft-operating-cash-bridge.json",
+    "sources": [
+      "https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q1/cash-flows"
+    ],
+    "classification": "official-data",
+    "branded": "assets/source-images/earnings-reading/microsoft-operating-cash-bridge.png",
+    "web": "public/images/articles/earnings-reading/microsoft-operating-cash-bridge.webp",
+    "bytes": 30882,
+    "signature": "Intact original signature, top-right 16% width; rounded copy only; original unchanged"
+  },
+  {
+    "id": "microsoft-total-cash-bridge",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/microsoft-total-cash-bridge-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/microsoft-total-cash-bridge.json",
+    "sources": [
+      "https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q1/cash-flows"
+    ],
+    "classification": "official-data",
+    "branded": "assets/source-images/earnings-reading/microsoft-total-cash-bridge.png",
+    "web": "public/images/articles/earnings-reading/microsoft-total-cash-bridge.webp",
+    "bytes": 31682,
+    "signature": "Intact original signature, top-right 16% width; rounded copy only; original unchanged"
+  },
+  {
+    "id": "expectations-four-comparisons",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/expectations-four-comparisons-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/expectations-four-comparisons.json",
+    "sources": [],
+    "classification": "hypothetical",
+    "branded": "assets/source-images/earnings-reading/expectations-four-comparisons.png",
+    "web": "public/images/articles/earnings-reading/expectations-four-comparisons.webp",
+    "bytes": 34838,
+    "signature": "Intact original signature, top-right 16% width; rounded copy only; original unchanged"
+  },
+  {
+    "id": "micron-guidance-review",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/micron-guidance-review-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/micron-guidance-review.json",
+    "sources": [
+      "https://investors.micron.com/news/press-release/2025/Micron-Technology-Inc--Reports-Results-for-the-Third-Quarter-of-Fiscal-2025-06-25-2025/default.aspx",
+      "https://investors.micron.com/news/press-release/2025/Micron-Technology-Inc--Reports-Results-for-the-Fourth-Quarter-and-Full-Year-of-Fiscal-2025-09-23-2025/default.aspx"
+    ],
+    "classification": "official-data",
+    "branded": "assets/source-images/earnings-reading/micron-guidance-review.png",
+    "web": "public/images/articles/earnings-reading/micron-guidance-review.webp",
+    "bytes": 31220,
+    "signature": "Intact original signature, top-right 16% width; rounded copy only; original unchanged"
+  },
+  {
+    "id": "earnings-valuation-example",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/earnings-valuation-example-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/earnings-valuation-example.json",
+    "sources": [],
+    "classification": "hypothetical",
+    "branded": "assets/source-images/earnings-reading/earnings-valuation-example.png",
+    "web": "public/images/articles/earnings-reading/earnings-valuation-example.webp",
+    "bytes": 26730,
+    "signature": "Intact original signature, top-right 16% width; rounded copy only; original unchanged"
+  },
+  {
+    "id": "fund-business-chain",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/fund-business-chain-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/fund-business-chain.json",
+    "sources": [],
+    "classification": "mechanism-diagram",
+    "branded": "assets/source-images/earnings-reading/fund-business-chain.png",
+    "web": "public/images/articles/earnings-reading/fund-business-chain.webp",
+    "bytes": 34704,
+    "signature": "Intact original signature, top-right 16% width; rounded copy only; original unchanged"
+  },
+  {
+    "id": "fund-disclosed-holdings",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/fund-disclosed-holdings-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/fund-disclosed-holdings.json",
+    "sources": [
+      "https://99fund.com/upload/20251027/202510271761551898422.pdf"
+    ],
+    "classification": "official-data",
+    "branded": "assets/source-images/earnings-reading/fund-disclosed-holdings.png",
+    "web": "public/images/articles/earnings-reading/fund-disclosed-holdings.webp",
+    "bytes": 32738,
+    "signature": "Intact original signature, top-right 16% width; rounded copy only; original unchanged"
+  },
+  {
+    "id": "fund-fx-premium",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/fund-fx-premium-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/fund-fx-premium.json",
+    "sources": [],
+    "classification": "hypothetical",
+    "branded": "assets/source-images/earnings-reading/fund-fx-premium.png",
+    "web": "public/images/articles/earnings-reading/fund-fx-premium.webp",
+    "bytes": 27090,
+    "signature": "Intact original signature, top-right 16% width; rounded copy only; original unchanged"
+  },
+  {
+    "id": "micron-review-cash",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/micron-review-cash-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/micron-review-cash.json",
+    "sources": [
+      "https://investors.micron.com/news/press-release/2025/Micron-Technology-Inc--Reports-Results-for-the-Second-Quarter-of-Fiscal-2025-03-20-2025/",
+      "https://investors.micron.com/news/press-release/2025/Micron-Technology-Inc--Reports-Results-for-the-Third-Quarter-of-Fiscal-2025-06-25-2025/default.aspx",
+      "https://investors.micron.com/news/press-release/2025/Micron-Technology-Inc--Reports-Results-for-the-Fourth-Quarter-and-Full-Year-of-Fiscal-2025-09-23-2025/default.aspx"
+    ],
+    "classification": "official-data",
+    "branded": "assets/source-images/earnings-reading/micron-review-cash.png",
+    "web": "public/images/articles/earnings-reading/micron-review-cash.webp",
+    "bytes": 38548,
+    "signature": "Intact original signature, top-right 16% width; rounded copy only; original unchanged"
+  },
+  {
+    "id": "quarterly-update-path",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/quarterly-update-path-plot.png",
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/quarterly-update-path.json",
+    "sources": [],
+    "classification": "method-diagram",
+    "branded": "assets/source-images/earnings-reading/quarterly-update-path.png",
+    "web": "public/images/articles/earnings-reading/quarterly-update-path.webp",
+    "bytes": 44558,
+    "signature": "Intact original signature, top-right 16% width; rounded copy only; original unchanged"
+  },
+  {
+    "id": "hbm-manufacturing",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/hbm-manufacturing-generated.png",
+    "engine": "built-in image_gen",
+    "promptRecord": "docs/earnings-reading/revision-image-prompts.json",
+    "classification": "concept-illustration",
+    "branded": "assets/source-images/earnings-reading/hbm-manufacturing.png",
+    "web": "public/images/articles/earnings-reading/hbm-manufacturing.webp",
+    "bytes": 63548,
+    "signature": "Intact original signature, top-right 16% width; rounded copy only; original unchanged"
+  },
+  {
+    "id": "broadcom-business-map",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/broadcom-business-map-generated.png",
+    "engine": "built-in image_gen",
+    "promptRecord": "docs/earnings-reading/revision-image-prompts.json",
+    "classification": "concept-illustration",
+    "branded": "assets/source-images/earnings-reading/broadcom-business-map.png",
+    "web": "public/images/articles/earnings-reading/broadcom-business-map.webp",
+    "bytes": 58746,
+    "signature": "Intact original signature, top-right 16% width; rounded copy only; original unchanged"
+  },
+  {
+    "id": "nvidia-system-map",
+    "kind": "body",
+    "original": "assets/source-images/earnings-reading/nvidia-system-map-generated.png",
+    "engine": "built-in image_gen",
+    "promptRecord": "docs/earnings-reading/revision-image-prompts.json",
+    "classification": "concept-illustration",
+    "branded": "assets/source-images/earnings-reading/nvidia-system-map.png",
+    "web": "public/images/articles/earnings-reading/nvidia-system-map.webp",
+    "bytes": 71404,
+    "signature": "Intact original signature, top-right 16% width; rounded copy only; original unchanged"
+  }
+]

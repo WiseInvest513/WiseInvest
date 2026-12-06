@@ -132,6 +132,8 @@ model User {
   updatedContentRules   ContentPermission[]    @relation("UpdatedContentPermissions")
   contentEvents         ContentEvent[]
   contentItems          UserContentItem[]
+  articleProgress       UserArticleProgress[]
+  seriesProgress        UserSeriesProgress[]
   vipExchangeRecords    VipExchangeRecord[]
 
   @@index([acquisitionSource])
@@ -378,6 +380,34 @@ model UserContentItem {
   @@index([userId, lastViewedAt])
   @@index([userId, favoritedAt])
   @@map("user_content_items")
+}
+
+model UserArticleProgress {
+  userId       String    @map("user_id")
+  articleId    String    @map("article_id")
+  seriesId     String?   @map("series_id")
+  href         String
+  lastReadAt   DateTime  @default(now()) @map("last_read_at")
+  completedAt  DateTime? @map("completed_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, articleId])
+  @@index([userId, lastReadAt])
+  @@map("user_article_progress")
+}
+
+model UserSeriesProgress {
+  userId       String   @map("user_id")
+  seriesId     String   @map("series_id")
+  articleId    String   @map("article_id")
+  href         String
+  lastReadAt   DateTime @default(now()) @map("last_read_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, seriesId])
+  @@map("user_series_progress")
 }
 
 model SsoClient {

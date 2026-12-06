@@ -47,7 +47,7 @@ function setup({ enabled = true, existing = null, signedIn = true } = {}) {
 const application = { partnerSlug: 'bbae', externalIdentifier: 'account-123', userNote: '2026 年 11 月开户，通过 Wise 渠道。' };
 
 test('named platforms have distinct identities and BIT is not Bybit or Bitget', async () => {
-  for (const slug of ['fosun-securities', 'chief-securities', 'tengda-securities', 'bbae', 'bit']) {
+  for (const slug of ['fosun-securities', 'chief-securities', 'tengda-securities', 'bbae', 'bit', 'bit-securities', 'kraken']) {
     const { post, calls } = setup();
     const result = await post({ ...application, partnerSlug: slug });
     assert.equal(result.status, 200);
@@ -55,6 +55,8 @@ test('named platforms have distinct identities and BIT is not Bybit or Bitget', 
     assert.equal(result.body.partnerAccount.status, 'PENDING');
     assert.deepEqual(calls.find(([action]) => action === 'partner')[1].update, {});
   }
+  assert.equal(platforms.getAdditionalBindingPartner('bit-securities').type, 'BROKERAGE');
+  assert.equal(platforms.getAdditionalBindingPartner('kraken').type, 'EXCHANGE');
   assert.equal(platforms.getAdditionalBindingPartner('bit').type, 'EXCHANGE');
   assert.equal(platforms.getAdditionalBindingPartner('invented-platform'), null);
 });

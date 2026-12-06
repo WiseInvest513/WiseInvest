@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import test from "node:test";
-import { cloneElement, createElement } from "react";
+import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import ts from "typescript";
 
@@ -48,12 +48,10 @@ function loadAccount({ role = "USER", tier = "MEMBER", deny = false } = {}) {
     "@/app/account/vip/wechat-id-form": {
       WechatIdForm: () => createElement("form", { "aria-label": "微信信息" }),
     },
-    "@/components/ui/button": {
-      Button: ({ asChild, children, className }) =>
-        asChild
-          ? cloneElement(children, { className })
-          : createElement("button", { className }, children),
-    },
+    "./reading-space.module.css": { default: new Proxy({}, { get: (_, key) => key }) },
+    "./reading-space": { ReadingSpace: () => createElement("section", null, "阅读空间") },
+    "@/lib/account-reading-server": { getReadingCatalog: () => [] },
+    "@/lib/articles": { getAllArticles: () => [], getArticleRoute: () => "/articles" },
     "@/lib/identity/current-user": {
       async requireWiseUser() {
         calls.push("authorize");
@@ -85,20 +83,15 @@ function loadAccount({ role = "USER", tier = "MEMBER", deny = false } = {}) {
 }
 
 for (const tier of ["MEMBER", "VIP", "VIP_PLUS"]) {
-  test(`account ADMIN ${tier} has one admin entry first in the hero actions`, async () => {
+  test(`account ADMIN ${tier} has one admin entry in account navigation`, async () => {
     const { AccountPage, calls } = loadAccount({ role: "ADMIN", tier });
     const html = renderToStaticMarkup(await AccountPage());
     const adminLinks = html.match(/<a\b[^>]*href="\/admin"[^>]*>[\s\S]*?<\/a>/g);
     assert.equal(adminLinks?.length, 1, "do not retain a duplicate footer entry");
     assert.match(adminLinks[0], /管理后台/);
-    const hero = html.match(/<section\b[^>]*>[\s\S]*?<\/section>/)?.[0];
-    assert.ok(hero, "account hero must render");
-    const heroLinks = [...hero.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(
-      (match) => match[1],
-    );
-    assert.deepEqual(heroLinks.slice(0, 3), ["/admin", "/account/vip", "/account/settings"]);
-    assert.ok(html.indexOf('href="/admin"') < html.indexOf("会员升级路径"));
-    assert.deepEqual(calls, ["authorize", "database-config"]);
+    const navigation = html.match(/<nav\b[^>]*aria-label="账户管理"[^>]*>[\s\S]*?<\/nav>/)?.[0];
+    assert.ok(navigation?.includes('href="/admin"'));
+    assert.deepEqual(calls, ["authorize"]);
   });
 
   test(`account non-admin ${tier} has no admin entry`, async () => {
@@ -108,7 +101,7 @@ for (const tier of ["MEMBER", "VIP", "VIP_PLUS"]) {
     assert.doesNotMatch(html, /管理后台/);
     assert.match(html, /href="\/account\/vip"/);
     assert.match(html, /href="\/account\/settings"/);
-    assert.deepEqual(calls, ["authorize", "database-config"]);
+    assert.deepEqual(calls, ["authorize"]);
   });
 }
 

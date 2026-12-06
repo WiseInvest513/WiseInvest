@@ -1,0 +1,22 @@
+{
+  "id": "broadcom-segment-growth",
+  "kind": "official-data",
+  "sources": [
+    "https://investors.broadcom.com/node/63716/pdf"
+  ],
+  "data": {
+    "FY2024": [
+      30.096,
+      21.478
+    ],
+    "FY2025": [
+      36.858,
+      27.029
+    ],
+    "segments": [
+      "semiconductor",
+      "software"
+    ],
+    "unit": "USD billions"
+  }
+}

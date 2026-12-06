@@ -39,7 +39,7 @@ readTime: 12
 
 如果已确认自己符合条件，还没有注册，可以使用下面的 Wise 邀请入口。提交前核对邀请码 **WISEBNB1** 和邀请关系；已有账户不需要为了这篇教程重新注册。
 
-> [注册 币安 账户](https://www.bsmkweb.cc/register?ref=WISEBNB1) · 邀请码：**WISEBNB1** · 福利：永久 20% 交易手续费返佣
+> [注册 币安 账户](https://www.bsmkweb.cc/register?ref=WISEBNB1) · 邀请码：**WISEBNB1** · 福利：同步最新政策
 
 这里的返佣是交易手续费权益，**不是买 100 USDT 就返 20 USDT**，也不能据此推算 C2C 报价会便宜多少。
 

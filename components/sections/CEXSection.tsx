@@ -104,6 +104,7 @@ export function CEXSection() {
               <p className="text-sm text-slate-600 dark:text-slate-400 mb-6 text-center flex-1">
                 {exchange.description}
               </p>
+              <p className="mb-4 text-xs leading-5 text-amber-800 dark:text-amber-300">{perks.find(perk => perk.id === exchange.id)?.benefit}</p>
 
               {/* Action Buttons - Vertical Layout */}
               <div className="flex flex-col gap-2 mt-auto">

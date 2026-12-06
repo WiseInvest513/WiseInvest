@@ -102,6 +102,7 @@
   function openAutomatic() {
     if (!shouldShowAutomaticPopup() || blockedRoute() || document.visibilityState === "hidden") return false;
     // Reading registration takes precedence over automatic community invitations.
+    if (site === "main" && /^\/vip\/apply\/?$/.test(location.pathname)) return false;
     if (site === "main" && /^\/articles\/[^/]+\/[a-zA-Z0-9]{8}\/?$/.test(location.pathname)) return false;
     if (site === "etf") { try { if (!localStorage.getItem("etf-disclaimer")) return false; } catch { return false; } }
     if (document.querySelector('dialog[open], [role="dialog"][aria-modal="true"], [role="dialog"][data-state="open"]')) return false;

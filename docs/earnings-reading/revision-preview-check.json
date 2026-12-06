@@ -1,0 +1,280 @@
+{
+  "checkedAt": "2026-12-06T07:51:29.982Z",
+  "baseUrl": "http://127.0.0.1:3002",
+  "scope": "fresh anonymous browser contexts, existing local server",
+  "articles": [
+    {
+      "id": "us-earnings-reading",
+      "httpStatus": 200,
+      "titleMatch": true,
+      "missingHeadings": [],
+      "overflow": false,
+      "unrenderedCardMarker": false,
+      "missingCards": [],
+      "missingCaptions": [],
+      "bodyImages": [
+        {
+          "src": "/images/articles/earnings-reading/microsoft-profit-bridge.webp",
+          "loaded": true,
+          "width": 1440,
+          "renderedWidth": 776
+        },
+        {
+          "src": "/images/articles/earnings-reading/statements-relationship.webp",
+          "loaded": true,
+          "width": 1280,
+          "renderedWidth": 776
+        },
+        {
+          "src": "/images/articles/earnings-reading/microsoft-operating-cash-bridge.webp",
+          "loaded": true,
+          "width": 1440,
+          "renderedWidth": 776
+        },
+        {
+          "src": "/images/articles/earnings-reading/microsoft-total-cash-bridge.webp",
+          "loaded": true,
+          "width": 1440,
+          "renderedWidth": 776
+        }
+      ],
+      "mobileOverflow": false
+    },
+    {
+      "id": "earnings-expectations-guide",
+      "httpStatus": 200,
+      "titleMatch": true,
+      "missingHeadings": [],
+      "overflow": false,
+      "unrenderedCardMarker": false,
+      "missingCards": [],
+      "missingCaptions": [],
+      "bodyImages": [
+        {
+          "src": "/images/articles/earnings-reading/expectations-timeline.webp",
+          "loaded": true,
+          "width": 1280,
+          "renderedWidth": 776
+        },
+        {
+          "src": "/images/articles/earnings-reading/expectations-four-comparisons.webp",
+          "loaded": true,
+          "width": 1440,
+          "renderedWidth": 776
+        },
+        {
+          "src": "/images/articles/earnings-reading/micron-guidance-review.webp",
+          "loaded": true,
+          "width": 1440,
+          "renderedWidth": 776
+        },
+        {
+          "src": "/images/articles/earnings-reading/earnings-valuation-example.webp",
+          "loaded": true,
+          "width": 1440,
+          "renderedWidth": 776
+        }
+      ]
+    },
+    {
+      "id": "nasdaq-fund-company-earnings",
+      "httpStatus": 200,
+      "titleMatch": true,
+      "missingHeadings": [],
+      "overflow": false,
+      "unrenderedCardMarker": false,
+      "missingCards": [],
+      "missingCaptions": [],
+      "bodyImages": [
+        {
+          "src": "/images/articles/earnings-reading/fund-business-chain.webp",
+          "loaded": true,
+          "width": 1440,
+          "renderedWidth": 776
+        },
+        {
+          "src": "/images/articles/earnings-reading/fund-disclosed-holdings.webp",
+          "loaded": true,
+          "width": 1440,
+          "renderedWidth": 776
+        },
+        {
+          "src": "/images/articles/earnings-reading/fund-fx-premium.webp",
+          "loaded": true,
+          "width": 1440,
+          "renderedWidth": 776
+        }
+      ]
+    },
+    {
+      "id": "quarterly-company-checklist",
+      "httpStatus": 200,
+      "titleMatch": true,
+      "missingHeadings": [],
+      "overflow": false,
+      "unrenderedCardMarker": false,
+      "missingCards": [],
+      "missingCaptions": [],
+      "bodyImages": [
+        {
+          "src": "/images/articles/earnings-reading/micron-guidance-review.webp",
+          "loaded": true,
+          "width": 1440,
+          "renderedWidth": 776
+        },
+        {
+          "src": "/images/articles/earnings-reading/micron-review-cash.webp",
+          "loaded": true,
+          "width": 1440,
+          "renderedWidth": 776
+        },
+        {
+          "src": "/images/articles/earnings-reading/quarterly-update-path.webp",
+          "loaded": true,
+          "width": 1440,
+          "renderedWidth": 776
+        }
+      ]
+    },
+    {
+      "id": "micron-business-earnings",
+      "httpStatus": 200,
+      "titleMatch": true,
+      "missingHeadings": [],
+      "overflow": false,
+      "unrenderedCardMarker": false,
+      "missingCards": [],
+      "missingCaptions": [],
+      "bodyImages": [
+        {
+          "src": "/images/articles/earnings-reading/memory-family.webp",
+          "loaded": true,
+          "width": 1280,
+          "renderedWidth": 776
+        },
+        {
+          "src": "/images/articles/earnings-reading/hbm-manufacturing.webp",
+          "loaded": true,
+          "width": 1440,
+          "renderedWidth": 776
+        },
+        {
+          "src": "/images/articles/earnings-reading/micron-quarter-trend.webp",
+          "loaded": true,
+          "width": 1440,
+          "renderedWidth": 776
+        },
+        {
+          "src": "/images/articles/earnings-reading/micron-cash-investment.webp",
+          "loaded": true,
+          "width": 1440,
+          "renderedWidth": 776
+        }
+      ],
+      "mobileOverflow": false
+    },
+    {
+      "id": "broadcom-business-earnings",
+      "httpStatus": 200,
+      "titleMatch": true,
+      "missingHeadings": [],
+      "overflow": false,
+      "unrenderedCardMarker": false,
+      "missingCards": [],
+      "missingCaptions": [],
+      "bodyImages": [
+        {
+          "src": "/images/articles/earnings-reading/broadcom-business-map.webp",
+          "loaded": true,
+          "width": 1440,
+          "renderedWidth": 776
+        },
+        {
+          "src": "/images/articles/earnings-reading/broadcom-revenue-timing.webp",
+          "loaded": true,
+          "width": 1440,
+          "renderedWidth": 776
+        },
+        {
+          "src": "/images/articles/earnings-reading/broadcom-segment-growth.webp",
+          "loaded": true,
+          "width": 1440,
+          "renderedWidth": 776
+        }
+      ],
+      "mobileOverflow": false
+    },
+    {
+      "id": "nvidia-business-earnings",
+      "httpStatus": 200,
+      "titleMatch": true,
+      "missingHeadings": [],
+      "overflow": false,
+      "unrenderedCardMarker": false,
+      "missingCards": [],
+      "missingCaptions": [],
+      "bodyImages": [
+        {
+          "src": "/images/articles/earnings-reading/nvidia-system-map.webp",
+          "loaded": true,
+          "width": 1440,
+          "renderedWidth": 776
+        },
+        {
+          "src": "/images/articles/earnings-reading/nvidia-compute-network.webp",
+          "loaded": true,
+          "width": 1440,
+          "renderedWidth": 776
+        },
+        {
+          "src": "/images/articles/earnings-reading/nvidia-margin-trend.webp",
+          "loaded": true,
+          "width": 1440,
+          "renderedWidth": 776
+        },
+        {
+          "src": "/images/articles/earnings-reading/nvidia-working-capital.webp",
+          "loaded": true,
+          "width": 1440,
+          "renderedWidth": 776
+        }
+      ]
+    },
+    {
+      "id": "microsoft-ai-earnings",
+      "httpStatus": 200,
+      "titleMatch": true,
+      "missingHeadings": [],
+      "overflow": false,
+      "unrenderedCardMarker": false,
+      "missingCards": [],
+      "missingCaptions": [],
+      "bodyImages": [
+        {
+          "src": "/images/articles/earnings-reading/microsoft-segment-map.webp",
+          "loaded": true,
+          "width": 1440,
+          "renderedWidth": 776
+        },
+        {
+          "src": "/images/articles/earnings-reading/cloud-utilization-example.webp",
+          "loaded": true,
+          "width": 1440,
+          "renderedWidth": 776
+        },
+        {
+          "src": "/images/articles/earnings-reading/microsoft-capex-bridge.webp",
+          "loaded": true,
+          "width": 1440,
+          "renderedWidth": 776
+        },
+        {
+          "src": "/images/articles/earnings-reading/ai-investment-cycle.webp",
+          "loaded": true,
+          "width": 1280,
+          "renderedWidth": 776
+        }
+      ]
+    }
+  ]
+}

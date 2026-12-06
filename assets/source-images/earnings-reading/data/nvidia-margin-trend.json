@@ -1,0 +1,24 @@
+{
+  "id": "nvidia-margin-trend",
+  "kind": "official-data",
+  "sources": [
+    "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2026"
+  ],
+  "data": {
+    "periods": [
+      "FY25 Q3",
+      "FY26 Q2",
+      "FY26 Q3"
+    ],
+    "revenue_usd_billions": [
+      35.082,
+      46.743,
+      57.006
+    ],
+    "gaap_gross_margin_pct": [
+      74.6,
+      72.4,
+      73.4
+    ]
+  }
+}

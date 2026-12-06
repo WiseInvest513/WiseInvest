@@ -1,0 +1,26 @@
+{
+  "id": "microsoft-capex-bridge",
+  "kind": "official-data",
+  "sources": [
+    "https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q1/cash-flows",
+    "https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q1"
+  ],
+  "data": {
+    "labels": [
+      "现金支出",
+      "融资租赁",
+      "余项／时点差异",
+      "总资本开支"
+    ],
+    "values": [
+      19.394,
+      11.1,
+      4.406,
+      34.9
+    ],
+    "totalIndices": [
+      0,
+      3
+    ]
+  }
+}

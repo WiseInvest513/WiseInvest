@@ -7,6 +7,7 @@ export type ArticleVipInvitation = {
 // This is a reading-page invitation, not a membership eligibility check.
 const tutorialInvitations: Record<string, Record<string, ArticleVipInvitation>> = {
   crypto: {
+    "kraken-guide": { platform: "Kraken 海妖", kind: "exchange" },
     "biance-guide": { platform: "Binance 币安", kind: "exchange" },
     "okx-guide": { platform: "OKX 欧易", kind: "exchange" },
     "bitget-exchange": { platform: "Bitget", kind: "exchange" },
@@ -18,6 +19,7 @@ const tutorialInvitations: Record<string, Record<string, ArticleVipInvitation>> 
     "Gate-vcard": { platform: "Gate", kind: "exchange" },
   },
   broker: {
+    "bit-account-guide": { platform: "BIT", kind: "broker" },
     BBAE: { platform: "BBAE 证券", kind: "broker" },
     zhifu: { platform: "致富证券", kind: "broker" },
     "futu-broker": { platform: "复星证券", kind: "broker" },
@@ -42,17 +44,32 @@ const partnerSlugs: Record<string, string> = {
   Bybit: "bybit", Gate: "gate", "致富证券": "chief-securities",
   "复星证券": "fosun-securities", "腾达证券": "tengda-securities",
   BBAE: "bbae", "BBAE 证券": "bbae", "银河证券": "galaxy-securities",
+  BIT: "bit-securities", "Kraken 海妖": "kraken",
 };
 
+export function getProductVipApplyHref(platform: string) {
+  return Object.hasOwn(partnerSlugs, platform) ? vipApplyPath(partnerSlugs[platform]) : undefined;
+}
+
+export function getRegistrationVipApplyHref(brand: string | undefined, title: string, codeLabel: string) {
+  if (!brand || codeLabel === "优惠码" || /Card|Wallet|卡|钱包/i.test(title)) return undefined;
+  return getProductVipApplyHref(brand);
+}
+
+export function vipApplyPath(partner?: string) {
+  return partner ? `/vip/apply?partner=${encodeURIComponent(partner)}` : "/vip/apply";
+}
+
 export function getArticleVipApplyHref(invitation?: ArticleVipInvitation | null) {
-  const slug = invitation && Object.hasOwn(partnerSlugs, invitation.platform) ? partnerSlugs[invitation.platform] : null;
-  return `/account/vip?apply=1${slug ? `&partner=${slug}` : ""}`;
+  return (invitation && getProductVipApplyHref(invitation.platform)) || vipApplyPath();
 }
 
 export type ArticleVipReference = { href: string; invitation: ArticleVipInvitation };
 
 // Audited canonical tutorials, also used to recognize explicit article references.
 export const vipTutorialPaths = [
+  { id: "kraken-guide", categoryId: "crypto", path: "/articles/crypto/QWWO6E4L" },
+  { id: "bit-account-guide", categoryId: "broker", path: "/articles/broker/YgNQGO57" },
   { id: "biance-guide", categoryId: "crypto", path: "/articles/crypto/GaM38JYk" },
   { id: "okx-guide", categoryId: "crypto", path: "/articles/crypto/mAPQm7WZ" },
   { id: "bitget-exchange", categoryId: "crypto", path: "/articles/crypto/k3RVVcw4" },

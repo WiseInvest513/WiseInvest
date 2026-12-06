@@ -48,7 +48,7 @@ iFAST 是英国银行服务路径，不是香港银行账户；Wise 是支付服
 
 ### 复星
 
-> [注册 复星证券 账户](https://h5.fotechwealth.com/pages/startAccount.html?channel=030005&aeCode=B2&invitationCode=AGVPK3&langType=zhCn) · 邀请码：**AGVPK3** · 福利：入金等值 10,000 港币，解锁免佣
+> [注册 复星证券 账户](https://h5.fotechwealth.com/pages/startAccount.html?channel=030005&aeCode=B2&invitationCode=AGVPK3&langType=zhCn) · 邀请码：**AGVPK3** · 福利：同步最新政策
 
 注册时确认填写邀请码 **AGVPK3**，入金达到**等值 10,000 港币**即可解锁免佣。开户材料如有疑问，可以联系我了解流程；审核结果以券商为准。
 

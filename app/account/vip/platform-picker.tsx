@@ -14,33 +14,31 @@ const groups = [
 
 type Option = { slug: string; name: string; type: string };
 
-export function PlatformPicker({ options, value, onChange, disabled, onExpandedChange }: {
+export function PlatformPicker({ options, value, onChange, disabled }: {
   options: Option[];
   value: string;
   onChange: (slug: string) => void;
   disabled?: boolean;
-  onExpandedChange: (expanded: boolean) => void;
 }) {
   const [expanded, setExpanded] = useState(false);
-  const changeExpanded = (next: boolean) => { setExpanded(next); onExpandedChange(next); };
   const trigger = useRef<HTMLButtonElement>(null);
   const id = useId();
   const selected = options.find((option) => option.slug === value);
   const other = options.find((option) => option.slug === OTHER_BINDING_SLUG);
   const select = (slug: string) => {
     onChange(slug);
-    changeExpanded(false);
+    setExpanded(false);
     trigger.current?.focus();
   };
 
   return (
     <div onBlur={(event) => {
-      if (!event.currentTarget.contains(event.relatedTarget as Node | null)) changeExpanded(false);
+      if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setExpanded(false);
     }} onKeyDown={(event) => {
       if (expanded && event.key === "Escape") {
         event.preventDefault();
         event.stopPropagation();
-        changeExpanded(false);
+        setExpanded(false);
         trigger.current?.focus();
       }
     }}>
@@ -55,9 +53,9 @@ export function PlatformPicker({ options, value, onChange, disabled, onExpandedC
         aria-labelledby={`${id}-label ${id}-value`}
         aria-expanded={expanded}
         aria-controls={expanded ? `${id}-picker` : undefined}
-        onClick={() => changeExpanded(!expanded)}
+        onClick={() => setExpanded(!expanded)}
         onKeyDown={(event) => {
-          if (event.key === "ArrowDown") { event.preventDefault(); changeExpanded(true); }
+          if (event.key === "ArrowDown") { event.preventDefault(); setExpanded(true); }
         }}
         className={cn("mt-2 flex min-h-12 w-full items-center gap-3 rounded-xl border bg-white px-4 py-3 text-left text-sm outline-none transition focus-visible:ring-2 focus-visible:ring-amber-400 dark:bg-slate-900 disabled:opacity-50", expanded ? "border-amber-400" : "border-slate-200 dark:border-slate-700")}
       >
@@ -99,7 +97,7 @@ export function PlatformPicker({ options, value, onChange, disabled, onExpandedC
           </button>}
         </div>
       )}
-      {!expanded && <p className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">找不到平台？展开列表，选择底部的“其他”。</p>}
+
     </div>
   );
 }

@@ -1,4 +1,5 @@
-import { articleRegistrationBenefits, registrationBenefitGaps, type RegistrationBenefits } from "@/lib/registration-benefits";
+import { getRegistrationChannelByBrand } from "@/lib/registration-channels";
+import { exchangeBenefits, getChannelBenefits, registrationBenefitGaps, type RegistrationBenefits } from "@/lib/registration-benefits";
 
 export type RegistrationBrand = {
   name: string;
@@ -19,23 +20,7 @@ const bit: RegistrationBrand = {
   name: "BIT",
   iconSrc: "/images/registration/bit.jpeg",
   tone: registrationBrandColors.bit,
-  benefits: {
-    title: "11 月新人福利",
-    period: "2026.11.01—11.30",
-    items: [
-      { value: "$100", label: "平台费抵扣卡", condition: "注册后进入证券页领取，30 天有效。" },
-      { value: "最高 $200", label: "股票现金卡", condition: "活动期内首次入金，14 天内净入金达 $10,000，再连续留存 30 天。" },
-    ],
-    note: "按条件领取，卡券不可直接提现。",
-    detailsHref: "/articles/broker/AEXjQDo5#h-15",
-  },
-};
 
-const exchangeBenefits: RegistrationBenefits = {
-  summaryText: "永久 20% 交易手续费返佣",
-  title: "Wise 专属返佣",
-  period: "永久有效",
-  items: [{ value: "20%", label: "交易手续费返佣", condition: "通过 Wise 邀请渠道注册，确认邀请关系已绑定。" }],
 };
 
 function isExchangeTradingBenefits(benefits: RegistrationBrand["benefits"] | undefined) {
@@ -64,24 +49,17 @@ const gate = exchange("Gate", "/images/registration/gate.jpg", "blue", "/perk/cr
 const weex = exchange("WEEX", "/images/perks/weex.png", "yellow", "/perk/crypto#product-weex");
 const bbae: RegistrationBrand = {
   name: "BBAE", iconSrc: "/images/registration/bbae.jpg", tone: "blue",
-  benefits: {
-    summaryText: "首次入金 2,000 美元，领取 20 美元奖励",
-    title: "Wise 邀请奖励",
-    items: [{ value: "$20", label: "现金奖励", condition: "填写 stiibsmu3，首次入金 $2,000 后领取。" }],
-  },
+
 };
 const fosun: RegistrationBrand = {
   name: "复星证券", iconSrc: "/images/capital-flow/fosun.jpeg", tone: "orange",
-  benefits: {
-    summaryText: "入金等值 10,000 港币，解锁免佣",
-    title: "Wise 开户权益",
-    items: [{ value: "免佣", label: "入金达标解锁", condition: "填写 AGVPK3，入金等值 10,000 港币即可解锁免佣。" }],
-  },
+
 };
 
 // Product titles take priority over domains. A card or wallet can share the
 // exchange's domain and code without sharing its trading rebate.
 const brandsByTitle: [RegExp, RegistrationBrand][] = [
+  [/银河证券/, { name: "银河证券", iconSrc: "/images/capital-flow/china-galaxy.jpeg", tone: "red" }],
   [/BeeSIM/i, { name: "BeeSIM", iconSrc: "/images/registration/beesim.jpg", tone: "yellow" }],
   [/Kraken|海妖/i, { name: "Kraken 海妖", iconSrc: "/images/registration/kraken.webp", tone: "purple" }],
   [/Bitget.*(?:Wallet|Card|钱包|卡)/i, { name: "Bitget Wallet", iconSrc: "/images/capital-flow/bitget-wallet.jpeg", tone: "blue" }],
@@ -120,17 +98,21 @@ const brandsByHost: Record<string, RegistrationBrand> = {
   "bit.com": bit,
 };
 
-function withArticleBenefits(brand: RegistrationBrand): RegistrationBrand {
-  return { ...brand, benefits: brand.benefits ?? articleRegistrationBenefits[brand.name], benefitGap: registrationBenefitGaps[brand.name] };
+function withArticleBenefits(brand: RegistrationBrand, now?: Date): RegistrationBrand {
+  const current = getChannelBenefits(brand.name, now);
+  const channel = getRegistrationChannelByBrand(brand.name);
+  return { ...brand, iconSrc: channel?.iconSrc ?? brand.iconSrc,
+    benefits: current ? { ...current, detailsHref: current.detailsHref ?? brand.benefits?.detailsHref } : brand.benefits,
+    benefitGap: registrationBenefitGaps[brand.name] };
 }
 
-export function getRegistrationBrand(href?: string, title?: string): RegistrationBrand | undefined {
+export function getRegistrationBrand(href?: string, title?: string, now?: Date): RegistrationBrand | undefined {
   if (title) {
     const match = brandsByTitle.find(([pattern]) => pattern.test(title));
     if (match) {
       return /Card|Wallet|卡|钱包/i.test(title) && isExchangeTradingBenefits(match[1].benefits)
         ? { ...match[1], benefits: undefined }
-        : withArticleBenefits(match[1]);
+        : withArticleBenefits(match[1], now);
     }
     // Do not infer exchange benefits for an unrecognised card/wallet product.
     if (/Card|Wallet|卡|钱包/i.test(title)) return undefined;
@@ -138,7 +120,7 @@ export function getRegistrationBrand(href?: string, title?: string): Registratio
   if (!href) return undefined;
   try {
     const host = new URL(href).hostname;
-    return Object.hasOwn(brandsByHost, host) ? withArticleBenefits(brandsByHost[host]) : undefined;
+    return Object.hasOwn(brandsByHost, host) ? withArticleBenefits(brandsByHost[host], now) : undefined;
   } catch {
     return undefined;
   }

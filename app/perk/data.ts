@@ -1,3 +1,7 @@
+import { getProductVipApplyHref } from "@/lib/article-vip-invitation";
+import type { RegistrationBenefits } from "@/lib/registration-benefits";
+import { channelProduct } from "@/lib/channel-products";
+
 export type Perks2Subcategory = {
   slug: string;
   title: string;
@@ -24,10 +28,12 @@ export type Perks2FeeDetails = {
 };
 
 export type Perks2Product = {
+  vipApplyHref?: string;
   id: string;
   title: string;
   description: string;
   benefit: string;
+  benefitPolicy?: RegistrationBenefits;
   benefitLabel?: string;
   highlightValue: string;
   code: string | null;
@@ -110,25 +116,16 @@ const galaxySecuritiesFeeDetails: Perks2FeeDetails = {
 };
 
 // Shared by the crypto and broker pages so account details stay in sync.
-const bitAccountProduct: Perks2Product = {
+const bitAccountProduct: Perks2Product = channelProduct("bit", {
   id: "bit-account-guide",
   title: "BIT 美股账户",
   description: "面向持有稳定币或银行资金的用户，教程覆盖证券开户、KYC、银行电汇与 USDT / USDC 入金路径。",
-  benefit: "首次净入金 $1,500 起，完成连续 30 天留存后可获 $50 起股票现金卡；$10,000 档最高 $200。",
-  benefitLabel: "入金奖励",
-  highlightValue: "$50 起",
-  code: "WISE666",
-  registerLink: "https://invest.matrixport.com/newRegister/cn?invite_code=WISE666",
   registerLabel: "注册 BIT",
-  tutorialLink: "/articles/broker/YgNQGO57",
   recommendationText: "教程已上线",
   badge: "优先推荐",
-  iconUrl: "/images/registration/bit.jpeg",
-  lastVerified: "2026-11-05",
   availability: "已确认",
   bestFor: "已持有 USDT / USDC，或希望通过银行电汇配置美股和 ETF，并愿意理解证券账户与资金划转流程的用户。",
-  riskNote: "新人活动限 2026 年 11 月，奖励需在首次入金后 14 天内达档并留存 30 天；卡券不可直接提现，资格、服务地区、费用及账户条款以 BIT 页面为准。",
-};
+});
 
 export const perkSections: Perks2Section[] = [
   {
@@ -380,56 +377,36 @@ export const perkSections: Perks2Section[] = [
         description: "交易所注册与返佣入口，含 BIT 美股账户开户与入金教程。",
         slots: 9,
         products: [
-          {
+          channelProduct("binance", {
             id: "binance",
             title: "Binance 币安",
             description: "全球领先的加密货币交易所，适合新手完成注册、KYC、入金和基础交易。",
-            benefit: "永久 20% 交易手续费返佣",
-            benefitLabel: "返佣比例",
-            highlightValue: "20%",
-            code: "WISEBNB1",
-            registerLink: "https://www.bsmkweb.cc/register?ref=WISEBNB1",
-            tutorialLink: "/articles/crypto/GaM38JYk",
             recommendation: 5,
             recommendationText: "新手首开",
             badge: "编辑推荐",
             claimedCount: 3240,
-            iconUrl: "/images/perks/overview/binance.svg",
-          },
-          {
+          }),
+          channelProduct("bitget", {
             id: "bitget",
             title: "Bitget",
             description: "加密货币衍生品交易平台，理财、跟单和活动较多，适合补充多交易所组合。",
-            benefit: "永久 20% 交易手续费返佣",
-            benefitLabel: "返佣比例",
-            highlightValue: "20%",
-            code: "wise5130",
-            registerLink: "https://partner.bitget.cafe/bg/8ax9wf4r",
-            tutorialLink: "/articles/crypto/k3RVVcw4",
             recommendation: 4.7,
             recommendationText: "跟单活动",
             badge: "活动多",
             claimedCount: 1120,
-            iconUrl: "/images/capital-flow/bitget.jpeg",
-          },
-          {
+          }),
+          channelProduct("okx", {
             id: "okx",
             title: "OKX 欧易",
             description: "全球知名数字资产交易平台，界面清晰，适合完成入金、买币和日常现货交易。",
-            benefit: "永久 20% 交易手续费返佣",
-            benefitLabel: "返佣比例",
-            highlightValue: "20%",
-            code: "WISE6666",
-            registerLink: "https://www.vmutkhamuut.com/join/WISE6666",
-            tutorialLink: "/articles/crypto/mAPQm7WZ",
             recommendation: 4.8,
             recommendationText: "入金常用",
             badge: "热门",
             claimedCount: 1890,
-            iconUrl: "/images/capital-flow/okx.jpeg",
-          },
+          }),
           {
             id: "bybit",
+            vipApplyHref: getProductVipApplyHref("Bybit"),
             title: "Bybit",
             description: "全球知名加密货币衍生品交易所，适合了解合约、理财和 LaunchPool 等玩法。",
             benefit: "永久 20% 交易手续费返佣",
@@ -462,23 +439,16 @@ export const perkSections: Perks2Section[] = [
             bestFor: "希望了解交易所注册与基础操作的新手用户。",
             riskNote: "请先了解账户安全与交易风险，返佣条件及可用服务以平台页面为准。",
           },
-          {
+          channelProduct("gate", {
             id: "gate",
             title: "Gate",
             description: "老牌加密货币交易所，币种覆盖广，也能衔接 Gate Card、充值奖励和美股交易入口。",
-            benefit: "永久 20% 交易手续费返佣",
-            benefitLabel: "返佣比例",
-            highlightValue: "20%",
-            code: "WISEGGGG",
-            registerLink: "/articles/vcard/GUhygjYV",
             registerLabel: "查看教程",
-            tutorialLink: "/articles/vcard/GUhygjYV",
             recommendation: 4.6,
             recommendationText: "老牌交易所",
             badge: "新接入",
             claimedCount: 560,
-            iconUrl: "/images/registration/gate.jpg",
-          },
+          }),
           {
             id: "mexc",
             title: "MEXC",
@@ -497,24 +467,16 @@ export const perkSections: Perks2Section[] = [
             bestFor: "希望了解现货与合约交易、比较不同币种，并通过 Wise 邀请渠道绑定 20% 返佣的用户。",
             riskNote: "注册时核对邀请码与返佣绑定；不同币种的流动性与波动差异较大，合约交易还需理解杠杆和强平规则。",
           },
-          {
+          channelProduct("kraken", {
             id: "kraken",
             title: "Kraken 海妖",
             description: "老牌加密货币交易所，支持现货、合约，以及美元／欧元入金和提现。",
-            benefit: "私信 UID，返佣可升级至 40%",
-            benefitLabel: "默认返佣比例",
-            highlightValue: "20%",
-            code: "htsqfhfq",
-            registerLink: "https://proinvite.kraken.com/rrru/4qmk2mx6",
-            tutorialLink: "/articles/crypto/QWWO6E4L",
             recommendationText: "教程已上线",
             badge: "新接入",
-            iconUrl: "/images/registration/kraken.webp",
-            lastVerified: "2026-11-20",
             availability: "已确认",
             bestFor: "希望将 USDT／USDC 兑换为法币并转入本人银行账户，或了解 Kraken Pro 理财与交易的用户。",
             riskNote: "40% 返佣需注册后私信 UID 联系 Wise 开通，不会自动升级；银行通道与服务资格按账户区分。10 USDC 奖励及推广合作条件见教程。",
-          },
+          }),
         ],
       },
       {
@@ -632,23 +594,15 @@ export const perkSections: Perks2Section[] = [
         slots: 5,
         products: [
           bitAccountProduct,
-          {
+          channelProduct("bbae", {
             id: "bbae",
             title: "BBAE 证券",
             description: "开户入金教程已上线，包含 App 注册、邀请码填写、身份认证、银行入金和转仓操作。",
-            benefit: "首次入金 2,000 美元，领取 20 美元现金奖励",
-            benefitLabel: "入金奖励",
-            highlightValue: "$20",
-            code: "stiibsmu3",
-            registerLink: "/articles/broker/I0AIBXus",
             registerLabel: "开户教程",
-            tutorialLink: "/articles/broker/I0AIBXus",
             recommendationText: "教程已上线",
             badge: "新补充",
-            iconUrl: "https://www.bbae.com",
-            lastVerified: "2026-09-19",
             bestFor: "了解 BBAE 开户材料、Wise 邀请码、银行入金和转仓流程",
-          },
+          }),
           {
             id: "charles-schwab",
             title: "嘉信理财",
@@ -705,53 +659,32 @@ export const perkSections: Perks2Section[] = [
         description: "复星、致富、腾达、盈立、长桥等港美股券商入口。",
         slots: 5,
         products: [
-          {
+          channelProduct("fosun", {
             id: "futu",
             title: "复星证券",
             description: "一站式港美股交易平台，教程覆盖开户、费率、福利和多种入金方式。",
-            benefit: "入金等值 10,000 港币，解锁免佣",
-            benefitLabel: "入金免佣",
-            highlightValue: "免佣",
-            code: "AGVPK3",
-            registerLink: "https://h5.fotechwealth.com/pages/startAccount.html?channel=030005&aeCode=B2&invitationCode=AGVPK3&langType=zhCn",
-            tutorialLink: "/articles/broker/sQSbLRe8",
             recommendation: 4.8,
             recommendationText: "港资首选",
             badge: "编辑推荐",
             claimedCount: 520,
-            iconUrl: "/images/capital-flow/fosun.jpeg",
-          },
-          {
+          }),
+          channelProduct("chief", {
             id: "chief-securities",
             title: "致富证券",
             description: "香港本地老牌券商，支持港股、美股、打新和月供股票等投资场景。",
-            benefit: "使用邀请码开户，享专属开户流程与活动支持",
-            benefitLabel: "开户支持",
-            highlightValue: "专属",
-            code: "HN7787",
-            registerLink: "https://service.chiefgroup.com.hk/account-open/login?PromoCode=HN7787",
-            tutorialLink: "/articles/broker/GaobLP0X",
             recommendation: 4.6,
             recommendationText: "老牌港资",
             badge: "港资券商",
             claimedCount: 180,
-            iconUrl: "https://www.chiefgroup.com.hk/",
-          },
-          {
+          }),
+          channelProduct("tengda", {
             id: "tengda-securities",
             title: "腾达证券",
             description: "支持内地身份证开户，可用 StarryBlu、iFast、众安等路径入金港美股。",
-            benefit: "入金等值 1 万港币，解锁港美股长期 0 佣金",
-            benefitLabel: "交易佣金",
-            highlightValue: "$0佣金",
-            code: "XDG74RHG",
-            registerLink: "https://gigamoney.app.wbrks.com/session/login?app_id=winner&org_id=1&account_channel=hk_winner&channel=kol&invite-code=XDG74RHG",
-            tutorialLink: "/articles/broker/4k1kTctf",
             recommendation: 4.7,
             recommendationText: "国内开户",
             badge: "新实测",
-            iconUrl: "https://gigamoney.app.wbrks.com",
-          },
+          }),
           {
             id: "usmart",
             title: "盈立证券",
@@ -792,25 +725,18 @@ export const perkSections: Perks2Section[] = [
         description: "BIT 产品介绍、证券开户、入金流程与券商对比。",
         slots: 1,
         products: [
-          {
+          channelProduct("bit", {
             id: "bit-comparison",
             title: "BIT 产品与券商对比",
             description: "比较 BIT、链上股票产品、港资券商和美资券商的持有权益、费用、入金与使用场景。",
-            benefit: "按资金来源和持仓需求选择账户",
-            benefitLabel: "系列第二篇",
-            highlightValue: "产品对比",
-            code: "WISE666",
-            registerLink: "https://invest.matrixport.com/newRegister/cn?invite_code=WISE666",
             registerLabel: "注册 BIT",
             tutorialLink: "/articles/broker/AEXjQDo5",
             recommendationText: "对比已上线",
             badge: "数字券商",
-            iconUrl: "https://www.bit.com",
-            lastVerified: "2026-11-05",
             availability: "待确认",
             bestFor: "比较真实证券与代币化产品，以及不同券商的开户和资金路径",
             riskNote: "费率、服务地区和活动条件会变化，使用前核对各平台当前页面。",
-          },
+          }),
         ],
       },
       {
@@ -834,54 +760,33 @@ export const perkSections: Perks2Section[] = [
             badge: "新上线",
             iconUrl: "https://app.stablestock.finance",
           },
-          {
+          channelProduct("binance", {
             id: "binance-onchain-stocks",
             title: "币安美股入口",
             description: "适合先补齐币安账户和稳定币资金入口，后续衔接链上美股和代币化资产玩法。",
-            benefit: "交易所账户 + 稳定币资金入口",
-            benefitLabel: "资金入口",
-            highlightValue: "BNB",
-            code: "WISEBNB1",
-            registerLink: "https://www.bsmkweb.cc/register?ref=WISEBNB1",
-            tutorialLink: "/articles/crypto/GaM38JYk",
             recommendation: 4.5,
             recommendationText: "交易所入口",
             badge: "待完善",
             claimedCount: 3240,
-            iconUrl: "https://www.binance.com",
-          },
-          {
+          }),
+          channelProduct("okx", {
             id: "okx-onchain-stocks",
             title: "欧易美股入口",
             description: "适合使用欧易完成入金、买币和链上转账，为链上美股资金路径做准备。",
-            benefit: "C2C 入金、稳定币和链上转账入口",
-            benefitLabel: "资金入口",
-            highlightValue: "OKX",
-            code: "WISE6666",
-            registerLink: "https://www.vmutkhamuut.com/join/WISE6666",
-            tutorialLink: "/articles/crypto/mAPQm7WZ",
             recommendation: 4.5,
             recommendationText: "入金常用",
             badge: "待完善",
             claimedCount: 1890,
-            iconUrl: "https://www.okx.com",
-          },
-          {
+          }),
+          channelProduct("bitget", {
             id: "bitget-onchain-stocks",
             title: "Bitget 美股入口",
             description: "适合把 Bitget 作为补充交易所和稳定币通道，后续衔接链上美股资金流转。",
-            benefit: "交易所账户、稳定币和链上转账入口",
-            benefitLabel: "资金入口",
-            highlightValue: "BGB",
-            code: "wise5130",
-            registerLink: "https://partner.bitget.cafe/bg/8ax9wf4r",
-            tutorialLink: "/articles/crypto/k3RVVcw4",
             recommendation: 4.4,
             recommendationText: "补充入口",
             badge: "待完善",
             claimedCount: 1120,
-            iconUrl: "https://www.bitget.com",
-          },
+          }),
         ],
       },
       {
@@ -890,24 +795,17 @@ export const perkSections: Perks2Section[] = [
         description: "银河、华泰等 A 股账户开户和低佣费率协助。",
         slots: 2,
         products: [
-          {
+          channelProduct("galaxy", {
             id: "china-galaxy",
             title: "银河证券",
             description: "A 股大型券商，适合 ETF、股票、可转债、北交所和国债逆回购等场景。",
-            benefit: "入金 1.5 万放 2 个月，ETF/LOF 可申请永久免五",
-            benefitLabel: "核心权益",
-            highlightValue: "永久免五",
-            code: null,
-            registerLink: "https://www.chinastock.com.cn/",
             registerLabel: "联系博主",
             contactWeChat: true,
-            tutorialLink: "/articles/domestic/o0RA5e1p",
             recommendation: 4.7,
             recommendationText: "ETF 友好",
             badge: "编辑推荐",
-            iconUrl: "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9c/33/30/9c3330e7-b543-f9e6-65c3-bceeeac2d132/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/512x512bb.jpg",
             feeDetails: galaxySecuritiesFeeDetails,
-          },
+          }),
           {
             id: "huatai-securities",
             title: "华泰证券",
@@ -943,40 +841,26 @@ export const perkSections: Perks2Section[] = [
         description: "通过复星、致富等传统港资券商参与港股新股申购、融资打新和暗盘交易。",
         slots: 2,
         products: [
-          {
+          channelProduct("fosun", {
             id: "futu-ipo",
             title: "复星证券打新",
             description: "复星证券支持港股新股申购及暗盘交易，适合已经配置港卡或可完成港资券商开户的用户。",
-            benefit: "现金打新免费，融资打新手续费较低",
-            benefitLabel: "打新费用",
-            highlightValue: "现金免费",
-            code: "AGVPK3",
-            registerLink: "https://h5.fotechwealth.com/pages/startAccount.html?channel=030005&aeCode=B2&invitationCode=AGVPK3&langType=zhCn",
             registerLabel: "去开户",
-            tutorialLink: "/articles/broker/sQSbLRe8",
             recommendation: 4.8,
             recommendationText: "传统首选",
             badge: "编辑推荐",
             claimedCount: 520,
-            iconUrl: "https://www.futuhk.com",
-          },
-          {
+          }),
+          channelProduct("chief", {
             id: "chief-securities-ipo",
             title: "致富证券打新",
             description: "致富证券是香港本地老牌券商，支持港股、美股、IPO 打新和月供股票等投资场景。",
-            benefit: "内地身份证可线上开户，适合补充传统券商打新账户",
-            benefitLabel: "开户路径",
-            highlightValue: "线上开户",
-            code: "HN7787",
-            registerLink: "https://service.chiefgroup.com.hk/account-open/login?PromoCode=HN7787",
             registerLabel: "去开户",
-            tutorialLink: "/articles/broker/GaobLP0X",
             recommendation: 4.6,
             recommendationText: "老牌港资",
             badge: "传统券商",
             claimedCount: 180,
-            iconUrl: "https://www.chiefgroup.com.hk/",
-          },
+          }),
         ],
       },
       {
@@ -1025,24 +909,17 @@ export const perkSections: Perks2Section[] = [
         description: "A 股账户打新和 WiseInvest 集合打新业务入口。",
         slots: 2,
         products: [
-          {
+          channelProduct("galaxy", {
             id: "china-galaxy-ipo",
             title: "银河证券 A 股打新",
             description: "通过银河证券补齐 A 股账户，适合参与新股申购、ETF 交易和低佣场景。",
-            benefit: "入金 1.5 万放 2 个月，ETF/LOF 可申请永久免五",
-            benefitLabel: "开户权益",
-            highlightValue: "A股账户",
-            code: null,
-            registerLink: "https://www.chinastock.com.cn/",
             registerLabel: "联系博主",
             contactWeChat: true,
-            tutorialLink: "/articles/domestic/o0RA5e1p",
             recommendation: 4.7,
             recommendationText: "A 股入口",
             badge: "编辑推荐",
-            iconUrl: "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9c/33/30/9c3330e7-b543-f9e6-65c3-bceeeac2d132/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/512x512bb.jpg",
             feeDetails: galaxySecuritiesFeeDetails,
-          },
+          }),
           {
             id: "wiseinvest-collective-ipo",
             title: "WiseInvest 集合打新",

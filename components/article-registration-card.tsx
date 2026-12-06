@@ -1,25 +1,35 @@
-import { ArrowUpRight } from "lucide-react";
+import { getRegistrationChannelByBrand } from "@/lib/registration-channels";
+import { getRegistrationVipApplyHref } from "@/lib/article-vip-invitation";
+import { ArrowUpRight, Crown } from "lucide-react";
 import { CopyTextButton } from "@/components/copy-text-button";
 import { getRegistrationBrand } from "@/lib/registration-brands";
-import { exclusiveInvitationBenefits } from "@/lib/registration-benefits";
+import { resolveRegistrationBenefits, getRegistrationBenefitSnapshot } from "@/lib/registration-benefits";
 import { cn } from "@/lib/utils";
 import styles from "./article-registration-card.module.css";
 import type { RegistrationCallout } from "@/lib/article-registration";
 
 export function ArticleRegistrationCard({
   title,
-  href,
-  code,
+  href: suppliedHref,
+  code: suppliedCode,
   codeLabel = "邀请码",
   benefitText,
-}: Omit<RegistrationCallout, "codeLabel"> & { codeLabel?: RegistrationCallout["codeLabel"] }) {
-  const brand = getRegistrationBrand(href, title);
+  benefitPolicyId,
+  syncChannel,
+  asOf,
+}: Omit<RegistrationCallout, "codeLabel"> & { codeLabel?: RegistrationCallout["codeLabel"]; asOf?: Date }) {
+  const brand = getRegistrationBrand(suppliedHref, title, asOf);
+  const vipHref = getRegistrationVipApplyHref(brand?.name, title, codeLabel);
+  const product = brand ? getRegistrationChannelByBrand(brand.name) : undefined;
+  const channel = syncChannel ? product : undefined;
+  const href = channel ? channel.registration : suppliedHref;
+  const code = channel ? channel.code : suppliedCode;
   // An explicit Markdown benefit takes precedence when it differs from the
   // approved rich layout, so a later content correction is never hidden.
-  const benefits = !benefitText || benefitText === brand?.benefits?.summaryText
-    ? brand?.benefits ?? (codeLabel === "优惠码" ? undefined : exclusiveInvitationBenefits)
-    : undefined;
+  const defaults = benefitPolicyId ? getRegistrationBenefitSnapshot(brand?.name ?? "", benefitPolicyId, asOf) : brand?.benefits;
+  const benefits = resolveRegistrationBenefits(defaults, benefitText, codeLabel === "优惠码");
   const singleBenefit = benefits?.items.length === 1 ? benefits.items[0] : undefined;
+  const compactPolicy = Boolean(singleBenefit && benefits?.detailsHref && benefits.updatedAt);
   const benefitTitle = benefits?.title ?? (codeLabel === "优惠码" ? "优惠说明" : "邀请福利");
 
   return (
@@ -38,7 +48,7 @@ export function ArticleRegistrationCard({
               <p className="mt-1 text-xs leading-5 text-slate-600 dark:text-slate-400">
                 {href
                   ? code ? codeLabel === "优惠码" ? "通过下方链接购买，结算时填写优惠码。" : "通过邀请链接注册，确认邀请码已填入。" : "通过邀请链接进入，按页面提示完成注册。"
-                  : `在 App ${title.startsWith("申请") ? "申请" : "注册"}页面填写${codeLabel}，核对后提交。`}
+                  : code ? `在 App ${title.startsWith("申请") ? "申请" : "注册"}页面填写${codeLabel}，核对后提交。` : "按开户指引联系办理，先确认本人资格与渠道权益。"}
               </p>
             </div>
           </div>
@@ -64,19 +74,19 @@ export function ArticleRegistrationCard({
         <section className={styles.benefits} aria-label={benefitTitle}>
           <div className={styles.benefitHeading}>
             <span className="text-sm font-bold text-slate-900 dark:text-slate-100">{benefitTitle}</span>
-            {singleBenefit?.value ? <strong className={cn(styles.benefitValue, "text-lg font-bold tracking-tight")}>{singleBenefit.value}</strong> : null}
-            {benefits?.period && !singleBenefit ? <span className="text-[11px] text-slate-500 dark:text-slate-400">{benefits.period}</span> : null}
+            {!compactPolicy && singleBenefit?.value ? <strong className={cn(styles.benefitValue, "text-lg font-bold tracking-tight")}>{singleBenefit.value}</strong> : null}
+            {benefits?.period && (!singleBenefit || compactPolicy) ? <span className="text-[11px] text-slate-500 dark:text-slate-400">{benefits.period}</span> : null}
           </div>
           <ul className={styles.benefitList}>
             {benefits ? benefits.items.map((item) => (
               <li key={item.label}>
-                <p className={singleBenefit ? "flex flex-wrap items-baseline gap-x-2 gap-y-1" : "text-xs leading-5 text-slate-500 dark:text-slate-400"}>
-                  {!singleBenefit ? <><strong className={cn(styles.benefitValue, "text-sm font-bold tracking-tight")}>{item.value}</strong>{" "}</> : null}
-                  <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">{item.label}</span>
-                  {singleBenefit && benefits.period ? <span className="text-[11px] text-slate-500 dark:text-slate-400">· {benefits.period}</span> : null}
-                  {!singleBenefit ? <span> · {item.condition}</span> : null}
+                <p className="text-xs leading-5 text-slate-600 dark:text-slate-300">
+                  {(!singleBenefit || compactPolicy) && item.value && <strong className={cn(styles.benefitValue, "text-sm")}>{item.value} </strong>}
+                  {item.label && <span className="font-semibold text-slate-700 dark:text-slate-200">{item.label}</span>}
+                  {singleBenefit && !compactPolicy && benefits.period && <span className="text-[11px]"> · {benefits.period}</span>}
+                  {(!singleBenefit || compactPolicy) && <>{item.label && " · "}{item.condition}</>}
                 </p>
-                {singleBenefit ? <p className="mt-0.5 text-xs leading-5 text-slate-500 dark:text-slate-400">{item.condition}</p> : null}
+                {singleBenefit && !compactPolicy && <p className="mt-0.5 text-xs leading-5 text-slate-500 dark:text-slate-400">{item.condition}</p>}
               </li>
             )) : benefitText ? <li className="text-sm leading-6 text-slate-700 dark:text-slate-200">{benefitText}</li> : (
               <li>
@@ -89,9 +99,10 @@ export function ArticleRegistrationCard({
               </li>
             )}
           </ul>
+          {benefits?.updatedAt && !compactPolicy ? <p className="mt-1.5 text-[11px] leading-5 text-slate-500 dark:text-slate-400">资料更新：{benefits.updatedAt}{benefits.sourceHref ? <> · <a href={benefits.sourceHref} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{benefits.sourceLabel ?? "规则来源"}</a></> : null}</p> : null}
           {benefits?.note ? <p className="mt-1.5 text-[11px] leading-5 text-slate-500 dark:text-slate-400">{benefits.note}</p> : null}
           {benefits?.detailsHref ? <a href={benefits.detailsHref} className={styles.benefitsLink}>
-            查看全部福利及条件
+            活动详情
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a> : null}
         </section>
@@ -110,6 +121,12 @@ export function ArticleRegistrationCard({
           </div>
         ) : null}
       </div>
+      {vipHref && <div className={styles.vipRow} data-registration-vip data-reading-chrome>
+        <p className={styles.vipTitle}><Crown size={16} aria-hidden="true" />达标后可申请加入 Wise VIP 群</p>
+        <a href={vipHref} className={styles.vipLink} aria-label={`用${brand?.name}账户申请 Wise VIP`}>
+          申请 VIP <ArrowUpRight size={15} aria-hidden="true" />
+        </a>
+      </div>}
     </aside>
   );
 }

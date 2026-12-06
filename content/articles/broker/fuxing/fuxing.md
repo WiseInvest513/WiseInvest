@@ -129,7 +129,7 @@ ok，那我们在聊完了复星的介绍之后，就具体来聊一下具体的
 
 首先我们打开咱们的应用商店，检索**星财富**，如图所示的即是复星证券的 APP 了，而后大家点击邀请码输入邀请码：`AGVPK3` 获取到 Wise 的独家支持与官方独家福利，而后选择 **CA 见证开户**。
 
-> [注册 复星证券 账户](https://h5.fotechwealth.com/pages/startAccount.html?channel=030005&aeCode=B2&invitationCode=AGVPK3&langType=zhCn) · 邀请码：**AGVPK3** · 福利：入金等值 10,000 港币，解锁免佣
+> [注册 复星证券 账户](https://h5.fotechwealth.com/pages/startAccount.html?channel=030005&aeCode=B2&invitationCode=AGVPK3&langType=zhCn) · 邀请码：**AGVPK3** · 福利：同步最新政策
 
 ![星财富 App 下载](./3.jpeg)
 

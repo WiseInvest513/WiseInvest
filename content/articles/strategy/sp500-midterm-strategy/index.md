@@ -139,7 +139,7 @@ readTime: 17
 
 [币安注册与使用教程](/articles/crypto/GaM38JYk){card}
 
-> [注册 币安 账户](https://www.bsmkweb.cc/register?ref=WISEBNB1) · 邀请码：**WISEBNB1** · 福利：永久 20% 交易手续费返佣
+> [注册 币安 账户](https://www.bsmkweb.cc/register?ref=WISEBNB1) · 邀请码：**WISEBNB1** · 福利：同步最新政策
 
 ### 复星证券：用证券账户查询标普 ETF
 
@@ -149,26 +149,26 @@ Wise 渠道已确认的核心权益是：填写邀请码 **AGVPK3**，入金等�
 
 [复星开户教程](/articles/broker/sQSbLRe8){card}
 
-> [注册 复星证券 账户](https://h5.fotechwealth.com/pages/startAccount.html?channel=030005&aeCode=B2&invitationCode=AGVPK3&langType=zhCn) · 邀请码：**AGVPK3** · 福利：入金等值 10,000 港币，解锁免佣
+> [注册 复星证券 账户](https://h5.fotechwealth.com/pages/startAccount.html?channel=030005&aeCode=B2&invitationCode=AGVPK3&langType=zhCn) · 邀请码：**AGVPK3** · 福利：同步最新政策
 
 ### BIT：稳定币资金与证券账户分开核对
 
 BIT 的[美股产品说明](https://www.bit.com/us-stocks)列明股票和 ETF 服务，并提供 USDT、USDC 资金入口，吸引力在于把加密资金与证券投资的使用流程连接起来。真正决定你买到了什么的，是证券账户中的订单与持仓记录，不能仅凭入金使用 USDT 或 USDC，就把证券 ETF 和股票代币混为一谈。
 
-完成证券账户申请后，再查询相应标普 ETF 是否向你的账户开放，并核对稳定币转换、资金划转和证券交易费用。平台注册完成不等于证券账户已经获批，也不代表目标基金一定可交易。下方是现有 11 月新人活动卡，抵扣卡与股票现金卡都有领取和使用条件，不能视为开户即到账现金，也不要假设股票卡可以抵扣所有 ETF 交易。
+完成证券账户申请后，再查询相应标普 ETF 是否向你的账户开放，并核对稳定币转换、资金划转和证券交易费用。平台注册完成不等于证券账户已经获批，也不代表目标基金一定可交易。下方注册卡同步展示最新渠道活动，抵扣卡与股票现金卡都有领取和使用条件，不能视为开户即到账现金，也不要假设股票卡可以抵扣所有 ETF 交易。
 
 [BIT 开户与入金教程](/articles/broker/YgNQGO57){card}
 
-> [注册 BIT 账户](https://invest.matrixport.com/newRegister/cn?invite_code=WISE666) · 邀请码：**WISE666**
+> [注册 BIT 账户](https://invest.matrixport.com/newRegister/cn?invite_code=WISE666) · 邀请码：**WISE666** · 福利：同步最新政策
 
 ### BBAE：美股账户，先核对基金与入金安排
 
 [BBAE 官方产品介绍](https://www.bbae.com/)列有股票和 ETF 服务，是美股证券账户入口。对于准备通过美股 ETF 参与的人，先核对真实开户材料、资金来源和转账方式，再搜索目标基金的交易页面。基金代码、产品全称、交易币种与是否启用融资，都值得在第一笔订单前看清楚。
 
-注册时在 BBAE App 对应的邀请栏填写 **stiibsmu3**。Wise 渠道已确认的条件是首次入金 **2,000 美元**后领取 **20 美元现金奖励**。这是一项开户渠道奖励，不能因为奖励不大或条件简单，就省略对账户成本和自身资格的核对。
+注册时在 BBAE App 对应的邀请栏填写 **stiibsmu3**。当前奖励金额、入金门槛与留存要求，集中展示在下方同步更新的注册卡中。这是一项开户渠道奖励，不能因为奖励不大或条件简单，就省略对账户成本和自身资格的核对。
 
 [BBAE 开户与入金教程](/articles/broker/I0AIBXus){card}
 
-> 注册 BBAE 账户 · 邀请码：**stiibsmu3** · 福利：首次入金 2,000 美元，领取 20 美元奖励
+> 注册 BBAE 账户 · 邀请码：**stiibsmu3** · 福利：同步最新政策
 
 选好适合自己的产品和账户之后，再把真实成交、分红、费用和退出日期记下来。到了复盘的时候，我们要比较的是自己到底执行了什么规则，而不只是看历史上那张“19 次上涨”的表。

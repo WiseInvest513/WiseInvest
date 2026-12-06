@@ -13,6 +13,8 @@ const defaultWiseVipPartners = [
     { slug: "tengda-securities", name: "腾达证券", type: "BROKERAGE" },
     { slug: "bbae", name: "BBAE 证券", type: "BROKERAGE" },
     { slug: "bit", name: "BIT 交易所", type: "EXCHANGE" },
+    { slug: "bit-securities", name: "BIT 证券", type: "BROKERAGE" },
+    { slug: "kraken", name: "Kraken 海妖", type: "EXCHANGE" },
     { slug: "other", name: "其他平台", type: "OTHER" },
   ].map((partner) => ({
     ...partner,

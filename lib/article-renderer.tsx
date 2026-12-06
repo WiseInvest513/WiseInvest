@@ -4,9 +4,10 @@ import { ArticleImage } from "@/components/article-image";
 import { ArticleRegistrationCard } from "@/components/article-registration-card";
 import { ArticleVipInvitation } from "@/components/article-vip-invitation";
 import { ArticleVipReferencePrompt } from "@/components/article-vip-reference-prompt";
-import type { ArticleVipReference, ArticleVipInvitation as VipInvitation } from "@/lib/article-vip-invitation";
+import { getArticleVipApplyHref, getRegistrationVipApplyHref, type ArticleVipReference, type ArticleVipInvitation as VipInvitation } from "@/lib/article-vip-invitation";
 import { ArticleLinkCard, ArticleLinkCardGroup, type ArticleLinkMetadata, type ArticleSeriesLinkMetadata } from "@/components/article-link-card";
 import { parseRegistrationCallout } from "@/lib/article-registration";
+import { getRegistrationBrand } from "@/lib/registration-brands";
 import { genUid } from "@/lib/article-uid";
 
 // ─── UID generation ────────────────────────────────────────
@@ -75,11 +76,15 @@ export function renderMarkdown(content: string, toc: { id: string; text: string;
   const cardPattern = /^\[([^\]]+)\]\(([^)]+)\)\{card\}$/;
   let tocIdx = 0; let i = 0; let k = 0;
   let vipShown = false;
+  let adjacentRegistrationHref: string | undefined;
+  let hasReferenceAnchor = false;
   const shownReferencePlatforms = new Set<string>();
 
   while (i < lines.length) {
     const line = lines[i];
     const trimmed = line.trim();
+
+    if (trimmed && !cardPattern.test(trimmed)) adjacentRegistrationHref = undefined;
 
     // Editorial placement after the relevant registration/opening steps.
     // This is optional reading chrome, never an automatic modal or a TOC item.
@@ -151,7 +156,7 @@ export function renderMarkdown(content: string, toc: { id: string; text: string;
         if (article && href) {
           cards.push(<ArticleLinkCard key={k++} article={article} href={mapHref ? mapHref(href) : href} />);
           const reference = vipReferences.get(href);
-          if (reference && !shownReferencePlatforms.has(reference.invitation.platform)) {
+          if (reference && getArticleVipApplyHref(reference.invitation) !== adjacentRegistrationHref && !shownReferencePlatforms.has(reference.invitation.platform)) {
             groupVipReferences.push({ ...reference, href: mapHref ? mapHref(href) : href });
             shownReferencePlatforms.add(reference.invitation.platform);
           }
@@ -166,7 +171,8 @@ export function renderMarkdown(content: string, toc: { id: string; text: string;
       }
       elements.push(cards.length > 1 ? <ArticleLinkCardGroup key={k++}>{cards}</ArticleLinkCardGroup> : cards[0]);
       if (groupVipReferences.length) {
-        elements.push(<div key={k++} id={shownReferencePlatforms.size === groupVipReferences.length ? "article-vip-reference" : undefined} className="scroll-mt-40" data-reading-chrome><ArticleVipReferencePrompt references={groupVipReferences} /></div>);
+        elements.push(<div key={k++} id={hasReferenceAnchor ? undefined : "article-vip-reference"} className="scroll-mt-40" data-reading-chrome><ArticleVipReferencePrompt references={groupVipReferences} /></div>);
+        hasReferenceAnchor = true;
       }
       continue;
     }
@@ -175,6 +181,8 @@ export function renderMarkdown(content: string, toc: { id: string; text: string;
     if (trimmed.startsWith("> ")) {
       const registration = parseRegistrationCallout(trimmed);
       if (registration) {
+        const brand = getRegistrationBrand(registration.href, registration.title);
+        adjacentRegistrationHref = getRegistrationVipApplyHref(brand?.name, registration.title, registration.codeLabel);
         elements.push(
           <ArticleRegistrationCard key={k++} {...registration} />
         );

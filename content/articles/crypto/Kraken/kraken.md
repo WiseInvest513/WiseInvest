@@ -94,7 +94,7 @@ OK，聊完了基本的注销，我们再来聊一聊新用户如何开户。
 
 我们这边给大家演示使用邮箱进行注册：输入自己的邮箱，然后填写邀请代码 **htsqfhfq**。
 
-> [注册 Kraken 海妖 账户](https://proinvite.kraken.com/rrru/4qmk2mx6) · 邀请码：**htsqfhfq**
+> [注册 Kraken 海妖 账户](https://proinvite.kraken.com/rrru/4qmk2mx6) · 邀请码：**htsqfhfq** · 福利：同步最新政策
 
 我这里给大家多说一下，通过这个邀请码，我们可以获取到什么奖励。
 

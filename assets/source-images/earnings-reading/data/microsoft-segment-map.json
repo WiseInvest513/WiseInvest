@@ -1,0 +1,22 @@
+{
+  "id": "microsoft-segment-map",
+  "kind": "official-data",
+  "sources": [
+    "https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q1/press-release-webcast"
+  ],
+  "data": {
+    "segments": [
+      "生产力与业务流程",
+      "智能云",
+      "更多个人计算"
+    ],
+    "revenues": [
+      33.02,
+      30.897,
+      13.756
+    ],
+    "cloud": 49.1,
+    "azure_growth_pct": 40,
+    "unit": "USD billions"
+  }
+}
