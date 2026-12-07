@@ -10,7 +10,7 @@ const { genUid } = require("../lib/article-uid.ts");
 
 // Exact local registration guides, not every article in these categories.
 const guides = [
-  { id: "biance-guide", categoryId: "crypto", platform: "Binance 币安", kind: "exchange", file: "crypto/biance/biance.md", uid: "GaM38JYk", title: "币安怎么买币？注册认证、C2C 入金与现货成交怎么核对" },
+  { id: "biance-guide", categoryId: "crypto", platform: "Binance 币安", kind: "exchange", file: "crypto/biance/biance.md", uid: "GaM38JYk", title: "币安注册与使用教程：从开户认证、入金到第一次现货买币" },
   { id: "okx-guide", categoryId: "crypto", platform: "OKX 欧易", kind: "exchange", file: "crypto/okx/okx.md", uid: "mAPQm7WZ", title: "OKX 怎么买币？注册认证、C2C 订单与现货成交" },
   { id: "bitget-exchange", categoryId: "crypto", platform: "Bitget", kind: "exchange", file: "crypto/Bitget/bitget.md", uid: "k3RVVcw4", title: "Bitget 怎么注册入金？认证、链上转入与赚币产品怎么看" },
   { id: "bybit-guide", categoryId: "crypto", platform: "Bybit", kind: "exchange", file: "crypto/bybit/bybit.md", uid: "e6utod7B", title: "Bybit 还能注册吗？资格、入金与活动规则怎么核对" },

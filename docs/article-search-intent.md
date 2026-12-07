@@ -79,11 +79,15 @@
 
 处理：保留公司商业模式主线；GPU/ASIC 比较专题承担技术选型问题。
 
+### 币安注册教程 新手 入金 现货
+
+2026-12-08 在 Google 实查[这条查询](https://www.google.com/search?q=%E5%B8%81%E5%AE%89%E6%B3%A8%E5%86%8C%E6%95%99%E7%A8%8B+%E6%96%B0%E6%89%8B+%E5%85%A5%E9%87%91+%E7%8E%B0%E8%B4%A7&hl=zh-CN)（简体中文，页脚显示香港，未登录）。自然结果包括币安广场的注册入金实操文，以及慢活夫妻的开户图解，摘要连续覆盖 KYC、2FA、资金划转和首次现货买入。本篇用原稿实拍串起以上步骤，解释支付完成、充值确认中、挂单和实际成交的区别；邀请返佣放进费用章，社群在文末。沿用现有网址。未获取搜索量或排名数据。
+
 ### 币安 注册 邀请码 手续费 返佣
 
 出现邀请码注册与返佣查询；大量结果是社区帖及渠道推广，不等于官方规则。
 
-处理：注册买币主篇承接新账户；元标题写明邀请码与手续费，收益比例继续读取已确认配置。
+2026-12-08 再查同一查询（Google，简体中文，页脚显示香港，未登录）。自然结果包括币安广场的个人邀请码帖、币安官方邀请返券活动与 UDN 博客；相关搜索出现“币安返佣在哪里看”。本篇据此把填写邀请码、确认邀请关系、查询受邀者返现分别写清。返佣比例取 Wise 渠道政策，返现记录入口取币安官方公告。免费群与 VIP 核验是本站注册后的服务需求，未将其记录为搜索流量数据。
 
 ### 币安 邀请码 忘记填 补绑
 
@@ -166,7 +170,7 @@
 
 | 文章 | 主查询 | 本地预览 | Google 记录 |
 | --- | --- | --- | --- |
-| [币安怎么买币？注册认证、C2C 入金与现货成交怎么核对](../content/articles/crypto/biance/biance.md) | 币安怎么买币 | [how-to-buy-crypto-on-binance](http://localhost:3002/articles/how-to-buy-crypto-on-binance) | `binance` |
+| [币安注册与使用教程：从开户认证、入金到第一次现货买币](../content/articles/crypto/biance/biance.md) | 币安注册教程、新手入金与现货操作 | [how-to-buy-crypto-on-binance](http://localhost:3002/articles/how-to-buy-crypto-on-binance) | `binance` |
 | [币安忘记填写邀请码怎么办？先查邀请关系，再看三种补绑情况](../content/articles/crypto/binance-referral/binance-referral.md) | 币安忘填邀请码怎么补填 | [add-binance-referral-code-after-registration](http://localhost:3002/articles/add-binance-referral-code-after-registration) | `binance-rebind` |
 | [Bitget 怎么注册入金？认证、链上转入与赚币产品怎么看](../content/articles/crypto/Bitget/bitget.md) | Bitget 怎么注册和链上充值 | [bitget-registration-and-funding](http://localhost:3002/articles/bitget-registration-and-funding) | `bitget` |
 | [Bitget 忘记填邀请码或想换绑怎么办？先看这两种情况](../content/articles/crypto/bitget-referral/bitget-referral.md) | Bitget 邀请码怎么补绑换绑 | [bitget-referral-code-change-and-binding](http://localhost:3002/articles/bitget-referral-code-change-and-binding) | `bitget-rebind` |
