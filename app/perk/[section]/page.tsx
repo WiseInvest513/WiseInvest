@@ -42,6 +42,7 @@ import { ProtectedContentLink } from "@/components/content-access-gate";
 import { isWiseInvestHref } from "@/lib/content-access";
 import { VipDiscoveryCard } from "@/components/vip-discovery-card";
 import styles from "./section-intro.module.css";
+import { BrokerSearchAnswer, BrokerSearchFaq } from "./broker-search-answer";
 
 export const dynamicParams = false;
 export const dynamic = "force-dynamic";
@@ -1008,6 +1009,8 @@ export default async function Perks2SectionPage(
           </div>
         )}
 
+        {section.slug === "broker" && <BrokerSearchAnswer section={section} />}
+
         <div className="space-y-4">
           {section.subcategories.map((subcategory) => (
             <SubcategoryBlock
@@ -1018,6 +1021,7 @@ export default async function Perks2SectionPage(
           ))}
         </div>
       </main>
+      {section.slug === "broker" && <BrokerSearchFaq />}
     </div>
   );
 }

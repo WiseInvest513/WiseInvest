@@ -485,7 +485,7 @@ export default function CardPageClient() {
   }, [filter, query]);
 
   return (
-    <div className="relative min-h-screen bg-slate-50 dot-grid dot-grid-light dark:bg-slate-950">
+    <div className="relative">
       {recommendationOpen && recommendedCard && (
         <div className="fixed inset-0 z-50 flex items-start justify-center bg-slate-950/35 px-4 pt-24 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-label="今日推荐卡片">
           <div className="relative w-full max-w-md rounded-3xl border border-amber-200 bg-white p-6 shadow-2xl dark:border-amber-800 dark:bg-slate-900">
@@ -500,7 +500,7 @@ export default function CardPageClient() {
           </div>
         </div>
       )}
-      <main className="relative z-[1] mx-auto max-w-7xl px-4 py-6 md:px-6 md:py-8">
+      <main className="relative z-[1] mx-auto max-w-7xl px-4 pb-6 pt-4 md:px-6 md:pb-8 md:pt-5">
         <section className="overflow-hidden rounded-[28px] border border-amber-200/70 bg-white/90 p-5 shadow-[0_18px_52px_rgba(15,23,42,0.07)] backdrop-blur-xl dark:border-amber-900/50 dark:bg-slate-900/90">
           <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_25rem] lg:items-end">
             <div>
@@ -512,7 +512,7 @@ export default function CardPageClient() {
                 虚拟 U 卡（U卡）资料库
               </h1>
               <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600 dark:text-slate-300">
-                想办 U卡、USDT卡或加密卡，指的都是同一类用加密资产支付的虚拟卡；搜索里写的 U card，通常也是这个意思。先对照大陆用户能不能申请、是否需要境外地址证明、开卡成本、消费／换汇费率，以及 Apple Pay / Google Pay 绑定情况。具体开卡步骤见各卡教程，本页只做对照选卡，不做单一卡片的逐步演示。
+                想办 U卡、USDT卡或加密卡，指的都是同一类用加密资产支付的虚拟卡；搜索里写的 U card，通常也是这个意思。人在大陆先核自己能不能申请，再比开卡成本、消费／换汇费率，以及 Apple Pay / Google Pay、支付宝、微信绑定情况。上面四步链到各卡教程；下面列表继续对照选卡，点进对应教程办理。
               </p>
             </div>
 

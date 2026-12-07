@@ -237,8 +237,9 @@ T0 用户一笔消费 400 USD，表面按 1% 算是 4U，但单笔上限只有 2
 [转币时的网络、地址和到账检查](/articles/crypto/oWHIVCLt?series=crypto-basics){card}
 [C2C 付款后的银行卡限制怎么区分](/articles/crypto/eGSleJwI?series=crypto-basics){card}
 
-如果卡已经开好，接下来就是订阅结账。填卡号、账单地址和确认续费，在这两篇继续：
+如果卡已经开好，接下来就是订阅结账。整条「开卡→充值→官网绑卡」可以先看流程文，再按需进入选卡或结账细节：
 
+[怎么用U卡订阅 ChatGPT？开卡、充值到绑卡一步走完](/articles/vcard/sWUbzCno){card}
 [ChatGPT 订阅选卡：先对照产品和付款要求](/articles/ai/4yMMHKEa){card}
 [ChatGPT 官方结账：账单地址与付款步骤](/articles/ai/AvKolCFm){card}
 
