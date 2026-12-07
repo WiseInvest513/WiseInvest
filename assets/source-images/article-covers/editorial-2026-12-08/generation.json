@@ -1,0 +1,168 @@
+{
+  "method": "内置 image_gen 分别生成主题场景。标题分两行排入，右上角合成网站指定的原始署名。",
+  "sourceDirectory": "assets/source-images/article-covers/editorial-2026-12-08",
+  "masterFile": "<id>.png（带主题标题、副标题与 Wise Invest 署名的正式封面）",
+  "backgroundFile": "backgrounds/<id>.png（排版用底图）",
+  "publicDirectory": "public/images/articles/covers",
+  "composition": {
+    "canvas": [
+      1600,
+      900
+    ],
+    "font": "Hiragino Sans GB",
+    "titleRows": [
+      [
+        82,
+        289
+      ],
+      [
+        82,
+        419
+      ]
+    ],
+    "titleSize": 112,
+    "titleColor": "#142b42",
+    "titleMaxWidth": 760,
+    "titleWidthOverrides": {
+      "anthropic-ipo": 666,
+      "tokenized-us-stocks": 661
+    },
+    "captionOrigin": [
+      83,
+      592
+    ],
+    "captionSize": 43,
+    "captionColor": "#3c4954",
+    "signature": "public/images/brand/wise-invest-signature.png",
+    "signatureWidth": 256,
+    "signatureTop": 32,
+    "signatureRight": 43,
+    "signatureCornerRadius": "20% of signature height",
+    "krakenMark": "public/images/registration/kraken.webp",
+    "thumbnail": [
+      640,
+      360
+    ],
+    "webpQuality": 60
+  },
+  "sharedPrompt": "Generate a single premium editorial photographic 3D still-life plate for a Chinese financial magazine article cover, landscape width:height 16:9. Place all objects on the RIGHT half (x 57–94 percent, y 23–86 percent), big enough for a 232px thumbnail. Keep left 53% very light, largely empty off-white for titles added later, and top-right corner empty for an original signature added later. Soft diagonal daylight, fine warm white gallery architecture, cool-white silver metal, restrained champagne-gold glints, deep navy accents, tactile materials and realistic contact shadows. Sophisticated calm restrained book-jacket photograph, clean geometric silhouettes, subject separation. Edge-to-edge background. No typography, labels, logos, watermarks, fake numbers, text, graphic frames, or people. Unique subject:",
+  "assets": [
+    {
+      "id": "spacex-how-to-buy",
+      "titleLines": [
+        "SpaceX 股票",
+        "怎么买？"
+      ],
+      "caption": "券商账户 · 交易资格",
+      "subject": "a slender, tall, unmarked realistic silver and white private launch vehicle on a miniature launch tower with a folded midnight-blue securities order slip at its foot. Strong diagonal perspective, intact nose visible below top margin"
+    },
+    {
+      "id": "anthropic-how-to-buy",
+      "titleLines": [
+        "Anthropic",
+        "股票怎么买？"
+      ],
+      "caption": "普通股 · 代币化权益",
+      "subject": "three separate upright share documents fanned like index dividers, saffron-orange fabric tab on the foreground certificate, other two etched translucent glass. Distinct outlines for three different ways of holding shares. A tailored small pen at foot"
+    },
+    {
+      "id": "naval-leverage",
+      "titleLines": [
+        "纳瓦尔的",
+        "杠杆思维"
+      ],
+      "caption": "劳动 · 资本 · 产品",
+      "subject": "a striking functional physical lever: one long navy enamel and brushed aluminium beam resting on a precision champagne-gold triangular fulcrum, a small dense brass cube lifting a larger translucent glass cube. The beam and both opposite loads connected, full mechanism in view"
+    },
+    {
+      "id": "buffett-florida-1998-speech",
+      "titleLines": [
+        "巴菲特 1998",
+        "佛罗里达演讲"
+      ],
+      "caption": "商学院问答 · 中文全文",
+      "subject": "a late-1990s university lectern in polished walnut, small brushed-metal gooseneck microphone over open ivory lecture notes, with classic round reading glasses on the pages; intimate and recognizable, only these objects, tactile print archive"
+    },
+    {
+      "id": "ai-capex-chain-map",
+      "titleLines": [
+        "AI 资本开支",
+        "流向哪里？"
+      ],
+      "caption": "芯片 · 光模块 · 电力",
+      "subject": "cutaway assembly of a single blue-black accelerator server blade, polished optical fiber connectors and two ivory power bus bars, large physically connected objects composed as one industrial still life"
+    },
+    {
+      "id": "easyclaw-ai-research-system",
+      "titleLines": [
+        "EasyClaw",
+        "AI 投研系统"
+      ],
+      "caption": "选股 · 盯盘 · 跟踪",
+      "subject": "an angled analyst’s compact silver monitor displaying one extremely simple unlabelled watchlist with muted teal and coral status dots, with a small watch dial and stacked navy-edged file tabs. No text or dense charts"
+    },
+    {
+      "id": "nasdaq-sp500-bluebook-guide",
+      "titleLines": [
+        "纳指与标普",
+        "投资蓝皮书"
+      ],
+      "caption": "全书导读",
+      "subject": "a beautiful dark ink-blue clothbound thick reference book, fine champagne foil line on spine, open ivory companion book with two fine navy bookmarks on a silver reading surface; blank covers, no letters, premium close-up editorial book photography"
+    },
+    {
+      "id": "sk-hynix-history",
+      "titleLines": [
+        "SK 海力士",
+        "存储芯片简史"
+      ],
+      "caption": "从 DRAM 到 HBM",
+      "subject": "exhibition-quality macro of an exploded layered stack of HBM silicon dies and a single older vintage memory chip in the foreground. Deep teal circuit laminate, exposed brushed metallic and gold interconnect edges, balanced electronics museum still life"
+    },
+    {
+      "id": "space-industry-top10-2026",
+      "titleLines": [
+        "商业航天",
+        "十家公司"
+      ],
+      "caption": "发射 · 卫星通信 · 遥感",
+      "subject": "a realistic compact metallic Earth-observation satellite spreading two navy solar arrays with blue glass photoelectric cells above a curved sliver of pale terrestrial globe, both panels fully visible. Cutaway display model shot in daylight"
+    },
+    {
+      "id": "ai-bubble-45-days",
+      "titleLines": [
+        "AI 股回调",
+        "45 天复盘"
+      ],
+      "caption": "估值 · 利率 · 流动性",
+      "subject": "one large clear glass sphere thinly cracked at its base with a little graphite processor die underneath, quiet and precarious, fine brass element, prism reflection on white stone. A concept of technology valuations under stress. No literal market data"
+    },
+    {
+      "id": "anthropic-ipo",
+      "titleLines": [
+        "Anthropic IPO",
+        "估值怎么看？"
+      ],
+      "caption": "发行定价 · 公开轮复盘",
+      "subject": "a carefully bound warm ivory IPO prospectus standing open with an amber paper edge, classic navy and brass financial calculator below, editorial still life about valuation, unmarked document with subtle impression of linework"
+    },
+    {
+      "id": "kraken-guide",
+      "titleLines": [
+        "Kraken 海妖",
+        "注册与出入金"
+      ],
+      "caption": "身份认证 · 银行转账",
+      "subject": "an elegant frost-silver smartphone in gentle perspective showing a violet generic two-arrow transfer symbol on a blank screen, beside one silver bank counter stamp and simple folded bank transfer slip. No pseudo-ui, no logos"
+    },
+    {
+      "id": "tokenized-us-stocks",
+      "titleLines": [
+        "代币化美股",
+        "与真股的区别"
+      ],
+      "caption": "价格敞口 · 股东权利",
+      "subject": "a crisp ivory engraved stock certificate with a subtle embossed seal, beside one thick navy-edged translucent glass token, standing separately with a visible gap, dramatic meaningful comparison, no lettering"
+    }
+  ]
+}
