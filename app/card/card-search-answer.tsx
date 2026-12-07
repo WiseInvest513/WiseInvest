@@ -71,34 +71,26 @@ export function CardSearchAnswer() {
   return (
     <>
       <SeoJsonLd data={createFaqJsonLd({ faqs: cardPageFaqs })} />
-      <section className="overflow-hidden rounded-[28px] border border-amber-200/70 bg-white/90 p-5 shadow-[0_18px_52px_rgba(15,23,42,0.07)] backdrop-blur-xl dark:border-amber-900/50 dark:bg-slate-900/90">
-        <p className="text-xs font-black uppercase tracking-[0.16em] text-amber-700 dark:text-amber-300">
-          怎么办 · 四步走完
-        </p>
-        <h2 className="mt-2 text-xl font-black text-slate-950 dark:text-white md:text-2xl">
-          想办 U 卡，按这四步来
+      <section className="border-t border-slate-200 pt-7 dark:border-slate-800">
+        <h2 className="text-xl font-bold text-slate-950 dark:text-white">
+          办卡可以按这四步
         </h2>
-        <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600 dark:text-slate-300">
-          U卡、USDT卡、加密卡说的是同一类产品。人在大陆要先核自己能不能申请，再比开卡成本和消费费率。
-          下面四步链到站内教程；本页卡片列表仍可用来对照选卡和进入各卡详情。
+        <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-500 dark:text-slate-400">
+          U卡、USDT卡、加密卡是同一类产品。人在大陆先核自己能不能申请，再比开卡成本和消费费率。每步链到站内教程，上面的列表继续用来对照选卡。
         </p>
-        <ol className="mt-5 grid gap-3 md:grid-cols-2">
+        <ol className="mt-5 grid gap-x-8 gap-y-5 md:grid-cols-2">
           {steps.map((step, index) => (
-            <li
-              key={step.title}
-              className="rounded-2xl border border-slate-200/90 bg-slate-50/80 p-4 dark:border-slate-800 dark:bg-slate-950/60"
-            >
-              <div className="text-[11px] font-black uppercase tracking-[0.14em] text-amber-600 dark:text-amber-400">
-                步骤 {index + 1}
-              </div>
-              <h3 className="mt-1 text-sm font-black text-slate-950 dark:text-white">{step.title}</h3>
-              <p className="mt-2 text-xs font-semibold leading-5 text-slate-600 dark:text-slate-400">{step.body}</p>
-              <div className="mt-3 flex flex-wrap gap-2">
+            <li key={step.title} className="min-w-0">
+              <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                {index + 1}. {step.title}
+              </h3>
+              <p className="mt-1.5 text-xs leading-6 text-slate-500 dark:text-slate-400">{step.body}</p>
+              <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
                 {step.links.map((link) => (
                   <Link
                     key={link.href + link.label}
                     href={link.href}
-                    className="inline-flex rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-black text-amber-800 hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-900/20 dark:text-amber-300 dark:hover:bg-amber-900/35"
+                    className="text-xs font-medium text-slate-700 underline decoration-slate-300 underline-offset-2 hover:text-amber-700 dark:text-slate-300 dark:decoration-slate-600 dark:hover:text-amber-300"
                   >
                     {link.label}
                   </Link>

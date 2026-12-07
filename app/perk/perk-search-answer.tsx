@@ -68,14 +68,12 @@ export function PerkSearchAnswer() {
     <>
       <SeoJsonLd data={createFaqJsonLd({ faqs: perkOverviewFaqs })} />
       <section className={styles.searchAnswer} aria-labelledby="perk-search-answer-title">
-        <p className={styles.searchAnswerLabel}>搜索直接答 · 2026 年 12 月核对</p>
         <h2 id="perk-search-answer-title" className={styles.searchAnswerTitle}>
-          开户福利、返佣和 U 卡入口这页怎么走？
+          各分区看什么
         </h2>
         <p className={styles.searchAnswerLead}>
-          这页是 Wise 福利中心的<strong>总目录</strong>：集中找券商开户福利、交易所返佣、银行卡和虚拟 U 卡入口。
-          某一档活动现在还能不能领，要看对应分区页／产品卡上当时写明的条件与期限——页里没有写的数字，这里也不另编。
-          选定方向后，再进下方精选或分区目录办理。
+          这页是福利中心的总目录，用来找券商开户福利、交易所返佣、银行卡和虚拟 U 卡入口。
+          某一档活动现在还能不能领，看对应分区页／产品卡上当时写明的条件与期限；页里没有写的数字，这里也不另编。资料按 2026 年 12 月整理。
         </p>
         <div className={styles.searchAnswerTableWrap}>
           <table className={styles.searchAnswerTable}>

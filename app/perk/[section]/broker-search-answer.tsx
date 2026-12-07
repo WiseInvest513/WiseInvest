@@ -96,48 +96,45 @@ export function BrokerSearchAnswer({ section }: { section: Perks2Section }) {
   return (
     <>
       <SeoJsonLd data={createFaqJsonLd({ faqs: brokerPerkFaqs })} />
-      <section className="mb-5 overflow-hidden rounded-[24px] border border-amber-200/80 bg-white/95 p-5 shadow-[0_18px_54px_rgba(15,23,42,0.07)] ring-1 ring-amber-100/80 dark:border-amber-900/50 dark:bg-slate-900/95 dark:ring-amber-950/40 md:p-6">
-        <p className="text-xs font-black uppercase tracking-[0.16em] text-amber-700 dark:text-amber-300">
-          搜索直接答 · 2026 年 12 月核对
-        </p>
-        <h2 className="mt-2 text-xl font-black text-slate-950 dark:text-white md:text-2xl">
-          证券开户福利这页看什么？
+      <section className="mt-8 border-t border-slate-200 pt-7 dark:border-slate-800">
+        <h2 className="text-xl font-bold text-slate-950 dark:text-white">
+          当前可见福利对照
         </h2>
-        <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">
-          这页用来对照港美股及相关券商的<strong>开户福利</strong>和<strong>邀请入口</strong>。2026 年 12
-          月页内能看到的主要福利类型包括：{benefitTypes.join("、") || "入金奖励、免佣、赠股与渠道邀请权益"}。
-          代表券商有 {representatives || "BIT、BBAE、复星、致富、腾达、长桥"} 等。数字和条件都来自下方产品卡当时展示，不另编优惠额。
-          选定后，再到对应卡片办理开户或进入教程。
+        <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-500 dark:text-slate-400">
+          这页对照港美股及相关券商的开户福利和邀请入口。2026 年 12 月页内能看到的主要类型包括
+          {benefitTypes.join("、") || "入金奖励、免佣、赠股与渠道邀请权益"}
+          ；代表券商有 {representatives || "BIT、BBAE、复星、致富、腾达、长桥"} 等。
+          数字和条件都来自上方产品卡当时展示，不另编优惠额。要办理，回到对应卡片或教程。
         </p>
 
-        <div className="mt-5 overflow-x-auto rounded-2xl border border-slate-200/90 dark:border-slate-800">
-          <table className="min-w-[720px] w-full border-separate border-spacing-0 text-left text-sm">
+        <div className="mt-5 overflow-x-auto">
+          <table className="min-w-[720px] w-full border-collapse text-left text-sm">
             <thead>
-              <tr className="bg-slate-50 text-[11px] font-black uppercase tracking-[0.12em] text-slate-400 dark:bg-slate-950">
-                <th className="border-b border-slate-200 px-3 py-3 dark:border-slate-800">券商</th>
-                <th className="border-b border-slate-200 px-3 py-3 dark:border-slate-800">当前可见福利</th>
-                <th className="border-b border-slate-200 px-3 py-3 dark:border-slate-800">主要条件</th>
+              <tr className="text-xs font-semibold text-slate-400">
+                <th className="border-b border-slate-200 py-2.5 pr-4 font-semibold dark:border-slate-800">券商</th>
+                <th className="border-b border-slate-200 py-2.5 pr-4 font-semibold dark:border-slate-800">当前可见福利</th>
+                <th className="border-b border-slate-200 py-2.5 font-semibold dark:border-slate-800">主要条件</th>
               </tr>
             </thead>
             <tbody>
               {products.map((product) => (
                 <tr key={product.id} className="align-top">
-                  <td className="border-b border-slate-100 px-3 py-3 font-black text-slate-950 dark:border-slate-800 dark:text-white">
+                  <td className="border-b border-slate-100 py-3 pr-4 text-sm font-semibold text-slate-900 dark:border-slate-800 dark:text-slate-100">
                     <a href={`#product-${product.id}`} className="underline-offset-2 hover:underline">
                       {product.title}
                     </a>
                     {product.tutorialLink ? (
-                      <div className="mt-1 text-xs font-bold text-amber-700 dark:text-amber-300">
+                      <div className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">
                         <Link href={product.tutorialLink} className="hover:underline">
                           开户教程
                         </Link>
                       </div>
                     ) : null}
                   </td>
-                  <td className="border-b border-slate-100 px-3 py-3 text-xs font-semibold leading-5 text-slate-700 dark:border-slate-800 dark:text-slate-300">
+                  <td className="border-b border-slate-100 py-3 pr-4 text-xs leading-6 text-slate-600 dark:border-slate-800 dark:text-slate-400">
                     {formatBenefit(product)}
                   </td>
-                  <td className="border-b border-slate-100 px-3 py-3 text-xs font-semibold leading-5 text-slate-600 dark:border-slate-800 dark:text-slate-400">
+                  <td className="border-b border-slate-100 py-3 text-xs leading-6 text-slate-500 dark:border-slate-800 dark:text-slate-400">
                     {formatCondition(product)}
                   </td>
                 </tr>
@@ -145,8 +142,8 @@ export function BrokerSearchAnswer({ section }: { section: Perks2Section }) {
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-xs leading-5 text-slate-500 dark:text-slate-400">
-          表内链接指向下方产品卡或站内教程。活动会变档，办理前再对一次卡上「查看福利条件与期限」。
+        <p className="mt-3 text-xs leading-5 text-slate-400">
+          表内链接指向上方产品卡或站内教程。活动会变档，办理前再对一次卡上「查看福利条件与期限」。
         </p>
       </section>
     </>

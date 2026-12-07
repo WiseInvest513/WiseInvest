@@ -48,10 +48,10 @@ export default function CardPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(cardJsonLd) }}
       />
       <div className="relative min-h-screen bg-slate-50 dot-grid dot-grid-light dark:bg-slate-950">
-        <div className="relative z-[1] mx-auto max-w-7xl px-4 pt-6 md:px-6 md:pt-8">
+        <CardPageClient />
+        <div className="relative z-[1] mx-auto max-w-7xl px-4 pb-2 md:px-6">
           <CardSearchAnswer />
         </div>
-        <CardPageClient />
         <CardSearchFaq />
       </div>
     </>

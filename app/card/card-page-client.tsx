@@ -500,7 +500,7 @@ export default function CardPageClient() {
           </div>
         </div>
       )}
-      <main className="relative z-[1] mx-auto max-w-7xl px-4 pb-6 pt-4 md:px-6 md:pb-8 md:pt-5">
+      <main className="relative z-[1] mx-auto max-w-7xl px-4 py-6 md:px-6 md:py-8">
         <section className="overflow-hidden rounded-[28px] border border-amber-200/70 bg-white/90 p-5 shadow-[0_18px_52px_rgba(15,23,42,0.07)] backdrop-blur-xl dark:border-amber-900/50 dark:bg-slate-900/90">
           <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_25rem] lg:items-end">
             <div>
@@ -512,7 +512,7 @@ export default function CardPageClient() {
                 虚拟 U 卡（U卡）资料库
               </h1>
               <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600 dark:text-slate-300">
-                想办 U卡、USDT卡或加密卡，指的都是同一类用加密资产支付的虚拟卡；搜索里写的 U card，通常也是这个意思。人在大陆先核自己能不能申请，再比开卡成本、消费／换汇费率，以及 Apple Pay / Google Pay、支付宝、微信绑定情况。上面四步链到各卡教程；下面列表继续对照选卡，点进对应教程办理。
+                想办 U卡、USDT卡或加密卡，指的都是同一类用加密资产支付的虚拟卡；搜索里写的 U card，通常也是这个意思。人在大陆先核自己能不能申请，再比开卡成本、消费／换汇费率，以及 Apple Pay / Google Pay、支付宝、微信绑定情况。点进对应教程办理；办理步骤在列表下方。
               </p>
             </div>
 

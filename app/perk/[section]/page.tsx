@@ -1009,8 +1009,6 @@ export default async function Perks2SectionPage(
           </div>
         )}
 
-        {section.slug === "broker" && <BrokerSearchAnswer section={section} />}
-
         <div className="space-y-4">
           {section.subcategories.map((subcategory) => (
             <SubcategoryBlock
@@ -1020,6 +1018,8 @@ export default async function Perks2SectionPage(
             />
           ))}
         </div>
+
+        {section.slug === "broker" && <BrokerSearchAnswer section={section} />}
       </main>
       {section.slug === "broker" && <BrokerSearchFaq />}
     </div>

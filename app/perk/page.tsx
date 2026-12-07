@@ -117,8 +117,6 @@ export default function PerkPage() {
           <PerkSearch entries={perkSearchEntries} />
         </header>
 
-        <PerkSearchAnswer />
-
         <nav className={styles.categoryLaunchpad} aria-label="选择福利需求">
           {overviewTopics.map((topic) => <a href={`#${topic.id}`} key={topic.id} className={styles.categoryLink}>
             <PerkArtwork name={categoryDetails[topic.id].artwork} />
@@ -160,6 +158,7 @@ export default function PerkPage() {
           <a href="https://vip.wise-invest.org/join" target="_blank" rel="noopener noreferrer" className={styles.vipAction}>了解 Wise VIP<ArrowUpRight size={19} aria-hidden="true" /></a>
         </section>
         <p className={styles.notice}>合作福利与申请条件以各平台页面为准。</p>
+        <PerkSearchAnswer />
         <PerkSearchFaq />
       </div>
     </div>
