@@ -5,6 +5,7 @@ export const articleCategoryIcons = {
   offers: icon("offers"),
   domestic: icon("domestic"),
   index: icon("index"),
+  industry: icon("industry"),
   strategy: icon("strategy"),
   crypto: icon("crypto"),
   predict: icon("predict"),

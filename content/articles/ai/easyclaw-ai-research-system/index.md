@@ -1,7 +1,7 @@
 ---
 id: easyclaw-ai-research-system
 title: EasyClaw 是什么？一套会选股、盯盘、追踪逻辑的 AI 投研系统
-categoryId: strategy
+categoryId: ai
 date: 2026-07-15
 readTime: 14
 tocDepth: 2

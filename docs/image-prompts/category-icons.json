@@ -112,6 +112,16 @@
         "assets/source-images/article-category-icons/simcard-ivory.png"
       ],
       "original": "/Users/balala/.codex/generated_images/01a09510-5d13-7350-8932-7297c6e069d8/exec-4d1b4bc6-a47b-49f9-999e-ba0cba206e29.png"
+    },
+    {
+      "id": "industry",
+      "method": "built-in image_gen",
+      "prompt": "Same wise-editorial-3d icon style on alpha canvas. Subject: three offset ivory ceramic industrial layer tiles stacked like a short supply-chain staircase, navy grooves, champagne pins, a small teal pipe down one side. Represents industry-chain research.",
+      "references": [
+        "/Users/balala/.codex/skills/wise-editorial-3d/assets/broker.png",
+        "assets/source-images/article-category-icons/simcard-ivory.png"
+      ],
+      "original": "assets/source-images/article-category-icons/industry-ivory.png"
     }
   ],
   "pilot": "simcard: see simcard-category-icon.md"

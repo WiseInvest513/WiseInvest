@@ -1,7 +1,7 @@
 ---
 id: space-industry-top10-2026
 title: 2026 商业航天上市公司怎么看？从 SpaceX 到 Rocket Lab
-categoryId: strategy
+categoryId: industry
 date: 2026-06-30
 readTime: 16
 tocDepth: 2

@@ -1,7 +1,7 @@
 ---
 id: ai-capex-chain-map
 title: AI产业链怎么看？从一美元 CAPEX 看懂 GPU、HBM、光模块到电力
-categoryId: strategy
+categoryId: industry
 date: 2026-08-08
 readTime: 28
 tocDepth: 2

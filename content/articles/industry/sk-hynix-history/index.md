@@ -1,7 +1,7 @@
 ---
 id: sk-hynix-history
 title: SK海力士是怎么成为AI内存之王的？四十年简史
-categoryId: strategy
+categoryId: industry
 date: 2026-07-08
 readTime: 9
 tocDepth: 2
