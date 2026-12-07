@@ -1,6 +1,6 @@
 # 文章搜索意图审阅（本地待审）
 
-原有 147 篇已配置英文网址；本轮追加的 **128 篇完整阅读与 Google 检索已完成**，另补 2 篇主查询。累计 **150 条实际查询记录**。补齐 Gate 交易所独立教程后，当前共有 **148 篇**本地文章。本轮没有搜索量、关键词难度或 Search Console 点击数据，不能把搜索结果数量当作需求量。
+原有 147 篇已配置英文网址；本轮追加的 **128 篇完整阅读与 Google 检索已完成**，另补 2 篇主查询。原批次累计 **150 条实际查询记录**；12 月 8 日的补充检索另记在对应主题下。补齐 Gate 交易所独立教程后，当前共有 **148 篇**本地文章。本轮没有搜索量、关键词难度或 Search Console 点击数据，不能把搜索结果数量当作需求量。
 
 首批 12 篇加密重点页面已有对应 Google 检索记录（含 Gate 卡片与交易所需求的区别）；仍不等于其所有次级查询或时效事实核验完毕。
 
@@ -101,6 +101,8 @@
 
 处理：明确交易所账户；钱包卡另设教程，不混用同品牌收益及邀请规则。
 
+2026-12-08 检索 [Bitget 怎么注册 从币安充值 现货买币](https://www.google.com/search?hl=zh-CN&q=Bitget%20%E6%80%8E%E4%B9%88%E6%B3%A8%E5%86%8C%20%E4%BB%8E%E5%B8%81%E5%AE%89%E5%85%85%E5%80%BC%20%E7%8E%B0%E8%B4%A7%E4%B9%B0%E5%B8%81)（Google，简体中文，香港，未登录）。结果同时出现 Bitget Wallet、Raysky 教程和 Invest Nav 注册教程。本篇明确交易所账户的收款入口，演示从币安和欧易转入时的网络选择，再接现货买入与成交记录；钱包和老账户补绑各有独立入口。
+
 ### Bitget 邀请码 忘记填 换绑
 
 结果包含不能补填、注销等待、补救绑定等相互冲突说法，还混入钱包卡绑定。
@@ -112,6 +114,8 @@
 结果既有交易所返佣也有 DEX 邀请计划，相关问题关注邀请码用途和费率。
 
 处理：主篇明确交易所注册/C2C/现货；不把 DEX 钱包邀请规则套入交易所账户。
+
+2026-12-08 检索 [欧易 OKX 注册 C2C 买 USDT 怎么付款](https://www.google.com/search?hl=zh-CN&q=%E6%AC%A7%E6%98%93%20OKX%20%E6%B3%A8%E5%86%8C%20C2C%20%E4%B9%B0%20USDT%20%E6%80%8E%E4%B9%88%E4%BB%98%E6%AC%BE)（Google，简体中文，香港，未登录）。结果包括欧易官方 C2C 帮助与快捷买币页、UDN 操作教程和视频。正文按注册、确认订单、实际付款、等待放币、查资金账户串联，并用历史订单说明估价和最终应付金额的区别。
 
 ### Gate 注册 邀请码 返佣
 
@@ -172,7 +176,7 @@
 | --- | --- | --- | --- |
 | [币安注册与使用教程：从开户认证、入金到第一次现货买币](../content/articles/crypto/biance/biance.md) | 币安注册教程、新手入金与现货操作 | [how-to-buy-crypto-on-binance](http://localhost:3002/articles/how-to-buy-crypto-on-binance) | `binance` |
 | [币安忘记填写邀请码怎么办？先查邀请关系，再看三种补绑情况](../content/articles/crypto/binance-referral/binance-referral.md) | 币安忘填邀请码怎么补填 | [add-binance-referral-code-after-registration](http://localhost:3002/articles/add-binance-referral-code-after-registration) | `binance-rebind` |
-| [Bitget 怎么注册入金？认证、链上转入与赚币产品怎么看](../content/articles/crypto/Bitget/bitget.md) | Bitget 怎么注册和链上充值 | [bitget-registration-and-funding](http://localhost:3002/articles/bitget-registration-and-funding) | `bitget` |
+| [Bitget 怎么注册和入金？从身份认证、转入 USDT 到第一笔现货订单](../content/articles/crypto/Bitget/bitget.md) | Bitget 怎么注册和链上充值 | [bitget-registration-and-funding](http://localhost:3002/articles/bitget-registration-and-funding) | `bitget` |
 | [Bitget 忘记填邀请码或想换绑怎么办？先看这两种情况](../content/articles/crypto/bitget-referral/bitget-referral.md) | Bitget 邀请码怎么补绑换绑 | [bitget-referral-code-change-and-binding](http://localhost:3002/articles/bitget-referral-code-change-and-binding) | `bitget-rebind` |
 | [第一次买币去哪？大陆资格、手续费对比与交易所入口怎么选](../content/articles/crypto/crypto-buying-platforms/index.md) | 买币选择哪个交易所 | [how-to-choose-a-crypto-exchange](http://localhost:3002/articles/how-to-choose-a-crypto-exchange) | `exchange-comparison` |
 | [C2C 怎么买 USDT？币安付款、收币、到账与冻卡注意](../content/articles/crypto/crypto-c2c-funding/index.md) | C2C 怎么买 USDT | [how-to-buy-usdt-with-p2p](http://localhost:3002/articles/how-to-buy-usdt-with-p2p) | `p2p-buy` |

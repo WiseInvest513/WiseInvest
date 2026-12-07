@@ -74,7 +74,7 @@ test('recorded promotions, card fees, transfer examples and regular investments 
   assert.match(read('content/articles/vcard/Gate/Gate.md'), /首笔充值大于 100U 之后，也可以领取到额外的 50U 奖励/);
   assert.match(read('content/articles/vcard/MP/MP.md'), /开卡及制卡费用是 \*\*100 USDT\*\*/);
   assert.match(read('content/articles/vcard/Bybit/bybit.md'), /原稿记录过充值约 \*\*100U\*\*.*历史活动样本/);
-  assert.match(read('content/articles/crypto/Bitget/bitget.md'), /!\[成功充值 100U 到 Bitget\]\(\.\/22.png\)/);
+  assert.match(read('content/articles/crypto/Bitget/bitget.md'), /!\[Bitget 首页显示约 100 USDT 的总资产估值，单笔到账请查充值记录\]\(\.\/22.png\)/);
   const bybit = read('content/articles/crypto/bybit/bybit.md').replace(/\*\*/g, '');
   const bybitReward = bybit.split('\n').find(line => /20U 等值代币任务/.test(line));
   assert.ok(bybitReward, 'The historical Bybit reward task remains recorded');
@@ -89,7 +89,7 @@ test('recorded promotions, card fees, transfer examples and regular investments 
   const okx = read('content/articles/crypto/okx/okx.md');
   assert.match(okx, /福利：同步最新政策/);
   assert.doesNotMatch(okx, /价值 100U (?:的)?新手奖励/);
-  assert.match(read('content/articles/crypto/biance/biance.md'), /每周 100U 的 BTC\/ETH/);
+  assert.match(read('content/articles/crypto/biance/biance.md'), /连续 23 周记录自己的 BTC 和 ETH 定投/);
   assert.match(read('app/practice/dca-investment/page.tsx'), /每周末定投 BTC \/ ETH 各 100U/);
 });
 
