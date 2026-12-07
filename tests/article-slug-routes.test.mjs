@@ -130,7 +130,7 @@ test('search titles describe the article without replacing its authored heading'
  assert.equal(buildArticleMetadata(plain).openGraph.title,plain.title);
 });
 
-test('invalid old article paths get a real 404 before streaming; account protection remains active',()=>{
+test('unknown slugs and old article paths get a real 404 before streaming; real categories and account protection remain active',()=>{
  const pageLoad=createTsLoader({
   'next/server':{NextResponse:{
    next:()=>({kind:'next'}),
@@ -143,6 +143,12 @@ test('invalid old article paths get a real 404 before streaming; account protect
  const {middleware}=pageLoad('middleware.ts');
  const request=pathname=>({url:'https://www.wise-invest.org'+pathname,nextUrl:new URL('https://www.wise-invest.org'+pathname),cookies:{get:()=>undefined}});
  assert.equal(middleware(request('/articles/unknown/abcdefgh')).status,404);
+ assert.equal(middleware(request('/articles/not-a-real-seo-slug')).status,404);
+ assert.equal(middleware(request('/articles/not-a-real-seo-slug/?tag=a')).status,404);
+ for(const category of pageLoad('lib/articles-data.ts').categories){
+  assert.equal(middleware(request(`/articles/${category.id}`)).kind,'next',category.id);
+ }
+ assert.equal(middleware(request('/articles?q=bitcoin')).kind,'next');
  const legacy=middleware(request('/articles/crypto/GaM38JYk?series=crypto-basics&tag=a&tag=b'));
  assert.equal(legacy.status,308);
  const target=new URL(legacy.url);

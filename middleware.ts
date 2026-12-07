@@ -4,8 +4,10 @@ import { WISE_DEV_PREVIEW_COOKIE, isDevPreviewCookieValue } from "@/lib/identity
 import { requiresLoginForContent } from "@/lib/content-access";
 import { getArticleIdByPath, getArticleRoute } from "@/lib/article-routes";
 import { getArticleTag } from "@/lib/article-learning-catalog";
+import { categories } from "@/lib/articles-data";
 
 const authCookieNames = ["authjs.session-token", "__Secure-authjs.session-token"];
+const articleCategoryIds = new Set(categories.map((category) => category.id));
 
 function hasAuthSessionCookie(request: NextRequest) {
   return authCookieNames.some((name) => Boolean(request.cookies.get(name)?.value));
@@ -39,12 +41,14 @@ export function middleware(request: NextRequest) {
       return NextResponse.redirect(destination, 308);
     }
   }
-  // Reject nonexistent legacy article paths before the root loading boundary
-  // starts streaming a 200 response. Tag collections are not legacy article URLs.
+  // Reject unknown slugs and legacy paths before the root loading boundary
+  // starts streaming a 200 response. Keep real categories and tag collections.
+  const articleSegment = request.nextUrl.pathname.match(/^\/articles\/([^/]+)\/?$/)?.[1];
+  const invalidSlug = articleSegment && !articleId && !articleCategoryIds.has(articleSegment);
   const articlePath = request.nextUrl.pathname.match(/^\/articles\/([^/]+)\/([^/]+)\/?$/);
   const invalidTag = articlePath?.[1] === "tags" && !getArticleTag(articlePath[2]);
   const invalidArticle = articlePath && !["series", "tags"].includes(articlePath[1]) && !getArticleIdByPath(request.nextUrl.pathname);
-  if (invalidTag || invalidArticle) {
+  if (invalidSlug || invalidTag || invalidArticle) {
     return NextResponse.rewrite(new URL("/404", request.url), { status: 404 });
   }
   const response = getAuthResponse(request);
