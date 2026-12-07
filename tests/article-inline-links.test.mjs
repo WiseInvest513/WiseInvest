@@ -1,3 +1,4 @@
+import { loadTsModule as loadShared } from './helpers/load-ts-module.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
@@ -24,6 +25,7 @@ new Function('require', 'module', 'exports', compiled)(name => {
     new Function('module', 'exports', ts.transpileModule(helperSource, { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText)(helper, helper.exports);
     return helper.exports;
   }
+  if (name.startsWith('@/lib/')) return loadShared(name.slice(2) + '.ts');
   return require(name);
 }, module, module.exports);
 const { renderInline } = module.exports;

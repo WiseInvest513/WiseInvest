@@ -13,6 +13,8 @@ function load(relative){
  const module={exports:{}};modules.set(file,module);
  const code=ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true}}).outputText;
  new Function('require','module','exports',code)(name=>{
+    if (name.endsWith('article-url-registry.json')) return { __esModule: true, default: JSON.parse(fs.readFileSync(new URL('../lib/article-url-registry.json', import.meta.url), 'utf8')) };
+
   if(name==='fs'||name==='path'||name.startsWith('node:'))return nativeRequire(name);
   if(name==='next/headers')return {cookies:async()=>({get:key=>jar.has(key)?{value:jar.get(key)}:undefined})};
   if(name==='@/lib/identity/content-viewer')return {getContentViewerTier:async()=>tier};
@@ -26,7 +28,7 @@ function load(relative){
  },module,module.exports);return module.exports;
 }
 const meter=load('lib/article-reading-meter.ts'), cookie=load('lib/article-reading-meter-cookie.ts'), server=load('lib/article-reading-meter-server.ts');
-const api=load('app/api/articles/reading/route.ts'), list=load('app/api/articles-fs/route.ts'), page=load('app/articles/[categoryId]/[uid]/page.tsx');
+const api=load('app/api/articles/reading/route.ts'), list=load('app/api/articles-fs/route.ts'), page={ default: async ({ params, searchParams }) => { const { categoryId, uid } = await params; const a = load('lib/articles.ts').getAllArticles().find(a => a.categoryId === categoryId && (a.slug === uid || load('lib/article-uid.ts').genUid(a.id) === uid)); if (!a) throw Error('not found'); return load('app/articles/article-page.tsx').renderArticlePage(a, await searchParams); } };
 const {getAllArticles,getArticleRoute}=load('lib/articles.ts');
 const articles=getAllArticles();const now=Date.now(), key=i=>cookie.readingKey('test-'+i);
 const req=(id,origin='http://localhost')=>({nextUrl:new URL('http://localhost/api/articles/reading'),headers:new Headers({origin}),json:async()=>({articleId:id})});

@@ -1,5 +1,7 @@
 ---
 id: index-qa-2
+seoTitle: 纳指基金下跌怎么办？资金安排、回撤应对与持有检查
+slug: nasdaq-sp500-portfolio-management-questions
 guideAudience: 已经开始持有指数基金，想调整资金安排的人 | 遇到回撤或未来用钱需求，不知道如何复核计划的人
 guideOutcomes: 按资金用途思考投入与退出，而非套固定仓位 | 检查回撤、渠道差异和持有期间需要跟踪的指标
 guidePrepare: 列出应急资金、未来用钱时间与现有持仓；可先读第一期问答，再对照自己的持有问题。
@@ -19,7 +21,7 @@ tocDepth: 3
 
 **这一课关注如何让投资计划适应自己的生活。** 建仓方式还不清楚的朋友，可以先补上下面的第一期问答；已经开始投资的朋友，可以直接从目录找到自己的问题。
 
-[第一期问答](/articles/index/iAj0LfIU){card}
+[第一期问答](/articles/nasdaq-sp500-dca-vs-lump-sum){card}
 
 ## 一、不同金额，先按用途分，再谈投资比例
 
@@ -105,7 +107,7 @@ tocDepth: 3
 
 要换产品，先把旧产品退出费用和新产品进入成本算一遍。一个阶段涨得慢，不一定值得立即切换。下面的场内外基金教程讲解了具体比较方法。
 
-[场内与场外基金怎么选](/articles/index/26IkwBvR){card}
+[场内与场外基金怎么选](/articles/exchange-traded-vs-off-exchange-funds){card}
 
 ## 四、定期检查时，别只盯着累计盈利
 
@@ -119,7 +121,7 @@ tocDepth: 3
 
 如果改成4%或7%的假设，20年后的结果分别约为21.91万元、38.70万元。假设稍微变化，长期结果就差很多。完整的投入与目标测算，可以继续看下面的计算示例。
 
-[复利与定投计算](/articles/index/uikdmSlX){card}
+[复利与定投计算](/articles/dollar-cost-averaging-and-compound-growth){card}
 
 ### 10. 持有场外基金，应该定期检查哪些指标？
 

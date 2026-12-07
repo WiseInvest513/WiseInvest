@@ -1,5 +1,6 @@
 ---
 id: hk-bank-comparison
+slug: hong-kong-bank-account-comparison
 guideAudience: 想办港卡却不知道先开众安、汇丰还是见证路径的人 | 已看过多篇单行开户教程，需要先按能否到港、费用与入金用途做对比的人
 guideOutcomes: 用能否远程／见证、月费与低结存、入金出海用途、适合谁四条标准筛出更合适的账户类型 | 知道对比表只能缩小范围，完整开户与费用以对应专文和官方／账户页为准
 guidePrepare: 先写清主要用途（券商入金、港币收付款、访港消费或暂时无法赴港）、本人能否在港提交申请、以及可接受的账户维护成本；不必先同时申请多家银行。
@@ -8,7 +9,7 @@ title: 港卡怎么选？众安、汇丰、中银与见证开户有什么区别
 categoryId: bank
 date: 2026-11-08
 readTime: 13
-summary: 想办港卡，先别问「哪家最好」。按能不能远程／见证开、月费与低结存、入金出海用途和适合谁四条标准，对比众安、大象、汇丰、中银、蚂蚁、建行亚洲与见证／Wise／iFAST，再进对应教程与／perk／bank 核对。
+summary: 香港银行卡怎么选？比较众安、汇丰、中银、大象等银行的开户方式、维护成本和收付款用途，区分访港申请、见证开户与 Wise、iFAST 等账户方案。
 ---
 
 ## 一、港卡怎么选？先别问哪家最好
@@ -32,8 +33,8 @@ summary: 想办港卡，先别问「哪家最好」。按能不能远程／见�
 
 暂时不能赴港时，先对照见证开户与 Wise Witness；若主线其实是「没有港卡怎么准备美股账户」，可先读美股从 0～1 里的 Wise／iFAST 分支，再决定要不要补实体或虚拟港卡：
 
-[境外银行见证开户怎么办理](/articles/bank/QonLSJp0){card}
-[Wise Witness 见证开户](/articles/web/eY9HPVD5){card}
+[境外银行见证开户怎么办理](/articles/overseas-bank-account-opening-without-travel){card}
+[Wise Witness 见证开户](/articles/wise-witness-bank-account-opening){card}
 [美股从 0～1](/articles/series/us-stock-zero-to-one){card}
 
 ## 三、一张表怎么比？远程、费用、用途与适合谁
@@ -62,27 +63,27 @@ summary: 想办港卡，先别问「哪家最好」。按能不能远程／见�
 - **众安**：站内材料与银行卡验证步骤最完整；开户后转账、卡片、投资要分开看。  
   完整步骤：
 
-[众安银行怎么开户](/articles/bank/2aiiqnjt){card}
-[众安银行怎么用](/articles/bank/4EB0zNOS){card}
+[众安银行怎么开户](/articles/za-bank-account-opening){card}
+[众安银行怎么用](/articles/za-bank-transfers-cards-and-investing){card}
 
 - **大象（原天星）**：先认清 EleBank／改名，避免下错 App；预填不等于境外远程开完。  
   完整步骤：
 
-[大象银行（原天星）怎么开户](/articles/bank/ucHyMf8P){card}
+[大象银行（原天星）怎么开户](/articles/elebank-account-opening){card}
 
 - **蚂蚁（香港）**：与澳门版分开；赴港期间快速补充虚拟港卡时对照。  
   完整步骤：
 
-[蚂蚁银行（香港）怎么开户](/articles/bank/OwFAe2JD){card}
+[蚂蚁银行（香港）怎么开户](/articles/ant-bank-hong-kong-account-opening){card}
 
   若行程含澳门，勿与澳门版混用规则：
 
-[蚂蚁银行（澳门）](/articles/bank/oYC1uLNW){card}
+[蚂蚁银行（澳门）](/articles/ant-bank-macao-account-opening){card}
 
 同类还可按需看汇立、平安；不要默认「开得越多越好」——每多一家，就多一套 KYC、余额与维护：
 
-[汇立银行怎么开户转账](/articles/bank/wMpXaoI5){card}
-[平安数字银行怎么开户](/articles/bank/wgBs7jp3){card}
+[汇立银行怎么开户转账](/articles/welab-bank-account-opening){card}
+[平安数字银行怎么开户](/articles/ping-an-digital-bank-account-opening){card}
 
 ## 五、汇丰、中银、建行亚洲适合什么情况？
 
@@ -91,17 +92,17 @@ summary: 想办港卡，先别问「哪家最好」。按能不能远程／见�
 - **汇丰 HSBC One**：先看用途与**维护成本**，再谈 App 怎么点；访港截图不能当成所有人的唯一路径，远程资格与激活要求分开核。低结存相关收费以官方开户／收费说明与本人费用页为准。  
   完整步骤：
 
-[汇丰香港 HSBC One 怎么开](/articles/bank/WoxUXncV){card}
+[汇丰香港 HSBC One 怎么开](/articles/hsbc-one-account-opening-and-fees){card}
 
 - **中银香港**：与内地中国银行账户不能混用；访港申请、保安编码与手机银行启用按专文核对。  
   完整步骤：
 
-[中银香港怎么开户](/articles/bank/AO9Yfph5){card}
+[中银香港怎么开户](/articles/bank-of-china-hong-kong-account-opening){card}
 
 - **建行亚洲**：拿到账号或能登录，仍要检查收付款是否已启用，避免反复入金被退。  
   完整步骤：
 
-[建行亚洲 e 账户怎么开](/articles/bank/0uzSFs7d){card}
+[建行亚洲 e 账户怎么开](/articles/ccb-asia-account-opening){card}
 
 ## 六、不能赴港时，见证、Wise、iFAST 怎么排？
 
@@ -110,18 +111,18 @@ summary: 想办港卡，先别问「哪家最好」。按能不能远程／见�
 1. **见证开户**：核验与递交是协助，**批准权在目标银行**；资产留存、见证费、管理费未获批怎么退，都要书面问清。  
    完整步骤与方案对照：
 
-[境外银行见证开户怎么办理](/articles/bank/QonLSJp0){card}
-[Wise Witness](/articles/web/eY9HPVD5){card}
+[境外银行见证开户怎么办理](/articles/overseas-bank-account-opening-without-travel){card}
+[Wise Witness](/articles/wise-witness-bank-account-opening){card}
 
 2. **Wise**：支付与汇款服务，**不要当成香港银行卡**；地区与收款资料权限先查官方。  
    完整步骤：
 
-[Wise 账户怎么注册](/articles/bank/Ysn8tPfj){card}
+[Wise 账户怎么注册](/articles/wise-account-opening-guide){card}
 
 3. **iFAST**：线上银行＋首笔汇款字段核对；开户通过≠任意券商通道已打通。  
    完整步骤：
 
-[iFAST 怎么开户入金](/articles/bank/AARzryKJ){card}
+[iFAST 怎么开户入金](/articles/ifast-global-bank-account-opening){card}
 
 若目标是美股入金组合，可把上述账户放进系列里对照，而不是同时开一堆「备用行」：
 
@@ -136,7 +137,7 @@ summary: 想办港卡，先别问「哪家最好」。按能不能远程／见�
 4. 只选 **1 家**（最多再加一条备用支付账户）进入专文走完申请。
 5. 获批后小额测试收付款，再对接券商；港资券商入金示例：
 
-[众安与 iFAST 入金复星](/articles/broker/myu8sVmc){card}
+[众安与 iFAST 入金复星](/articles/fund-fosun-securities-with-za-bank-and-ifast){card}
 
 需要集中看开户入口时回 [／perk／bank](/perk/bank)；还不知道学习顺序时从 [／start](/start) 或下面系列进入：
 
@@ -148,15 +149,15 @@ summary: 想办港卡，先别问「哪家最好」。按能不能远程／见�
 
 更稳妥的用法是：若你本来就要办港卡，用途首先是收付款、给券商入金或访港消费，再在官方结账页用这张卡做一次验证。若你办卡的主目标就是订阅 ChatGPT 或其他 AI 工具，虚拟 U 卡往往更贴近「随用随充、走 Visa／Mastercard 外币支付」这条路径，但仍要以当天扣款结果为准。两边都不要承诺「一定能过」。
 
-账单地址的街道、城市、州和邮编必须是同一组；姓名用你自己的，并尽量与卡面一致。具体怎么到官方页面付款，以及大陆视角下可以先看哪些卡，见下面两篇。本篇不改那两篇的内容，也不教改地址或切换所在地去绕过官方限制。
+账单地址的街道、城市、州和邮编必须是同一组；姓名用你自己的，并尽量与卡面一致。具体怎么到官方页面付款，以及大陆视角下可以先看哪些卡，见下面两篇。账单地址应与发卡机构记录一致，服务地区资格也需要单独确认。
 
-[ChatGPT 订阅可以用哪些卡？大陆怎么选、怎么开](/articles/ai/4yMMHKEa){card}
-[开完卡怎么订阅 ChatGPT？账单地址怎么填](/articles/ai/AvKolCFm){card}
+[ChatGPT 订阅可以用哪些卡？大陆怎么选、怎么开](/articles/cards-for-chatgpt-subscription){card}
+[开完卡怎么订阅 ChatGPT？账单地址怎么填](/articles/how-to-subscribe-to-chatgpt-plus){card}
 
 若还要比较「大陆现在还能办哪张 U 卡」，可回到下面这篇枢纽。港卡若主要用于给美资券商入金，开户与入金条件仍以对应专文和券商收款页为准，例如嘉信开户教程；不要假定开好港卡就等于入金或订阅都已打通。
 
-[大陆现在还能办哪张 U 卡？资格、条款与随用随充怎么核](/articles/vcard/ACGrkqnQ){card}
-[嘉信 Schwab 怎么开户？材料、税务表格与申请流程](/articles/broker/MWyWMwwN){card}
+[大陆现在还能办哪张 U 卡？资格、条款与随用随充怎么核](/articles/crypto-payment-card-comparison){card}
+[嘉信 Schwab 怎么开户？材料、税务表格与申请流程](/articles/charles-schwab-account-opening){card}
 
 ## 九、港卡怎么选常见问法 FAQ
 
@@ -180,7 +181,7 @@ summary: 想办港卡，先别问「哪家最好」。按能不能远程／见�
 
 不算同一类。虚拟 U 卡多是稳定币消费／订阅路径；本篇讲的是香港银行或可替代的跨境账户怎么选：
 
-[虚拟 U 卡怎么选](/articles/vcard/ACGrkqnQ){card}
+[虚拟 U 卡怎么选](/articles/crypto-payment-card-comparison){card}
 
 ### 港卡能不能直接订 ChatGPT？和 U 卡怎么选？
 

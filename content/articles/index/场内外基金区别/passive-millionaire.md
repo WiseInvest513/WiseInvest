@@ -1,5 +1,6 @@
 ---
 id: idifferentIndex
+slug: exchange-traded-vs-off-exchange-funds
 guideAudience: 纠结在证券账户还是基金平台买指数基金的人 | 发现同一指数相关基金价格或涨幅不同的读者
 guideOutcomes: 分清场内市价交易与场外净值申赎 | 比较溢价、佣金、持有费用和到账时间
 guidePrepare: 找出想比较的 ETF 与联接基金名称、代码和份额类型；不要只拿两个相似简称作比较。
@@ -87,7 +88,7 @@ A 类常见前端申购费，C 类常见持续销售服务费；两类都可能�
 
 详细费用算例放在下面的支付宝教程中，这里先记住：**“免申购费”不等于免费，“场内费率低”也不等于任何买入价格都划算。**
 
-[支付宝购买实操](/articles/index/mSIqvwVp){card}
+[支付宝购买实操](/articles/how-to-buy-index-funds-on-alipay){card}
 
 ![博时标普500相关产品的历史费率与净值截图：用于认识字段，费率、净值和申赎状态请查当前产品页面](./0.jpeg)
 
@@ -125,5 +126,5 @@ ETF 的一级市场申赎与二级市场交易，有助于价格向净值靠拢�
 
 我后续也会持续写一些更加容易懂的内容，分段把整个流程给大家梳理下来。下一步可以开始筛选具体产品，或者返回完整学习路线，按自己的进度继续。
 
-[产品筛选指南](/articles/index/KGs3Ns3k){card}
+[产品筛选指南](/articles/how-to-choose-nasdaq-sp500-funds){card}
 [纳指学习路线](/articles/series/nasdaq-investing){card}

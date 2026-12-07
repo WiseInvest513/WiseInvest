@@ -20,6 +20,8 @@ function load(relative) {
     compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true },
   }).outputText;
   new Function('require', 'module', 'exports', compiled)(name => {
+    if (name.endsWith('article-url-registry.json')) return { __esModule: true, default: JSON.parse(fs.readFileSync(new URL('../lib/article-url-registry.json', import.meta.url), 'utf8')) };
+
     if (name.endsWith('.css')) return { __esModule: true, default: new Proxy({}, { get: (_, key) => String(key) }) };
     if (name === '@/components/article-image') return { ArticleImage: () => null };
     if (name === '@/components/article-registration-card') return { ArticleRegistrationCard: props => createElement('aside', { 'data-registration': props.title }) };
@@ -310,7 +312,7 @@ test('Bitget VIP invitation follows the first matching reference group, once per
   const bitgetLine = `[Bitget 注册](${destination}){card}`;
   const content = `${cardLine}\n${bitgetLine}\n\n正文继续。\n\n${bitgetLine}`;
   const references = getArticleVipReferences(content, [article, bitget]);
-  assert.equal(references[0].href, destination);
+  assert.equal(references[0].href, load('lib/article-routes.ts').canonicalArticleHref(destination));
   const html = renderToStaticMarkup(renderMarkdown(content, [], undefined, [article, bitget], [], value => value, { references }));
   assert.equal((html.match(/data-vip-reference-prompt/g) ?? []).length, 1);
   assert.equal(cardCount(html), 3);
@@ -371,7 +373,7 @@ test('explicit VIP marker stays inside the tutorial, appears once, and never lea
     assert.equal(raw.split(marker).length - 1, 1, tutorial.id);
     assert.ok(raw.indexOf(marker) > raw.indexOf('## 二、'), tutorial.id);
     assert.ok(raw.indexOf(marker) < raw.lastIndexOf('## '), tutorial.id);
-    assert.equal(tutorial.path, `/articles/${tutorial.categoryId}/${genUid(tutorial.id)}`);
+    assert.equal(tutorial.path, load('lib/article-routes.ts').getArticleRoute(tutorial));
   }
 });
 
@@ -408,5 +410,5 @@ test('all approved direct product guides have one authored body placement, inclu
     assert.ok(html.includes(invitation.platform),id);
     count++;
   }
-  assert.equal(count,13);
+  assert.equal(count,16); // Existing 13 + Kraken, BIT securities and the Gate exchange tutorial.
 });

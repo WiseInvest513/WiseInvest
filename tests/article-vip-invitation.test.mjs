@@ -1,10 +1,11 @@
+import { loadTsModule } from './helpers/load-ts-module.mjs';
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import test from "node:test";
 
 const require = createRequire(import.meta.url);
-const { getArticleVipInvitation } = require("../lib/article-vip-invitation.ts");
+const { getArticleVipInvitation } = loadTsModule('lib/article-vip-invitation.ts');
 const { genUid } = require("../lib/article-uid.ts");
 
 // Exact local registration guides, not every article in these categories.

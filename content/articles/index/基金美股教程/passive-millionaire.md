@@ -1,5 +1,6 @@
 ---
 id: indexStock
+slug: stocks-bonds-funds-and-indexes-explained
 guideAudience: 刚开始学投资，分不清股票、债券和基金的人 | 想先理解标普 500、纳斯达克 100，再选产品的人
 guideOutcomes: 建立资产、基金与指数之间的关系 | 看懂回报来源、债券风险及利率影响的基本逻辑
 guidePrepare: 不需要先开户或买基金；带着自己常听到但没弄懂的投资名词，按章节逐个对照。
@@ -112,7 +113,7 @@ ETF 是交易形式，LOF 是上市型开放式基金的形式；它们不自动
 
 这里先有整体认识即可。想进一步看懂具体名称与代码，可以继续读下面的支付宝基金教程。
 
-[支付宝基金名称拆解](/articles/index/mSIqvwVp){card}
+[支付宝基金名称拆解](/articles/how-to-buy-index-funds-on-alipay){card}
 
 ## 五、标普500与纳斯达克100，分别代表什么
 
@@ -150,7 +151,7 @@ ETF 是交易形式，LOF 是上市型开放式基金的形式；它们不自动
 
 定投还有每笔资金的投入时间，不能直接把“总盈利 ÷ 累计投入 ÷ 年数”当作准确年化。下面的复利与定投算例可以帮助你继续理解。
 
-[复利与定投算例](/articles/index/uikdmSlX){card}
+[复利与定投算例](/articles/dollar-cost-averaging-and-compound-growth){card}
 
 ### 加息、降息通过哪些渠道影响资产
 
@@ -168,9 +169,9 @@ ETF 是交易形式，LOF 是上市型开放式基金的形式；它们不自动
 
 接下来先理解复利与投入计划，再解答建仓时的常见问题，之后比较购买渠道与具体产品。下面按这个顺序列出后续课程，也可以从完整学习路线进入；《纳斯达克投资蓝皮书》提供对应的深入章节。
 
-[复利与投入计划](/articles/index/uikdmSlX){card}
-[入门问答中的建仓问题](/articles/index/iAj0LfIU){card}
-[购买渠道与产品筛选](/articles/index/KGs3Ns3k){card}
+[复利与投入计划](/articles/dollar-cost-averaging-and-compound-growth){card}
+[入门问答中的建仓问题](/articles/nasdaq-sp500-dca-vs-lump-sum){card}
+[购买渠道与产品筛选](/articles/how-to-choose-nasdaq-sp500-funds){card}
 [纳指学习路线](/articles/series/nasdaq-investing){card}
 
 有空的话找个时间慢慢看，把这些关系梳理清楚，再开始选择产品。这样账户、资金与操作，才会围绕你自己的投资目标展开。

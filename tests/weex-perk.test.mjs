@@ -1,3 +1,4 @@
+import { loadTsModule as loadShared } from './helpers/load-ts-module.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -6,22 +7,7 @@ import test from 'node:test';
 import ts from 'typescript';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const compiled = ts.transpileModule(fs.readFileSync(path.join(root, 'app/perk/data.ts'), 'utf8'), {
-  compilerOptions: {
-    target: ts.ScriptTarget.ES2020,
-    module: ts.ModuleKind.CommonJS,
-  },
-}).outputText;
-const module = { exports: {} };
-
-// Exercise the real catalogue without any network, database, or application setup.
-new Function('require', 'module', 'exports', compiled)(
-  name => { throw new Error(`Unexpected dependency in filesystem-only WEEX test: ${name}`); },
-  module,
-  module.exports,
-);
-
-const { perkSections, getPerks2Section } = module.exports;
+const { perkSections, getPerks2Section } = loadShared('app/perk/data.ts');
 const crypto = getPerks2Section('crypto');
 const cex = crypto.subcategories.find(category => category.slug === 'uex-exchange');
 const weex = cex.products.find(product => product.id === 'weex');

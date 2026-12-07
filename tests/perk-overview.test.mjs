@@ -10,7 +10,7 @@ const moduleCache = new Map();
 const allowedModules = new Set([
   'app/perk/overview-content.ts', 'app/perk/data.ts', 'app/card/data.ts',
   'app/perk/overview-guides.ts', 'lib/article-vip-invitation.ts', 'lib/channel-products.ts', 'lib/registration-channels.ts', 'lib/registration-benefits.ts',
-  'lib/articles-fs.ts', 'lib/article-uid.ts', 'app/vip/landing-content.ts',
+  'lib/article-routes.ts', 'lib/articles-fs.ts', 'lib/article-uid.ts', 'app/vip/landing-content.ts',
 ]);
 
 // Execute the actual catalogue with filesystem-only dependencies. No server,
@@ -27,6 +27,7 @@ function loadLocalModule(relativePath) {
   }).outputText;
   const module = { exports: {} };
   const localRequire = (name) => {
+    if (name.endsWith('article-url-registry.json')) return JSON.parse(fs.readFileSync(path.join(root, 'lib/article-url-registry.json'), 'utf8'));
     if (name === 'fs') return fs;
     if (name === 'path') return path;
     if (name === '@/lib/article-uid') return loadLocalModule('lib/article-uid.ts');
@@ -50,7 +51,8 @@ const { virtualCardProducts } = loadLocalModule('app/card/data.ts');
 const { loadFsArticles } = loadLocalModule('lib/articles-fs.ts');
 const { genUid } = loadLocalModule('lib/article-uid.ts');
 const { brokerageChannels } = loadLocalModule('app/vip/landing-content.ts');
-const articleHrefs = new Set(loadFsArticles().map(article => `/articles/${article.categoryId}/${genUid(article.id)}`));
+const { getArticleRoute } = loadLocalModule('lib/article-routes.ts');
+const articleHrefs = new Set(loadFsArticles().map(getArticleRoute));
 const pageSource = fs.readFileSync(path.join(root, 'app/perk/page.tsx'), 'utf8');
 const detailSource = fs.readFileSync(path.join(root, 'app/perk/[section]/page.tsx'), 'utf8');
 const curatedEntries = overviewTopics.flatMap(topic => topic.entries);
@@ -64,12 +66,12 @@ test('featured order is Binance, BBAE, Gate Card, with the real configured desti
   assert.equal(featuredPerks[0].action, '查看注册福利');
   const bbae = productsFor('broker').find(product => product.id === 'bbae');
   assert.equal(featuredPerks[1].href, bbae.tutorialLink);
-  assert.equal(featuredPerks[1].href, '/articles/broker/I0AIBXus');
+  assert.equal(featuredPerks[1].href, '/articles/bbae-account-opening-and-funding');
   assert.equal(featuredPerks[1].action, '开户教程');
   const gate = virtualCardProducts.find(card => card.id === 'gate-card');
   assert.equal(featuredPerks[2].title, 'Gate Card');
   assert.equal(featuredPerks[2].href, internalHref(gate.tutorialLink));
-  assert.equal(featuredPerks[2].href, '/articles/vcard/GUhygjYV');
+  assert.equal(featuredPerks[2].href, '/articles/gate-card-application-and-payments');
 });
 
 test('six full-size topics retain both international-access and other-resource destinations', () => {
@@ -257,21 +259,21 @@ test('BIT leads the broker overview while the existing BBAE article and status a
   assert.deepEqual(usBrokers.products.map(product => product.id), ['bit-account-guide', 'bbae', 'charles-schwab', 'diyi-securities', 'interactive-brokers']);
   assert.equal(usBrokers.slots, 5);
   const bit = usBrokers.products[0];
-  assert.equal(bit.tutorialLink, '/articles/broker/YgNQGO57');
+  assert.equal(bit.tutorialLink, '/articles/bit-stock-account-opening-and-funding');
   assert.equal(bit.code, 'WISE666');
   assert.equal(bit.benefit, loadLocalModule('lib/registration-benefits.ts').getChannelBenefits('BIT').summaryText ?? bit.benefit);
   assert.deepEqual(bit.benefitPolicy, loadLocalModule('lib/registration-benefits.ts').getChannelBenefits('BIT'));
   assert.ok(bit.benefitPolicy.items.every(item => item.condition), 'all reward tasks retain their conditions');
   const bbae = usBrokers.products[1];
-  assert.equal(bbae.registerLink, '/articles/broker/I0AIBXus');
-  assert.equal(bbae.tutorialLink, '/articles/broker/I0AIBXus');
+  assert.equal(bbae.registerLink, '/articles/bbae-account-opening-and-funding');
+  assert.equal(bbae.tutorialLink, '/articles/bbae-account-opening-and-funding');
   assert.equal(bbae.registerLabel, '开户教程');
   assert.equal(bbae.code, 'stiibsmu3');
   assert.equal(bbae.lastVerified, loadLocalModule('lib/registration-benefits.ts').getChannelBenefits('BBAE').updatedAt);
   assert.equal(bbae.claimedCount, undefined);
   assert.equal(bbae.recommendation, undefined);
   assert.deepEqual(brokerageChannels.find(channel => channel.name === 'BBAE 证券'), {
-    name: 'BBAE 证券', href: '/articles/broker/I0AIBXus', cta: '查看教程',
+    name: 'BBAE 证券', href: '/articles/bbae-account-opening-and-funding', cta: '查看教程',
   });
   const defaults = detailSource.match(/\bbroker: \{[\s\S]*?\n  \}/)?.[0];
   assert.match(defaults, /availability: "已确认"/);

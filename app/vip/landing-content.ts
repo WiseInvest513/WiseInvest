@@ -1,13 +1,13 @@
-import { genUid } from "@/lib/article-uid";
+import { getArticleRoute } from "@/lib/article-routes";
 
 // Public editorial metadata only; no protected article body on this landing page.
 export const featuredArticle = {
-  href: `/articles/VIP/${genUid("VIP001")}`,
+  href: getArticleRoute({ id: "VIP001" }),
   title: "市场没结束，只是进入了估值摩擦期",
   date: "2026-09-05",
   summary: "从美债与利率，到 AI、存储、BTC 与黄金，看看一个市场判断是怎样形成的。",
 };
-export const introductionHref = `/articles/VIP/${genUid("VIP")}`;
+export const introductionHref = getArticleRoute({ id: "VIP" });
 export const problems = [
   { title: "消息总是慢人一步", text: "别人已经在讨论、晒图，你才知道市场发生了什么，追着消息走，却总觉得晚了一步。" },
   { title: "信息很多，没有方向", text: "新闻刷了不少，还是不知道每天该看什么、哪些事件值得放进观察清单。" },
@@ -17,11 +17,11 @@ export const problems = [
 ];
 export const brokerageChannels = [
   { name: "银河证券", href: "/perk/broker#a-share-broker", cta: "开户说明" },
-  { name: "腾达证券", href: "/articles/broker/4k1kTctf", cta: "查看教程" },
-  { name: "致富证券", href: "/articles/broker/GaobLP0X", cta: "查看教程" },
-  { name: "复星证券", href: "/articles/broker/sQSbLRe8", cta: "查看教程" },
-  { name: "BIT 证券", href: "/articles/broker/YgNQGO57", cta: "查看教程" },
-  { name: "BBAE 证券", href: `/articles/broker/${genUid("BBAE")}`, cta: "查看教程" },
+  { name: "腾达证券", href: "/articles/gigamoney-account-opening-and-funding", cta: "查看教程" },
+  { name: "致富证券", href: "/articles/chief-securities-account-opening", cta: "查看教程" },
+  { name: "复星证券", href: "/articles/fosun-securities-account-opening", cta: "查看教程" },
+  { name: "BIT 证券", href: "/articles/bit-stock-account-opening-and-funding", cta: "查看教程" },
+  { name: "BBAE 证券", href: getArticleRoute({ id: "BBAE" }), cta: "查看教程" },
 ];
 export const exchangeOrder = ["binance", "bitget", "bybit", "gate", "okx", "kraken"];
 export const joinSteps = [

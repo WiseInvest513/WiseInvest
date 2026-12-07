@@ -1,13 +1,13 @@
 // Confirmed partner accounts. BIT brokerage and BIT exchange have distinct IDs. Missing database
 // rows are created only when a user submits; existing admin settings win.
 export const additionalBindingPartners = [
-  { slug: "fosun-securities", name: "复星证券", type: "BROKERAGE", tutorialHref: "/articles/broker/sQSbLRe8" },
-  { slug: "chief-securities", name: "致富证券", type: "BROKERAGE", tutorialHref: "/articles/broker/GaobLP0X" },
-  { slug: "tengda-securities", name: "腾达证券", type: "BROKERAGE", tutorialHref: "/articles/broker/4k1kTctf" },
-  { slug: "bbae", name: "BBAE 证券", type: "BROKERAGE", tutorialHref: "/articles/broker/I0AIBXus" },
+  { slug: "fosun-securities", name: "复星证券", type: "BROKERAGE", tutorialHref: "/articles/fosun-securities-account-opening" },
+  { slug: "chief-securities", name: "致富证券", type: "BROKERAGE", tutorialHref: "/articles/chief-securities-account-opening" },
+  { slug: "tengda-securities", name: "腾达证券", type: "BROKERAGE", tutorialHref: "/articles/gigamoney-account-opening-and-funding" },
+  { slug: "bbae", name: "BBAE 证券", type: "BROKERAGE", tutorialHref: "/articles/bbae-account-opening-and-funding" },
   { slug: "bit", name: "BIT 交易所", type: "EXCHANGE", tutorialHref: null },
-  { slug: "bit-securities", name: "BIT 证券", type: "BROKERAGE", tutorialHref: "/articles/broker/YgNQGO57" },
-  { slug: "kraken", name: "Kraken 海妖", type: "EXCHANGE", tutorialHref: "/articles/crypto/QWWO6E4L" },
+  { slug: "bit-securities", name: "BIT 证券", type: "BROKERAGE", tutorialHref: "/articles/bit-stock-account-opening-and-funding" },
+  { slug: "kraken", name: "Kraken 海妖", type: "EXCHANGE", tutorialHref: "/articles/kraken-registration-deposit-withdrawal-guide" },
   { slug: "other", name: "其他平台", type: "OTHER", tutorialHref: null },
 ] as const;
 

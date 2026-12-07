@@ -1,5 +1,6 @@
 ---
 id: chatgpt-how-to-subscribe
+slug: how-to-subscribe-to-chatgpt-plus
 guideAudience: 已准备好支付卡，希望用本人账户开通 ChatGPT 的读者 | 面对英文结账页，不清楚卡片和账单字段该填什么的新手
 guideOutcomes: 理解 Plus 的用途及其与 API 计费的区别，找到官网升级入口 | 对照卡片资料和账单字段完成填写，处理验证后提交付款
 guidePrepare: 准备本人 ChatGPT 账号、可用卡片余额、卡号信息和真实账单资料；先确认服务地区与发卡地区符合官方条件。
@@ -38,7 +39,7 @@ Wise 近期使用 Bybit、Gate 和 MP 的卡成功订阅过 AI 产品。如果�
 
 还没卡，或者不知道账户里的资金如何变成卡片余额，可以先看选卡篇及对应开卡教程：
 
-[ChatGPT、Claude 订阅选卡与资金准备](/articles/ai/4yMMHKEa){card}
+[ChatGPT、Claude 订阅选卡与资金准备](/articles/cards-for-chatgpt-subscription){card}
 
 ## 三、进入官网，按这个顺序选择 Plus
 
@@ -129,6 +130,6 @@ Wise 近期使用 Bybit、Gate 和 MP 的卡成功订阅过 AI 产品。如果�
 
 如果接下来要订阅 Claude，入口和计费周期有所不同，按另一篇继续：
 
-[Claude 套餐、选卡与网页订阅教程](/articles/ai/YsTIeg2d){card}
-[GamsGo 第三方购买方式与交付区别](/articles/ai/AYoe5wH7){card}
+[Claude 套餐、选卡与网页订阅教程](/articles/how-to-subscribe-to-claude){card}
+[GamsGo 第三方购买方式与交付区别](/articles/gamsgo-subscription-guide){card}
 [AI 工具订阅指南](/articles/series/chatgpt-subscribe){card}

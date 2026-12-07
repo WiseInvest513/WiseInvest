@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-06",
-  "scope": "MyBlog 本地待审；未提交、推送或部署；plannedPath 不代表已可访问",
+  "updatedAt": "2026-12-07",
+  "scope": "18 篇均有本地正文及阅读入口。此清单记录本地完稿状态。",
   "articles": [
     {
       "order": 1,
       "id": "us-earnings-reading",
       "title": "一份美股财报怎么读？从营收、利润到现金流与公司指引",
-      "categoryId": "strategy",
+      "categoryId": "earnings",
       "batch": 1,
       "tickers": [],
       "entry": "财报页通用阅读",
@@ -15,9 +15,9 @@
         "三张报表",
         "公司指引"
       ],
-      "target": "content/articles/strategy/us-earnings-reading/index.md",
-      "plannedPath": "/articles/strategy/S4RNiT8v",
-      "previewPath": "/articles/strategy/S4RNiT8v",
+      "target": "content/articles/earnings/us-earnings-reading/index.md",
+      "plannedPath": "/articles/earnings/S4RNiT8v",
+      "previewPath": "/articles/earnings/S4RNiT8v",
       "status": "revised-local-awaiting-user-review",
       "reviewPath": "docs/earnings-reading/reviews.json",
       "reviewNote": "首批八篇已按用户反馈实质重写，正文每篇3–4图；原始案例与假设分开，128篇校验0错误，本次8篇真实页面通过。未提交推送部署。",
@@ -28,7 +28,7 @@
       "order": 2,
       "id": "earnings-expectations-guide",
       "title": "财报“超预期”是什么意思？实际业绩、市场预期与公司指引怎么比较",
-      "categoryId": "strategy",
+      "categoryId": "earnings",
       "batch": 1,
       "tickers": [],
       "entry": "财报复盘",
@@ -37,9 +37,9 @@
         "市场预期",
         "公司指引"
       ],
-      "target": "content/articles/strategy/earnings-expectations-guide/index.md",
-      "plannedPath": "/articles/strategy/egpEsZ4s",
-      "previewPath": "/articles/strategy/egpEsZ4s",
+      "target": "content/articles/earnings/earnings-expectations-guide/index.md",
+      "plannedPath": "/articles/earnings/egpEsZ4s",
+      "previewPath": "/articles/earnings/egpEsZ4s",
       "status": "revised-local-awaiting-user-review",
       "reviewPath": "docs/earnings-reading/reviews.json",
       "reviewNote": "首批八篇已按用户反馈实质重写，正文每篇3–4图；原始案例与假设分开，128篇校验0错误，本次8篇真实页面通过。未提交推送部署。",
@@ -50,7 +50,7 @@
       "order": 3,
       "id": "nasdaq-fund-company-earnings",
       "title": "买的是纳指基金，为什么还要看英伟达、微软的财报？",
-      "categoryId": "index",
+      "categoryId": "earnings",
       "batch": 1,
       "tickers": [
         "NVDA",
@@ -62,9 +62,9 @@
         "基金持仓",
         "人民币净值"
       ],
-      "target": "content/articles/index/nasdaq-fund-company-earnings/index.md",
-      "plannedPath": "/articles/index/4QEsNWtz",
-      "previewPath": "/articles/index/4QEsNWtz",
+      "target": "content/articles/earnings/nasdaq-fund-company-earnings/index.md",
+      "plannedPath": "/articles/earnings/4QEsNWtz",
+      "previewPath": "/articles/earnings/4QEsNWtz",
       "status": "revised-local-awaiting-user-review",
       "reviewPath": "docs/earnings-reading/reviews.json",
       "reviewNote": "首批八篇已按用户反馈实质重写，正文每篇3–4图；原始案例与假设分开，128篇校验0错误，本次8篇真实页面通过。未提交推送部署。",
@@ -75,7 +75,7 @@
       "order": 4,
       "id": "quarterly-company-checklist",
       "title": "看完财报之后做什么？建立自己的季度跟踪清单",
-      "categoryId": "strategy",
+      "categoryId": "earnings",
       "batch": 1,
       "tickers": [],
       "entry": "详情页：下一季继续验证",
@@ -83,9 +83,9 @@
         "季度跟踪",
         "核验条件"
       ],
-      "target": "content/articles/strategy/quarterly-company-checklist/index.md",
-      "plannedPath": "/articles/strategy/y6avwMe0",
-      "previewPath": "/articles/strategy/y6avwMe0",
+      "target": "content/articles/earnings/quarterly-company-checklist/index.md",
+      "plannedPath": "/articles/earnings/y6avwMe0",
+      "previewPath": "/articles/earnings/y6avwMe0",
       "status": "revised-local-awaiting-user-review",
       "reviewPath": "docs/earnings-reading/reviews.json",
       "reviewNote": "首批八篇已按用户反馈实质重写，正文每篇3–4图；原始案例与假设分开，128篇校验0错误，本次8篇真实页面通过。未提交推送部署。",
@@ -96,7 +96,7 @@
       "order": 5,
       "id": "micron-business-earnings",
       "title": "美光靠什么赚钱？从 DRAM、NAND 到 HBM，怎样读懂它的财报",
-      "categoryId": "strategy",
+      "categoryId": "companies",
       "batch": 1,
       "tickers": [
         "MU"
@@ -108,9 +108,9 @@
         "NAND",
         "HBM"
       ],
-      "target": "content/articles/strategy/micron-business-earnings/index.md",
-      "plannedPath": "/articles/strategy/KcMPRAT8",
-      "previewPath": "/articles/strategy/KcMPRAT8",
+      "target": "content/articles/companies/micron-business-earnings/index.md",
+      "plannedPath": "/articles/companies/KcMPRAT8",
+      "previewPath": "/articles/companies/KcMPRAT8",
       "status": "revised-local-awaiting-user-review",
       "reviewPath": "docs/earnings-reading/reviews.json",
       "reviewNote": "首批八篇已按用户反馈实质重写，正文每篇3–4图；原始案例与假设分开，128篇校验0错误，本次8篇真实页面通过。未提交推送部署。",
@@ -121,7 +121,7 @@
       "order": 6,
       "id": "broadcom-business-earnings",
       "title": "博通靠什么赚钱？定制芯片、网络与软件业务怎么拆开看",
-      "categoryId": "strategy",
+      "categoryId": "companies",
       "batch": 1,
       "tickers": [
         "AVGO"
@@ -133,9 +133,9 @@
         "网络",
         "基础设施软件"
       ],
-      "target": "content/articles/strategy/broadcom-business-earnings/index.md",
-      "plannedPath": "/articles/strategy/wKrDdemb",
-      "previewPath": "/articles/strategy/wKrDdemb",
+      "target": "content/articles/companies/broadcom-business-earnings/index.md",
+      "plannedPath": "/articles/companies/wKrDdemb",
+      "previewPath": "/articles/companies/wKrDdemb",
       "status": "revised-local-awaiting-user-review",
       "reviewPath": "docs/earnings-reading/reviews.json",
       "reviewNote": "首批八篇已按用户反馈实质重写，正文每篇3–4图；原始案例与假设分开，128篇校验0错误，本次8篇真实页面通过。未提交推送部署。",
@@ -146,7 +146,7 @@
       "order": 7,
       "id": "nvidia-business-earnings",
       "title": "英伟达财报怎么看？从计算、网络到毛利率与现金回款",
-      "categoryId": "strategy",
+      "categoryId": "companies",
       "batch": 1,
       "tickers": [
         "NVDA"
@@ -158,9 +158,9 @@
         "网络",
         "AI 基础设施"
       ],
-      "target": "content/articles/strategy/nvidia-business-earnings/index.md",
-      "plannedPath": "/articles/strategy/A8DSBTUH",
-      "previewPath": "/articles/strategy/A8DSBTUH",
+      "target": "content/articles/companies/nvidia-business-earnings/index.md",
+      "plannedPath": "/articles/companies/A8DSBTUH",
+      "previewPath": "/articles/companies/A8DSBTUH",
       "status": "revised-local-awaiting-user-review",
       "reviewPath": "docs/earnings-reading/reviews.json",
       "reviewNote": "首批八篇已按用户反馈实质重写，正文每篇3–4图；原始案例与假设分开，128篇校验0错误，本次8篇真实页面通过。未提交推送部署。",
@@ -171,7 +171,7 @@
       "order": 8,
       "id": "microsoft-ai-earnings",
       "title": "微软的 AI 投入怎样变成收入？Azure、软件订阅与资本开支怎么读",
-      "categoryId": "strategy",
+      "categoryId": "companies",
       "batch": 1,
       "tickers": [
         "MSFT"
@@ -182,9 +182,9 @@
         "Azure",
         "资本开支"
       ],
-      "target": "content/articles/strategy/microsoft-ai-earnings/index.md",
-      "plannedPath": "/articles/strategy/6opDPqlZ",
-      "previewPath": "/articles/strategy/6opDPqlZ",
+      "target": "content/articles/companies/microsoft-ai-earnings/index.md",
+      "plannedPath": "/articles/companies/6opDPqlZ",
+      "previewPath": "/articles/companies/6opDPqlZ",
       "status": "revised-local-awaiting-user-review",
       "reviewPath": "docs/earnings-reading/reviews.json",
       "reviewNote": "首批八篇已按用户反馈实质重写，正文每篇3–4图；原始案例与假设分开，128篇校验0错误，本次8篇真实页面通过。未提交推送部署。",
@@ -194,8 +194,8 @@
     {
       "order": 9,
       "id": "memory-hbm-dram-nand",
-      "title": "HBM、DRAM、NAND 有什么区别？AI 存储产业链入门",
-      "categoryId": "strategy",
+      "title": "多生产一份 HBM，会少多少普通 DRAM？",
+      "categoryId": "industry",
       "batch": 2,
       "tickers": [
         "MU"
@@ -207,16 +207,20 @@
         "DRAM",
         "NAND"
       ],
-      "target": "content/articles/strategy/memory-hbm-dram-nand/index.md",
-      "plannedPath": "/articles/strategy/yS2J8QsH",
-      "previewPath": null,
-      "status": "planned"
+      "target": "content/articles/industry/memory-hbm-dram-nand/index.md",
+      "plannedPath": "/articles/industry/yS2J8QsH",
+      "previewPath": "/articles/industry/yS2J8QsH",
+      "status": "completed-local",
+      "bodyImageCount": 3,
+      "revisionDate": "2026-12-07",
+      "reviewPath": "docs/earnings-reading/reviews.json",
+      "reviewNote": "从一块硅片的两种用途出发，用美光对 HBM3E 的历史估计演算产能取舍，再检查哪些销售数字能反映这次取舍。"
     },
     {
       "order": 10,
       "id": "gpu-asic-industry",
-      "title": "GPU 与 ASIC 有什么区别？英伟达和博通分别处在哪个环节",
-      "categoryId": "strategy",
+      "title": "云厂商自研芯片，要跑多少请求才比买 GPU 划算？",
+      "categoryId": "industry",
       "batch": 2,
       "tickers": [
         "NVDA",
@@ -228,16 +232,20 @@
         "GPU",
         "ASIC"
       ],
-      "target": "content/articles/strategy/gpu-asic-industry/index.md",
-      "plannedPath": "/articles/strategy/SKoSZq0x",
-      "previewPath": null,
-      "status": "planned"
+      "target": "content/articles/industry/gpu-asic-industry/index.md",
+      "plannedPath": "/articles/industry/SKoSZq0x",
+      "previewPath": "/articles/industry/SKoSZq0x",
+      "status": "completed-local",
+      "bodyImageCount": 3,
+      "revisionDate": "2026-12-07",
+      "reviewPath": "docs/earnings-reading/reviews.json",
+      "reviewNote": "从 Google 第一代 TPU 的响应时间要求切入，把开发费、有效请求量与任务寿命算进同一笔采购账。"
     },
     {
       "order": 11,
       "id": "cloud-capex-supplier-revenue",
-      "title": "云厂商增加资本开支，什么时候才会变成供应商的收入？",
-      "categoryId": "strategy",
+      "title": "云厂商花 10 亿元建机房，芯片厂当季能记多少收入？",
+      "categoryId": "industry",
       "batch": 2,
       "tickers": [
         "MSFT",
@@ -250,16 +258,20 @@
         "AI 基础设施",
         "资本开支"
       ],
-      "target": "content/articles/strategy/cloud-capex-supplier-revenue/index.md",
-      "plannedPath": "/articles/strategy/Ggzte24M",
-      "previewPath": null,
-      "status": "planned"
+      "target": "content/articles/industry/cloud-capex-supplier-revenue/index.md",
+      "plannedPath": "/articles/industry/Ggzte24M",
+      "previewPath": "/articles/industry/Ggzte24M",
+      "status": "completed-local",
+      "bodyImageCount": 3,
+      "revisionDate": "2026-12-07",
+      "reviewPath": "docs/earnings-reading/reviews.json",
+      "reviewNote": "跟一笔设备订单从预付走到验收，算出总预算怎样缩到供应商的单季销售，再用微软实际披露核对现金与租赁的时间差。"
     },
     {
       "order": 12,
       "id": "apple-business-earnings",
-      "title": "苹果：硬件、服务与回购，分别怎样影响利润和 EPS？",
-      "categoryId": "strategy",
+      "title": "苹果每股多赚的 1.38 美元，有多少来自股数减少？",
+      "categoryId": "companies",
       "batch": 3,
       "tickers": [
         "AAPL"
@@ -270,16 +282,20 @@
         "服务",
         "回购"
       ],
-      "target": "content/articles/strategy/apple-business-earnings/index.md",
-      "plannedPath": "/articles/strategy/S4nEpqMo",
-      "previewPath": null,
-      "status": "planned"
+      "target": "content/articles/companies/apple-business-earnings/index.md",
+      "plannedPath": "/articles/companies/S4nEpqMo",
+      "previewPath": "/articles/companies/S4nEpqMo",
+      "status": "completed-local",
+      "bodyImageCount": 3,
+      "revisionDate": "2026-12-07",
+      "reviewPath": "docs/earnings-reading/reviews.json",
+      "reviewNote": "固定稀释股数算出 0.19 美元的影响，再从服务毛利和爱尔兰税项辨认 FY2025 利润增长的两种来源。"
     },
     {
       "order": 13,
       "id": "amazon-business-earnings",
-      "title": "亚马逊：电商、AWS 与广告，三门生意怎么一起看？",
-      "categoryId": "strategy",
+      "title": "AWS 贡献了亚马逊过半经营利润，自由现金流为什么还在降？",
+      "categoryId": "companies",
       "batch": 3,
       "tickers": [
         "AMZN"
@@ -290,16 +306,20 @@
         "AWS",
         "广告"
       ],
-      "target": "content/articles/strategy/amazon-business-earnings/index.md",
-      "plannedPath": "/articles/strategy/AcFf90Ak",
-      "previewPath": null,
-      "status": "planned"
+      "target": "content/articles/companies/amazon-business-earnings/index.md",
+      "plannedPath": "/articles/companies/AcFf90Ak",
+      "previewPath": "/articles/companies/AcFf90Ak",
+      "status": "completed-local",
+      "bodyImageCount": 3,
+      "revisionDate": "2026-12-07",
+      "reviewPath": "docs/earnings-reading/reviews.json",
+      "reviewNote": "从商城卖家的账单读到三个经营分部，区分 AWS 的利润份额与增长贡献，再对上集团少留下的 270.25 亿美元现金。"
     },
     {
       "order": 14,
       "id": "alphabet-business-earnings",
-      "title": "谷歌：搜索广告、云服务与 AI 投入，财报重点在哪里？",
-      "categoryId": "strategy",
+      "title": "谷歌多赚的搜索广告费，能证明 AI 搜索赚钱吗？",
+      "categoryId": "companies",
       "batch": 3,
       "tickers": [
         "GOOGL"
@@ -310,16 +330,20 @@
         "云服务",
         "AI"
       ],
-      "target": "content/articles/strategy/alphabet-business-earnings/index.md",
-      "plannedPath": "/articles/strategy/oSGTX98g",
-      "previewPath": null,
-      "status": "planned"
+      "target": "content/articles/companies/alphabet-business-earnings/index.md",
+      "plannedPath": "/articles/companies/oSGTX98g",
+      "previewPath": "/articles/companies/oSGTX98g",
+      "status": "completed-local",
+      "bodyImageCount": 3,
+      "revisionDate": "2026-12-07",
+      "reviewPath": "docs/earnings-reading/reviews.json",
+      "reviewNote": "从付费点击、点击单价和分成看搜索增收，再用谷歌云分部利润说明两类 AI 生意能分别核实到哪一步。"
     },
     {
       "order": 15,
       "id": "meta-business-earnings",
-      "title": "Meta：广告量价、费用与资本开支，怎样判断增长质量？",
-      "categoryId": "strategy",
+      "title": "Meta 的广告多卖了 22%，多赚的钱去了哪里？",
+      "categoryId": "companies",
       "batch": 3,
       "tickers": [
         "META"
@@ -329,16 +353,20 @@
         "广告",
         "资本开支"
       ],
-      "target": "content/articles/strategy/meta-business-earnings/index.md",
-      "plannedPath": "/articles/strategy/QesOoRI5",
-      "previewPath": null,
-      "status": "planned"
+      "target": "content/articles/companies/meta-business-earnings/index.md",
+      "plannedPath": "/articles/companies/QesOoRI5",
+      "previewPath": "/articles/companies/QesOoRI5",
+      "status": "completed-local",
+      "bodyImageCount": 3,
+      "revisionDate": "2026-12-07",
+      "reviewPath": "docs/earnings-reading/reviews.json",
+      "reviewNote": "从一次广告竞价算出量价贡献，再核对应用家族、Reality Labs、设备折旧和融资租赁本金怎样影响利润与现金。"
     },
     {
       "order": 16,
       "id": "tesla-business-earnings",
-      "title": "特斯拉：汽车、储能与新业务，怎样区分经营事实和未来预期？",
-      "categoryId": "strategy",
+      "title": "特斯拉少赚的汽车毛利，储能补上了多少？",
+      "categoryId": "companies",
       "batch": 3,
       "tickers": [
         "TSLA"
@@ -348,16 +376,20 @@
         "汽车",
         "储能"
       ],
-      "target": "content/articles/strategy/tesla-business-earnings/index.md",
-      "plannedPath": "/articles/strategy/w2KkRQU6",
-      "previewPath": null,
-      "status": "planned"
+      "target": "content/articles/companies/tesla-business-earnings/index.md",
+      "plannedPath": "/articles/companies/w2KkRQU6",
+      "previewPath": "/articles/companies/w2KkRQU6",
+      "status": "completed-local",
+      "bodyImageCount": 3,
+      "revisionDate": "2026-12-07",
+      "reviewPath": "docs/earnings-reading/reviews.json",
+      "reviewNote": "从汽车收入到汽车、服务和能源的同口径毛利，最后核对 Robotaxi 披露范围。"
     },
     {
       "order": 17,
       "id": "adobe-business-earnings",
-      "title": "Adobe：订阅收入、ARR 与 AI 付费，怎样验证增长？",
-      "categoryId": "strategy",
+      "title": "设计师用了 Firefly，Adobe 就能多收一份钱吗？",
+      "categoryId": "companies",
       "batch": 3,
       "tickers": [
         "ADBE"
@@ -368,16 +400,20 @@
         "ARR",
         "AI 付费"
       ],
-      "target": "content/articles/strategy/adobe-business-earnings/index.md",
-      "plannedPath": "/articles/strategy/AGmY8oVD",
-      "previewPath": null,
-      "status": "planned"
+      "target": "content/articles/companies/adobe-business-earnings/index.md",
+      "plannedPath": "/articles/companies/AGmY8oVD",
+      "previewPath": "/articles/companies/AGmY8oVD",
+      "status": "completed-local",
+      "bodyImageCount": 3,
+      "revisionDate": "2026-12-07",
+      "reviewPath": "docs/earnings-reading/reviews.json",
+      "reviewNote": "跟着设计团队的一次续约辨认套餐、席位与额外用量，并用 Adobe 两年公告对齐 AI 相关指标和数字媒体 ARR。"
     },
     {
       "order": 18,
       "id": "costco-business-earnings",
-      "title": "Costco：同店销售、会员费与续费率，怎样读懂零售财报？",
-      "categoryId": "strategy",
+      "title": "Costco 会员费涨了，顾客为什么还愿意回来？",
+      "categoryId": "companies",
       "batch": 3,
       "tickers": [
         "COST"
@@ -388,10 +424,14 @@
         "同店销售",
         "会员费"
       ],
-      "target": "content/articles/strategy/costco-business-earnings/index.md",
-      "plannedPath": "/articles/strategy/KSzSLbOd",
-      "previewPath": null,
-      "status": "planned"
+      "target": "content/articles/companies/costco-business-earnings/index.md",
+      "plannedPath": "/articles/companies/KSzSLbOd",
+      "previewPath": "/articles/companies/KSzSLbOd",
+      "status": "completed-local",
+      "bodyImageCount": 3,
+      "revisionDate": "2026-12-07",
+      "reviewPath": "docs/earnings-reading/reviews.json",
+      "reviewNote": "从库存和低毛利到老店频次，用涨价确认与滞后续费窗口解释两组数字。"
     }
   ]
 }

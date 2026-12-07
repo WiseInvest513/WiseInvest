@@ -25,6 +25,8 @@ function createHarness() {
   const otherRefs = [];
   const module = { exports: {} };
   const requireMock = name => {
+    if (name.endsWith('article-url-registry.json')) return { __esModule: true, default: JSON.parse(fs.readFileSync(new URL('../lib/article-url-registry.json', import.meta.url), 'utf8')) };
+
     if (name === 'react/jsx-runtime') return { jsx, jsxs: jsx, Fragment: 'fragment' };
     if (name === 'react') return {
       useState: initial => {
@@ -50,6 +52,7 @@ function createHarness() {
     if (name === 'lucide-react') return new Proxy({}, { get: (_, key) => `Icon.${String(key)}` });
     if (name === '@/lib/articles-data') return { categories };
     const seriesModules = {
+      './article-routes': 'lib/article-routes.ts', '@/lib/article-routes': 'lib/article-routes.ts',
       '@/lib/article-icons': 'lib/article-icons.ts',
       '@/lib/article-series': 'lib/article-series.ts', './article-series': 'lib/article-series.ts',
       './article-library': 'lib/article-library.ts', './article-uid': 'lib/article-uid.ts',
@@ -112,7 +115,8 @@ function mockGlobal(context, name, value) {
 
 test('topic groups include limited offers and every category exactly once, with transfers under accounts', () => {
   const { articleTopicGroups } = createHarness();
-  assert.deepEqual(articleTopicGroups.map(group => group.name), ['活动与福利', '投资与市场', '加密与 Web3', '开户与资金', '工具与出海', 'Wise 指南']);
+  assert.deepEqual(articleTopicGroups.map(group => group.name), ['活动与福利', '投资与市场', '投研', '加密与 Web3', '开户与资金', '工具与出海', 'Wise 指南']);
+  assert.deepEqual([...articleTopicGroups.find(group => group.id === 'research').categoryIds], ['earnings', 'industry', 'companies']);
   const mapped = articleTopicGroups.flatMap(group => group.categoryIds);
   assert.equal(mapped.length, categories.length);
   assert.equal(new Set(mapped).size, categories.length);

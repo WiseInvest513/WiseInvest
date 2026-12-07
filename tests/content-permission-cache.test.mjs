@@ -1,3 +1,4 @@
+import { loadTsModule as loadShared } from './helpers/load-ts-module.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -79,6 +80,7 @@ function harness() {
       },
     }).outputText;
     const requireMock = (name) => {
+    if (name === './article-routes') return loadShared('lib/article-routes.ts');
       if (name === 'next/cache') return {
         unstable_cache: (callback, keyParts, options) => {
           definitions.push({ keyParts, options });

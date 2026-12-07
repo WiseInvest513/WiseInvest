@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, Copy, Download, Loader2 } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { getArticleRoute } from "@/lib/article-routes";
 import { siteConfig } from "@/lib/config";
 import type { ExportMode } from "@/lib/article-export/render";
 import { cn } from "@/lib/utils";
@@ -12,7 +13,7 @@ interface ArticleExportButtonProps {
   date: string; readTime: number; categoryName: string; categoryEmoji: string; content: string;
 }
 
-export function ArticleExportButton({ categoryId, uid, title, summary, date, readTime, categoryName, content }: ArticleExportButtonProps) {
+export function ArticleExportButton({ articleId, categoryId, uid, title, summary, date, readTime, categoryName, content }: ArticleExportButtonProps) {
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState<ExportMode>("standard");
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -29,13 +30,13 @@ export function ArticleExportButton({ categoryId, uid, title, summary, date, rea
     let active = true;
     setExporting(true); setPreviewUrl(null); setCopied(false); setError("");
     import("@/lib/article-export/render").then(({ renderArticleCard }) => renderArticleCard({
-      articleUrl: siteConfig.url(`/articles/${categoryId}/${uid}`),
+      articleUrl: siteConfig.url(getArticleRoute({ id: articleId, categoryId })),
       title, summary, date, readTime, categoryName, content, mode,
     })).then(url => { if (active) setPreviewUrl(url); }).catch(() => {
       if (active) setError("图片生成失败，请检查网络后重试。");
     }).finally(() => { if (active) setExporting(false); });
     return () => { active = false; };
-  }, [open, categoryId, uid, title, summary, date, readTime, categoryName, content, mode, retry]);
+  }, [open, articleId, categoryId, uid, title, summary, date, readTime, categoryName, content, mode, retry]);
 
   function download() {
     if (!previewUrl) return;

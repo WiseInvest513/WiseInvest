@@ -1,5 +1,7 @@
 ---
 id: index-qa-1
+seoTitle: 纳指和标普定投还是一次性买入？建仓时机与资金安排
+slug: nasdaq-sp500-dca-vs-lump-sum
 guideAudience: 在定投与一次性买入之间犹豫的指数新手 | 担心买在高位，还没形成建仓规则的人
 guideOutcomes: 区分工资定投与已有资金的分批投入 | 梳理择时、回调和 A/C 份额问题，写出自己的建仓计划
 guidePrepare: 先说明资金是已经在手上，还是以后每月获得；同时列出投资周期与能承受的回撤。
@@ -19,7 +21,7 @@ tocDepth: 3
 
 这一课适合已经认识指数、准备安排第一笔资金的朋友。先想清用钱时间和回撤承受能力，再讨论一次买入还是分批。如果这些还没有答案，可以先通过下面的入门课补齐基础。
 
-[投资入门第一课](/articles/index/UO8oZS5M){card}
+[投资入门第一课](/articles/stocks-bonds-funds-and-indexes-explained){card}
 
 ## 一、先分清资金是已经在手上，还是以后才赚到
 
@@ -103,7 +105,7 @@ FINRA 的[定期定额投资说明](https://www.finra.org/investors/insights/dol
 
 两类基金的费用与交易方式，可以继续看下面的详细比较。
 
-[场内与场外基金怎么选](/articles/index/26IkwBvR){card}
+[场内与场外基金怎么选](/articles/exchange-traded-vs-off-exchange-funds){card}
 
 ### 9. 直接买境外 ETF，收益就一定更好吗？
 
@@ -113,7 +115,7 @@ FINRA 的[定期定额投资说明](https://www.finra.org/investors/insights/dol
 
 先确认自己是否有符合规则的开户资格与资金安排，再比较长期总成本。拥有港卡或某个券商账户，本身不等于所有资金用途都被允许。完整购买路径整理在下面的总览中。
 
-[投资纳斯达克的六类入口](/articles/index/gCSTzdEB){card}
+[投资纳斯达克的六类入口](/articles/nasdaq-100-investment-options){card}
 
 ## 五、最后一个常见误区：A/C 不能只看字母
 
@@ -125,7 +127,7 @@ A 类常见申购费，C 类常见持续销售服务费，两类都可能收短�
 
 如果持续定投，最近一笔的钱也有自己的持有天数。不要以为账户开了两年，所有份额就都达到免赎回费的期限。下面的支付宝教程有具体费用算例，可以对照理解。
 
-[支付宝购买实操的费用部分](/articles/index/mSIqvwVp){card}
+[支付宝购买实操的费用部分](/articles/how-to-buy-index-funds-on-alipay){card}
 
 ## 六、把答案变成一页自己的建仓计划
 
@@ -138,6 +140,6 @@ A 类常见申购费，C 类常见持续销售服务费，两类都可能收短�
 
 如果四句话还写不出来，继续补知识比急着找一个“最佳买点”更有效。计划清楚后，可以从购买渠道总览找到支付宝、银河或港美券商的对应教程；已经持有的朋友，继续检查资金安排与持有问题。完整的计划模板在[蓝皮书第22章](/book/nasdaq#chapter-22)，下面也保留了返回学习路线的入口。
 
-[纳指购买渠道](/articles/index/gCSTzdEB){card}
-[资金安排与持有问答](/articles/index/eq4k5aIU){card}
+[纳指购买渠道](/articles/nasdaq-100-investment-options){card}
+[资金安排与持有问答](/articles/nasdaq-sp500-portfolio-management-questions){card}
 [学习路线](/articles/series/nasdaq-investing){card}

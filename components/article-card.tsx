@@ -5,7 +5,7 @@ import Image from "next/image";
 import { ArrowRight, BookOpen, Calendar, Clock } from "lucide-react";
 import { ProtectedContentLink } from "@/components/content-access-gate";
 import { ARTICLE_COVER_HEIGHT, ARTICLE_COVER_WIDTH, articleCovers } from "@/lib/article-covers";
-import { genUid } from "@/lib/article-uid";
+import { getArticleRoute } from "@/lib/article-routes";
 import { categories, subcategories } from "@/lib/articles-data";
 import type { ArticleListItem } from "@/lib/articles";
 import styles from "./article-card.module.css";
@@ -55,7 +55,7 @@ export function ArticleCard({ article, priority = false, variant = "default" }: 
   if (compact) {
     return (
       <ProtectedContentLink
-        href={`/articles/${article.categoryId}/${genUid(article.id)}`}
+        href={getArticleRoute(article)}
         prefetch={false}
         className={styles.compactCard}
         aria-label={`阅读：${article.title}`}
@@ -84,7 +84,7 @@ export function ArticleCard({ article, priority = false, variant = "default" }: 
 
   return (
     <ProtectedContentLink
-      href={`/articles/${article.categoryId}/${genUid(article.id)}`}
+      href={getArticleRoute(article)}
       prefetch={false}
       className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_4px_18px_rgba(15,23,42,0.025)] transition-[border-color,box-shadow] hover:border-amber-300 hover:shadow-[0_12px_32px_rgba(15,23,42,0.07)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-amber-700"
       aria-label={`阅读：${article.title}`}

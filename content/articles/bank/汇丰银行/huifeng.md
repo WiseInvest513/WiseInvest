@@ -1,5 +1,6 @@
 ---
 id: huifeng-register
+slug: hsbc-one-account-opening-and-fees
 guideAudience: 准备申请汇丰香港 HSBC One、想先算清 2026 月费／低结存的读者 | 正在填写开户资料，需要处理证件读取和入境记录的访港用户
 guideOutcomes: 按身份与开户日算清全面理财总值门槛与每月 100 港币低结存费是否可能发生 | 理清 NFC 读证、入境记录上传到提交申请的步骤，并知道获批后如何核对费用页
 guidePrepare: 先对照汇丰官网收费／开户页确认自己是否属于「2026-01-01 起新开的非香港身份证持有人」；并备好可接收短信的手机、出入境记录 PDF 和真实中英文地址。
@@ -18,10 +19,10 @@ subcategoryId: physical-bank
 
 想先对比再决定开哪家，看港卡枢纽；单行教程与不能赴港路径如下：
 
-[港卡怎么选？众安、汇丰、中银与见证开户有什么区别](/articles/bank/OmOzlPII){card}
-[众安银行怎么开户](/articles/bank/2aiiqnjt){card}
-[中银香港怎么开户](/articles/bank/AO9Yfph5){card}
-[境外银行见证开户怎么办理](/articles/bank/QonLSJp0){card}
+[港卡怎么选？众安、汇丰、中银与见证开户有什么区别](/articles/hong-kong-bank-account-comparison){card}
+[众安银行怎么开户](/articles/za-bank-account-opening){card}
+[中银香港怎么开户](/articles/bank-of-china-hong-kong-account-opening){card}
+[境外银行见证开户怎么办理](/articles/overseas-bank-account-opening-without-travel){card}
 
 **HSBC One 是汇丰香港的综合理财账户**，可以在同一账户关系下管理储蓄及相关银行服务。本文围绕内地访港用户的申请示例，介绍证件准备、App 操作、资料填写和开户后的检查；它与汇丰中国的内地账户不是同一个账户。
 
@@ -183,7 +184,7 @@ subcategoryId: physical-bank
 
 可以先回港卡对比枢纽，按「是否须人在港、月费／低结存、入金券商还是出金回内地」重新筛选，而不是开完不用却长期被扣费。
 
-[港卡怎么选？众安、汇丰、中银与见证开户有什么区别](/articles/bank/OmOzlPII){card}
+[港卡怎么选？众安、汇丰、中银与见证开户有什么区别](/articles/hong-kong-bank-account-comparison){card}
 
 ## 六、总结：先算清费用，再完成开户与验证
 

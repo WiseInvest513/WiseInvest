@@ -39,7 +39,7 @@ function cardHarness() {
     'next/image': { __esModule: true, default: Image },
     '@/components/content-access-gate': { ProtectedContentLink },
     '@/lib/article-covers': { ARTICLE_COVER_WIDTH: 640, ARTICLE_COVER_HEIGHT: 360, articleCovers: { covered: { src: '/images/articles/covers/biance-guide.webp', alt: 'Binance guide', topics: ['Crypto'] } } },
-    '@/lib/article-uid': { genUid: () => 'existing-uid' },
+    '@/lib/article-routes': { getArticleRoute: () => '/articles/example-guide' },
     '@/lib/articles-data': { categories: [{ id: 'crypto', name: 'Crypto' }], subcategories: [] },
   });
   const article = { id: 'covered', categoryId: 'crypto', title: 'Guide', summary: 'Summary', readTime: 10, date: '2026-10-10' };
@@ -50,7 +50,7 @@ test('small list thumbnails are lazy-loaded directly without upscaling, re-encod
   const tree = cardHarness().render();
   assert.equal(tree.type, ProtectedContentLink);
   assert.equal(tree.props.prefetch, false);
-  assert.equal(tree.props.href, '/articles/crypto/existing-uid');
+  assert.equal(tree.props.href, '/articles/example-guide');
   const image = nodes(tree).find(node => node.type === Image);
   assert.ok(image.props.sizes.includes('436px'));
   assert.equal(image.props.priority, false);

@@ -1,0 +1,1349 @@
+{
+  "scope": "128 篇逐篇 Google 检索与本地 SEO 优化，补 2 篇主词复核；随后处理加密缺口、校验及创作规则。不提交、不部署、不运行生产构建、不提交 sitemap。",
+  "startedOn": "2026-12-07",
+  "articles": [
+    {
+      "id": "biyapay",
+      "file": "content/articles/OnChain/Biyapay/stablestock.md",
+      "query": "BiyaPay 怎么买美股和汇款",
+      "status": "complete",
+      "evidenceId": "review-biyapay",
+      "decision": "搜索标题把已有正文的 USDT 入金、买股与银行汇款写清楚，保留综合指南；清理重复的功能引言与缺乏依据的低成本、安全表述。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "b540668e6648f6f799a3d77c8e592f5c4bc5ae1f46a6e0751375f9d5eaa58267"
+    },
+    {
+      "id": "stablestock",
+      "file": "content/articles/OnChain/StableStock/stablestock.md",
+      "query": "StableStock 怎么入金买港股",
+      "status": "complete",
+      "evidenceId": "review-stablestock",
+      "decision": "保留现有注册、入金、申购标题和 slug；正文已标明旧界面与未核实文件，不包装成当前实测或免资格开户。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "112d69d1344386a24c63a098d7661b2d80f3f14e52ddac18d7fb92bf9b598723"
+    },
+    {
+      "id": "StockCoin",
+      "file": "content/articles/OnChain/StockCoin/stablestock.md",
+      "query": "StockCoin 港股打新教程",
+      "status": "complete",
+      "evidenceId": "review-StockCoin",
+      "decision": "标题突出港股打新及与 IPO Earn 的区别；保留锁定与赎回口径冲突说明。旧域名索引另记为后续上线规范域检查，不在本轮提交搜索控制台。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "faee5665c081daf03819d511b50b260cc4df13eb218ac732157844601b956bb3"
+    },
+    {
+      "id": "tokenized-us-stocks",
+      "file": "content/articles/OnChain/tokenized-us-stocks/tokenized-us-stocks.md",
+      "query": "代币化美股和真实股票有什么区别",
+      "status": "complete",
+      "evidenceId": "review-tokenized-us-stocks",
+      "decision": "保留已匹配的标题、摘要与 slug；本文是产品权利比较，不能替代买股操作文；保留各产品独立资格与核验日期。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "bdc81c02523fc63dfacf7766d07bbf0f209f8f0fe9bff6f61510ec8ee2e3db64"
+    },
+    {
+      "id": "predict",
+      "file": "content/articles/PREDICT/predict.md",
+      "query": "Predict 怎么注册充值",
+      "status": "complete",
+      "evidenceId": "review-predict",
+      "decision": "搜索标题和摘要使用完整 Predict.fun，避免与 PredictIt、同名代币混淆；核心是注册、充值和结算，保留图表学习但不承诺胜率。Gate 注册卡片当前指向 Gate Card，已列为第二阶段内容缺口。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "f715386cb30e3c411822c99c267f9eba1ec17e17324797d06c412d83ce8d2830"
+    },
+    {
+      "id": "VIP001",
+      "file": "content/articles/VIP/001.md",
+      "query": "2026 下半年美股市场展望",
+      "status": "complete",
+      "evidenceId": "review-VIP001",
+      "decision": "搜索标题加入 2026 下半年和 9 月手记时点，摘要明确历史观察；保留作者当时判断，不伪装为实时展望，导读删除旧会员阅读权限表述。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "38a827211e14acc29cd371a5cc910dce5da1f424aa14a195c7dbbaa79cc127d4"
+    },
+    {
+      "id": "VIP002",
+      "file": "content/articles/VIP/002.md",
+      "query": "美联储加息降息对美股比特币黄金的影响",
+      "status": "complete",
+      "evidenceId": "review-VIP002",
+      "decision": "搜索标题明确美联储、加降息与三类资产；摘要注明 2026 年 9 月 12 日资料截止，保留预期、决策、滞后三阶段框架而非固定涨跌公式。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "103bf5bc63f8b717e9b7d4ef544437d016356b2e637ce473ee943a7daa3bf4f9"
+    },
+    {
+      "id": "VIP",
+      "file": "content/articles/VIP/web.md",
+      "query": "WiseInvest VIP 加入 权益",
+      "status": "complete",
+      "evidenceId": "review-VIP",
+      "decision": "搜索标题使用 WiseInvest 完整品牌区分汇款服务，内容保留上线历史介绍；明确文章阅读和 VIP 服务分开，历史价格与门槛不作为当前报价。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "4a0b6f6662a3ed06ef7a23055aa898fa3d2c85cde024296147ad799997717b14"
+    },
+    {
+      "id": "chatgpt-which-card",
+      "file": "content/articles/ai/chatgpt-which-card/chatgpt-which-card.md",
+      "query": "ChatGPT 订阅用什么卡",
+      "status": "complete",
+      "evidenceId": "review-chatgpt-which-card",
+      "decision": "搜索标题突出正文有实际反馈的三张卡，同时保留付款条件；本篇只负责选卡，与完整 U 卡充值链路和官网结账教程区分，不泛称逐卡全部实测。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "42d93a529ebc8145f6eded818a45c4767d4bd76238ab277f40f63a5a4cc98ece"
+    },
+    {
+      "id": "claude-how-to-subscribe",
+      "file": "content/articles/ai/claude-how-to-subscribe/claude-how-to-subscribe.md",
+      "query": "Claude 怎么订阅账单地址怎么填",
+      "status": "complete",
+      "evidenceId": "review-claude-how-to-subscribe",
+      "decision": "现有标题已覆盖订阅、付款卡和账单地址，保留；正文已有月年付、真实账单字段与拒付排查，不添加地址生成器或防封保证。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "6589b8fc0c3893d128e6cfa10a4f1515a79c6a9b81d7ea9bd5dbcd7342d93b49"
+    },
+    {
+      "id": "easyclaw-ai-research-system",
+      "file": "content/articles/ai/easyclaw-ai-research-system/index.md",
+      "query": "EasyClaw 怎么做 AI 选股和盯盘",
+      "status": "complete",
+      "evidenceId": "review-easyclaw-ai-research-system",
+      "decision": "明确 EasyClaw 品牌与投研实操范围，不改成自动炒股收益页；章节标题去掉完美、最真实及不用担心判断等过度承诺，并补连续编号。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "c0b2e8b5c2acf785f775392671bd650cd1e85240a443b7d1e65f97b41f2c764f"
+    },
+    {
+      "id": "gamsgo-guide",
+      "file": "content/articles/ai/gamsgo/gamsgo.md",
+      "query": "GamsGo 是什么怎么买订阅",
+      "status": "complete",
+      "evidenceId": "review-gamsgo-guide",
+      "decision": "标题覆盖品牌是什么与怎么买，摘要明确账号及交付差异；保留第三方渠道定位，不将低价商品包装成官方独立 Plus。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "60673abf609954e4134ae49360fee6e4b32cf06424e029040c9b06e2567d3ffb"
+    },
+    {
+      "id": "immersive-translate-guide",
+      "file": "content/articles/ai/translation/trans.md",
+      "query": "沉浸式翻译怎么用",
+      "status": "complete",
+      "evidenceId": "review-immersive-translate-guide",
+      "decision": "把安装和核心使用场景写进标题，保留投资资料阅读入口；不把免费额度和无字幕识别包装成全部无限免费。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "30a8961a59f67707750aa8ea2fde9a97cd9c2b64f29010e2fd80766d1f12742e"
+    },
+    {
+      "id": "SGB-register",
+      "file": "content/articles/bank/SGB/SGB.md",
+      "query": "SGB 新加坡海湾银行开户",
+      "status": "complete",
+      "evidenceId": "review-SGB-register",
+      "decision": "保留开户资格、资金路径的现有标题摘要和 slug；正文已区分名称中的新加坡与实际巴林监管，不加入新加坡银行账户或免 CRS 承诺。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "abf29ed4724ddb02e21150947e95ddd31e39e8cf89a3afb8218beb9b63d2d209"
+    },
+    {
+      "id": "wise-register",
+      "file": "content/articles/bank/Wise/wise.md",
+      "query": "Wise 怎么注册和验证账户",
+      "status": "complete",
+      "evidenceId": "review-wise-register",
+      "decision": "保留注册、认证、账户功能区分的现有标题与摘要。正文已将注册、余额、收款资料和卡片分开，不把注册成功包装为开出美元本地收款资料。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "dba7f6d82eb859f539523d3b30836fef249c22a14f79a1c9b3a14d17ed64b814"
+    },
+    {
+      "id": "bank-broker-funding-details",
+      "file": "content/articles/bank/bank-broker-funding-details/index.md",
+      "query": "券商入金收款人和汇款附言怎么填",
+      "status": "complete",
+      "evidenceId": "review-bank-broker-funding-details",
+      "decision": "搜索标题写明同名、收款人、账号与附言，正文六组字段和虚构案例能直接回答；保留通用字段指南，不发布固定收款账户。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "a4ce21a186a115c9e9cac92f860006ede739c2dcff83c65cc247fc11063993e1"
+    },
+    {
+      "id": "bank-fx-transfer-cost",
+      "file": "content/articles/bank/bank-fx-transfer-cost/index.md",
+      "query": "跨境汇款换汇总费用怎么算",
+      "status": "complete",
+      "evidenceId": "review-bank-fx-transfer-cost",
+      "decision": "搜索标题对应总费用和净到账问题；保留虚构计算示例、固定费与价差的分界，不包装为实时汇率工具。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "10041a078ef609309c93433a7e065d1c9d8ce108b3c4d15409de36c44dd446b9"
+    },
+    {
+      "id": "hk-bank-comparison",
+      "file": "content/articles/bank/hk-bank-comparison/hk-bank-comparison.md",
+      "query": "香港银行卡怎么选 众安 汇丰 中银",
+      "status": "complete",
+      "evidenceId": "review-hk-bank-comparison",
+      "decision": "保留比较型标题和 slug；改写带内部路径与编辑用语的摘要，强调开户地点、维护费和券商入金用途，不将开户比较写成单行操作教程。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "9877676ccd0c5ffa6767742e683828a86e1d7b7c957b68c1dd846136aa28fdbc"
+    },
+    {
+      "id": "ifast-guide",
+      "file": "content/articles/bank/ifast/Ifast.md",
+      "query": "iFAST Global Bank 怎么开户入金",
+      "status": "complete",
+      "evidenceId": "review-ifast-guide",
+      "decision": "搜索标题补全 Global Bank、地址证明和首次汇款，区分银行账户与集团证券产品；正文已有首笔同名来源、历史兴业优惠与实际费用核对。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "7db168b82f1354ead51499435ca509c3f9dc72996644b5c048031103921a5101"
+    },
+    {
+      "id": "zhongying-register",
+      "file": "content/articles/bank/中银香港/zhongying.md",
+      "query": "中银香港开户需要什么材料",
+      "status": "complete",
+      "evidenceId": "review-zhongying-register",
+      "decision": "搜索标题明确访港材料、手机申请和保安设置，避免与见证开户混淆；修正不加区分全部勾选声明的指导。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "a058fd5f27ead08ff5507900b437b34f9954d6fc813221f2dcdf1e08ec2ac70c"
+    },
+    {
+      "id": "zhongan-register",
+      "file": "content/articles/bank/众安/zhongan.md",
+      "query": "众安银行怎么开户 被拒怎么办",
+      "status": "complete",
+      "evidenceId": "review-zhongan-register",
+      "decision": "保留开户及被拒处理标题；摘要改成具体材料、补件与账户用途，不以造假等编辑强调占据搜索摘要。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "49c09512e69fd61edfa472c35b8b61114c02e5576fa79ea7de5de0458670314c"
+    },
+    {
+      "id": "zhongan-intro",
+      "file": "content/articles/bank/众安介绍/zhongan.md",
+      "query": "众安银行怎么用 转账 ZA Card 美股",
+      "status": "complete",
+      "evidenceId": "review-zhongan-intro",
+      "decision": "搜索标题去掉与开户专文重叠的主重点，明确 FPS、ZA Card 和美股费用；保留作者操作截图，并删除全文最详细与必选银行的泛泛宣传。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "ae9ce7b3604d85d44cfeca30e3bf63eaace4e40d9fa860a71b5a8696e3cf7749"
+    },
+    {
+      "id": "tianxing-register",
+      "file": "content/articles/bank/天星/tianxing.md",
+      "query": "大象银行原天星银行怎么开户",
+      "status": "complete",
+      "evidenceId": "review-tianxing-register",
+      "decision": "保留大象银行及原天星的双品牌标题与 EleBank slug；正文已有更名脉络、访港条件和预填有效期，不混同 Mox 或宣传内地远程开户。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "58dfbbd0e0073e8ffb178fd290ed46b5c777f2fa66ca528e9096a78d6bf8bb4d"
+    },
+    {
+      "id": "pingan",
+      "file": "content/articles/bank/平安数字银行/pingan.md",
+      "query": "平安数字银行开户 投资账户",
+      "status": "complete",
+      "evidenceId": "review-pingan",
+      "decision": "搜索标题补香港以消除品牌混淆，保留银行与投资账户两条申请线；移除五一将至的过时招呼，历史利率不称最新。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "ee5cbc45681602d733a7c62dab718d7f628d411cb7589853accf7d90fced5664"
+    },
+    {
+      "id": "jianhang",
+      "file": "content/articles/bank/建行亚洲/jianhang.md",
+      "query": "建行亚洲 e账户 开户后无法转账",
+      "status": "complete",
+      "evidenceId": "review-jianhang",
+      "decision": "搜索标题突出开户与无法入金的启用检查，保留香港账户区别；修正文末把某笔 iFAST 汇款扣费描述成固定损耗的问题。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "0c4d8ffa42853f03bcb3e8872707f61f799b7d5930d1221c72050547c0eefa4f"
+    },
+    {
+      "id": "huifeng-register",
+      "file": "content/articles/bank/汇丰银行/huifeng.md",
+      "query": "汇丰 One 开户 月费 2026",
+      "status": "complete",
+      "evidenceId": "review-huifeng-register",
+      "decision": "保留已匹配的开户年月费标题与稳定 slug；正文按证件、开户日和三个月平均区分适用客群，不把所有人概括为收费。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "9e7eff337bcf95e500c2913b950d11138b9d5f4581c861c62f3fd50bbc96b8ef"
+    },
+    {
+      "id": "huili",
+      "file": "content/articles/bank/汇立银行/huili.md",
+      "query": "汇立银行开户 转数快",
+      "status": "complete",
+      "evidenceId": "review-huili",
+      "decision": "搜索标题加入 WeLab 和 FPS 以区分品牌与操作；正文明确香港本地转账示例，不扩展承诺为内地汇款无损到账。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "473e27d304446d2e970c1a42a350375345aa0928236ec1dcfb6389486de63ab9"
+    },
+    {
+      "id": "aomenmayi-register",
+      "file": "content/articles/bank/澳门蚂蚁/aomenmayi.md",
+      "query": "澳门蚂蚁银行怎么开户",
+      "status": "complete",
+      "evidenceId": "review-aomenmayi-register",
+      "decision": "搜索标题明确材料、App 申请和证券账户区分；摘要不将正文的三月旧奖励当成当前活动，并将众安内链改为共享文章卡片。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "ad6d0df3cc9437e93412f7af7322f768c85be041d9055937ee6477c3f32b4977"
+    },
+    {
+      "id": "jianzheng",
+      "file": "content/articles/bank/见证开户/jianzheng.md",
+      "query": "境外银行见证开户 汇丰 渣打 条件",
+      "status": "complete",
+      "evidenceId": "review-jianzheng",
+      "decision": "搜索标题明确内地见证开境外银行的方向，正文按银行材料、资产与费用比较；将统一免邮、固定耗时和低门槛保证改回逐项确认。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "967e1a7244ec2c5776a89f18a8e4b14fd92e14f054b7303570b44a0a62b67d50"
+    },
+    {
+      "id": "xianggangmayi-register",
+      "file": "content/articles/bank/香港蚂蚁/xianggangmayi.md",
+      "query": "香港蚂蚁银行怎么开户",
+      "status": "complete",
+      "evidenceId": "review-xianggangmayi-register",
+      "decision": "保留香港地域和访港材料的标题摘要；与澳门蚂蚁独立，不承诺人在内地远程开通或证券奖励。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "37710840614e8eca6ef469999689735947d572ffadaaa1fe07fad7b432459b4d"
+    },
+    {
+      "id": "BBAE",
+      "file": "content/articles/broker/BBAE/IBKR.md",
+      "query": "BBAE 必贝 开户 入金 转仓",
+      "status": "complete",
+      "evidenceId": "review-BBAE",
+      "decision": "保留开户入金主词，搜索标题明确电汇与转仓两种实际覆盖的路径；删除入金不需要证明的泛化表述。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "3be7adff41ea1cf3bc07a996838930f90a60c8ca6b3916368307e3f2a0e071c3"
+    },
+    {
+      "id": "bit-account-guide",
+      "file": "content/articles/broker/BIT/bit-account-guide.md",
+      "query": "BIT 美股开户 USDT 入金",
+      "status": "complete",
+      "evidenceId": "review-bit-account-guide",
+      "decision": "将搜索标题从泛 Crypto 投资问题收紧为 BIT 美股开户、USDT 入金和电汇；摘要写出钱包到账后仍需证券划转，不与交易所注册或代币化股票混淆。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "56cce600bf2dba3b15d9a6a680286b1b63bba83aa691077a645b5a1f65f6bdce"
+    },
+    {
+      "id": "bit-comparison",
+      "file": "content/articles/broker/BIT/bit-comparison.md",
+      "query": "BIT 美股靠谱吗 和盈透 对比",
+      "status": "complete",
+      "evidenceId": "review-bit-comparison",
+      "decision": "搜索标题明确靠谱、账户风险和费用比较；去掉正文开头人为嵌入检索词的写法，摘要把十一月活动标为历史案例。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "56722fa6f3d6c275a05bd92d66d086c8c97a639df6f5c0afd8244dc90981a2c2"
+    },
+    {
+      "id": "IBKR",
+      "file": "content/articles/broker/IBKR/IBKR.md",
+      "query": "盈透证券 IBKR 开户 入金",
+      "status": "complete",
+      "evidenceId": "review-IBKR",
+      "decision": "保留现有标题、摘要与 slug；正文已包含开户材料和存款通知、银行汇出、券商到账的完整文字检查，不夸大为已新增实汇演示。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "1ec3bd787d7aed34e9b0c43ea19d0a1f3a5f6f7a1aa26913918732db7b0fb1c8"
+    },
+    {
+      "id": "anthropic-how-to-buy",
+      "file": "content/articles/broker/anthropic-how-to-buy/index.md",
+      "query": "Anthropic 股票怎么买 ANT",
+      "status": "complete",
+      "evidenceId": "review-anthropic-how-to-buy",
+      "decision": "保留购买型标题与 slug；补官方定价及 SEC 发行完成来源、OKX xANT 权利说明，并用 Bitget 公告更新 rANT 已上线现货这一缺口，不编写未验证的实操界面。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "924e521e999dcd6485398361a8523adcb7e3b6a45929323a7f5d75eba7717871"
+    },
+    {
+      "id": "bbae-schwab-ibkr-comparison",
+      "file": "content/articles/broker/bbae-schwab-ibkr-comparison/bbae-schwab-ibkr-comparison.md",
+      "query": "BBAE 嘉信 盈透 费用 对比",
+      "status": "complete",
+      "evidenceId": "review-bbae-schwab-ibkr-comparison",
+      "decision": "搜索标题加入中文盈透及手续费，保留主体、整股算例、碎股与资金往返的正文结构；不把零佣金等同总成本为零。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "8f61605758f6343d0cbac70fd20c7d1d756c71ae6d49256828050fc4285bfd4e"
+    },
+    {
+      "id": "futu-broker",
+      "file": "content/articles/broker/fuxing/fuxing.md",
+      "query": "复星证券 星财富 怎么开户",
+      "status": "complete",
+      "evidenceId": "review-futu-broker",
+      "decision": "搜索标题补星财富 App 别名；摘要去掉入金免佣条件保留等编辑用语，强调材料、权限和费用区分，入金另有文章。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "565ea1ef095afb0ee50b195b9df7ef3727915b94474a1d71cb8830f4466066eb"
+    },
+    {
+      "id": "hk-sg-broker-comparison",
+      "file": "content/articles/broker/hk-sg-broker-comparison/hk-sg-broker-comparison.md",
+      "query": "复星 致富 盈立 腾达 费用 对比",
+      "status": "complete",
+      "evidenceId": "review-hk-sg-broker-comparison",
+      "decision": "搜索标题明确盈立新加坡并压缩完整对比等泛词；保留同订单计算和渠道免佣与公开费率分离，链接单行教程承接操作。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "83596c98379aa777fc21ac54c95c5d62df549febf2f1a2829a51ad2f4a82df79"
+    },
+    {
+      "id": "spacex-how-to-buy",
+      "file": "content/articles/broker/spacex-how-to-buy/index.md",
+      "query": "SpaceX 股票怎么买 SPCX",
+      "status": "complete",
+      "evidenceId": "review-spacex-how-to-buy",
+      "decision": "保留购买型稳定 slug，标题继续对应 SPCX；补 SpaceX 官方披露来源，移除站内之前没有购买页的编辑历史，并说明下单时核对标的与成交状态。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "c3e1c1557f8350d819181edfbec541ef804f4c1a79aa40e84cecb2be327fccd9"
+    },
+    {
+      "id": "usmart-sg",
+      "file": "content/articles/broker/usmart-sg/usmart-sg.md",
+      "query": "盈立新加坡 身份证开户 uSMART SG",
+      "status": "complete",
+      "evidenceId": "review-usmart-sg",
+      "decision": "保留已有主体区分标题与 slug；摘要改成读者可得到的具体内容，证件接受仍注明正文核验期间，不将旧渠道快照当现在市场结论。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "21283d0562170a876ff0f88f3f52df10dbb0599f8194cce7cd7681d477cd8f7e"
+    },
+    {
+      "id": "jiaxin",
+      "file": "content/articles/broker/嘉信/jiaxin.md",
+      "query": "嘉信 Schwab 开户 材料 地址证明",
+      "status": "complete",
+      "evidenceId": "review-jiaxin",
+      "decision": "保留材料和税务表格的标题，不加未覆盖的入金流程；修正地址可任意挑选和资金来源固定答案的表述。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "3318862aa512a9c22e209e2a618104c0d79e8bd645b1acbd8189a68118cfce27"
+    },
+    {
+      "id": "ifas-fuxing",
+      "file": "content/articles/broker/复星入金/fuxing-deposit.md",
+      "query": "复星证券入金 众安 iFAST",
+      "status": "complete",
+      "evidenceId": "review-ifas-fuxing",
+      "decision": "搜索标题以前置目的复星入金开头，区分众安 eDDA 和 iFAST 汇款；保留实际截图并去除港元一定损耗最小的结论。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "0ae94e7254902ca51a701852ccf465a965f41d534b76634a1a399e5a62cb5829"
+    },
+    {
+      "id": "diyi",
+      "file": "content/articles/broker/第一证券/diyi.md",
+      "query": "第一证券 Firstrade 怎么开户",
+      "status": "complete",
+      "evidenceId": "review-diyi",
+      "decision": "保留开户型标题与 slug，不新增未覆盖的银行入金承诺；材料步骤改为按本人身份与所需文件上传，避免照抄截图国家或用同一证件图填不同字段。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "c416ac8cccbbf9cb16603983ee892ab0f622fdf38442df422e51a5628ca79d91"
+    },
+    {
+      "id": "us-stock-platform-comparison",
+      "file": "content/articles/broker/美股平台对比/us-stock-platform-comparison.md",
+      "query": "大陆买美股 还能开户 哪个平台",
+      "status": "complete",
+      "evidenceId": "review-us-stock-platform-comparison",
+      "decision": "搜索标题保留大陆用户与平台选择，将基金、券商和稳定币路径说清；不承诺实时可开户白名单。已有政策核验日期保留，不以本次 SERP 充当开户资格复核。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "b3cfde7685fa923c7944693dc203f60c5ee38fae8a47310c5cbd5f02e8e4699e"
+    },
+    {
+      "id": "tengda-broker",
+      "file": "content/articles/broker/腾达/腾达.md",
+      "query": "腾达证券 GigaMoney 开户 入金",
+      "status": "complete",
+      "evidenceId": "review-tengda-broker",
+      "decision": "保留现有开户入金标题和 slug；正文已经区分 eDDA 授权、实际扣款与到账，并标明 iFAST 图片地区不一致和旧福利期限，不增加零门槛承诺。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "88eeb766a613e25f9ed5d9aa218fecc247aa68aab6db276d728ed82ec787fd8e"
+    },
+    {
+      "id": "zhifu",
+      "file": "content/articles/broker/致富/zhifu.md",
+      "query": "致富证券 开户 免佣 入金奖励",
+      "status": "complete",
+      "evidenceId": "review-zhifu",
+      "decision": "摘要只承诺开户与奖励条件核对，不声称有银行入金实操；导读明确七天与六十天属于历史版本，不能盖过当前同步福利卡。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "16a9c3096f926e67b3d3d53f693295927e8ebab13ab978471857a14581520d22"
+    },
+    {
+      "id": "adobe-business-earnings",
+      "file": "content/articles/companies/adobe-business-earnings/index.md",
+      "query": "Adobe AI 怎么赚钱 ARR 怎么看",
+      "status": "complete",
+      "evidenceId": "review-adobe-business-earnings",
+      "decision": "保留 Firefly 付费与 ARR 的 SEO 标题和 slug，正文已用席位账单、递延收入和两种 AI 口径解释；不把 FY2025 教学写成最新季财报。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "2d1f822fc7a42a72e0eedf9d0a5aea164b52316c8b4802a1a7d4996613a5b5dc"
+    },
+    {
+      "id": "alphabet-business-earnings",
+      "file": "content/articles/companies/alphabet-business-earnings/index.md",
+      "query": "谷歌 AI 搜索怎么赚钱",
+      "status": "complete",
+      "evidenceId": "review-alphabet-business-earnings",
+      "decision": "保留谷歌 AI 搜索、广告收入、TAC 主题；正文用点击量价、渠道分成和云利润分开验证，避免把云利润称为搜索 AI 利润。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "99b001b48ef832283ad0b8ec8689a1e847229a45a163bf86d2736d4dbb18f5e3"
+    },
+    {
+      "id": "amazon-business-earnings",
+      "file": "content/articles/companies/amazon-business-earnings/index.md",
+      "query": "亚马逊 AWS 利润增长现金流为什么下降",
+      "status": "complete",
+      "evidenceId": "review-amazon-business-earnings",
+      "decision": "保留财报怎么看与 AWS 利润/自由现金流标题；正文已有分部增长贡献和 270.25 亿差额对账，不加关键词重复段。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "400110dcc6e0a0eddfcc118fea9383ed67b20d18dabf523cc5264c7b36a7828d"
+    },
+    {
+      "id": "apple-business-earnings",
+      "file": "content/articles/companies/apple-business-earnings/index.md",
+      "query": "苹果回购对 EPS 有多大影响",
+      "status": "complete",
+      "evidenceId": "review-apple-business-earnings",
+      "decision": "保留回购影响 EPS 的搜索标题与 slug；正文已有固定股数复算，并区分服务新增毛利和税项基数，不把分母全部归因于回购。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "3a43b3e9b3a93fa6f9ac8ccd4960c0c875e64af0a3751192c32a8cba71f95f6b"
+    },
+    {
+      "id": "costco-business-earnings",
+      "file": "content/articles/companies/costco-business-earnings/index.md",
+      "query": "Costco 会员费与续费率怎么看",
+      "status": "complete",
+      "evidenceId": "review-costco-business-earnings",
+      "decision": "保留赚钱方式、会员费与同店销售的 SEO 标题；正文已说明共同费用、提价确认和续费窗口，避免承诺能查当前各地办卡费。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "49a2df25679495bd8b92b16677d2a023d661216d1890b4532ec1b031c5381b7f"
+    },
+    {
+      "id": "meta-business-earnings",
+      "file": "content/articles/companies/meta-business-earnings/index.md",
+      "query": "Meta 广告收入增长 AI 开支怎么看",
+      "status": "complete",
+      "evidenceId": "review-meta-business-earnings",
+      "decision": "保留广告量价、资本开支与现金流标题；正文分别解释 Reality Labs、广告 AI、折旧和租赁本金，已覆盖核心疑问。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "7c1a7c0b0d2fb6b456fd77237663bb9fec2623f0c23a84cb1c922ce461c041ec"
+    },
+    {
+      "id": "micron-business-earnings",
+      "file": "content/articles/companies/micron-business-earnings/index.md",
+      "query": "美光靠什么赚钱 HBM 如何影响财报",
+      "status": "complete",
+      "evidenceId": "review-micron-business-earnings",
+      "decision": "压缩搜索标题，保留 DRAM、NAND、HBM 与利润现金流的经营主线；摘要明确 FY2025 案例，避免发布日期让读者以为是最新季度。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "6684e757aed6d3a0a660629e96cef81bb4d87b5a489c019e34d4893c7c40c757"
+    },
+    {
+      "id": "microsoft-ai-earnings",
+      "file": "content/articles/companies/microsoft-ai-earnings/index.md",
+      "query": "微软 AI 资本开支 Azure 收入怎么分析",
+      "status": "complete",
+      "evidenceId": "review-microsoft-ai-earnings",
+      "decision": "搜索标题收紧到 Azure 与 AI 资本开支；摘要直接标明 FY2026 Q1 历史案例，正文保留现金支出/租赁与跨分部指标区别。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "4c0c7ab8a5fa8297d2a94d41f47845c6c04c318e060837c9fa4029b6e6146eea"
+    },
+    {
+      "id": "tesla-business-earnings",
+      "file": "content/articles/companies/tesla-business-earnings/index.md",
+      "query": "特斯拉储能能补上汽车利润下滑吗",
+      "status": "complete",
+      "evidenceId": "review-tesla-business-earnings",
+      "decision": "保留汽车与储能利润对比的 SEO 标题及 slug；摘要已标注 2025 年报，正文区分毛利、收入、制造抵免与 Robotaxi 未披露利润。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "b2b964a3e2ddda7d7498a6c99a3d7be210f0b536d9ad133b51a43583ae2f3c85"
+    },
+    {
+      "id": "anthropic-ipo",
+      "file": "content/articles/crypto/anthropic-ipo/index.md",
+      "query": "Anthropic IPO 估值 Bitget rANT",
+      "status": "complete",
+      "evidenceId": "review-anthropic-ipo",
+      "decision": "将摘要与搜索标题定位为估值分析和已结束的 Bitget 公开轮复盘；导读不再要求准备资金认购，正文过期操作改为历史记录，补官方与 SEC 来源。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "f25c8788a4a35d470af3aa51301b985cd6b5f96ebe90733db4e4bb23bb3cb897"
+    },
+    {
+      "id": "bybit-guide",
+      "file": "content/articles/crypto/bybit/bybit.md",
+      "query": "Bybit 大陆还能注册吗",
+      "status": "complete",
+      "evidenceId": "review-bybit-guide",
+      "decision": "突出居住地资格与认证；保留正文限制条件，不把海外华人证件支持改写为大陆居住用户均可开户。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "b755b394089cfe690eda359f5aa94e821abea74aba89bba15f0d4e9474385cda"
+    },
+    {
+      "id": "crypto-account-security",
+      "file": "content/articles/crypto/crypto-account-security/index.md",
+      "query": "交易所 谷歌验证器 换手机 恢复",
+      "status": "complete",
+      "evidenceId": "review-crypto-account-security",
+      "decision": "标题明确换机恢复；正文已有换机前备份和丢失后联系官方两条路径，不承诺通用重置按钮。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "19b6f6c7ad5557f1cb2047814651afae2e4bf40b76f089ba244d72aa71a78ba6"
+    },
+    {
+      "id": "crypto-c2c-freeze",
+      "file": "content/articles/crypto/crypto-c2c-freeze/index.md",
+      "query": "C2C 买 USDT 银行卡冻结怎么办",
+      "status": "complete",
+      "evidenceId": "review-crypto-c2c-freeze",
+      "decision": "保留冻卡排查定位；删除缺少依据的买方相对风险排序，不承诺快速解冻。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "9f61ec9c4deb761360382142adb20f78ddc88baa5f71031daf5b0a9c0d3178c3"
+    },
+    {
+      "id": "crypto-cost-and-profit",
+      "file": "content/articles/crypto/crypto-cost-and-profit/index.md",
+      "query": "加密货币 成本价 手续费 盈亏 怎么算",
+      "status": "complete",
+      "evidenceId": "review-crypto-cost-and-profit",
+      "decision": "保留手算案例与部分卖出成本分摊；搜索标题明确现货，避免冒充在线计算器或税务计算。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "7b26a8d0df8161b3b283c89c6bd04e05ec8f8f53139ea51cd8ac2f9e0f8fe53d"
+    },
+    {
+      "id": "crypto-explorer-reading",
+      "file": "content/articles/crypto/crypto-explorer-reading/index.md",
+      "query": "链上转账成功 但没到账 TxID 怎么查",
+      "status": "complete",
+      "evidenceId": "review-crypto-explorer-reading",
+      "decision": "突出 TxID 和链上成功未到账；正文用 Ethereum 案例，保留链上确认和平台入账的区别。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "8764ecb37164d225918fe59e5af8594a7d1ca50b8c6529b59ca25d3d7333a130"
+    },
+    {
+      "id": "crypto-first-spot-trade",
+      "file": "content/articles/crypto/crypto-first-spot-trade/index.md",
+      "query": "BTC USDT 现货 限价 市价 买入 撤单",
+      "status": "complete",
+      "evidenceId": "review-crypto-first-spot-trade",
+      "decision": "与买比特币总入口区分，聚焦下单、部分成交和撤单；保留假设价格与费用例子。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "238666a0f5876f0ec1a833b3e84b91b7875dba708009942d89d55bd4804edc79"
+    },
+    {
+      "id": "crypto-first-steps",
+      "file": "content/articles/crypto/crypto-first-steps/index.md",
+      "query": "BTC ETH USDT 有什么区别",
+      "status": "complete",
+      "evidenceId": "review-crypto-first-steps",
+      "decision": "原标题与摘要已经覆盖读者问题，保留；不扩成行情或涨跌预测页。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "82cf32d0a4610f3afec9bbbd62fad642520c0bc368702c6d9ab96df27b60f1b0"
+    },
+    {
+      "id": "crypto-market-basics",
+      "file": "content/articles/crypto/crypto-market-basics/index.md",
+      "query": "加密货币 市值 FDV 流通量 怎么看",
+      "status": "complete",
+      "evidenceId": "review-crypto-market-basics",
+      "decision": "搜索标题加入正文已解释的 FDV；保留虚构数字示例，不把市值当作实际流入资金。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "0600da0624c98ed6b5005bb2a21ea8b60ca2d031a8af5f074687c6726eb16a31"
+    },
+    {
+      "id": "crypto-practice-check",
+      "file": "content/articles/crypto/crypto-practice-check/index.md",
+      "query": "加密货币 入门 交易 练习题",
+      "status": "complete",
+      "evidenceId": "review-crypto-practice-check",
+      "decision": "保留纸面练习的系列辅助定位，不宣称关键词有高搜索量，也不包装成交易工具。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "fccbbb355e6622b636056336e486fa321a900d193d71d0056bcde35badd84f77"
+    },
+    {
+      "id": "crypto-spot-futures",
+      "file": "content/articles/crypto/crypto-spot-futures/index.md",
+      "query": "现货和合约有什么区别 杠杆 爆仓",
+      "status": "complete",
+      "evidenceId": "review-crypto-spot-futures",
+      "decision": "原标题与正文已匹配；保留保证金、标记价格和资金费率的范围，不增加杠杆操作诱导。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "10abf40128c115900af1cff5a97fef6f88b31060f16d1d9e0969b469b66624d5"
+    },
+    {
+      "id": "crypto-stablecoin-basics",
+      "file": "content/articles/crypto/crypto-stablecoin-basics/index.md",
+      "query": "USDT USDC 和美元 有什么区别",
+      "status": "complete",
+      "evidenceId": "review-crypto-stablecoin-basics",
+      "decision": "保留美元存款、代币、平台余额、赎回和多链区别；不改成最安全排名或收益推荐。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "f939e24cfd255ad77891d2f4c67a52ffcdb83b9ca5be2d65046175394b5d9d4c"
+    },
+    {
+      "id": "crypto-wallet-first-use",
+      "file": "content/articles/crypto/crypto-wallet-first-use/index.md",
+      "query": "MetaMask 钱包 创建 备份 恢复 教程",
+      "status": "complete",
+      "evidenceId": "review-crypto-wallet-first-use",
+      "decision": "标题明确正文使用的 MetaMask；保留助记词模式和 Ethereum 演示边界，不混入 Snaps。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "a4d54ad83d1c60b8f0c31408fb1eb5aed92fa9ed8a1ccde01e3809a5cea21f5d"
+    },
+    {
+      "id": "crypto-wallet-permissions",
+      "file": "content/articles/crypto/crypto-wallet-permissions/index.md",
+      "query": "钱包 授权 签名 区别 撤销授权",
+      "status": "complete",
+      "evidenceId": "review-crypto-wallet-permissions",
+      "decision": "标题突出机制与撤销；保留断开连接不等于撤销、离线签名也可能有权限后果的解释。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "8ddd95d93004db9b3415d444a89078918b58459faadaaf80468cc247c0740ce9"
+    },
+    {
+      "id": "collective-ipo-guide",
+      "file": "content/articles/domestic/collective-ipo/collective-ipo-guide.md",
+      "query": "A 股集合打新是什么",
+      "status": "complete",
+      "evidenceId": "review-collective-ipo-guide",
+      "decision": "保留现有标题、摘要和 pooled IPO slug；正文已经拆分交易所申购和私下收益分配，用户确认的项目责任不包装成市场普遍保本规则。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "4748e646d9f93d0290efef3c5905fe9cb78b84171087bef769932a4a7d496235"
+    },
+    {
+      "id": "galaxy-etf-guide",
+      "file": "content/articles/domestic/galaxy-etf/galaxy-etf-guide.md",
+      "query": "银河证券 ETF 免五怎么申请",
+      "status": "complete",
+      "evidenceId": "review-galaxy-etf-guide",
+      "decision": "收紧搜索标题为 ETF 免五申请与收费，不改用户已确认的权益；正文保留股票不免五、申请生效和实际交割单核对。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "c86b378ac76bd156d45c404cb7ff741241629d2ca6d1ccb9590e77ad8d4be42c"
+    },
+    {
+      "id": "domestic-hk-us-guide",
+      "file": "content/articles/domestic/hk-us-guide/index.md",
+      "query": "新手投资港美股需要准备什么",
+      "status": "complete",
+      "evidenceId": "review-domestic-hk-us-guide",
+      "decision": "保留国内用户港美股准备的标题与 slug；摘要已有资格、用途和资金衔接，不将入门地图写成具体下单全教程。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "8a79741ed2a1ad156d64ceca53ebaa2ee0800c8c5b3fca771b7cf6ea9d9aaf65"
+    },
+    {
+      "id": "us-guide",
+      "file": "content/articles/domestic/meigu/index.md",
+      "query": "如何投资美股",
+      "status": "complete",
+      "evidenceId": "review-us-guide",
+      "decision": "综合指南承接如何投资美股，搜索标题聚焦开户、入金、买入与出金；品牌路线留在正文，不把多个品牌堆进搜索标题。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "5118fc6bedc6417c6d09f331ad145bf0683439116a6cf5b4caaa7fd3dfbc506c"
+    },
+    {
+      "id": "us-stock-account-basics",
+      "file": "content/articles/domestic/us-stock-account-basics/index.md",
+      "query": "美股账户有钱为什么购买力不足",
+      "status": "complete",
+      "evidenceId": "review-us-stock-account-basics",
+      "decision": "保留已准确匹配的标题、摘要和 slug；正文按币种、结算、挂单和借款排查，避免把购买力扩大作为解决建议。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "99e0b732c5abb94244a90dfb29e90471ae34efd1dc9e65a9824c06b350d56a1c"
+    },
+    {
+      "id": "us-stock-first-order",
+      "file": "content/articles/domestic/us-stock-first-order/index.md",
+      "query": "美股第一次下单市价限价怎么选",
+      "status": "complete",
+      "evidenceId": "review-us-stock-first-order",
+      "decision": "新增含市价、限价和成交状态的搜索标题；正文已有完整两股限价单示例，不添加无覆盖的止损高级策略。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "fe798ff6dddc8be9cd0dc591c0b4957a02631ee39b4be99e12fc20418c5e9cab"
+    },
+    {
+      "id": "us-stock-money-status",
+      "file": "content/articles/domestic/us-stock-money-status/index.md",
+      "query": "美股卖出后为什么不能提现",
+      "status": "complete",
+      "evidenceId": "review-us-stock-money-status",
+      "decision": "搜索标题直接回应卖出后不能提现，纳入正文已有 T+1 与出金流程；继续以监管及券商原始来源解释，不承诺 T+1 银行必到账。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "7b4766a67630d797358d900720e94ba2cb24451c4468423529942721aaf97183"
+    },
+    {
+      "id": "us-stock-start",
+      "file": "content/articles/domestic/us-stock-start/index.md",
+      "query": "美股开户和入金先做什么",
+      "status": "complete",
+      "evidenceId": "review-us-stock-start",
+      "decision": "搜索标题前置开户入金顺序，正文保留按现有账户和资产选路径的表，slug 已涵盖 account/funding basics。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "06ec88ba22561c3d2f95a31f006ecf0dc30d5d22c12f40cc83b19c0c183998db"
+    },
+    {
+      "id": "earnings-expectations-guide",
+      "file": "content/articles/earnings/earnings-expectations-guide/index.md",
+      "query": "财报超预期是什么意思为什么股价还跌",
+      "status": "complete",
+      "evidenceId": "review-earnings-expectations-guide",
+      "decision": "搜索标题加入股价仍跌的问题，正文第六节已有机制与透明算例支持；不把超过旧指引写成超过一致预期。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "5ef3599c807e47d2d18cf3d33f0be264e9efc0f67800df769874bff166147ef0"
+    },
+    {
+      "id": "nasdaq-fund-company-earnings",
+      "file": "content/articles/earnings/nasdaq-fund-company-earnings/index.md",
+      "query": "英伟达微软财报怎么影响纳指基金",
+      "status": "complete",
+      "evidenceId": "review-nasdaq-fund-company-earnings",
+      "decision": "搜索标题前置纳指基金受财报影响；保留 159660 的 2025Q3 披露期，正文不把季度仓位当实时或由季报直接给交易建议。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "eb22627444d925d32b8c459273c11ea4d14f4be66a89e283ebf5ea464fecec6c"
+    },
+    {
+      "id": "quarterly-company-checklist",
+      "file": "content/articles/earnings/quarterly-company-checklist/index.md",
+      "query": "投资研究 财报季度跟踪清单 指引复盘",
+      "status": "complete",
+      "evidenceId": "review-quarterly-company-checklist",
+      "decision": "用投资者财报跟踪清单作搜索标题，保留填写样例与旧指引复核；不承诺 Excel 下载或企业报表制作，正文并未提供这些功能。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "6ccf653825483744290940f7aff1cd05d602b10ec01b431c8d9ebc0487a9045b"
+    },
+    {
+      "id": "etf-historical-drawdowns",
+      "file": "content/articles/index/etf-learning/historical-drawdowns.md",
+      "query": "纳指和标普历史最大回撤和恢复时间",
+      "status": "complete",
+      "evidenceId": "review-etf-historical-drawdowns",
+      "decision": "保留历史回撤标题和 slug，正文区分价格与含息口径、深度与恢复期，不把样本当作未来跌幅上限。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "d9fe2efb467970ab3a42b87e985a2f627d18537552b50d4a2f02bb4b70780570"
+    },
+    {
+      "id": "etf-premium-nav",
+      "file": "content/articles/index/etf-learning/limits-premium-nav.md",
+      "query": "QDII 限购 ETF 溢价高能买吗",
+      "status": "complete",
+      "evidenceId": "review-etf-premium-nav",
+      "decision": "保留 QDII 限购、溢价、净值的组合定位；删除面向搜索引擎的生硬引言，直接解释读者遇到的交易矛盾。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "0954086ccf901e4ef004c462b666a897097d0184a1721245e588834ae301d720"
+    },
+    {
+      "id": "etf-major-products",
+      "file": "content/articles/index/etf-learning/major-us-etfs.md",
+      "query": "美股 ETF 怎么选 SPY VOO QQQ VTI",
+      "status": "complete",
+      "evidenceId": "review-etf-major-products",
+      "decision": "搜索标题补出正文已覆盖的 VOO；保持十只产品地图而非收益排名，开头直接说明指数覆盖和持仓重叠。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "4dfa8d1cee9df35a760d259e6b9d122820962ece3fa7181907fe3e6d6f6eff0e"
+    },
+    {
+      "id": "etf-nasdaq-vs-sp500",
+      "file": "content/articles/index/etf-learning/nasdaq-vs-sp500.md",
+      "query": "纳指和标普 500 买哪个好",
+      "status": "complete",
+      "evidenceId": "review-etf-nasdaq-vs-sp500",
+      "decision": "保留比较标题，正文用编制规则、权重与重叠说明取舍，不补固定配置比例或胜率承诺。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "ec3d1555a977fc0c148d72cc690258638b8eff63d14b20f03f87015a3a6bf0d7"
+    },
+    {
+      "id": "etf-understand-returns",
+      "file": "content/articles/index/etf-learning/understand-returns.md",
+      "query": "ETF 收益为什么和指数不一样",
+      "status": "complete",
+      "evidenceId": "review-etf-understand-returns",
+      "decision": "保留已匹配标题和 slug；正文进一步区分基金跟踪表现与个人现金流回报，使用分红、汇率及溢价例子，避免重复扣费。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "1c049b9749f9419688f91dadcdcdfc4d7005aef5eba8fc928ccbe74adde6bc2a"
+    },
+    {
+      "id": "etf-how-it-works",
+      "file": "content/articles/index/etf-learning/what-is-etf.md",
+      "query": "ETF 是什么怎么运作",
+      "status": "complete",
+      "evidenceId": "review-etf-how-it-works",
+      "decision": "搜索标题明确基金份额与申购赎回机制，保持美股 ETF 原理文，与选产品及国内购买路径分工。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "0ae59d1c5620ec2691bf32c58884d84844f99d70c39721a571552e47dbdbf179"
+    },
+    {
+      "id": "nasdaq-sp500-bluebook-guide",
+      "file": "content/articles/index/nasdaq-sp500-bluebook-guide/index.md",
+      "query": "Wise 纳指标普蓝皮书是什么",
+      "status": "complete",
+      "evidenceId": "review-nasdaq-sp500-bluebook-guide",
+      "decision": "搜索标题保留书名并加 Wise，突出全书导读、在线阅读和 PDF 入口；文章是创作说明，不取代 /book/nasdaq 正文。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "20bf65a7a3cbe6bc333a13d38e4c4b22b14989a451f60939473ce596ffb01e99"
+    },
+    {
+      "id": "qqq-buying-walkthrough",
+      "file": "content/articles/index/qqq-buying-walkthrough/index.md",
+      "query": "纳斯达克基金怎么买详细步骤",
+      "status": "complete",
+      "evidenceId": "review-qqq-buying-walkthrough",
+      "decision": "保留多渠道图解定位，搜索标题明确购买流程；既有图片与邀请规则不重写。把已结束的 Maker 零费活动及费率日期标明为历史口径。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "34e0648208c5150ca2cc5f8a96edaa944fd3757facafeb33af2c7c74e8c329bd"
+    },
+    {
+      "id": "idifferentIndex",
+      "file": "content/articles/index/场内外基金区别/passive-millionaire.md",
+      "query": "场内基金和场外基金哪个好",
+      "status": "complete",
+      "evidenceId": "review-idifferentIndex",
+      "decision": "保留已明确的区别与怎么选标题；正文用价格、费用、到账和跟踪差异回答，避免把渠道排成固定收益名次。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "2759790d9d42909c4f9ea7eac70bded6a009901ddc0476e7a337920c6c740579"
+    },
+    {
+      "id": "indexStock",
+      "file": "content/articles/index/基金美股教程/passive-millionaire.md",
+      "query": "股票债券基金指数有什么区别",
+      "status": "complete",
+      "evidenceId": "review-indexStock",
+      "decision": "保留四个概念的入门定位与 slug；既有正文能区分资产权利、基金载体与指数规则，不抢后续购买操作关键词。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "e200858ec1f1a27cc0807157cd08ce374e2a9347f53c1503893ac035aefafd93"
+    },
+    {
+      "id": "index-qa-1",
+      "file": "content/articles/index/纳指:标普扫盲第一期/passive-millionaire.md",
+      "query": "纳指定投还是一次性买入",
+      "status": "complete",
+      "evidenceId": "review-index-qa-1",
+      "decision": "搜索标题改成读者的选择问题，保留十问的正文结构，区分新增工资与在手资金，不承诺哪种一定赚更多。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "0c87dfad50132807a48b7b75e0946a4c8f22b425b31a4065adedffef91458f2c"
+    },
+    {
+      "id": "index-qa-2",
+      "file": "content/articles/index/纳指:标普扫盲第二期/passive-millionaire.md",
+      "query": "纳指基金下跌怎么办怎么安排资金",
+      "status": "complete",
+      "evidenceId": "review-index-qa-2",
+      "decision": "搜索标题先回答回撤困境，再说明资金安排与持有检查；保留情景计算而非按资产金额给固定仓位。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "3d497fd867d1c6e2a83ee901c598c1498b4e52eca4c6bc65b854a92a1b7aab3b"
+    },
+    {
+      "id": "index-practice",
+      "file": "content/articles/index/纳指:标普购买实操/passive-millionaire.md",
+      "query": "支付宝怎么买纳指和标普基金",
+      "status": "complete",
+      "evidenceId": "review-index-practice",
+      "decision": "保留支付宝平台专门操作定位与 slug，搜索标题写出正文已有的买入、定投和赎回，区别综合多渠道教程。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "d0ba1de3f21a5a5ca927b9f737b7e52f963d1ec56a697034bcf4a49ced53806c"
+    },
+    {
+      "id": "index-guide",
+      "file": "content/articles/index/纳指投资最详细教程/passive-millionaire.md",
+      "query": "纳指基金怎么选 费率 跟踪误差",
+      "status": "complete",
+      "evidenceId": "review-index-guide",
+      "decision": "主查询定位具体产品筛选，避免与纳指/标普指数比较文争同一意图；搜索标题突出费用、溢价与跟踪表现，正文已有三渠道及成本算例。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "09c4e1473b2b0ccb985f2ec3f48a2d5bc66943ef03da25c71cdbd706673e9742"
+    },
+    {
+      "id": "passive-millionaire",
+      "file": "content/articles/index/被动成为百万富翁/passive-millionaire.md",
+      "query": "长期定投复利怎么算",
+      "status": "complete",
+      "evidenceId": "review-passive-millionaire",
+      "decision": "搜索标题补明计算任务，保留多情景与本金次数核对，不将 700 万目标包装为收益承诺。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "57729ae68de70e26cfd62fa7995e5fa1ac51936935a618ccf59e472bf8d62fef"
+    },
+    {
+      "id": "ai-capex-chain-map",
+      "file": "content/articles/industry/ai-capex-chain-map/index.md",
+      "query": "AI 产业链有哪些环节和公司",
+      "status": "complete",
+      "evidenceId": "review-ai-capex-chain-map",
+      "decision": "搜索标题明确美股与资金传导，保留全景长文；修正被误设为章节的 1.6T 问句。历史数据仍按 2026-08-08 文稿，不声称本次重核所有报价与公司披露。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "528e8303403d1f489b431c55d5b0410d02933a0af0644a2210afcafc8a5d211a"
+    },
+    {
+      "id": "cloud-capex-supplier-revenue",
+      "file": "content/articles/industry/cloud-capex-supplier-revenue/index.md",
+      "query": "云厂商资本开支怎么变成芯片收入",
+      "status": "complete",
+      "evidenceId": "review-cloud-capex-supplier-revenue",
+      "decision": "保留供应商收入确认和回款主题，正文已经用预算拆分和履约时间线回答；不追逐大额 CAPEX 新闻改成全产业行情文。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "722c57267ca93be5cbe3e411d4c8867cf9c5ead25692ab475cdcd5bbb271071b"
+    },
+    {
+      "id": "gpu-asic-industry",
+      "file": "content/articles/industry/gpu-asic-industry/index.md",
+      "query": "GPU 和 ASIC 哪个更划算",
+      "status": "complete",
+      "evidenceId": "review-gpu-asic-industry",
+      "decision": "保留区别、成本与回本规模的搜索标题；正文已经覆盖有效请求量、固定开发费和任务寿命，并单列真实历史 TPU 与虚构报价。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "e487300553cd262fb134315e2a6a5ff0a1761aa5e121c3871634b3e1c1666936"
+    },
+    {
+      "id": "sk-hynix-history",
+      "file": "content/articles/industry/sk-hynix-history/index.md",
+      "query": "SK 海力士为什么 HBM 领先",
+      "status": "complete",
+      "evidenceId": "review-sk-hynix-history",
+      "decision": "搜索标题突出海力士发展史与 HBM 优势；摘要注明历史窗口，消除 HBM 代表未来收入确定性的过度表述。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "24849a197d1446e6195919f2c9a5250909fa985dcd5f8d22da11271ee0eaded4"
+    },
+    {
+      "id": "space-industry-top10-2026",
+      "file": "content/articles/industry/space-industry-top10-2026/index.md",
+      "query": "美股 商业航天公司 SpaceX Rocket Lab ASTS",
+      "status": "complete",
+      "evidenceId": "review-space-industry-top10-2026",
+      "decision": "明确美股为主并保留中日对照；搜索标题不用实时排名，摘要注明 2026 年 6 月历史窗口。历史市值与进展未在本轮逐项更新。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "402ef994563287d5e8889ff6deb70bab37f47d3404e2c7247822cec0a4c9f2ca"
+    },
+    {
+      "id": "december-2026-account-rewards",
+      "file": "content/articles/offers/december-2026-account-rewards/december-2026-account-rewards.md",
+      "query": "2026 年 12 月券商开户奖励",
+      "status": "complete",
+      "evidenceId": "review-december-2026-account-rewards",
+      "decision": "搜索标题使用明确的开户奖励问题与年月，保留六平台比较及单项窗口，正文政策编号和已确认渠道数据不改，避免把礼包面值写成到手现金。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "83a9e9321e081d7a9af0bf3da9ed23d7c94057b2c775ab255c72a1d434f5e845"
+    },
+    {
+      "id": "AppleID",
+      "file": "content/articles/outside/AppleID/AppleID.md",
+      "query": "美区 Apple ID 怎么注册港区怎么改",
+      "status": "complete",
+      "evidenceId": "review-AppleID",
+      "decision": "搜索标题同时保留 Apple ID 与美区注册、港区切换，正文继续使用官方 Apple 账号名称并说明资格、订阅和账单前提。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "03ac913eb5deb87a8fa13d8f73ae34e50648f041d06ec74ae3c663a4a94b4747"
+    },
+    {
+      "id": "google-id",
+      "file": "content/articles/outside/GooleID/google.md",
+      "query": "Google 账号怎么注册手机验证",
+      "status": "complete",
+      "evidenceId": "review-google-id",
+      "decision": "搜索标题明确手机验证问题，正文按官方提示排查，不承诺跳过；修正必定手机验证与邮箱优越性等无依据表述。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "371de6e5eb20ae5bf8c2bdf70767015e0ea7609034218420db4d0f4ea1a6dde0"
+    },
+    {
+      "id": "overseas-start",
+      "file": "content/articles/outside/overseas-start/overseas-start.md",
+      "query": "使用海外 App 要准备什么",
+      "status": "complete",
+      "evidenceId": "review-overseas-start",
+      "decision": "搜索标题用使用海外 App、账号下载与手机号说明用户侧准备；保留系列导航角色，不为了匹配泛词扩写开发上架或旅行榜单。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "b54e5b84301538b26120395f94aa2310aa736fc11874df61967c1f575f67ceca"
+    },
+    {
+      "id": "beesim-guide",
+      "file": "content/articles/simcard/Beesim/beesim.mdx",
+      "query": "BeeSIM 怎么用旅行 eSIM",
+      "status": "complete",
+      "evidenceId": "review-beesim-guide",
+      "decision": "搜索标题点明 BeeSIM 工具卡与旅行 eSIM 安装购买，不把所有同名旅行应用混为一个产品；保留已确认推荐码与优惠。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "2dcba7a85ebb1cef357fea57d53c1b35fe9d5c51fd38ce1e0c28dde9a304472d"
+    },
+    {
+      "id": "giffgaff-guide",
+      "file": "content/articles/simcard/giffgaff/giffgaff-complete-guide.mdx",
+      "query": "giffgaff 怎么激活和保号",
+      "status": "complete",
+      "evidenceId": "review-giffgaff-guide",
+      "decision": "保留完整激活保号定位；清理无日期的下架断言、到账保证，漫游收费明确沿用原核验日期，不新增长期保号承诺。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "816f6652d3f4f071c7592ac55eccbdc431d195faef76c58d10c40c46589513e9"
+    },
+    {
+      "id": "overseas-mobile-basics",
+      "file": "content/articles/simcard/overseas-mobile-basics/overseas-mobile-basics.md",
+      "query": "境外手机号和旅行 eSIM 怎么选",
+      "status": "complete",
+      "evidenceId": "review-overseas-mobile-basics",
+      "decision": "标题、slug 已对应选择意图，保留号码、载体、套餐三层及品牌教程分流，不写单一万能卡推荐。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "e9a398abc11085b9541cb2749df9ca101a5b5dc5da09b6474ed7e2aa66861cb9"
+    },
+    {
+      "id": "xesim-guide",
+      "file": "content/articles/simcard/xesim/xesim.mdx",
+      "query": "XeSIM X2 Pro 怎么安装 eSIM",
+      "status": "complete",
+      "evidenceId": "review-xesim-guide",
+      "decision": "标题补出怎么安装以对应操作问题，保留 X2 Pro 型号和 SeedLink 限制，删除扫码即刻激活的一概保证。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "7658e56335fdd5f5d733425174f0b7e7e5f6bc010326d9e888070a3c50d3fd82"
+    },
+    {
+      "id": "ai-bubble-45-days",
+      "file": "content/articles/strategy/ai-bubble-45-days/index.md",
+      "query": "2026 年 11 月 AI 科技股大跌原因",
+      "status": "complete",
+      "evidenceId": "review-ai-bubble-45-days",
+      "decision": "搜索标题与摘要标明 2026 年 11 月和原文日期；保留译文与作者评论的区别，修正评论中资本开支立刻改善利润及下跌必然反弹的说法。本轮未逐条复核译文历史事件。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "4573aabb18353d3157db60b84ab30559715f54543dd808bc33684f8e8190f70d"
+    },
+    {
+      "id": "buffett-florida-1998-speech",
+      "file": "content/articles/strategy/buffett-florida-1998-speech/index.md",
+      "query": "巴菲特 1998 佛罗里达演讲中文全文",
+      "status": "complete",
+      "evidenceId": "review-buffett-florida-1998-speech",
+      "decision": "标题直接标示年份、地点和中文全文，保留完整问答；删除无依据的全球公认最高评价，导读不承诺正文不存在的独立检查清单。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "5c9b0ed8d7e9ce3c05982b2b08482b6e6449c0c59d946b218de9ca408652c3a3"
+    },
+    {
+      "id": "naval-leverage",
+      "file": "content/articles/strategy/naval-leverage/index.md",
+      "query": "纳瓦尔的杠杆是什么意思",
+      "status": "complete",
+      "evidenceId": "review-naval-leverage",
+      "decision": "标题突出劳动力、资本、代码与媒体；修正三类枚举和引言错字，保留作者创业经历与三步实践。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "bb7e15dd7d2ed95eb349cace3ffd601d6469fc69fcb97d9b5b738be81db268d0"
+    },
+    {
+      "id": "sp500-midterm-strategy",
+      "file": "content/articles/strategy/sp500-midterm-strategy/index.md",
+      "query": "标普 500 中期选举行情策略",
+      "status": "complete",
+      "evidenceId": "review-sp500-midterm-strategy",
+      "decision": "保留现有标题、slug 与统计边界，搜索摘要已有历史表现到仓位计划的衔接，不为搜索承诺必涨。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "172a1cf83db90409928f532baf0802e7578ad9280f49ecdc5f957d6a6b5b85dc"
+    },
+    {
+      "id": "safepal-za-ibkr-funding",
+      "file": "content/articles/transfers/IBKR/safepal-za-ibkr-funding.md",
+      "query": "SafePal 众安 入金盈透 教程",
+      "status": "complete",
+      "evidenceId": "review-safepal-za-ibkr-funding",
+      "decision": "保留准确的欧元与美元转账标题、摘要及 slug；正文已区分 Fiat24、ZA、入金通知与实际转账，并有费用和历史时效边界。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "60f1bd59754850c3db6fbaf3d1100851a62c481307158b61284693e3f91a8092"
+    },
+    {
+      "id": "safepal-bank-remittance",
+      "file": "content/articles/transfers/SafePal/safepal-bank-remittance.md",
+      "query": "SafePal USDC 汇款回国内 建行",
+      "status": "complete",
+      "evidenceId": "review-safepal-bank-remittance",
+      "decision": "保留汇款回国内、USDC、建行收款与结汇的标题及 slug，摘要明确历史实操；正文保留通道限制、实际回单与预估差异，不扩写当前可用承诺。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "66a4699c5d7cc70b2219d120a1108a31ef24750a8a31437574c086b3ab6b6402"
+    },
+    {
+      "id": "Benpay-vcard",
+      "file": "content/articles/vcard/BenPay/BenPay.md",
+      "query": "BenPay Delta Card 怎么开卡",
+      "status": "complete",
+      "evidenceId": "review-Benpay-vcard",
+      "decision": "把费用与保证金前置并引用官方原始规则；保留 Delta 申请教程，删除长期免费、免认证即安全和固定最低网络费等矛盾承诺。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "52d56191b9c34e9d075d6371d406b43a0e642b3877f9e8f966b74adbaa135b2b"
+    },
+    {
+      "id": "bitget-vcard",
+      "file": "content/articles/vcard/Bitget/bitget.md",
+      "query": "Bitget Wallet Card 大陆还能申请吗",
+      "status": "complete",
+      "evidenceId": "review-bitget-vcard",
+      "decision": "让搜索标题、摘要和导读先回答申请资格，避免原导读继续引导大陆新用户准备开卡；补入本轮核对的官方通知链接，保留旧流程作历史记录。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "29f7bfcb0e55def52483badf2aa4c82cd8448896ad94edd37ec9b3d200f70fe7"
+    },
+    {
+      "id": "bybit-vcard",
+      "file": "content/articles/vcard/Bybit/bybit.md",
+      "query": "Bybit Card 大陆还能开吗",
+      "status": "complete",
+      "evidenceId": "review-bybit-vcard",
+      "decision": "原标题、摘要与正文已匹配资格优先的问题，保留；居住地和身份不可混同，不照抄视频的零门槛承诺或历史返现。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "f93291e19133e591758af87dd73212948db4b0dd03a7fba2f83d296581e26757"
+    },
+    {
+      "id": "MP-vcard",
+      "file": "content/articles/vcard/MP/MP.md",
+      "query": "MPCard 怎么开通绑定微信支付宝",
+      "status": "complete",
+      "evidenceId": "review-MP-vcard",
+      "decision": "保留原有标题、摘要和 slug，正文已覆盖云影/无界、充值与绑定；不恢复已退役瞬行卡的新申请入口。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "55d9286b62192043740ba6a4e37ee66d278b3c9b724c8ff248055a915afce3b6"
+    },
+    {
+      "id": "safepal-vcard",
+      "file": "content/articles/vcard/SafePal/safepal.md",
+      "query": "SafePal Fiat24 怎么开卡",
+      "status": "complete",
+      "evidenceId": "review-safepal-vcard",
+      "decision": "搜索标题加 Fiat24，摘要只承诺正文实际展开的申请与激活；汇款另有两篇专文，保留独立入口。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "56b83e457a40081ec046888ab2970c904ac8b36c1fd52d4422fab926a03e6ba0"
+    },
+    {
+      "id": "StarryBlu-vcard",
+      "file": "content/articles/vcard/StarryBlu/StarryBlu.md",
+      "query": "StarryBlu 怎么开户充值转账",
+      "status": "complete",
+      "evidenceId": "review-StarryBlu-vcard",
+      "decision": "保留全流程主教程，品类、护照和 Wise 比较由三个子主题分别承接；清理把支付账户等同港卡的总结与无条件秒到账表述。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "99a57dfdf921d38bcded5f240af002210493618e70a897a7d8b2495e0d214c4d"
+    },
+    {
+      "id": "UUWallet-vcard",
+      "file": "content/articles/vcard/UUWallet/BenPay.md",
+      "query": "UU Wallet 虚拟卡怎么申请",
+      "status": "complete",
+      "evidenceId": "review-UUWallet-vcard",
+      "decision": "原标题和 slug 保留；把安全领导者口号改成产品事实概括，不把开卡费返还当作消费永久免费。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "a1ea04a39b8cdde52e352cccfe82aafb586f82dc7cd84c5277da29b5dde3f7a9"
+    },
+    {
+      "id": "starryblu-is-ucard",
+      "file": "content/articles/vcard/starryblu-is-ucard/starryblu-is-ucard.md",
+      "query": "StarryBlu 是 U 卡还是银行",
+      "status": "complete",
+      "evidenceId": "review-starryblu-is-ucard",
+      "decision": "标题明确银行、U 卡和支付账户的品类问题；正文已有 OCBC 收款资料不等于个人存款账户的解释，保留专门澄清定位。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "a40ef558490dbe524787ee2efe152fb1500a6276e0a6d37e0acaf7f145d1e957"
+    },
+    {
+      "id": "starryblu-passport-kyc",
+      "file": "content/articles/vcard/starryblu-passport-kyc/starryblu-passport-kyc.md",
+      "query": "StarryBlu 开户必须有护照吗",
+      "status": "complete",
+      "evidenceId": "review-starryblu-passport-kyc",
+      "decision": "保留原有护照问题标题和材料清单；不把证件满足条件写成保证开卡，保持与完整操作教程的内部链接分工。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "d6749bce9d93c711f5213061d605a3eb3c942e19f8a680355415048837e3d748"
+    },
+    {
+      "id": "starryblu-vs-wise",
+      "file": "content/articles/vcard/starryblu-vs-wise/starryblu-vs-wise.md",
+      "query": "StarryBlu 和 Wise 哪个适合",
+      "status": "complete",
+      "evidenceId": "review-starryblu-vs-wise",
+      "decision": "保留场景比较标题与 slug；正文按收付款、卡片、材料和券商接受度对照，不把平替宣传或零损耗作为已确认结论。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "1f18505315caebbe04ed0c7df550e0e4d5694685ee2fc8bdc81c5e9ab2fd8ad1"
+    },
+    {
+      "id": "ucard-comparison",
+      "file": "content/articles/vcard/ucard-comparison/ucard-comparison.md",
+      "query": "U 卡哪张好手续费怎么比较",
+      "status": "complete",
+      "evidenceId": "review-ucard-comparison",
+      "decision": "缩短过长搜索标题并保留完整文章标题；突出正文同笔订单成本与返现上限，避免统一最优排名。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "2f2f8f771a01745b6c7fc26c998ec603d7c9f879324b902178698abfdbefb0fe"
+    },
+    {
+      "id": "ucard-subscribe-chatgpt",
+      "file": "content/articles/vcard/ucard-subscribe-chatgpt/ucard-subscribe-chatgpt.md",
+      "query": "U 卡怎么充值订阅 ChatGPT",
+      "status": "complete",
+      "evidenceId": "review-ucard-subscribe-chatgpt",
+      "decision": "保留串联完整资金与付款链路的定位，与选卡比较、官网结账字段两篇分开；删除面向编辑的薄内容说明。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "1de195ba024d8885a895ebd12cb4c76bd17d474c99edc70b94e07e83281e7bb8"
+    },
+    {
+      "id": "web-guide",
+      "file": "content/articles/web/web.md",
+      "query": "WiseInvest 有哪些网站工具怎么用",
+      "status": "complete",
+      "evidenceId": "review-web-guide",
+      "decision": "搜索标题用 WiseInvest 完整品牌与具体工具名；摘要从完整使用指南收紧为场景导航，避免承诺每个工具的全操作流程。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "1414110a6727fa385f4beaed213bfa15317b45e625a0d39d626d076cc122e220"
+    },
+    {
+      "id": "wise-witness-guide",
+      "file": "content/articles/web/wise-witness/wise-witness-guide.md",
+      "query": "Wise Witness 见证开户怎么查询办理",
+      "status": "complete",
+      "evidenceId": "review-wise-witness-guide",
+      "decision": "保留品牌及银行方案比较定位，搜索标题增加条件、费用、网点查询任务；正文已经区分境内见证与境外审批，不承诺免出境适用于所有人。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "60782439ad355dd0ccfc7d8d695d98d436aa367738e351bfd57c3dbe24d6c6ec"
+    }
+  ],
+  "additionalPrimaryQueries": [
+    "bank-account-preparation",
+    "memory-hbm-dram-nand"
+  ],
+  "nextSteps": [],
+  "additionalPrimaryQueryReviews": [
+    {
+      "id": "bank-account-preparation",
+      "file": "content/articles/bank/bank-account-preparation/index.md",
+      "status": "complete",
+      "query": "境外银行开户需要什么材料 银行和支付账户区别",
+      "evidenceId": "review-bank-account-preparation",
+      "decision": "补上境外银行开户的搜索标题；保留正文材料与账户性质主线，不延伸为银行排名或包过教程。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "bc0cee116b9e4cbcc673958c7c63f6cece7c45714c7d492a642efc224357198e"
+    },
+    {
+      "id": "memory-hbm-dram-nand",
+      "file": "content/articles/industry/memory-hbm-dram-nand/index.md",
+      "status": "complete",
+      "query": "HBM 为什么挤占 DRAM 产能",
+      "evidenceId": "review-memory-hbm-dram-nand",
+      "decision": "主查询正式收敛为 HBM 挤占 DRAM 产能；保留现有 SEO 标题与 slug，3 比 1 仅限美光历史 HBM3E 比较，不写成现行全行业常数。",
+      "reviewedOn": "2026-12-07",
+      "fileSha256": "37a0785322ab9d20a94deb157a14328b7e97233659ee5d6e9bad579b68e1e9ce"
+    }
+  ],
+  "additionalLocalArticles": [
+    {
+      "id": "gate-exchange-guide",
+      "file": "content/articles/crypto/gate-exchange-guide/index.md",
+      "status": "complete",
+      "preview": "http://localhost:3002/articles/gate-registration-deposit-and-spot-trading"
+    }
+  ],
+  "scopeLimit": "完成搜索意图、URL/元信息及必要正文修正；未逐条重新核验全部历史财务事实、图片或时效规则。未提交、推送、部署、生产构建或提交 sitemap。",
+  "completedOn": "2026-12-07",
+  "stageResults": [
+    {
+      "stage": "128-article-google-review",
+      "status": "complete",
+      "reviewedArticles": 128,
+      "additionalPrimaryQueryReviews": 2
+    },
+    {
+      "stage": "crypto-content-gaps",
+      "status": "complete",
+      "note": "Gate 交易所教程已入本地库；OKX 普通邀请与欧洲联盟流程区分；Gate 老账户通用补绑没有可靠依据，文章明确未知。"
+    },
+    {
+      "stage": "article-validation-errors",
+      "status": "complete",
+      "articles": 148,
+      "errors": 0,
+      "warnings": 0,
+      "listAuditIssues": 0
+    },
+    {
+      "stage": "authoring-seo-contract",
+      "status": "complete",
+      "note": "文章规范、AGENTS、authoring Skill、prepare/finalize 门禁及相关测试已接入。"
+    }
+  ]
+}

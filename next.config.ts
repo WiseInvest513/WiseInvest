@@ -1,3 +1,4 @@
+import articleUrlRegistry from "./lib/article-url-registry.json";
 import type { NextConfig } from "next";
 import { buildContentSecurityPolicy } from "./lib/security/content-security-policy";
 
@@ -116,11 +117,11 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      {
-        source: "/articles/broker/Y6pzcpBm",
-        destination: "/articles/offers/Y6pzcpBm",
+      ...Object.values(articleUrlRegistry).flatMap(entry => entry.legacyPaths.map(source => ({
+        source,
+        destination: `/articles/${entry.slug}`,
         permanent: true,
-      },
+      }))),
       {
         // Prefer permanent apex→www when the request reaches the app.
         // If Vercel Domains already redirects apex with 307, change apex from

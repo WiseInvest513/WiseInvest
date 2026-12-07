@@ -1,5 +1,7 @@
 ---
 id: crypto-account-security
+seoTitle: 交易所验证器换手机怎么恢复？2FA、通行密钥与账户安全
+slug: crypto-account-security-and-recovery
 title: 入金前先做好账户安全：验证器、通行密钥与换手机恢复
 categoryId: crypto
 articleType: tutorial
@@ -96,5 +98,5 @@ readTime: 9
 
 能解释这三个场景，再去处理第一笔入金，会比只记住“开个 2FA”更有用。
 
-[C2C 入金与到账核对](/articles/crypto/mk7xplfU?series=crypto-basics){card}
-[第一次使用自管钱包](/articles/crypto/EglOot9G?series=crypto-basics){card}
+[C2C 入金与到账核对](/articles/how-to-buy-usdt-with-p2p?series=crypto-basics){card}
+[第一次使用自管钱包](/articles/metamask-wallet-setup-and-recovery?series=crypto-basics){card}

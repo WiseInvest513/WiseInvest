@@ -299,7 +299,7 @@ test("unattributed users can be filtered without changing global registration co
   const { render, calls } = loadUsersPage();
   const html = await render({ source: "none", tier: "VIP" });
   const [list] = getReads(calls, "findMany");
-  assert.deepEqual(list.args.where, { membershipTier: "VIP", acquisitionSource: null });
+  assert.deepEqual(list.args.where, { membershipTier: "VIP", acquisitionSource: null, acquisitionSite: null });
   assert.deepEqual(getReads(calls, "count").map(({ args }) => args), [
     { where: { createdAt: { gte: EXPECTED_WINDOWS.monthStart, lte: EXPECTED_WINDOWS.now } } },
     { where: { createdAt: { gte: EXPECTED_WINDOWS.yesterdayStart, lt: EXPECTED_WINDOWS.todayStart } } },

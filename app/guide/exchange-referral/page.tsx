@@ -14,11 +14,11 @@ import {
 } from "lucide-react";
 import { CopyTextButton } from "@/components/copy-text-button";
 import { siteConfig } from "@/lib/config";
-import { genUid } from "@/lib/article-uid";
+import { getArticleRoute } from "@/lib/article-routes";
 
 const pageUrl = siteConfig.url("/guide/exchange-referral");
-const binanceArticleHref = `/articles/crypto/${genUid("binance-referral")}?series=exchange-referral`;
-const bitgetArticleHref = `/articles/crypto/${genUid("bitget-referral")}?series=exchange-referral`;
+const binanceArticleHref = `${getArticleRoute({ id: "binance-referral" })}?series=exchange-referral`;
+const bitgetArticleHref = `${getArticleRoute({ id: "bitget-referral" })}?series=exchange-referral`;
 
 export const metadata: Metadata = {
   title: "交易所绑定了他人邀请码怎么办 | Wise Invest",

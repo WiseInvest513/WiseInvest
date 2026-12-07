@@ -1,5 +1,6 @@
 ---
 id: safepal-za-ibkr-funding
+slug: fund-interactive-brokers-with-safepal-and-za-bank
 title: SafePal 和众安如何入金盈透证券：欧元与美元转账实操
 categoryId: transfers
 articleType: tutorial
@@ -44,9 +45,9 @@ readTime: 18
 
 还没有了解账户本身的朋友，可以先看下面的开户与产品教程。开户条件和活动有时效，阅读时也要区分历史介绍与当下申请要求。
 
-[SafePal 虚拟 U 卡与账户开通](/articles/vcard/E4lD5AIn){card}
-[众安银行开户教程](/articles/bank/2aiiqnjt){card}
-[盈透证券开户教程](/articles/broker/2Uh6hvvZ){card}
+[SafePal 虚拟 U 卡与账户开通](/articles/safepal-fiat24-card-guide){card}
+[众安银行开户教程](/articles/za-bank-account-opening){card}
+[盈透证券开户教程](/articles/interactive-brokers-account-opening){card}
 
 ### 最容易混淆的三个字段
 
@@ -103,7 +104,7 @@ readTime: 18
 
 如果已经有足够的可用欧元，可以直接往下看转账部分。需要从链上补充资金的朋友，建议先看前一篇，它详细介绍了交易所提现、网络选择和 Bank 充值之间的衔接。
 
-[SafePal 汇款回国内：链上充值与银行转账实操](/articles/transfers/64Tu8Za3){card}
+[SafePal 汇款回国内：链上充值与银行转账实操](/articles/safepal-fiat24-remittance-to-china){card}
 
 在 SafePal 的 **Bank → 充值** 页面，这次用的是 **Arbitrum One 网络上的 USDC**，得到币种选择 EUR。
 
@@ -260,8 +261,8 @@ SafePal 这一条，可以记成：**查本人 IBAN → 在盈透登记欧元来
 
 如果你对第一条路径的前半段还不熟悉，可以接着看 SafePal 充值与汇款的完整图文。需要补齐证券账户基础，则回到盈透开户教程。先把每一步的输入和结果看明白，再进行自己的操作，慢工才能出细活。
 
-[SafePal 充值、汇款与银行收款实操](/articles/transfers/64Tu8Za3){card}
-[盈透证券开户与账户准备](/articles/broker/2Uh6hvvZ){card}
+[SafePal 充值、汇款与银行收款实操](/articles/safepal-fiat24-remittance-to-china){card}
+[盈透证券开户与账户准备](/articles/interactive-brokers-account-opening){card}
 
 ### 本文资料与核对范围
 

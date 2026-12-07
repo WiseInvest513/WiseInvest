@@ -1,5 +1,7 @@
 ---
 id: crypto-explorer-reading
+seoTitle: TxID 怎么查？链上转账成功却没到账的核对方法
+slug: crypto-transaction-confirmed-but-not-received
 title: 链上显示成功，币在哪里？用区块浏览器核对一笔转账
 categoryId: crypto
 articleType: tutorial
@@ -66,7 +68,7 @@ Ethereum 的交易文档把 value 定义为交易附带的 ETH 数量，也区�
 
 这个例子限定为标准的简单代币转移。对不熟悉的合约，仅凭一条自称“转账”的日志或浏览器标签，不足以替代对合约、余额变化及业务结果的核验。
 
-[同名稳定币的网络和版本为什么要分开](/articles/crypto/Iak9WJzd?series=crypto-basics){card}
+[同名稳定币的网络和版本为什么要分开](/articles/usdt-usdc-and-stablecoins-explained?series=crypto-basics){card}
 
 ## 四、Gas 花了多少，失败为什么也可能收费
 
@@ -95,7 +97,7 @@ L2 可能还有额外的数据等费用项目，智能账户和代付方案也�
 
 确认数也不能只看“大不大”。按接收端对该网络与资产的要求核对，不能将另一条链的数字照搬。查清楚之前，不要再追加一笔希望“冲开”前一笔。
 
-[沿三段记录排查未到账](/articles/crypto/oWHIVCLt?series=crypto-basics){card}
+[沿三段记录排查未到账](/articles/how-to-transfer-crypto?series=crypto-basics){card}
 
 ## 六、三条记录，练习找出还缺什么证据
 
@@ -128,4 +130,4 @@ L2 可能还有额外的数据等费用项目，智能账户和代付方案也�
 
 能把上述字段解释清楚，就已经从“看一个绿色成功”进到了“核对谁在什么网络收到了什么”。接下来再看自管钱包，你会更容易区分链上记录与钱包显示。
 
-[钱包创建、备份与收发币](/articles/crypto/EglOot9G?series=crypto-basics){card}
+[钱包创建、备份与收发币](/articles/metamask-wallet-setup-and-recovery?series=crypto-basics){card}

@@ -7,6 +7,9 @@ export type ArticleGuideProfile = {
 
 export interface Article {
   id: string;
+  slug?: string;
+  /** Optional search title; the authored heading remains unchanged. */
+  seoTitle?: string;
   title: string;
   categoryId: string;
   subcategoryId?: string;
@@ -56,6 +59,8 @@ export const categories: Category[] = [
   { id: "vcard",    name: "虚拟U卡",  emoji: "💰" },
   { id: "index",    name: "指数投资", emoji: "📈" },
   { id: "industry", name: "产业研究", emoji: "🧩" },
+  { id: "earnings", name: "财报读法", emoji: "📖" },
+  { id: "companies", name: "公司研究", emoji: "🏢" },
   { id: "onchain",  name: "OnChain 美股", emoji: "⛓️" },
   { id: "strategy", name: "投资策略", emoji: "🧭" },
   { id: "outside",  name: "出海必备", emoji: "✈️" },

@@ -1,5 +1,7 @@
 ---
 id: futu-broker
+seoTitle: 复星证券星财富开户教程：材料、账户权限与免佣条件
+slug: fosun-securities-account-opening
 guideAudience: 正在比较复星星财富账户，想先了解产品与收费的人 | 准备注册复星，但需要理清真实材料和权限选择的人
 guideOutcomes: 看懂复星账户申请、资料申报与提交审核的主要步骤 | 分清入金免佣和其他费用，知道开户后该接着看哪篇入金教程
 guidePrepare: 从正规入口获取星财富 App，准备本人的身份、住址及职业财务资料；根据投资需要选择账户权限，不照抄截图里的个人答案。
@@ -9,17 +11,17 @@ categoryId: broker
 subcategoryId: hk-broker
 date: 2026-04-02
 readTime: 5
-summary: 复星证券（星财富）怎么开户：账户与费用先看清，再准备真实材料、选择权限并提交；入金免佣条件保留，入金实操见配套教程。
+summary: 复星证券星财富怎么开户？准备身份与住址材料，按真实需求选择账户权限并提交审核；分清免佣条件、平台费和活动奖励，开户后再衔接配套入金教程。
 ---
 
 ## 一、复星证券是什么，这篇先讲开户
 
 **复星证券怎么开户？** 通过星财富 App 提供证券服务。准备使用时，先确认本人开户资格、资料要求及账户费用，再进入申请。本文专注账户介绍与开户；银行入金、港卡准备与同类港资对照见下方：
 
-[众安与 iFAST 如何入金复星](/articles/broker/myu8sVmc){card}
-[众安银行开户](/articles/bank/2aiiqnjt){card}
-[iFAST 开户入金](/articles/bank/AARzryKJ){card}
-[腾达证券开户入金](/articles/broker/4k1kTctf){card}
+[众安与 iFAST 如何入金复星](/articles/fund-fosun-securities-with-za-bank-and-ifast){card}
+[众安银行开户](/articles/za-bank-account-opening){card}
+[iFAST 开户入金](/articles/ifast-global-bank-account-opening){card}
+[腾达证券开户入金](/articles/gigamoney-account-opening-and-funding){card}
 
 在过去我们给大家推荐了多个券商的注册和开立，有港资券商例如盈立、致富等，也有美资券商例如嘉信理财、第一证券等。
 
@@ -233,7 +235,7 @@ ok，那我们在聊完了复星的介绍之后，就具体来聊一下具体的
 
 已有配套的众安与 iFAST 入金复星教程，按自己实际持有的银行账户选择相应步骤：
 
-[众安与 iFAST 入金复星教程](/articles/broker/myu8sVmc){card}
+[众安与 iFAST 入金复星教程](/articles/fund-fosun-securities-with-za-bank-and-ifast){card}
 
 **下下期**：根据过去推荐的所有的券商进行一个介绍，详细讲解咱们资金在国内，出金到券商中进行交易，都会有哪些风险
 

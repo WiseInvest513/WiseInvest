@@ -1,5 +1,7 @@
 ---
 id: crypto-wallet-first-use
+seoTitle: MetaMask 钱包怎么用？创建、助记词备份、恢复与收发币
+slug: metamask-wallet-setup-and-recovery
 title: 第一次使用自管钱包：创建、备份、恢复与收发币
 categoryId: crypto
 articleType: tutorial
@@ -76,7 +78,7 @@ MetaMask 当前也提供社交账户等创建方式。它们的恢复依赖不�
 
 收币完成后，检查链上交易的网络、接收地址、资产与数量，再查看钱包余额。钱包未自动展示代币时，应通过发行方和所用网络的可靠资料核对合约身份，再处理显示问题；不要从陌生人的消息里复制一个同名代币合约。
 
-[网络、地址与到账排查](/articles/crypto/oWHIVCLt?series=crypto-basics){card}
+[网络、地址与到账排查](/articles/how-to-transfer-crypto?series=crypto-basics){card}
 
 ## 六、第一次发送，给网络费留出空间
 
@@ -120,4 +122,4 @@ MetaMask 的[恢复后添加缺失账户说明](https://support.metamask.com/con
 
 能答清这三题之后，再读连接应用这一课。收发币与授予合约权限是不同动作，下一篇会把弹窗逐项拆开。
 
-[钱包授权、签名与常见骗局](/articles/crypto/gayJJIqO?series=crypto-basics){card}
+[钱包授权、签名与常见骗局](/articles/crypto-wallet-approvals-and-signatures?series=crypto-basics){card}

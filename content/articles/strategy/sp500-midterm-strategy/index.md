@@ -1,5 +1,6 @@
 ---
 id: sp500-midterm-strategy
+slug: sp500-midterm-election-strategy
 title: 标普 500 中期选举策略：历史胜率、买入窗口与执行方法
 categoryId: strategy
 articleType: research
@@ -137,7 +138,7 @@ readTime: 17
 
 如果你的目的只是按本文研究的方式持有证券 ETF，先比较后面的证券账户路径更直接。需要币安账户了解其产品时，再使用下面的邀请入口；卡片里的 20% 是已确认的交易所渠道手续费返佣，不代表 SPYB 一定适用，也不代表投资本金返还 20%。
 
-[币安注册与使用教程](/articles/crypto/GaM38JYk){card}
+[币安注册与使用教程](/articles/how-to-buy-crypto-on-binance){card}
 
 > [注册 币安 账户](https://www.bsmkweb.cc/register?ref=WISEBNB1) · 邀请码：**WISEBNB1** · 福利：同步最新政策
 
@@ -147,7 +148,7 @@ readTime: 17
 
 Wise 渠道已确认的核心权益是：填写邀请码 **AGVPK3**，入金等值 **10,000 港币**可解锁免佣。免佣不等于所有交易、平台、换汇和转账成本归零，实际下单前仍要逐项查看费用。
 
-[复星开户教程](/articles/broker/sQSbLRe8){card}
+[复星开户教程](/articles/fosun-securities-account-opening){card}
 
 > [注册 复星证券 账户](https://h5.fotechwealth.com/pages/startAccount.html?channel=030005&aeCode=B2&invitationCode=AGVPK3&langType=zhCn) · 邀请码：**AGVPK3** · 福利：同步最新政策
 
@@ -157,7 +158,7 @@ BIT 的[美股产品说明](https://www.bit.com/us-stocks)列明股票和 ETF �
 
 完成证券账户申请后，再查询相应标普 ETF 是否向你的账户开放，并核对稳定币转换、资金划转和证券交易费用。平台注册完成不等于证券账户已经获批，也不代表目标基金一定可交易。下方注册卡同步展示最新渠道活动，抵扣卡与股票现金卡都有领取和使用条件，不能视为开户即到账现金，也不要假设股票卡可以抵扣所有 ETF 交易。
 
-[BIT 开户与入金教程](/articles/broker/YgNQGO57){card}
+[BIT 开户与入金教程](/articles/bit-stock-account-opening-and-funding){card}
 
 > [注册 BIT 账户](https://invest.matrixport.com/newRegister/cn?invite_code=WISE666) · 邀请码：**WISE666** · 福利：同步最新政策
 
@@ -167,7 +168,7 @@ BIT 的[美股产品说明](https://www.bit.com/us-stocks)列明股票和 ETF �
 
 注册时在 BBAE App 对应的邀请栏填写 **stiibsmu3**。当前奖励金额、入金门槛与留存要求，集中展示在下方同步更新的注册卡中。这是一项开户渠道奖励，不能因为奖励不大或条件简单，就省略对账户成本和自身资格的核对。
 
-[BBAE 开户与入金教程](/articles/broker/I0AIBXus){card}
+[BBAE 开户与入金教程](/articles/bbae-account-opening-and-funding){card}
 
 > 注册 BBAE 账户 · 邀请码：**stiibsmu3** · 福利：同步最新政策
 

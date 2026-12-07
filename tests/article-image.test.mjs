@@ -5,6 +5,7 @@ import test from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import ts from 'typescript';
+import { loadTsModule } from './helpers/load-ts-module.mjs';
 
 const require = createRequire(import.meta.url);
 function load(file, dependencies = {}) {
@@ -33,6 +34,7 @@ const renderer = load('lib/article-renderer.tsx', {
   '@/lib/registration-brands': { getRegistrationBrand: () => undefined },
   '@/lib/article-registration': { parseRegistrationCallout: () => null },
   '@/lib/article-uid': { genUid: value => value },
+  '@/lib/article-routes': loadTsModule('lib/article-routes.ts'),
 });
 
 test('real Fosun tall screenshots fold at article width on desktop and mobile', () => {

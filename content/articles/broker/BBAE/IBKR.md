@@ -1,5 +1,7 @@
 ---
 id: BBAE
+seoTitle: BBAE 必贝开户入金教程：电汇、转仓与账户费用
+slug: bbae-account-opening-and-funding
 guideAudience: 想了解 BBAE 美股账户，但分不清平台与清算机构的人 | 准备用银行电汇或从其他券商转仓，并比较开户奖励的人
 guideOutcomes: 理清 BBAE、Redbridge 与 Apex 在账户服务中的分工 | 比较电汇和转仓的准备事项，区分 Wise 渠道与平台活动条件
 guidePrepare: 先确定资金来自本人银行还是已有证券持仓，整理真实身份、住址与资金来源资料；转仓用户还需查看原券商费用和标的是否可转。
@@ -18,9 +20,9 @@ summary: BBAE 怎么开户、电汇或转仓入金：先分清 BBAE、Redbridge 
 
 同类美资路径与平台总览：
 
-[盈透 IBKR 怎么开户入金](/articles/broker/2Uh6hvvZ){card}
-[嘉信 Schwab 怎么开户](/articles/broker/MWyWMwwN){card}
-[美股平台怎么选](/articles/broker/iy2fdMsF){card}
+[盈透 IBKR 怎么开户入金](/articles/interactive-brokers-account-opening){card}
+[嘉信 Schwab 怎么开户](/articles/charles-schwab-account-opening){card}
+[美股平台怎么选](/articles/us-stock-investing-platforms-for-chinese-investors){card}
 
 如果你正在比较美国证券账户，可以按材料要求、可用入金方式和总费用来判断。开户时限、是否补交地址证明与本人资格由审核决定，不能把其他人的办理速度当成保证。
 
@@ -169,7 +171,7 @@ OK，聊完具体的开户之后，我们就来具体聊一下如何给 必贝 �
 
 ![从其他券商转入资产的操作指南](./14.webp)
 
-OK，以上就是关于入金的完整教程。整个入金过程，其实可以发现，便捷程度和港资是打平的。不需要各种繁琐的证明，只需要把相关信息填写完毕即可，还是非常轻松和便捷的。
+以上分别介绍了银行电汇和券商转仓。提交资料后，还要查看到账与补件通知；是否需要资金来源或其他证明，由银行、转出券商和 BBAE 的实际审核决定。
 
 ## 五、福利
 

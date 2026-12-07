@@ -1,4 +1,5 @@
 "use client";
+import { getArticleRoute, getArticleIdByPath } from "@/lib/article-routes";
 
 import { useState, useMemo, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
@@ -7,12 +8,12 @@ import {
   BookOpen, Clock, Calendar,
   ArrowRight, Menu, CheckCircle2, ShieldCheck, LockKeyhole,
   Bookmark, BookmarkCheck,
-  ArrowUpRight, Compass,
+  ArrowUpRight,
 } from "lucide-react";
 import { categories, subcategories, type Article } from "@/lib/articles-data";
 import { extractArticleBodyFaqs, type ArticleFaqItem, type ArticleListItem } from "@/lib/articles";
 import { cn } from "@/lib/utils";
-import { extractToc, renderMarkdown, genUid } from "@/lib/article-renderer";
+import { extractToc, renderInline, renderMarkdown, genUid } from "@/lib/article-renderer";
 import { ArticleExportButton } from "@/components/article-export-button";
 import { ArticleShareButton } from "@/components/article-share-button";
 import { ArticleReadingRegistration } from "@/components/article-reading-registration";
@@ -21,8 +22,10 @@ import { createMeteredArticlePreview } from "@/lib/article-preview";
 import { ArticleReadingModeButton } from "@/components/article-reading-mode-button";
 import { ArticleMoreActions } from "@/components/article-more-actions";
 import { useArticleLibraryNavigation } from "@/components/use-article-library-navigation";
-import { getArticleReadingRecommendations, getArticleReadingNextStep } from "@/lib/article-reading-recommendations";
-import { ArticleNextStep } from "./article-next-step";
+import { getArticleReadingNextStep } from "@/lib/article-reading-recommendations";
+import { ArticleNextStep, ArticleReadingSidebar } from "./article-next-step";
+import { ArticleTags } from "./article-tags";
+import { toast } from "sonner";
 import mobileReadingStyles from "@/components/article-more-actions.module.css";
 import immersiveStyles from "@/components/article-reading-mode.module.css";
 import { ProtectedContentLink, useContentAccessGate } from "@/components/content-access-gate";
@@ -61,7 +64,7 @@ interface ArticlesPageProps {
 }
 
 function getArticleHref(article: Pick<ArticleItem, "id" | "categoryId">) {
-  return `/articles/${article.categoryId}/${genUid(article.id)}`;
+  return getArticleRoute(article);
 }
 
 function getTopicLinks(article: ArticleItem) {
@@ -245,7 +248,7 @@ export function ArticlesContent({
   const [favoriteHrefs, setFavoriteHrefs] = useState<Set<string>>(() => new Set());
   const [favoriteBusy, setFavoriteBusy] = useState(false);
   const [expiredReleaseKey, setExpiredReleaseKey] = useState<string | null>(null);
-  const { guardHref, dialog: contentGateDialog } = useContentAccessGate();
+  const { dialog: contentGateDialog } = useContentAccessGate();
   const contentRef = useRef<HTMLDivElement>(null);
   const { searchQuery, setSearchQuery, filterTopic, sortOrder, onFiltersChange } = useArticleLibraryNavigation(
     pathname, contentRef, !initialArticleId && !initialSeriesId,
@@ -274,7 +277,7 @@ export function ArticlesContent({
 
   // Detect URL article target on first paint — show skeleton instead of empty state
   const [isLoadingArticle, setIsLoadingArticle] = useState(() =>
-    !initialArticle && !initialSeriesId && /^\/articles\/[^/]+\/[a-zA-Z0-9]{8}$/.test(pathname)
+    !initialArticle && !initialSeriesId && (Boolean(getArticleIdByPath(pathname)) || /^\/articles\/[^/]+\/[a-zA-Z0-9]{8}$/.test(pathname))
   );
 
   const activeLimitedRelease = selectedArticleId === initialArticleId ? limitedRelease : undefined;
@@ -332,7 +335,7 @@ export function ArticlesContent({
     }
 
     // Parse URL once; resolve article in the same batch as setAllArticles
-    const urlMatch = window.location.pathname.match(/^\/articles\/([^/]+)\/([a-zA-Z0-9]{8})$/);
+    const routeArticleId = getArticleIdByPath(window.location.pathname);
 
     fetch("/api/articles-fs")
       .then(r => r.json())
@@ -341,9 +344,8 @@ export function ArticlesContent({
         const merged = fsArticles
           .map(article => ({ ...article, coverImage: coverById.get(article.id) }));
 
-        if (urlMatch) {
-          const [, catId, uid] = urlMatch;
-          const found = merged.find(a => a.categoryId === catId && genUid(a.id) === uid);
+        if (routeArticleId) {
+          const found = merged.find(a => a.id === routeArticleId);
           if (found) {
             // All in one batch — React 18 automatic batching, single re-render
             setAllArticles(merged);
@@ -422,28 +424,18 @@ export function ArticlesContent({
     window.addEventListener("resize", update);
     return () => { observer.disconnect(); window.removeEventListener("resize", update); };
   }, [isClippedPreview, sidebarOpen, visibleNavigationToc]);
-  const readingRecommendations = useMemo(() => selectedArticle
-    ? getArticleReadingRecommendations(selectedArticle, allArticles, initialSeriesId, initialMapRouteId)
-    : { introduction: "", articles: [] }, [selectedArticle, allArticles, initialSeriesId, initialMapRouteId]);
   const readingNextStep = useMemo(() => selectedArticle
     ? getArticleReadingNextStep(selectedArticle, allArticles, initialSeriesId, initialMapRouteId)
     : null, [selectedArticle, allArticles, initialSeriesId, initialMapRouteId]);
-  const relatedArticles = readingRecommendations.articles;
   const vipInvitation = effectiveLockedContent ? null : getArticleVipInvitation(selectedArticle);
   const vipReferences = useMemo(() => effectiveLockedContent
     ? [] : getArticleVipReferences(selectedContent ?? "", allArticles).filter(reference => reference.invitation.platform !== vipInvitation?.platform),
   [effectiveLockedContent, vipInvitation, selectedContent, allArticles]);
-  // One end-of-article story: next-step owns "what to read next"; related grid only when that block is absent.
-  const showNextStep = Boolean(readingNextStep && !vipInvitation);
-  const showRelatedArticles = relatedArticles.length > 0 && !vipInvitation && !showNextStep;
-  const sidebarRecommendations = useMemo(() => {
-    return relatedArticles.slice(0, 2);
-  }, [relatedArticles]);
+  const showNextStep = Boolean(readingNextStep && !effectiveLockedContent);
   const topicLinks = useMemo(
     () => selectedArticle ? getTopicLinks(selectedArticle) : [],
     [selectedArticle]
   );
-  const showTopicLinks = topicLinks.length > 0;
   const guideProfile = selectedArticle?.guideProfile;
   const visibleFaqs = useMemo(
     () => getVisibleArticleFaqs(selectedArticle, selectedArticle?.id === initialArticleId ? initialFaqs : undefined),
@@ -489,10 +481,10 @@ export function ArticlesContent({
       .catch(() => {});
   }, [selectedArticleHref]);
 
-  const toggleFavorite = async () => {
-    if (!selectedArticle || !selectedArticleHref || favoriteBusy) return;
-
-    const favorited = favoriteHrefs.has(selectedArticleHref);
+  const toggleFavorite = async (article = selectedArticle) => {
+    if (!article || favoriteBusy) return;
+    const href = getArticleHref(article);
+    const favorited = favoriteHrefs.has(href);
     setFavoriteBusy(true);
     try {
       const response = await fetch("/api/content/activity", {
@@ -500,25 +492,25 @@ export function ArticlesContent({
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
           eventType: favorited ? "FAVORITE_REMOVE" : "FAVORITE_ADD",
-          href: selectedArticleHref,
-          title: selectedArticle.title,
-          summary: selectedArticle.summary,
-          metadata: { categoryId: selectedArticle.categoryId },
+          href,
+          title: article.title,
+          summary: article.summary,
+          metadata: { categoryId: article.categoryId },
         }),
       });
-
       if (response.status === 401) {
-        await guardHref(selectedArticleHref);
+        router.push(`/login?callbackUrl=${encodeURIComponent(window.location.pathname + window.location.search)}`);
         return;
       }
-
-      if (!response.ok) return;
-      setFavoriteHrefs((prev) => {
+      if (!response.ok) throw new Error("收藏暂时未保存，请稍后重试。");
+      setFavoriteHrefs(prev => {
         const next = new Set(prev);
-        if (favorited) next.delete(selectedArticleHref);
-        else next.add(selectedArticleHref);
+        if (favorited) next.delete(href);
+        else next.add(href);
         return next;
       });
+    } catch {
+      toast.error("收藏暂时未保存，请稍后重试。");
     } finally {
       setFavoriteBusy(false);
     }
@@ -651,7 +643,7 @@ export function ArticlesContent({
                     </button>
                   )}
                   <ArticleMoreActions>
-                    <ArticleShareButton uid={genUid(selectedArticle.id)} />
+                    <ArticleShareButton href={getArticleRoute(selectedArticle)} />
                     {!effectiveLockedContent && <span>
                     <ArticleExportButton
                       articleId={selectedArticle.id}
@@ -676,10 +668,10 @@ export function ArticlesContent({
                 <p className="text-sm md:text-base text-slate-500 dark:text-slate-400 leading-relaxed mb-4 md:mb-5 border-l-2 border-slate-200 dark:border-slate-700 pl-4">
                   {selectedArticle.summary}
                 </p>
-                <div data-reading-chrome className="flex items-center gap-5 text-xs text-slate-400 pb-5 md:pb-7 border-b border-slate-100 dark:border-slate-800">
+                <div data-reading-chrome className="flex flex-wrap items-center gap-5 text-xs text-slate-500 dark:text-slate-300 pb-5 md:pb-7 border-b border-slate-100 dark:border-slate-800">
                   <span className="flex items-center gap-1.5"><Calendar className="w-3.5 h-3.5" />{selectedArticle.date}</span>
                   <span className="flex items-center gap-1.5"><Clock className="w-3.5 h-3.5" />约 {selectedArticle.readTime} 分钟阅读</span>
-                  <span className="hidden items-center gap-1.5 md:flex"><ShieldCheck className="w-3.5 h-3.5" />持续维护</span>
+                  <ArticleTags key={selectedArticle.id} articleId={selectedArticle.id} articles={allArticles} mapHref={mapSeriesLink} />
                 </div>
               </header>
 
@@ -696,42 +688,37 @@ export function ArticlesContent({
               )}
 
               {guideProfile && (
-                <section data-reading-chrome data-article-guide={selectedArticle.id} aria-label="本文阅读导读" className="mt-6 grid gap-3 rounded-2xl border border-slate-200/80 bg-white/90 p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900/90 md:grid-cols-[1fr_1fr_0.9fr]">
-                  <div>
-                    <div className="mb-2 flex items-center gap-2 text-sm font-black text-slate-900 dark:text-white">
-                      <CheckCircle2 className="h-4 w-4 text-amber-500" />
-                      本文适合谁
+                <section data-reading-chrome data-article-guide={selectedArticle.id} aria-label="本文阅读导读" className={readingStyles.guide}>
+                  <div className={readingStyles.guideHighlights}>
+                    <div className={readingStyles.guideColumn}>
+                      <h2 className={readingStyles.guideTitle}>
+                        <CheckCircle2 aria-hidden="true" />
+                        本文适合谁
+                      </h2>
+                      <ul className={readingStyles.guideList}>
+                        {guideProfile.audience.map((item) => <li key={item}>{renderInline(item, false)}</li>)}
+                      </ul>
                     </div>
-                    <div className="space-y-1.5">
-                      {guideProfile.audience.map((item) => (
-                        <p key={item} className="text-xs font-semibold leading-5 text-slate-500 dark:text-slate-400">
-                          {item}
-                        </p>
-                      ))}
-                    </div>
-                  </div>
-                  <div>
-                    <div className="mb-2 flex items-center gap-2 text-sm font-black text-slate-900 dark:text-white">
-                      <BookOpen className="h-4 w-4 text-amber-500" />
-                      你会得到什么
-                    </div>
-                    <div className="space-y-1.5">
-                      {guideProfile.outcomes.map((item) => (
-                        <p key={item} className="text-xs font-semibold leading-5 text-slate-500 dark:text-slate-400">
-                          {item}
-                        </p>
-                      ))}
+                    <div className={readingStyles.guideColumn}>
+                      <h2 className={readingStyles.guideTitle}>
+                        <BookOpen aria-hidden="true" />
+                        你会得到什么
+                      </h2>
+                      <ul className={readingStyles.guideList}>
+                        {guideProfile.outcomes.map((item) => <li key={item}>{renderInline(item, false)}</li>)}
+                      </ul>
                     </div>
                   </div>
-                  <div className="rounded-xl border border-amber-200 bg-amber-50/80 p-3 dark:border-amber-800 dark:bg-amber-900/20">
-                    <div className="text-xs font-black text-amber-700 dark:text-amber-300">准备和状态</div>
-                    <p className="mt-2 text-xs font-semibold leading-5 text-slate-600 dark:text-slate-300">
-                      {guideProfile.prepare}
-                    </p>
-                    <p className="mt-2 border-t border-amber-200/70 pt-2 text-[11px] font-semibold leading-5 text-slate-500 dark:border-amber-800/60 dark:text-slate-400">
-                      {guideProfile.status}
-                    </p>
-                  </div>
+                  <dl className={readingStyles.guideNotes}>
+                    <div className={readingStyles.guideNote}>
+                      <dt>阅读准备</dt>
+                      <dd>{renderInline(guideProfile.prepare, false)}</dd>
+                    </div>
+                    <div className={readingStyles.guideNote}>
+                      <dt>内容说明</dt>
+                      <dd>{renderInline(guideProfile.status, false)}</dd>
+                    </div>
+                  </dl>
                 </section>
               )}
 
@@ -742,7 +729,6 @@ export function ArticlesContent({
                 )}
               </div>
 
-              {!effectiveLockedContent && <ArticleCompletion key={selectedArticle.id} articleId={selectedArticle.id} />}
 
               {effectiveLockedContent && (
                 <section data-reading-lock className="mt-8 overflow-hidden rounded-3xl border border-amber-200 bg-gradient-to-br from-amber-50 via-white to-white p-5 shadow-sm dark:border-amber-900/60 dark:from-amber-950/30 dark:via-slate-900 dark:to-slate-950 md:p-6">
@@ -783,10 +769,6 @@ export function ArticlesContent({
                 <div data-reading-chrome><SeriesPagination {...seriesContext} /></div>
               )}
 
-              {showNextStep && readingNextStep && (
-                <ArticleNextStep step={readingNextStep} mapHref={mapSeriesLink} />
-              )}
-
               {!effectiveLockedContent && visibleFaqs.length > 0 && (
                 <section data-reading-chrome className="mt-12 border-t border-slate-100 pt-8 dark:border-slate-800">
                   <div className="flex items-center gap-2">
@@ -813,64 +795,16 @@ export function ArticlesContent({
                 </section>
               )}
 
-              {(showRelatedArticles || showTopicLinks) && (
-                <section data-reading-chrome className="mt-12 border-t border-slate-100 pt-8 dark:border-slate-800">
-                  {showRelatedArticles && (
-                    <div>
-                      <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-                        相关阅读
-                      </h2>
-                      <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                        {relatedArticles.map(article => (
-                          <ProtectedContentLink
-                            key={article.id}
-                            href={mapSeriesLink(article.href)}
-                            className="group rounded-2xl border border-slate-200/80 bg-white/90 p-4 transition-all hover:border-amber-300 hover:bg-amber-50/60 dark:border-slate-800 dark:bg-slate-900/90 dark:hover:border-amber-700 dark:hover:bg-amber-900/10"
-                          >
-                            <div className="flex items-center gap-2 text-[11px] font-semibold text-slate-400">
-                              <Clock className="h-3 w-3" />
-                              {article.label} · 约 {article.readTime} 分钟阅读
-                            </div>
-                            <h3 className="mt-2 line-clamp-2 text-sm font-bold leading-6 text-slate-800 transition-colors group-hover:text-amber-700 dark:text-slate-100 dark:group-hover:text-amber-300">
-                              {article.title}
-                            </h3>
-                            <p className="mt-2 line-clamp-2 text-xs leading-5 text-slate-500 dark:text-slate-400">
-                              {article.reason}
-                            </p>
-                          </ProtectedContentLink>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {showTopicLinks && (
-                    <div className={showRelatedArticles ? "mt-8" : ""}>
-                      <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-                        下一步操作
-                      </h2>
-                      <div className="mt-4 grid gap-3 md:grid-cols-3">
-                        {topicLinks.map(link => (
-                          <ProtectedContentLink
-                            key={link.href}
-                            href={link.href}
-                            className="group rounded-2xl border border-amber-200/80 bg-amber-50/70 p-4 transition-all hover:border-amber-400 hover:bg-amber-100/70 dark:border-amber-900/60 dark:bg-amber-950/20 dark:hover:border-amber-700"
-                          >
-                            <div className="flex items-start justify-between gap-3">
-                              <h3 className="text-sm font-black text-amber-800 dark:text-amber-300">
-                                {link.title}
-                              </h3>
-                              <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-amber-500 transition-transform group-hover:translate-x-0.5" />
-                            </div>
-                            <p className="mt-2 text-xs leading-5 text-slate-600 dark:text-slate-400">
-                              {link.description}
-                            </p>
-                          </ProtectedContentLink>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                </section>
+              {!effectiveLockedContent && <ArticleCompletion key={selectedArticle.id} articleId={selectedArticle.id} />}
+              {showNextStep && readingNextStep && (
+                <ArticleNextStep step={readingNextStep} mapHref={mapSeriesLink} favoriteHrefs={favoriteHrefs} favoriteBusy={favoriteBusy}
+                  onToggleFavorite={article => { void toggleFavorite(allArticles.find(item => item.id === article.id)); }} />
+              )}
+              {topicLinks.length > 0 && (
+                <nav data-reading-chrome aria-label="相关工具与入口" className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-slate-200 pt-4 text-xs dark:border-slate-700">
+                  <span className="text-slate-500 dark:text-slate-400">相关工具</span>
+                  {topicLinks.map(link => <ProtectedContentLink key={link.href} href={link.href} className="inline-flex items-center gap-1 text-amber-800 hover:underline dark:text-amber-300">{link.title}<ArrowUpRight size={12} aria-hidden="true" /></ProtectedContentLink>)}
+                </nav>
               )}
               <div data-reading-chrome><ArticleVipFooter /></div>
             </article>
@@ -927,39 +861,8 @@ export function ArticlesContent({
               </p>
             )}
           </nav>
-          {(sidebarRecommendations.length > 0 || topicLinks.length > 0) && (
-            <div className="mx-4 mb-7 border-t border-slate-100 pt-5 dark:border-slate-800">
-              <div className="rounded-2xl border border-amber-200/80 bg-gradient-to-br from-amber-50 via-white to-amber-50/40 p-4 dark:border-amber-900/60 dark:from-amber-950/30 dark:via-slate-900 dark:to-slate-900">
-                <div className="flex items-center gap-2 text-amber-700 dark:text-amber-300">
-                  <Compass className="h-4 w-4" />
-                  <p className="text-xs font-black">接着读什么</p>
-                </div>
-                <p className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">{readingRecommendations.introduction}</p>
-                <div className="mt-3 space-y-2">
-                  {sidebarRecommendations.map((article) => (
-                    <ProtectedContentLink
-                      key={article.id}
-                      href={mapSeriesLink(article.href)}
-                      className="group flex items-start gap-2 rounded-xl border border-white/80 bg-white/80 px-3 py-2.5 transition-colors hover:border-amber-300 hover:bg-white dark:border-slate-800 dark:bg-slate-950/40 dark:hover:border-amber-800"
-                    >
-                      <ArrowUpRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      <span className="min-w-0"><small className="block text-[10px] font-medium leading-4 text-amber-700 dark:text-amber-300">{article.label}</small><span className="mt-1 line-clamp-2 block text-xs font-bold leading-5 text-slate-700 dark:text-slate-200">{article.title}</span><span className="mt-1 block text-[11px] leading-4 text-slate-500 dark:text-slate-400">{article.reason}</span></span>
-                    </ProtectedContentLink>
-                  ))}
-                </div>
-                <div className="mt-4 border-t border-amber-200/70 pt-3 dark:border-amber-900/50">
-                  <p className="text-[11px] font-black text-amber-700 dark:text-amber-300">相关工具与入口</p>
-                  <div className="mt-2 space-y-1">
-                    {topicLinks.slice(0, 2).map((link) => (
-                      <ProtectedContentLink key={link.href} href={link.href} className="group flex items-center justify-between gap-2 py-1 text-xs font-semibold text-slate-600 hover:text-amber-700 dark:text-slate-300 dark:hover:text-amber-300">
-                        <span>{link.title}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-amber-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      </ProtectedContentLink>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
+          {readingNextStep && (
+            <ArticleReadingSidebar step={readingNextStep} links={topicLinks} mapHref={mapSeriesLink} />
           )}
         </aside>}
 

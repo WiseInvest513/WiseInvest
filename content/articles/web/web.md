@@ -1,5 +1,7 @@
 ---
 id: web-guide
+seoTitle: WiseInvest 网站与工具怎么用？WiseETF、WiseHold、WiseIPO 导航
+slug: wise-invest-websites-and-tools
 guideAudience: 第一次来到 Wise，不知道各网站分别做什么的人 | 有投资、账户或通信需求，想快速找到入口的人
 guideOutcomes: 按定投、研究、打新和开户场景找到对应网站 | 把分散的工具与教程连成适合自己的使用顺序
 guidePrepare: 不需要先注册所有网站；先确定眼前要解决的是学习、研究、开户、打新还是通信问题。
@@ -8,7 +10,7 @@ title: Wise 网站使用地图：投资学习、ETF、机构持仓与账户工�
 categoryId: web
 date: 2026-08-23
 readTime: 30
-summary: WiseInvest、WiseETF、WiseHold、WiseIPO、WiseWitness、WiseSIM 的完整使用指南，帮你知道遇到不同需求时应该先打开哪个网站。
+summary: 按投资学习、ETF 限购与溢价、机构持仓、IPO、见证开户和境外手机号场景，介绍 WiseInvest、WiseETF、WiseHold、WiseIPO、WiseWitness 与 WiseSIM 的入口和分工。
 ---
 
 > 本文介绍 Wise 产品体系与使用场景。功能和服务会继续更新，截图反映原稿版本；具体入口、数据日期与服务条件以对应网站当前说明核对。

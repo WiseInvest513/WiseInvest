@@ -13,7 +13,8 @@ import { SeriesNavigation, type SeriesReaderContext } from "./series-reader";
 
 export const articleTopicGroups = [
   { id: "offers", name: "活动与福利", categoryIds: ["offers"] },
-  { id: "market", name: "投资与市场", categoryIds: ["domestic", "index", "industry", "strategy"] },
+  { id: "market", name: "投资与市场", categoryIds: ["domestic", "index", "strategy"] },
+  { id: "research", name: "投研", categoryIds: ["earnings", "industry", "companies"] },
   { id: "crypto", name: "加密与 Web3", categoryIds: ["crypto", "predict", "onchain"] },
   { id: "accounts", name: "开户与资金", categoryIds: ["broker", "bank", "vcard", "transfers"] },
   { id: "tools", name: "工具与出海", categoryIds: ["simcard", "ai", "outside"] },
@@ -47,6 +48,7 @@ const directoryViews = [
 const groupIcons = {
   offers: articleCategoryIcons.offers,
   market: articleCategoryIcons.index,
+  research: articleCategoryIcons.earnings,
   crypto: articleCategoryIcons.crypto,
   accounts: articleCategoryIcons.bank,
   tools: articleCategoryIcons.ai,

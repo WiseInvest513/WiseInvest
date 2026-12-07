@@ -1,5 +1,7 @@
 ---
 id: starryblu-is-ucard
+seoTitle: StarryBlu 是银行还是 U 卡？支付账户、托管与卡片区别
+slug: starryblu-vs-crypto-payment-cards
 title: StarryBlu 算不算 U 卡？和 Gate、MPCard 有什么不同
 categoryId: vcard
 articleType: concept
@@ -19,8 +21,8 @@ readTime: 8
 
 把两者当成「同一张卡」去比返现或开卡费，很容易选错入口：一边比的是法币收付款与托管账户，一边比的是链上入金与卡片账单。本篇只澄清品类；完整开户、充值与开卡步骤请进专文，稳定币 U 卡怎么选请进对比枢纽。
 
-[StarryBlu 怎么开户充值？转账、开卡与消费要注意什么](/articles/vcard/uQfN0J0j?series=starryblu-guide){card}
-[大陆现在还能办哪张 U 卡？资格、条款与随用随充怎么核](/articles/vcard/ACGrkqnQ){card}
+[StarryBlu 怎么开户充值？转账、开卡与消费要注意什么](/articles/starryblu-account-and-card-guide?series=starryblu-guide){card}
+[大陆现在还能办哪张 U 卡？资格、条款与随用随充怎么核](/articles/crypto-payment-card-comparison){card}
 
 核对口径日期：**2026-11-08（Asia/Shanghai）**。监管牌照、卡片排队、会员费与费率会变，以 [StarryBlu 官方资金安全说明](https://www.starryblu.com/en/security) 与本人 App／账户页为准。
 
@@ -42,7 +44,7 @@ readTime: 8
 
 和 Wise 怎么分流，见专栏下一篇：
 
-[StarryBlu 和 Wise 怎么选？多币种账户与卡片用途对比](/articles/vcard/qQ8fTcmD?series=starryblu-guide){card}
+[StarryBlu 和 Wise 怎么选？多币种账户与卡片用途对比](/articles/starryblu-vs-wise?series=starryblu-guide){card}
 
 产品入口与邀请字段也可先扫一眼站点 [境外银行／支付资料库／perk／bank](/perk/bank) 或 [／card](/card)（U 卡资料库）；**资料库不能替代开户页资格。**
 
@@ -58,7 +60,7 @@ readTime: 8
 
 汇款、附言、用途与券商是否接受该资金来源，都要按**本人最新收款指引**和目标券商规则核对。入金盈透等路径可在完整教程里对照，也可旁看：
 
-[盈透 IBKR 怎么开户入金](/articles/broker/2Uh6hvvZ){card}
+[盈透 IBKR 怎么开户入金](/articles/interactive-brokers-account-opening){card}
 
 ## 四、什么时候该去看 U 卡，什么时候继续 StarryBlu？
 
@@ -76,7 +78,7 @@ readTime: 8
 
 材料门槛下一篇单独讲：
 
-[StarryBlu 开卡需要护照吗？身份证能不能做 KYC](/articles/vcard/KMFe76bc?series=starryblu-guide){card}
+[StarryBlu 开卡需要护照吗？身份证能不能做 KYC](/articles/starryblu-passport-and-kyc-requirements?series=starryblu-guide){card}
 
 ## 五、StarryBlu 算不算 U 卡 FAQ
 

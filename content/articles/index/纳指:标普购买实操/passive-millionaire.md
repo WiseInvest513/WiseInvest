@@ -1,5 +1,7 @@
 ---
 id: index-practice
+seoTitle: 支付宝怎么买纳指和标普基金？买入、定投与赎回教程
+slug: how-to-buy-index-funds-on-alipay
 guideAudience: 准备在支付宝第一次购买纳指或标普基金的人 | 想检查定投是否执行，或准备赎回已有基金份额的人
 guideOutcomes: 核对基金全称、代码、跟踪指数与 A/C 费用 | 走清买入确认、定投维护和赎回到账的检查顺序
 guidePrepare: 先确定研究的基金代码与份额类别；核对风险测评、付款账户和资金安排，已有持仓另查各笔确认日期与可赎回份额。
@@ -19,8 +21,8 @@ tocDepth: 3
 
 这篇从“怎么读页面、怎么完成一次申购”开始，再串起定投维护和赎回到账的检查。如果还不清楚纳指与标普是什么，先补资产与指数基础；如果还在比较不同购买渠道，先了解产品筛选方法。这两部分的阅读入口放在下面。
 
-[股票、债券、基金与指数入门](/articles/index/UO8oZS5M){card}
-[产品筛选指南](/articles/index/KGs3Ns3k){card}
+[股票、债券、基金与指数入门](/articles/stocks-bonds-funds-and-indexes-explained){card}
+[产品筛选指南](/articles/how-to-choose-nasdaq-sp500-funds){card}
 
 ## 一、先找到基金，再确认代码和份额
 
@@ -215,11 +217,11 @@ QDII 是合格境内机构投资者。对购买本例人民币份额的人来说
 
 历史收益页面还要核对区间与计算方式。近一年涨幅高，不代表未来一年也会相同；一次上涨后再下跌，即使涨跌百分比相同，也未必回到原来的本金。关于这些数字怎样计算，可以接着看下面的算例。
 
-[复利与定投算例](/articles/index/uikdmSlX){card}
+[复利与定投算例](/articles/dollar-cost-averaging-and-compound-growth){card}
 
 已经完成购买，下一步检查自己的持有计划。如果还想了解场内 ETF 的账户准备，可以先看银河开户与费率，再按需复习场内外基金的区别。下方列出对应教程与完整学习路线；也可以进入[《纳斯达克投资蓝皮书》的计划章节](/book/nasdaq#chapter-11)，把每次下单变成一套能坚持的安排。
 
-[买入后的持有检查](/articles/index/eq4k5aIU){card}
-[银河开户与费率教程](/articles/domestic/o0RA5e1p){card}
-[场内与场外基金怎么选](/articles/index/26IkwBvR){card}
+[买入后的持有检查](/articles/nasdaq-sp500-portfolio-management-questions){card}
+[银河开户与费率教程](/articles/china-galaxy-etf-minimum-commission){card}
+[场内与场外基金怎么选](/articles/exchange-traded-vs-off-exchange-funds){card}
 [完整学习路线](/articles/series/nasdaq-investing){card}

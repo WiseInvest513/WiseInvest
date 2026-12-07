@@ -1,5 +1,6 @@
 ---
 id: crypto-spot-futures
+slug: crypto-spot-vs-futures-trading
 title: 买币和开合约有什么区别？现货、杠杆与强平入门
 categoryId: crypto
 articleType: concept
@@ -19,8 +20,8 @@ readTime: 14
 
 如果只记得自己想买 BTC，很容易把这些按钮当成不同版本的购买界面。**买币（现货）和开合约有什么区别？** 现货是用自己的钱买入并持有资产；合约是以保证金建立价格仓位，有杠杆、资金费和强平，仓位里的「BTC」通常不能当现货提到钱包。想「怎么玩加密货币」，先把现货买币走通，不要一进 App 就开合约。下文用保证金、强平与订单结果把机制拆开；若还不清楚资金怎样进入，先读购买入口；学习本篇不需要先入金。
 
-[C2C 入金](/articles/crypto/mk7xplfU?series=crypto-basics){card}
-[第一次买币去哪？大陆资格、手续费对比与交易所入口怎么选](/articles/crypto/gHntO7zV){card}
+[C2C 入金](/articles/how-to-buy-usdt-with-p2p?series=crypto-basics){card}
+[第一次买币去哪？大陆资格、手续费对比与交易所入口怎么选](/articles/how-to-choose-a-crypto-exchange){card}
 
 我们先把三种情况摆在一起。
 
@@ -158,10 +159,10 @@ readTime: 14
 
 先选符合资格的入口，完成入金和一笔现货，再决定要不要碰合约或理财。理财是另一类产品，展示年化不是保证收益；怎么读规则，可看 Bitget 文第五节，以及 OKX 文的赚币核对节。
 
-[第一次买币去哪？大陆资格、手续费对比与交易所入口怎么选](/articles/crypto/gHntO7zV){card}
-[C2C 怎么买 USDT？币安付款、收币、到账与冻卡注意](/articles/crypto/mk7xplfU){card}
-[OKX 怎么买币？注册认证、C2C 订单与现货成交](/articles/crypto/mAPQm7WZ){card}
-[Bitget 怎么注册入金？认证、链上转入与赚币产品怎么看](/articles/crypto/k3RVVcw4){card}
+[第一次买币去哪？大陆资格、手续费对比与交易所入口怎么选](/articles/how-to-choose-a-crypto-exchange){card}
+[C2C 怎么买 USDT？币安付款、收币、到账与冻卡注意](/articles/how-to-buy-usdt-with-p2p){card}
+[OKX 怎么买币？注册认证、C2C 订单与现货成交](/articles/how-to-buy-crypto-on-okx){card}
+[Bitget 怎么注册入金？认证、链上转入与赚币产品怎么看](/articles/bitget-registration-and-funding){card}
 
 ### 币安／OKX 怎么玩？要不要开合约？
 
@@ -177,7 +178,7 @@ readTime: 14
 
 后面要把币从交易所转到自己的钱包，或者从一个平台转到另一个平台，买卖与转账应分开学。币与账户基础也可回看入门篇：
 
-[转账：网络、地址与到账](/articles/crypto/oWHIVCLt?series=crypto-basics){card}
-[BTC、ETH、USDT 入门](/articles/crypto/UOMdQwU3?series=crypto-basics){card}
+[转账：网络、地址与到账](/articles/how-to-transfer-crypto?series=crypto-basics){card}
+[BTC、ETH、USDT 入门](/articles/bitcoin-ethereum-and-usdt-explained?series=crypto-basics){card}
 
 [回到加密入门系列](/articles/series/crypto-basics){card}

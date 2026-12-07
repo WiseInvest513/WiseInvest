@@ -1,5 +1,6 @@
 ---
 id: tokenized-us-stocks
+slug: tokenized-stocks-vs-real-shares
 authoringVersion: 1
 guideAudience: 搜到代币化美股、币安 bStocks 或 OKX 美股代币，想先分清和券商真股票差别的人 | 已在交易所看到股票代码，但还不确定自己是不是股东、能不能分红投票的人
 guideOutcomes: 能说明代币化美股通常给的是价格敞口，并不等于在券商或 BIT 买到的登记股份 | 能把币安 bStocks、OKX 统一代币化股票和面向美国合格用户的 OKXICE 分开，并知道地区资格、盘后定价与流动性要看官方当日页面
@@ -26,8 +27,8 @@ summary: 代币化美股通常让你交易底层美股或 ETF 的价格敞口，
 
 本文只解释「是什么、差在哪」，不是买入建议，也不推荐来路不明的「零手续费上币」活动。若你真正要的是证券账户里的美股或 ETF，先回到下面两篇看路径和对比：
 
-[大陆用户买美股还能开哪家？路径怎么选](/articles/broker/iy2fdMsF){card}
-[BIT 值不值得用？链上美股、港资券商、美资券商全面对比](/articles/broker/AEXjQDo5){card}
+[大陆用户买美股还能开哪家？路径怎么选](/articles/us-stock-investing-platforms-for-chinese-investors){card}
+[BIT 值不值得用？链上美股、港资券商、美资券商全面对比](/articles/bit-stock-trading-review-and-comparison){card}
 
 ## 二、和在券商或 BIT 买到的真美股差在哪？
 
@@ -124,7 +125,7 @@ summary: 代币化美股通常让你交易底层美股或 ETF 的价格敞口，
 
 如果你要的是证券账户里的美股或 ETF，请从「还能开哪家」和 BIT 对比文继续，而不是把交易所里出现的股票代码当成已经开好的美股账户。OKXICE 虽已向合格美国用户开放，也请把它留在自己的资格和官方页面里判断，不要和全球站产品合并成一条对所有读者通用的路，更不要把它当成大陆用户的新买股通道。
 
-[大陆用户买美股还能开哪家？路径怎么选](/articles/broker/iy2fdMsF){card}
-[BIT 值不值得用？链上美股、港资券商、美资券商全面对比](/articles/broker/AEXjQDo5){card}
+[大陆用户买美股还能开哪家？路径怎么选](/articles/us-stock-investing-platforms-for-chinese-investors){card}
+[BIT 值不值得用？链上美股、港资券商、美资券商全面对比](/articles/bit-stock-trading-review-and-comparison){card}
 
 > 本文用于帮助理解代币化美股与证券账户股票的区别，不构成开户、交易、税务或投资建议，也不构成对任何产品的推荐或要约。资格、地区限制、分红处理、费用和上线安排会变化；操作前请以对应平台官方说明、产品条款和本人账户页为准。

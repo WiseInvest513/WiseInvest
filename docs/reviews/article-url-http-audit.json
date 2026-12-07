@@ -1,0 +1,56 @@
+{
+  "checkedAt": "2026-12-07T12:10:09.000Z",
+  "other": [
+    {
+      "path": "/articles/crypto",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/articles/earnings",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/articles/companies",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/articles/series/crypto-basics",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/articles/not-a-real-seo-slug",
+      "status": 404,
+      "pass": true
+    },
+    {
+      "path": "/articles/unknown/abcdefgh",
+      "status": 404,
+      "pass": true
+    }
+  ],
+  "sitemap": {
+    "allArticles": true,
+    "oldArticleUrls": false
+  },
+  "failures": [],
+  "metadataMatchesCurrentContent": true,
+  "baseUrl": "http://localhost:3002",
+  "scope": "本地开发服务验收；未生产构建、部署或提交 sitemap。读取本地 sitemap 仅用于核对地址。",
+  "followupUi": {
+    "articleId": "gate-exchange-guide",
+    "checkedOn": "2026-12-07",
+    "bodyFaqHeading": "六、常见问题：邀请码、返佣与老账户",
+    "genericC2cFaqAbsent": true,
+    "rawCardMarkersAbsent": true,
+    "narrowViewportHorizontalOverflow": false,
+    "note": "全量 HTTP 检查后仅调整此篇 FAQ 标题，让共享抽取器使用正文真实问答；浏览器已重新加载核对。"
+  },
+  "articleCount": 148,
+  "redirectCount": 209,
+  "canonicalAndJsonLdPassed": true,
+  "redirectsPassed": true
+}

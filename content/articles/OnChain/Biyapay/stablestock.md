@@ -1,5 +1,7 @@
 ---
 id: biyapay
+seoTitle: BiyaPay 怎么用？USDT 入金买美股、虚拟卡与银行汇款
+slug: biyapay-stock-trading-and-remittance
 guideAudience: 已有数字资产，想了解 BiyaPay 如何衔接交易、卡片和汇款的人 | 希望查看资金账户到股票账户及本人银行账户流转步骤的用户
 guideOutcomes: 分开理解证券交易、虚拟卡和银行汇款各自的账户关系 | 按入金、账户划转、订单检查和转出记录梳理资金完整路径
 guidePrepare: 准备本人实名资料与真实收款账户，先确认资金来源和用途被双方接受；分别查阅交易、卡片与汇款条款，再核对充值网络和地址。
@@ -17,22 +19,20 @@ summary: BiyaPay 账户怎么注册，虚拟卡、股票交易和资金转出怎
 
 虚拟卡场景与稳定币买港股路径对照：
 
-[Gate Card](/articles/vcard/GUhygjYV){card}
-[BenPay Delta Card](/articles/vcard/oCyhotvX){card}
-[StableStock 怎么入金买港股](/articles/onchain/4OUbYina){card}
-[StockCoin 使用指南](/articles/onchain/YGkvEHeX){card}
+[Gate Card](/articles/gate-card-application-and-payments){card}
+[BenPay Delta Card](/articles/benpay-delta-card-guide){card}
+[StableStock 怎么入金买港股](/articles/stablestock-hong-kong-stock-investing){card}
+[StockCoin 使用指南](/articles/stockcoin-hong-kong-ipo-guide){card}
 
 不同券商的新增开户资格、应用分发和存量账户服务是不同问题，不能把某个开户限制写成所有券商已经停止交易。这里单独介绍 BiyaPay 的操作，不以其他平台“都不能用”作为选择理由。
 
-在同一个 App 中看到多个功能，也不意味着它们受同一种规则保护。本文会依次看：
-
-即一个 App 中即可满足：
+具体操作按三个场景展开：
 
 1. 交易加密资产、港美股、期货等产品。
 2. 轻松开通虚拟 U 卡，用于订阅多种 AI 产品。
-3. 对接 Web2 银行卡，以低成本、相对安全的方式把 Web3 中的资金转移到 Web2 中。
+3. 了解数字资产兑换后，向本人银行账户汇款的字段和费用。
 
-等在过去我们需要多个产品才能够满足的功能，在当下只用这一个产品即可以搞定
+这些功能集中在一个应用里，但仍需分别核对服务资格、资金状态和费用。
 
 ![BiyaPay 一站式开户、交易、虚拟 U 卡与资金流转能力](./10.webp)
 

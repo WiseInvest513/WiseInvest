@@ -1,5 +1,7 @@
 ---
 id: crypto-cost-and-profit
+seoTitle: 加密货币盈亏怎么算？现货成本价、手续费与部分卖出
+slug: crypto-trading-costs-and-profit-calculation
 title: 买币到底赚了多少？成交均价、手续费与实际盈亏怎么算
 categoryId: crypto
 articleType: concept
@@ -97,7 +99,7 @@ BTC 价格没有变化，但往返已经花掉 0.12 USDT。要使这笔交易在
 
 实际使用时先确认报价有没有已经包含费用。如果“净到账”已经扣了某项手续费，就不要再扣一次。只卖出一部分时，也不能拿部分回款直接减去全部初始投入；剩余资产需要继续列在账上。
 
-[卖币与法币出金怎么衔接](/articles/crypto/S0Ao7yaY?series=crypto-basics){card}
+[卖币与法币出金怎么衔接](/articles/how-to-sell-crypto-and-cash-out?series=crypto-basics){card}
 
 ## 六、留一张能复算的记录表
 

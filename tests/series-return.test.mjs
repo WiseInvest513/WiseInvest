@@ -16,6 +16,8 @@ function loadModule(relativePath) {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
   }).outputText;
   const requireMock = name => {
+    if (name.endsWith('article-url-registry.json')) return { __esModule: true, default: JSON.parse(fs.readFileSync(new URL('../lib/article-url-registry.json', import.meta.url), 'utf8')) };
+
     const resolved = path.resolve(path.dirname(filename), name) + '.ts';
     if (fs.existsSync(resolved)) return loadModule(path.relative(root, resolved));
     throw new Error(`Unexpected dependency: ${name}`);

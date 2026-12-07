@@ -1,4 +1,5 @@
-import { getAllArticles, getArticleRoute } from "@/lib/articles";
+import { getAllArticles } from "@/lib/articles";
+import { getArticleStorageKey } from "./article-routes";
 import { categories } from "@/lib/articles-data";
 import { roadmaps } from "@/lib/roadmaps-data";
 import { getContentAccessRule, type ContentAccessLevel, type ContentItemType } from "@/lib/content-access";
@@ -43,7 +44,7 @@ export function getContentCatalogItems(): ContentCatalogItem[] {
   const articles = getAllArticles().map((article) =>
     withFallback({
       contentType: "ARTICLE",
-      contentKey: getArticleRoute(article),
+      contentKey: getArticleStorageKey(article),
       title: article.title,
       description: article.summary,
       group: categories.find((category) => category.id === article.categoryId)?.name ?? article.categoryId,

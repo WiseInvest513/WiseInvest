@@ -1,5 +1,6 @@
 ---
 id: starryblu-passport-kyc
+slug: starryblu-passport-and-kyc-requirements
 title: StarryBlu 开卡需要护照吗？身份证能不能做 KYC
 categoryId: vcard
 articleType: concept
@@ -19,8 +20,8 @@ readTime: 8
 
 最终步骤、可选文件列表与审核结果，一律以 **StarryBlu App／官网认证页当日提示**为准。本篇只整理材料清单与常见卡点，不重复整套截图教程。
 
-[StarryBlu 怎么开户充值？转账、开卡与消费要注意什么](/articles/vcard/uQfN0J0j?series=starryblu-guide){card}
-[StarryBlu 算不算 U 卡？和 Gate、MPCard 有什么不同](/articles/vcard/G2qMg3lr?series=starryblu-guide){card}
+[StarryBlu 怎么开户充值？转账、开卡与消费要注意什么](/articles/starryblu-account-and-card-guide?series=starryblu-guide){card}
+[StarryBlu 算不算 U 卡？和 Gate、MPCard 有什么不同](/articles/starryblu-vs-crypto-payment-cards?series=starryblu-guide){card}
 
 核对口径日期：**2026-11-08（Asia/Shanghai）**。公开说明亦强调 KYC 服务于合规与反洗钱；平台运营主体为持新加坡 MPI 牌照的支付机构路径，详见 [为何需要 KYC（官方博客）](https://blog.starryblu.com/why-does-starryblu-require-kyc-frequently-asked-questions-about-identity-verification/) 与 [资金安全说明](https://www.starryblu.com/en/security)。
 
@@ -60,11 +61,11 @@ readTime: 8
 
 认证通过后的充值、转出、开卡，回到完整教程按步骤核对：
 
-[StarryBlu 怎么开户充值？转账、开卡与消费要注意什么](/articles/vcard/uQfN0J0j?series=starryblu-guide){card}
+[StarryBlu 怎么开户充值？转账、开卡与消费要注意什么](/articles/starryblu-account-and-card-guide?series=starryblu-guide){card}
 
 若还在 StarryBlu 与 Wise 之间犹豫，先看用途对比：
 
-[StarryBlu 和 Wise 怎么选？多币种账户与卡片用途对比](/articles/vcard/qQ8fTcmD?series=starryblu-guide){card}
+[StarryBlu 和 Wise 怎么选？多币种账户与卡片用途对比](/articles/starryblu-vs-wise?series=starryblu-guide){card}
 
 福利与产品入口：[／perk／bank](/perk/bank)。
 

@@ -7,9 +7,11 @@
     "web": "public/images/articles/covers/us-earnings-reading.webp",
     "originalWidth": 1672,
     "originalHeight": 941,
-    "bytes": 14328,
+    "bytes": 16914,
     "engine": "built-in image_gen",
-    "signature": "Original public/images/brand/wise-invest-signature.png composited intact at 16% width; rounded corners at 20% of signature height"
+    "signature": "Original public/images/brand/wise-invest-signature.png composited intact at 16% width; rounded corners at 20% of signature height",
+    "coverStyleReference": "public/images/articles/series/us-stock-zero-to-one-v2.webp",
+    "coverSubject": "A beautiful thick OPEN ivory annual-report folio standing upright on the right in three-quarter view, with a midnight blue cloth hardback spine, deckle edged white pages, and three vertical brass page-divider tabs. A few tasteful dark printed rules on the page suggest accounts without legible lettering. Physical report is the unmistakable hero."
   },
   {
     "id": "earnings-expectations-guide",
@@ -19,9 +21,11 @@
     "web": "public/images/articles/covers/earnings-expectations-guide.webp",
     "originalWidth": 1672,
     "originalHeight": 941,
-    "bytes": 15054,
+    "bytes": 14820,
     "engine": "built-in image_gen",
-    "signature": "Original public/images/brand/wise-invest-signature.png composited intact at 16% width; rounded corners at 20% of signature height"
+    "signature": "Original public/images/brand/wise-invest-signature.png composited intact at 16% width; rounded corners at 20% of signature height",
+    "coverStyleReference": "public/images/articles/series/us-stock-zero-to-one-v2.webp",
+    "coverSubject": "An elegant miniature high-jump bar with two brass uprights, a midnight-blue horizontal benchmark bar and one thicker blue physical column just overtopping the bar. A tangible analogy for actual results surpassing a benchmark. Simple powerful side profile. No arrows, digits, statistical scale, tick marks, text or extra objects."
   },
   {
     "id": "nasdaq-fund-company-earnings",
@@ -31,9 +35,11 @@
     "web": "public/images/articles/covers/nasdaq-fund-company-earnings.webp",
     "originalWidth": 1672,
     "originalHeight": 941,
-    "bytes": 16012,
+    "bytes": 22716,
     "engine": "built-in image_gen",
-    "signature": "Original public/images/brand/wise-invest-signature.png composited intact at 16% width; rounded corners at 20% of signature height"
+    "signature": "Original public/images/brand/wise-invest-signature.png composited intact at 16% width; rounded corners at 20% of signature height",
+    "coverStyleReference": "public/images/articles/series/us-stock-zero-to-one-v2.webp",
+    "coverSubject": "A round open cutaway index-fund weighting model like a large physical thick navy, cobalt and champagne pie wheel leaning upright; two differently sized wedges fractionally pulled outward, revealing solid individual market constituents inside the whole; brushed aluminum base. No stock symbols, chart labels, arrows or text."
   },
   {
     "id": "quarterly-company-checklist",
@@ -43,9 +49,11 @@
     "web": "public/images/articles/covers/quarterly-company-checklist.webp",
     "originalWidth": 1672,
     "originalHeight": 941,
-    "bytes": 13710,
+    "bytes": 16994,
     "engine": "built-in image_gen",
-    "signature": "Original public/images/brand/wise-invest-signature.png composited intact at 16% width; rounded corners at 20% of signature height"
+    "signature": "Original public/images/brand/wise-invest-signature.png composited intact at 16% width; rounded corners at 20% of signature height",
+    "coverStyleReference": "public/images/articles/series/us-stock-zero-to-one-v2.webp",
+    "coverSubject": "A bold navy blue tabletop flip calendar in three quarter view, ivory leaf with ONE large engraved gold check mark, brass twin binding rings, a single curled page. Diary of quarterly review, immediately identifiable calendar silhouette. No writing, numbers or dates. Upright next to a slender brass pen on the table."
   },
   {
     "id": "micron-business-earnings",
@@ -55,9 +63,11 @@
     "web": "public/images/articles/covers/micron-business-earnings.webp",
     "originalWidth": 1672,
     "originalHeight": 941,
-    "bytes": 13844,
+    "bytes": 23468,
     "engine": "built-in image_gen",
-    "signature": "Original public/images/brand/wise-invest-signature.png composited intact at 16% width; rounded corners at 20% of signature height"
+    "signature": "Original public/images/brand/wise-invest-signature.png composited intact at 16% width; rounded corners at 20% of signature height",
+    "coverStyleReference": "public/images/articles/series/us-stock-zero-to-one-v2.webp",
+    "coverSubject": "A macro sectional HBM memory package, a small sculpture of seven neatly bonded dark indigo silicon layers, one upper wafer hovering slightly above them exposing the copper interconnects. The dramatic staggered layered silhouette is legible; a subtle violet iridescence on the wafer's face. Not a motherboard or server."
   },
   {
     "id": "broadcom-business-earnings",
@@ -67,9 +77,11 @@
     "web": "public/images/articles/covers/broadcom-business-earnings.webp",
     "originalWidth": 1672,
     "originalHeight": 941,
-    "bytes": 15224,
+    "bytes": 18730,
     "engine": "built-in image_gen",
-    "signature": "Original public/images/brand/wise-invest-signature.png composited intact at 16% width; rounded corners at 20% of signature height"
+    "signature": "Original public/images/brand/wise-invest-signature.png composited intact at 16% width; rounded corners at 20% of signature height",
+    "coverStyleReference": "public/images/articles/series/us-stock-zero-to-one-v2.webp",
+    "coverSubject": "A machined charcoal network switch front panel in three-quarter view at lower right, one bright red thick fiber-optic cable plugged into its distinct sockets; the physical red cable makes a single clean architectural arch high behind the panel. One device, bold red accent. No antennas, racks, monitors or text."
   },
   {
     "id": "nvidia-business-earnings",
@@ -79,9 +91,11 @@
     "web": "public/images/articles/covers/nvidia-business-earnings.webp",
     "originalWidth": 1672,
     "originalHeight": 941,
-    "bytes": 13602,
+    "bytes": 18824,
     "engine": "built-in image_gen",
-    "signature": "Original public/images/brand/wise-invest-signature.png composited intact at 16% width; rounded corners at 20% of signature height"
+    "signature": "Original public/images/brand/wise-invest-signature.png composited intact at 16% width; rounded corners at 20% of signature height",
+    "coverStyleReference": "public/images/articles/series/us-stock-zero-to-one-v2.webp",
+    "coverSubject": "A striking upright data-center GPU accelerator module, three-quarter front, framed by a huge black anodized heatsink with bold horizontal fins; a small emerald-green exposed circuit-board edge and one precise brass PCIe edge, on a brushed silver support. No generic server cabinet. Rich blacks and a deep leaf green, hero silhouette unmistakable."
   },
   {
     "id": "microsoft-ai-earnings",
@@ -91,9 +105,11 @@
     "web": "public/images/articles/covers/microsoft-ai-earnings.webp",
     "originalWidth": 1672,
     "originalHeight": 941,
-    "bytes": 14952,
+    "bytes": 18880,
     "engine": "built-in image_gen",
-    "signature": "Original public/images/brand/wise-invest-signature.png composited intact at 16% width; rounded corners at 20% of signature height"
+    "signature": "Original public/images/brand/wise-invest-signature.png composited intact at 16% width; rounded corners at 20% of signature height",
+    "coverStyleReference": "public/images/articles/series/us-stock-zero-to-one-v2.webp",
+    "coverSubject": "A monumental three-dimensional azure-blue transparent CLOUD sculpture, faceted like optical glass, with a single small navy four-pane application tile sitting directly in front of it. Blue refraction casts a blue patch only onto the right-side table. Cloud computing and subscription software, no cabinets or generic computer stacks."
   },
   {
     "id": "statements-relationship",
@@ -487,5 +503,458 @@
     "web": "public/images/articles/earnings-reading/nvidia-system-map.webp",
     "bytes": 71404,
     "signature": "Intact original signature, top-right 16% width; rounded copy only; original unchanged"
+  },
+  {
+    "id": "memory-hbm-dram-nand",
+    "kind": "cover",
+    "original": "assets/source-images/article-covers/memory-hbm-dram-nand-generated.png",
+    "branded": "assets/source-images/article-covers/memory-hbm-dram-nand.png",
+    "web": "public/images/articles/covers/memory-hbm-dram-nand.webp",
+    "engine": "built-in image_gen",
+    "caption": [
+      "AI 存储",
+      "三种名字",
+      "HBM · DRAM · NAND"
+    ],
+    "bytes": 23012
+  },
+  {
+    "id": "gpu-asic-industry",
+    "kind": "cover",
+    "original": "assets/source-images/article-covers/gpu-asic-industry-generated.png",
+    "branded": "assets/source-images/article-covers/gpu-asic-industry.png",
+    "web": "public/images/articles/covers/gpu-asic-industry.webp",
+    "engine": "built-in image_gen",
+    "caption": [
+      "GPU 与 ASIC",
+      "怎么选？",
+      "计算架构 · 任务成本"
+    ],
+    "bytes": 22548
+  },
+  {
+    "id": "cloud-capex-supplier-revenue",
+    "kind": "cover",
+    "original": "assets/source-images/article-covers/cloud-capex-supplier-revenue-generated.png",
+    "branded": "assets/source-images/article-covers/cloud-capex-supplier-revenue.png",
+    "web": "public/images/articles/covers/cloud-capex-supplier-revenue.webp",
+    "engine": "built-in image_gen",
+    "caption": [
+      "云厂商花钱",
+      "谁先收款？",
+      "预算 · 交付 · 确认收入"
+    ],
+    "bytes": 23796
+  },
+  {
+    "id": "apple-business-earnings",
+    "kind": "cover",
+    "original": "assets/source-images/article-covers/apple-business-earnings-generated.png",
+    "branded": "assets/source-images/article-covers/apple-business-earnings.png",
+    "web": "public/images/articles/covers/apple-business-earnings.webp",
+    "engine": "built-in image_gen",
+    "caption": [
+      "苹果财报",
+      "拆开每股收益",
+      "硬件 · 服务 · 回购"
+    ],
+    "bytes": 17154
+  },
+  {
+    "id": "amazon-business-earnings",
+    "kind": "cover",
+    "original": "assets/source-images/article-covers/amazon-business-earnings-generated.png",
+    "branded": "assets/source-images/article-covers/amazon-business-earnings.png",
+    "web": "public/images/articles/covers/amazon-business-earnings.webp",
+    "engine": "built-in image_gen",
+    "caption": [
+      "亚马逊",
+      "三门生意",
+      "商城 · 广告 · AWS"
+    ],
+    "bytes": 17442
+  },
+  {
+    "id": "alphabet-business-earnings",
+    "kind": "cover",
+    "original": "assets/source-images/article-covers/alphabet-business-earnings-generated.png",
+    "branded": "assets/source-images/article-covers/alphabet-business-earnings.png",
+    "web": "public/images/articles/covers/alphabet-business-earnings.webp",
+    "engine": "built-in image_gen",
+    "caption": [
+      "谷歌财报",
+      "搜索与云",
+      "流量成本 · 云利润"
+    ],
+    "bytes": 19460
+  },
+  {
+    "id": "meta-business-earnings",
+    "kind": "cover",
+    "original": "assets/source-images/article-covers/meta-business-earnings-generated.png",
+    "branded": "assets/source-images/article-covers/meta-business-earnings.png",
+    "web": "public/images/articles/covers/meta-business-earnings.webp",
+    "engine": "built-in image_gen",
+    "caption": [
+      "Meta 广告",
+      "量价怎么算",
+      "展示 · 均价 · 资本开支"
+    ],
+    "bytes": 21290
+  },
+  {
+    "id": "tesla-business-earnings",
+    "kind": "cover",
+    "original": "assets/source-images/article-covers/tesla-business-earnings-generated.png",
+    "branded": "assets/source-images/article-covers/tesla-business-earnings.png",
+    "web": "public/images/articles/covers/tesla-business-earnings.webp",
+    "engine": "built-in image_gen",
+    "caption": [
+      "特斯拉",
+      "汽车与储能",
+      "交付 · 积分 · 储能毛利"
+    ],
+    "bytes": 22870
+  },
+  {
+    "id": "adobe-business-earnings",
+    "kind": "cover",
+    "original": "assets/source-images/article-covers/adobe-business-earnings-generated.png",
+    "branded": "assets/source-images/article-covers/adobe-business-earnings.png",
+    "web": "public/images/articles/covers/adobe-business-earnings.webp",
+    "engine": "built-in image_gen",
+    "caption": [
+      "Adobe 订阅",
+      "谁为 AI 付费",
+      "席位 · 续约 · ARR"
+    ],
+    "bytes": 18072
+  },
+  {
+    "id": "costco-business-earnings",
+    "kind": "cover",
+    "original": "assets/source-images/article-covers/costco-business-earnings-generated.png",
+    "branded": "assets/source-images/article-covers/costco-business-earnings.png",
+    "web": "public/images/articles/covers/costco-business-earnings.webp",
+    "engine": "built-in image_gen",
+    "caption": [
+      "Costco",
+      "会员与同店",
+      "客流 · 客单 · 会费"
+    ],
+    "bytes": 23590
+  },
+  {
+    "id": "memory-revenue-mix",
+    "kind": "body",
+    "branded": "assets/source-images/earnings-reading/memory-revenue-mix.png",
+    "web": "public/images/articles/earnings-reading/memory-revenue-mix.webp",
+    "bytes": 20912,
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/followup-figures.json",
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/723125/000072312525000028/mu-20250828.htm"
+    ],
+    "classification": "source-based teaching figure"
+  },
+  {
+    "id": "accelerator-breakeven",
+    "kind": "body",
+    "branded": "assets/source-images/earnings-reading/accelerator-breakeven.png",
+    "web": "public/images/articles/earnings-reading/accelerator-breakeven.webp",
+    "bytes": 30048,
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/followup-figures.json",
+    "sources": [],
+    "classification": "hypothetical example"
+  },
+  {
+    "id": "cloud-equipment-timeline",
+    "kind": "body",
+    "branded": "assets/source-images/earnings-reading/cloud-equipment-timeline.png",
+    "web": "public/images/articles/earnings-reading/cloud-equipment-timeline.webp",
+    "bytes": 26620,
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/followup-figures.json",
+    "sources": [],
+    "classification": "hypothetical example"
+  },
+  {
+    "id": "cloud-budget-share",
+    "kind": "body",
+    "branded": "assets/source-images/earnings-reading/cloud-budget-share.png",
+    "web": "public/images/articles/earnings-reading/cloud-budget-share.webp",
+    "bytes": 23400,
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/followup-figures.json",
+    "sources": [],
+    "classification": "hypothetical example"
+  },
+  {
+    "id": "apple-margin-mix",
+    "kind": "body",
+    "branded": "assets/source-images/earnings-reading/apple-margin-mix.png",
+    "web": "public/images/articles/earnings-reading/apple-margin-mix.webp",
+    "bytes": 22528,
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/followup-figures.json",
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm"
+    ],
+    "classification": "source-based teaching figure"
+  },
+  {
+    "id": "apple-eps-bridge",
+    "kind": "body",
+    "branded": "assets/source-images/earnings-reading/apple-eps-bridge.png",
+    "web": "public/images/articles/earnings-reading/apple-eps-bridge.webp",
+    "bytes": 23892,
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/followup-figures.json",
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm"
+    ],
+    "classification": "source-based teaching figure"
+  },
+  {
+    "id": "apple-income-tax",
+    "kind": "body",
+    "branded": "assets/source-images/earnings-reading/apple-income-tax.png",
+    "web": "public/images/articles/earnings-reading/apple-income-tax.webp",
+    "bytes": 23890,
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/followup-figures.json",
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm"
+    ],
+    "classification": "source-based teaching figure"
+  },
+  {
+    "id": "amazon-aws-share",
+    "kind": "body",
+    "branded": "assets/source-images/earnings-reading/amazon-aws-share.png",
+    "web": "public/images/articles/earnings-reading/amazon-aws-share.webp",
+    "bytes": 23560,
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/followup-figures.json",
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm"
+    ],
+    "classification": "source-based teaching figure"
+  },
+  {
+    "id": "amazon-cash-after-investment",
+    "kind": "body",
+    "branded": "assets/source-images/earnings-reading/amazon-cash-after-investment.png",
+    "web": "public/images/articles/earnings-reading/amazon-cash-after-investment.webp",
+    "bytes": 29570,
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/followup-figures.json",
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm"
+    ],
+    "classification": "source-based teaching figure"
+  },
+  {
+    "id": "amazon-sales-categories",
+    "kind": "body",
+    "branded": "assets/source-images/earnings-reading/amazon-sales-categories.png",
+    "web": "public/images/articles/earnings-reading/amazon-sales-categories.webp",
+    "bytes": 25268,
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/followup-figures.json",
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm"
+    ],
+    "classification": "source-based teaching figure"
+  },
+  {
+    "id": "alphabet-cloud-margins",
+    "kind": "body",
+    "branded": "assets/source-images/earnings-reading/alphabet-cloud-margins.png",
+    "web": "public/images/articles/earnings-reading/alphabet-cloud-margins.webp",
+    "bytes": 20564,
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/followup-figures.json",
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
+    ],
+    "classification": "source-based teaching figure"
+  },
+  {
+    "id": "alphabet-capex-depreciation",
+    "kind": "body",
+    "branded": "assets/source-images/earnings-reading/alphabet-capex-depreciation.png",
+    "web": "public/images/articles/earnings-reading/alphabet-capex-depreciation.webp",
+    "bytes": 21878,
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/followup-figures.json",
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
+    ],
+    "classification": "source-based teaching figure"
+  },
+  {
+    "id": "alphabet-traffic-mix",
+    "kind": "body",
+    "branded": "assets/source-images/earnings-reading/alphabet-traffic-mix.png",
+    "web": "public/images/articles/earnings-reading/alphabet-traffic-mix.webp",
+    "bytes": 25262,
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/followup-figures.json",
+    "sources": [],
+    "classification": "hypothetical example"
+  },
+  {
+    "id": "meta-ad-price-volume",
+    "kind": "body",
+    "branded": "assets/source-images/earnings-reading/meta-ad-price-volume.png",
+    "web": "public/images/articles/earnings-reading/meta-ad-price-volume.webp",
+    "bytes": 25732,
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/followup-figures.json",
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm"
+    ],
+    "classification": "source-based teaching figure"
+  },
+  {
+    "id": "meta-cash-reinvestment",
+    "kind": "body",
+    "branded": "assets/source-images/earnings-reading/meta-cash-reinvestment.png",
+    "web": "public/images/articles/earnings-reading/meta-cash-reinvestment.webp",
+    "bytes": 27712,
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/followup-figures.json",
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm"
+    ],
+    "classification": "source-based teaching figure"
+  },
+  {
+    "id": "meta-divisions",
+    "kind": "body",
+    "branded": "assets/source-images/earnings-reading/meta-divisions.png",
+    "web": "public/images/articles/earnings-reading/meta-divisions.webp",
+    "bytes": 26432,
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/followup-figures.json",
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm"
+    ],
+    "classification": "source-based teaching figure"
+  },
+  {
+    "id": "tesla-auto-components",
+    "kind": "body",
+    "branded": "assets/source-images/earnings-reading/tesla-auto-components.png",
+    "web": "public/images/articles/earnings-reading/tesla-auto-components.webp",
+    "bytes": 20096,
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/followup-figures.json",
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm"
+    ],
+    "classification": "source-based teaching figure"
+  },
+  {
+    "id": "tesla-energy-margin",
+    "kind": "body",
+    "branded": "assets/source-images/earnings-reading/tesla-energy-margin.png",
+    "web": "public/images/articles/earnings-reading/tesla-energy-margin.webp",
+    "bytes": 21512,
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/followup-figures.json",
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm"
+    ],
+    "classification": "source-based teaching figure"
+  },
+  {
+    "id": "tesla-offset",
+    "kind": "body",
+    "branded": "assets/source-images/earnings-reading/tesla-offset.png",
+    "web": "public/images/articles/earnings-reading/tesla-offset.webp",
+    "bytes": 24568,
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/followup-figures.json",
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm"
+    ],
+    "classification": "source-based teaching figure"
+  },
+  {
+    "id": "adobe-contract-clock",
+    "kind": "body",
+    "branded": "assets/source-images/earnings-reading/adobe-contract-clock.png",
+    "web": "public/images/articles/earnings-reading/adobe-contract-clock.webp",
+    "bytes": 23226,
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/followup-figures.json",
+    "sources": [],
+    "classification": "hypothetical example"
+  },
+  {
+    "id": "adobe-arr-components",
+    "kind": "body",
+    "branded": "assets/source-images/earnings-reading/adobe-arr-components.png",
+    "web": "public/images/articles/earnings-reading/adobe-arr-components.webp",
+    "bytes": 28688,
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/followup-figures.json",
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/796343/000079634325000004/adbe-20241129.htm"
+    ],
+    "classification": "source-based teaching figure"
+  },
+  {
+    "id": "adobe-seat-example",
+    "kind": "body",
+    "branded": "assets/source-images/earnings-reading/adobe-seat-example.png",
+    "web": "public/images/articles/earnings-reading/adobe-seat-example.webp",
+    "bytes": 23826,
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/followup-figures.json",
+    "sources": [],
+    "classification": "hypothetical example"
+  },
+  {
+    "id": "costco-sales-growth",
+    "kind": "body",
+    "branded": "assets/source-images/earnings-reading/costco-sales-growth.png",
+    "web": "public/images/articles/earnings-reading/costco-sales-growth.webp",
+    "bytes": 23512,
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/followup-figures.json",
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/909832/000090983225000101/cost-20250831.htm"
+    ],
+    "classification": "source-based teaching figure"
+  },
+  {
+    "id": "costco-renewals",
+    "kind": "body",
+    "branded": "assets/source-images/earnings-reading/costco-renewals.png",
+    "web": "public/images/articles/earnings-reading/costco-renewals.webp",
+    "bytes": 23284,
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/followup-figures.json",
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/909832/000090983225000101/cost-20250831.htm"
+    ],
+    "classification": "source-based teaching figure"
+  },
+  {
+    "id": "costco-members",
+    "kind": "body",
+    "branded": "assets/source-images/earnings-reading/costco-members.png",
+    "web": "public/images/articles/earnings-reading/costco-members.webp",
+    "bytes": 22236,
+    "engine": "Matplotlib",
+    "sourceData": "assets/source-images/earnings-reading/data/followup-figures.json",
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/909832/000090983225000101/cost-20250831.htm"
+    ],
+    "classification": "source-based teaching figure"
   }
 ]

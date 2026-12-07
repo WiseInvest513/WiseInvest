@@ -1,6 +1,8 @@
 ---
 id: crypto-transfer-basics
+slug: how-to-transfer-crypto
 title: 第一次转币：网络、地址怎么选，怎样确认真正到账？
+seoTitle: USDT 怎么转账？提币网络、地址、Memo 与到账核对
 categoryId: crypto
 articleType: tutorial
 authoringVersion: 1
@@ -19,7 +21,7 @@ readTime: 13
 
 **第一次转币怎么选网络、怎么确认到账？** 这些问题值得在按下确认之前弄清楚。转账这件事，速度可以慢一点，资料一定要对上。我们从两个页面开始：**一边是接收端的充值页面，另一边是发送端的提币页面。** 若手里只有法币，可以先读购买入口，按本人资格确认可用渠道；本篇学习转账，不要求先完成充值：
 
-[按资金起点选择购买入口](/articles/crypto/gHntO7zV?series=crypto-basics){card}
+[按资金起点选择购买入口](/articles/how-to-choose-a-crypto-exchange?series=crypto-basics){card}
 
 ## 一、先分清，你是在划转还是在提币
 
@@ -70,8 +72,8 @@ App 里好几个功能都像是在“转钱”，实际发生的事却不同。
 
 平台内部发送、代付 Gas 或其他特殊功能可能有不同安排。照着自己实际使用的功能核对，别把一种模式的收费方法套到所有钱包。跨所转入与现货／合约差别：
 
-[Bitget 链上入金](/articles/crypto/k3RVVcw4){card}
-[买币和开合约有什么区别](/articles/crypto/gQbW1WDG?series=crypto-basics){card}
+[Bitget 链上入金](/articles/bitget-registration-and-funding){card}
+[买币和开合约有什么区别](/articles/crypto-spot-vs-futures-trading?series=crypto-basics){card}
 
 ## 四、手续费怎么扣，小额测试该转多少
 
@@ -130,10 +132,10 @@ App 里好几个功能都像是在“转钱”，实际发生的事却不同。
 
 到这里，你已经知道要比对哪三段记录。下一课实际读一张交易详情，分清交互合约、代币接收方、Value 与网络费。若准备接收到自己的钱包，再继续完成创建、备份和恢复的准备，随后学习授权与签名。
 
-[下一课：用区块浏览器核对交易](/articles/crypto/mEdwAAcA?series=crypto-basics){card}
+[下一课：用区块浏览器核对交易](/articles/crypto-transaction-confirmed-but-not-received?series=crypto-basics){card}
 
-[第一次使用自管钱包](/articles/crypto/EglOot9G?series=crypto-basics){card}
-[钱包授权与常见骗局](/articles/crypto/gayJJIqO?series=crypto-basics){card}
+[第一次使用自管钱包](/articles/metamask-wallet-setup-and-recovery?series=crypto-basics){card}
+[钱包授权与常见骗局](/articles/crypto-wallet-approvals-and-signatures?series=crypto-basics){card}
 
 [返回加密货币从 0 到 1 系列](/articles/series/crypto-basics){card}
-[Bitget 跨平台转入与使用教程](/articles/crypto/k3RVVcw4){card}
+[Bitget 跨平台转入与使用教程](/articles/bitget-registration-and-funding){card}

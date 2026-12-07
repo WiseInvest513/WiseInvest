@@ -1,5 +1,7 @@
 ---
 id: us-stock-platform-comparison
+seoTitle: 大陆用户买美股怎么选平台？基金、券商与稳定币路径
+slug: us-stock-investing-platforms-for-chinese-investors
 guideAudience: 想配置美股，但还没决定用人民币基金还是证券账户的人 | 已有港币、美元或稳定币，想按实际条件筛选投资路径的人
 guideOutcomes: 分清基金份额、证券账户与链上产品的权益和资金入口 | 用资金币种、投入频率和账户条件选出第一条值得研究的路
 guidePrepare: 不用先注册任何平台；先想清要买指数基金、ETF 还是个股，记录可用币种、每次投入金额，以及能长期维护的账户和资金条件。
@@ -81,13 +83,13 @@ summary: 2026 年还想配置美股，先别问「哪家最好」。按资金币
 
 若你现在要找站内仍在写、需要按自身资格核对的路径，可以先看盈透、复星、致富、盈立新加坡和 BIT，以及这四家港新券商的对比。它们各自的开户主体、证件要求和资金路径不同，不是同一条「替代通道」，更不是保证你一定能开。
 
-[盈透证券开户](/articles/broker/2Uh6hvvZ){card}
-[复星证券怎么开户？材料、权限选择与申请步骤](/articles/broker/sQSbLRe8){card}
-[致富证券怎么开户？申请步骤与入金核对](/articles/broker/GaobLP0X){card}
-[盈立新加坡怎么用身份证开户？别下成香港 App](/articles/broker/oWZtTL7V){card}
-[复星、致富、盈立、腾达怎么选？背景、费用与入出金完整对比](/articles/broker/sc92EhAt){card}
-[BIT 值不值得用？链上美股、港资券商、美资券商全面对比](/articles/broker/AEXjQDo5){card}
-[BIT 产品介绍、开户与入金指南](/articles/broker/YgNQGO57){card}
+[盈透证券开户](/articles/interactive-brokers-account-opening){card}
+[复星证券怎么开户？材料、权限选择与申请步骤](/articles/fosun-securities-account-opening){card}
+[致富证券怎么开户？申请步骤与入金核对](/articles/chief-securities-account-opening){card}
+[盈立新加坡怎么用身份证开户？别下成香港 App](/articles/usmart-singapore-account-opening){card}
+[复星、致富、盈立、腾达怎么选？背景、费用与入出金完整对比](/articles/hong-kong-singapore-broker-fees-comparison){card}
+[BIT 值不值得用？链上美股、港资券商、美资券商全面对比](/articles/bit-stock-trading-review-and-comparison){card}
+[BIT 产品介绍、开户与入金指南](/articles/bit-stock-account-opening-and-funding){card}
 
 ## 五、港资与美资券商：直接交易美股的标准账户路线
 
@@ -114,9 +116,9 @@ summary: 2026 年还想配置美股，先别问「哪家最好」。按资金币
 
 站内后续可继续阅读盈透、嘉信和第一证券的开户教程，入口放在下方。它们是不同账户方案，不是让你把三个都开一遍。
 
-[盈透证券开户](/articles/broker/2Uh6hvvZ){card}
-[嘉信证券开户](/articles/broker/MWyWMwwN){card}
-[第一证券开户](/articles/broker/eKIyMXl8){card}
+[盈透证券开户](/articles/interactive-brokers-account-opening){card}
+[嘉信证券开户](/articles/charles-schwab-account-opening){card}
+[第一证券开户](/articles/firstrade-account-opening){card}
 
 ## 六、数字证券账户：适合资金在银行与 Crypto 之间切换的人
 
@@ -134,7 +136,7 @@ summary: 2026 年还想配置美股，先别问「哪家最好」。按资金币
 
 如果你的资金主要在 Crypto 体系里，又确实需要配置美股和 ETF，可以继续读下面的 BIT 产品介绍、开户与入金指南。如果已经有好用的传统券商和银行通道，则没有必要为了“多一个入口”重建整套账户体系。
 
-[BIT 产品介绍、开户与入金指南](/articles/broker/YgNQGO57){card}
+[BIT 产品介绍、开户与入金指南](/articles/bit-stock-account-opening-and-funding){card}
 
 ## 七、链上美股与代币化产品：先看权利，后看交易是否方便
 
@@ -150,7 +152,7 @@ summary: 2026 年还想配置美股，先别问「哪家最好」。按资金币
 
 如果这五件事说不清，就不要因为“24 小时可交易”或“直接用 U 买”而默认它等同于传统证券账户。链上路径应该从产品结构出发，而不是从营销词出发。代币化美股和券商真股票差在哪、币安 bStocks 与 OKX 统一代币化股票怎么理解，以及它们和 OKXICE 不是同一条路，见下面这篇专文：
 
-[代币化美股是什么？和券商买到的真股票有何区别](/articles/onchain/sWgrEF8f){card}
+[代币化美股是什么？和券商买到的真股票有何区别](/articles/tokenized-stocks-vs-real-shares){card}
 
 ## 八、用一张决策表选出你的第一条路
 

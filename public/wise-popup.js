@@ -2,37 +2,10 @@
 (() => {
   "use strict";
   if (window.WiseCommunityPopup) return;
-  const script = document.getElementById("wise-global-popup-script") || document.currentScript;
-  const site = script?.dataset.site || "main";
   const blockedRoute = () => /^\/(admin|account|auth|login|register|oauth|checkout|api|studio)(\/|$)/.test(location.pathname) || /^\/shop\//.test(location.pathname);
   const POPUP_SHOWN_AT_KEY = "wise-popup-last-shown-at-v1";
-  const POPUP_INTERVAL_MS = 3 * 60 * 60 * 1000;
 
-  // Shared by automatic recommendations and the manual community entry on this site.
-  function getPopupShownAt() {
-    let latest = window.__wisePopupShownAt || 0;
-    for (const storageName of ["localStorage", "sessionStorage"]) {
-      try {
-        const storage = window[storageName];
-        const values = [
-          Number(storage.getItem(POPUP_SHOWN_AT_KEY)),
-          Number(storage.getItem("wise-ipo-stockcoin-promo-dismissed-at")),
-        ];
-        try {
-          values.push(Number(JSON.parse(storage.getItem("wise_invest_recommendation_log") || "null")?.lastShownTime));
-        } catch { /* Ignore an invalid legacy record. */ }
-        for (const value of values) {
-          if (Number.isFinite(value) && value > 0 && value <= Date.now()) latest = Math.max(latest, value);
-        }
-      } catch { /* Storage may be unavailable in a restricted browser. */ }
-    }
-    return latest;
-  }
-
-  function shouldShowAutomaticPopup() {
-    return Date.now() - getPopupShownAt() >= POPUP_INTERVAL_MS;
-  }
-
+  // Keep manual openings compatible with the shared reading-reminder cooldown.
   function recordPopupShown() {
     const now = Date.now();
     window.__wisePopupShownAt = now;
@@ -99,15 +72,9 @@
     dialog.querySelector("h2").focus({ preventScroll: true });
     return true;
   }
-  function openAutomatic() {
-    if (!shouldShowAutomaticPopup() || blockedRoute() || document.visibilityState === "hidden") return false;
-    // Reading registration takes precedence over automatic community invitations.
-    if (site === "main" && /^\/vip\/apply\/?$/.test(location.pathname)) return false;
-    if (site === "main" && /^\/articles\/[^/]+\/[a-zA-Z0-9]{8}\/?$/.test(location.pathname)) return false;
-    if (site === "etf") { try { if (!localStorage.getItem("etf-disclaimer")) return false; } catch { return false; } }
-    if (document.querySelector('dialog[open], [role="dialog"][aria-modal="true"], [role="dialog"][data-state="open"]')) return false;
-    return open();
-  }
+  // Automatic community promotions are disabled across Wise sites (2026-12-07).
+  // Keep the legacy method so older app shells can call it safely.
+  function openAutomatic() { return false; }
   window.WiseCommunityPopup = { open, close, openAutomatic };
   document.addEventListener("click", event => {
     if (event.target instanceof Element && event.target.closest("[data-wise-community]")) { event.preventDefault(); open(); }
@@ -118,15 +85,4 @@
   window.addEventListener("popstate", close);
   window.addEventListener("wise-reading:opening", close);
   window.dispatchEvent(new Event("wise-community:ready"));
-  // Wait until the host app has dismissed any first-visit risk notice.
-  const requestAutomatic = () => requestAnimationFrame(() => openAutomatic());
-  window.addEventListener("wise-community:auto", requestAutomatic);
-  window.addEventListener("wise-campaign:auto", requestAutomatic); // Older ETF shells.
-  function start() {
-    if (document.visibilityState === "hidden") {
-      const visible = () => { if (document.visibilityState === "visible") { document.removeEventListener("visibilitychange", visible); requestAutomatic(); } };
-      document.addEventListener("visibilitychange", visible);
-    } else requestAutomatic();
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true }); else start();
 })();

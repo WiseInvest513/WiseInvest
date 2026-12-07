@@ -1,10 +1,12 @@
 ---
 id: kraken-guide
+slug: kraken-registration-deposit-withdrawal-guide
+seoTitle: Kraken 海妖注册与出入金教程：身份认证、银行转账和提现
 title: 海妖 Kraken Pro 教程：注册认证、入金出金、理财与交易
 categoryId: crypto
 articleType: tutorial
 authoringVersion: 1
-summary: 从作者的 Kraken Pro 实操记录出发，按 25 组图讲解注册认证、USDT／USDC 入金、众安美元与 iFAST 欧元出金，再介绍理财、IPO 打新和交易返佣。
+summary: 按 25 组 Kraken Pro 操作图了解注册认证、USDT／USDC 充值与银行汇款入金，再对照众安美元、iFAST 欧元提现步骤，分清银行通道、交易返佣与其他账户功能。
 date: 2026-11-20
 guideAudience: 已经持有加密资产，希望了解 Kraken 怎样衔接本人银行账户的读者 | 准备使用 Kraken Pro，想把注册、认证、充值和提现步骤连起来的新用户
 guideOutcomes: 按图找到邮箱注册、邀请码、身份认证和加密货币充值入口 | 跟着众安美元与 iFAST 欧元示例，填写银行收款信息并比较兑换和提现成本 | 找到自动赚取、IPO 申购、现货与合约入口，了解 20%／40% 返佣及 10 USDC 奖励的条件
@@ -58,7 +60,7 @@ Robinhood 美国版则要求有效的美国社安号、美国合法居住地址�
 
 后面的操作，我们就以 Kraken Pro 为主，从注册、身份认证开始，再看币怎么转进去、怎么兑换成法币，以及如何用一笔小额转账确认自己的出入金路径。
 
-## 二、开户
+## 二、注册与身份认证
 
 聊完具体介绍之后，我们来聊一聊海妖如何开户。
 
@@ -147,7 +149,9 @@ OK，以上就是基本流程，接下来我们来填写详细的个人信息：
 
 以上就是我这次注册和认证的流程。我没有遇到额外的地址证明要求；如果你的页面要求补材料，按页面列出的文件类型准备。
 
-## 三、入金
+<!-- wise-vip-invitation -->
+
+## 三、USDT／USDC 与银行入金
 
 聊完了详细的开户之后，我们来聊如何入金。
 
@@ -178,9 +182,9 @@ OK，我们选择第 3 个，也就是 USDT，然后选择对应的网络，我�
 
 这三家还没有注册的朋友，可以直接打开对应教程：
 
-[币安注册、认证与买币教程](/articles/crypto/GaM38JYk){card}
-[OKX 欧易注册、认证与买币教程](/articles/crypto/mAPQm7WZ){card}
-[Bitget 注册与入金教程](/articles/crypto/k3RVVcw4){card}
+[币安注册、认证与买币教程](/articles/how-to-buy-crypto-on-binance){card}
+[OKX 欧易注册、认证与买币教程](/articles/how-to-buy-crypto-on-okx){card}
+[Bitget 注册与入金教程](/articles/bitget-registration-and-funding){card}
 
 我这里就以 Binance 举例子：
 
@@ -218,13 +222,13 @@ OK，讲解完毕基础流程的加密货币入金之后，我们再给大家讲
 
 取得收款资料后，再从支持该汇款用途的**本人同名银行账户**发起汇款。众安、汇丰、iFAST 的开户和使用教程放在下面，具体可用通道还要看银行与账户页面。
 
-[众安银行开户教程](/articles/bank/2aiiqnjt){card}
-[汇丰香港开户教程](/articles/bank/WoxUXncV){card}
-[iFAST 开户与使用教程](/articles/bank/AARzryKJ){card}
+[众安银行开户教程](/articles/za-bank-account-opening){card}
+[汇丰香港开户教程](/articles/hsbc-one-account-opening-and-fees){card}
+[iFAST 开户与使用教程](/articles/ifast-global-bank-account-opening){card}
 
 ![图 12：美元 SWIFT 和欧元 SEPA 现金入金的银行收款资料](/images/articles/kraken-guide/12.webp)
 
-## 四、出金
+## 四、提现到银行：众安美元与 iFAST 欧元
 
 入金需要的收款资料已经找到了，接下来重点讲出金：如何把 Kraken 里的钱汇款到自己的银行账户。
 
@@ -242,10 +246,10 @@ OK，讲解完毕基础流程的加密货币入金之后，我们再给大家讲
 
 无论是说到传统的银行，我们后续资金回到国内，还是说钱到了众安里面之后，是可以绑定到微信直接进行消费的，都需要保留好充值、交易和汇款记录。
 
-[iFAST 开户与使用教程](/articles/bank/AARzryKJ){card}
-[Wise 注册与使用教程](/articles/bank/Ysn8tPfj){card}
-[StarryBlu 开户与使用教程](/articles/vcard/uQfN0J0j){card}
-[众安银行功能与使用教程](/articles/bank/4EB0zNOS){card}
+[iFAST 开户与使用教程](/articles/ifast-global-bank-account-opening){card}
+[Wise 注册与使用教程](/articles/wise-account-opening-guide){card}
+[StarryBlu 开户与使用教程](/articles/starryblu-account-and-card-guide){card}
+[众安银行功能与使用教程](/articles/za-bank-transfers-cards-and-investing){card}
 
 ![图 13：加密资产转入 Kraken、兑换法币再衔接本人银行账户的流程](/images/articles/kraken-guide/13.webp)
 
@@ -261,9 +265,9 @@ ok，那我们就开始吧。
 
 这些产品我们在过去都有介绍过。
 
-[蚂蚁银行香港开户教程](/articles/bank/OwFAe2JD){card}
-[汇丰香港开户教程](/articles/bank/WoxUXncV){card}
-[中银香港开户教程](/articles/bank/AO9Yfph5){card}
+[蚂蚁银行香港开户教程](/articles/ant-bank-hong-kong-account-opening){card}
+[汇丰香港开户教程](/articles/hsbc-one-account-opening-and-fees){card}
+[中银香港开户教程](/articles/bank-of-china-hong-kong-account-opening){card}
 
 这里给大家讲一下，在资金流转时，个人不是非常建议直接把资金流转到 Wise 或者汇丰里面去。
 
@@ -284,7 +288,7 @@ ok，那我们就开始吧。
 
 可以看到这边有一个相对应的手续费，其实还是蛮贵的。这次截图中的通道显示**固定手续费为 13 美元**。按这个示例，汇出 100 美元要扣 13 美元；实际操作时看提交页的新报价，还可能涉及中间行和收款行收费。
 
-[众安银行功能与使用教程](/articles/bank/4EB0zNOS){card}
+[众安银行功能与使用教程](/articles/za-bank-transfers-cards-and-investing){card}
 
 ![图 14：Kraken 美元提现与众安跨境汇款收款信息对应示例](/images/articles/kraken-guide/14.webp)
 
@@ -298,7 +302,7 @@ ok，那我们就开始吧。
 
 对应的账户去哪里获取呢？我们可以打开 iFAST（之前其实给大家讲过多次），点击 iFAST，然后点击自己的**“多币种账户”**。你不需要添加，直接找到自己的欧元账户，然后把对应的账户信息输入进来即可。
 
-[iFAST 开户与使用教程](/articles/bank/AARzryKJ){card}
+[iFAST 开户与使用教程](/articles/ifast-global-bank-account-opening){card}
 
 ![图 15：Kraken 欧元 SEPA 提现与 iFAST 欧元账户 IBAN 对照](/images/articles/kraken-guide/15.webp)
 
@@ -431,7 +435,7 @@ OK，这部分我们带大家聊完了这个理财的部分。
 
 图里的返佣是对应渠道条件下的计算示例，较高档位需要先开通，不等于每个新账户都自动享有。返佣后的费用**按成交名义金额计算**，不是按保证金计算；合约资金费等另计。Gate 的注册和卡片教程也放在这里：
 
-[Gate 注册与卡片使用教程](/articles/vcard/GUhygjYV){card}
+[Gate 注册与卡片使用教程](/articles/gate-card-application-and-payments){card}
 
 ## 八、总结
 
@@ -462,18 +466,18 @@ OK，以上就是我们今天教程的全部内容。我们从 0 到 1 地给大
 
 ### 交易所
 
-[币安注册、认证与买币教程](/articles/crypto/GaM38JYk){card}
-[OKX 欧易注册、认证与买币教程](/articles/crypto/mAPQm7WZ){card}
-[Bitget 注册与入金教程](/articles/crypto/k3RVVcw4){card}
-[Gate 注册与卡片使用教程](/articles/vcard/GUhygjYV){card}
+[币安注册、认证与买币教程](/articles/how-to-buy-crypto-on-binance){card}
+[OKX 欧易注册、认证与买币教程](/articles/how-to-buy-crypto-on-okx){card}
+[Bitget 注册与入金教程](/articles/bitget-registration-and-funding){card}
+[Gate 注册与卡片使用教程](/articles/gate-card-application-and-payments){card}
 
 ### 银行与支付账户
 
-[iFAST 开户与使用教程](/articles/bank/AARzryKJ){card}
-[StarryBlu 开户与使用教程](/articles/vcard/uQfN0J0j){card}
-[众安银行开户教程](/articles/bank/2aiiqnjt){card}
-[众安银行功能与使用教程](/articles/bank/4EB0zNOS){card}
-[Wise 注册与使用教程](/articles/bank/Ysn8tPfj){card}
-[汇丰香港开户教程](/articles/bank/WoxUXncV){card}
-[中银香港开户教程](/articles/bank/AO9Yfph5){card}
-[蚂蚁银行香港开户教程](/articles/bank/OwFAe2JD){card}
+[iFAST 开户与使用教程](/articles/ifast-global-bank-account-opening){card}
+[StarryBlu 开户与使用教程](/articles/starryblu-account-and-card-guide){card}
+[众安银行开户教程](/articles/za-bank-account-opening){card}
+[众安银行功能与使用教程](/articles/za-bank-transfers-cards-and-investing){card}
+[Wise 注册与使用教程](/articles/wise-account-opening-guide){card}
+[汇丰香港开户教程](/articles/hsbc-one-account-opening-and-fees){card}
+[中银香港开户教程](/articles/bank-of-china-hong-kong-account-opening){card}
+[蚂蚁银行香港开户教程](/articles/ant-bank-hong-kong-account-opening){card}

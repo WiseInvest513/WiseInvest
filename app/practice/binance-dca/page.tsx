@@ -175,7 +175,7 @@ export default function BinanceDcaPage() {
                 我计划把 {plan.asset} 定投放在币安里执行。大家如果也想用同样的入口，可以先看开户教程，再通过注册链接创建账号。
                 <div className="mt-2 flex flex-wrap gap-2">
                   <Link
-                    href="/articles/crypto/GaM38JYk"
+                    href="/articles/how-to-buy-crypto-on-binance"
                     className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 transition-colors hover:border-amber-300 hover:text-amber-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
                   >
                     币安教程

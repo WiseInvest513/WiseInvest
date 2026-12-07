@@ -1,5 +1,6 @@
 ---
 id: crypto-stablecoin-basics
+slug: usdt-usdc-and-stablecoins-explained
 title: USDT、USDC 和美元一样吗？稳定币、赎回与多链版本
 categoryId: crypto
 articleType: concept
@@ -66,7 +67,7 @@ USDT 由 Tether 发行，USDC 由 Circle 发行，具体签约实体和适用文
 
 转账前保留四项配对信息：**币种、网络、合约身份、接收地址**。如果接收平台还要求 Memo 或 Tag，再一起核对。某些网络地址外观相同，并不表示切换网络就能把资产搬过去。
 
-[网络、地址与接收条件怎样配对](/articles/crypto/oWHIVCLt?series=crypto-basics){card}
+[网络、地址与接收条件怎样配对](/articles/how-to-transfer-crypto?series=crypto-basics){card}
 
 ## 五、放进赚币产品以后，多了哪层关系
 
@@ -90,7 +91,7 @@ Circle 的条款说明，USDC 本身不向持有人支付储备产生的利息�
 
 若最终需要的是另一种法币，还要按实际换汇报价和收款费用继续核对。不要先假定稳定币固定等于美元，再忽略下一次兑换。
 
-[从成交成本算到最终法币回款](/articles/crypto/IGa4mDO7?series=crypto-basics){card}
+[从成交成本算到最终法币回款](/articles/crypto-trading-costs-and-profit-calculation?series=crypto-basics){card}
 
 ## 七、拿到一笔稳定币，先完成这张核对表
 
@@ -107,4 +108,4 @@ Circle 的条款说明，USDC 本身不向持有人支付储备产生的利息�
 
 把核对表写清楚，再去选择购买入口。这样你知道自己要取得的是哪种资产，也知道之后还有哪些条件需要确认。
 
-[按资金起点选择购买入口](/articles/crypto/gHntO7zV?series=crypto-basics){card}
+[按资金起点选择购买入口](/articles/how-to-choose-a-crypto-exchange?series=crypto-basics){card}

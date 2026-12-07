@@ -4,8 +4,8 @@
     "revision": "depth-and-visuals-2026-12-06",
     "planPath": ".article-drafts/earnings-depth-revision/plan.json",
     "planSha256": "8ddf561e0bfe3136c062a24ba82b419282b00ddc494690ca17f08e571616879d",
-    "articleSha256": "96a089a8a129844c6873e798667d38eda650d59032e9e58785771f47ba8d5ca0",
-    "coverSha256": "936cbf679f5f0f2f7dbcc9074ddab385372393f24b8c51e3cf1a7d331ba08f33",
+    "articleSha256": "098acea6cb08ac699643001598e0ded42778fc99a93f2278e26e981ab221a97b",
+    "coverSha256": "def4af78f0cee3c3a3b185bf17a55059debb3649d885dd1fe7cb5a055210a11a",
     "bodyImages": [
       {
         "src": "/images/articles/earnings-reading/microsoft-profit-bridge.webp",
@@ -30,6 +30,13 @@
       "visuals": "四图：三表关系保留，新增利润桥、经营现金桥及现金余额桥。已看成图与实际桌面；图注不采用本项目不支持的单星号斜体。 所有新图已实际查看，使用完整原始右上角签名，原文件未改。",
       "referrals": "无开户邀请码或福利承诺；站内延伸阅读均独立共享引用卡，外部原始资料为普通文字链接。",
       "access": "保留原ID、路由和基础公开访问配置，未修改共享访客计数；全新匿名会话检查全文标题与全部正文图片，未部署或声称已验证线上状态。"
+    },
+    "coverReviewedOn": "2026-12-07",
+    "beforeResearchMoveSha256": "96a089a8a129844c6873e798667d38eda650d59032e9e58785771f47ba8d5ca0",
+    "categoryReview": {
+      "date": "2026-12-07",
+      "categoryId": "earnings",
+      "change": "仅更新分类与相关站内链接；原始写作计划哈希保留。"
     }
   },
   {
@@ -37,8 +44,8 @@
     "revision": "depth-and-visuals-2026-12-06",
     "planPath": ".article-drafts/earnings-depth-revision/plan.json",
     "planSha256": "8ddf561e0bfe3136c062a24ba82b419282b00ddc494690ca17f08e571616879d",
-    "articleSha256": "ec23a8b05b78ab609dd886a043684dcffa660effad93105a0d76d37df532c581",
-    "coverSha256": "b0ab5c94545c36878de8a61aefddea2186a206a7f6fe19727367e24994e05309",
+    "articleSha256": "7c3de0e5bb5a179d57f5223fefa1a69cf14a453b201dffe14cb1c8678a50e950",
+    "coverSha256": "de08915a16f97ef662fb76476dac99f0044700208a9b071483b3020c5248d3ec",
     "bodyImages": [
       {
         "src": "/images/articles/earnings-reading/expectations-timeline.webp",
@@ -63,6 +70,13 @@
       "visuals": "四图：原时间图，虚构四比较、真实指引区间、假设估值图。区间与中点区别清楚，三种实际指标分别设刻度。 所有新图已实际查看，使用完整原始右上角签名，原文件未改。",
       "referrals": "无开户邀请码或福利承诺；站内延伸阅读均独立共享引用卡，外部原始资料为普通文字链接。",
       "access": "保留原ID、路由和基础公开访问配置，未修改共享访客计数；全新匿名会话检查全文标题与全部正文图片，未部署或声称已验证线上状态。"
+    },
+    "coverReviewedOn": "2026-12-07",
+    "beforeResearchMoveSha256": "ec23a8b05b78ab609dd886a043684dcffa660effad93105a0d76d37df532c581",
+    "categoryReview": {
+      "date": "2026-12-07",
+      "categoryId": "earnings",
+      "change": "仅更新分类与相关站内链接；原始写作计划哈希保留。"
     }
   },
   {
@@ -70,8 +84,8 @@
     "revision": "depth-and-visuals-2026-12-06",
     "planPath": ".article-drafts/earnings-depth-revision/plan.json",
     "planSha256": "8ddf561e0bfe3136c062a24ba82b419282b00ddc494690ca17f08e571616879d",
-    "articleSha256": "9a93912077118f4d7d545e5efd895275aef1e85f6f7f34ca9f4ef0927aa66b65",
-    "coverSha256": "0c57af8df67a55999d411c6bf9a0a0600b8d18275d125064de553a3337c40d56",
+    "articleSha256": "3d80dd4e21650761b236783d32eea611a8ae67428fa0d5d2e2d06235dc9d358a",
+    "coverSha256": "232a874fb49e4b90f925a68740f367b58e1455b414e6ce428eec87866f55e345",
     "bodyImages": [
       {
         "src": "/images/articles/earnings-reading/fund-business-chain.webp",
@@ -92,6 +106,13 @@
       "visuals": "三图：经营与基金关系、五公司披露权重、汇率溢价。Alphabet合并公司风险而保留两个证券事实，图上明确比例分母和报告期。 所有新图已实际查看，使用完整原始右上角签名，原文件未改。",
       "referrals": "无开户邀请码或福利承诺；站内延伸阅读均独立共享引用卡，外部原始资料为普通文字链接。",
       "access": "保留原ID、路由和基础公开访问配置，未修改共享访客计数；全新匿名会话检查全文标题与全部正文图片，未部署或声称已验证线上状态。"
+    },
+    "coverReviewedOn": "2026-12-07",
+    "beforeResearchMoveSha256": "9a93912077118f4d7d545e5efd895275aef1e85f6f7f34ca9f4ef0927aa66b65",
+    "categoryReview": {
+      "date": "2026-12-07",
+      "categoryId": "earnings",
+      "change": "仅更新分类与相关站内链接；原始写作计划哈希保留。"
     }
   },
   {
@@ -99,8 +120,8 @@
     "revision": "depth-and-visuals-2026-12-06",
     "planPath": ".article-drafts/earnings-depth-revision/plan.json",
     "planSha256": "8ddf561e0bfe3136c062a24ba82b419282b00ddc494690ca17f08e571616879d",
-    "articleSha256": "18642a6abd7d9e147620472a4e66ffe6f5d860e69c59fb49b914f47a412ba5cc",
-    "coverSha256": "8effa4a3e4d453f3f078131b01fcbe4ac013e21d41e782c58ee2a564c7082b0d",
+    "articleSha256": "eb0573baefc2c3fd413accd3c1ad644e7c9eea92fbcb324a035baf1223f53ece",
+    "coverSha256": "197b435dd65fb1283417511aa9ab4d5b960531687b729809c86b80810b0baf32",
     "bodyImages": [
       {
         "src": "/images/articles/earnings-reading/micron-guidance-review.webp",
@@ -121,6 +142,13 @@
       "visuals": "三图：旧指引对实际、毛利与现金不同节奏、判断更新路径。复核图共享同一准确数据源，未把后见信息装成事前预测。 所有新图已实际查看，使用完整原始右上角签名，原文件未改。",
       "referrals": "无开户邀请码或福利承诺；站内延伸阅读均独立共享引用卡，外部原始资料为普通文字链接。",
       "access": "保留原ID、路由和基础公开访问配置，未修改共享访客计数；全新匿名会话检查全文标题与全部正文图片，未部署或声称已验证线上状态。"
+    },
+    "coverReviewedOn": "2026-12-07",
+    "beforeResearchMoveSha256": "18642a6abd7d9e147620472a4e66ffe6f5d860e69c59fb49b914f47a412ba5cc",
+    "categoryReview": {
+      "date": "2026-12-07",
+      "categoryId": "earnings",
+      "change": "仅更新分类与相关站内链接；原始写作计划哈希保留。"
     }
   },
   {
@@ -128,8 +156,8 @@
     "revision": "depth-and-visuals-2026-12-06",
     "planPath": ".article-drafts/earnings-depth-revision/plan.json",
     "planSha256": "8ddf561e0bfe3136c062a24ba82b419282b00ddc494690ca17f08e571616879d",
-    "articleSha256": "035a15320d855fbc6709d8f049a7d2f88e8a6d8af3f3d60df7a060739e85bace",
-    "coverSha256": "7d369a1ce3293d9b71918edab13b50be2e9693ce1f28cccd5ba34ddf057c3144",
+    "articleSha256": "c8b8ba682f077b4d603f13c225cbe953add42985ccc9644b4908b85d41057989",
+    "coverSha256": "9a18b0afbf36b1ff1c377b197e51639d76914453a412030d79c556a16f3baa21",
     "bodyImages": [
       {
         "src": "/images/articles/earnings-reading/memory-family.webp",
@@ -154,6 +182,13 @@
       "visuals": "四图：家族、制造、四季趋势、年度现金投入。制造是概念示意非官方工厂或实际规格；两幅数据图刻度、期间与公司口径清晰。已看手机截图，原始签名完整。 所有新图已实际查看，使用完整原始右上角签名，原文件未改。",
       "referrals": "无开户邀请码或福利承诺；站内延伸阅读均独立共享引用卡，外部原始资料为普通文字链接。",
       "access": "保留原ID、路由和基础公开访问配置，未修改共享访客计数；全新匿名会话检查全文标题与全部正文图片，未部署或声称已验证线上状态。"
+    },
+    "coverReviewedOn": "2026-12-07",
+    "beforeResearchMoveSha256": "035a15320d855fbc6709d8f049a7d2f88e8a6d8af3f3d60df7a060739e85bace",
+    "categoryReview": {
+      "date": "2026-12-07",
+      "categoryId": "companies",
+      "change": "仅更新分类与相关站内链接；原始写作计划哈希保留。"
     }
   },
   {
@@ -161,8 +196,8 @@
     "revision": "depth-and-visuals-2026-12-06",
     "planPath": ".article-drafts/earnings-depth-revision/plan.json",
     "planSha256": "8ddf561e0bfe3136c062a24ba82b419282b00ddc494690ca17f08e571616879d",
-    "articleSha256": "9fa3b26fc3a3f7e757c4116f69daaa6c38e22e8e5e5bd4fe7468fd988f8ddc95",
-    "coverSha256": "518edf4af3322a94e889c02a0dbab3fffbc4c61bcf6cf1efee2e2e680ddc0896",
+    "articleSha256": "c6081c303608504b55f2002ad5d32fc83818811aca3b0fe0aa37fec9027eeff0",
+    "coverSha256": "c527608f47468c1fb7a0e0508dcf637d19ff5097b6a59d8b308dcc32c02229ee",
     "bodyImages": [
       {
         "src": "/images/articles/earnings-reading/broadcom-business-map.webp",
@@ -183,6 +218,13 @@
       "visuals": "三图：生成业务地图、分部增长、收入确认政策。芯片与设备应用位置分开，软件不画成半导体后续步骤，标题说明与图片语义一致。桌面与手机无横向溢出。 所有新图已实际查看，使用完整原始右上角签名，原文件未改。",
       "referrals": "无开户邀请码或福利承诺；站内延伸阅读均独立共享引用卡，外部原始资料为普通文字链接。",
       "access": "保留原ID、路由和基础公开访问配置，未修改共享访客计数；全新匿名会话检查全文标题与全部正文图片，未部署或声称已验证线上状态。"
+    },
+    "coverReviewedOn": "2026-12-07",
+    "beforeResearchMoveSha256": "9fa3b26fc3a3f7e757c4116f69daaa6c38e22e8e5e5bd4fe7468fd988f8ddc95",
+    "categoryReview": {
+      "date": "2026-12-07",
+      "categoryId": "companies",
+      "change": "仅更新分类与相关站内链接；原始写作计划哈希保留。"
     }
   },
   {
@@ -190,8 +232,8 @@
     "revision": "depth-and-visuals-2026-12-06",
     "planPath": ".article-drafts/earnings-depth-revision/plan.json",
     "planSha256": "8ddf561e0bfe3136c062a24ba82b419282b00ddc494690ca17f08e571616879d",
-    "articleSha256": "ee03f91f4deb478a94359f346493af39389ce0450635360031cb28248f897e95",
-    "coverSha256": "cce9d4708e674dac5d0f05df06ad1560cc3d80c0eb253c78643df10fc6502972",
+    "articleSha256": "514c301822fa571282c5c6caba63e1980376fb7110242bb387182bd88359c3e2",
+    "coverSha256": "1f6ee5e06025e0cd6e6c9a28ab4d641f72a95de29393af93139afa759b70a0fb",
     "bodyImages": [
       {
         "src": "/images/articles/earnings-reading/nvidia-system-map.webp",
@@ -216,6 +258,13 @@
       "visuals": "四图：系统示意、计算网络收入、三期毛利、营运资金。图示数量不冒充GB200规格，NVLink与机架间网络分开；数据图采用官方数值。已看深色文章正文截图。 所有新图已实际查看，使用完整原始右上角签名，原文件未改。",
       "referrals": "无开户邀请码或福利承诺；站内延伸阅读均独立共享引用卡，外部原始资料为普通文字链接。",
       "access": "保留原ID、路由和基础公开访问配置，未修改共享访客计数；全新匿名会话检查全文标题与全部正文图片，未部署或声称已验证线上状态。"
+    },
+    "coverReviewedOn": "2026-12-07",
+    "beforeResearchMoveSha256": "ee03f91f4deb478a94359f346493af39389ce0450635360031cb28248f897e95",
+    "categoryReview": {
+      "date": "2026-12-07",
+      "categoryId": "companies",
+      "change": "仅更新分类与相关站内链接；原始写作计划哈希保留。"
     }
   },
   {
@@ -223,8 +272,8 @@
     "revision": "depth-and-visuals-2026-12-06",
     "planPath": ".article-drafts/earnings-depth-revision/plan.json",
     "planSha256": "8ddf561e0bfe3136c062a24ba82b419282b00ddc494690ca17f08e571616879d",
-    "articleSha256": "9288e6584a6841cf7ce35c2e3bd63acd8886bc5d2e69053839ca0a36441b151b",
-    "coverSha256": "845cbe069fab17d7b21c66d1272995ade2ddd2e35b99fb30907f84694f8f899a",
+    "articleSha256": "8ac5ad3a1736ce9b1984921a2fb344d9bc80359b110567358f4c34008ddf4042",
+    "coverSha256": "aaf2a5fa4b296407a56c18ebb1840d6b003f55033e5aeb942b280bc5f2e7d2be",
     "bodyImages": [
       {
         "src": "/images/articles/earnings-reading/microsoft-segment-map.webp",
@@ -249,6 +298,420 @@
       "visuals": "四图：分部范围、利用率假设、资本开支桥、既有变现流程。实际与假设在图内及图注标明，资本开支余项没有伪装成公司披露科目。 所有新图已实际查看，使用完整原始右上角签名，原文件未改。",
       "referrals": "无开户邀请码或福利承诺；站内延伸阅读均独立共享引用卡，外部原始资料为普通文字链接。",
       "access": "保留原ID、路由和基础公开访问配置，未修改共享访客计数；全新匿名会话检查全文标题与全部正文图片，未部署或声称已验证线上状态。"
+    },
+    "coverReviewedOn": "2026-12-07",
+    "beforeResearchMoveSha256": "9288e6584a6841cf7ce35c2e3bd63acd8886bc5d2e69053839ca0a36441b151b",
+    "categoryReview": {
+      "date": "2026-12-07",
+      "categoryId": "companies",
+      "change": "仅更新分类与相关站内链接；原始写作计划哈希保留。"
+    }
+  },
+  {
+    "id": "memory-hbm-dram-nand",
+    "revision": "case-rewrite-2026-12-07",
+    "planSha256": "ba9128795d2db80e92300192bff176f9f4515b96fbec949bc8c4175524034ebc",
+    "articleSha256": "21aac72e0e05f88e3050c202ab3e8d2dbc4df27cb166b912405cccd93aa19d5e",
+    "coverSha256": "36a1aa6c107cd568cc0989fca81c1a291966b57f79aa09b09d3c49cfb439f89e",
+    "checks": {
+      "guide": "按等量位元比较 HBM3E 与 DDR5 的硅用量 | 在固定硅资源下算出改做 HBM 的供给代价 | 识别 DRAM 收入里能单独归给 HBM 的证据",
+      "facts": "美光 FY2025 业绩材料 HBM3E 与 DDR5 等量位元硅用量约 3:1；算例中 90 资源得到 60+10 单位容量，财报 DRAM 全类别收入增长不可都归给 HBM。",
+      "visuals": "青绿色堆叠内存与 SSD；正文两张结构示意和一张按技术分类的收入图。 封面与图表右上使用完整原签名。",
+      "referrals": "这篇为财报教学，正文没有开户、邀请码或注册奖励；来源保留外链，延伸阅读用站内卡片。",
+      "access": "保留原文章 ID、基础公开权限和现有投研目录入口。"
+    },
+    "bodyImages": [
+      {
+        "src": "/images/articles/earnings-reading/memory-family.webp",
+        "sha256": "16c0e074d61735d959c14f4c0354772d5475045a9e54b07f96c731c776fc5357"
+      },
+      {
+        "src": "/images/articles/earnings-reading/hbm-manufacturing.webp",
+        "sha256": "68950698f737dd209e444559b7a8d70f66c1d6c3cd4ce0bb626db6ff3f7060b8"
+      },
+      {
+        "src": "/images/articles/earnings-reading/memory-revenue-mix.webp",
+        "sha256": "57a5533995f687221ed4085a8c0d3d6f815c1e56334e6f71ab19ffb5933157e7"
+      }
+    ],
+    "beforeResearchMoveSha256": "5a38337b65538e53b4773924712b7b2b4a336b1e19e1b79d1920a4477eb7c24d",
+    "categoryReview": {
+      "date": "2026-12-07",
+      "categoryId": "industry",
+      "change": "仅更新分类与相关站内链接；原始写作计划哈希保留。"
+    },
+    "beforeEditorialRevision": {
+      "revision": "followup-2026-12-07",
+      "planSha256": "5e6babb291086a449e00f4aa14bc8ee04daeede9fb939e6769ca19bdfec80fc3",
+      "articleSha256": "d8fab3c54b86ef8b66ba03db27f17a01c630d9341509f9d255ea2918db0cea4a"
+    },
+    "planPath": ".article-drafts/earnings-followup-revision/plan.json"
+  },
+  {
+    "id": "gpu-asic-industry",
+    "revision": "case-rewrite-2026-12-07",
+    "planSha256": "ba9128795d2db80e92300192bff176f9f4515b96fbec949bc8c4175524034ebc",
+    "articleSha256": "9651bfac8e02d27d2860b46ce0c9189036eef124abdfa111ffbfd25120e5c3d5",
+    "coverSha256": "53018d85c7afe5fb8cf5d3600ffdcffa18007686568844f6750e591d45a83b72",
+    "checks": {
+      "guide": "固定服务质量比较单位请求成本 | 复算三档工作量下的盈亏以及推迟上线的代价 | 区分设计入选、交付和当期收入",
+      "facts": "Google 第一代 TPU 论文所测生产推理、同期 Haswell/K80 与尾部响应时限。三档教学成本在 1000 亿次打平；博通 FY2025 半导体分部的差额非单一客户订单。",
+      "visuals": "并列加速卡与定制芯片；系统图、成本算例和博通履约图各说明一层。 封面与图表右上使用完整原签名。",
+      "referrals": "这篇为财报教学，正文没有开户、邀请码或注册奖励；来源保留外链，延伸阅读用站内卡片。",
+      "access": "保留原文章 ID、基础公开权限和现有投研目录入口。"
+    },
+    "bodyImages": [
+      {
+        "src": "/images/articles/earnings-reading/nvidia-system-map.webp",
+        "sha256": "f5cdc14629f9e0fd7d71791e41fe49f3c58bd7f7ba2f725cf356cac1ab45c9be"
+      },
+      {
+        "src": "/images/articles/earnings-reading/accelerator-breakeven.webp",
+        "sha256": "fc47f14b30e00c43594f317c00a9f3d89e4b00457a8e7a9641de618fc16fdf4b"
+      },
+      {
+        "src": "/images/articles/earnings-reading/broadcom-revenue-timing.webp",
+        "sha256": "44058f31755ccdeba1a3d8b33640953713a113ee16452313fcf9e7152114577b"
+      }
+    ],
+    "beforeResearchMoveSha256": "34818800a1463625868fe775af04b958006c2c8640874c323f350bff025d886c",
+    "categoryReview": {
+      "date": "2026-12-07",
+      "categoryId": "industry",
+      "change": "仅更新分类与相关站内链接；原始写作计划哈希保留。"
+    },
+    "beforeEditorialRevision": {
+      "revision": "followup-2026-12-07",
+      "planSha256": "208f0834fb41319f78108fd45241bc063ed0f75db7a98f79c101a7ce0309e8d3",
+      "articleSha256": "e9ed8c7846f961c11be1a77b3ed9888cc94accb6111b934a1266745d0e3cb038"
+    },
+    "planPath": ".article-drafts/earnings-followup-revision/plan.json"
+  },
+  {
+    "id": "cloud-capex-supplier-revenue",
+    "revision": "case-rewrite-2026-12-07",
+    "planSha256": "ba9128795d2db80e92300192bff176f9f4515b96fbec949bc8c4175524034ebc",
+    "articleSha256": "8d807b7b9f88fa9ac4f417930beaf7864f3b0f19be3861cf1fea4a4ecbad3431",
+    "coverSha256": "c09a7c3f6b071410085bdc2e828ed647d8642e34c1e62ef51f440b7b8287c8a1",
+    "checks": {
+      "guide": "按合同还原设备买卖双方的入账季度 | 用交付延迟复算机房预算能留给供应商的当季销售 | 对照微软资本开支、现金付款和未付设备款",
+      "facts": "微软 FY2025 年报附注 7、FY2026 Q1 电话会和博通收入确认。假设 10 亿×40%×50%×60%×25%=3000 万，当季只验收 10% 则 1200 万。",
+      "visuals": "云与运送中的服务器；教学时间图、微软既有投资口径示例及供应份额演算。 封面与图表右上使用完整原签名。",
+      "referrals": "这篇为财报教学，正文没有开户、邀请码或注册奖励；来源保留外链，延伸阅读用站内卡片。",
+      "access": "保留原文章 ID、基础公开权限和现有投研目录入口。"
+    },
+    "bodyImages": [
+      {
+        "src": "/images/articles/earnings-reading/cloud-equipment-timeline.webp",
+        "sha256": "8ecbecdf8f3eaf2e6fbe1c3276c2865fa218d1ef888f141e2561a165343ffee0"
+      },
+      {
+        "src": "/images/articles/earnings-reading/microsoft-capex-bridge.webp",
+        "sha256": "16c6c5545b3628f380744c9dff84646cb5d3d924b016b47f90ae916cf3e1389c"
+      },
+      {
+        "src": "/images/articles/earnings-reading/cloud-budget-share.webp",
+        "sha256": "6cc28e5908256bf840f07ba4df7a9926c4df24e075456a2f49fb6605e307a74b"
+      }
+    ],
+    "beforeResearchMoveSha256": "5cd59add96fbae267020095a81d5f8d116f14ad00f198c1f121a0466cd939b54",
+    "categoryReview": {
+      "date": "2026-12-07",
+      "categoryId": "industry",
+      "change": "仅更新分类与相关站内链接；原始写作计划哈希保留。"
+    },
+    "beforeEditorialRevision": {
+      "revision": "followup-2026-12-07",
+      "planSha256": "bb441223616a099edd5e929f132dc12f7a629a8b70bda186e24b7de529476097",
+      "articleSha256": "947dc4fb691eda161f5d3de1f798645debf78e40a9b1ed205e8ddf722d472c1e"
+    },
+    "planPath": ".article-drafts/earnings-followup-revision/plan.json"
+  },
+  {
+    "id": "apple-business-earnings",
+    "revision": "case-rewrite-2026-12-07",
+    "planSha256": "ba9128795d2db80e92300192bff176f9f4515b96fbec949bc8c4175524034ebc",
+    "articleSha256": "26ba0519ef82edf358e0970465fc73cc1fb5cf63d9fc10c1e8fe498e4dbe8e72",
+    "coverSha256": "cf454d22e3f5c04d249fc1c9139b3395de8c3f92920e3d3574a61eed352cde7b",
+    "checks": {
+      "guide": "复算服务对新增毛利的贡献 | 固定股数重算每股收益并辨认跨年税项的影响",
+      "facts": "FY2025 10-K 毛利表、EPS 附注和所得税调节：112.64/145.18≈77.6%，固定股数得 7.27 美元；基期税项 102.46 与当期利益 4.86 亿美元合计解释 107.32 亿跨年差额。",
+      "visuals": "手机与服务票券；毛利份额、固定股数拆分与税项三图。 封面与图表右上使用完整原签名。",
+      "referrals": "这篇为财报教学，正文没有开户、邀请码或注册奖励；来源保留外链，延伸阅读用站内卡片。",
+      "access": "保留原文章 ID、基础公开权限和现有投研目录入口。"
+    },
+    "bodyImages": [
+      {
+        "src": "/images/articles/earnings-reading/apple-margin-mix.webp",
+        "sha256": "1e506e67d359080a5862bf168e8ce18bbcbae06e92ef50d097ebfb6951654b54"
+      },
+      {
+        "src": "/images/articles/earnings-reading/apple-eps-bridge.webp",
+        "sha256": "c5d6d2476988065d4134062973d055c9c6f1378294880a9cc5ae1d27504a6088"
+      },
+      {
+        "src": "/images/articles/earnings-reading/apple-income-tax.webp",
+        "sha256": "7f29715e637705ea23655c5deca79cbda58f9b6ddac337fddbff3a05c2c34ac8"
+      }
+    ],
+    "beforeResearchMoveSha256": "027ea01c1511d0da34249d4f25aa74e2a0269ee81063b1a71f008f29b55938ef",
+    "categoryReview": {
+      "date": "2026-12-07",
+      "categoryId": "companies",
+      "change": "仅更新分类与相关站内链接；原始写作计划哈希保留。"
+    },
+    "beforeEditorialRevision": {
+      "revision": "followup-2026-12-07",
+      "planSha256": "09d1f2b8acefe0edc1e587f57c050acc8c928a0dbb5c4446ea44d46492ead1a5",
+      "articleSha256": "42fb1ea0cc05545e53a9e96c3ac574e6cd9e37c773bbcff741966627bf93d86f"
+    },
+    "planPath": ".article-drafts/earnings-followup-revision/plan.json"
+  },
+  {
+    "id": "amazon-business-earnings",
+    "revision": "case-rewrite-2026-12-07",
+    "planSha256": "ba9128795d2db80e92300192bff176f9f4515b96fbec949bc8c4175524034ebc",
+    "articleSha256": "7c413086c80a7ec22ae4d325eb3971a033bf8c5e342f542eae37035c03500d8a",
+    "coverSha256": "e2edddaefb0f32db98ee25d1ce4932e0b8ff28dca7f03e5d8c943e1b77b8f252",
+    "checks": {
+      "guide": "算清北美、国际和 AWS 各自增加的利润 | 用经营收现和设备净投入解释自由现金流降幅",
+      "facts": "2025 10-K 分部、自由现金流和净资产增加表。三分部利润增量 46.52+9.58+57.72=113.82 亿；经营现金增量 236.37 减设备净投资增量 506.62 得 −270.25 亿。",
+      "visuals": "包裹与蓝色云；收费分类、AWS 份额、现金调节并列对照。 封面与图表右上使用完整原签名。",
+      "referrals": "这篇为财报教学，正文没有开户、邀请码或注册奖励；来源保留外链，延伸阅读用站内卡片。",
+      "access": "保留原文章 ID、基础公开权限和现有投研目录入口。"
+    },
+    "bodyImages": [
+      {
+        "src": "/images/articles/earnings-reading/amazon-sales-categories.webp",
+        "sha256": "388001ce99b395308c9a0a2a101e4cf3d4b8d983d5c034198032303a839c0dbe"
+      },
+      {
+        "src": "/images/articles/earnings-reading/amazon-aws-share.webp",
+        "sha256": "8e4c9aa5fdf602b617e9fe27b4dc4c76ac0b11a12ff7ef8616f7da0a0901d266"
+      },
+      {
+        "src": "/images/articles/earnings-reading/amazon-cash-after-investment.webp",
+        "sha256": "be37c8a05564eabe3db4cd45e79a6d1e3ab90e215fc5e6552bcb18d4aafaf6e6"
+      }
+    ],
+    "beforeResearchMoveSha256": "1842e7c0b3b3d29ad76f4c2872b02d3c4655e6a5b2b524ea922e070cf88ff7ed",
+    "categoryReview": {
+      "date": "2026-12-07",
+      "categoryId": "companies",
+      "change": "仅更新分类与相关站内链接；原始写作计划哈希保留。"
+    },
+    "beforeEditorialRevision": {
+      "revision": "followup-2026-12-07",
+      "planSha256": "ca32fe03479c292cb33ced62a2e62d69a96b7c805bdbb67b7f2a33dca2363690",
+      "articleSha256": "10c43798886dca3a2f0823c44d3a7323a26b10a53a1fa9c9106d586e9f0bdf52"
+    },
+    "planPath": ".article-drafts/earnings-followup-revision/plan.json"
+  },
+  {
+    "id": "alphabet-business-earnings",
+    "revision": "case-rewrite-2026-12-07",
+    "planSha256": "ba9128795d2db80e92300192bff176f9f4515b96fbec949bc8c4175524034ebc",
+    "articleSha256": "65850666952e0a3c0472f441e98f4837cc7f654f63c88ffd19a1b4592e412faf",
+    "coverSha256": "523b7244179a97f328fe171f39a448a082922c7dca9afc7814edb4d67c5db6f8",
+    "checks": {
+      "guide": "核算搜索付费点击与单价的共同变化 | 解释 TAC 比例下降、金额上升为何并存 | 区分云分部利润和集团共享投入",
+      "facts": "2025 10-K：付费点击 +6% × 单价 +7% 对应约 13.4% 增长；TAC 增 50.26 亿美元；云利润增量/营收增量=77.98/154.76。集团层面共享成本未分派给单一产品。",
+      "visuals": "放大镜和搜索框；流量组合是假设，云利润率与集团资本开支均标了范围。 封面与图表右上使用完整原签名。",
+      "referrals": "这篇为财报教学，正文没有开户、邀请码或注册奖励；来源保留外链，延伸阅读用站内卡片。",
+      "access": "保留原文章 ID、基础公开权限和现有投研目录入口。"
+    },
+    "bodyImages": [
+      {
+        "src": "/images/articles/earnings-reading/alphabet-traffic-mix.webp",
+        "sha256": "5553eb0dc392d73d6c9a93f8341e2ff9a9dce2c625f61f73dc93b269a702de77"
+      },
+      {
+        "src": "/images/articles/earnings-reading/alphabet-cloud-margins.webp",
+        "sha256": "352e7c5e2bf3e3e91e69f3646c4a6ef2423808a24075068009fd40cfb9b8fc51"
+      },
+      {
+        "src": "/images/articles/earnings-reading/alphabet-capex-depreciation.webp",
+        "sha256": "8823501e7ccb7605ae50246535a5d6a2311e7f52db3a87271242ad0d113da683"
+      }
+    ],
+    "beforeResearchMoveSha256": "175ebb4b5271d5bfc0f17cc0d6f87d5c5ba0513377b45cc9c983bc16e7d9d38c",
+    "categoryReview": {
+      "date": "2026-12-07",
+      "categoryId": "companies",
+      "change": "仅更新分类与相关站内链接；原始写作计划哈希保留。"
+    },
+    "beforeEditorialRevision": {
+      "revision": "followup-2026-12-07",
+      "planSha256": "3e11a90c4901e0e9243f4d8cf5c5bc9fcba989e7fa651235a1f936bbd16e3740",
+      "articleSha256": "6b579994efbcdc4d550c1aecd9531396a1162bf18fb09c7ecf471fe1f7902d44"
+    },
+    "planPath": ".article-drafts/earnings-followup-revision/plan.json"
+  },
+  {
+    "id": "meta-business-earnings",
+    "revision": "case-rewrite-2026-12-07",
+    "planSha256": "ba9128795d2db80e92300192bff176f9f4515b96fbec949bc8c4175524034ebc",
+    "articleSha256": "6575e9158397380d8b49ce3c12d554a4001097e0c87a23ca10cfa037fa4408e9",
+    "coverSha256": "051c2b8099b3ef88dc0c2ac0bc920f059326f84a12433864579f2363b34417c6",
+    "checks": {
+      "guide": "用展示和单价复算广告收入增长 | 算出应用家族新增利润被 Reality Labs 新增亏损抵去的比例 | 用设备现金投入解释剩余现金减少",
+      "facts": "2025 10-K 的广告量价、分部、设备和现金流附注。12% 与 9% 相乘得 22.08%；新增亏损抵去 14.64/153.60；244.72−329.90=−85.18 亿美元。",
+      "visuals": "蓝色无限符号与信息流；收入指数、含负数的分部图和现金图。 封面与图表右上使用完整原签名。",
+      "referrals": "这篇为财报教学，正文没有开户、邀请码或注册奖励；来源保留外链，延伸阅读用站内卡片。",
+      "access": "保留原文章 ID、基础公开权限和现有投研目录入口。"
+    },
+    "bodyImages": [
+      {
+        "src": "/images/articles/earnings-reading/meta-ad-price-volume.webp",
+        "sha256": "22ad166f7df7989381418885cc6c5a519bdf842632e5f842844de0003e36a439"
+      },
+      {
+        "src": "/images/articles/earnings-reading/meta-divisions.webp",
+        "sha256": "0cc0233772b8b1dad62abe3ff53b1dc854f95256581c35ebefa6267f3144ae9e"
+      },
+      {
+        "src": "/images/articles/earnings-reading/meta-cash-reinvestment.webp",
+        "sha256": "98d6b838a826da6b3bda4679341126d58f60e1bf8157448e38d01d358d20e0a9"
+      }
+    ],
+    "beforeResearchMoveSha256": "2a8c26c5e3794861428b454644dd6b11d7a12b68bd3642befba2d88134d205e5",
+    "categoryReview": {
+      "date": "2026-12-07",
+      "categoryId": "companies",
+      "change": "仅更新分类与相关站内链接；原始写作计划哈希保留。"
+    },
+    "beforeEditorialRevision": {
+      "revision": "followup-2026-12-07",
+      "planSha256": "80fa9f79ce95d83d00bafb5e4927959bface34238538e076eec121e4e4db9760",
+      "articleSha256": "8512b4a8cf53a9c8ef5d8c0c5afe4488b8fa65539acbe0cb3b23527f6f8474a2"
+    },
+    "planPath": ".article-drafts/earnings-followup-revision/plan.json"
+  },
+  {
+    "id": "tesla-business-earnings",
+    "revision": "case-rewrite-2026-12-07",
+    "planSha256": "aedee70dda6b74026016ed9973a966787b0f3e2f5ebcc3caac3ee819d7fb84cf",
+    "articleSha256": "a3dedecec800ba13b6558d0891771f18a6e281ecf795b2ee4e29b44084bab39c",
+    "coverSha256": "c1ff015d57bf4856871d8c43f41fa31df1647cb2d0a406f0df8664e40201a858",
+    "checks": {
+      "guide": "从汽车收入到汽车、服务和能源的同口径毛利，最后核对 Robotaxi 披露范围。",
+      "facts": "核对 Tesla FY2025 10-K 汽车、能源、合并利润表及附注 2；11.62 / 18.36 约 63%，−18.36 + 11.62 + 3.18 = −3.56 亿美元。制造抵免单列。",
+      "visuals": "红色电动车与电池；收入差、储能毛利率、同口径抵消关系。 封面与图表右上使用完整原签名。",
+      "referrals": "这篇为财报教学，正文没有开户、邀请码或注册奖励；来源保留外链，延伸阅读用站内卡片。",
+      "access": "公司研究分类，保留文章 ID、公开基础权限与阅读入口。"
+    },
+    "bodyImages": [
+      {
+        "src": "/images/articles/earnings-reading/tesla-auto-components.webp",
+        "sha256": "6f01ba7fa44acab8ccdbec3b54123e43fed34ed43bec823f07af76af74083099"
+      },
+      {
+        "src": "/images/articles/earnings-reading/tesla-energy-margin.webp",
+        "sha256": "46dd48366783a3aa8cce23ee7b7f7074b3f822784a0070413b814c5d46e23782"
+      },
+      {
+        "src": "/images/articles/earnings-reading/tesla-offset.webp",
+        "sha256": "9b05ab02743173c9cb0dabac9a6094c6e918bab2835b564efc5894b371fc70fe"
+      }
+    ],
+    "beforeResearchMoveSha256": "45f915b8b3ef379ff79619a70a19576137ab923f532163bb0a3967b4d83aa281",
+    "categoryReview": {
+      "date": "2026-12-07",
+      "categoryId": "companies",
+      "change": "仅更新分类与相关站内链接；原始写作计划哈希保留。"
+    },
+    "beforeEditorialRevision": {
+      "revision": "followup-2026-12-07",
+      "planSha256": "5be3d4989910408749f4393632d14688ebbdcb76aa1f22df2014e8b49e054290",
+      "articleSha256": "1aedcfcaa2f52e0f610de40817930f8faa8b8457fc01a0ceead0a4d9344df425"
+    },
+    "planPath": ".article-drafts/earnings-editorial-dec07/plan.json"
+  },
+  {
+    "id": "adobe-business-earnings",
+    "revision": "case-rewrite-2026-12-07",
+    "planSha256": "ba9128795d2db80e92300192bff176f9f4515b96fbec949bc8c4175524034ebc",
+    "articleSha256": "5bbbd81bf07aeb86e8a52a139acee6281bae3ab3a1ca4c90f1832aebaf336944",
+    "coverSha256": "2984d942256c742fd96181f36b37a84c9ce961c3d375c6549c552d61573ea072",
+    "checks": {
+      "guide": "重算席位缩减后需要的续约单价 | 复核 FY2025 数字媒体 ARR 同比增幅 | 区分独立 AI 产品与包含 AI 功能的套餐",
+      "facts": "FY2024 年报、FY2025 全年公告与 Q1/Q4 电话会分开。192/172.2−1≈11.5%；10 席缩为 8 席的打平价 125 元为假设，AI 产品 Q1 期末规模未当作收入。",
+      "visuals": "红色绘图笔与画板；三个月账单、分部 ARR 与十人团队算例。 封面与图表右上使用完整原签名。",
+      "referrals": "这篇为财报教学，正文没有开户、邀请码或注册奖励；来源保留外链，延伸阅读用站内卡片。",
+      "access": "保留原文章 ID、基础公开权限和现有投研目录入口。"
+    },
+    "bodyImages": [
+      {
+        "src": "/images/articles/earnings-reading/adobe-contract-clock.webp",
+        "sha256": "8e478ee520c8f49918fab583fa16af79530b5170441b4cd32eb9d62ef9fa8886"
+      },
+      {
+        "src": "/images/articles/earnings-reading/adobe-arr-components.webp",
+        "sha256": "b54aa474bb20c2c6ac8ce843b1d51503e115c6d11d1078a6e5d5aeeed24a9ad4"
+      },
+      {
+        "src": "/images/articles/earnings-reading/adobe-seat-example.webp",
+        "sha256": "2278dbd6f0b7ce6580b0edea5df3c5ecbc7fb0aadc79a9a0d151e8493a0f7149"
+      }
+    ],
+    "beforeResearchMoveSha256": "90c18b1ac24f1d9750ff5c85e95785d4551515a4f8a32a91c8f987c835c18bb6",
+    "categoryReview": {
+      "date": "2026-12-07",
+      "categoryId": "companies",
+      "change": "仅更新分类与相关站内链接；原始写作计划哈希保留。"
+    },
+    "beforeEditorialRevision": {
+      "revision": "followup-2026-12-07",
+      "planSha256": "8bd521e5b9746851d6c74708d069196788aa8cf289b032b3d295a204a5e42ae5",
+      "articleSha256": "0de4a37e343237c0f4a34b0a5215a77bc41c07e8eb8c177ebe8f9661200db815"
+    },
+    "planPath": ".article-drafts/earnings-followup-revision/plan.json"
+  },
+  {
+    "id": "costco-business-earnings",
+    "revision": "case-rewrite-2026-12-07",
+    "planSha256": "aedee70dda6b74026016ed9973a966787b0f3e2f5ebcc3caac3ee819d7fb84cf",
+    "articleSha256": "e6af42a58e9bc5d14555cb858ee7eb6e0b81095974fa58250a094d48cee80ba5",
+    "coverSha256": "bd5cedc15acb9837638338267ae1c8d06fc896184c9c00d92d885241222d47e6",
+    "checks": {
+      "guide": "从库存和低毛利到老店频次，用涨价确认与滞后续费窗口解释两组数字。",
+      "facts": "核对 Costco FY2025 10-K 的经营模式、销售、会员和损益；商品毛利、会费及费用合计得到 103.83 亿美元，新增会费 4.95 亿 × 40% 约为 1.98 亿美元。",
+      "visuals": "仓储购物车；销售贡献、会员口径、两个区域续费率。 封面与图表右上使用完整原签名。",
+      "referrals": "这篇为财报教学，正文没有开户、邀请码或注册奖励；来源保留外链，延伸阅读用站内卡片。",
+      "access": "公司研究分类，保留文章 ID、公开基础权限与阅读入口。"
+    },
+    "bodyImages": [
+      {
+        "src": "/images/articles/earnings-reading/costco-sales-growth.webp",
+        "sha256": "3a388f32a09b44e3e51a99913dc96f14d3d94251f2b66611a0d496b5cd5f9c41"
+      },
+      {
+        "src": "/images/articles/earnings-reading/costco-members.webp",
+        "sha256": "e5f6ec0844f021666ed3a273ff16fbe7b09c67be963329aee8924edcf0b8431b"
+      },
+      {
+        "src": "/images/articles/earnings-reading/costco-renewals.webp",
+        "sha256": "7af4aad9104e872ef0219ce70875133d28a82e259b02a42f4bf6833705d4081b"
+      }
+    ],
+    "beforeResearchMoveSha256": "b9e19d37be5b04b62df9585847397b11c85685c2eac61ee672fd721319428d57",
+    "categoryReview": {
+      "date": "2026-12-07",
+      "categoryId": "companies",
+      "change": "仅更新分类与相关站内链接；原始写作计划哈希保留。"
+    },
+    "beforeEditorialRevision": {
+      "revision": "followup-2026-12-07",
+      "planSha256": "eeedf2898240ff0d47149dd0c495321837bd803e9adb6e1122b026a098c85628",
+      "articleSha256": "45a3047adb4642e25c72b9712fa0873525d4e6f55160e9e541bc66f1bf35de63"
+    },
+    "planPath": ".article-drafts/earnings-editorial-dec07/plan.json",
+    "coverCompressionReview": {
+      "checkedOn": "2026-12-07",
+      "previousCoverSha256": "911682da9b1052e98506009f185e7720028481bda8e846d9a7c72316b7e5de1a",
+      "coverSha256": "bd5cedc15acb9837638338267ae1c8d06fc896184c9c00d92d885241222d47e6",
+      "bytes": 23590,
+      "note": "发布检查中将 25,162 字节 WebP 压至 23,590 字节；未裁切或改变画面内容，目视确认主题、购物车与右上角完整品牌标识清楚。历史正文事实审阅不据此重新计为核验。"
     }
   }
 ]

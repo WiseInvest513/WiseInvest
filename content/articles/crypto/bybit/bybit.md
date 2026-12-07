@@ -1,5 +1,7 @@
 ---
 id: bybit-guide
+seoTitle: Bybit 大陆还能注册吗？居住地资格、认证与入金
+slug: bybit-registration-and-eligibility
 guideAudience: 想了解 Bybit 账户与链上转入流程，先核对服务资格的读者 | 已有符合条件的账户，需要分清现货订单与活动奖励的人
 guideOutcomes: 按注册、到账、订单与转出四个节点检查账户状态 | 辨别返佣、任务奖励和理财年化，计算参与活动的实际成本
 guidePrepare: 先核对 Bybit 对本人地区和身份的服务限制；符合资格后准备真实资料、本人转出账户与安全验证方式，读取实时充值地址和网络。
@@ -23,8 +25,8 @@ Bybit 的交易、赚币与活动入口需要分别理解：现货是两种资�
 
 交易所账户与卡产品的资格需要分别确认，不能相互替代。若你符合资格并打算申卡，或不熟悉币与账户概念，先看：
 
-[Bybit Card 怎么开](/articles/vcard/wYKRLDvK){card}
-[BTC、ETH、USDT 入门](/articles/crypto/UOMdQwU3?series=crypto-basics){card}
+[Bybit Card 怎么开](/articles/bybit-card-eligibility-and-application){card}
+[BTC、ETH、USDT 入门](/articles/bitcoin-ethereum-and-usdt-explained?series=crypto-basics){card}
 
 ## 二、注册前准备什么
 
@@ -63,8 +65,8 @@ Bybit 的交易、赚币与活动入口需要分别理解：现货是两种资�
 
 原教程演示的是**从另一个交易所链上转入 USDT**，不是 C2C 买币。先在本人 Bybit 账户取得实时充值信息，再到转出账户操作，顺序不能颠倒。网络与地址、以及币安转出端对照：
 
-[第一次转币：网络与到账](/articles/crypto/oWHIVCLt?series=crypto-basics){card}
-[币安注册与使用](/articles/crypto/GaM38JYk){card}
+[第一次转币：网络与到账](/articles/how-to-transfer-crypto?series=crypto-basics){card}
+[币安注册与使用](/articles/how-to-buy-crypto-on-binance){card}
 
 1. **在接收端确认资产和网络。** 找到加密货币充值入口，选择准备转入的币种，再核对当前支持的网络、最低充值额和所需确认数。需要 Memo / Tag 的资产必须一并填写。
 2. **取得本人实时地址。** 旧记录用过 USDT 的 BSC 网络，但这不表示所有时候都应选 BSC。应以本次两端同时支持的网络为依据，不向文章图片中的地址转账。
@@ -144,7 +146,7 @@ Bybit 的交易、赚币与活动入口需要分别理解：现货是两种资�
 
 不是。回第六节：展示年化要换算成实际占用天数和额度，旧记录里的「555%」只是限额、限期条件下的历史示例；还要看赎回限制和产品风险。邀请返佣、新手任务和赚币年化分开算。阅读年化的方法可对照 Bitget 文第五节，但两所产品规则不同，不要套用对方的数字。
 
-[Bitget 怎么注册入金？认证、链上转入与赚币产品怎么看](/articles/crypto/k3RVVcw4){card}
+[Bitget 怎么注册入金？认证、链上转入与赚币产品怎么看](/articles/bitget-registration-and-funding){card}
 
 ### 邀请码忘了填，能补吗？
 
@@ -152,6 +154,6 @@ Bybit 的交易、赚币与活动入口需要分别理解：现货是两种资�
 
 如果想继续理解跨交易所转账和活动的区别，可以阅读：
 
-[币安注册与基础操作教程](/articles/crypto/GaM38JYk){card}
+[币安注册与基础操作教程](/articles/how-to-buy-crypto-on-binance){card}
 
 原教程的补充图片保留在[网盘资料](https://pan.quark.cn/s/58e380db5375?pwd=JhAm)。

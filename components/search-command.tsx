@@ -24,13 +24,12 @@ import { usePathname } from "next/navigation";
 import { virtualCardProducts } from "@/app/card/data";
 import { perkSections } from "@/app/perk/data";
 import { tools, type Tool } from "@/lib/data";
-import type { Article } from "@/lib/articles-data";
-import { genUid } from "@/lib/article-renderer";
+import type { ArticleListItem } from "@/lib/articles";
+import { getArticleRoute } from "@/lib/article-routes";
 import { quickAnswerItems, starterPaths } from "@/lib/get-started";
 import { getSafeExternalUrl } from "@/lib/security/external-links";
 import {
   CommandDialog,
-  CommandEmpty,
   CommandGroup,
   CommandInput,
   CommandList,
@@ -269,7 +268,9 @@ export function SearchCommand({
   const pathname = usePathname();
   const lastPathnameRef = useRef(pathname);
   const [search, setSearch] = useState("");
-  const [articles, setArticles] = useState<Article[]>([]);
+  const [articles, setArticles] = useState<ArticleListItem[] | null>(null);
+  const [articleLoadFailed, setArticleLoadFailed] = useState(false);
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const { guardHref, dialog: contentGateDialog } = useContentAccessGate();
 
   useEffect(() => {
@@ -281,12 +282,21 @@ export function SearchCommand({
   }, [onOpenChange, open, pathname]);
 
   useEffect(() => {
-    if (!open || articles.length > 0) return;
-    fetch("/api/articles-fs")
-      .then((response) => response.json())
-      .then((data: Article[]) => setArticles(Array.isArray(data) ? data : []))
-      .catch(() => setArticles([]));
-  }, [articles.length, open]);
+    if (!open || articles !== null) return;
+    const controller = new AbortController();
+    setArticleLoadFailed(false);
+    fetch("/api/articles-fs", { signal: controller.signal })
+      .then(async (response) => {
+        if (!response.ok) throw new Error("Article list unavailable");
+        const data = await response.json();
+        if (!Array.isArray(data)) throw new Error("Invalid article list");
+        if (!controller.signal.aborted) setArticles(data);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setArticleLoadFailed(true);
+      });
+    return () => controller.abort();
+  }, [articles, open, loadAttempt]);
 
   const searchItems = useMemo<SearchItem[]>(() => {
     const starterItems = starterPaths.map((path) => ({
@@ -311,10 +321,10 @@ export function SearchCommand({
       priority: 86,
     }));
 
-    const articleItems = articles.slice(0, 80).map((article) => ({
+    const articleItems = (articles ?? []).map((article) => ({
       id: `article-${article.id}`,
       label: article.title,
-      href: `/articles/${article.categoryId}/${genUid(article.id)}`,
+      href: getArticleRoute(article),
       description: article.summary || "查看完整教程",
       group: "文章教程" as const,
       icon: FileText,
@@ -443,7 +453,14 @@ export function SearchCommand({
         onKeyDown={handleInputKeyDown}
       />
       <CommandList>
-        <CommandEmpty>
+        {articles === null && search.trim() && (
+          <div role="status" className="px-3 py-2 text-sm text-slate-500">
+            {articleLoadFailed ? (
+              <>文章列表加载失败。 <button type="button" className="underline" onClick={() => setLoadAttempt(n => n + 1)}>重新加载</button></>
+            ) : "正在加载文章…"}
+          </div>
+        )}
+        {articles !== null && filteredItems.length === 0 && (
           <div className="px-3 py-6 text-center">
             <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
               没有直接结果
@@ -464,7 +481,7 @@ export function SearchCommand({
               ))}
             </div>
           </div>
-        </CommandEmpty>
+        )}
 
         {(Object.entries(itemsByGroup) as [SearchGroup, SearchItem[]][]).map(([group, items]) => (
           items.length > 0 && (

@@ -1,5 +1,7 @@
 ---
 id: bitget-exchange
+slug: bitget-registration-and-funding
+seoTitle: Bitget 交易所注册与入金教程：邀请码、认证和链上充值
 guideAudience: 资金已在本人钱包或其他交易所，想了解如何转入 Bitget 的用户 | 准备比较 Bitget 简单赚币与活动，担心把奖励误算成收益的人
 guideOutcomes: 逐项核对注册、安全设置、转入到账与现货订单记录 | 分辨不同赚币产品的资金占用、结算币种和活动成本
 guidePrepare: 准备本人身份资料和可控制的转出账户；先检查服务地区及具体产品资格，再核对币种、网络、实时地址、最低金额与手续费。
@@ -8,7 +10,7 @@ title: Bitget 怎么注册入金？认证、链上转入与赚币产品怎么看
 categoryId: crypto
 date: 2026-04-10
 readTime: 25
-summary: 资产已在钱包或其他交易所时，Bitget 怎么完成注册认证、链上转入、现货买卖，以及简单赚币等产品的成本与风险怎么分开看。
+summary: 已有加密资产时，按图了解 Bitget 交易所注册、填写邀请码、身份认证和链上入金，再核对现货交易、返佣与简单赚币；交易所账户与 Bitget Wallet Card 分开说明。
 imageLayout: portrait
 ---
 
@@ -20,8 +22,8 @@ imageLayout: portrait
 
 若你还在选第一次买币入口，或打算申请钱包卡，先看：
 
-[第一次买币去哪里](/articles/crypto/gHntO7zV?series=crypto-basics){card}
-[Bitget Wallet Card 怎么申请](/articles/vcard/WK8p1cCV){card}
+[第一次买币去哪里](/articles/how-to-choose-a-crypto-exchange?series=crypto-basics){card}
+[Bitget Wallet Card 怎么申请](/articles/bitget-wallet-card-eligibility-and-application){card}
 
 先核对本人地区、身份与具体产品的服务要求。Bitget 当前使用条款说明，服务会受地区限制，不能通过 VPN 绕过适用限制；填写其他地区资料也不会改变真实资格。本次核对日期为 **2026 年 11 月 7 日**。[Bitget 使用条款](https://www.bitget.com/support/articles/360014944032/)
 
@@ -29,7 +31,7 @@ imageLayout: portrait
 
 如果还不熟悉交易所、钱包和基础买币流程，可以先阅读：
 
-[币安注册与基础操作教程](/articles/crypto/GaM38JYk){card}
+[币安注册与基础操作教程](/articles/how-to-buy-crypto-on-binance){card}
 
 ## 二、注册认证与安全准备
 
@@ -71,15 +73,15 @@ imageLayout: portrait
 
 这一章讲的是**链上充值**。币安和欧易只是原图演示的两个转出端；其他本人账户能否转入，取决于双方支持的币种、网络与来源规则，不能写成“只能从这两家转入”。转出端与链上核对见：
 
-[币安怎么买币](/articles/crypto/GaM38JYk){card}
-[OKX 怎么买币](/articles/crypto/mAPQm7WZ){card}
-[转账网络与到账检查](/articles/crypto/oWHIVCLt?series=crypto-basics){card}
+[币安怎么买币](/articles/how-to-buy-crypto-on-binance){card}
+[OKX 怎么买币](/articles/how-to-buy-crypto-on-okx){card}
+[转账网络与到账检查](/articles/how-to-transfer-crypto?series=crypto-basics){card}
 
 ### 法币还想走 C2C／P2P 怎么办？
 
 若手里主要是法币、希望先买成 USDT 再入 Bitget，**不要在本篇另起一套完整买币长文**。先确认 Bitget 对你所在地区是否开放对应法币／C2C 入口；原则与订单核对（本人同名付款、只认订单内收款信息、异常停在原单）与通用 C2C 课相同：
 
-[C2C 怎么买 USDT：付款、收币与冻卡注意](/articles/crypto/mk7xplfU?series=crypto-basics){card}
+[C2C 怎么买 USDT：付款、收币与冻卡注意](/articles/how-to-buy-usdt-with-p2p?series=crypto-basics){card}
 
 入口名称可能写成 C2C、P2P 或快捷买币，以本人 App 为准。地区或产品不可用时，停在官方说明，不靠改居住地绕过。
 
@@ -214,7 +216,7 @@ Bitget 官方充值说明要求在接收端选择币种与网络、取得地址�
 
 按第二节：从官方渠道获取应用或打开官网，用本人邮箱或手机号注册，提交前填写邀请码 **wise5130**（小写）并核对一次。提交后看邀请关系是否绑定，再完成身份认证和安全设置。若注册时忘了填，见邀请码专文，不要为此注销或借用证件。
 
-[Bitget 忘记填邀请码或想换绑怎么办？](/articles/crypto/o85j85GH){card}
+[Bitget 忘记填邀请码或想换绑怎么办？](/articles/bitget-referral-code-change-and-binding){card}
 
 ### Bitget / bitget官方怎么下载？
 
@@ -228,7 +230,7 @@ Bitget 官方充值说明要求在接收端选择币种与网络、取得地址�
 
 先确认 Bitget 对你所在地区是否开放对应法币或 C2C 入口；原则与订单核对见第三节短段，以及通用 C2C 文。入口不可用时，停在官方说明。
 
-[C2C 怎么买 USDT？币安付款、收币、到账与冻卡注意](/articles/crypto/mk7xplfU){card}
+[C2C 怎么买 USDT？币安付款、收币、到账与冻卡注意](/articles/how-to-buy-usdt-with-p2p){card}
 
 ### 稳定币理财、简单赚币安全吗？年化是保证收益吗？
 
@@ -238,6 +240,6 @@ Bitget 官方充值说明要求在接收端选择币种与网络、取得地址�
 
 本篇现货核对之后，先读现货与合约的区别，不要一进 App 就开合约。
 
-[买币和开合约有什么区别？现货、杠杆与强平入门](/articles/crypto/gQbW1WDG){card}
+[买币和开合约有什么区别？现货、杠杆与强平入门](/articles/crypto-spot-vs-futures-trading){card}
 
 原教程图片资料保留在[网盘](https://pan.quark.cn/s/d9773159ac4f?pwd=xG45)。

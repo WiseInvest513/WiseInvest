@@ -1,5 +1,7 @@
 ---
 id: us-stock-first-order
+seoTitle: 美股第一次怎么下单？市价、限价与成交状态入门
+slug: how-to-place-your-first-us-stock-order
 title: 第一次买美股：从看懂报价到确认订单成交
 categoryId: domestic
 articleType: concept
@@ -23,7 +25,7 @@ readTime: 12
 
 进入订单前，再看一次资金：这次打算用自己的美元现金，还是账户允许产生借款？“购买力”很大，不代表可用美元现金同样多。余额和账户类型还没理清，可以先读前一篇。
 
-[账户余额与购买力](/articles/domestic/oe62xl0g){card}
+[账户余额与购买力](/articles/brokerage-cash-buying-power-and-margin){card}
 
 ## 二、最新价、买价和卖价，分别是谁的价格
 
@@ -124,8 +126,8 @@ readTime: 12
 
 这篇先把一笔普通买单讲完整。接下来再分清成交后的资金结算与可提取金额，把“可以买”与“可以转回银行”接起来。
 
-[资金到账与提取状态](/articles/domestic/QKEIghQr){card}
+[资金到账与提取状态](/articles/brokerage-deposits-settlement-and-withdrawals){card}
 
 需要把开户、资金准备、订单和退出串成一条路线时，可以回到综合指南。
 
-[美股投资全流程](/articles/domestic/carWp7d7){card}
+[美股投资全流程](/articles/how-to-invest-in-us-stocks){card}

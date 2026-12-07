@@ -1,3 +1,4 @@
+import { loadTsModule } from './helpers/load-ts-module.mjs';
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -14,7 +15,7 @@ const compiled = ts.transpileModule(source, {
 const module = { exports: {} };
 new Function("require", "module", "exports", compiled)(name => {
   if (name.endsWith('.module.css')) return { default: new Proxy({}, { get: (_, key) => key }) };
-  if (name === '@/lib/article-vip-invitation') return require('../lib/article-vip-invitation.ts');
+  if (name === '@/lib/article-vip-invitation') return loadTsModule('lib/article-vip-invitation.ts');
   return require(name);
 }, module, module.exports);
 const { ArticleVipInvitation } = module.exports;
@@ -41,7 +42,7 @@ for (const [name, invitation] of [
 }
 
 test('Bitget application selects the actual exchange; unknown products never become arbitrary parameters', () => {
-  const { getArticleVipApplyHref } = require('../lib/article-vip-invitation.ts');
+  const { getArticleVipApplyHref } = loadTsModule('lib/article-vip-invitation.ts');
   assert.equal(getArticleVipApplyHref({platform: 'Bitget', kind: 'exchange'}), '/vip/apply?partner=bitget');
   assert.equal(getArticleVipApplyHref({platform: 'constructor', kind: 'broker'}), '/vip/apply');
 });

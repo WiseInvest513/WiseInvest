@@ -27,7 +27,7 @@ function harness() {
     './article-card.module.css': { __esModule: true, default: classNames },
     '@/components/content-access-gate': { ProtectedContentLink },
     '@/lib/article-covers': { ARTICLE_COVER_WIDTH: 640, ARTICLE_COVER_HEIGHT: 360, articleCovers: { covered: { src: '/images/articles/covers/bitget-referral.webp', alt: 'Bitget referral cover', topics: ['Bitget', '邀请码'] } } },
-    '@/lib/article-uid': { genUid: () => 'stable-uid' },
+    '@/lib/article-routes': { getArticleRoute: () => '/articles/example-guide' },
     '@/lib/articles-data': { categories: [{ id: 'crypto', name: '加密货币' }], subcategories: [] },
   };
   const compiled = ts.transpileModule(source, {
@@ -54,7 +54,7 @@ test('compact is opt-in and keeps the same permission-aware link and canonical r
   const original = h.render();
   assert.equal(compact.type, ProtectedContentLink);
   assert.equal(compact.props.href, original.props.href);
-  assert.equal(compact.props.href, '/articles/crypto/stable-uid');
+  assert.equal(compact.props.href, '/articles/example-guide');
   assert.equal(compact.props.prefetch, false);
   assert.equal(compact.props['aria-label'], original.props['aria-label']);
   assert.equal(compact.props['data-article-card'], 'compact');

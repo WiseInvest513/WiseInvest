@@ -1,0 +1,3333 @@
+{
+  "scope": "150 条实际 Google 查询记录；128 篇追加审阅与 2 篇补充主词均完成。新增 Gate 交易所文章沿用已观察的注册查询。检索结果不代表搜索量或所有事实复核。",
+  "records": [
+    {
+      "id": "kraken",
+      "query": "Kraken 海妖 注册 入金 出金",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "kraken-guide"
+      ],
+      "searchUrl": "https://www.google.com/search?q=Kraken%20%E6%B5%B7%E5%A6%96%20%E6%B3%A8%E5%86%8C%20%E5%85%A5%E9%87%91%20%E5%87%BA%E9%87%91",
+      "observedDomains": [
+        "grenade.tw",
+        "murmurcats.com",
+        "kraken.com",
+        "support.kraken.com",
+        "hankexploring.com"
+      ],
+      "observation": "结果同时覆盖注册/KYC、加密入金与银行提现；相关搜索出现众安、美元与港卡。",
+      "decision": "主标题覆盖注册与出入金；众安、iFAST 是章节细分，不把全文缩成出金单项。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关搜索；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "bitcoin",
+      "query": "如何购买比特币 新手",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "how-to-buy-bitcoin"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E5%A6%82%E4%BD%95%E8%B4%AD%E4%B9%B0%E6%AF%94%E7%89%B9%E5%B8%81%20%E6%96%B0%E6%89%8B",
+      "observedDomains": [
+        "bitcoin.org",
+        "binance.com",
+        "futuhk.com",
+        "ledger.com"
+      ],
+      "observation": "结果以购买步骤、渠道、钱包保管为主；相关问题涉及地区资格与最低购买量。",
+      "decision": "保留购买总入口，与平台专篇和 P2P 操作课分工；不把地区资格写成保证。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关搜索；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "nasdaq",
+      "query": "纳斯达克基金 怎么买",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "nasdaq-investment-guide"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E7%BA%B3%E6%96%AF%E8%BE%BE%E5%85%8B%E5%9F%BA%E9%87%91%20%E6%80%8E%E4%B9%88%E4%B9%B0",
+      "observedDomains": [
+        "nasdaq.com",
+        "firstrade.com",
+        "hangseng.com",
+        "zhuanlan.zhihu.com"
+      ],
+      "observation": "结果混合人民币 QDII、场内 ETF、海外账户；存在限购与开户需求。",
+      "decision": "渠道选择文保留投资入口比较定位；具体下单另由实操篇承接。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关搜索；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "earnings",
+      "query": "美股财报 怎么看 营收 现金流",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "us-earnings-reading"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E7%BE%8E%E8%82%A1%E8%B4%A2%E6%8A%A5%20%E6%80%8E%E4%B9%88%E7%9C%8B%20%E8%90%A5%E6%94%B6%20%E7%8E%B0%E9%87%91%E6%B5%81",
+      "observedDomains": [
+        "oanda.com",
+        "moomoo.com",
+        "futuhk.com",
+        "invest-nav.com"
+      ],
+      "observation": "结果有三张表入门、营收/EPS/指引解读与现金流专题。",
+      "decision": "通用阅读教程从真实材料到财务判断；公司与单一指标文章分别承接后续问题。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关搜索；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "chatgpt",
+      "query": "ChatGPT Plus 怎么订阅 支付",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "chatgpt-how-to-subscribe"
+      ],
+      "searchUrl": "https://www.google.com/search?q=ChatGPT%20Plus%20%E6%80%8E%E4%B9%88%E8%AE%A2%E9%98%85%20%E6%94%AF%E4%BB%98",
+      "observedDomains": [
+        "developer.cloud.tencent.com",
+        "wise.com",
+        "photonpay.com",
+        "xiaolincoding.com"
+      ],
+      "observation": "结果和相关问题集中在订阅渠道、支付方式与付款失败。",
+      "decision": "订阅操作文区别于选卡比较及稳定币充值到卡片的完整资金流程。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关搜索；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "bank",
+      "query": "香港银行 开户 资料 预约",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "bank-account-preparation"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E9%A6%99%E6%B8%AF%E9%93%B6%E8%A1%8C%20%E5%BC%80%E6%88%B7%20%E8%B5%84%E6%96%99%20%E9%A2%84%E7%BA%A6",
+      "observedDomains": [
+        "bochk.com",
+        "hangseng.com",
+        "eticketing.hsbc.com.hk",
+        "hsbc.com.hk"
+      ],
+      "observation": "主要结果是银行官方预约和开户材料入口；并非投资回报比较。",
+      "decision": "这是境外开户准备文章的香港需求子集；其余地区需求仍需各自检索。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关搜索；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "memory",
+      "query": "HBM DRAM NAND 区别",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "memory-hbm-dram-nand"
+      ],
+      "searchUrl": "https://www.google.com/search?q=HBM%20DRAM%20NAND%20%E5%8C%BA%E5%88%AB",
+      "observedDomains": [
+        "zhuanlan.zhihu.com",
+        "eet-china.com",
+        "knowledge.hket.com",
+        "blog.csdn.net"
+      ],
+      "observation": "结果偏向存储分类、用途与原理；现稿重点是 HBM 对 DRAM 硅资源的取舍。",
+      "decision": "排除将现稿包装为完整存储百科；保留产能主题。主关键词 HBM 挤占 DRAM 产能尚待单独检索。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关搜索；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "nvidia",
+      "query": "英伟达 财报 分析 毛利率 网络业务",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "nvidia-business-earnings"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E8%8B%B1%E4%BC%9F%E8%BE%BE%20%E8%B4%A2%E6%8A%A5%20%E5%88%86%E6%9E%90%20%E6%AF%9B%E5%88%A9%E7%8E%87%20%E7%BD%91%E7%BB%9C%E4%B8%9A%E5%8A%A1",
+      "observedDomains": [
+        "blogs.nvidia.cn",
+        "xueqiu.com",
+        "moomoo.com",
+        "chinastarmarket.cn"
+      ],
+      "observation": "结果含当季财报公告、财报站与毛利率/指引复盘，时效性明显。",
+      "decision": "现稿定位财报阅读方法与业务理解，不宣称最新季度数字，不机械加入当前年份。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关搜索；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "broadcom",
+      "query": "博通 靠什么赚钱 ASIC 软件 业务",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "broadcom-business-earnings"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E5%8D%9A%E9%80%9A%20%E9%9D%A0%E4%BB%80%E4%B9%88%E8%B5%9A%E9%92%B1%20ASIC%20%E8%BD%AF%E4%BB%B6%20%E4%B8%9A%E5%8A%A1",
+      "observedDomains": [
+        "eefocus.com",
+        "pressplay.cc",
+        "huxiu.com",
+        "36kr.com"
+      ],
+      "observation": "结果同时关注定制芯片、网络和基础设施软件；相关搜索有公司业务和股票代码。",
+      "decision": "保留公司商业模式主线；GPU/ASIC 比较专题承担技术选型问题。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关搜索；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "binance",
+      "query": "币安 注册 邀请码 手续费 返佣",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "biance-guide"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E5%B8%81%E5%AE%89%20%E6%B3%A8%E5%86%8C%20%E9%82%80%E8%AF%B7%E7%A0%81%20%E6%89%8B%E7%BB%AD%E8%B4%B9%20%E8%BF%94%E4%BD%A3",
+      "observedDomains": [
+        "binance.com/square",
+        "binance.com/activity/referral/offers",
+        "rayskyinvest.com",
+        "blog.udn.com"
+      ],
+      "observation": "出现邀请码注册与返佣查询；大量结果是社区帖及渠道推广，不等于官方规则。",
+      "decision": "注册买币主篇承接新账户；元标题写明邀请码与手续费，收益比例继续读取已确认配置。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关搜索；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "binance-rebind",
+      "query": "币安 邀请码 忘记填 补绑",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "binance-referral"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E5%B8%81%E5%AE%89%20%E9%82%80%E8%AF%B7%E7%A0%81%20%E5%BF%98%E8%AE%B0%E5%A1%AB%20%E8%A1%A5%E7%BB%91",
+      "observedDomains": [
+        "binance.com/square",
+        "rayskyinvest.com",
+        "murmurcats.com"
+      ],
+      "observation": "结果集中于漏填补救、老账户条件与查询邀请关系。",
+      "decision": "保留独立补绑文和旧账户状态判断；不能将新注册入口当作所有补绑方式。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关搜索；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "bitget",
+      "query": "Bitget 注册 邀请码 返佣",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "bitget-exchange"
+      ],
+      "searchUrl": "https://www.google.com/search?q=Bitget%20%E6%B3%A8%E5%86%8C%20%E9%82%80%E8%AF%B7%E7%A0%81%20%E8%BF%94%E4%BD%A3",
+      "observedDomains": [
+        "bitget.com",
+        "web3.bitget.com",
+        "blog.udn.com"
+      ],
+      "observation": "结果混入交易所、代理商后台和 Wallet Card 消费返佣。",
+      "decision": "明确交易所账户；钱包卡另设教程，不混用同品牌收益及邀请规则。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关搜索；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "bitget-rebind",
+      "query": "Bitget 邀请码 忘记填 换绑",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "bitget-referral"
+      ],
+      "searchUrl": "https://www.google.com/search?q=Bitget%20%E9%82%80%E8%AF%B7%E7%A0%81%20%E5%BF%98%E8%AE%B0%E5%A1%AB%20%E6%8D%A2%E7%BB%91",
+      "observedDomains": [
+        "vocus.cc",
+        "george-dewi.com",
+        "coindada.com",
+        "bgw.live"
+      ],
+      "observation": "结果包含不能补填、注销等待、补救绑定等相互冲突说法，还混入钱包卡绑定。",
+      "decision": "标题用能否补绑的问句；现有渠道反馈与官方条款冲突保留，不能宣传所有账户直接换绑。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关搜索；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "okx",
+      "query": "欧易 OKX 注册 邀请码 手续费返佣",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "okx-guide"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E6%AC%A7%E6%98%93%20OKX%20%E6%B3%A8%E5%86%8C%20%E9%82%80%E8%AF%B7%E7%A0%81%20%E6%89%8B%E7%BB%AD%E8%B4%B9%E8%BF%94%E4%BD%A3",
+      "observedDomains": [
+        "okx.com/affiliates",
+        "okx.com/web3",
+        "kevin-wu.org",
+        "rayskyinvest.com"
+      ],
+      "observation": "结果既有交易所返佣也有 DEX 邀请计划，相关问题关注邀请码用途和费率。",
+      "decision": "主篇明确交易所注册/C2C/现货；不把 DEX 钱包邀请规则套入交易所账户。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关搜索；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "gate",
+      "query": "Gate 注册 邀请码 返佣",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "Gate-vcard",
+        "gate-exchange-guide"
+      ],
+      "searchUrl": "https://www.google.com/search?q=Gate%20%E6%B3%A8%E5%86%8C%20%E9%82%80%E8%AF%B7%E7%A0%81%20%E8%BF%94%E4%BD%A3",
+      "observedDomains": [
+        "gate.com",
+        "youtube.com",
+        "digitalyoming.com",
+        "vocus.cc"
+      ],
+      "observation": "结果混合交易所注册、Gate Wallet 和 Gate Card 推荐计划。",
+      "decision": "已补 Gate 交易所独立教程；Gate Card 原文继续承接卡片申请，渠道主教程及 Predict 注册入口改接交易所文章。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关搜索；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "exchange-comparison",
+      "query": "买币选择哪个交易所 手续费 币安 欧易 Bitget",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "crypto-buying-platforms"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E4%B9%B0%E5%B8%81%E9%80%89%E6%8B%A9%E5%93%AA%E4%B8%AA%E4%BA%A4%E6%98%93%E6%89%80%20%E6%89%8B%E7%BB%AD%E8%B4%B9%20%E5%B8%81%E5%AE%89%20%E6%AC%A7%E6%98%93%20Bitget",
+      "observedDomains": [
+        "dabaiketang.com",
+        "blog.udn.com",
+        "george-dewi.com",
+        "mitrade.com",
+        "m.cnyes.com",
+        "futuhk.com"
+      ],
+      "observation": "结果集中于平台对比、手续费、安全与交易深度；相关问题包括币安与欧易哪个好、费率及支持国家。",
+      "decision": "主篇承接选择与成本比较，再进入各平台注册文；没有核验实时费率表，不宣称某家最低。",
+      "evidenceType": "实际浏览搜索结果标题、相关问题及相关搜索；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "p2p-buy",
+      "query": "C2C 怎么买 USDT 币安 付款 到账",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "crypto-c2c-funding"
+      ],
+      "searchUrl": "https://www.google.com/search?q=C2C%20%E6%80%8E%E4%B9%88%E4%B9%B0%20USDT%20%E5%B8%81%E5%AE%89%20%E4%BB%98%E6%AC%BE%20%E5%88%B0%E8%B4%A6",
+      "observedDomains": [
+        "p2p.binance.com",
+        "c2c.binance.com",
+        "binance.com",
+        "help.mp.net",
+        "cointrailhub.com"
+      ],
+      "observation": "结果包含官方 C2C 买币入口、网站/App 教程，相关搜索关注付款方式、流程图片、转账和价格。",
+      "decision": "搜索标题补上 P2P 同义词；摘要聚焦订单、付款、放币与划转。冻卡问题由独立文章深入讲，不把它当作每次买币必经步骤。",
+      "evidenceType": "实际浏览搜索结果标题、相关问题及相关搜索；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "crypto-transfer",
+      "query": "USDT 转币 网络 地址 TRC20 ERC20 怎么选",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "crypto-transfer-basics"
+      ],
+      "searchUrl": "https://www.google.com/search?q=USDT%20%E8%BD%AC%E5%B8%81%20%E7%BD%91%E7%BB%9C%20%E5%9C%B0%E5%9D%80%20TRC20%20ERC20%20%E6%80%8E%E4%B9%88%E9%80%89",
+      "observedDomains": [
+        "binance.com/square",
+        "safeheron.com",
+        "blog.csdn.net",
+        "rich01.com",
+        "51coin.org"
+      ],
+      "observation": "自然结果集中于 ERC20、TRC20、BEP20 的区别、地址和网络选择；相关问题关注地址查询与 USDT 转账。",
+      "decision": "用 USDT 转账承接入口，正文保留双端兼容、地址/Memo、净到账及确认核对。本文没有完整网络费率横评，标题不承诺哪条链最便宜。",
+      "evidenceType": "实际浏览搜索结果标题、相关问题及相关搜索；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "crypto-cashout",
+      "query": "怎么卖币 USDT 提现到银行卡",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "crypto-selling-and-cashout"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E6%80%8E%E4%B9%88%E5%8D%96%E5%B8%81%20USDT%20%E6%8F%90%E7%8E%B0%E5%88%B0%E9%93%B6%E8%A1%8C%E5%8D%A1",
+      "observedDomains": [
+        "binance.com/square",
+        "bybit.com",
+        "chengxulvtu.net",
+        "bitcoin.com",
+        "osl.com"
+      ],
+      "observation": "结果包含 P2P 卖币、银行转账与法币退出；相关问题区分港卡、人民币及 USDT 收款，部分标题宣称秒到账。",
+      "decision": "使用银行提现的自然问法；正文先解释 USDT、平台法币余额和银行入账的区别，再分别衔接 Kraken 与 P2P。保留地区边界，不复制秒到账承诺。",
+      "evidenceType": "实际浏览搜索结果标题、相关问题及相关搜索；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "gate-card",
+      "query": "Gate Card 怎么申请 费用 Apple Pay 支付宝",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "Gate-vcard"
+      ],
+      "searchUrl": "https://www.google.com/search?q=Gate%20Card%20%E6%80%8E%E4%B9%88%E7%94%B3%E8%AF%B7%20%E8%B4%B9%E7%94%A8%20Apple%20Pay%20%E6%94%AF%E4%BB%98%E5%AE%9D",
+      "observedDomains": [
+        "blog.dqtx.cc",
+        "wise-invest.org",
+        "m.10100.com",
+        "invest-nav.com",
+        "penchan.co",
+        "gate.com"
+      ],
+      "observation": "结果以开卡、资格、费用与移动支付为主；本次检索也出现本站既有 Gate 卡文章。单次结果不代表稳定排名或搜索量。",
+      "decision": "保留 Gate Card 原有标题和网址定位；交易所注册返佣另记内容缺口，不将这篇卡片教程改装成全功能交易所教程。",
+      "evidenceType": "实际浏览搜索结果标题、相关问题及相关搜索；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-bybit-guide",
+      "query": "Bybit 大陆还能注册吗",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "bybit-guide"
+      ],
+      "searchUrl": "https://www.google.com/search?q=Bybit%20%E5%A4%A7%E9%99%86%E8%BF%98%E8%83%BD%E6%B3%A8%E5%86%8C%E5%90%97",
+      "observedDomains": [
+        "bybit.com",
+        "invest-nav.com",
+        "dabaiketang.com",
+        "kkinvesting.io"
+      ],
+      "observation": "结果同时出现官方海外华人指南、受限地区说明及互相矛盾的旧注册教程。",
+      "decision": "突出居住地资格与认证；保留正文限制条件，不把海外华人证件支持改写为大陆居住用户均可开户。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-crypto-account-security",
+      "query": "交易所 谷歌验证器 换手机 恢复",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "crypto-account-security"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E4%BA%A4%E6%98%93%E6%89%80%20%E8%B0%B7%E6%AD%8C%E9%AA%8C%E8%AF%81%E5%99%A8%20%E6%8D%A2%E6%89%8B%E6%9C%BA%20%E6%81%A2%E5%A4%8D",
+      "observedDomains": [
+        "binance.com",
+        "gate.com",
+        "bybitglobal.com",
+        "nodeseek.com"
+      ],
+      "observation": "结果集中于验证器换机、迁移、丢失后账户恢复。",
+      "decision": "标题明确换机恢复；正文已有换机前备份和丢失后联系官方两条路径，不承诺通用重置按钮。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-crypto-c2c-freeze",
+      "query": "C2C 买 USDT 银行卡冻结怎么办",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "crypto-c2c-freeze"
+      ],
+      "searchUrl": "https://www.google.com/search?q=C2C%20%E4%B9%B0%20USDT%20%E9%93%B6%E8%A1%8C%E5%8D%A1%E5%86%BB%E7%BB%93%E6%80%8E%E4%B9%88%E5%8A%9E",
+      "observedDomains": [
+        "binance.com",
+        "okx.com",
+        "zhihu.com",
+        "global.v2ex.co"
+      ],
+      "observation": "官方帮助与用户讨论均聚焦冻结类型、处理和解冻时间。",
+      "decision": "保留冻卡排查定位；删除缺少依据的买方相对风险排序，不承诺快速解冻。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-crypto-cost-and-profit",
+      "query": "加密货币 成本价 手续费 盈亏 怎么算",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "crypto-cost-and-profit"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E5%8A%A0%E5%AF%86%E8%B4%A7%E5%B8%81%20%E6%88%90%E6%9C%AC%E4%BB%B7%20%E6%89%8B%E7%BB%AD%E8%B4%B9%20%E7%9B%88%E4%BA%8F%20%E6%80%8E%E4%B9%88%E7%AE%97",
+      "observedDomains": [
+        "binance.com",
+        "gate.com",
+        "moomoo.com",
+        "help.crypto.com",
+        "miniwebtool.com"
+      ],
+      "observation": "结果分为平台盈亏说明和在线计算器。",
+      "decision": "保留手算案例与部分卖出成本分摊；搜索标题明确现货，避免冒充在线计算器或税务计算。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-crypto-explorer-reading",
+      "query": "链上转账成功 但没到账 TxID 怎么查",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "crypto-explorer-reading"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E9%93%BE%E4%B8%8A%E8%BD%AC%E8%B4%A6%E6%88%90%E5%8A%9F%20%E4%BD%86%E6%B2%A1%E5%88%B0%E8%B4%A6%20TxID%20%E6%80%8E%E4%B9%88%E6%9F%A5",
+      "observedDomains": [
+        "osl.com",
+        "binance.com",
+        "support.token.im",
+        "safeheron.com"
+      ],
+      "observation": "官方 TxID 查询与到账状态排查居多；也有借加急工单推广邀请码的无关结果。",
+      "decision": "突出 TxID 和链上成功未到账；正文用 Ethereum 案例，保留链上确认和平台入账的区别。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-crypto-first-spot-trade",
+      "query": "BTC USDT 现货 限价 市价 买入 撤单",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "crypto-first-spot-trade"
+      ],
+      "searchUrl": "https://www.google.com/search?q=BTC%20USDT%20%E7%8E%B0%E8%B4%A7%20%E9%99%90%E4%BB%B7%20%E5%B8%82%E4%BB%B7%20%E4%B9%B0%E5%85%A5%20%E6%92%A4%E5%8D%95",
+      "observedDomains": [
+        "hotcoin.com",
+        "okx.com",
+        "mexc.com",
+        "futuhk.com"
+      ],
+      "observation": "结果涵盖市价限价选择、现货订单类型和交易参数。",
+      "decision": "与买比特币总入口区分，聚焦下单、部分成交和撤单；保留假设价格与费用例子。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-crypto-first-steps",
+      "query": "BTC ETH USDT 有什么区别",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "crypto-first-steps"
+      ],
+      "searchUrl": "https://www.google.com/search?q=BTC%20ETH%20USDT%20%E6%9C%89%E4%BB%80%E4%B9%88%E5%8C%BA%E5%88%AB",
+      "observedDomains": [
+        "binance.com",
+        "zhihu.com",
+        "wise-invest.org",
+        "okx.com",
+        "mitrade.com"
+      ],
+      "observation": "结果主要是三种资产用途比较、交易对与稳定币；本站同题文章也出现。",
+      "decision": "原标题与摘要已经覆盖读者问题，保留；不扩成行情或涨跌预测页。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-crypto-market-basics",
+      "query": "加密货币 市值 FDV 流通量 怎么看",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "crypto-market-basics"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E5%8A%A0%E5%AF%86%E8%B4%A7%E5%B8%81%20%E5%B8%82%E5%80%BC%20FDV%20%E6%B5%81%E9%80%9A%E9%87%8F%20%E6%80%8E%E4%B9%88%E7%9C%8B",
+      "observedDomains": [
+        "bitcoin.com",
+        "hotcoin.com",
+        "blog.fizen.io",
+        "bybit.com",
+        "binance.com"
+      ],
+      "observation": "结果明确围绕市值、完全稀释估值及代币解锁。",
+      "decision": "搜索标题加入正文已解释的 FDV；保留虚构数字示例，不把市值当作实际流入资金。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-crypto-practice-check",
+      "query": "加密货币 入门 交易 练习题",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "crypto-practice-check"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E5%8A%A0%E5%AF%86%E8%B4%A7%E5%B8%81%20%E5%85%A5%E9%97%A8%20%E4%BA%A4%E6%98%93%20%E7%BB%83%E4%B9%A0%E9%A2%98",
+      "observedDomains": [
+        "apps.apple.com",
+        "play.google.com",
+        "binance.com",
+        "brainax.io",
+        "wise-invest.org"
+      ],
+      "observation": "结果多为课程、学习应用和基础问答；未观察到明确的独立练习题主流结果类型。",
+      "decision": "保留纸面练习的系列辅助定位，不宣称关键词有高搜索量，也不包装成交易工具。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-crypto-spot-futures",
+      "query": "现货和合约有什么区别 杠杆 爆仓",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "crypto-spot-futures"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E7%8E%B0%E8%B4%A7%E5%92%8C%E5%90%88%E7%BA%A6%E6%9C%89%E4%BB%80%E4%B9%88%E5%8C%BA%E5%88%AB%20%E6%9D%A0%E6%9D%86%20%E7%88%86%E4%BB%93",
+      "observedDomains": [
+        "zhihu.com",
+        "binance.com",
+        "osl.com",
+        "bybit.com",
+        "rich01.com"
+      ],
+      "observation": "结果集中比较现货、现货杠杆及合约，解释爆仓。",
+      "decision": "原标题与正文已匹配；保留保证金、标记价格和资金费率的范围，不增加杠杆操作诱导。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-crypto-stablecoin-basics",
+      "query": "USDT USDC 和美元 有什么区别",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "crypto-stablecoin-basics"
+      ],
+      "searchUrl": "https://www.google.com/search?q=USDT%20USDC%20%E5%92%8C%E7%BE%8E%E5%85%83%20%E6%9C%89%E4%BB%80%E4%B9%88%E5%8C%BA%E5%88%AB",
+      "observedDomains": [
+        "zhihu.com",
+        "preface.ai",
+        "hsbc.com.hk",
+        "blog.valr.com",
+        "news.cn",
+        "okx.com"
+      ],
+      "observation": "结果涵盖 USDT/USDC 比较以及稳定币是否等同美元，相关问题出现安全性比较。",
+      "decision": "保留美元存款、代币、平台余额、赎回和多链区别；不改成最安全排名或收益推荐。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-crypto-wallet-first-use",
+      "query": "MetaMask 钱包 创建 备份 恢复 教程",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "crypto-wallet-first-use"
+      ],
+      "searchUrl": "https://www.google.com/search?q=MetaMask%20%E9%92%B1%E5%8C%85%20%E5%88%9B%E5%BB%BA%20%E5%A4%87%E4%BB%BD%20%E6%81%A2%E5%A4%8D%20%E6%95%99%E7%A8%8B",
+      "observedDomains": [
+        "blog.csdn.net",
+        "support.metamask.io",
+        "juejin.cn",
+        "bingx.com"
+      ],
+      "observation": "结果多为建钱包和备份教程，官方结果中的 Snaps 恢复并不等于主钱包恢复。",
+      "decision": "标题明确正文使用的 MetaMask；保留助记词模式和 Ethereum 演示边界，不混入 Snaps。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-crypto-wallet-permissions",
+      "query": "钱包 授权 签名 区别 撤销授权",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "crypto-wallet-permissions"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E9%92%B1%E5%8C%85%20%E6%8E%88%E6%9D%83%20%E7%AD%BE%E5%90%8D%20%E5%8C%BA%E5%88%AB%20%E6%92%A4%E9%94%80%E6%8E%88%E6%9D%83",
+      "observedDomains": [
+        "binance.com",
+        "lucifer.ren",
+        "coinxtm.com",
+        "cloud.tencent.com",
+        "datawallet.com"
+      ],
+      "observation": "结果涵盖 Approve、可疑授权撤销及签名钓鱼。",
+      "decision": "标题突出机制与撤销；保留断开连接不等于撤销、离线签名也可能有权限后果的解释。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-biyapay",
+      "query": "BiyaPay 怎么买美股和汇款",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "biyapay"
+      ],
+      "searchUrl": "https://www.google.com/search?q=BiyaPay%20%E6%80%8E%E4%B9%88%E4%B9%B0%E7%BE%8E%E8%82%A1%E5%92%8C%E6%B1%87%E6%AC%BE",
+      "observedDomains": [
+        "biyapay.com",
+        "techflowpost.com",
+        "card-fi.com",
+        "news.tom.com"
+      ],
+      "observation": "结果集中于 USDT 入金、美港股开户、跨境汇款，虚拟卡属于综合使用指南中的附属功能。",
+      "decision": "搜索标题把已有正文的 USDT 入金、买股与银行汇款写清楚，保留综合指南；清理重复的功能引言与缺乏依据的低成本、安全表述。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-stablestock",
+      "query": "StableStock 怎么入金买港股",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "stablestock"
+      ],
+      "searchUrl": "https://www.google.com/search?q=StableStock%20%E6%80%8E%E4%B9%88%E5%85%A5%E9%87%91%E4%B9%B0%E6%B8%AF%E8%82%A1",
+      "observedDomains": [
+        "wise-invest.org",
+        "safeheron.com",
+        "binance.com",
+        "dcard.tw"
+      ],
+      "observation": "精确品牌查询出现本站、稳定币买港股视频与证券基础设施介绍；结果数量与类型较有限。",
+      "decision": "保留现有注册、入金、申购标题和 slug；正文已标明旧界面与未核实文件，不包装成当前实测或免资格开户。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-StockCoin",
+      "query": "StockCoin 港股打新教程",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "StockCoin"
+      ],
+      "searchUrl": "https://www.google.com/search?q=StockCoin%20%E6%B8%AF%E8%82%A1%E6%89%93%E6%96%B0%E6%95%99%E7%A8%8B",
+      "observedDomains": [
+        "wise-invest-513.vercel.app",
+        "xueqiu.com",
+        "zhihu.com",
+        "zlglobal.htsc.com.hk",
+        "bit.com"
+      ],
+      "observation": "本站旧 Vercel 域名文章出现在结果；其余多数是泛港股打新教程，品牌专属信号较弱。",
+      "decision": "标题突出港股打新及与 IPO Earn 的区别；保留锁定与赎回口径冲突说明。旧域名索引另记为后续上线规范域检查，不在本轮提交搜索控制台。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-tokenized-us-stocks",
+      "query": "代币化美股和真实股票有什么区别",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "tokenized-us-stocks"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E4%BB%A3%E5%B8%81%E5%8C%96%E7%BE%8E%E8%82%A1%E5%92%8C%E7%9C%9F%E5%AE%9E%E8%82%A1%E7%A5%A8%E6%9C%89%E4%BB%80%E4%B9%88%E5%8C%BA%E5%88%AB",
+      "observedDomains": [
+        "foresightnews.pro",
+        "news.biyapay.com",
+        "bingx.com",
+        "hotcoin.com",
+        "osl.com",
+        "stockfeel.com.tw"
+      ],
+      "observation": "结果明确为代币化股票与传统股票的权利、运作和投资比较。",
+      "decision": "保留已匹配的标题、摘要与 slug；本文是产品权利比较，不能替代买股操作文；保留各产品独立资格与核验日期。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-predict",
+      "query": "Predict 怎么注册充值",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "predict"
+      ],
+      "searchUrl": "https://www.google.com/search?q=Predict%20%E6%80%8E%E4%B9%88%E6%B3%A8%E5%86%8C%E5%85%85%E5%80%BC",
+      "observedDomains": [
+        "gate.com",
+        "wise-invest.org",
+        "polymarkettutorials.com",
+        "predict.fun",
+        "binance.com"
+      ],
+      "observation": "结果混入 PredictIt、PREAI 代币购买和其他预测市场；官方 Predict.fun 充值说明直接相关。",
+      "decision": "搜索标题和摘要使用完整 Predict.fun，避免与 PredictIt、同名代币混淆；核心是注册、充值和结算，保留图表学习但不承诺胜率。Gate 注册卡片当前指向 Gate Card，已列为第二阶段内容缺口。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-bitget-vcard",
+      "query": "Bitget Wallet Card 大陆还能申请吗",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "bitget-vcard"
+      ],
+      "searchUrl": "https://www.google.com/search?q=Bitget%20Wallet%20Card%20%E5%A4%A7%E9%99%86%E8%BF%98%E8%83%BD%E7%94%B3%E8%AF%B7%E5%90%97",
+      "observedDomains": [
+        "web3.bitget.com",
+        "bgw.live",
+        "bitget.com",
+        "zhihu.com"
+      ],
+      "observation": "官方暂停新用户注册通知与旧申请教程、重新上线视频并存，读者首先需要确认自己是否属于可申请人群。",
+      "decision": "让搜索标题、摘要和导读先回答申请资格，避免原导读继续引导大陆新用户准备开卡；补入本轮核对的官方通知链接，保留旧流程作历史记录。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-bybit-vcard",
+      "query": "Bybit Card 大陆还能开吗",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "bybit-vcard"
+      ],
+      "searchUrl": "https://www.google.com/search?q=Bybit%20Card%20%E5%A4%A7%E9%99%86%E8%BF%98%E8%83%BD%E5%BC%80%E5%90%97",
+      "observedDomains": [
+        "bybit.com",
+        "wise-invest.org",
+        "kkinvesting.io",
+        "usdbee.com",
+        "nodeseek.com"
+      ],
+      "observation": "结果同时有官方支持国家说明、大陆身份开卡视频、旧返现教程及资格限制分析。",
+      "decision": "原标题、摘要与正文已匹配资格优先的问题，保留；居住地和身份不可混同，不照抄视频的零门槛承诺或历史返现。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-starryblu-is-ucard",
+      "query": "StarryBlu 是 U 卡还是银行",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "starryblu-is-ucard"
+      ],
+      "searchUrl": "https://www.google.com/search?q=StarryBlu%20%E6%98%AF%20U%20%E5%8D%A1%E8%BF%98%E6%98%AF%E9%93%B6%E8%A1%8C",
+      "observedDomains": [
+        "starryblu.com",
+        "github.com",
+        "binance.com",
+        "kdkh.com"
+      ],
+      "observation": "结果混用银行账户、U 卡与金融服务描述；官方公司与卡片页面并列。",
+      "decision": "标题明确银行、U 卡和支付账户的品类问题；正文已有 OCBC 收款资料不等于个人存款账户的解释，保留专门澄清定位。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-starryblu-passport-kyc",
+      "query": "StarryBlu 开户必须有护照吗",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "starryblu-passport-kyc"
+      ],
+      "searchUrl": "https://www.google.com/search?q=StarryBlu%20%E5%BC%80%E6%88%B7%E5%BF%85%E9%A1%BB%E6%9C%89%E6%8A%A4%E7%85%A7%E5%90%97",
+      "observedDomains": [
+        "blog.starryblu.com",
+        "github.com",
+        "zhihu.com",
+        "kdkh.com"
+      ],
+      "observation": "官方博客出现护照与 KYC 材料专文，另有护照开户及零门槛宣传教程。",
+      "decision": "保留原有护照问题标题和材料清单；不把证件满足条件写成保证开卡，保持与完整操作教程的内部链接分工。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-starryblu-vs-wise",
+      "query": "StarryBlu 和 Wise 哪个适合",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "starryblu-vs-wise"
+      ],
+      "searchUrl": "https://www.google.com/search?q=StarryBlu%20%E5%92%8C%20Wise%20%E5%93%AA%E4%B8%AA%E9%80%82%E5%90%88",
+      "observedDomains": [
+        "x.com",
+        "redman.blog",
+        "blog.nbvil.com",
+        "ifeed.cc"
+      ],
+      "observation": "结果以 Wise 平替、跨境汇款、多币种账户和实测视频为主。",
+      "decision": "保留场景比较标题与 slug；正文按收付款、卡片、材料和券商接受度对照，不把平替宣传或零损耗作为已确认结论。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-Benpay-vcard",
+      "query": "BenPay Delta Card 怎么开卡",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "Benpay-vcard"
+      ],
+      "searchUrl": "https://www.google.com/search?q=BenPay%20Delta%20Card%20%E6%80%8E%E4%B9%88%E5%BC%80%E5%8D%A1",
+      "observedDomains": [
+        "support.benpay.com",
+        "benpay.com",
+        "x.com"
+      ],
+      "observation": "官方开卡指引与旧免费、免 KYC 视频并列，相关问题也出现卡片升级维护。",
+      "decision": "把费用与保证金前置并引用官方原始规则；保留 Delta 申请教程，删除长期免费、免认证即安全和固定最低网络费等矛盾承诺。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-UUWallet-vcard",
+      "query": "UU Wallet 虚拟卡怎么申请",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "UUWallet-vcard"
+      ],
+      "searchUrl": "https://www.google.com/search?q=UU%20Wallet%20%E8%99%9A%E6%8B%9F%E5%8D%A1%E6%80%8E%E4%B9%88%E7%94%B3%E8%AF%B7",
+      "observedDomains": [
+        "gist.github.com",
+        "card-fi.com",
+        "x.com",
+        "sites.google.com",
+        "btcxiaolinzi.top"
+      ],
+      "observation": "结果混有零年费、免 KYC 和各版本费率宣传；读者仍以申请和消费成本为主。",
+      "decision": "原标题和 slug 保留；把安全领导者口号改成产品事实概括，不把开卡费返还当作消费永久免费。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-safepal-vcard",
+      "query": "SafePal Fiat24 怎么开卡",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "safepal-vcard"
+      ],
+      "searchUrl": "https://www.google.com/search?q=SafePal%20Fiat24%20%E6%80%8E%E4%B9%88%E5%BC%80%E5%8D%A1",
+      "observedDomains": [
+        "zhuanlan.zhihu.com",
+        "safepalsupport.zendesk.com",
+        "safepal.com",
+        "panewslab.com",
+        "vocus.cc"
+      ],
+      "observation": "结果围绕 Fiat24 开户、身份认证、激活与充值，兼有瑞士银行账户等容易混淆的宣传。",
+      "decision": "搜索标题加 Fiat24，摘要只承诺正文实际展开的申请与激活；汇款另有两篇专文，保留独立入口。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-MP-vcard",
+      "query": "MPCard 怎么开通绑定微信支付宝",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "MP-vcard"
+      ],
+      "searchUrl": "https://www.google.com/search?q=MPCard%20%E6%80%8E%E4%B9%88%E5%BC%80%E9%80%9A%E7%BB%91%E5%AE%9A%E5%BE%AE%E4%BF%A1%E6%94%AF%E4%BB%98%E5%AE%9D",
+      "observedDomains": [
+        "wise-invest.org",
+        "help.mp.net",
+        "x.com",
+        "zhuanlan.zhihu.com",
+        "dayuaiqian.com"
+      ],
+      "observation": "官方绑定支付宝和微信指南、本站申请教程及注册视频直接匹配。",
+      "decision": "保留原有标题、摘要和 slug，正文已覆盖云影/无界、充值与绑定；不恢复已退役瞬行卡的新申请入口。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-StarryBlu-vcard",
+      "query": "StarryBlu 怎么开户充值转账",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "StarryBlu-vcard"
+      ],
+      "searchUrl": "https://www.google.com/search?q=StarryBlu%20%E6%80%8E%E4%B9%88%E5%BC%80%E6%88%B7%E5%85%85%E5%80%BC%E8%BD%AC%E8%B4%A6",
+      "observedDomains": [
+        "starryblu.com",
+        "blog.starryblu.com",
+        "kdkh.com",
+        "github.com"
+      ],
+      "observation": "结果同时指向官方充值说明、跨境转账、国内收款与盈透入金实操。",
+      "decision": "保留全流程主教程，品类、护照和 Wise 比较由三个子主题分别承接；清理把支付账户等同港卡的总结与无条件秒到账表述。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-ucard-comparison",
+      "query": "U 卡哪张好手续费怎么比较",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "ucard-comparison"
+      ],
+      "searchUrl": "https://www.google.com/search?q=U%20%E5%8D%A1%E5%93%AA%E5%BC%A0%E5%A5%BD%E6%89%8B%E7%BB%AD%E8%B4%B9%E6%80%8E%E4%B9%88%E6%AF%94%E8%BE%83",
+      "observedDomains": [
+        "zhuanlan.zhihu.com",
+        "card-fi.com",
+        "blocktempo.com",
+        "github.com",
+        "news.qq.com"
+      ],
+      "observation": "结果以费率横评、多卡比较和筛选工具为主。",
+      "decision": "缩短过长搜索标题并保留完整文章标题；突出正文同笔订单成本与返现上限，避免统一最优排名。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-ucard-subscribe-chatgpt",
+      "query": "U 卡怎么充值订阅 ChatGPT",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "ucard-subscribe-chatgpt"
+      ],
+      "searchUrl": "https://www.google.com/search?q=U%20%E5%8D%A1%E6%80%8E%E4%B9%88%E5%85%85%E5%80%BC%E8%AE%A2%E9%98%85%20ChatGPT",
+      "observedDomains": [
+        "x.com",
+        "global.v2ex.co",
+        "chatgpt-plus.github.io",
+        "zhuanlan.zhihu.com",
+        "ucards.org"
+      ],
+      "observation": "结果集中开卡入金到订阅全流程，也混有特定卡商和代付推广。",
+      "decision": "保留串联完整资金与付款链路的定位，与选卡比较、官网结账字段两篇分开；删除面向编辑的薄内容说明。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-chatgpt-which-card",
+      "query": "ChatGPT 订阅用什么卡",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "chatgpt-which-card"
+      ],
+      "searchUrl": "https://www.google.com/search?q=ChatGPT%20%E8%AE%A2%E9%98%85%E7%94%A8%E4%BB%80%E4%B9%88%E5%8D%A1",
+      "observedDomains": [
+        "monica.im",
+        "cloud.tencent.com",
+        "mshop-app.com",
+        "chatgpt.com",
+        "familypro.io",
+        "zhuanlan.zhihu.com"
+      ],
+      "observation": "结果围绕国内信用卡、虚拟卡、付款失败与套餐，夹杂第三方代付方案。",
+      "decision": "搜索标题突出正文有实际反馈的三张卡，同时保留付款条件；本篇只负责选卡，与完整 U 卡充值链路和官网结账教程区分，不泛称逐卡全部实测。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-claude-how-to-subscribe",
+      "query": "Claude 怎么订阅账单地址怎么填",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "claude-how-to-subscribe"
+      ],
+      "searchUrl": "https://www.google.com/search?q=Claude%20%E6%80%8E%E4%B9%88%E8%AE%A2%E9%98%85%E8%B4%A6%E5%8D%95%E5%9C%B0%E5%9D%80%E6%80%8E%E4%B9%88%E5%A1%AB",
+      "observedDomains": [
+        "support.claude.com",
+        "sites.google.com",
+        "zhuanlan.zhihu.com",
+        "vmcardio.com",
+        "linux.do"
+      ],
+      "observation": "Claude 官方账单地址和付费账单 FAQ 直接出现，其他结果为开通或拒付教程。",
+      "decision": "现有标题已覆盖订阅、付款卡和账单地址，保留；正文已有月年付、真实账单字段与拒付排查，不添加地址生成器或防封保证。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-gamsgo-guide",
+      "query": "GamsGo 是什么怎么买订阅",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "gamsgo-guide"
+      ],
+      "searchUrl": "https://www.google.com/search?q=GamsGo%20%E6%98%AF%E4%BB%80%E4%B9%88%E6%80%8E%E4%B9%88%E4%B9%B0%E8%AE%A2%E9%98%85",
+      "observedDomains": [
+        "gamsgo.com",
+        "vocus.cc",
+        "jamespolik.pixnet.net",
+        "mikewudiary.tw"
+      ],
+      "observation": "结果以低价共享、合租代充、平台介绍和使用心得为主。",
+      "decision": "标题覆盖品牌是什么与怎么买，摘要明确账号及交付差异；保留第三方渠道定位，不将低价商品包装成官方独立 Plus。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-immersive-translate-guide",
+      "query": "沉浸式翻译怎么用",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "immersive-translate-guide"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E6%B2%89%E6%B5%B8%E5%BC%8F%E7%BF%BB%E8%AF%91%E6%80%8E%E4%B9%88%E7%94%A8",
+      "observedDomains": [
+        "immersivetranslate.com",
+        "zhuanlan.zhihu.com",
+        "notesstartup.com",
+        "blog.csdn.net"
+      ],
+      "observation": "官方快速开始、安装与网页功能页居前，其他结果是多场景教程。",
+      "decision": "把安装和核心使用场景写进标题，保留投资资料阅读入口；不把免费额度和无字幕识别包装成全部无限免费。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-easyclaw-ai-research-system",
+      "query": "EasyClaw 怎么做 AI 选股和盯盘",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "easyclaw-ai-research-system"
+      ],
+      "searchUrl": "https://www.google.com/search?q=EasyClaw%20%E6%80%8E%E4%B9%88%E5%81%9A%20AI%20%E9%80%89%E8%82%A1%E5%92%8C%E7%9B%AF%E7%9B%98",
+      "observedDomains": [
+        "easyclaw.com",
+        "blog.csdn.net",
+        "zhuanlan.zhihu.com",
+        "cloud.tencent.com",
+        "readray.ai"
+      ],
+      "observation": "官方桌面 Agent 介绍与 OpenClaw 选股、定时盯盘教程混合，部分视频以赚钱或自动交易吸引点击。",
+      "decision": "明确 EasyClaw 品牌与投研实操范围，不改成自动炒股收益页；章节标题去掉完美、最真实及不用担心判断等过度承诺，并补连续编号。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-SGB-register",
+      "query": "SGB 新加坡海湾银行开户",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "SGB-register"
+      ],
+      "searchUrl": "https://www.google.com/search?q=SGB%20%E6%96%B0%E5%8A%A0%E5%9D%A1%E6%B5%B7%E6%B9%BE%E9%93%B6%E8%A1%8C%E5%BC%80%E6%88%B7",
+      "observedDomains": [
+        "sgb.com",
+        "aizoos.com",
+        "hktop100.com",
+        "sina.com.cn"
+      ],
+      "observation": "结果聚焦 SGB 个人开户、巴林银行身份及法币与数字资产资金连接，官方开户页与中文流程并列。",
+      "decision": "保留开户资格、资金路径的现有标题摘要和 slug；正文已区分名称中的新加坡与实际巴林监管，不加入新加坡银行账户或免 CRS 承诺。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-wise-register",
+      "query": "Wise 怎么注册和验证账户",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "wise-register"
+      ],
+      "searchUrl": "https://www.google.com/search?q=Wise%20%E6%80%8E%E4%B9%88%E6%B3%A8%E5%86%8C%E5%92%8C%E9%AA%8C%E8%AF%81%E8%B4%A6%E6%88%B7",
+      "observedDomains": [
+        "wise.com",
+        "zhihu.com",
+        "youtube.com"
+      ],
+      "observation": "官方开户、身份验证和中国身份证说明与使用指南并列，需求集中在注册后究竟可用哪些功能。",
+      "decision": "保留注册、认证、账户功能区分的现有标题与摘要。正文已将注册、余额、收款资料和卡片分开，不把注册成功包装为开出美元本地收款资料。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-xianggangmayi-register",
+      "query": "香港蚂蚁银行怎么开户",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "xianggangmayi-register"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E9%A6%99%E6%B8%AF%E8%9A%82%E8%9A%81%E9%93%B6%E8%A1%8C%E6%80%8E%E4%B9%88%E5%BC%80%E6%88%B7",
+      "observedDomains": [
+        "antbank.hk",
+        "wise.com",
+        "moneyhero.com.hk",
+        "invest-nav.com",
+        "play.google.com"
+      ],
+      "observation": "结果含官方内地访客开户页、香港开户步骤和 Alipay 入口，香港地域是重要区分词。",
+      "decision": "保留香港地域和访港材料的标题摘要；与澳门蚂蚁独立，不承诺人在内地远程开通或证券奖励。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-zhongying-register",
+      "query": "中银香港开户需要什么材料",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "zhongying-register"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E4%B8%AD%E9%93%B6%E9%A6%99%E6%B8%AF%E5%BC%80%E6%88%B7%E9%9C%80%E8%A6%81%E4%BB%80%E4%B9%88%E6%9D%90%E6%96%99",
+      "observedDomains": [
+        "bochk.com",
+        "wise.com",
+        "moneyhero.com.hk",
+        "bankofchina.com"
+      ],
+      "observation": "官方手机开户、材料 PDF、见证开户与第三方访港攻略并列，材料与办理方式是核心问题。",
+      "decision": "搜索标题明确访港材料、手机申请和保安设置，避免与见证开户混淆；修正不加区分全部勾选声明的指导。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-bank-broker-funding-details",
+      "query": "券商入金收款人和汇款附言怎么填",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "bank-broker-funding-details"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E5%88%B8%E5%95%86%E5%85%A5%E9%87%91%E6%94%B6%E6%AC%BE%E4%BA%BA%E5%92%8C%E6%B1%87%E6%AC%BE%E9%99%84%E8%A8%80%E6%80%8E%E4%B9%88%E5%A1%AB",
+      "observedDomains": [
+        "cmbchina.com",
+        "xueqiu.com",
+        "boci.com.hk",
+        "rich01.com",
+        "alphalab.cc"
+      ],
+      "observation": "结果多为不同银行向券商汇款的表单、收款人和附言填写说明，也出现未到账排查。",
+      "decision": "搜索标题写明同名、收款人、账号与附言，正文六组字段和虚构案例能直接回答；保留通用字段指南，不发布固定收款账户。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-bank-fx-transfer-cost",
+      "query": "跨境汇款换汇总费用怎么算",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "bank-fx-transfer-cost"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E8%B7%A8%E5%A2%83%E6%B1%87%E6%AC%BE%E6%8D%A2%E6%B1%87%E6%80%BB%E8%B4%B9%E7%94%A8%E6%80%8E%E4%B9%88%E7%AE%97",
+      "observedDomains": [
+        "airwallex.com",
+        "worldfirst.com",
+        "boc.cn",
+        "remitly.com",
+        "wise.com",
+        "bochk.com"
+      ],
+      "observation": "结果围绕汇款手续费、汇率价差和净到账比较，既有银行价目表也有支付机构费用解释。",
+      "decision": "搜索标题对应总费用和净到账问题；保留虚构计算示例、固定费与价差的分界，不包装为实时汇率工具。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-tianxing-register",
+      "query": "大象银行原天星银行怎么开户",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "tianxing-register"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E5%A4%A7%E8%B1%A1%E9%93%B6%E8%A1%8C%E5%8E%9F%E5%A4%A9%E6%98%9F%E9%93%B6%E8%A1%8C%E6%80%8E%E4%B9%88%E5%BC%80%E6%88%B7",
+      "observedDomains": [
+        "elebank.com",
+        "moneyhero.com.hk",
+        "wise.com",
+        "debitbaba.com",
+        "yolkinsight.hk"
+      ],
+      "observation": "结果明确出现天星更名大象、背景存保与开户实测，官方 EleBank 与旧 Airstar 教程并列。",
+      "decision": "保留大象银行及原天星的双品牌标题与 EleBank slug；正文已有更名脉络、访港条件和预填有效期，不混同 Mox 或宣传内地远程开户。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-aomenmayi-register",
+      "query": "澳门蚂蚁银行怎么开户",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "aomenmayi-register"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E6%BE%B3%E9%97%A8%E8%9A%82%E8%9A%81%E9%93%B6%E8%A1%8C%E6%80%8E%E4%B9%88%E5%BC%80%E6%88%B7",
+      "observedDomains": [
+        "antbank.mo",
+        "zhihu.com",
+        "vocus.cc",
+        "xueqiu.com",
+        "xiaowan.hk",
+        "bilibili.com"
+      ],
+      "observation": "结果集中澳门到场 App 开户、材料、领股和入出金，许多标题附带阶段奖励或零门槛。",
+      "decision": "搜索标题明确材料、App 申请和证券账户区分；摘要不将正文的三月旧奖励当成当前活动，并将众安内链改为共享文章卡片。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-hk-bank-comparison",
+      "query": "香港银行卡怎么选 众安 汇丰 中银",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "hk-bank-comparison"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E9%A6%99%E6%B8%AF%E9%93%B6%E8%A1%8C%E5%8D%A1%E6%80%8E%E4%B9%88%E9%80%89%20%E4%BC%97%E5%AE%89%20%E6%B1%87%E4%B8%B0%20%E4%B8%AD%E9%93%B6",
+      "observedDomains": [
+        "invest-nav.com",
+        "zhihu.com",
+        "ttshuoka.com",
+        "zngm.com",
+        "wise-invest.org"
+      ],
+      "observation": "结果直接出现多家港卡横评、汇丰中银优缺点和见证开户比较，本站既有文章也出现在本次结果中；不据此推断固定排名。",
+      "decision": "保留比较型标题和 slug；改写带内部路径与编辑用语的摘要，强调开户地点、维护费和券商入金用途，不将开户比较写成单行操作教程。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-ifast-guide",
+      "query": "iFAST Global Bank 怎么开户入金",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "ifast-guide"
+      ],
+      "searchUrl": "https://www.google.com/search?q=iFAST%20Global%20Bank%20%E6%80%8E%E4%B9%88%E5%BC%80%E6%88%B7%E5%85%A5%E9%87%91",
+      "observedDomains": [
+        "ifastgb.com",
+        "wise.com",
+        "invest-nav.com",
+        "zhihu.com",
+        "kdkh.com"
+      ],
+      "observation": "结果集中线上开户、入金验证、地址材料与银行身份，相关问题包含如何激活。",
+      "decision": "搜索标题补全 Global Bank、地址证明和首次汇款，区分银行账户与集团证券产品；正文已有首笔同名来源、历史兴业优惠与实际费用核对。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-zhongan-register",
+      "query": "众安银行怎么开户 被拒怎么办",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "zhongan-register"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E4%BC%97%E5%AE%89%E9%93%B6%E8%A1%8C%E6%80%8E%E4%B9%88%E5%BC%80%E6%88%B7%20%E8%A2%AB%E6%8B%92%E6%80%8E%E4%B9%88%E5%8A%9E",
+      "observedDomains": [
+        "bank.za.group",
+        "hkma.gov.hk",
+        "wise-invest.org",
+        "netresidents.com"
+      ],
+      "observation": "结果有 ZA Bank 个人重新审核、金管局被拒开户说明，也混有商业账户页面，需辨别个人与企业路径。",
+      "decision": "保留开户及被拒处理标题；摘要改成具体材料、补件与账户用途，不以造假等编辑强调占据搜索摘要。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-zhongan-intro",
+      "query": "众安银行怎么用 转账 ZA Card 美股",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "zhongan-intro"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E4%BC%97%E5%AE%89%E9%93%B6%E8%A1%8C%E6%80%8E%E4%B9%88%E7%94%A8%20%E8%BD%AC%E8%B4%A6%20ZA%20Card%20%E7%BE%8E%E8%82%A1",
+      "observedDomains": [
+        "bank.za.group",
+        "x.com",
+        "kdkh.com",
+        "mg21.com",
+        "invest-nav.com"
+      ],
+      "observation": "结果分别对应 FPS 转账、ZA Card 股票回赠、美股交易与综合使用指南，用户开户后的功能需求可独立承接。",
+      "decision": "搜索标题去掉与开户专文重叠的主重点，明确 FPS、ZA Card 和美股费用；保留作者操作截图，并删除全文最详细与必选银行的泛泛宣传。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-pingan",
+      "query": "平安数字银行开户 投资账户",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "pingan"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E5%B9%B3%E5%AE%89%E6%95%B0%E5%AD%97%E9%93%B6%E8%A1%8C%E5%BC%80%E6%88%B7%20%E6%8A%95%E8%B5%84%E8%B4%A6%E6%88%B7",
+      "observedDomains": [
+        "pingandb.com",
+        "investmentroads.com",
+        "hk01.com",
+        "stockopen8.com",
+        "pingan.com"
+      ],
+      "observation": "官方个人开户和投资页面并列，也混入内地平安银行开户页面；香港数字银行与内地银行名称必须区分。",
+      "decision": "搜索标题补香港以消除品牌混淆，保留银行与投资账户两条申请线；移除五一将至的过时招呼，历史利率不称最新。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-jianhang",
+      "query": "建行亚洲 e账户 开户后无法转账",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "jianhang"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E5%BB%BA%E8%A1%8C%E4%BA%9A%E6%B4%B2%20e%E8%B4%A6%E6%88%B7%20%E5%BC%80%E6%88%B7%E5%90%8E%E6%97%A0%E6%B3%95%E8%BD%AC%E8%B4%A6",
+      "observedDomains": [
+        "asia.ccb.com",
+        "mo.ccb.com",
+        "flyert.com"
+      ],
+      "observation": "结果以 e 账户条款、手机开户、网银常见问题和转账不到账讨论为主；申请后何时能用是独立问题。",
+      "decision": "搜索标题突出开户与无法入金的启用检查，保留香港账户区别；修正文末把某笔 iFAST 汇款扣费描述成固定损耗的问题。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-huifeng-register",
+      "query": "汇丰 One 开户 月费 2026",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "huifeng-register"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E6%B1%87%E4%B8%B0%20One%20%E5%BC%80%E6%88%B7%20%E6%9C%88%E8%B4%B9%202026",
+      "observedDomains": [
+        "hsbc.com.hk",
+        "zhihu.com",
+        "sohu.com",
+        "news.qq.com",
+        "stashaway.hk"
+      ],
+      "observation": "官方 One 账户、手机开户和 2026 收费解释并列，低结存月费是显著的开户前问题。",
+      "decision": "保留已匹配的开户年月费标题与稳定 slug；正文按证件、开户日和三个月平均区分适用客群，不把所有人概括为收费。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-huili",
+      "query": "汇立银行开户 转数快",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "huili"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E6%B1%87%E7%AB%8B%E9%93%B6%E8%A1%8C%E5%BC%80%E6%88%B7%20%E8%BD%AC%E6%95%B0%E5%BF%AB",
+      "observedDomains": [
+        "welab.bank",
+        "wise.com",
+        "zngm.com",
+        "fan-crossborder.com"
+      ],
+      "observation": "官方开户、FPS 登记与转账操作结果集中，支持开户后收付款的连续任务。",
+      "decision": "搜索标题加入 WeLab 和 FPS 以区分品牌与操作；正文明确香港本地转账示例，不扩展承诺为内地汇款无损到账。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-jianzheng",
+      "query": "境外银行见证开户 汇丰 渣打 条件",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "jianzheng"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E5%A2%83%E5%A4%96%E9%93%B6%E8%A1%8C%E8%A7%81%E8%AF%81%E5%BC%80%E6%88%B7%20%E6%B1%87%E4%B8%B0%20%E6%B8%A3%E6%89%93%20%E6%9D%A1%E4%BB%B6",
+      "observedDomains": [
+        "sc.com",
+        "hsbc.com.hk",
+        "stheadline.com",
+        "ttshuoka.com",
+        "aspireapp.com",
+        "tmtpost.com"
+      ],
+      "observation": "结果有内地见证开香港账户，也有香港见证开内地账户的反向业务；官方跨境签字见证与一般远程开户不能混用。",
+      "decision": "搜索标题明确内地见证开境外银行的方向，正文按银行材料、资产与费用比较；将统一免邮、固定耗时和低门槛保证改回逐项确认。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-BBAE",
+      "query": "BBAE 必贝 开户 入金 转仓",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "BBAE"
+      ],
+      "searchUrl": "https://www.google.com/search?q=BBAE%20%E5%BF%85%E8%B4%9D%20%E5%BC%80%E6%88%B7%20%E5%85%A5%E9%87%91%20%E8%BD%AC%E4%BB%93",
+      "observedDomains": [
+        "bbae.com",
+        "zhihu.com",
+        "kdkh.com",
+        "zngm.com",
+        "mg21.com"
+      ],
+      "observation": "官方账户入金与转户页面、第三方电汇和 ACH 指南并列，开户后的资金方式是主要需求。",
+      "decision": "保留开户入金主词，搜索标题明确电汇与转仓两种实际覆盖的路径；删除入金不需要证明的泛化表述。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-IBKR",
+      "query": "盈透证券 IBKR 开户 入金",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "IBKR"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E7%9B%88%E9%80%8F%E8%AF%81%E5%88%B8%20IBKR%20%E5%BC%80%E6%88%B7%20%E5%85%A5%E9%87%91",
+      "observedDomains": [
+        "interactivebrokers.com",
+        "moneyhero.com.hk",
+        "moneysmart.hk",
+        "cavengrowthteam.com",
+        "rich01.com"
+      ],
+      "observation": "官方申请材料、注资指引和中文开户入金长教程并列，包含电汇流程与费用。",
+      "decision": "保留现有标题、摘要与 slug；正文已包含开户材料和存款通知、银行汇出、券商到账的完整文字检查，不夸大为已新增实汇演示。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-diyi",
+      "query": "第一证券 Firstrade 怎么开户",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "diyi"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E7%AC%AC%E4%B8%80%E8%AF%81%E5%88%B8%20Firstrade%20%E6%80%8E%E4%B9%88%E5%BC%80%E6%88%B7",
+      "observedDomains": [
+        "firstrade.com",
+        "cdn.firstrade.com",
+        "mg21.com",
+        "george-dewi.com",
+        "rich01.com"
+      ],
+      "observation": "官方国际账户申请及中文申请指南居前，第三方开户入金教程混合；本文应承接开户阶段。",
+      "decision": "保留开户型标题与 slug，不新增未覆盖的银行入金承诺；材料步骤改为按本人身份与所需文件上传，避免照抄截图国家或用同一证件图填不同字段。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-jiaxin",
+      "query": "嘉信 Schwab 开户 材料 地址证明",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "jiaxin"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E5%98%89%E4%BF%A1%20Schwab%20%E5%BC%80%E6%88%B7%20%E6%9D%90%E6%96%99%20%E5%9C%B0%E5%9D%80%E8%AF%81%E6%98%8E",
+      "observedDomains": [
+        "schwab.com.hk",
+        "george-dewi.com",
+        "kdkh.com",
+        "ingstart.com",
+        "rich01.com"
+      ],
+      "observation": "申请指南集中护照、地址证明和 W-8BEN，部分结果对应香港主体，需核对本人申请服务主体。",
+      "decision": "保留材料和税务表格的标题，不加未覆盖的入金流程；修正地址可任意挑选和资金来源固定答案的表述。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-ifas-fuxing",
+      "query": "复星证券入金 众安 iFAST",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "ifas-fuxing"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E5%A4%8D%E6%98%9F%E8%AF%81%E5%88%B8%E5%85%A5%E9%87%91%20%E4%BC%97%E5%AE%89%20iFAST",
+      "observedDomains": [
+        "x.com",
+        "youtube.com",
+        "kdkh.com",
+        "bayase.com",
+        "fan-crossborder.com"
+      ],
+      "observation": "精确路径结果包含作者既有视频及帖子，也有其他券商混入；零成本宣传较多，本文需保留总费用核对。",
+      "decision": "搜索标题以前置目的复星入金开头，区分众安 eDDA 和 iFAST 汇款；保留实际截图并去除港元一定损耗最小的结论。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-futu-broker",
+      "query": "复星证券 星财富 怎么开户",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "futu-broker"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E5%A4%8D%E6%98%9F%E8%AF%81%E5%88%B8%20%E6%98%9F%E8%B4%A2%E5%AF%8C%20%E6%80%8E%E4%B9%88%E5%BC%80%E6%88%B7",
+      "observedDomains": [
+        "fotechwealth.com",
+        "fosunwealth.hk",
+        "investmentroads.com",
+        "broker.nifulei.com",
+        "apps.apple.com"
+      ],
+      "observation": "官方开户和下载、星财富应用页与中文开户教程并列，品牌和 App 对应关系清楚。",
+      "decision": "搜索标题补星财富 App 别名；摘要去掉入金免佣条件保留等编辑用语，强调材料、权限和费用区分，入金另有文章。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-usmart-sg",
+      "query": "盈立新加坡 身份证开户 uSMART SG",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "usmart-sg"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E7%9B%88%E7%AB%8B%E6%96%B0%E5%8A%A0%E5%9D%A1%20%E8%BA%AB%E4%BB%BD%E8%AF%81%E5%BC%80%E6%88%B7%20uSMART%20SG",
+      "observedDomains": [
+        "usmart.sg",
+        "wise-invest.org",
+        "invest-nav.com",
+        "usmartglobal.com",
+        "xiaowan.hk"
+      ],
+      "observation": "官方所需文件、个人开户与中文身份证开户指南并列，新加坡 SG 和香港版本是明显的辨别需求。",
+      "decision": "保留已有主体区分标题与 slug；摘要改成读者可得到的具体内容，证件接受仍注明正文核验期间，不将旧渠道快照当现在市场结论。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-zhifu",
+      "query": "致富证券 开户 免佣 入金奖励",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "zhifu"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E8%87%B4%E5%AF%8C%E8%AF%81%E5%88%B8%20%E5%BC%80%E6%88%B7%20%E5%85%8D%E4%BD%A3%20%E5%85%A5%E9%87%91%E5%A5%96%E5%8A%B1",
+      "observedDomains": [
+        "chiefgroup.com.hk",
+        "moneyhero.com.hk",
+        "kdkh.com",
+        "notesity.hk",
+        "thepointsgeek.com"
+      ],
+      "observation": "官方开户与大量分月份迎新页并列；免佣、股票奖励和现金卡常在同一标题中出现。",
+      "decision": "摘要只承诺开户与奖励条件核对，不声称有银行入金实操；导读明确七天与六十天属于历史版本，不能盖过当前同步福利卡。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-tengda-broker",
+      "query": "腾达证券 GigaMoney 开户 入金",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "tengda-broker"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E8%85%BE%E8%BE%BE%E8%AF%81%E5%88%B8%20GigaMoney%20%E5%BC%80%E6%88%B7%20%E5%85%A5%E9%87%91",
+      "observedDomains": [
+        "gigamoney.com",
+        "xiaowan.hk",
+        "digitalnomadlc.com",
+        "youtube.com"
+      ],
+      "observation": "官方帮助和开户指南与零门槛推广并列，银行转账和佣金条件都有独立需求。",
+      "decision": "保留现有开户入金标题和 slug；正文已经区分 eDDA 授权、实际扣款与到账，并标明 iFAST 图片地区不一致和旧福利期限，不增加零门槛承诺。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-bit-account-guide",
+      "query": "BIT 美股开户 USDT 入金",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "bit-account-guide"
+      ],
+      "searchUrl": "https://www.google.com/search?q=BIT%20%E7%BE%8E%E8%82%A1%E5%BC%80%E6%88%B7%20USDT%20%E5%85%A5%E9%87%91",
+      "observedDomains": [
+        "kdkh.com",
+        "youtube.com",
+        "dalabs.org",
+        "stevechoice.org",
+        "bitget.com"
+      ],
+      "observation": "结果集中 Matrixport 更名、BIT 证券开户、USDT 入金和真实美股，也混入 Bitget 股票产品，必须在标题中明确品牌与证券账户。",
+      "decision": "将搜索标题从泛 Crypto 投资问题收紧为 BIT 美股开户、USDT 入金和电汇；摘要写出钱包到账后仍需证券划转，不与交易所注册或代币化股票混淆。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-bit-comparison",
+      "query": "BIT 美股靠谱吗 和盈透 对比",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "bit-comparison"
+      ],
+      "searchUrl": "https://www.google.com/search?q=BIT%20%E7%BE%8E%E8%82%A1%E9%9D%A0%E8%B0%B1%E5%90%97%20%E5%92%8C%E7%9B%88%E9%80%8F%20%E5%AF%B9%E6%AF%94",
+      "observedDomains": [
+        "invest-nav.com",
+        "kdkh.com",
+        "wise-invest.org",
+        "mg21.com",
+        "dabaiketang.com"
+      ],
+      "observation": "结果直接覆盖 BIT 美股安全、清算托管、费用与盈透等券商对比，不能只用入金方便回答是否可靠。",
+      "decision": "搜索标题明确靠谱、账户风险和费用比较；去掉正文开头人为嵌入检索词的写法，摘要把十一月活动标为历史案例。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-bbae-schwab-ibkr-comparison",
+      "query": "BBAE 嘉信 盈透 费用 对比",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "bbae-schwab-ibkr-comparison"
+      ],
+      "searchUrl": "https://www.google.com/search?q=BBAE%20%E5%98%89%E4%BF%A1%20%E7%9B%88%E9%80%8F%20%E8%B4%B9%E7%94%A8%20%E5%AF%B9%E6%AF%94",
+      "observedDomains": [
+        "x.com",
+        "youtube.com",
+        "zhihu.com",
+        "kdkh.com",
+        "schwab.com.hk"
+      ],
+      "observation": "结果集中美资券商手续费、入出金成本和完整对比，部分夹带免税宣传；比较口径需回到具体账户。",
+      "decision": "搜索标题加入中文盈透及手续费，保留主体、整股算例、碎股与资金往返的正文结构；不把零佣金等同总成本为零。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-hk-sg-broker-comparison",
+      "query": "复星 致富 盈立 腾达 费用 对比",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "hk-sg-broker-comparison"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E5%A4%8D%E6%98%9F%20%E8%87%B4%E5%AF%8C%20%E7%9B%88%E7%AB%8B%20%E8%85%BE%E8%BE%BE%20%E8%B4%B9%E7%94%A8%20%E5%AF%B9%E6%AF%94",
+      "observedDomains": [
+        "xiaowan.hk",
+        "kdkh.com",
+        "xueqiu.com",
+        "mg21.com",
+        "moneyhero.com.hk",
+        "investmentroads.com"
+      ],
+      "observation": "结果以港美股佣金、平台费和打新费用比较为主，四品牌共同需求落在实际账单而非开户步骤。",
+      "decision": "搜索标题明确盈立新加坡并压缩完整对比等泛词；保留同订单计算和渠道免佣与公开费率分离，链接单行教程承接操作。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-us-stock-platform-comparison",
+      "query": "大陆买美股 还能开户 哪个平台",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "us-stock-platform-comparison"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E5%A4%A7%E9%99%86%E4%B9%B0%E7%BE%8E%E8%82%A1%20%E8%BF%98%E8%83%BD%E5%BC%80%E6%88%B7%20%E5%93%AA%E4%B8%AA%E5%B9%B3%E5%8F%B0",
+      "observedDomains": [
+        "kdkh.com",
+        "wise-invest.org",
+        "zhihu.com",
+        "invest-nav.com",
+        "icbcasia.com",
+        "xueqiu.com"
+      ],
+      "observation": "结果既有还能开户的券商名单，也有普通人投资美股路径指南，相关问题集中大陆如何买与开户条件。",
+      "decision": "搜索标题保留大陆用户与平台选择，将基金、券商和稳定币路径说清；不承诺实时可开户白名单。已有政策核验日期保留，不以本次 SERP 充当开户资格复核。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-anthropic-how-to-buy",
+      "query": "Anthropic 股票怎么买 ANT",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "anthropic-how-to-buy"
+      ],
+      "searchUrl": "https://www.google.com/search?q=Anthropic%20%E8%82%A1%E7%A5%A8%E6%80%8E%E4%B9%88%E4%B9%B0%20ANT",
+      "observedDomains": [
+        "tmgm.com",
+        "tradingkey.com",
+        "gate.com",
+        "futuhk.com",
+        "moneyhero.com.hk",
+        "sinotrade.com.tw"
+      ],
+      "observation": "结果混合 IPO 认购、已上市 ANT 购买和代币化路径，过期认购与现货购买必须区分。",
+      "decision": "保留购买型标题与 slug；补官方定价及 SEC 发行完成来源、OKX xANT 权利说明，并用 Bitget 公告更新 rANT 已上线现货这一缺口，不编写未验证的实操界面。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-spacex-how-to-buy",
+      "query": "SpaceX 股票怎么买 SPCX",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "spacex-how-to-buy"
+      ],
+      "searchUrl": "https://www.google.com/search?q=SpaceX%20%E8%82%A1%E7%A5%A8%E6%80%8E%E4%B9%88%E4%B9%B0%20SPCX",
+      "observedDomains": [
+        "futuhk.com",
+        "moneyhero.com.hk",
+        "moomoo.com",
+        "tmgm.com",
+        "learn.backpack.exchange",
+        "abmedia.io"
+      ],
+      "observation": "结果有上市后 SPCX 购买，也残留 IPO 前投资文章，用户需要先确认上市状态与产品代码。",
+      "decision": "保留购买型稳定 slug，标题继续对应 SPCX；补 SpaceX 官方披露来源，移除站内之前没有购买页的编辑历史，并说明下单时核对标的与成交状态。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-anthropic-ipo",
+      "query": "Anthropic IPO 估值 Bitget rANT",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "anthropic-ipo"
+      ],
+      "searchUrl": "https://www.google.com/search?q=Anthropic%20IPO%20%E4%BC%B0%E5%80%BC%20Bitget%20rANT",
+      "observedDomains": [
+        "tradingview.com",
+        "laohu8.com",
+        "aiying.cc",
+        "hao.cnyes.com",
+        "techflowpost.com"
+      ],
+      "observation": "结果同时含公开轮旧指南、获配结果与 rANT 现货上线，搜索已跨过认购阶段。",
+      "decision": "将摘要与搜索标题定位为估值分析和已结束的 Bitget 公开轮复盘；导读不再要求准备资金认购，正文过期操作改为历史记录，补官方与 SEC 来源。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-safepal-za-ibkr-funding",
+      "query": "SafePal 众安 入金盈透 教程",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "safepal-za-ibkr-funding"
+      ],
+      "searchUrl": "https://www.google.com/search?q=SafePal%20%E4%BC%97%E5%AE%89%20%E5%85%A5%E9%87%91%E7%9B%88%E9%80%8F%20%E6%95%99%E7%A8%8B",
+      "observedDomains": [
+        "x.com",
+        "wise-invest.org",
+        "youtube.com",
+        "binance.com",
+        "invest-nav.com"
+      ],
+      "observation": "结果以具体入金操作、银行路径和视频实测为主，出现本站同名教程和作者视频；不能把旧成功案例理解为当前通道保证。",
+      "decision": "保留准确的欧元与美元转账标题、摘要及 slug；正文已区分 Fiat24、ZA、入金通知与实际转账，并有费用和历史时效边界。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-safepal-bank-remittance",
+      "query": "SafePal USDC 汇款回国内 建行",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "safepal-bank-remittance"
+      ],
+      "searchUrl": "https://www.google.com/search?q=SafePal%20USDC%20%E6%B1%87%E6%AC%BE%E5%9B%9E%E5%9B%BD%E5%86%85%20%E5%BB%BA%E8%A1%8C",
+      "observedDomains": [
+        "wise-invest.org",
+        "youtube.com",
+        "binance.com",
+        "wise-invest-513.vercel.app",
+        "invest-nav.com"
+      ],
+      "observation": "结果集中在国内银行卡出金操作与视频，本站收款结汇教程匹配；另出现旧 Vercel 域名收录，留待上线规范域检查。",
+      "decision": "保留汇款回国内、USDC、建行收款与结汇的标题及 slug，摘要明确历史实操；正文保留通道限制、实际回单与预估差异，不扩写当前可用承诺。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-bank-account-preparation",
+      "query": "境外银行开户需要什么材料 银行和支付账户区别",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "bank-account-preparation"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E5%A2%83%E5%A4%96%E9%93%B6%E8%A1%8C%E5%BC%80%E6%88%B7%E9%9C%80%E8%A6%81%E4%BB%80%E4%B9%88%E6%9D%90%E6%96%99%20%E9%93%B6%E8%A1%8C%E5%92%8C%E6%94%AF%E4%BB%98%E8%B4%A6%E6%88%B7%E5%8C%BA%E5%88%AB",
+      "observedDomains": [
+        "wise.com",
+        "hsbc.com.hk",
+        "aspireapp.com",
+        "zhuanlan.zhihu.com",
+        "vivoscn.com"
+      ],
+      "observation": "结果混合个人境外开户材料、香港开户与公司支付账户，说明标题需要明确境外账户准备，不应承接单一家银行成功开户的承诺。",
+      "decision": "补上境外银行开户的搜索标题；保留正文材料与账户性质主线，不延伸为银行排名或包过教程。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-adobe-business-earnings",
+      "query": "Adobe AI 怎么赚钱 ARR 怎么看",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "adobe-business-earnings"
+      ],
+      "searchUrl": "https://www.google.com/search?q=Adobe%20AI%20%E6%80%8E%E4%B9%88%E8%B5%9A%E9%92%B1%20ARR%20%E6%80%8E%E4%B9%88%E7%9C%8B",
+      "observedDomains": [
+        "codegym.tech",
+        "view.inews.qq.com",
+        "blog.fugle.tw",
+        "moomoo.com",
+        "tradingkey.com"
+      ],
+      "observation": "结果重点是 AI 变现、付费转化与多种 ARR，常出现不同时期和范围的数字。",
+      "decision": "保留 Firefly 付费与 ARR 的 SEO 标题和 slug，正文已用席位账单、递延收入和两种 AI 口径解释；不把 FY2025 教学写成最新季财报。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-alphabet-business-earnings",
+      "query": "谷歌 AI 搜索怎么赚钱",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "alphabet-business-earnings"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E8%B0%B7%E6%AD%8C%20AI%20%E6%90%9C%E7%B4%A2%E6%80%8E%E4%B9%88%E8%B5%9A%E9%92%B1",
+      "observedDomains": [
+        "news.qq.com",
+        "36kr.com",
+        "21jingji.com",
+        "cloud.google.com",
+        "bilibili.com"
+      ],
+      "observation": "结果以 AI 搜索广告商业模式为主，也混入个人用 AI 赚钱；需要明确谷歌公司的广告与财报分析。",
+      "decision": "保留谷歌 AI 搜索、广告收入、TAC 主题；正文用点击量价、渠道分成和云利润分开验证，避免把云利润称为搜索 AI 利润。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-amazon-business-earnings",
+      "query": "亚马逊 AWS 利润增长现金流为什么下降",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "amazon-business-earnings"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E4%BA%9A%E9%A9%AC%E9%80%8A%20AWS%20%E5%88%A9%E6%B6%A6%E5%A2%9E%E9%95%BF%E7%8E%B0%E9%87%91%E6%B5%81%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8B%E9%99%8D",
+      "observedDomains": [
+        "news.cnyes.com",
+        "news.ifeng.com",
+        "news.qq.com",
+        "finance.sina.com.cn",
+        "36kr.com"
+      ],
+      "observation": "结果直接围绕 AWS 盈利和资本开支压低自由现金流的矛盾，读者需要经营与现金口径对账。",
+      "decision": "保留财报怎么看与 AWS 利润/自由现金流标题；正文已有分部增长贡献和 270.25 亿差额对账，不加关键词重复段。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-apple-business-earnings",
+      "query": "苹果回购对 EPS 有多大影响",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "apple-business-earnings"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E8%8B%B9%E6%9E%9C%E5%9B%9E%E8%B4%AD%E5%AF%B9%20EPS%20%E6%9C%89%E5%A4%9A%E5%A4%A7%E5%BD%B1%E5%93%8D",
+      "observedDomains": [
+        "cmoney.tw",
+        "cmnews.com.tw",
+        "tikr.com",
+        "cj.sina.cn",
+        "chiefgroup.com.hk"
+      ],
+      "observation": "结果聚焦回购支撑 EPS 与基本面增长是否不足，适合定量分离股数和净利而非泛谈回购利好。",
+      "decision": "保留回购影响 EPS 的搜索标题与 slug；正文已有固定股数复算，并区分服务新增毛利和税项基数，不把分母全部归因于回购。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-costco-business-earnings",
+      "query": "Costco 会员费与续费率怎么看",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "costco-business-earnings"
+      ],
+      "searchUrl": "https://www.google.com/search?q=Costco%20%E4%BC%9A%E5%91%98%E8%B4%B9%E4%B8%8E%E7%BB%AD%E8%B4%B9%E7%8E%87%E6%80%8E%E4%B9%88%E7%9C%8B",
+      "observedDomains": [
+        "finance.sina.com.cn",
+        "cn.ceibs.edu",
+        "runwise.co",
+        "zhuanlan.zhihu.com",
+        "21jingji.com"
+      ],
+      "observation": "结果混合商业模式分析与会员办卡费用，部分使用会员费即净利说法；需要用分析标题明确研究用途。",
+      "decision": "保留赚钱方式、会员费与同店销售的 SEO 标题；正文已说明共同费用、提价确认和续费窗口，避免承诺能查当前各地办卡费。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-meta-business-earnings",
+      "query": "Meta 广告收入增长 AI 开支怎么看",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "meta-business-earnings"
+      ],
+      "searchUrl": "https://www.google.com/search?q=Meta%20%E5%B9%BF%E5%91%8A%E6%94%B6%E5%85%A5%E5%A2%9E%E9%95%BF%20AI%20%E5%BC%80%E6%94%AF%E6%80%8E%E4%B9%88%E7%9C%8B",
+      "observedDomains": [
+        "hk.finance.yahoo.com",
+        "cls.cn",
+        "wallstreetcn.com",
+        "cn.wsj.com",
+        "pdf.dfcfw.com"
+      ],
+      "observation": "结果围绕广告量价和 AI 成本增长，读者关心投入见效与现金回报。",
+      "decision": "保留广告量价、资本开支与现金流标题；正文分别解释 Reality Labs、广告 AI、折旧和租赁本金，已覆盖核心疑问。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-micron-business-earnings",
+      "query": "美光靠什么赚钱 HBM 如何影响财报",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "micron-business-earnings"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E7%BE%8E%E5%85%89%E9%9D%A0%E4%BB%80%E4%B9%88%E8%B5%9A%E9%92%B1%20HBM%20%E5%A6%82%E4%BD%95%E5%BD%B1%E5%93%8D%E8%B4%A2%E6%8A%A5",
+      "observedDomains": [
+        "moomoo.com",
+        "pocket.tw",
+        "wallstreetcn.com",
+        "cls.cn",
+        "bit.com"
+      ],
+      "observation": "结果常以最新财报、HBM 缺货和长协为入口，需把固定历史案例与当季速报区分。",
+      "decision": "压缩搜索标题，保留 DRAM、NAND、HBM 与利润现金流的经营主线；摘要明确 FY2025 案例，避免发布日期让读者以为是最新季度。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-microsoft-ai-earnings",
+      "query": "微软 AI 资本开支 Azure 收入怎么分析",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "microsoft-ai-earnings"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E5%BE%AE%E8%BD%AF%20AI%20%E8%B5%84%E6%9C%AC%E5%BC%80%E6%94%AF%20Azure%20%E6%94%B6%E5%85%A5%E6%80%8E%E4%B9%88%E5%88%86%E6%9E%90",
+      "observedDomains": [
+        "zhuanlan.zhihu.com",
+        "wallstreetcn.com",
+        "tmtpost.com",
+        "pepperstone.com",
+        "cmoney.tw"
+      ],
+      "observation": "结果高度聚焦 Azure 增速、AI 变现与巨额资本开支，多为最新季新闻，需要区别机制教学和当前速报。",
+      "decision": "搜索标题收紧到 Azure 与 AI 资本开支；摘要直接标明 FY2026 Q1 历史案例，正文保留现金支出/租赁与跨分部指标区别。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-tesla-business-earnings",
+      "query": "特斯拉储能能补上汽车利润下滑吗",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "tesla-business-earnings"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E7%89%B9%E6%96%AF%E6%8B%89%E5%82%A8%E8%83%BD%E8%83%BD%E8%A1%A5%E4%B8%8A%E6%B1%BD%E8%BD%A6%E5%88%A9%E6%B6%A6%E4%B8%8B%E6%BB%91%E5%90%97",
+      "observedDomains": [
+        "chuneng.ofweek.com",
+        "cn.solarbe.com",
+        "auto.news18a.com",
+        "eet-china.com",
+        "finance.sina.com.cn"
+      ],
+      "observation": "结果直接讨论储能能否补位汽车下滑，也混有更新季度储能承压，期间决定答案边界。",
+      "decision": "保留汽车与储能利润对比的 SEO 标题及 slug；摘要已标注 2025 年报，正文区分毛利、收入、制造抵免与 Robotaxi 未披露利润。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-memory-hbm-dram-nand",
+      "query": "HBM 为什么挤占 DRAM 产能",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "memory-hbm-dram-nand"
+      ],
+      "searchUrl": "https://www.google.com/search?q=HBM%20%E4%B8%BA%E4%BB%80%E4%B9%88%E6%8C%A4%E5%8D%A0%20DRAM%20%E4%BA%A7%E8%83%BD",
+      "observedDomains": [
+        "csdn.net",
+        "developer.baidu.com",
+        "cmoney.tw",
+        "wallstreetcn.com",
+        "ai.zol.com.cn"
+      ],
+      "observation": "结果直接讨论 HBM 挤压 DRAM 供给和内存涨价，当前文章的硅资源取舍比原先泛存储入门更贴近正文。",
+      "decision": "主查询正式收敛为 HBM 挤占 DRAM 产能；保留现有 SEO 标题与 slug，3 比 1 仅限美光历史 HBM3E 比较，不写成现行全行业常数。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-gpu-asic-industry",
+      "query": "GPU 和 ASIC 哪个更划算",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "gpu-asic-industry"
+      ],
+      "searchUrl": "https://www.google.com/search?q=GPU%20%E5%92%8C%20ASIC%20%E5%93%AA%E4%B8%AA%E6%9B%B4%E5%88%92%E7%AE%97",
+      "observedDomains": [
+        "eet-china.com",
+        "zhuanlan.zhihu.com",
+        "cloud.baidu.com",
+        "finance.sina.com.cn",
+        "granitefirm.com"
+      ],
+      "observation": "结果以 AI 推理成本、适用任务与技术取舍为主，能耗和芯片售价不能独自回答哪种更划算。",
+      "decision": "保留区别、成本与回本规模的搜索标题；正文已经覆盖有效请求量、固定开发费和任务寿命，并单列真实历史 TPU 与虚构报价。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-cloud-capex-supplier-revenue",
+      "query": "云厂商资本开支怎么变成芯片收入",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "cloud-capex-supplier-revenue"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E4%BA%91%E5%8E%82%E5%95%86%E8%B5%84%E6%9C%AC%E5%BC%80%E6%94%AF%E6%80%8E%E4%B9%88%E5%8F%98%E6%88%90%E8%8A%AF%E7%89%87%E6%94%B6%E5%85%A5",
+      "observedDomains": [
+        "36kr.com",
+        "cloud.baidu.com",
+        "jiemian.com",
+        "pdf.dfcfw.com",
+        "finance.sina.com.cn"
+      ],
+      "observation": "结果偏 AI 产业链投资、谁赚走资本开支及现金回报，具体供应商确认时间是可提供的细化答案。",
+      "decision": "保留供应商收入确认和回款主题，正文已经用预算拆分和履约时间线回答；不追逐大额 CAPEX 新闻改成全产业行情文。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-ai-capex-chain-map",
+      "query": "AI 产业链有哪些环节和公司",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "ai-capex-chain-map"
+      ],
+      "searchUrl": "https://www.google.com/search?q=AI%20%E4%BA%A7%E4%B8%9A%E9%93%BE%E6%9C%89%E5%93%AA%E4%BA%9B%E7%8E%AF%E8%8A%82%E5%92%8C%E5%85%AC%E5%8F%B8",
+      "observedDomains": [
+        "zhuanlan.zhihu.com",
+        "elibot.com",
+        "xueqiu.com",
+        "pdf.dfcfw.com",
+        "dsj.guizhou.gov.cn"
+      ],
+      "observation": "结果以基础层到应用层的全景和上下游企业为主，本文更具体地覆盖美股云厂、硬件、电力与 ROI 资金链。",
+      "decision": "搜索标题明确美股与资金传导，保留全景长文；修正被误设为章节的 1.6T 问句。历史数据仍按 2026-08-08 文稿，不声称本次重核所有报价与公司披露。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-sk-hynix-history",
+      "query": "SK 海力士为什么 HBM 领先",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "sk-hynix-history"
+      ],
+      "searchUrl": "https://www.google.com/search?q=SK%20%E6%B5%B7%E5%8A%9B%E5%A3%AB%E4%B8%BA%E4%BB%80%E4%B9%88%20HBM%20%E9%A2%86%E5%85%88",
+      "observedDomains": [
+        "news.skhynix.com",
+        "tidenews.com.cn",
+        "tmtpost.com",
+        "statementdog.com",
+        "gate.com",
+        "wallstreetcn.com"
+      ],
+      "observation": "官方发展史、崛起史和 HBM 技术优势均在结果中；用户不仅想查芯片定义，也想理解长期投资与客户验证如何形成地位。",
+      "decision": "搜索标题突出海力士发展史与 HBM 优势；摘要注明历史窗口，消除 HBM 代表未来收入确定性的过度表述。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-space-industry-top10-2026",
+      "query": "美股 商业航天公司 SpaceX Rocket Lab ASTS",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "space-industry-top10-2026"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E7%BE%8E%E8%82%A1%20%E5%95%86%E4%B8%9A%E8%88%AA%E5%A4%A9%E5%85%AC%E5%8F%B8%20SpaceX%20Rocket%20Lab%20ASTS",
+      "observedDomains": [
+        "sinotrade.com.tw",
+        "moomoo.com",
+        "futunn.com",
+        "xueqiu.com",
+        "hk.finance.yahoo.com",
+        "statementdog.com"
+      ],
+      "observation": "先查商业航天上市公司有哪些，结果主要是 A 股概念名单；加美股和正文核心公司后出现 Rocket Lab、ASTS、太空通信及财报分析，与正文主体一致。",
+      "decision": "明确美股为主并保留中日对照；搜索标题不用实时排名，摘要注明 2026 年 6 月历史窗口。历史市值与进展未在本轮逐项更新。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-earnings-expectations-guide",
+      "query": "财报超预期是什么意思为什么股价还跌",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "earnings-expectations-guide"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E8%B4%A2%E6%8A%A5%E8%B6%85%E9%A2%84%E6%9C%9F%E6%98%AF%E4%BB%80%E4%B9%88%E6%84%8F%E6%80%9D%E4%B8%BA%E4%BB%80%E4%B9%88%E8%82%A1%E4%BB%B7%E8%BF%98%E8%B7%8C",
+      "observedDomains": [
+        "moomoo.com",
+        "wallstreetcn.com",
+        "ultimamarkets.com",
+        "sinotrade.com.tw",
+        "cmnews.com.tw"
+      ],
+      "observation": "多条结果直接回答好财报为何下跌，需求不仅是定义，还要比较指引与预期和估值。",
+      "decision": "搜索标题加入股价仍跌的问题，正文第六节已有机制与透明算例支持；不把超过旧指引写成超过一致预期。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-nasdaq-fund-company-earnings",
+      "query": "英伟达微软财报怎么影响纳指基金",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "nasdaq-fund-company-earnings"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E8%8B%B1%E4%BC%9F%E8%BE%BE%E5%BE%AE%E8%BD%AF%E8%B4%A2%E6%8A%A5%E6%80%8E%E4%B9%88%E5%BD%B1%E5%93%8D%E7%BA%B3%E6%8C%87%E5%9F%BA%E9%87%91",
+      "observedDomains": [
+        "cmegroup.com",
+        "cj.sina.cn",
+        "caifuhao.eastmoney.com",
+        "chnfund.com",
+        "cls.cn"
+      ],
+      "observation": "结果多为巨头财报带动指数涨跌及持有 ETF 的疑问，文章可提供权重、持仓、汇率和溢价传导解释。",
+      "decision": "搜索标题前置纳指基金受财报影响；保留 159660 的 2025Q3 披露期，正文不把季度仓位当实时或由季报直接给交易建议。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-quarterly-company-checklist",
+      "query": "投资研究 财报季度跟踪清单 指引复盘",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "quarterly-company-checklist"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E6%8A%95%E8%B5%84%E7%A0%94%E7%A9%B6%20%E8%B4%A2%E6%8A%A5%E5%AD%A3%E5%BA%A6%E8%B7%9F%E8%B8%AA%E6%B8%85%E5%8D%95%20%E6%8C%87%E5%BC%95%E5%A4%8D%E7%9B%98",
+      "observedDomains": [
+        "moomoo.com",
+        "cloud.tencent.com",
+        "github.com",
+        "caifuhao.eastmoney.com",
+        "uobkh.com.hk"
+      ],
+      "observation": "初搜公司财报季度跟踪表怎么做主要返回会计编表；明确投资研究后结果转为财报复盘和投研工作流，但未显示成熟的同名模板需求，不能声称高搜索量。",
+      "decision": "用投资者财报跟踪清单作搜索标题，保留填写样例与旧指引复核；不承诺 Excel 下载或企业报表制作，正文并未提供这些功能。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-domestic-hk-us-guide",
+      "query": "新手投资港美股需要准备什么",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "domestic-hk-us-guide"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E6%96%B0%E6%89%8B%E6%8A%95%E8%B5%84%E6%B8%AF%E7%BE%8E%E8%82%A1%E9%9C%80%E8%A6%81%E5%87%86%E5%A4%87%E4%BB%80%E4%B9%88",
+      "observedDomains": [
+        "zhuanlan.zhihu.com",
+        "citibank.com.hk",
+        "zlglobal.htsc.com.hk",
+        "futuhk.com",
+        "longbridge.com"
+      ],
+      "observation": "结果是开户全流程、市场规则和香港用户指南，国内读者还需先区分人民币基金和直接证券账户。",
+      "decision": "保留国内用户港美股准备的标题与 slug；摘要已有资格、用途和资金衔接，不将入门地图写成具体下单全教程。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-us-stock-start",
+      "query": "美股开户和入金先做什么",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "us-stock-start"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E7%BE%8E%E8%82%A1%E5%BC%80%E6%88%B7%E5%92%8C%E5%85%A5%E9%87%91%E5%85%88%E5%81%9A%E4%BB%80%E4%B9%88",
+      "observedDomains": [
+        "longbridge.com",
+        "zhuanlan.zhihu.com",
+        "wise-invest.org",
+        "kdkh.com",
+        "buffettonlineschool.com.tw"
+      ],
+      "observation": "结果聚焦开户步骤与银行券商衔接，本站流程文章匹配；需要与具体买入及产品比较分工。",
+      "decision": "搜索标题前置开户入金顺序，正文保留按现有账户和资产选路径的表，slug 已涵盖 account/funding basics。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-us-stock-account-basics",
+      "query": "美股账户有钱为什么购买力不足",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "us-stock-account-basics"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E7%BE%8E%E8%82%A1%E8%B4%A6%E6%88%B7%E6%9C%89%E9%92%B1%E4%B8%BA%E4%BB%80%E4%B9%88%E8%B4%AD%E4%B9%B0%E5%8A%9B%E4%B8%8D%E8%B6%B3",
+      "observedDomains": [
+        "wise-invest.org",
+        "ttshuoka.com",
+        "moomoo.com",
+        "bit.com",
+        "futuhk.com",
+        "rich01.com"
+      ],
+      "observation": "结果直接出现本站同题、券商购买力定义和现金余额问题，现有 H1 与用户问题一致。",
+      "decision": "保留已准确匹配的标题、摘要和 slug；正文按币种、结算、挂单和借款排查，避免把购买力扩大作为解决建议。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-us-stock-first-order",
+      "query": "美股第一次下单市价限价怎么选",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "us-stock-first-order"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E7%BE%8E%E8%82%A1%E7%AC%AC%E4%B8%80%E6%AC%A1%E4%B8%8B%E5%8D%95%E5%B8%82%E4%BB%B7%E9%99%90%E4%BB%B7%E6%80%8E%E4%B9%88%E9%80%89",
+      "observedDomains": [
+        "invest-nav.com",
+        "tw.stock.yahoo.com",
+        "binance.com",
+        "ctbcsec.com",
+        "moomoo.com",
+        "futuhk.com"
+      ],
+      "observation": "结果主要是订单类型比较和下单说明，标题应直接给出市价与限价而非只说看懂报价。",
+      "decision": "新增含市价、限价和成交状态的搜索标题；正文已有完整两股限价单示例，不添加无覆盖的止损高级策略。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-us-stock-money-status",
+      "query": "美股卖出后为什么不能提现",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "us-stock-money-status"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E7%BE%8E%E8%82%A1%E5%8D%96%E5%87%BA%E5%90%8E%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E8%83%BD%E6%8F%90%E7%8E%B0",
+      "observedDomains": [
+        "moomoo.com",
+        "webull.hk",
+        "futuhk.com",
+        "alphalab.site",
+        "cnfin.com"
+      ],
+      "observation": "结果聚焦可提金额和结算，还混有旧 T+3 说法，不能用搜索摘要作为现行结算规则来源。",
+      "decision": "搜索标题直接回应卖出后不能提现，纳入正文已有 T+1 与出金流程；继续以监管及券商原始来源解释，不承诺 T+1 银行必到账。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-collective-ipo-guide",
+      "query": "A 股集合打新是什么",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "collective-ipo-guide"
+      ],
+      "searchUrl": "https://www.google.com/search?q=A%20%E8%82%A1%E9%9B%86%E5%90%88%E6%89%93%E6%96%B0%E6%98%AF%E4%BB%80%E4%B9%88",
+      "observedDomains": [
+        "wise-invest.org",
+        "docs.feishu.cn",
+        "zhuanlan.zhihu.com",
+        "xueqiu.com",
+        "emdatah5.eastmoney.com"
+      ],
+      "observation": "同题结果包含本站和项目科普，也混入普通打新及集合竞价，标题需要保留集合打新而非只写打新。",
+      "decision": "保留现有标题、摘要和 pooled IPO slug；正文已经拆分交易所申购和私下收益分配，用户确认的项目责任不包装成市场普遍保本规则。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-galaxy-etf-guide",
+      "query": "银河证券 ETF 免五怎么申请",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "galaxy-etf-guide"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E9%93%B6%E6%B2%B3%E8%AF%81%E5%88%B8%20ETF%20%E5%85%8D%E4%BA%94%E6%80%8E%E4%B9%88%E7%94%B3%E8%AF%B7",
+      "observedDomains": [
+        "licai.cofool.com",
+        "douban.com",
+        "finance.ifeng.com",
+        "zhuanlan.zhihu.com",
+        "bilibili.com"
+      ],
+      "observation": "结果有很多股票万一免五及推广文章，与本文 ETF/LOF 万 0.5 方案不同，必须把品种和渠道申请条件写清楚。",
+      "decision": "收紧搜索标题为 ETF 免五申请与收费，不改用户已确认的权益；正文保留股票不免五、申请生效和实际交割单核对。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-us-guide",
+      "query": "如何投资美股",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "us-guide"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E5%A6%82%E4%BD%95%E6%8A%95%E8%B5%84%E7%BE%8E%E8%82%A1",
+      "observedDomains": [
+        "hangseng.com",
+        "citibank.com.hk",
+        "firstrade.com",
+        "futuhk.com",
+        "kgibank.com.tw",
+        "wise.com"
+      ],
+      "observation": "结果主要是账户渠道、入金、交易规则的新手全流程，相关问题关注大陆资格和买入单位。",
+      "decision": "综合指南承接如何投资美股，搜索标题聚焦开户、入金、买入与出金；品牌路线留在正文，不把多个品牌堆进搜索标题。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-etf-historical-drawdowns",
+      "query": "纳指和标普历史最大回撤和恢复时间",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "etf-historical-drawdowns"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E7%BA%B3%E6%8C%87%E5%92%8C%E6%A0%87%E6%99%AE%E5%8E%86%E5%8F%B2%E6%9C%80%E5%A4%A7%E5%9B%9E%E6%92%A4%E5%92%8C%E6%81%A2%E5%A4%8D%E6%97%B6%E9%97%B4",
+      "observedDomains": [
+        "wise-invest.org",
+        "zhuanlan.zhihu.com",
+        "historyofmarket.com",
+        "xueqiu.com",
+        "wallstreetcn.com",
+        "bankofsingapore.com",
+        "hstong.com"
+      ],
+      "observation": "结果集中于回撤深度、下跌历时和恢复时间，并出现本站同题；读者需要历史风险尺度。",
+      "decision": "保留历史回撤标题和 slug，正文区分价格与含息口径、深度与恢复期，不把样本当作未来跌幅上限。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-etf-premium-nav",
+      "query": "QDII 限购 ETF 溢价高能买吗",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "etf-premium-nav"
+      ],
+      "searchUrl": "https://www.google.com/search?q=QDII%20%E9%99%90%E8%B4%AD%20ETF%20%E6%BA%A2%E4%BB%B7%E9%AB%98%E8%83%BD%E4%B9%B0%E5%90%97",
+      "observedDomains": [
+        "wise-invest.org",
+        "finance.sina.com.cn",
+        "jiemian.com",
+        "sohu.com",
+        "zhuanlan.zhihu.com",
+        "howbuy.com",
+        "cls.cn"
+      ],
+      "observation": "结果同时涉及限购额度、场内高溢价风险和放宽申购，检索需求是可买状态与成交价格的判断。",
+      "decision": "保留 QDII 限购、溢价、净值的组合定位；删除面向搜索引擎的生硬引言，直接解释读者遇到的交易矛盾。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-etf-major-products",
+      "query": "美股 ETF 怎么选 SPY VOO QQQ VTI",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "etf-major-products"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E7%BE%8E%E8%82%A1%20ETF%20%E6%80%8E%E4%B9%88%E9%80%89%20SPY%20VOO%20QQQ%20VTI",
+      "observedDomains": [
+        "finlab.finance",
+        "endowus.com",
+        "finguider.cc",
+        "money101.com.tw",
+        "opop.tw",
+        "cathaysec.com.tw",
+        "sinotrade.com.tw"
+      ],
+      "observation": "结果以 SPY、VOO、QQQ、VTI 对比为主，强调跟踪对象、费用和长期配置；相关问题也集中于两只产品的区别。",
+      "decision": "搜索标题补出正文已覆盖的 VOO；保持十只产品地图而非收益排名，开头直接说明指数覆盖和持仓重叠。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-etf-nasdaq-vs-sp500",
+      "query": "纳指和标普 500 买哪个好",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "etf-nasdaq-vs-sp500"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E7%BA%B3%E6%8C%87%E5%92%8C%E6%A0%87%E6%99%AE%20500%20%E4%B9%B0%E5%93%AA%E4%B8%AA%E5%A5%BD",
+      "observedDomains": [
+        "moomoo.com",
+        "xueqiu.com",
+        "zhuanlan.zhihu.com",
+        "cls.cn",
+        "eastmoney.com",
+        "tradingkey.com",
+        "wenxuecity.com",
+        "cofool.com"
+      ],
+      "observation": "结果集中于两指数区别、长期投资选择、风险与集中度；同样出现简单二选一论断。",
+      "decision": "保留比较标题，正文用编制规则、权重与重叠说明取舍，不补固定配置比例或胜率承诺。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-etf-understand-returns",
+      "query": "ETF 收益为什么和指数不一样",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "etf-understand-returns"
+      ],
+      "searchUrl": "https://www.google.com/search?q=ETF%20%E6%94%B6%E7%9B%8A%E4%B8%BA%E4%BB%80%E4%B9%88%E5%92%8C%E6%8C%87%E6%95%B0%E4%B8%8D%E4%B8%80%E6%A0%B7",
+      "observedDomains": [
+        "jrj.com.cn",
+        "efunds.com.cn",
+        "zhuanlan.zhihu.com",
+        "wise-invest.org",
+        "eastmoney.com",
+        "sina.com.cn",
+        "jiemian.com",
+        "twse.com.tw"
+      ],
+      "observation": "基金公司和交易所结果覆盖跟踪差距、溢价、净值与指数涨跌差异，本站同题出现。",
+      "decision": "保留已匹配标题和 slug；正文进一步区分基金跟踪表现与个人现金流回报，使用分红、汇率及溢价例子，避免重复扣费。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-etf-how-it-works",
+      "query": "ETF 是什么怎么运作",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "etf-how-it-works"
+      ],
+      "searchUrl": "https://www.google.com/search?q=ETF%20%E6%98%AF%E4%BB%80%E4%B9%88%E6%80%8E%E4%B9%88%E8%BF%90%E4%BD%9C",
+      "observedDomains": [
+        "sse.com.cn",
+        "franklintempleton.com.hk",
+        "csopasset.com",
+        "moneyhero.com.hk",
+        "blackrock.com",
+        "ig.com",
+        "fubonfund.com.hk"
+      ],
+      "observation": "结果为 ETF 定义、种类、股票与基金差异及交易方式；读者需先理解买入的是基金份额。",
+      "decision": "搜索标题明确基金份额与申购赎回机制，保持美股 ETF 原理文，与选产品及国内购买路径分工。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-idifferentIndex",
+      "query": "场内基金和场外基金哪个好",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "idifferentIndex"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E5%9C%BA%E5%86%85%E5%9F%BA%E9%87%91%E5%92%8C%E5%9C%BA%E5%A4%96%E5%9F%BA%E9%87%91%E5%93%AA%E4%B8%AA%E5%A5%BD",
+      "observedDomains": [
+        "zhuanlan.zhihu.com",
+        "eastmoney.com",
+        "xueqiu.com",
+        "sina.com.cn",
+        "jrj.com.cn",
+        "stcn.com",
+        "21jingji.com"
+      ],
+      "observation": "结果围绕优劣、费用、收益和适合人群，多出现哪个更划算的问法。",
+      "decision": "保留已明确的区别与怎么选标题；正文用价格、费用、到账和跟踪差异回答，避免把渠道排成固定收益名次。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-indexStock",
+      "query": "股票债券基金指数有什么区别",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "indexStock"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E8%82%A1%E7%A5%A8%E5%80%BA%E5%88%B8%E5%9F%BA%E9%87%91%E6%8C%87%E6%95%B0%E6%9C%89%E4%BB%80%E4%B9%88%E5%8C%BA%E5%88%AB",
+      "observedDomains": [
+        "xueqiu.com",
+        "eastmoney.com",
+        "zhuanlan.zhihu.com",
+        "sc.com",
+        "integrity-funds.com",
+        "people.com.cn",
+        "efunds.com.cn",
+        "hsbc.com.hk",
+        "boc.cn"
+      ],
+      "observation": "结果是新手概念比较、基金分类和 ETF/指数区别，银行和基金公司教育页面较多。",
+      "decision": "保留四个概念的入门定位与 slug；既有正文能区分资产权利、基金载体与指数规则，不抢后续购买操作关键词。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-index-qa-1",
+      "query": "纳指定投还是一次性买入",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "index-qa-1"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E7%BA%B3%E6%8C%87%E5%AE%9A%E6%8A%95%E8%BF%98%E6%98%AF%E4%B8%80%E6%AC%A1%E6%80%A7%E4%B9%B0%E5%85%A5",
+      "observedDomains": [
+        "21jingji.com",
+        "cofool.com",
+        "sina.cn",
+        "x.com",
+        "wallible.com",
+        "zhihu.com",
+        "eastmoney.com",
+        "xueqiu.com"
+      ],
+      "observation": "结果直接比较定投与一次性投入，并出现已有闲钱应怎样建仓的场景；检索核心不是泛泛问答。",
+      "decision": "搜索标题改成读者的选择问题，保留十问的正文结构，区分新增工资与在手资金，不承诺哪种一定赚更多。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-index-qa-2",
+      "query": "纳指基金下跌怎么办怎么安排资金",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "index-qa-2"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E7%BA%B3%E6%8C%87%E5%9F%BA%E9%87%91%E4%B8%8B%E8%B7%8C%E6%80%8E%E4%B9%88%E5%8A%9E%E6%80%8E%E4%B9%88%E5%AE%89%E6%8E%92%E8%B5%84%E9%87%91",
+      "observedDomains": [
+        "byfunds.com",
+        "sina.cn",
+        "simuwang.com",
+        "moomoo.com",
+        "jiemian.com",
+        "howbuy.com",
+        "xueqiu.com",
+        "wise-invest.org",
+        "cofool.com"
+      ],
+      "observation": "结果集中于下跌后是否卖出、补仓、调仓以及定投规则，本站进阶问答也出现。",
+      "decision": "搜索标题先回答回撤困境，再说明资金安排与持有检查；保留情景计算而非按资产金额给固定仓位。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-index-guide",
+      "query": "纳指基金怎么选 费率 跟踪误差",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "index-guide"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E7%BA%B3%E6%8C%87%E5%9F%BA%E9%87%91%E6%80%8E%E4%B9%88%E9%80%89%20%E8%B4%B9%E7%8E%87%20%E8%B7%9F%E8%B8%AA%E8%AF%AF%E5%B7%AE",
+      "observedDomains": [
+        "zhuanlan.zhihu.com",
+        "monetamarkets.com",
+        "jiemian.com",
+        "xueqiu.com",
+        "sina.cn",
+        "ifec.org.hk",
+        "yueniuzq.com",
+        "cofool.com"
+      ],
+      "observation": "先查纳指和标普基金选哪只，结果偏向两指数二选一；细化费用与跟踪误差后，结果转为 ETF/LOF/FOF、产品比较、费用和跟踪表现。",
+      "decision": "主查询定位具体产品筛选，避免与纳指/标普指数比较文争同一意图；搜索标题突出费用、溢价与跟踪表现，正文已有三渠道及成本算例。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-passive-millionaire",
+      "query": "长期定投复利怎么算",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "passive-millionaire"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E9%95%BF%E6%9C%9F%E5%AE%9A%E6%8A%95%E5%A4%8D%E5%88%A9%E6%80%8E%E4%B9%88%E7%AE%97",
+      "observedDomains": [
+        "sc.com",
+        "howbuy.com",
+        "cxfund.com.cn",
+        "cnblogs.com",
+        "zhihu.com",
+        "dfham.com",
+        "chinaacc.com",
+        "csdn.net",
+        "moneyhero.com.hk"
+      ],
+      "observation": "结果包含复利公式、定投计算和投入时点，相关问题直接问如何计算复利。",
+      "decision": "搜索标题补明计算任务，保留多情景与本金次数核对，不将 700 万目标包装为收益承诺。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-nasdaq-sp500-bluebook-guide",
+      "query": "Wise 纳指标普蓝皮书是什么",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "nasdaq-sp500-bluebook-guide"
+      ],
+      "searchUrl": "https://www.google.com/search?q=Wise%20%E7%BA%B3%E6%8C%87%E6%A0%87%E6%99%AE%E8%93%9D%E7%9A%AE%E4%B9%A6%E6%98%AF%E4%BB%80%E4%B9%88",
+      "observedDomains": [
+        "x.com",
+        "wise-invest.org",
+        "xbangdan.com"
+      ],
+      "observation": "有效结果主要为作者原始 X 长文、本站学习路线；其余部分不相关，属于品牌导航而非已证明的通用高流量词。",
+      "decision": "搜索标题保留书名并加 Wise，突出全书导读、在线阅读和 PDF 入口；文章是创作说明，不取代 /book/nasdaq 正文。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-index-practice",
+      "query": "支付宝怎么买纳指和标普基金",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "index-practice"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E6%94%AF%E4%BB%98%E5%AE%9D%E6%80%8E%E4%B9%88%E4%B9%B0%E7%BA%B3%E6%8C%87%E5%92%8C%E6%A0%87%E6%99%AE%E5%9F%BA%E9%87%91",
+      "observedDomains": [
+        "wise-invest.org",
+        "invest-nav.com",
+        "binance.com",
+        "zhihu.com",
+        "jiemian.com",
+        "ttshuoka.com",
+        "xueqiu.com",
+        "bilibili.com"
+      ],
+      "observation": "结果直接对应支付宝购买美股 QDII、基金限购和份额说明，本站原题出现。",
+      "decision": "保留支付宝平台专门操作定位与 slug，搜索标题写出正文已有的买入、定投和赎回，区别综合多渠道教程。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-qqq-buying-walkthrough",
+      "query": "纳斯达克基金怎么买详细步骤",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "qqq-buying-walkthrough"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E7%BA%B3%E6%96%AF%E8%BE%BE%E5%85%8B%E5%9F%BA%E9%87%91%E6%80%8E%E4%B9%88%E4%B9%B0%E8%AF%A6%E7%BB%86%E6%AD%A5%E9%AA%A4",
+      "observedDomains": [
+        "zhuanlan.zhihu.com",
+        "hangseng.com",
+        "baidu.com",
+        "bilibili.com",
+        "firstrade.com",
+        "eastmoney.com",
+        "xueqiu.com",
+        "zhihu.com",
+        "nasdaq.com"
+      ],
+      "observation": "结果覆盖境内场外、境内 ETF 和美股 ETF 购买路径，需要按账户和资金条件分流。",
+      "decision": "保留多渠道图解定位，搜索标题明确购买流程；既有图片与邀请规则不重写。把已结束的 Maker 零费活动及费率日期标明为历史口径。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-AppleID",
+      "query": "美区 Apple ID 怎么注册港区怎么改",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "AppleID"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E7%BE%8E%E5%8C%BA%20Apple%20ID%20%E6%80%8E%E4%B9%88%E6%B3%A8%E5%86%8C%E6%B8%AF%E5%8C%BA%E6%80%8E%E4%B9%88%E6%94%B9",
+      "observedDomains": [
+        "support.apple.com",
+        "itangtalk.com",
+        "smzdm.com",
+        "bilibili.com",
+        "uuzi.net"
+      ],
+      "observation": "官方改地区说明、注册教程和地区切换问题明显；仍普遍使用旧名 Apple ID。",
+      "decision": "搜索标题同时保留 Apple ID 与美区注册、港区切换，正文继续使用官方 Apple 账号名称并说明资格、订阅和账单前提。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-google-id",
+      "query": "Google 账号怎么注册手机验证",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "google-id"
+      ],
+      "searchUrl": "https://www.google.com/search?q=Google%20%E8%B4%A6%E5%8F%B7%E6%80%8E%E4%B9%88%E6%B3%A8%E5%86%8C%E6%89%8B%E6%9C%BA%E9%AA%8C%E8%AF%81",
+      "observedDomains": [
+        "support.google.com",
+        "bilibili.com",
+        "zhuanlan.zhihu.com",
+        "linux.do",
+        "juejin.cn",
+        "multilogin.com"
+      ],
+      "observation": "结果大量集中于收不到验证码、号码不能用于验证、扫码流程，也有跳过验证的非官方建议。",
+      "decision": "搜索标题明确手机验证问题，正文按官方提示排查，不承诺跳过；修正必定手机验证与邮箱优越性等无依据表述。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-overseas-start",
+      "query": "使用海外 App 要准备什么",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "overseas-start"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E4%BD%BF%E7%94%A8%E6%B5%B7%E5%A4%96%20App%20%E8%A6%81%E5%87%86%E5%A4%87%E4%BB%80%E4%B9%88",
+      "observedDomains": [
+        "juejin.cn",
+        "cifnews.com",
+        "cloud.tencent.com",
+        "zhuanlan.zhihu.com",
+        "csdn.net",
+        "smzdm.com",
+        "maimai.cn"
+      ],
+      "observation": "结果混合消费者应用下载、旅行清单和开发者 App 出海上架；泛称出海意图不稳定，不能视为精准流量词。",
+      "decision": "搜索标题用使用海外 App、账号下载与手机号说明用户侧准备；保留系列导航角色，不为了匹配泛词扩写开发上架或旅行榜单。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-beesim-guide",
+      "query": "BeeSIM 怎么用旅行 eSIM",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "beesim-guide"
+      ],
+      "searchUrl": "https://www.google.com/search?q=BeeSIM%20%E6%80%8E%E4%B9%88%E7%94%A8%E6%97%85%E8%A1%8C%20eSIM",
+      "observedDomains": [
+        "beeesim.com",
+        "bytesim.com",
+        "csdn.net",
+        "apps.apple.com",
+        "bcengi.com",
+        "x.com",
+        "v2ex.com"
+      ],
+      "observation": "结果含 BeeSIM 实体蓝牙工具卡、官方指南，也混入同名应用和 ByteSIM；必须标清产品身份。",
+      "decision": "搜索标题点明 BeeSIM 工具卡与旅行 eSIM 安装购买，不把所有同名旅行应用混为一个产品；保留已确认推荐码与优惠。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-giffgaff-guide",
+      "query": "giffgaff 怎么激活和保号",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "giffgaff-guide"
+      ],
+      "searchUrl": "https://www.google.com/search?q=giffgaff%20%E6%80%8E%E4%B9%88%E6%BF%80%E6%B4%BB%E5%92%8C%E4%BF%9D%E5%8F%B7",
+      "observedDomains": [
+        "github.com",
+        "docs.feishu.cn",
+        "giffgaff.shop",
+        "x.com",
+        "csdn.net",
+        "sites.google.com",
+        "zhuanlan.zhihu.com",
+        "zusms.com"
+      ],
+      "observation": "结果高度集中于激活、充值、漫游和低成本保号，但也有保号数十年的夸张表述。",
+      "decision": "保留完整激活保号定位；清理无日期的下架断言、到账保证，漫游收费明确沿用原核验日期，不新增长期保号承诺。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-overseas-mobile-basics",
+      "query": "境外手机号和旅行 eSIM 怎么选",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "overseas-mobile-basics"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E5%A2%83%E5%A4%96%E6%89%8B%E6%9C%BA%E5%8F%B7%E5%92%8C%E6%97%85%E8%A1%8C%20eSIM%20%E6%80%8E%E4%B9%88%E9%80%89",
+      "observedDomains": [
+        "coral-esim.com",
+        "dhamobile.jp",
+        "support.apple.com",
+        "holafly.com",
+        "trip.com",
+        "joybuy.co.uk",
+        "wise-invest.org",
+        "globalcall.com.hk",
+        "hostelworld.com"
+      ],
+      "observation": "结果覆盖保留原号收验证码、旅行数据、实体卡/eSIM 比较及设备安装条件。",
+      "decision": "标题、slug 已对应选择意图，保留号码、载体、套餐三层及品牌教程分流，不写单一万能卡推荐。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-xesim-guide",
+      "query": "XeSIM X2 Pro 怎么安装 eSIM",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "xesim-guide"
+      ],
+      "searchUrl": "https://www.google.com/search?q=XeSIM%20X2%20Pro%20%E6%80%8E%E4%B9%88%E5%AE%89%E8%A3%85%20eSIM",
+      "observedDomains": [
+        "xesim.net",
+        "xesim.cc",
+        "x.com",
+        "1taoqi.com"
+      ],
+      "observation": "官方 X2 Pro、iOS App 与新手指南直接对应，读者需分机型及安装方式。",
+      "decision": "标题补出怎么安装以对应操作问题，保留 X2 Pro 型号和 SeedLink 限制，删除扫码即刻激活的一概保证。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-VIP001",
+      "query": "2026 下半年美股市场展望",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "VIP001"
+      ],
+      "searchUrl": "https://www.google.com/search?q=2026%20%E4%B8%8B%E5%8D%8A%E5%B9%B4%E7%BE%8E%E8%82%A1%E5%B8%82%E5%9C%BA%E5%B1%95%E6%9C%9B",
+      "observedDomains": [
+        "research.hktdc.com",
+        "troweprice.com",
+        "blackrock.com",
+        "capitalgroup.com",
+        "sinotrade.com.tw",
+        "futunn.com",
+        "jpmorgan.com",
+        "sc.com"
+      ],
+      "observation": "结果为带明确年份和季度的机构展望，主题集中于 AI、盈利、利率与资产配置。",
+      "decision": "搜索标题加入 2026 下半年和 9 月手记时点，摘要明确历史观察；保留作者当时判断，不伪装为实时展望，导读删除旧会员阅读权限表述。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-VIP002",
+      "query": "美联储加息降息对美股比特币黄金的影响",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "VIP002"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E7%BE%8E%E8%81%94%E5%82%A8%E5%8A%A0%E6%81%AF%E9%99%8D%E6%81%AF%E5%AF%B9%E7%BE%8E%E8%82%A1%E6%AF%94%E7%89%B9%E5%B8%81%E9%BB%84%E9%87%91%E7%9A%84%E5%BD%B1%E5%93%8D",
+      "observedDomains": [
+        "osl.com",
+        "sina.com.cn",
+        "moomoo.com",
+        "cls.cn",
+        "csdn.net",
+        "macromicro.me",
+        "caiwennews.com"
+      ],
+      "observation": "结果集中于政策变化对股债黄金加密的传导，也出现降息后币价下跌的反向现象。",
+      "decision": "搜索标题明确美联储、加降息与三类资产；摘要注明 2026 年 9 月 12 日资料截止，保留预期、决策、滞后三阶段框架而非固定涨跌公式。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-VIP",
+      "query": "WiseInvest VIP 加入 权益",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "VIP"
+      ],
+      "searchUrl": "https://www.google.com/search?q=WiseInvest%20VIP%20%E5%8A%A0%E5%85%A5%20%E6%9D%83%E7%9B%8A",
+      "observedDomains": [
+        "wise-invest.org",
+        "vip.wise-invest.org",
+        "wiseinvestclub.com",
+        "wise-invest-513.vercel.app",
+        "wise-witness.com"
+      ],
+      "observation": "初查 Wise VIP 大量混入 wise.com 汇款邀请计划；改用 WiseInvest 后，本站申请、会员入口和学习工具成为主要相关结果，仍存在同名俱乐部。",
+      "decision": "搜索标题使用 WiseInvest 完整品牌区分汇款服务，内容保留上线历史介绍；明确文章阅读和 VIP 服务分开，历史价格与门槛不作为当前报价。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-december-2026-account-rewards",
+      "query": "2026 年 12 月券商开户奖励",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "december-2026-account-rewards"
+      ],
+      "searchUrl": "https://www.google.com/search?q=2026%20%E5%B9%B4%2012%20%E6%9C%88%E5%88%B8%E5%95%86%E5%BC%80%E6%88%B7%E5%A5%96%E5%8A%B1",
+      "observedDomains": [
+        "hangseng.com",
+        "futuhk.com",
+        "mrmiles.hk",
+        "ttshuoka.com",
+        "asia.ccb.com",
+        "notesity.hk",
+        "bsgroup.com.hk",
+        "chiefgroup.com.hk",
+        "maomomo.com"
+      ],
+      "observation": "结果直接对应当月迎新活动、复星加码、致富与腾达赠股，并保留活动时间和门槛。",
+      "decision": "搜索标题使用明确的开户奖励问题与年月，保留六平台比较及单项窗口，正文政策编号和已确认渠道数据不改，避免把礼包面值写成到手现金。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-web-guide",
+      "query": "WiseInvest 有哪些网站工具怎么用",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "web-guide"
+      ],
+      "searchUrl": "https://www.google.com/search?q=WiseInvest%20%E6%9C%89%E5%93%AA%E4%BA%9B%E7%BD%91%E7%AB%99%E5%B7%A5%E5%85%B7%E6%80%8E%E4%B9%88%E7%94%A8",
+      "observedDomains": [
+        "wise-invest.org",
+        "zhuanlan.zhihu.com",
+        "invest-nav.com"
+      ],
+      "observation": "结果能找到本站教程合集与入门导航，但仍混入 Wise 汇款和网站开发内容；属于品牌导航。",
+      "decision": "搜索标题用 WiseInvest 完整品牌与具体工具名；摘要从完整使用指南收紧为场景导航，避免承诺每个工具的全操作流程。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-wise-witness-guide",
+      "query": "Wise Witness 见证开户怎么查询办理",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "wise-witness-guide"
+      ],
+      "searchUrl": "https://www.google.com/search?q=Wise%20Witness%20%E8%A7%81%E8%AF%81%E5%BC%80%E6%88%B7%E6%80%8E%E4%B9%88%E6%9F%A5%E8%AF%A2%E5%8A%9E%E7%90%86",
+      "observedDomains": [
+        "wise-invest.org",
+        "wise-witness.com",
+        "wise.com",
+        "wise-invest-513.vercel.app",
+        "ttshuoka.com"
+      ],
+      "observation": "本站品牌教程与服务站匹配，延伸结果为内地见证开户及不同银行方案。",
+      "decision": "保留品牌及银行方案比较定位，搜索标题增加条件、费用、网点查询任务；正文已经区分境内见证与境外审批，不承诺免出境适用于所有人。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-naval-leverage",
+      "query": "纳瓦尔的杠杆是什么意思",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "naval-leverage"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E7%BA%B3%E7%93%A6%E5%B0%94%E7%9A%84%E6%9D%A0%E6%9D%86%E6%98%AF%E4%BB%80%E4%B9%88%E6%84%8F%E6%80%9D",
+      "observedDomains": [
+        "zhuanlan.zhihu.com",
+        "xueqiu.com",
+        "kangaroonote.tw"
+      ],
+      "observation": "结果围绕三种/四种杠杆、代码与媒体和个人应用；相关问题又混入金融借贷杠杆，正文需要明确两者区别。",
+      "decision": "标题突出劳动力、资本、代码与媒体；修正三类枚举和引言错字，保留作者创业经历与三步实践。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-ai-bubble-45-days",
+      "query": "2026 年 11 月 AI 科技股大跌原因",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "ai-bubble-45-days"
+      ],
+      "searchUrl": "https://www.google.com/search?q=2026%20%E5%B9%B4%2011%20%E6%9C%88%20AI%20%E7%A7%91%E6%8A%80%E8%82%A1%E5%A4%A7%E8%B7%8C%E5%8E%9F%E5%9B%A0",
+      "observedDomains": [
+        "hk01.com",
+        "dw.com",
+        "sinotrade.com.tw",
+        "kucoin.com"
+      ],
+      "observation": "结果集中于 2026 年 11 月科技股回撤、AI 泡沫和重新定价；带月份比泛 AI 泡沫更贴合历史复盘。",
+      "decision": "搜索标题与摘要标明 2026 年 11 月和原文日期；保留译文与作者评论的区别，修正评论中资本开支立刻改善利润及下跌必然反弹的说法。本轮未逐条复核译文历史事件。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-sp500-midterm-strategy",
+      "query": "标普 500 中期选举行情策略",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "sp500-midterm-strategy"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E6%A0%87%E6%99%AE%20500%20%E4%B8%AD%E6%9C%9F%E9%80%89%E4%B8%BE%E8%A1%8C%E6%83%85%E7%AD%96%E7%95%A5",
+      "observedDomains": [
+        "finance.yahoo.com",
+        "moomoo.com",
+        "capitalgroup.com",
+        "cls.cn"
+      ],
+      "observation": "结果多为选后一年回报与胜率、选前波动及统计规律；本文有月均价口径、回撤和失败样本，可回答规律能否直接交易。",
+      "decision": "保留现有标题、slug 与统计边界，搜索摘要已有历史表现到仓位计划的衔接，不为搜索承诺必涨。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    },
+    {
+      "id": "review-buffett-florida-1998-speech",
+      "query": "巴菲特 1998 佛罗里达演讲中文全文",
+      "engine": "Google",
+      "checkedOn": "2026-12-07",
+      "locale": "中文界面，结果页显示香港；未登录",
+      "articleIds": [
+        "buffett-florida-1998-speech"
+      ],
+      "searchUrl": "https://www.google.com/search?q=%E5%B7%B4%E8%8F%B2%E7%89%B9%201998%20%E4%BD%9B%E7%BD%97%E9%87%8C%E8%BE%BE%E6%BC%94%E8%AE%B2%E4%B8%AD%E6%96%87%E5%85%A8%E6%96%87",
+      "observedDomains": [
+        "github.com",
+        "xueqiu.com",
+        "zhuanlan.zhihu.com",
+        "pressplay.cc"
+      ],
+      "observation": "结果以中文全文、文字稿和中文字幕长视频为主，明确是全文阅读需求，而非人物简介。",
+      "decision": "标题直接标示年份、地点和中文全文，保留完整问答；删除无依据的全球公认最高评价，导读不承诺正文不存在的独立检查清单。",
+      "evidenceType": "实际浏览搜索结果标题、摘要及相关问题；未以 AI 概览作为事实依据",
+      "searchVolume": null
+    }
+  ]
+}

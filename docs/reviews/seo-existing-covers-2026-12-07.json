@@ -1,0 +1,51 @@
+[
+  {
+    "id": "easyclaw-ai-research-system",
+    "source": "assets/source-images/article-covers/easyclaw-ai-research-system-legacy.jpg",
+    "dest": "public/images/articles/covers/easyclaw-ai-research-system.webp",
+    "bytes": 16834,
+    "review": "已逐张查看原图，确认是主题封面而非操作截图；仅等比缩放、留边与编码，原画及历史署名保留。移除正文重复封面，原文件及其他插图保留。"
+  },
+  {
+    "id": "nasdaq-sp500-bluebook-guide",
+    "source": "assets/source-images/article-covers/nasdaq-sp500-bluebook-guide-legacy.jpg",
+    "dest": "public/images/articles/covers/nasdaq-sp500-bluebook-guide.webp",
+    "bytes": 20622,
+    "review": "已逐张查看原图，确认是主题封面而非操作截图；仅等比缩放、留边与编码，原画及历史署名保留。移除正文重复封面，原文件及其他插图保留。"
+  },
+  {
+    "id": "ai-capex-chain-map",
+    "source": "assets/source-images/article-covers/ai-capex-chain-map-legacy.jpg",
+    "dest": "public/images/articles/covers/ai-capex-chain-map.webp",
+    "bytes": 23894,
+    "review": "已逐张查看原图，确认是主题封面而非操作截图；仅等比缩放、留边与编码，原画及历史署名保留。移除正文重复封面，原文件及其他插图保留。"
+  },
+  {
+    "id": "sk-hynix-history",
+    "source": "assets/source-images/article-covers/sk-hynix-history-legacy.jpg",
+    "dest": "public/images/articles/covers/sk-hynix-history.webp",
+    "bytes": 13198,
+    "review": "已逐张查看原图，确认是主题封面而非操作截图；仅等比缩放、留边与编码，原画及历史署名保留。移除正文重复封面，原文件及其他插图保留。"
+  },
+  {
+    "id": "space-industry-top10-2026",
+    "source": "assets/source-images/article-covers/space-industry-top10-2026-legacy.jpg",
+    "dest": "public/images/articles/covers/space-industry-top10-2026.webp",
+    "bytes": 20516,
+    "review": "已逐张查看原图，确认是主题封面而非操作截图；仅等比缩放、留边与编码，原画及历史署名保留。移除正文重复封面，原文件及其他插图保留。"
+  },
+  {
+    "id": "buffett-florida-1998-speech",
+    "source": "assets/source-images/article-covers/buffett-florida-1998-speech-legacy.jpg",
+    "dest": "public/images/articles/covers/buffett-florida-1998-speech.webp",
+    "bytes": 13304,
+    "review": "已逐张查看原图，确认是主题封面而非操作截图；仅等比缩放、留边与编码，原画及历史署名保留。移除正文重复封面，原文件及其他插图保留。"
+  },
+  {
+    "id": "naval-leverage",
+    "source": "assets/source-images/article-covers/naval-leverage-legacy.jpg",
+    "dest": "public/images/articles/covers/naval-leverage.webp",
+    "bytes": 8004,
+    "review": "已逐张查看原图，确认是主题封面而非操作截图；仅等比缩放、留边与编码，原画及历史署名保留。移除正文重复封面，原文件及其他插图保留。"
+  }
+]

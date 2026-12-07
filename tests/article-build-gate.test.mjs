@@ -14,10 +14,12 @@ test('normal npm build stops before image indexing/build when article prerequisi
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   for (const directory of ['scripts/lib', 'lib', 'content/articles/index/example', 'public/images/articles/covers']) fs.mkdirSync(path.join(root, directory), { recursive: true });
   for (const file of ['scripts/validate-articles.mjs', 'scripts/lib/article-validation.mjs']) fs.copyFileSync(path.join(projectRoot, file), path.join(root, file));
+  fs.writeFileSync(path.join(root, 'scripts/sync-article-routes.mjs'), "import fs from 'node:fs'; fs.appendFileSync('stages.txt', 'routes\\n');");
   fs.symlinkSync(path.join(projectRoot, 'node_modules'), path.join(root, 'node_modules'), 'dir');
   fs.writeFileSync(path.join(root, 'package.json'), JSON.stringify({ private: true, scripts: {
     prebuild: scripts.prebuild,
     'article:validate': scripts['article:validate'],
+    'article:discovery-check': 'node probe.mjs discovery',
     'article:images': 'node probe.mjs images',
     'calendar:validate': 'node probe.mjs calendar',
     build: 'node probe.mjs build',
@@ -59,5 +61,5 @@ test('normal npm build stops before image indexing/build when article prerequisi
   write(fields);
   const complete = build();
   assert.equal(complete.status, 0, complete.stdout + complete.stderr);
-  assert.deepEqual(fs.readFileSync(path.join(root, 'stages.txt'), 'utf8').trim().split('\n'), ['images', 'calendar', 'build']);
+  assert.deepEqual(fs.readFileSync(path.join(root, 'stages.txt'), 'utf8').trim().split('\n'), ['routes', 'discovery', 'images', 'calendar', 'build']);
 });

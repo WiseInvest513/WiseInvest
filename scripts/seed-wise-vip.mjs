@@ -73,7 +73,7 @@ const defaultWiseVipPartners = [
     slug: "gate",
     name: "Gate",
     type: "EXCHANGE",
-    referralUrl: "https://www.wise-invest.org/articles/vcard/GUhygjYV",
+    referralUrl: "https://www.wise-invest.org/articles/gate-card-application-and-payments",
     referralCode: "WISEGGGG",
     vipEligible: true,
     vipPlusEligible: true,

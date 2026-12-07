@@ -20,6 +20,8 @@ function loadModule(relativePath) {
     compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true },
   }).outputText;
   const requireMock = (name) => {
+    if (name.endsWith('article-url-registry.json')) return { __esModule: true, default: JSON.parse(fs.readFileSync(new URL('../lib/article-url-registry.json', import.meta.url), 'utf8')) };
+
     if (name === "@/lib/article-reading-meter-server") return { requiresReadingRegistration: async () => false };
     if (name === 'fs') return fs;
     if (name === 'path') return path;
@@ -45,10 +47,10 @@ const articles = getAllArticles();
 const renderCategory = (categoryId, subcategory) => categoryPage.default({ params: Promise.resolve({ categoryId }), searchParams: Promise.resolve({ subcategory }) });
 const browserProps = tree => tree.props.children.find(child => child.type === ArticlesContent).props;
 
-test('pilot covers point to real WebP assets and preserve existing article URLs', () => {
+test('pilot covers point to real WebP assets and use canonical article URLs', () => {
   for (const [id, uid] of [['biance-guide', 'GaM38JYk'], ['okx-guide', 'mAPQm7WZ']]) {
     const article = articles.find(item => item.id === id);
-    assert.equal(getArticleRoute(article), `/articles/crypto/${uid}`);
+    assert.equal(getArticleRoute(article), `/articles/${article.slug}`);
     const item = toArticleListItem(article);
     assert.equal(item.coverImage, articleCovers[id].src);
     const image = fs.readFileSync(path.join(root, 'public', item.coverImage));
@@ -60,7 +62,7 @@ test('pilot covers point to real WebP assets and preserve existing article URLs'
 
 test('Nasdaq investment guide has its own list cover without adding a body cover', () => {
   const article = articles.find(item => item.id === 'nasdaq-investment-guide');
-  assert.equal(getArticleRoute(article), '/articles/index/gCSTzdEB');
+  assert.equal(getArticleRoute(article), '/articles/nasdaq-100-investment-options');
   assert.equal(toArticleListItem(article).coverImage, '/images/articles/covers/nasdaq-investment-guide.webp');
   assert.ok(!article.content.includes('/images/articles/covers/nasdaq-investment-guide.webp'));
   assert.ok(fs.existsSync(path.join(root, 'assets/source-images/article-covers/nasdaq-investment-guide.png')));
@@ -99,7 +101,7 @@ test('BIT uses dedicated list covers while keeping all instructional images and 
     const cover = articleCovers[id];
     assert.equal(cover?.src, `/images/articles/covers/${id}.webp`);
     assert.ok(fs.existsSync(path.join(root, 'public', cover.src)));
-    assert.equal(getArticleRoute(article), `/articles/broker/${uid}`);
+    assert.equal(getArticleRoute(article), `/articles/${article.slug}`);
     assert.equal(toArticleListItem(article).coverImage, cover.src);
     assert.ok(!article.content.includes(cover.src), `${id} must not repeat its list cover in the body`);
     assert.equal(preservedArticleCovers[id], `/content/articles/broker/BIT/${screenshots[0]}.webp`);
@@ -122,7 +124,8 @@ test('published articles, cover mappings and public thumbnails have matching ide
     ...Object.values(articleCovers).map(cover => cover.src),
     ...articleSeries.flatMap(series => [series.artwork, series.cardArtwork, series.cover]),
   ].filter(src => src?.startsWith('/images/articles/covers/')));
-  assert.deepEqual(publicFiles.sort(), [...referencedCovers].map(src => path.posix.basename(src)).sort());
+  const retainedHistorical = ['chatgpt-how-to-subscribe.webp', 'chatgpt-which-card.webp', 'claude-how-to-subscribe.webp', 'series-chatgpt-subscribe-title-v2.webp', 'ucard-comparison-title-v2.webp'];
+  assert.deepEqual(publicFiles.sort(), [...referencedCovers].map(src => path.posix.basename(src)).concat(retainedHistorical).sort());
 });
 
 test('explicitly coverless articles keep text metadata without using body images as covers', () => {
@@ -138,13 +141,13 @@ test('explicitly coverless articles keep text metadata without using body images
   }
 });
 
-test('the five reported missing covers are repaired without changing their URLs', () => {
+test('the five reported missing covers are repaired with canonical URLs', () => {
   const routes = {
-    'us-guide': '/articles/domestic/carWp7d7',
-    'bybit-guide': '/articles/crypto/e6utod7B',
-    biyapay: '/articles/onchain/KewUM4Og',
-    StockCoin: '/articles/onchain/YGkvEHeX',
-    stablestock: '/articles/onchain/4OUbYina',
+    'us-guide': '/articles/how-to-invest-in-us-stocks',
+    'bybit-guide': '/articles/bybit-registration-and-eligibility',
+    biyapay: '/articles/biyapay-stock-trading-and-remittance',
+    StockCoin: '/articles/stockcoin-hong-kong-ipo-guide',
+    stablestock: '/articles/stablestock-hong-kong-stock-investing',
   };
   for (const [id, route] of Object.entries(routes)) {
     assert.ok(articleCovers[id]);
@@ -228,16 +231,16 @@ test('list thumbnails are independent from article body illustrations and SEO im
   }
 });
 
-test('missing, broken and yellow-text covers all have dedicated replacements with unchanged routes', () => {
+test('missing, broken and yellow-text covers all have dedicated replacements with canonical routes', () => {
   const expected = {
-    VIP002: '/articles/VIP/Kcr8I81t',
-    VIP001: '/articles/VIP/WGa8Mm2t',
-    'google-id': '/articles/outside/qGuejeoD',
-    'index-qa-2': '/articles/index/eq4k5aIU',
-    'ifast-guide': '/articles/bank/AARzryKJ',
-    zhifu: '/articles/broker/GaobLP0X',
-    jiaxin: '/articles/broker/MWyWMwwN',
-    'aomenmayi-register': '/articles/bank/oYC1uLNW',
+    VIP002: '/articles/fed-interest-rates-stocks-bitcoin-gold',
+    VIP001: '/articles/market-outlook-2026-second-half',
+    'google-id': '/articles/google-account-registration-and-security',
+    'index-qa-2': '/articles/nasdaq-sp500-portfolio-management-questions',
+    'ifast-guide': '/articles/ifast-global-bank-account-opening',
+    zhifu: '/articles/chief-securities-account-opening',
+    jiaxin: '/articles/charles-schwab-account-opening',
+    'aomenmayi-register': '/articles/ant-bank-macao-account-opening',
   };
   for (const [id, route] of Object.entries(expected)) {
     const article = articles.find(item => item.id === id);
@@ -274,7 +277,7 @@ test('subcategory links resolve only within their owning category', async () => 
 });
 
 test('every visible category has a route, including empty categories; unknown categories still 404', async () => {
-  assert.deepEqual(categoryPage.generateStaticParams(), categories.map(category => ({ categoryId: category.id })));
+  assert.deepEqual(categoryPage.generateStaticParams(), [...categories.map(category => ({ categoryId: category.id })), ...articles.map(article => ({ categoryId: article.slug }))]);
   const props = browserProps(await renderCategory('strategy'));
   assert.equal(props.initialCategoryId, 'strategy');
   assert.deepEqual(

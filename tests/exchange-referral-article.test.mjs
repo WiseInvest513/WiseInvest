@@ -16,6 +16,8 @@ function loadModule(relativePath) {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, esModuleInterop: true },
   }).outputText;
   const requireLocal = name => {
+    if (name.endsWith('article-url-registry.json')) return { __esModule: true, default: JSON.parse(fs.readFileSync(new URL('../lib/article-url-registry.json', import.meta.url), 'utf8')) };
+
     if (name === 'fs') return fs;
     if (name === 'path') return path;
     const resolved = name.startsWith('@/') ? path.join(root, name.slice(2)) : path.resolve(path.dirname(filename), name);
@@ -36,9 +38,9 @@ const article = articles.find(item => item.id === 'binance-referral');
 test('Binance referral is a distinct article and the existing registration guide stays intact', () => {
   assert.ok(article);
   assert.equal(article.categoryId, 'crypto');
-  assert.equal(getArticleRoute(article), '/articles/crypto/2WaKMVIz');
-  assert.equal(getArticleRoute(articles.find(item => item.id === 'biance-guide')), '/articles/crypto/GaM38JYk');
-  assert.equal(getSeriesArticleHref('exchange-referral', article), '/articles/crypto/2WaKMVIz?series=exchange-referral');
+  assert.equal(getArticleRoute(article), '/articles/add-binance-referral-code-after-registration');
+  assert.equal(getArticleRoute(articles.find(item => item.id === 'biance-guide')), '/articles/how-to-buy-crypto-on-binance');
+  assert.equal(getSeriesArticleHref('exchange-referral', article), '/articles/add-binance-referral-code-after-registration?series=exchange-referral');
 });
 
 test('the very first block and unauthenticated preview disclose the existing-inviter restriction', () => {
@@ -95,13 +97,13 @@ test('article preserves the inviter walkthrough, disclosure and series navigatio
   const reading = getSeriesReadingState(series, articles, article.id);
   assert.equal(reading.publishedCount, 2);
   assert.equal(reading.next.articleId, 'bitget-referral');
-  assert.equal(reading.next.href, '/articles/crypto/o85j85GH?series=exchange-referral');
+  assert.equal(reading.next.href, '/articles/bitget-referral-code-change-and-binding?series=exchange-referral');
   assert.ok([1, 3, 4].every(index => !reading.chapters[index].href));
 });
 
 test('the old guide points to the new article without contradicting Binance rules', () => {
   const oldGuide = fs.readFileSync(path.join(root, 'app/guide/exchange-referral/page.tsx'), 'utf8');
-  assert.match(oldGuide, /genUid\("binance-referral"\)/);
+  assert.match(oldGuide, /getArticleRoute\(\{ id: "binance-referral"/);
   assert.match(oldGuide, /阅读完整币安补绑指南/);
   assert.match(oldGuide, /近 90 天低于 5,000 美元/);
   assert.match(oldGuide, /提交当天起 30 天内累计达到 15 万美元/);

@@ -1,5 +1,7 @@
 ---
 id: biance-guide
+slug: how-to-buy-crypto-on-binance
+seoTitle: 币安注册与买币教程：邀请码、C2C 入金和手续费返佣
 guideAudience: 第一次使用币安，想从开户走到买入 USDT 或 BTC 的读者 | 已注册账户，但还不清楚认证、安全设置和资金入口的新手
 guideOutcomes: 按注册、实名、安全验证与买币的顺序理解账户使用 | 区分 C2C 与链上转入、现货买卖和 Web3 钱包保管责任
 guidePrepare: 先核对本人地区与账户能使用的服务，再准备真实证件、联系方式和本人付款方式；已有币转入时，还需核对两端支持的币种与网络。
@@ -8,7 +10,7 @@ title: 币安怎么买币？注册认证、C2C 入金与现货成交怎么核对
 categoryId: crypto
 date: 2026-11-08
 readTime: 25
-summary: 币安从资格核对到注册安全、C2C／链上入金和现货买入怎么走；保留原操作图，并分清交易所账户与 Web3 钱包（Alpha 旧图仅作历史示例）。
+summary: 从币安注册、填写邀请码和身份认证开始，按图了解 C2C 买 USDT、链上充值与现货买 BTC，核对手续费返佣和账户记录；已有账户漏填邀请码另看补绑条件。
 ---
 
 **币安怎么买币？** 先核本人地区和账户当下能用哪些服务，再注册／认证并做安全设置；手里只有法币时，大陆用户常说的「入金」多半是 **C2C／P2P**，不是直接往平台存一笔银行转账；账户里有了稳定币，再去现货买 BTC。资料按 **2026 年 12 月** 核对口径整理，**不能写成保证还能注册或入金**；也不教改地址、借证件、选其他国家选项。
@@ -20,9 +22,9 @@ summary: 币安从资格核对到注册安全、C2C／链上入金和现货买�
 3. [C2C／链上入金](#h-3)（第四节前半）
 4. [现货买入 BTC](#h-6)（第四节后半）
 
-还在比较「大陆用户怎么买比特币」、想把欧易和币安两条路径放在一篇里看时，先看落地文，再回本篇或欧易专文：
+如果你的目标是买到第一笔 BTC，下面这篇从 USDT 到账讲到现货成交，也可以对照币安与 Bitget 的下单界面。
 
-[大陆用户怎么买比特币？欧易、币安从注册到买入](/articles/crypto/6Wi6bgLU){card}
+[比特币怎么买？币安、Bitget 注册到现货买入图解](/articles/how-to-buy-bitcoin){card}
 
 ---
 
@@ -58,7 +60,11 @@ summary: 币安从资格核对到注册安全、C2C／链上入金和现货买�
 
 ---
 
-## 二、币安基础操作
+## 二、币安注册：邀请码、身份认证与账户安全
+
+已经有币安账户，只是忘记填写邀请码，可以先查邀请关系与补绑条件，不用从注册步骤重新开始。
+
+[币安邀请码忘记填怎么办？查询邀请关系与补绑条件](/articles/add-binance-referral-code-after-registration){card}
 
 先核对本人所在地区、居住地与账户可使用的服务，再从对应实体的官方渠道获取应用。能下载 App 不代表具有交易资格，Binance 与 Binance.US 等产品也不能按语言简单互换。
 
@@ -109,7 +115,7 @@ summary: 币安从资格核对到注册安全、C2C／链上入金和现货买�
 
 想先看懂币、账户和钱包之间的关系，可以从基础课开始：
 
-[认识加密资产与账户](/articles/crypto/UOMdQwU3?series=crypto-basics){card}
+[认识加密资产与账户](/articles/bitcoin-ethereum-and-usdt-explained?series=crypto-basics){card}
 
 ## 四、币安的入金与现货买币
 
@@ -134,7 +140,7 @@ summary: 币安从资格核对到注册安全、C2C／链上入金和现货买�
 
 这一过程已拆成独立基础课，包含订单核对和异常处理：
 
-[币安 C2C 入金流程](/articles/crypto/mk7xplfU?series=crypto-basics){card}
+[币安 C2C 入金流程](/articles/how-to-buy-usdt-with-p2p?series=crypto-basics){card}
 
 ### 链上充值：先从接收方取得信息
 
@@ -142,7 +148,7 @@ summary: 币安从资格核对到注册安全、C2C／链上入金和现货买�
 
 原图使用 USDT 与 Arbitrum One，只是当时的示例。只有两端当前都支持该币种和网络时才能采用，不能因为某条链便宜就直接照选。提交后分开查看发送平台状态、交易哈希与链上确认、接收平台记账。
 
-[转账网络、地址与到账检查](/articles/crypto/oWHIVCLt?series=crypto-basics){card}
+[转账网络、地址与到账检查](/articles/how-to-transfer-crypto?series=crypto-basics){card}
 
 ### 买入 BTC：看成交，不只看按钮
 
@@ -150,7 +156,7 @@ summary: 币安从资格核对到注册安全、C2C／链上入金和现货买�
 
 限价单可能等待、部分成交或未成交；市价单也要看实际成交均价、数量和费用。交易完成后，在成交明细与余额中检查 BTC 数量和 USDT 变化，不用 K 线上的一个标记替代记录。
 
-[现货订单与合约的区别](/articles/crypto/gQbW1WDG?series=crypto-basics){card}
+[现货订单与合约的区别](/articles/crypto-spot-vs-futures-trading?series=crypto-basics){card}
 
 下面保留原入金和买币操作图。图中金额、汇率、到账时间和网络选项属于历史示例，不代表当前报价或支持范围。
 
@@ -170,7 +176,7 @@ summary: 币安从资格核对到注册安全、C2C／链上入金和现货买�
 
 本篇覆盖币安的**注册、安全设置、交易所账户与 Web3 钱包区别、C2C／链上入金与现货买币**；Alpha 旧图只用来识别入口，不代表现行积分或门槛。
 
-## 常见问题
+## 七、常见问题
 
 ### 大陆用户还能注册币安吗？
 
@@ -192,8 +198,8 @@ summary: 币安从资格核对到注册安全、C2C／链上入金和现货买�
 
 C2C 是法币付给交易对手、平台按规则处理订单；链上充值是你从本人钱包／其他交易所转币入账，要核对网络与地址。细节见：
 
-[币安 C2C 入金](/articles/crypto/mk7xplfU?series=crypto-basics){card}
-[转账到账检查](/articles/crypto/oWHIVCLt?series=crypto-basics){card}
+[币安 C2C 入金](/articles/how-to-buy-usdt-with-p2p?series=crypto-basics){card}
+[转账到账检查](/articles/how-to-transfer-crypto?series=crypto-basics){card}
 
 ### 大陆币安入金是什么意思？
 

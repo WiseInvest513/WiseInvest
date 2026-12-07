@@ -1,5 +1,6 @@
 ---
 id: bybit-vcard
+slug: bybit-card-eligibility-and-application
 guideAudience: 人在大陆、想确认 Bybit Card 现在还能不能办的读者 | 已有 Bybit 账户、准备按真实居住国核对开卡与返现的用户
 guideOutcomes: 先按官方「仅限支持居住国」口径判断大陆用户能不能直接办 | 分清交易所注册、卡片资格与返现活动三件事，并知道不合规时改走哪条对比枢纽
 guidePrepare: 先打开本人 Bybit App 的卡片申请页与官方帮助中心，核对居住国是否在支持列表；不要准备虚假地址或改居住地材料。
@@ -23,11 +24,11 @@ summary: Bybit Card 大陆还能开吗？先按官方「仅限支持居住国」
 
 还在比较「大陆还能办哪张 U 卡」时，先回对比枢纽，不要死磕单卡：
 
-[大陆现在还能办哪张 U 卡？资格、条款与随用随充怎么核](/articles/vcard/ACGrkqnQ?series=crypto-tools){card}
+[大陆现在还能办哪张 U 卡？资格、条款与随用随充怎么核](/articles/crypto-payment-card-comparison?series=crypto-tools){card}
 
 开卡前也可先核对接交易所侧限制：
 
-[Bybit 还能注册吗？资格与入金核对](/articles/crypto/e6utod7B){card}
+[Bybit 还能注册吗？资格与入金核对](/articles/bybit-registration-and-eligibility){card}
 
 ## 二、资格怎么核：居住国、KYC、地址证明
 
@@ -80,11 +81,11 @@ summary: Bybit Card 大陆还能开吗？先按官方「仅限支持居住国」
 
 充值可从 Bybit 站内划转，也可从其他交易所链上转入。转入前建议先过一遍网络与地址检查：
 
-[转账网络、地址与到账检查](/articles/crypto/oWHIVCLt?series=crypto-basics){card}
+[转账网络、地址与到账检查](/articles/how-to-transfer-crypto?series=crypto-basics){card}
 
 下面用 **Bitget** 举例，说明「同网络、先小额」的核对习惯；网络名称与手续费会变。Bitget 注册见：
 
-[Bitget 怎么注册入金](/articles/crypto/k3RVVcw4){card}
+[Bitget 怎么注册入金](/articles/bitget-registration-and-funding){card}
 
 **1️⃣、** 在卡片侧点**充值**，进入充值界面。
 
@@ -130,7 +131,7 @@ Bybit 可能按地区或发卡安排提供不同卡面与规则。旧教程截�
 
 先打开对比枢纽，按如实居住地与绑支付场景筛选；需要交易所资格时再读 Bybit 注册文。不要在同一张卡上反复用矛盾资料撞审。
 
-[大陆现在还能办哪张 U 卡？资格、条款与随用随充怎么核](/articles/vcard/ACGrkqnQ?series=crypto-tools){card}
+[大陆现在还能办哪张 U 卡？资格、条款与随用随充怎么核](/articles/crypto-payment-card-comparison?series=crypto-tools){card}
 
 ### 返现到账慢或没有，先查什么？
 

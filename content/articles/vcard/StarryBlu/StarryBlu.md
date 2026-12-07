@@ -1,5 +1,6 @@
 ---
 id: StarryBlu-vcard
+slug: starryblu-account-and-card-guide
 guideAudience: 有多币种收付款需求，想了解 StarryBlu 支付账户的读者 | 已有香港资金通道，想查看充值、转账和卡片消费衔接的人
 guideOutcomes: 区分支付平台收款资料与直接开立的个人银行存款账户 | 顺着认证、FPS 充值、转出与卡片申请检查资金如何流动
 guidePrepare: 准备本人身份证明及页面要求的地址资料，确认转出账户、收款币种和用途；涉及券商入金时另核对收款信息及附言要求。
@@ -19,16 +20,16 @@ summary: StarryBlu 支付账户怎么申请、充值、转出和开卡：收款�
 
 若目标是把资金转到美股券商、或需要多币种收款对照，可先打开下面几篇：
 
-[盈透 IBKR 怎么开户入金](/articles/broker/2Uh6hvvZ){card}
-[SafePal / 众安入金盈透](/articles/transfers/oO9I9Hu6){card}
-[Wise 账户怎么注册](/articles/bank/Ysn8tPfj){card}
+[盈透 IBKR 怎么开户入金](/articles/interactive-brokers-account-opening){card}
+[SafePal / 众安入金盈透](/articles/fund-interactive-brokers-with-safepal-and-za-bank){card}
+[Wise 账户怎么注册](/articles/wise-account-opening-guide){card}
 
 专栏澄清与对比（不算 U 卡、和 Wise 怎么选、护照 KYC）见：
 
 [StarryBlu 专栏：算不算 U 卡、怎么选、开卡材料](/articles/series/starryblu-guide){card}
-[StarryBlu 算不算 U 卡？和 Gate、MPCard 有什么不同](/articles/vcard/G2qMg3lr?series=starryblu-guide){card}
-[StarryBlu 和 Wise 怎么选？多币种账户与卡片用途对比](/articles/vcard/qQ8fTcmD?series=starryblu-guide){card}
-[StarryBlu 开卡需要护照吗？身份证能不能做 KYC](/articles/vcard/KMFe76bc?series=starryblu-guide){card}
+[StarryBlu 算不算 U 卡？和 Gate、MPCard 有什么不同](/articles/starryblu-vs-crypto-payment-cards?series=starryblu-guide){card}
+[StarryBlu 和 Wise 怎么选？多币种账户与卡片用途对比](/articles/starryblu-vs-wise?series=starryblu-guide){card}
+[StarryBlu 开卡需要护照吗？身份证能不能做 KYC](/articles/starryblu-passport-and-kyc-requirements?series=starryblu-guide){card}
 
 ## 二、StarryBlu 和银行账户有什么区别？
 
@@ -278,10 +279,10 @@ OK，在上面我们就成功给大家分享了关于此卡的注册开通、如
 OK，以上就是今天咱们文章的全部内容了，给大家详细地介绍了此卡的一个具体开户、入金教程、出金教程，以及具体如何把此卡里面的资金汇款到盈透证券中，最后再给大家总结一下这个卡的有点：
 
 1. 只需要护照，即可以开通一个平台提供的收款资料（不等同直接开立个人 OCBC 存款账户）；
-2. 资金流通比较顺畅，无需你前往香港，即可以获取到一个等同于港卡或者是 iFast 的中转卡；
+2. 可按本人资格了解多币种支付与转账功能，但不能把支付账户等同港卡或 iFAST 银行账户；
 3. 按当次报价比较最终扣款与到账金额，不用一次案例推断所有转账无损；
-4. 可回款到国内的支付宝、银行卡和微信中秒到账（占用外汇额度）；
-5. 也可以直接使用微信进行日常消费使用，（不占用外汇额度）；
+4. 本文记录了支付宝收款与消费示例，其他路径的收款条件和到账时间需分别核对；
+5. 日常扫码消费、跨境汇款与结汇的规则分开，不用单次记录概括是否占用额度；
 6. 目前新户有福利，通过邀请码开户，即可以获取到 20SGD 奖励；
 7. 如果大家半年充值资金累计超够 1500 刀（可找我领取 10SGD 奖励）；
 

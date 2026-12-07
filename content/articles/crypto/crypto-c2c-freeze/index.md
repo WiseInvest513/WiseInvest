@@ -1,5 +1,6 @@
 ---
 id: crypto-c2c-freeze
+slug: p2p-crypto-bank-account-freeze
 title: C2C 买 U 冻卡怎么办？银行风控与司法冻结怎么分
 categoryId: crypto
 articleType: tutorial
@@ -15,16 +16,16 @@ readTime: 10
 
 ## 一、C2C 买 U 冻卡怎么办？先分清冻的是什么
 
-**买币会被冻卡吗？** 买加密货币本身不会自动冻卡。相对卖币／收款，你作为买方付款时风险通常更低，但**买也不是零风险**——银行或支付机构仍可能对异常交易做限制。本文不给概率，也不保证「这样买就一定没事」。
+**买币会被冻卡吗？** 买加密货币本身不会自动冻卡。即使你是付款买币的一方，银行或支付机构仍可能对异常交易做限制。本文不给概率，也不保证「这样买就一定没事」。
 
 **C2C 买 U「冻卡」时，先确认被限制的是银行卡或支付账户，还是交易所账户——两者不是一回事。**
 
 常见情况是：法币从你的银行卡／支付宝等付给 C2C 卖方后，**银行或支付机构**对付款账户做了限制、延缓或要求补充说明；交易所里的订单可能已经完成、币也到了，但法币侧账户不好用了。反过来，交易所风控、提现限制，也不等于银行卡被司法冻结。
 
-本篇只回答「冻卡怎么办」这一主意图：怎么分类型、先找谁、哪些记录需要核对。完整的下单、付款、放币与币安注册，见下面：
+遇到账户限制，先分清限制类型、找到对应处理渠道，再整理需要核对的记录。完整的下单、付款、放币与币安注册，见下面：
 
-[C2C 怎么买 USDT](/articles/crypto/mk7xplfU?series=crypto-basics){card}
-[币安怎么买币／注册认证](/articles/crypto/GaM38JYk){card}
+[C2C 怎么买 USDT](/articles/how-to-buy-usdt-with-p2p?series=crypto-basics){card}
+[币安怎么买币／注册认证](/articles/how-to-buy-crypto-on-binance){card}
 
 **本文不提供绕过银行风控、伪造材料、付费「解冻」或换卡再转的操作指引。**
 
@@ -65,8 +66,8 @@ readTime: 10
 
 买入流程与异常订单处理，仍以 C2C 买 U 教程为主干；Bitget 等其他所入口不同，原则相同，可对照：
 
-[C2C 怎么买 USDT](/articles/crypto/mk7xplfU?series=crypto-basics){card}
-[Bitget 怎么注册入金](/articles/crypto/k3RVVcw4){card}
+[C2C 怎么买 USDT](/articles/how-to-buy-usdt-with-p2p?series=crypto-basics){card}
+[Bitget 怎么注册入金](/articles/bitget-registration-and-funding){card}
 
 ## 五、已经被限制了，第一步做什么？
 
@@ -82,7 +83,7 @@ readTime: 10
 
 ### 买币会被冻卡吗？
 
-买加密货币不会自动冻卡。相对卖币／收款，买方付款风险通常更低，但买也不是零风险，银行仍可能限制账户。本文不给概率、不做保证，也不教绕过风控或付费解冻。
+买加密货币不会自动冻卡。付款买币也可能遇到账户限制，不能只凭交易方向判断原因或风险。本文不给概率、不做保证，也不教绕过风控或付费解冻。
 
 ### C2C 买 U 一定会冻卡吗？
 
@@ -104,7 +105,7 @@ readTime: 10
 
 不是。虚拟卡开卡被拒是**发卡资格／KYC**问题；本文说的是**法币银行卡／支付账户**在 C2C 后的限制：
 
-[大陆现在还能办哪张 U 卡](/articles/vcard/ACGrkqnQ?series=crypto-tools){card}
+[大陆现在还能办哪张 U 卡](/articles/crypto-payment-card-comparison?series=crypto-tools){card}
 
 ## 七、读完这篇再回去补哪一步？
 
@@ -112,9 +113,9 @@ readTime: 10
 若币已到账、下一步要交易或划转：回到主线的现货买卖课。
 若要提到钱包或其他平台：先读转账网络、地址与到账检查。
 
-[C2C 怎么买 USDT](/articles/crypto/mk7xplfU?series=crypto-basics){card}
-[第一笔现货买卖](/articles/crypto/ma48m64c?series=crypto-basics){card}
-[转账网络、地址与到账检查](/articles/crypto/oWHIVCLt?series=crypto-basics){card}
-[币安注册与使用教程](/articles/crypto/GaM38JYk){card}
+[C2C 怎么买 USDT](/articles/how-to-buy-usdt-with-p2p?series=crypto-basics){card}
+[第一笔现货买卖](/articles/bitcoin-spot-limit-and-market-orders?series=crypto-basics){card}
+[转账网络、地址与到账检查](/articles/how-to-transfer-crypto?series=crypto-basics){card}
+[币安注册与使用教程](/articles/how-to-buy-crypto-on-binance){card}
 
 > 本文用于帮助理解 C2C 相关银行／支付限制的核对顺序，不构成法律、反洗钱或投资建议。是否构成风控或司法冻结，以银行与有权机关的官方认定为准。请勿使用虚假材料、借名账户或任何宣称「包过／包解冻」的非官方服务。

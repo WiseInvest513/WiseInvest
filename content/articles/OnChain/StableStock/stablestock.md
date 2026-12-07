@@ -1,5 +1,6 @@
 ---
 id: stablestock
+slug: stablestock-hong-kong-stock-investing
 guideAudience: 持有稳定币，想先了解 StableStock 旧版操作路径的读者 | 准备比较证券交易与代币化入口，希望整理开户和退出问题的人
 guideOutcomes: 沿注册、转入、申购与交易顺序核对每一步应看到的结果 | 整理产品协议、买卖费用与退出条件，识别目前仍缺的证据
 guidePrepare: 先取得本人适用的开户和产品文件，核对服务资格、资产保管及退出方式；连接钱包前读取授权，转账只使用本人实时地址。
@@ -17,10 +18,10 @@ summary: StableStock 怎么完成注册、稳定币或钱包入金、港股申�
 
 同类入口、传统港卡＋券商路线，以及稳定币转出前的网络核对：
 
-[StockCoin 使用指南](/articles/onchain/YGkvEHeX){card}
-[BiyaPay 怎么用](/articles/onchain/KewUM4Og){card}
+[StockCoin 使用指南](/articles/stockcoin-hong-kong-ipo-guide){card}
+[BiyaPay 怎么用](/articles/biyapay-stock-trading-and-remittance){card}
 [港卡与港股券商开户入金](/articles/series/hk-stock-funding){card}
-[转账网络与到账检查](/articles/crypto/oWHIVCLt?series=crypto-basics){card}
+[转账网络与到账检查](/articles/how-to-transfer-crypto?series=crypto-basics){card}
 
 这次可以读取官网产品介绍，但尚未核实完整的本人适用账户协议与最新费率明细。因此，下文把**已经看到的旧界面**和**必须进一步取得的文件**分开说明，不把它写成已经确认全部法律结构的开户结论。
 

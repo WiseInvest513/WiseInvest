@@ -1,5 +1,7 @@
 ---
 id: bank-fx-transfer-cost
+seoTitle: 跨境汇款费用怎么算？换汇价差、中转扣费与净到账
+slug: currency-exchange-and-transfer-costs
 title: 零手续费就便宜吗？换汇、汇款与到账总成本怎么算
 categoryId: bank
 articleType: concept
@@ -115,7 +117,7 @@ B 净到账约为（780 −30）÷ 7.80 −10＝**86.15 美元**。
 
 如果回单写汇出 1,000 美元，接收端实收 990 美元，已确认的 10 美元差额就是本次扣费。计算“实收净额”时不能再从 990 扣一次同样的 10。若 1,000 本身已经是扣费后的预计净额，则还要查新的差额来自哪里，不能照搬前一个解释。
 
-[沿着汇出、入账与可提取状态查记录](/articles/domestic/QKEIghQr?series=us-stock-zero-to-one){card}
+[沿着汇出、入账与可提取状态查记录](/articles/brokerage-deposits-settlement-and-withdrawals?series=us-stock-zero-to-one){card}
 
 ## 七、用两道题核对自己的报价表
 
@@ -129,5 +131,5 @@ B 净到账约为（780 −30）÷ 7.80 −10＝**86.15 美元**。
 
 把自己的比较表保留下来：报价日期、总支出、净到账、费用范围、未知项和最终实收。之后再看到“零手续费”，就能接着问：汇率是什么，哪些费用已包含，这笔钱最后能收到多少？
 
-[接下来核对券商入金资料](/articles/bank/UGqsjayG?series=hk-stock-funding){card}
+[接下来核对券商入金资料](/articles/brokerage-deposit-bank-details?series=hk-stock-funding){card}
 [按账户条件选择美股入金路径](/articles/series/us-stock-funding){card}

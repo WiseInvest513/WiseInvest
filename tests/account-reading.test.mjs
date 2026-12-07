@@ -17,6 +17,8 @@ function load(file, overrides = {}) {
   ).outputText;
   new Function("require", "module", "exports", source)(
     (name) => {
+    if (name.endsWith('article-url-registry.json')) return { __esModule: true, default: JSON.parse(fs.readFileSync(new URL('../lib/article-url-registry.json', import.meta.url), 'utf8')) };
+
       if (name in overrides) return overrides[name];
       if (name === "next/server")
         return {

@@ -1,5 +1,7 @@
 ---
 id: bank-account-preparation
+seoTitle: 境外银行开户要准备什么？材料清单、账户类型与启用检查
+slug: overseas-bank-account-opening-checklist
 title: 开户前先核对什么？银行主体、申请材料与账户启用
 categoryId: bank
 articleType: concept
@@ -74,7 +76,7 @@ readTime: 9
 
 这只是比较方法，不是任何银行报价。还应核对减免期限、计算周期和可用服务；为节省费用而额外存放资金，也会改变自己的资金安排。
 
-[把汇率和汇款费用算成净到账](/articles/bank/8492b3t5?series=hk-stock-funding){card}
+[把汇率和汇款费用算成净到账](/articles/currency-exchange-and-transfer-costs?series=hk-stock-funding){card}
 
 ## 五、申请成功，距离能转账还有几步
 
@@ -100,7 +102,7 @@ readTime: 9
 
 这个结论还缺合同与资金保管关系。银行名称可能表示支付服务的收款安排；应确认谁向自己提供账户、谁记录余额、可以使用哪些功能，再判断适用保障。
 
-[第一次给券商入金，先分清四个角色](/articles/bank/UGqsjayG?series=hk-stock-funding){card}
+[第一次给券商入金，先分清四个角色](/articles/brokerage-deposit-bank-details?series=hk-stock-funding){card}
 
 ## 七、留一份账户档案，再进入具体教程
 
@@ -110,5 +112,5 @@ readTime: 9
 
 先比较香港银行选项，再进入对应开户图文；如果考虑的是支付账户，则阅读它自己的服务范围。
 
-[香港银行怎样按用途选择](/articles/bank/OmOzlPII?series=hk-stock-funding){card}
-[Wise 支付账户与收款资料](/articles/bank/Ysn8tPfj?series=us-stock-funding){card}
+[香港银行怎样按用途选择](/articles/hong-kong-bank-account-comparison?series=hk-stock-funding){card}
+[Wise 支付账户与收款资料](/articles/wise-account-opening-guide?series=us-stock-funding){card}

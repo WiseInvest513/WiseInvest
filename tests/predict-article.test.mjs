@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import ts from 'typescript';
+import { loadTsModule } from './helpers/load-ts-module.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const markdownPath = path.join(root, 'content/articles/PREDICT/predict.md');
@@ -11,6 +12,7 @@ const markdown = fs.readFileSync(markdownPath, 'utf8');
 const moduleCache = new Map();
 const localDependencies = new Map([
   ['./article-uid', 'lib/article-uid.ts'],
+  ['./article-routes', 'lib/article-routes.ts'],
   ['./article-covers', 'lib/article-covers.ts'],
   ['./articles-data', 'lib/articles-data.ts'],
   ['./articles-fs', 'lib/articles-fs.ts'],
@@ -29,10 +31,13 @@ function loadLocalModule(relativePath) {
   }).outputText;
   const module = { exports: {} };
   const localRequire = name => {
+    if (name.endsWith('article-url-registry.json')) return { __esModule: true, default: JSON.parse(fs.readFileSync(new URL('../lib/article-url-registry.json', import.meta.url), 'utf8')) };
+
     if (name === 'fs') return fs;
     if (name === 'path') return path;
     const dependency = localDependencies.get(name);
     if (dependency) return loadLocalModule(dependency);
+    if (name.startsWith('@/lib/')) return loadTsModule(name.slice(2) + '.ts');
     throw new Error(`Unexpected dependency in filesystem-only prediction article test: ${name}`);
   };
   new Function('require', 'module', 'exports', 'process', compiled)(
@@ -71,10 +76,10 @@ test('the prediction article loads from its real Markdown as a top-level categor
   assert.equal(getAllArticles().find(item => item.id === 'predict')?.content, article.content);
 });
 
-test('the prediction article has a unique source ID and a working unique canonical UID route', () => {
+test('the prediction article has a unique source ID and a working canonical slug and a preserved unique legacy UID route', () => {
   const uid = genUid('predict');
   assert.match(uid, /^[a-zA-Z0-9]{8}$/);
-  assert.equal(getArticleRoute(article), `/articles/predict/${uid}`);
+  assert.equal(getArticleRoute(article), `/articles/${article.slug}`);
   assert.equal(getArticleByRoute('predict', uid)?.id, article.id);
   assert.deepEqual(getAllArticles().filter(item => genUid(item.id) === uid).map(item => item.id), ['predict']);
 
@@ -105,7 +110,7 @@ test('prediction markets appear immediately after crypto without removing or cha
     { id: 'strategy', name: '投资策略', emoji: '🧭' },
     { id: 'outside', name: '出海必备', emoji: '✈️' },
   ];
-  assert.deepEqual(categories.filter(category => category.id !== 'predict'), originalCategories);
+  assert.deepEqual(categories.filter(category => !['predict', 'offers', 'earnings', 'companies', 'industry'].includes(category.id)), originalCategories);
   assert.deepEqual(categories.filter(category => category.id === 'predict'), [
     { id: 'predict', name: '预测市场', emoji: '🔮' },
   ]);

@@ -1,11 +1,12 @@
 ---
 id: usmart-sg
+slug: usmart-singapore-account-opening
 title: 盈立新加坡怎么用身份证开户？别下成香港 App
 categoryId: broker
 subcategoryId: hk-broker
 articleType: tutorial
 authoringVersion: 1
-summary: 这篇讲的是盈立新加坡（uSMART SG），不是香港版。官方帮助中心目前把中国身份证列为可接受证件，能否申请以当天 App 为准。2025 年 9 月的开户截图只作步骤对照，资料要如实填写；邀请码见站内福利页，活动会变。
+summary: 盈立新加坡 uSMART SG 如何申请个人账户？分清香港版与新加坡版，核对身份证、住址和税务材料，再对照 App 填写与补件步骤；正文注明证件规则的核验期间。
 date: 2026-11-14
 guideAudience: 想用中国身份证申请海外券商，并分清盈立新加坡和香港版的人 | 已经下载 App 或准备开户，但不确定选哪一栏、要不要护照的人
 guideOutcomes: 确认本教程走的是盈立新加坡，能避开下成香港版 App 的常见错误 | 按 2025 年 9 月截图对照开户字段含义，并用本人真实资料提交
@@ -26,9 +27,9 @@ readTime: 14
 
 如果更想比较港资券商，或已经决定走香港银行卡入金，可以另外看这些教程：
 
-[致富证券怎么开户](/articles/broker/GaobLP0X){card}
-[复星证券怎么开户](/articles/broker/sQSbLRe8){card}
-[腾达证券怎么开户入金](/articles/broker/4k1kTctf){card}
+[致富证券怎么开户](/articles/chief-securities-account-opening){card}
+[复星证券怎么开户](/articles/fosun-securities-account-opening){card}
+[腾达证券怎么开户入金](/articles/gigamoney-account-opening-and-funding){card}
 [港卡与港股券商开户入金](/articles/series/hk-stock-funding){card}
 
 ## 二、和盈立香港有什么区别？要不要护照？

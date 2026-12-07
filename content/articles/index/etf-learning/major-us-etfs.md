@@ -1,5 +1,7 @@
 ---
 id: etf-major-products
+seoTitle: 美股 ETF 怎么选？SPY、VOO、QQQ、VTI 与十只产品对比
+slug: spy-voo-qqq-vti-etf-comparison
 title: 美股 ETF 怎么选？SPY、QQQ、VTI 等十只产品有什么区别
 categoryId: index
 date: 2026-11-06
@@ -13,7 +15,7 @@ guidePrepare: 可准备一只候选基金的官方事实表，对照文中的阅
 guideStatus: 产品用于认识资产类型，不构成推荐组合；持仓数量等快照不作为最新资料，费用应核对管理人披露。
 ---
 
-用户常搜「美股 ETF 怎么选」「SPY 和 VOO 有什么区别」。市场上不只有纳指与标普；先把大型股、小型股、海外股票、债券与黄金放在一张地图上，再看规模和表现，才能知道每只产品在解决什么问题。
+SPY、VOO 都跟踪标普 500，VTI 却覆盖更广的美国股票；再加一只 QQQ，也未必增加多少新的公司。先把十只产品的底层范围放在一张地图上，再比较费用、交易条件与持仓重叠。
 
 ## 一、美股 ETF 怎么选？先建立一张产品地图
 
@@ -107,7 +109,7 @@ GLD是以黄金为核心资产的交易所交易信托，不能机械地按普�
 
 接下来通过下面这篇教程，把产品资料里的净值回报、分红和个人账户结果区分开来。
 
-[为什么你的收益和指数不一样](/articles/index/E4W4l3nh){card}
+[为什么你的收益和指数不一样](/articles/etf-index-and-portfolio-returns){card}
 
 ## 七、资料与阅读口径
 

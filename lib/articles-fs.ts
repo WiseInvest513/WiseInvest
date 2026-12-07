@@ -81,6 +81,8 @@ export function loadFsArticles(): FsArticle[] {
 
       results.push({
         id: meta.id,
+        slug: meta.slug,
+        seoTitle: meta.seoTitle,
         title: meta.title,
         categoryId: meta.categoryId ?? "",
         subcategoryId: meta.subcategoryId,

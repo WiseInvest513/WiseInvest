@@ -62,7 +62,7 @@ export const perks: Perk[] = [
     code: "WISE6666",
     link: "https://partner.bybit.com/b/WISE6666",
     iconUrl: "https://www.bybit.com",
-    tutorialLink: "/articles/crypto/e6utod7B",
+    tutorialLink: "/articles/bybit-registration-and-eligibility",
     color: "#F8A33C",
   },
   legacyChannelProduct("gate", {
@@ -88,7 +88,7 @@ export const perks: Perk[] = [
     code: "ewke85g",
     link: "https://wise.com/invite/ihpc/ewke85g",
     iconUrl: "https://wise.com",
-    tutorialLink: "/articles/bank/Ysn8tPfj",
+    tutorialLink: "/articles/wise-account-opening-guide",
     color: "#00B9FF",
   },
   {
@@ -102,7 +102,7 @@ export const perks: Perk[] = [
     code: "T659B7",
     link: "https://l.za.group/Dsh3x",
     iconUrl: "https://www.za.group",
-    tutorialLink: "/articles/bank/2aiiqnjt",
+    tutorialLink: "/articles/za-bank-account-opening",
     color: "#00A0E9",
   },
   {
@@ -158,7 +158,7 @@ export const perks: Perk[] = [
     code: null,
     link: "#",
     iconUrl: "https://www.interactivebrokers.com",
-    tutorialLink: "/articles/broker/2Uh6hvvZ",
+    tutorialLink: "/articles/interactive-brokers-account-opening",
     color: "#003366",
     contactWeChat: true,
     notice: "现已放开注册，可联系博主协助开户",
@@ -174,7 +174,7 @@ export const perks: Perk[] = [
     code: "ckxq",
     link: "https://www.usmart.com/",
     iconUrl: "https://hk.usmartglobal.com/zh-hk",
-    tutorialLink: "/articles/broker/oWZtTL7V",
+    tutorialLink: "/articles/usmart-singapore-account-opening",
     color: "#FF6B35",
   },
   legacyChannelProduct("fosun", {
@@ -206,7 +206,7 @@ export const perks: Perk[] = [
     code: null,
     link: "https://international.schwab.com/open-account-intro/open-account?country=CH&branchCode=EO",
     iconUrl: "https://international.schwab.com",
-    tutorialLink: "/articles/broker/MWyWMwwN",
+    tutorialLink: "/articles/charles-schwab-account-opening",
     color: "#0073CF",
   },
   {
@@ -220,7 +220,7 @@ export const perks: Perk[] = [
     code: null,
     link: "https://www.firstrade.com/content/zh-tw/accounttypes",
     iconUrl: "https://www.firstrade.com",
-    tutorialLink: "/articles/broker/eKIyMXl8",
+    tutorialLink: "/articles/firstrade-account-opening",
     color: "#E53935",
   },
   // 虚拟 U 卡
@@ -237,7 +237,7 @@ export const perks: Perk[] = [
     code: "Wise6666",
     link: "https://web3.bitget.com/invite/card/Wise6666?channel=Copylink&utm_source=newInviteRebate&inviteCode=Wise6666",
     iconUrl: "https://www.bitget.com",
-    tutorialLink: "/articles/vcard/WK8p1cCV",
+    tutorialLink: "/articles/bitget-wallet-card-eligibility-and-application",
     color: "#03C87C",
   },
   {
@@ -251,7 +251,7 @@ export const perks: Perk[] = [
     code: "884823",
     link: "https://www.safepal.com/bank/register?referral=884823",
     iconUrl: "https://www.safepal.com",
-    tutorialLink: "/articles/vcard/E4lD5AIn",
+    tutorialLink: "/articles/safepal-fiat24-card-guide",
     color: "#4F46E5",
   },
   {
@@ -266,7 +266,7 @@ export const perks: Perk[] = [
     code: "d1wvsq",
     link: "#",
     iconUrl: "https://app.uuwallet.com",
-    tutorialLink: "/articles/vcard/aQ7pEkbH",
+    tutorialLink: "/articles/uu-wallet-card-application",
     color: "#7C3AED",
   },
   {
@@ -281,7 +281,7 @@ export const perks: Perk[] = [
     code: "9WJVG9",
     link: "https://benpay.com/card?invite_code=9WJVG9",
     iconUrl: "https://benpay.com",
-    tutorialLink: "/articles/vcard/oCyhotvX",
+    tutorialLink: "/articles/benpay-delta-card-guide",
     color: "#0EA5E9",
   },
   {
@@ -296,7 +296,7 @@ export const perks: Perk[] = [
     code: "JJKZWA4",
     link: "https://www.bybit.com/en/card/",
     iconUrl: "https://www.bybit.com",
-    tutorialLink: "/articles/vcard/wYKRLDvK",
+    tutorialLink: "/articles/bybit-card-eligibility-and-application",
     color: "#F8A33C",
   },
   {
@@ -309,9 +309,9 @@ export const perks: Perk[] = [
     badge: "新上线",
     claimedCount: 560,
     code: "WISEGGGG",
-    link: "https://www.wise-invest.org/articles/vcard/GUhygjYV",
+    link: "https://www.wise-invest.org/articles/gate-card-application-and-payments",
     iconUrl: "https://www.gate.com",
-    tutorialLink: "https://www.wise-invest.org/articles/vcard/GUhygjYV",
+    tutorialLink: "https://www.wise-invest.org/articles/gate-card-application-and-payments",
     color: "#2354E6",
   },
   // A 股券商

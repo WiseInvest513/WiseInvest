@@ -16,6 +16,7 @@ function load(relative) {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true },
   }).outputText;
   const requireMock = name => {
+    if (name.endsWith('article-url-registry.json')) return JSON.parse(fs.readFileSync(path.join(root, 'lib/article-url-registry.json'), 'utf8'));
     if (name === 'react/jsx-runtime') return { jsx, jsxs: jsx, Fragment: 'fragment' };
     if (name === 'react') return { useMemo: fn => fn(), useRef: () => ({ current: null }) };
     if (name === 'next/link') return { __esModule: true, default: 'a' };
@@ -131,7 +132,7 @@ test('index category exposes the curriculum and orders articles by learning stag
   assert.equal(nodes(panel, n => n.type === 'li').length, 3);
   for (const stage of series.stages) assert.ok(nodes(panel, n => n.type === 'a' && n.props.href.endsWith(`#stage-${stage.id}`)).length);
   const start = nodes(panel, n => n.type === 'a' && text(n).includes('从第一课开始'))[0];
-  assert.equal(start.props.href, `/articles/index/${genUid('indexStock')}?series=nasdaq-investing`);
+  assert.equal(start.props.href, '/articles/stocks-bonds-funds-and-indexes-explained?series=nasdaq-investing');
   assert.deepEqual(nodes(tree, n => n.type === 'ArticleCard').map(n => n.props.article.id), series.chapters.map(chapter => chapter.articleId));
   const search = render({ categoryId: 'index', articles, searchQuery: '定投' });
   assert.equal(nodes(search, n => n.props['aria-labelledby'] === 'index-learning-heading').length, 0);

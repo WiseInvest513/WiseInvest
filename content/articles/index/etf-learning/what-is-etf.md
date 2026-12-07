@@ -1,5 +1,7 @@
 ---
 id: etf-how-it-works
+seoTitle: ETF 是什么、怎么运作？基金份额与申购赎回机制
+slug: how-etfs-work
 title: ETF 如何运作？从基金份额到申购赎回机制
 categoryId: index
 date: 2026-11-06
@@ -129,7 +131,7 @@ ETF 描述交易和产品形式，并不统一投资对象。股票、债券、�
 
 判断一只 ETF，先回答三件事：它持有什么、按什么规则管理、你通过什么价格和渠道取得份额。弄清这三层，再通过下一篇比较两套最常见的股票篮子。
 
-[纳指与标普有什么区别](/articles/index/OYI4svII){card}
+[纳指与标普有什么区别](/articles/nasdaq-100-vs-sp500){card}
 
 ## 七、资料与阅读口径
 

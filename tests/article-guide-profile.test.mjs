@@ -1,29 +1,11 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
-import ts from 'typescript';
 
+import { loadTsModule as load } from './helpers/load-ts-module.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
-const require = createRequire(import.meta.url);
-const modules = new Map();
-function load(relative) {
-  const file = path.join(root, relative);
-  if (modules.has(file)) return modules.get(file).exports;
-  const module = { exports: {} };
-  modules.set(file, module);
-  const compiled = ts.transpileModule(fs.readFileSync(file, 'utf8'), {
-    compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS, esModuleInterop: true },
-  }).outputText;
-  new Function('require', 'module', 'exports', compiled)(name => {
-    if (name.startsWith('.')) return load(path.relative(root, path.resolve(path.dirname(file), `${name}.ts`)));
-    if (name.startsWith('@/')) return load(`${name.slice(2)}.ts`);
-    return require(name);
-  }, module, module.exports);
-  return module.exports;
-}
 
 const { parseArticleGuideProfile, loadFsArticles } = load('lib/articles-fs.ts');
 const { toArticleListItem } = load('lib/articles.ts');

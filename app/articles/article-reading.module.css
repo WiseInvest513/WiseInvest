@@ -10,6 +10,7 @@
 }
 
 .header,
+.guide,
 .body {
   --reading-border: #e4e6e9;
   --reading-gold: #c59135;
@@ -60,6 +61,145 @@
   border-top: 1px solid var(--reading-border);
   border-bottom: 0;
   color: var(--reading-muted);
+}
+
+/* Long preparation notes span the card instead of stretching a third column. */
+.guide {
+  container: article-guide / inline-size;
+  margin-top: 24px;
+  overflow: hidden;
+  border: 1px solid var(--reading-border);
+  border-radius: 16px;
+  background: var(--reading-paper);
+  color: var(--reading-ink);
+  overflow-wrap: anywhere;
+}
+
+.guideHighlights {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  padding: 16px 20px;
+}
+
+.guideColumn {
+  min-width: 0;
+  padding-right: 20px;
+}
+
+.guideColumn + .guideColumn {
+  padding-right: 0;
+  padding-left: 20px;
+  border-left: 1px solid var(--reading-border);
+}
+
+.guideTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.guideTitle svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--reading-gold);
+  stroke-width: 1.75;
+}
+
+.guideList {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+.guideList li {
+  position: relative;
+  padding-left: 12px;
+}
+
+.guideList li::before {
+  position: absolute;
+  top: 0.75em;
+  left: 0;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--reading-gold);
+  content: "";
+}
+
+.guide strong {
+  color: var(--reading-ink);
+  font-weight: 700;
+}
+
+.guideNotes {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 20px;
+  border-top: 1px solid var(--reading-border);
+  background: var(--reading-tint);
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+.guideNote {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 14px;
+}
+
+.guideNote dt {
+  color: var(--reading-ink);
+  font-weight: 700;
+}
+
+.guideNote dd {
+  min-width: 0;
+  margin: 0;
+  color: var(--reading-muted);
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+/* The article pane can be narrow even on desktop with both sidebars visible. */
+@container article-guide (max-width: 560px) {
+  .guideHighlights {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 18px;
+  }
+
+  .guideColumn {
+    padding: 0;
+  }
+
+  .guideColumn + .guideColumn {
+    margin-top: 16px;
+    padding: 16px 0 0;
+    border-top: 1px solid var(--reading-border);
+    border-left: 0;
+  }
+
+  .guideNotes {
+    gap: 12px;
+    padding: 14px 18px;
+  }
+
+  .guideNote {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
 }
 
 .body {
@@ -212,6 +352,7 @@
 }
 
 :global(.dark) .header,
+:global(.dark) .guide,
 :global(.dark) .body {
   --reading-border: #334155;
   --reading-gold: #dbb569;

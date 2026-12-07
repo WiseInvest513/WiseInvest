@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Check, CheckCircle2 } from "lucide-react";
+import { Check } from "lucide-react";
 import {
   fetchAccountReadingProgress,
   saveAccountReadingProgress,
@@ -119,13 +119,13 @@ export function ArticleCompletion({ articleId }: { articleId: string }) {
   return (
     <section
       data-reading-chrome
+      data-article-end
       aria-label="文章阅读状态"
-      className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-amber-200/70 bg-white/75 p-4 text-sm dark:border-amber-900/50 dark:bg-slate-900/70"
+      className="mt-10 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-amber-200/80 pt-5 text-sm dark:border-amber-800/60"
     >
       <div>
-        <p className="flex items-center gap-2 font-semibold">
-          <CheckCircle2 className="h-4 w-4 text-amber-600" />
-          {complete ? "这篇已经读完了" : "读完这篇，留下一个学习脚印"}
+        <p className="text-xs font-medium text-slate-600 dark:text-slate-300">
+          本文结束
         </p>
         <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
           {account ? (
@@ -155,7 +155,8 @@ export function ArticleCompletion({ articleId }: { articleId: string }) {
         type="button"
         onClick={toggle}
         disabled={busy || account === null || (!account && disabled)}
-        className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-amber-300 px-4 py-2 text-xs font-semibold text-amber-800 disabled:opacity-50 dark:border-amber-800 dark:text-amber-300"
+        aria-pressed={complete}
+        className="inline-flex min-h-11 items-center gap-2 rounded-lg px-2 py-2 text-xs font-medium text-amber-800 hover:bg-amber-50 disabled:opacity-50 dark:text-amber-300 dark:hover:bg-amber-950/40"
       >
         {complete && <Check className="h-4 w-4" />}
         {busy ? "正在保存…" : complete ? "已读完 · 取消标记" : "标记为已读"}

@@ -37,6 +37,7 @@ function loadModule(relativePath) {
     },
   }).outputText;
   const requireMock = (name) => {
+    if (name.endsWith('article-url-registry.json')) return JSON.parse(fs.readFileSync(path.join(root, 'lib/article-url-registry.json'), 'utf8'));
     if (name === "@/lib/article-reading-meter-server") return { requiresReadingRegistration: async () => false };
     if (name === 'fs') return fs;
     if (name === 'path') return path;
@@ -82,12 +83,13 @@ const { getAllArticles, getArticleRoute } = loadModule('lib/articles.ts');
 const { createArticlePreview, getArticlePreviewPercentage } = loadModule('lib/article-preview.ts');
 const { getContentAccessRule } = loadModule('lib/content-access.ts');
 const { getResolvedContentAccessRules } = loadModule('lib/content-access-server.ts');
-const page = loadModule('app/articles/[categoryId]/[uid]/page.tsx');
+const page = { default: async () => loadModule('app/articles/article-page.tsx').renderArticlePage(article) };
 const api = loadModule('app/api/articles-fs/route.ts');
 const article = getAllArticles().find(item => item.id === 'VIP002' && item.categoryId === 'VIP');
 assert.ok(article, 'The new VIP002 article must exist');
 const articlePath = getArticleRoute(article);
-const uid = articlePath.split('/').at(-1);
+const uid = loadModule('lib/article-uid.ts').genUid(article.id);
+const historicalPath = '/articles/VIP/' + uid;
 const preview = createArticlePreview(article);
 const secretEnding = '希望各位朋友能够把这套方法慢慢用起来';
 assert.ok(article.content.includes(secretEnding));
@@ -107,10 +109,10 @@ test('historical release metadata ends precisely at Sunday 24:00 Beijing and onl
   assert.deepEqual(getArticleRelease(article), {
     endsAt: '2026-09-14T00:00:00+08:00', previewPercentage: 30,
   });
-  assert.deepEqual(getArticleReleaseForPath(articlePath), getArticleRelease(article));
-  assert.equal(getArticleReleaseAccessRule(articlePath, deadline - 1).access, 'PUBLIC');
-  assert.equal(getArticleReleaseAccessRule(articlePath, deadline).access, 'VIP');
-  assert.equal(getArticleReleaseAccessRule(articlePath, deadline + 1).access, 'VIP');
+  assert.deepEqual(getArticleReleaseForPath(historicalPath), getArticleRelease(article));
+  assert.equal(getArticleReleaseAccessRule(historicalPath, deadline - 1).access, 'PUBLIC');
+  assert.equal(getArticleReleaseAccessRule(historicalPath, deadline).access, 'VIP');
+  assert.equal(getArticleReleaseAccessRule(historicalPath, deadline + 1).access, 'VIP');
   for (const item of [
     { id: 'VIP', categoryId: 'VIP' },
     { id: 'VIP001', categoryId: 'VIP' },

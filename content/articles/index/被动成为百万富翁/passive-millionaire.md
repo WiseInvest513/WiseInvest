@@ -1,5 +1,7 @@
 ---
 id: passive-millionaire
+seoTitle: 长期定投复利怎么算？本金、投入时点与收益情景实例
+slug: dollar-cost-averaging-and-compound-growth
 guideAudience: 想知道长期定投能否接近自己的资金目标的人 | 容易把年化回报假设当成确定结果的读者
 guideOutcomes: 算清初始本金、追加投入与投入时点的影响 | 用不同回报情景检查目标，再考虑通胀和回撤
 guidePrepare: 准备初始本金、每年可追加金额和计划年限；先把生活备用金与长期投资资金分开。
@@ -21,7 +23,7 @@ tocDepth: 3
 
 这一课接在资产与指数基础之后，帮助大家理解收益与投入；需要补习前一课，可以从下方进入。下面所有固定收益率都是情景假设，不是市场预测。
 
-[资产与指数基础](/articles/index/UO8oZS5M){card}
+[资产与指数基础](/articles/stocks-bonds-funds-and-indexes-explained){card}
 
 ## 一、不再追加本金，复利怎样计算
 
@@ -143,7 +145,7 @@ OK，我们了解了计算规则之后，现在来倒推。
 
 完成后，先把定投与建仓的节奏安排好，再选择购买渠道，进入对应的操作教程。需要重新核对基金费用和跟踪情况，可以回看产品筛选方法。下面列出这些课程与完整学习路线，不需要为了看懂复利，先开通所有账户。
 
-[定投与建仓问答](/articles/index/iAj0LfIU){card}
-[纳指购买渠道](/articles/index/gCSTzdEB){card}
-[产品筛选指南](/articles/index/KGs3Ns3k){card}
+[定投与建仓问答](/articles/nasdaq-sp500-dca-vs-lump-sum){card}
+[纳指购买渠道](/articles/nasdaq-100-investment-options){card}
+[产品筛选指南](/articles/how-to-choose-nasdaq-sp500-funds){card}
 [纳指与标普学习路线](/articles/series/nasdaq-investing){card}

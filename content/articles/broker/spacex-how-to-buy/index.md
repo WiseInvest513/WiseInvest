@@ -1,5 +1,6 @@
 ---
 id: spacex-how-to-buy
+slug: how-to-buy-spacex-stock
 guideAudience: 搜 SpaceX 股票怎么买，或想确认 SPCX 是否已经上市的人 | 已有或准备开美股账户，想先分清自己买到的是不是股东名册上的股票的人
 guideOutcomes: 知道 SPCX 已在纳斯达克上市，以及已有账户如何核对该不该、能不能买 | 分清港股通、QDII、代币化和合约都不是同一条「买到 SpaceX 股票」的路
 guidePrepare: 先列出自己是否已有可交易美股的账户；有的先在账户里搜索 SPCX，没有的先看还能开哪家、自己是否符合开户和入金要求。
@@ -23,15 +24,15 @@ SpaceX 已经上市了。2026 年 6 月 12 日，它以代码 **SPCX** 在纳斯
 - 还没有账户，先看大陆用户现在还能开哪家、自己适不适合开，再谈买入。
 - 如果碰到代币化产品或永续合约，那不是股东名册上的 SpaceX 股票。
 
-这篇按现有买美股的路径来写，不推荐某一家，也不构成买入建议。
+上市时间和代码见 [SpaceX 官方发行完成公告](https://ir.spacex.com/updates/releases-details/2026/Space-Exploration-Technologies-Corp--Announces-Closing-of-Initial-Public-Offering-Including-Full-Exercise-of-Underwriters-Option-to-Purchase-Additional-Shares-2026-RgoR-Y1Vwh/default.aspx)。本文说明账户与产品如何核对，不代表建议买入。
 
 ## 一、SpaceX 股票怎么买？先把路径对上
 
 大陆用户买 SPCX，走的是和买其他美股同一条路：先有合格的证券账户，账户开通了美股交易，资金到账并且这只股票在可交易范围内，才能下单。没有单独给 SpaceX 开的「特殊通道」。
 
-站内之前只在 Anthropic 打新文里拿 SpaceX 做过对照，没有单独的购买页。上市后怎么买，落到的还是这条普通的美股路径：
+选择账户前，先按现有币种、居住地与材料条件比较美股投资路径：
 
-[大陆用户买美股还能开哪家？路径怎么选](/articles/broker/iy2fdMsF){card}
+[大陆用户买美股还能开哪家？路径怎么选](/articles/us-stock-investing-platforms-for-chinese-investors){card}
 
 ## 二、已有美股账户，能不能直接买 SPCX？
 
@@ -41,11 +42,13 @@ SpaceX 已经上市了。2026 年 6 月 12 日，它以代码 **SPCX** 在纳斯
 
 确认代码不要买错：要找的是纳斯达克上的 SPCX，不是名称里带 Space、卫星或航天字样的其他公司。
 
+下单前对照公司全名、交易所与产品类型，再看美元可用余额、数量和订单预览费用。使用限价单时，限价是愿意接受的价格边界，不保证成交；提交后在订单记录确认未成交、部分成交或全部成交，再核对实际持仓，不能把委托成功当作已经买入。
+
 ## 三、还没有账户，大陆用户先看哪条路？
 
 还没有美股账户，先不要从「怎么买到 SpaceX」倒推去找灰色通道。先看现在还能开哪家、自己住在哪、材料是否齐全、资金打算从哪进。路径怎么选，以这篇为准：
 
-[大陆用户买美股还能开哪家？路径怎么选](/articles/broker/iy2fdMsF){card}
+[大陆用户买美股还能开哪家？路径怎么选](/articles/us-stock-investing-platforms-for-chinese-investors){card}
 
 开户会审核身份和资格，入金也要符合资金用途和渠道要求。不符合就开不了、转不进。这篇不提供绕过开户、入金或监管资格限制的做法。
 
@@ -63,7 +66,7 @@ QDII 基金如果真的持有 SPCX，你买到的是基金份额，不是 SpaceX
 
 若只是想先分清「价格敞口」和「登记股份」差在哪，可以看这篇解释：
 
-[代币化美股是什么？和券商买到的真股票有何区别](/articles/onchain/sWgrEF8f){card}
+[代币化美股是什么？和券商买到的真股票有何区别](/articles/tokenized-stocks-vs-real-shares){card}
 
 不要把合约杠杆或来路不明的「上币」活动，当成买到了 SpaceX 股票。
 

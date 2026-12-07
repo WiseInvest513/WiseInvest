@@ -1,3 +1,4 @@
+import { getArticleIdByPath, getArticleStorageKey, canonicalArticleHref } from "./article-routes";
 import {
   defaultArticleAccessRule,
   defaultRoadmapAccessRule,
@@ -74,6 +75,13 @@ export function resolveContentItem(value: string): ContentItemRef {
   const normalized = normalizePath(value);
   const { pathname } = splitPathAndSearch(normalized);
 
+  const articleId = isWiseInvestHref(value) && !value.trim().startsWith("//") ? getArticleIdByPath(pathname) : undefined;
+  if (articleId) return {
+    contentType: "ARTICLE",
+    contentKey: getArticleStorageKey({ id: articleId }),
+    href: canonicalArticleHref(normalized),
+  };
+
   if (/^\/articles\/[^/]+\/[^/]+$/.test(pathname)) {
     return {
       contentType: "ARTICLE",
@@ -107,13 +115,14 @@ export function resolveContentItem(value: string): ContentItemRef {
 
 /** Base article policy ignores legacy VIP rules; server entry points apply the browser reading trial. */
 export function isPublicArticleHref(href: string) {
-  return isWiseInvestHref(href) && /^\/articles\/[^/]+\/[^/]+$/.test(splitPathAndSearch(href).pathname);
+  const pathname = splitPathAndSearch(href).pathname;
+  return isWiseInvestHref(href) && !href.trim().startsWith("//") && (Boolean(getArticleIdByPath(pathname)) || /^\/articles\/[^/]+\/[^/]+$/.test(pathname));
 }
 
 export function getContentAccessRule(hrefOrPath: string): ContentAccessRule {
   const { pathname, searchParams } = splitPathAndSearch(hrefOrPath);
 
-  if (/^\/articles\/[^/]+\/[^/]+$/.test(pathname)) {
+  if (isPublicArticleHref(hrefOrPath)) {
     return { ...defaultArticleAccessRule };
   }
 

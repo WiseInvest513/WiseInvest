@@ -6,7 +6,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, BookOpen, CheckCircle2, RefreshCw, Search, SlidersHorizontal, X } from "lucide-react";
 import type { ArticleListItem } from "@/lib/articles";
 import { categories, subcategories } from "@/lib/articles-data";
-import { genUid } from "@/lib/article-uid";
+import { getArticleRoute } from "@/lib/article-routes";
 import { getCategoryGuide } from "@/lib/article-category-guides";
 import { articleLibraryIcons as libraryArtwork } from "@/lib/article-icons";
 import { getSeriesArticleHref, getSeriesReadingState } from "@/lib/article-series";
@@ -26,7 +26,7 @@ const categoryNames = Object.fromEntries(categories.map(category => [category.id
 const libraryIntroductions = {
   recommended: "这里汇集投资基础、加密资产、境外开户与出海工具的入门知识和实操教程。帮你理解产品之间的区别，理清准备材料、开通流程与使用风险，把零散的信息变成更清楚的判断。",
   series: "围绕加密货币、交易所与出海工具，将基础概念、操作步骤和常见问题整理成系列教程与专题。通过已发布的内容，逐步建立对一个主题的完整认识，弄清每一步怎么做、哪些地方需要注意。",
-  all: "这里收录各主题下已发布的教程、产品介绍与专题文章，涵盖投资与市场、加密与 Web3、开户与资金、工具与出海及 Wise 指南。帮助你比较不同方案，了解具体操作与适用条件，补齐当前问题所需的知识。",
+  all: "这里收录投资与市场、投研、加密与 Web3、开户与资金、工具与出海及 Wise 指南等主题的文章。可以按问题找操作教程，也可以进入投研，读财报、产业链和具体公司的业务分析。",
 };
 
 interface ArticleLibraryProps {
@@ -43,7 +43,7 @@ interface ArticleLibraryProps {
 }
 
 function articleHref(article: Pick<ArticleListItem, "id" | "categoryId">) {
-  return `/articles/${article.categoryId}/${genUid(article.id)}`;
+  return getArticleRoute(article);
 }
 
 function SeriesTile({ series, availability, priority }: { series: ArticleSeries; availability: ReturnType<typeof getSeriesAvailability>; priority: boolean }) {

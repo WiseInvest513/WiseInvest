@@ -1,5 +1,6 @@
 ---
 id: SGB-register
+slug: singapore-gulf-bank-account-opening
 guideAudience: 想了解 SGB 银行背景，而不只凭名称判断开户地区的读者 | 关心银行与数字资产平台资金路径，需要先核对权限的用户
 guideOutcomes: 分清银行名称、巴林监管主体与本人税务申报义务 | 理解开户核验及双账户关联、白名单和资金划转的顺序
 guidePrepare: 整理本人护照、身份和资金来源资料，并先确认银行与相关平台两端账户的使用资格；不要在尚未核实收款权限前安排资金划转。

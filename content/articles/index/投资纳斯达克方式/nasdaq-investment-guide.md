@@ -1,5 +1,6 @@
 ---
 id: nasdaq-investment-guide
+slug: nasdaq-100-investment-options
 guideAudience: 想投资纳斯达克，却不知道从哪个入口开始的人 | 正在比较人民币基金、境外账户和链上产品的人
 guideOutcomes: 拆清六类入口对应的资产权利与资金路径 | 找到支付宝买入、银河开户及港资与美资券商的具体教程
 guidePrepare: 先明确想持有基金或股票权益，还是了解价格敞口；列出已有账户、币种与长期投入方式。
@@ -27,13 +28,13 @@ QQQ 本身追踪纳斯达克 100 指数，覆盖在纳斯达克上市的 100 家
 
 这一篇是学习路线中**“实操购买”的总入口**：先选适合自己的账户路径，再进入对应的操作教程。还没有形成投入安排，可以先看定投与建仓问答；对基金代码、费用和跟踪标的还不清楚，先补上产品筛选指南。
 
-[定投与建仓问答](/articles/index/iAj0LfIU){card}
-[产品筛选指南](/articles/index/KGs3Ns3k){card}
+[定投与建仓问答](/articles/nasdaq-sp500-dca-vs-lump-sum){card}
+[产品筛选指南](/articles/how-to-choose-nasdaq-sp500-funds){card}
 
 已经选好路径，可以直接进入下面对应的购买或开户教程：
 
-[支付宝买入](/articles/index/mSIqvwVp){card}
-[银河开户与 ETF 费率](/articles/domestic/o0RA5e1p){card}
+[支付宝买入](/articles/how-to-buy-index-funds-on-alipay){card}
+[银河开户与 ETF 费率](/articles/china-galaxy-etf-minimum-commission){card}
 [港资券商开户与入金](/articles/series/hk-stock-funding#stage-brokers){card}
 [美资券商开户与入金](/articles/series/us-stock-funding#stage-brokers){card}
 
@@ -82,7 +83,7 @@ QQQ 本身追踪纳斯达克 100 指数，覆盖在纳斯达克上市的 100 家
 
 准备通过支付宝购买，可以接着看下面这篇教程：从搜索基金、看懂名称和 A/C 费用，到提交申购、设置定投与确认份额，逐步核对操作。
 
-[支付宝买入实操](/articles/index/mSIqvwVp){card}
+[支付宝买入实操](/articles/how-to-buy-index-funds-on-alipay){card}
 
 ## 四、国内券商买场内 ETF / LOF——人民币路径里更主动的一档
 
@@ -109,11 +110,11 @@ QQQ 本身追踪纳斯达克 100 指数，覆盖在纳斯达克上市的 100 家
 
 如果你还没有 A 股账户、也希望用人民币做 ETF/LOF 的长期配置，可以接着看下方的银河证券教程。文中集中介绍 Wise 对接的开户渠道、ETF 佣金与免五申请条件，并提供联系入口；已有银河账户，也可以按文中的方式核对是否适用。这篇解决的是**场内 ETF 的账户准备与交易成本**，不是某只基金的买入推荐。
 
-[银河开户与 ETF 费率](/articles/domestic/o0RA5e1p){card}
+[银河开户与 ETF 费率](/articles/china-galaxy-etf-minimum-commission){card}
 
 关于费用、成交价格和确认时效，可以继续读下面这篇场内与场外基金的详细比较。
 
-[场内与场外基金的详细比较](/articles/index/26IkwBvR){card}
+[场内与场外基金的详细比较](/articles/exchange-traded-vs-off-exchange-funds){card}
 
 ## 五、港资券商——开始接近“直接买 QQQ”
 
@@ -140,9 +141,9 @@ QQQ 本身追踪纳斯达克 100 指数，覆盖在纳斯达克上市的 100 家
 
 **具体开户入口：**复星、致富、腾达的教程列在下面。需要配套银行账户或入金图文，可以进入港资券商开户与入金路线，按自己的账户条件选择教程；这些入口不要求全部开通。
 
-[复星开户](/articles/broker/sQSbLRe8){card}
-[致富开户](/articles/broker/GaobLP0X){card}
-[腾达开户](/articles/broker/4k1kTctf){card}
+[复星开户](/articles/fosun-securities-account-opening){card}
+[致富开户](/articles/chief-securities-account-opening){card}
+[腾达开户](/articles/gigamoney-account-opening-and-funding){card}
 [港资券商开户与入金路线](/articles/series/hk-stock-funding#stage-brokers){card}
 
 ## 六、美资券商——直接持有美股 ETF 的标准路线
@@ -155,10 +156,10 @@ QQQ 本身追踪纳斯达克 100 指数，覆盖在纳斯达克上市的 100 家
 
 站内已有盈透、BBAE、嘉信和第一证券的开户教程，可以从下面选择对应入口。**BBAE 也放在美资证券账户这条路径中**，按其实际开户实体、账户协议和入金方式理解。不同券商对地区、证件、地址证明、资金来源和可交易产品的要求会调整，申请时以当日页面和正式协议为准。
 
-[盈透开户](/articles/broker/2Uh6hvvZ){card}
-[BBAE 开户与入金](/articles/broker/I0AIBXus){card}
-[嘉信开户](/articles/broker/MWyWMwwN){card}
-[第一证券开户](/articles/broker/eKIyMXl8){card}
+[盈透开户](/articles/interactive-brokers-account-opening){card}
+[BBAE 开户与入金](/articles/bbae-account-opening-and-funding){card}
+[嘉信开户](/articles/charles-schwab-account-opening){card}
+[第一证券开户](/articles/firstrade-account-opening){card}
 
 ### 开户后能否长期维护
 
@@ -207,7 +208,7 @@ QQQ 本身追踪纳斯达克 100 指数，覆盖在纳斯达克上市的 100 家
 
 例如，BIT 这一类路径的价值不在于“神秘”，而在于把证券开户、美元/港币电汇、稳定币资金和股票 ETF 交易放进更连贯的一条流程里。想深入看账户结构、KYC、美元/港币电汇和稳定币路径，可以先读下面的 BIT 产品介绍、开户与入金指南。
 
-[Crypto 用户如何投资真正的美股？BIT 产品介绍、开户与入金指南](/articles/broker/YgNQGO57){card}
+[Crypto 用户如何投资真正的美股？BIT 产品介绍、开户与入金指南](/articles/bit-stock-account-opening-and-funding){card}
 
 > [注册 BIT 账户](https://invest.matrixport.com/newRegister/cn?invite_code=WISE666) · 邀请码：**WISE666** · 福利：同步最新政策
 
@@ -244,20 +245,20 @@ CRS 是否适用、账户资料是否需要申报或交换，要看开户实体�
 
 按购买方式打开对应教程：
 
-[支付宝购买教程](/articles/index/mSIqvwVp){card}
-[银河开户与 ETF 费率教程](/articles/domestic/o0RA5e1p){card}
-[复星开户](/articles/broker/sQSbLRe8){card}
-[致富开户](/articles/broker/GaobLP0X){card}
-[腾达开户](/articles/broker/4k1kTctf){card}
+[支付宝购买教程](/articles/how-to-buy-index-funds-on-alipay){card}
+[银河开户与 ETF 费率教程](/articles/china-galaxy-etf-minimum-commission){card}
+[复星开户](/articles/fosun-securities-account-opening){card}
+[致富开户](/articles/chief-securities-account-opening){card}
+[腾达开户](/articles/gigamoney-account-opening-and-funding){card}
 [港资券商路线](/articles/series/hk-stock-funding){card}
-[盈透开户](/articles/broker/2Uh6hvvZ){card}
-[BBAE 开户与入金](/articles/broker/I0AIBXus){card}
-[嘉信开户](/articles/broker/MWyWMwwN){card}
-[第一证券开户](/articles/broker/eKIyMXl8){card}
+[盈透开户](/articles/interactive-brokers-account-opening){card}
+[BBAE 开户与入金](/articles/bbae-account-opening-and-funding){card}
+[嘉信开户](/articles/charles-schwab-account-opening){card}
+[第一证券开户](/articles/firstrade-account-opening){card}
 [美股账户路线](/articles/series/us-stock-funding){card}
-[BIT 开户与入金教程](/articles/broker/YgNQGO57){card}
-[币安注册与使用](/articles/crypto/GaM38JYk){card}
-[Bitget 注册与使用](/articles/crypto/k3RVVcw4){card}
+[BIT 开户与入金教程](/articles/bit-stock-account-opening-and-funding){card}
+[币安注册与使用](/articles/how-to-buy-crypto-on-binance){card}
+[Bitget 注册与使用](/articles/bitget-registration-and-funding){card}
 
 ## 十一、那我到底应该选哪一个？
 
@@ -273,7 +274,7 @@ CRS 是否适用、账户资料是否需要申报或交换，要看开户实体�
 
 选好入口后，进入上面对应的购买或开户教程，按自己的路径完成账户、产品和订单核对。已经买入，可以接着读买入后的持有检查，复核资金用途、回撤应对和定期检查事项。还没有想清产品与投入计划，就回到学习路线的进阶部分补齐，不需要为了完成学习而立即开户或买入。
 
-[买入后的持有检查](/articles/index/eq4k5aIU){card}
+[买入后的持有检查](/articles/nasdaq-sp500-portfolio-management-questions){card}
 [学习路线的进阶部分](/articles/series/nasdaq-investing#stage-compare){card}
 
 ---

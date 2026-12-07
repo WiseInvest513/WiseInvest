@@ -1,14 +1,16 @@
 ---
 id: us-stock-start
+seoTitle: 美股开户、入金先做什么？新手账户与资金流程
+slug: us-stock-investing-account-and-funding-basics
 title: 开始投资美股前：先把账户、资金和交易流程理清
 categoryId: domestic
 articleType: overview
 authoringVersion: 1
 summary: 用一张选择表，从现有资金和账户找到下一步教程；再分清银行、支付账户、证券账户和交易所的作用，梳理资金进入、买入与退出的完整顺序。
 date: 2026-11-07
-guideAudience: 第一次准备投资美股，还分不清银行卡、券商与交易所作用的人 | 已有港卡或稳定币，想知道自己还缺哪一步的人
-guideOutcomes: 通过简明选择表找到对应教程，区分需要补齐的账户与可选中转工具 | 理解传统银行入金与数字资产路线如何衔接交易，以及卖出后的资金回程
-guidePrepare: 先列出自己已有的银行或支付账户、资金币种和想持有的资产；阅读本篇不需要先注册平台或转入资金。
+guideAudience: **第一次准备投资美股**，还分不清银行卡、券商与交易所作用的人 | **已有港卡或稳定币**，想知道自己还缺哪一步的人
+guideOutcomes: 通过简明选择表**找到对应教程**，区分需要补齐的账户与可选中转工具 | 理解传统银行入金与数字资产路线如何衔接交易，以及卖出后的**资金回程**
+guidePrepare: 先列出自己已有的银行或支付账户、资金币种和想持有的资产；阅读本篇**不需要先注册平台或转入资金**。
 guideStatus: 这是系列的流程导读，只解释账户分工与学习顺序，不提供具体开户承诺或产品推荐；实际资格、汇款用途和产品权限在对应操作教程中分别核对。
 readTime: 10
 ---
@@ -33,7 +35,7 @@ readTime: 10
 
 **只有境内人民币，还没有境外账户**
 
-[境内基金等购买渠道](/articles/index/gCSTzdEB){card}
+[境内基金等购买渠道](/articles/nasdaq-100-investment-options){card}
 [美股从 0～1 · 账户准备](/articles/series/us-stock-zero-to-one#stage-accounts){card}
 
 **已经有港卡**
@@ -47,12 +49,12 @@ readTime: 10
 
 **已经持有 USDT、USDC 等稳定币**
 
-[BIT 开户与入金](/articles/broker/YgNQGO57){card}
-[产品与账户区别](/articles/broker/AEXjQDo5){card}
+[BIT 开户与入金](/articles/bit-stock-account-opening-and-funding){card}
+[产品与账户区别](/articles/bit-stock-trading-review-and-comparison){card}
 
 **已经有券商账户，准备入金或下单**
 
-[美股投资全流程](/articles/domestic/carWp7d7){card}
+[美股投资全流程](/articles/how-to-invest-in-us-stocks){card}
 
 表格帮你选阅读入口，具体能否开户、汇款和交易，需要在对应教程与本人账户中分别确认。
 

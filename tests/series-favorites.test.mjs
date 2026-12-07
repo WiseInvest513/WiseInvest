@@ -1,3 +1,4 @@
+import { loadTsModule as loadShared } from './helpers/load-ts-module.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,6 +15,7 @@ function loadModule(relativePath, overrides) {
   }).outputText;
   const module = { exports: {} };
   const mockRequire = name => {
+    if (name === './article-routes') return loadShared('lib/article-routes.ts');
     if (Object.hasOwn(overrides, name)) return overrides[name];
     if (name.startsWith('@/')) return loadModule(`${name.slice(2)}.ts`, overrides);
     return require(name);

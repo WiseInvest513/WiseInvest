@@ -1,6 +1,8 @@
 ---
 id: crypto-selling-and-cashout
+slug: how-to-sell-crypto-and-cash-out
 title: 卖币以后钱怎么回来？现货卖出、法币出金与到账核对
+seoTitle: USDT 怎么提现到银行卡？卖币、银行出金与到账核对
 categoryId: crypto
 articleType: tutorial
 authoringVersion: 1
@@ -31,7 +33,7 @@ readTime: 9
 
 如果还不会检查现货成交，可以先完成这一课：
 
-[第一笔现货买卖](/articles/crypto/ma48m64c?series=crypto-basics){card}
+[第一笔现货买卖](/articles/bitcoin-spot-limit-and-market-orders?series=crypto-basics){card}
 
 ## 二、退出路径要在投入之前确认
 
@@ -65,8 +67,8 @@ readTime: 9
 
 如果资产还在自己的钱包，先确认平台支持的代币与网络，完成链上入金，再进入上面的法币环节。不能把链上地址填写在银行账户栏，也不能往未确认支持的网络直接发送。
 
-[链上转账与到账检查](/articles/crypto/oWHIVCLt?series=crypto-basics){card}
-[Kraken 注册与资金使用教程](/articles/crypto/QWWO6E4L){card}
+[链上转账与到账检查](/articles/how-to-transfer-crypto?series=crypto-basics){card}
+[Kraken 注册与资金使用教程](/articles/kraken-registration-deposit-withdrawal-guide){card}
 
 ## 四、P2P 卖币时，收款与放币怎样区分
 
@@ -82,7 +84,7 @@ P2P 中，法币由交易对手支付，平台按规则处理托管中的加密�
 
 出现争议时保存原订单与收款记录，按平台规则处理。不要通过重复收款、拆分交易、换卡或虚构备注来掩盖问题。
 
-[C2C 相关账户限制怎样核对](/articles/crypto/eGSleJwI?series=crypto-basics){card}
+[C2C 相关账户限制怎样核对](/articles/p2p-crypto-bank-account-freeze?series=crypto-basics){card}
 
 ## 五、净回款怎么算，异常卡在哪一段
 
@@ -108,7 +110,7 @@ P2P 中，法币由交易对手支付，平台按规则处理托管中的加密�
 
 税务问题也应保留记录交由所在地规则判断。不能把“还没提到银行”当作必然没有申报义务的依据；本课不替不同税务居民作统一结论。
 
-[买币成本与实际盈亏](/articles/crypto/IGa4mDO7?series=crypto-basics){card}
+[买币成本与实际盈亏](/articles/crypto-trading-costs-and-profit-calculation?series=crypto-basics){card}
 
 ## 七、三个场景，判断下一步该查哪里
 

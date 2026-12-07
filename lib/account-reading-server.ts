@@ -5,6 +5,7 @@ import {
   getSeriesReadingState,
 } from "@/lib/article-series";
 import { getArticleListCover } from "@/lib/article-covers";
+import { canonicalArticleHref, getArticlePaths, getArticleStorageKey } from "./article-routes";
 import type { ReadingRecord, ReadingSeries } from "@/lib/account-reading";
 
 export function getReadingCatalog(
@@ -73,10 +74,11 @@ export function savedContentMetadata(
       cover: series.cover ?? series.cardArtwork,
       category: "series",
     };
-  const article = articles.find((a) => getArticleRoute(a) === url.pathname);
+  const article = articles.find((a) => getArticleRoute(a) === canonicalArticleHref(url.pathname));
   if (!article) return null;
   const cover = getArticleListCover(article.id);
   return {
+    href: canonicalArticleHref(href),
     title: article.title,
     summary: article.summary,
     cover,
@@ -92,7 +94,7 @@ export function matchingContentKeys(
   return [
     ...articles
       .filter((a) => a.title.toLocaleLowerCase().includes(term))
-      .map(getArticleRoute),
+      .flatMap(article => [...getArticlePaths(article), getArticleStorageKey(article)]),
     ...articleSeries
       .filter((s) => s.title.toLocaleLowerCase().includes(term))
       .map((s) => `/articles/series/${s.id}`),
@@ -104,7 +106,7 @@ export function mergeReadingHistory(
   records: ReadingRecord[],
   history: { href: string; lastViewedAt: Date | null }[],
 ): ReadingRecord[] {
-  const byId = new Map(records.map((record) => [record.articleId, record]));
+  const byId = new Map(records.map((record) => [record.articleId, { ...record, href: canonicalArticleHref(record.href) }]));
   const articles = getAllArticles();
   for (const item of history) {
     if (!item.lastViewedAt) continue;
@@ -115,7 +117,7 @@ export function mergeReadingHistory(
       continue;
     }
     if (url.origin !== "https://www.wise-invest.org") continue;
-    const article = articles.find((a) => getArticleRoute(a) === url.pathname);
+    const article = articles.find((a) => getArticleRoute(a) === canonicalArticleHref(url.pathname));
     if (!article || byId.has(article.id)) continue;
     const series =
       articleSeries.find(

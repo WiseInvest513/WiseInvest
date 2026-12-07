@@ -6,10 +6,10 @@ import { ArticleVipInvitation } from "@/components/article-vip-invitation";
 import { ArticleVipReferencePrompt } from "@/components/article-vip-reference-prompt";
 
 const platforms = [
-  { name: "Bitget", kind: "exchange", href: "/articles/crypto/k3RVVcw4" },
-  { name: "OKX", kind: "exchange", href: "/articles/crypto/mAPQm7WZ" },
-  { name: "BBAE", kind: "broker", href: "/articles/broker/I0AIBXus" },
-  { name: "银河证券", kind: "broker", href: "/articles/domestic/o0RA5e1p" },
+  { name: "Bitget", kind: "exchange", href: "/articles/bitget-registration-and-funding" },
+  { name: "OKX", kind: "exchange", href: "/articles/how-to-buy-crypto-on-okx" },
+  { name: "BBAE", kind: "broker", href: "/articles/bbae-account-opening-and-funding" },
+  { name: "银河证券", kind: "broker", href: "/articles/china-galaxy-etf-minimum-commission" },
 ] as const;
 
 export function VipInvitationPreview() {

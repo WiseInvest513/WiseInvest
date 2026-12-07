@@ -1,5 +1,6 @@
 ---
 id: zhongan-register
+slug: za-bank-account-opening
 guideAudience: 准备访港申请众安银行，想按材料清单完成开户的读者 | 开户被拒或反复补件，想知道先查什么、下一步换哪家的用户
 guideOutcomes: 理清基本银行申请中手机、证件和本人银行卡的核验步骤 | 被拒时按通知补真实材料，并按用途进入港卡对比枢纽选择下一家
 guidePrepare: 提前备好用于验证的本人内地储蓄卡卡号，并核对英文姓名与证件一致；出入境记录要保存到可上传位置，手机在港能正常接收短信。被拒后先保留通知原文，再决定补件或换行。
@@ -8,7 +9,7 @@ title: 众安银行怎么开户？被拒怎么办、下一步换哪家
 categoryId: bank
 date: 2026-04-10
 readTime: 8
-summary: 众安银行 ZA Bank 怎么开户：访港材料与 App 申请怎么做；若被拒或卡住，先读通知再按用途换汇丰／大象／蚂蚁或见证路径——不教造假 KYC。
+summary: 众安银行 ZA Bank 开户要准备哪些访港材料，怎样完成 App 申请、本人银行卡验证与出入境记录上传；被拒或需要补件时，如何核对通知并选择下一步。
 subcategoryId: virtual-bank
 ---
 
@@ -18,10 +19,10 @@ subcategoryId: virtual-bank
 
 银行账户、银行卡支付和投资服务是不同功能。想用它支付消费或向券商转账，应分别核对开通条件与限额——不能仅凭开户成功推断后续都能用。
 
-[众安银行怎么用](/articles/bank/4EB0zNOS){card}
-[众安与 iFAST 入金复星](/articles/broker/myu8sVmc){card}
-[港卡怎么选？众安、汇丰、中银与见证开户有什么区别](/articles/bank/OmOzlPII){card}
-[境外银行见证开户怎么办理](/articles/bank/QonLSJp0){card}
+[众安银行怎么用](/articles/za-bank-transfers-cards-and-investing){card}
+[众安与 iFAST 入金复星](/articles/fund-fosun-securities-with-za-bank-and-ifast){card}
+[港卡怎么选？众安、汇丰、中银与见证开户有什么区别](/articles/hong-kong-bank-account-comparison){card}
+[境外银行见证开户怎么办理](/articles/overseas-bank-account-opening-without-travel){card}
 
 开户要求：
 
@@ -117,7 +118,7 @@ subcategoryId: virtual-bank
 
 先打开对比枢纽，用「是否须人在港、月费／低结存、入金还是出金」缩小范围，再进专文：
 
-[港卡怎么选？众安、汇丰、中银与见证开户有什么区别](/articles/bank/OmOzlPII){card}
+[港卡怎么选？众安、汇丰、中银与见证开户有什么区别](/articles/hong-kong-bank-account-comparison){card}
 
 | 你的主要目的 | 可优先核对的下一家（站内专文） | 为什么这样排 |
 | --- | --- | --- |
@@ -127,12 +128,12 @@ subcategoryId: virtual-bank
 
 对应专文入口：
 
-[汇丰香港 HSBC One 怎么开？2026 月费与低结存怎么算](/articles/bank/WoxUXncV){card}
-[大象银行（原天星）怎么开户](/articles/bank/ucHyMf8P){card}
-[蚂蚁银行（香港）怎么开户](/articles/bank/OwFAe2JD){card}
-[中银香港怎么开户](/articles/bank/AO9Yfph5){card}
-[建行亚洲 e 账户怎么开](/articles/bank/0uzSFs7d){card}
-[境外银行见证开户怎么办理](/articles/bank/QonLSJp0){card}
+[汇丰香港 HSBC One 怎么开？2026 月费与低结存怎么算](/articles/hsbc-one-account-opening-and-fees){card}
+[大象银行（原天星）怎么开户](/articles/elebank-account-opening){card}
+[蚂蚁银行（香港）怎么开户](/articles/ant-bank-hong-kong-account-opening){card}
+[中银香港怎么开户](/articles/bank-of-china-hong-kong-account-opening){card}
+[建行亚洲 e 账户怎么开](/articles/ccb-asia-account-opening){card}
+[境外银行见证开户怎么办理](/articles/overseas-bank-account-opening-without-travel){card}
 
 说明：上表是**路径建议**，不是通过率排行。大象等行对内地新客是否加验资产证明等要求，属于会变的审核口径，开户前以 App 当前提示为准（不确定处勿当保证）。
 
@@ -150,7 +151,7 @@ subcategoryId: virtual-bank
 
 银行基础账户、投资服务与支付功能是分开开通的。开户获批后逐项检查；给券商入金前再核对收款资料与限额。
 
-[众安银行怎么用](/articles/bank/4EB0zNOS){card}
+[众安银行怎么用](/articles/za-bank-transfers-cards-and-investing){card}
 
 #### 被拒后能不能当天再开五六家？
 

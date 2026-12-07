@@ -24,7 +24,7 @@ export async function GET(
   // including local previews and deployments without the optional URL service.
   const article = getAllArticles().find((item) => genUid(item.id) === id);
   if (article) {
-    return NextResponse.redirect(new URL(getArticleRoute(article), request.url), 302);
+    return NextResponse.redirect(new URL(getArticleRoute(article) + new URL(request.url).search, request.url), 308);
   }
 
   if (!isRedisConfigured()) {

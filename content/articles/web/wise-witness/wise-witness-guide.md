@@ -1,5 +1,7 @@
 ---
 id: wise-witness-guide
+seoTitle: Wise Witness 见证开户指南：银行条件、费用与境内网点查询
+slug: wise-witness-bank-account-opening
 title: Wise Witness 见证开户：不赴境外，如何比较银行与办理方案
 categoryId: web
 articleType: overview

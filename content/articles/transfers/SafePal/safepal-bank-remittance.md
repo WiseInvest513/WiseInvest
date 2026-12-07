@@ -1,5 +1,6 @@
 ---
 id: safepal-bank-remittance
+slug: safepal-fiat24-remittance-to-china
 title: SafePal 汇款回国内实操：USDC 充值、建行收款与结汇
 categoryId: transfers
 articleType: tutorial
@@ -42,7 +43,7 @@ Fiat24 的法律文件说明，运营主体 SR Saphirstein AG 持有瑞士 FinTe
 
 如果还不清楚钱包创建、身份认证与卡片激活的区别，可以先阅读前篇了解产品结构；前篇中的申请和礼品活动也需要单独核对时效。
 
-[SafePal 钱包、账户与卡片开通教程](/articles/vcard/E4lD5AIn){card}
+[SafePal 钱包、账户与卡片开通教程](/articles/safepal-fiat24-card-guide){card}
 
 ### 这次为什么用 USDC、Arbitrum One 和欧元
 

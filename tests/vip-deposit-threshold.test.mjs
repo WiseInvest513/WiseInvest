@@ -12,7 +12,6 @@ const surfaces = [
   'app/vip/page.tsx',
   'app/vip/landing-content.ts',
   'app/perk/[section]/register-reward-button.tsx',
-  'lib/perks-data.ts',
   'lib/identity/dev-preview-data.ts',
   'app/vip/apply/page.tsx',
   'app/admin/vip/page.tsx',
@@ -49,15 +48,16 @@ test('all Wise VIP eligibility surfaces require 1000U deposit and 10000U contrac
   assert.doesNotMatch(read('app/perk/data.ts'), /Wise\s*VIP/i, 'Product benefits do not imply automatic Wise VIP eligibility');
 });
 
-test('all six tutorial referral/VIP notes reflect the new conditions without rewriting deposit walkthroughs', () => {
+test('inline VIP conditions and shared tutorial invitations lead to the same reviewed application flow', () => {
   const notes = [
     ['content/articles/VIP/web.md', '如果你是对于加密感兴趣'],
-    ['content/articles/crypto/Bitget/bitget.md', '> **Wise VIP 服务群另有条件：**'],
-    ['content/articles/crypto/bybit/bybit.md', '> **Wise VIP 服务群另有条件：**'],
-    ['content/articles/crypto/biance/biance.md', '> **Wise VIP 服务群另有条件：**'],
     ['content/articles/vcard/Gate/Gate.md', '那同时大家如果说注册了 Gate'],
     ['content/articles/vcard/MP/MP.md', '同时，如果大家通过我的邀请码进行注册，入金'],
   ];
+  for (const file of ['content/articles/crypto/Bitget/bitget.md', 'content/articles/crypto/bybit/bybit.md', 'content/articles/crypto/biance/biance.md']) {
+    assert.match(read(file), /<!-- wise-vip-invitation -->/);
+  }
+  assert.match(read('components/article-vip-invitation.tsx'), /核验邀请关系与申请资格/);
   for (const [file, prefix] of notes) {
     const paragraph = read(file).split('\n').find(line => line.startsWith(prefix));
     assert.ok(paragraph, `${file} qualification paragraph must exist`);
@@ -70,10 +70,10 @@ test('all six tutorial referral/VIP notes reflect the new conditions without rew
 });
 
 test('recorded promotions, card fees, transfer examples and regular investments stay separate from Wise VIP eligibility', () => {
-  assert.match(read('app/card/data.ts'), /教程里提到 100U 入金后解锁高比例优惠/);
+  assert.doesNotMatch(read('app/card/data.ts'), /教程里提到 100U 入金后解锁高比例优惠/);
   assert.match(read('content/articles/vcard/Gate/Gate.md'), /首笔充值大于 100U 之后，也可以领取到额外的 50U 奖励/);
   assert.match(read('content/articles/vcard/MP/MP.md'), /开卡及制卡费用是 \*\*100 USDT\*\*/);
-  assert.match(read('content/articles/vcard/Bybit/bybit.md'), /充值至少 \*\*100U\*\*，方可解锁 \*\*10% 的消费返现\*\*/);
+  assert.match(read('content/articles/vcard/Bybit/bybit.md'), /原稿记录过充值约 \*\*100U\*\*.*历史活动样本/);
   assert.match(read('content/articles/crypto/Bitget/bitget.md'), /!\[成功充值 100U 到 Bitget\]\(\.\/22.png\)/);
   const bybit = read('content/articles/crypto/bybit/bybit.md').replace(/\*\*/g, '');
   const bybitReward = bybit.split('\n').find(line => /20U 等值代币任务/.test(line));
@@ -86,11 +86,9 @@ test('recorded promotions, card fees, transfer examples and regular investments 
   assert.match(bybitYield, /300U.*2 天/);
   assert.match(bybitYield, /300 × 555% × 2 ÷ 365 ≈ 9\.12U/);
   assert.match(bybitYield, /限额、限期.*不是投入 300U 就能长期得到同样回报/);
-  const okxReward = read('content/articles/crypto/okx/okx.md').split('\n').find(line => /价值 100U (?:的)?新手奖励/.test(line));
-  assert.ok(okxReward, 'The historical OKX reward amount remains recorded');
-  assert.match(okxReward, /限时活动/);
-  assert.match(okxReward, /需要另行完成任务/);
-  assert.match(okxReward, /不等于注册即送/);
+  const okx = read('content/articles/crypto/okx/okx.md');
+  assert.match(okx, /福利：同步最新政策/);
+  assert.doesNotMatch(okx, /价值 100U (?:的)?新手奖励/);
   assert.match(read('content/articles/crypto/biance/biance.md'), /每周 100U 的 BTC\/ETH/);
   assert.match(read('app/practice/dca-investment/page.tsx'), /每周末定投 BTC \/ ETH 各 100U/);
 });

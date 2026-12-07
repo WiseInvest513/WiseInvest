@@ -1,5 +1,7 @@
 ---
 id: predict
+seoTitle: Predict.fun 怎么用？注册、充值与预测市场结算入门
+slug: predict-fun-beginners-guide
 guideAudience: 第一次接触 Predict，想先看懂预测市场的人 | 准备了解注册充值和 BTC 短周期市场规则的人
 guideOutcomes: 核对邀请关系、充值币种网络及本人地址 | 认识市场结算规则，并区分图表指标与结果判定
 guidePrepare: 先核对平台地区与年龄条件；充值时只使用本人账户当前生成的地址，不向教程截图里的地址转账。
@@ -8,7 +10,7 @@ title: Predict 预测市场入门：注册充值、结算规则与图表学习
 categoryId: predict
 date: 2026-09-20
 readTime: 12
-summary: 从认识 Predict 预测市场开始，跟着图片完成注册、核对邀请码和充值，再了解 BTC 5 分钟涨跌市场、TradingView 指标与 Wise 群聊交流入口。
+summary: Predict.fun 如何注册、核对邀请码和充值？按币种、网络与账户余额检查到账，再用 BTC 5 分钟市场理解报价、场次时间和结算规则；图表指标只作学习示例。
 ---
 
 ## 一、预测市场是什么？先看懂，再上手
@@ -90,7 +92,7 @@ Predict 是一个建立在 **BNB Chain** 上的预测市场平台。按照[官�
 
 注册前核对表中对应邀请码，未自动填入时手动填写。这里的返佣属于交易所邀请渠道，与 Predict 的邀请码 **05JQU**、预测市场收益及各平台新手活动分开。
 
-[Gate 注册教程](/articles/vcard/GUhygjYV){card}
+[Gate 注册、链上入金与现货教程](/articles/gate-registration-deposit-and-spot-trading){card}
 
 需要更完整的注册教程和合作信息，也可以去看[交易所福利页面](/perk/crypto)。
 

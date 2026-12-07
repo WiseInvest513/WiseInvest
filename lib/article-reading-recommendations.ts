@@ -1,12 +1,15 @@
 import type { ArticleListItem } from "./articles";
 import { articleSeries } from "./article-library";
 import { getArticleSeries, getPrimaryArticleSeries, getSeriesArticleHref, getSeriesReadingState } from "./article-series";
-import { genUid } from "./article-uid";
+import { getArticleRoute } from "./article-routes";
+import { getArticleLearningProfile, getArticleTags, getArticleTagSimilarity, getArticleTagHref } from "./article-learning-catalog";
 
 export type ReadingRecommendation = Pick<ArticleListItem, "id" | "categoryId" | "title" | "summary" | "readTime"> & {
   href: string;
   label: string;
   reason: string;
+  question: string;
+  solution: string;
 };
 
 const introductions: Record<string, string> = {
@@ -23,6 +26,30 @@ const introductions: Record<string, string> = {
 };
 
 const connections: Record<string, { id: string; label: string; reason: string }[]> = {
+  "ucard-subscribe-chatgpt": [
+    { id: "chatgpt-how-to-subscribe", label: "建议下一步 · 官网结账", reason: "卡片准备好后，核对官网付款入口和账单资料。" },
+    { id: "chatgpt-which-card", label: "先选好卡", reason: "按申请资格和支付用途选择开卡教程。" },
+    { id: "ucard-comparison", label: "算清成本", reason: "把开卡、充值和消费费用放在一起比较。" },
+  ],
+  "chatgpt-how-to-subscribe": [
+    { id: "chatgpt-which-card", label: "核对支付准备", reason: "付款之前检查卡片与资格。" },
+    { id: "ucard-comparison", label: "费用比较", reason: "比较订阅所用卡片的实际费用。" },
+    { id: "claude-how-to-subscribe", label: "其他 AI 订阅", reason: "需要 Claude 时，再了解其套餐与结账步骤。" },
+  ],
+  "chatgpt-which-card": [
+    { id: "chatgpt-how-to-subscribe", label: "建议下一步 · 官网结账", reason: "选定并备好卡片后，再进入官网订阅。" },
+    { id: "ucard-comparison", label: "费用比较", reason: "把长期使用成本一起算清。" },
+  ],
+  "crypto-first-steps": [
+    { id: "how-to-buy-bitcoin", label: "接着操作 · 购买比特币", reason: "理解资产与账户后，对照注册到买入的图解。" },
+    { id: "crypto-market-basics", label: "理解价格", reason: "分开认识单价、市值和可成交数量。" },
+    { id: "crypto-transfer-basics", label: "转账准备", reason: "已有资产时，学习核对网络、地址与到账。" },
+  ],
+  "december-2026-account-rewards": [
+    { id: "zhifu", label: "开户教程 · 致富", reason: "先看清条件，再阅读长期操作教程。" },
+    { id: "futu-broker", label: "开户教程 · 复星", reason: "按账户用途核对申请准备。" },
+    { id: "kraken-guide", label: "使用教程 · Kraken", reason: "按实际需要了解认证和资金通道。" },
+  ],
   "bank-account-preparation": [
     { id: "bank-fx-transfer-cost", label: "下一课 · 算清汇款成本", reason: "把账户费用继续拆成汇率、汇出费和途中扣费，用同一笔预算比较。" },
     { id: "hk-bank-comparison", label: "选择账户 · 香港银行", reason: "明确用途和材料后，再比较具体银行的开户方式与服务。" },
@@ -44,10 +71,6 @@ const connections: Record<string, { id: string; label: string; reason: string }[
   ],
   "nasdaq-investment-guide": [
     { id: "qqq-buying-walkthrough", label: "接着操作 · 纳指买入图解", reason: "选好购买路径后，用真实界面串起开户、入金、下单与费用。" },
-  ],
-  "crypto-first-steps": [
-    { id: "crypto-market-basics", label: "下一课 · 读懂价格", reason: "把单枚价格、流通市值与实际可成交数量分开理解。" },
-    { id: "crypto-transfer-basics", label: "已有资产 · 转账保管", reason: "准备转出时，进一步检查地址、网络、到账与密钥责任。" },
   ],
   "crypto-buying-platforms": [
     { id: "crypto-account-security", label: "下一课 · 账户安全", reason: "在入金之前，先准备登录保护、备用验证与换机恢复。" },
@@ -91,6 +114,7 @@ const connections: Record<string, { id: string; label: string; reason: string }[
     { id: "crypto-selling-and-cashout", label: "下一课 · 卖币回款", reason: "将 USDT 账面收益与最终法币收款接起来核对。" },
   ],
   "crypto-selling-and-cashout": [
+    { id: "kraken-guide", label: "银行出金 · Kraken 图解", reason: "准备把加密资产换成法币并转至本人银行时，对照注册、入金和众安／iFAST 提现步骤。" },
     { id: "crypto-transfer-basics", label: "下一课 · 链上转账", reason: "需要移动资产时，学习网络、地址和发送到接收的三段记录。" },
     { id: "crypto-c2c-freeze", label: "遇到限制 · 账户排查", reason: "法币账户异常时，分清银行限制与平台订单争议。" },
   ],
@@ -127,10 +151,47 @@ const connections: Record<string, { id: string; label: string; reason: string }[
   "biance-guide": [{ id: "binance-referral", label: "遇到问题 · 邀请码补填", reason: "已有账户但忘记邀请码时，先核对补填条件。" }],
   "binance-referral": [{ id: "biance-guide", label: "配套教程 · 币安使用", reason: "继续了解认证、入金和基础功能。" }],
   "bitget-exchange": [{ id: "bitget-referral", label: "遇到问题 · 邀请关系", reason: "已有账户时，了解补填与换绑的适用条件。" }],
+  "gate-exchange-guide": [
+    { id: "crypto-explorer-reading", label: "遇到问题 · 充值没到账", reason: "链上已经成功时，再用 TxID 和接收端记录定位到账环节。" },
+    { id: "crypto-first-spot-trade", label: "继续练习 · 现货订单", reason: "用独立示例理解限价、市价、部分成交和撤单。" },
+    { id: "Gate-vcard", label: "另一用途 · Gate Card", reason: "计划用卡付款时，再单独核对卡片申请与消费资格。" },
+  ],
   "bitget-referral": [{ id: "bitget-exchange", label: "配套教程 · Bitget 使用", reason: "继续了解开户注册、入金与平台基础功能。" }],
+  "kraken-guide": [
+    { id: "bank-fx-transfer-cost", label: "转账前 · 比较成本", reason: "把兑换价差、提现费和收款扣费放在同一笔转账里核对。" },
+    { id: "crypto-transfer-basics", label: "加密入金 · 核对到账", reason: "从其他平台转入前，核对两端网络、地址与实际到账记录。" },
+  ],
 };
 
 /** Recommend public metadata only; links still go through normal access checks. */
+// Editorial bridges where a shared keyword alone is not a useful learning sequence.
+const learningConnections: Record<string, string[]> = {
+  "nvidia-business-earnings": ["gpu-asic-industry", "cloud-capex-supplier-revenue", "quarterly-company-checklist"],
+  "broadcom-business-earnings": ["gpu-asic-industry", "cloud-capex-supplier-revenue", "quarterly-company-checklist"],
+  "micron-business-earnings": ["memory-hbm-dram-nand", "sk-hynix-history", "quarterly-company-checklist"],
+  "microsoft-ai-earnings": ["cloud-capex-supplier-revenue", "ai-capex-chain-map", "quarterly-company-checklist"],
+  "amazon-business-earnings": ["cloud-capex-supplier-revenue", "us-earnings-reading", "microsoft-ai-earnings"],
+  "alphabet-business-earnings": ["meta-business-earnings", "cloud-capex-supplier-revenue", "quarterly-company-checklist"],
+  "meta-business-earnings": ["alphabet-business-earnings", "cloud-capex-supplier-revenue", "quarterly-company-checklist"],
+  "apple-business-earnings": ["us-earnings-reading", "earnings-expectations-guide", "quarterly-company-checklist"],
+  "adobe-business-earnings": ["microsoft-ai-earnings", "earnings-expectations-guide", "quarterly-company-checklist"],
+  "costco-business-earnings": ["us-earnings-reading", "buffett-florida-1998-speech", "quarterly-company-checklist"],
+  "tesla-business-earnings": ["us-earnings-reading", "earnings-expectations-guide", "quarterly-company-checklist"],
+  "sk-hynix-history": ["memory-hbm-dram-nand", "micron-business-earnings", "ai-capex-chain-map"],
+  "memory-hbm-dram-nand": ["micron-business-earnings", "sk-hynix-history", "ai-capex-chain-map"],
+  "gpu-asic-industry": ["nvidia-business-earnings", "broadcom-business-earnings", "cloud-capex-supplier-revenue"],
+  "cloud-capex-supplier-revenue": ["microsoft-ai-earnings", "nvidia-business-earnings", "ai-capex-chain-map"],
+  "ai-capex-chain-map": ["cloud-capex-supplier-revenue", "gpu-asic-industry", "memory-hbm-dram-nand"],
+  "nasdaq-fund-company-earnings": ["us-earnings-reading", "microsoft-ai-earnings", "nvidia-business-earnings"],
+  "quarterly-company-checklist": ["earnings-expectations-guide", "us-earnings-reading", "nasdaq-fund-company-earnings"],
+  "earnings-expectations-guide": ["quarterly-company-checklist", "us-earnings-reading", "microsoft-ai-earnings"],
+  "space-industry-top10-2026": ["spacex-how-to-buy", "us-earnings-reading", "quarterly-company-checklist"],
+  "buffett-florida-1998-speech": ["costco-business-earnings", "us-earnings-reading", "quarterly-company-checklist"],
+  "naval-leverage": ["buffett-florida-1998-speech", "easyclaw-ai-research-system"],
+  "easyclaw-ai-research-system": ["quarterly-company-checklist", "us-earnings-reading", "immersive-translate-guide"],
+  "predict": ["crypto-wallet-first-use", "crypto-transfer-basics", "crypto-cost-and-profit"],
+};
+
 export function getArticleReadingRecommendations(
   current: Pick<ArticleListItem, "id" | "categoryId" | "subcategoryId">,
   articles: readonly ArticleListItem[],
@@ -141,13 +202,14 @@ export function getArticleReadingRecommendations(
   const result: ReadingRecommendation[] = [];
   const seen = new Set([current.id]);
   const add = (id: string | undefined, label: string, reason: string, href?: string) => {
-    if (!id || seen.has(id) || result.length >= 4) return;
+    if (!id || seen.has(id) || result.length >= 3) return;
     const article = byId.get(id);
-    if (!article) return;
+    const profile = getArticleLearningProfile(id);
+    if (!article || !profile || article.categoryId === "offers") return;
     seen.add(id);
     const { title, summary, readTime, categoryId } = article;
-    result.push({ id, title, summary, readTime, categoryId, label, reason,
-      href: href ?? `/articles/${categoryId}/${genUid(id)}` });
+    result.push({ id, title, summary, readTime, categoryId, label, reason, question: profile.question, solution: profile.solution,
+      href: href ?? getArticleRoute({ id, categoryId }) });
   };
   const series = getArticleSeries(seriesId, current.id) ?? (seriesId ? undefined : getPrimaryArticleSeries(current.id));
   if (series) {
@@ -163,18 +225,16 @@ export function getArticleReadingRecommendations(
         reading.next.href,
       );
     }
-    if (reading.previous) {
-      const unit = series.kind === "topic" ? "上一篇" : series.kind === "path" ? "上一课" : "上一篇";
-      add(
-        reading.previous.articleId,
-        `${unit} · ${reading.previous.title}`,
-        `回到「${reading.previous.title}」，核对前置步骤。`,
-        reading.previous.href,
-      );
-    }
   }
   for (const connection of Object.hasOwn(connections, current.id) ? connections[current.id] : []) {
     add(connection.id, connection.label, connection.reason);
+  }
+  if (series) {
+    const previous = getSeriesReadingState(series, [...articles], current.id, routeId).previous;
+    if (previous) add(previous.articleId, "回看准备", `回到「${previous.title}」，核对前置内容。`, previous.href);
+  }
+  for (const id of learningConnections[current.id] ?? []) {
+    add(id, "相关问题", getArticleLearningProfile(id)?.solution ?? "");
   }
   const relatedSeries = articleSeries.filter(item => item.chapters.some(chapter => chapter.articleId === current.id));
   for (const related of relatedSeries) {
@@ -187,10 +247,10 @@ export function getArticleReadingRecommendations(
         getSeriesArticleHref(related.id, article, related.id === series?.id ? routeId : undefined));
     }
   }
-  const sameTopic = [...byId.values()].filter(article => article.categoryId === current.categoryId)
-    .sort((a, b) => Number(b.subcategoryId === current.subcategoryId) - Number(a.subcategoryId === current.subcategoryId)
-      || b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
-  for (const article of sameTopic) add(article.id, "同主题延伸", "补充这个主题下的其他选择与操作方法。");
+  const sameTopic = [...byId.values()].map(article => ({ article, score: getArticleTagSimilarity(current.id, article.id) }))
+    .filter(item => item.score >= 4)
+    .sort((a, b) => b.score - a.score || a.article.id.localeCompare(b.article.id));
+  for (const { article } of sameTopic) add(article.id, "相关问题", getArticleLearningProfile(article.id)?.solution ?? article.summary);
   const introduction = current.id === "us-guide"
     ? "选定自己的资金路线，再进入对应的账户与入金图解。"
     : Object.hasOwn(introductions, current.categoryId) ? introductions[current.categoryId] : "沿着当前主题，继续了解相关方法与使用场景。";
@@ -200,6 +260,8 @@ export function getArticleReadingRecommendations(
 export type ReadingNextStep = {
   completed: string;
   next: ReadingRecommendation | null;
+  supporting: ReadingRecommendation[];
+  topic?: { name: string; href: string };
   stuck: Pick<ReadingRecommendation, "id" | "title" | "href" | "label" | "reason"> | null;
   overviewHref?: string;
   overviewLabel?: string;
@@ -224,6 +286,10 @@ export function getArticleReadingNextStep(
   }
 
   const next = recommendations.articles[0] ?? null;
+  const supporting = recommendations.articles.slice(1, 3);
+  const tags = getArticleTags(current.id);
+  const topicTag = [tags[3], tags[1]].find(tag => tag && articles.some(article => article.id !== current.id && getArticleTags(article.id).some(item => item.id === tag.id)));
+  const topic = topicTag ? { name: topicTag.name, href: getArticleTagHref(topicTag.id) } : undefined;
   const stuckCandidate = recommendations.articles[1];
   const stuck = stuckCandidate
     ? {
@@ -236,13 +302,15 @@ export function getArticleReadingNextStep(
     : null;
 
   if (!series || !reading) {
-    return { completed, next, stuck };
+    return { completed, next, stuck, supporting, topic };
   }
 
   return {
     completed,
     next,
     stuck,
+    supporting,
+    topic,
     overviewHref: reading.overviewHref,
     overviewLabel: series.kind === "path" ? "回路线目录" : "回系列概览",
   };

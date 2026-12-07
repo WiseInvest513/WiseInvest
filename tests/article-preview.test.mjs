@@ -28,6 +28,8 @@ function loadModule(relativePath) {
     },
   }).outputText;
   const requireMock = (name) => {
+    if (name.endsWith('article-url-registry.json')) return { __esModule: true, default: JSON.parse(fs.readFileSync(new URL('../lib/article-url-registry.json', import.meta.url), 'utf8')) };
+
     if (name === "@/lib/article-reading-meter-server") return { requiresReadingRegistration: async () => false };
     if (name === 'fs') return fs;
     if (name === 'path') return path;
@@ -57,7 +59,7 @@ function loadModule(relativePath) {
 const { createArticlePreview, getArticlePreviewPercentage } = loadModule('lib/article-preview.ts');
 const { createContentPreview, canReadContentAccess, getContentAccessRule } = loadModule('lib/content-access.ts');
 const { getAllArticles, getArticleRoute } = loadModule('lib/articles.ts');
-const page = loadModule('app/articles/[categoryId]/[uid]/page.tsx');
+const page = { default: async ({ params, searchParams }) => { const { categoryId, uid } = await params; const a = loadModule('lib/articles.ts').getAllArticles().find(a => a.categoryId === categoryId && (a.slug === uid || loadModule('lib/article-uid.ts').genUid(a.id) === uid)); if (!a) throw Error('not found'); return loadModule('app/articles/article-page.tsx').renderArticlePage(a, await searchParams); } };
 const api = loadModule('app/api/articles-fs/route.ts');
 const accessApi = loadModule('app/api/content-access/check/route.ts');
 const { middleware } = loadModule('middleware.ts');
@@ -67,7 +69,7 @@ const trial = createArticlePreview(journal);
 const secretEnding = '真正做成一个属于自己的丰收之年';
 
 test('VIP001 gets a complete-block prefix close to 35%, with the remaining text absent', () => {
-  assert.equal(getArticleRoute(journal), '/articles/VIP/WGa8Mm2t');
+  assert.equal(getArticleRoute(journal), '/articles/market-outlook-2026-second-half');
   assert.equal(getArticlePreviewPercentage(journal), 35);
   assert.ok(trial.length / journal.content.length > 0.33);
   assert.ok(trial.length / journal.content.length <= 0.35);
@@ -179,7 +181,7 @@ test('unrelated series parameters do not create a fake learning path', async () 
 });
 
 test('anonymous account and admin routes remain protected while articles stay public', () => {
-  for (const pathname of ['/articles/crypto/2WaKMVIz', '/articles/VIP/WGa8Mm2t', '/articles/series/exchange-referral', '/account', '/admin/content', '/roadmap/private-route']) {
+  for (const pathname of ['/articles/market-outlook-2026-second-half', '/articles/series/exchange-referral', '/account', '/admin/content', '/roadmap/private-route']) {
     const result = middleware({ url: 'http://localhost' + pathname, nextUrl: new URL('http://localhost' + pathname), cookies: { get: () => undefined } });
     assert.equal(result.kind, pathname.startsWith('/articles/') ? 'next' : 'redirect');
     if (result.kind === 'redirect') assert.equal(new URL(result.url).pathname, '/login');

@@ -59,7 +59,7 @@ export default async function VipApplyPage({ searchParams }: { searchParams: Pro
           <p>选用你已通过 Wise 合作渠道注册的账户。满足对应条件后，提交资料进行人工核验。</p>
           <dl>
             <dt>券商账户</dt><dd>通过合作渠道开户，完成入金并激活账户。提交券商账户 ID 和开户时间。</dd>
-            <dt>交易所账户</dt><dd>海妖账户完成<Link href="/articles/crypto/QWWO6E4L">渠道邀请任务</Link>后即可提交 UID。其他交易所需绑定 Wise 邀请关系，入金 1000U 并完成 10000U 合约交易。</dd>
+            <dt>交易所账户</dt><dd>海妖账户完成<Link href="/articles/kraken-registration-deposit-withdrawal-guide">渠道邀请任务</Link>后即可提交 UID。其他交易所需绑定 Wise 邀请关系，入金 1000U 并完成 10000U 合约交易。</dd>
           </dl>
           <details><summary>提交后在哪里看进度？<Plus size={14} /></summary>
             <p>登录<Link href="/account/vip">我的 VIP 中心</Link>查看审核状态。如需补充资料，可在记录旁重新提交。通过后即可查看会员权益与进群方式。</p>

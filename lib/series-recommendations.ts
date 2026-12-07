@@ -1,6 +1,6 @@
 import { articleSeries, type ArticleSeries } from "./article-library";
 import { getSeriesOverviewHref } from "./article-series";
-import { genUid } from "./article-uid";
+import { getArticleRoute } from "./article-routes";
 import type { ArticleListItem } from "./articles";
 
 export type SeriesRecommendedArticle = Pick<ArticleListItem,
@@ -60,6 +60,14 @@ const plans: Readonly<Record<string, RecommendationPlan>> = {
     articles: ["AppleID", "giffgaff-guide", "xesim-guide"],
     series: ["overseas", "crypto-tools"],
   },
+  "chatgpt-subscribe": {
+    articles: ["ucard-subscribe-chatgpt", "immersive-translate-guide", "AppleID"],
+    series: ["ai-reading", "overseas"],
+  },
+  "starryblu-guide": {
+    articles: ["wise-register", "ucard-comparison", "bank-fx-transfer-cost"],
+    series: ["chatgpt-subscribe", "overseas"],
+  },
 };
 
 function memberIds(series: ArticleSeries): string[] {
@@ -97,7 +105,7 @@ export function getSeriesRecommendations(
     const article = byId.get(id);
     if (!article || excludedIds.has(id)) continue;
     const { title, summary, categoryId, date, readTime, coverImage } = article;
-    articles.push({ id, title, summary, categoryId, date, readTime, coverImage, href: `/articles/${categoryId}/${genUid(id)}` });
+    articles.push({ id, title, summary, categoryId, date, readTime, coverImage, href: getArticleRoute({ id, categoryId }) });
     if (articles.length === 3) break;
   }
 

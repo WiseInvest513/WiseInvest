@@ -1,5 +1,7 @@
 ---
 id: qqq-buying-walkthrough
+seoTitle: 纳斯达克基金怎么买？支付宝、券商与 QQQ 购买步骤图解
+slug: how-to-buy-nasdaq-funds-step-by-step
 title: 纳斯达克从 0 到 1 购买教程：开户、入金、下单与费用图解
 categoryId: index
 articleType: tutorial
@@ -46,7 +48,7 @@ readTime: 42
 
 如果你还在比较几种渠道的账户结构，可以先读已有总览；这一篇重点放在实际操作顺序和截图核对。
 
-[纳指购买渠道总览](/articles/index/gCSTzdEB){card}
+[纳指购买渠道总览](/articles/nasdaq-100-investment-options){card}
 
 ## 二、支付宝：从找基金到确认份额
 
@@ -97,7 +99,7 @@ readTime: 42
 
 基金名字、A/C 类和确认规则还不熟悉，可以接着看这一篇：
 
-[支付宝买入实操](/articles/index/mSIqvwVp){card}
+[支付宝买入实操](/articles/how-to-buy-index-funds-on-alipay){card}
 
 ## 三、银河证券：人民币买场内 ETF
 
@@ -168,7 +170,7 @@ Wise 对接的银河渠道方案是：**ETF / LOF 万 0.5，即 0.005%，每笔 
 
 这里最值得保留的提醒就是：**渠道优惠要申请，并确认已经生效。** 不是下载了 App、注册了账号，就直接拥有了这套费率。想把完整费用例子再看一遍，可以接着读这篇：
 
-[银河开户与费率](/articles/domestic/o0RA5e1p){card}
+[银河开户与费率](/articles/china-galaxy-etf-minimum-commission){card}
 
 对我来说，这条路线的优点，是可以自己控制委托价格，也不会遇到同一只场外基金每天只能申购 10 元的限制。它适合有国内证券账户、希望自主交易的朋友。缺点主要是溢价和成交问题，买的时候要看，卖的时候也要看；不要为了省佣金，反而为溢价多付了一笔钱。
 
@@ -224,8 +226,8 @@ Wise 对接的银河渠道方案是：**ETF / LOF 万 0.5，即 0.005%，每笔 
 
 这两家更完整的开户图解也保留在这里，方便需要时接着看；本篇已经直接展示下载、注册和填码步骤：
 
-[复星开户](/articles/broker/sQSbLRe8){card}
-[致富开户](/articles/broker/GaobLP0X){card}
+[复星开户](/articles/fosun-securities-account-opening){card}
+[致富开户](/articles/chief-securities-account-opening){card}
 
 ### 入金时，把银行和券商两边的信息对上
 
@@ -239,7 +241,7 @@ Wise 对接的银河渠道方案是：**ETF / LOF 万 0.5，即 0.005%，每笔 
 
 银行汇费、中转费和换汇价差都可能影响实际到账。完整的复星入金图解，以及银行账户路线放在下面：
 
-[众安与 iFAST 入金复星](/articles/broker/myu8sVmc){card}
+[众安与 iFAST 入金复星](/articles/fund-fosun-securities-with-za-bank-and-ifast){card}
 [港卡与港资券商路线](/articles/series/hk-stock-funding#stage-brokers){card}
 
 ### 进入美股 QQQ，完成一笔证券委托
@@ -284,7 +286,7 @@ Wise 对接的银河渠道方案是：**ETF / LOF 万 0.5，即 0.005%，每笔 
 
 账户获批后，在本人账户内获取实时收款资料，确认支持的同名银行汇款方式、币种和附言。发出美元以后，依次核对银行状态、券商入账记录、可用现金；如果选择转仓，则另按可转证券、双方券商与费用处理，不把转仓当现金汇款。
 
-[BBAE 开户与入金](/articles/broker/I0AIBXus){card}
+[BBAE 开户与入金](/articles/bbae-account-opening-and-funding){card}
 [美股账户准备与入金路线](/articles/series/us-stock-funding#stage-brokers){card}
 
 ### 搜索 QQQ，别误入卖空或期权
@@ -321,9 +323,9 @@ BBAE 普通美股 ETF 交易佣金为零，但还有平台费。**数量不少�
 
 已有 USDT 时，先确认资产在哪个账户，再按平台支持的方式划转到可交易账户。还没有稳定币时，不必因为这篇教程就额外绕一圈；如果确实选择并符合相应购买条件，再读 C2C 订单、付款和风控步骤。
 
-[币安注册与使用](/articles/crypto/GaM38JYk){card}
-[Bitget 注册与使用](/articles/crypto/k3RVVcw4){card}
-[C2C 入金与订单核对](/articles/crypto/mk7xplfU){card}
+[币安注册与使用](/articles/how-to-buy-crypto-on-binance){card}
+[Bitget 注册与使用](/articles/bitget-registration-and-funding){card}
+[C2C 入金与订单核对](/articles/how-to-buy-usdt-with-p2p){card}
 
 ### 币安：看清 QQQB/USDT 与实际成交方式
 
@@ -349,7 +351,7 @@ BBAE 普通美股 ETF 交易佣金为零，但还有平台费。**数量不少�
 
 订单成交后，检查现货账户的 QQQB 数量与实际扣费。它不是“已经持有美国证券账户里的 QQQ”的证明。
 
-费用也在这里先算一个例子：按本文整理的活动，bStocks 指定 **Maker 零费期截至北京时间 2026 年 12 月 1 日 07:59**；普通 Taker 基础费率 **0.1%**，买入 **1,000 USDT**，这项交易费就是 **1 USDT**。符合 BNB 抵扣条件时另有折扣。后面的费用图列了活动来源，别把限时零费当成永久收费。
+费用也在这里先算一个历史例子：本文记录的 bStocks 指定 **Maker 零费期已于北京时间 2026 年 12 月 1 日 07:59 结束**，不能继续按零费安排订单。2026 年 11 月 13 日整理的普通 Taker 基础费率为 **0.1%**，按这一历史费率计算，买入 **1,000 USDT**，这项交易费就是 **1 USDT**；当前报价需另查。符合 BNB 抵扣条件时另有折扣。后面的费用图列了活动来源，别把限时零费当成永久收费。
 
 ### Bitget：rQQQ 不是 QQQ，也别被杠杆标签带走
 
@@ -413,7 +415,7 @@ BBAE 普通美股 ETF 交易佣金为零，但还有平台费。**数量不少�
 
 提交后记录交易编号。链上显示成功，只说明链上交易的状态；还要看 BIT 是否完成入账，不能停在转出平台的“已发送”。转账步骤不熟悉时，先读完整教程：
 
-[链上转账与到账核对](/articles/crypto/oWHIVCLt){card}
+[链上转账与到账核对](/articles/how-to-transfer-crypto){card}
 
 ### 到账之后，还要走到证券端的美元购买力
 
@@ -429,7 +431,7 @@ BBAE 普通美股 ETF 交易佣金为零，但还有平台费。**数量不少�
 
 **如果看到“现货”和“QQQB/USDT”，就不是本节最后要找的证券 QQQ。** 不把这张图当成交教程，也不把 BIT 证券费率套到 QQQB 现货上。
 
-[BIT 开户与入金图解](/articles/broker/YgNQGO57){card}
+[BIT 开户与入金图解](/articles/bit-stock-account-opening-and-funding){card}
 
 ### BIT 的费用与优缺点
 
@@ -452,11 +454,11 @@ BBAE 普通美股 ETF 交易佣金为零，但还有平台费。**数量不少�
 | 持有期间 | 基金管理及运营费用、相关产品持续费用 | 看基金或产品文件，分清年费率与单笔费率 |
 | 卖出与取回时 | 卖出相关收费、赎回费、兑换和提现费用 | 连同确认、结算、可提取时间一起看 |
 
-QQQ 当前披露的总费用率为 **0.18%/年**，QQQM 为 **0.15%/年**。假设持有资产规模全年恒定 10,000 美元，简单估算分别是 18 和 15 美元；费用体现在基金资产中，不是券商每次买入另收 0.18% 或 0.15%。[Invesco ETF 产品信息](https://www.invesco.com/us/en/financial-products/etfs.html)。
+按本文 2026 年 11 月 13 日整理的披露，QQQ 总费用率为 **0.18%/年**，QQQM 为 **0.15%/年**。假设持有资产规模全年恒定 10,000 美元，简单估算分别是 18 和 15 美元；费用体现在基金资产中，不是券商每次买入另收 0.18% 或 0.15%。[Invesco ETF 产品信息](https://www.invesco.com/us/en/financial-products/etfs.html)。
 
 年费率只是一个维度，交易价差、流动性、可用订单和自己的投入方式也要看。想进一步比较 QQQ、QQQM 等 ETF，可以接着读：
 
-[常见 ETF 产品对比](/articles/index/ekPFyBVH){card}
+[常见 ETF 产品对比](/articles/spy-voo-qqq-vti-etf-comparison){card}
 
 ### 港美券商与 BIT：最低收费、整股和碎股分别看
 
@@ -485,7 +487,7 @@ QQQ 当前披露的总费用率为 **0.18%/年**，QQQM 为 **0.15%/年**。假�
 
 | 产品 | 2026 年 11 月 13 日整理的费率口径 | 一笔 1,000 USDT 的计算例子 |
 | --- | --- | --- |
-| 币安 bStocks QQQB/USDT | 全 bStocks Maker 零费活动至北京时间 2026 年 12 月 1 日 07:59；普通 Taker 基础费率 0.1%，个人等级及抵扣另看 | 符合活动的 Maker 为 0；按 0.1% 的 Taker 为 1 USDT |
+| 币安 bStocks QQQB/USDT | 全 bStocks Maker 零费活动已于北京时间 2026 年 12 月 1 日 07:59 结束；当时普通 Taker 基础费率 0.1%，个人等级及抵扣另看 | 符合活动的 Maker 为 0；按 0.1% 的 Taker 为 1 USDT |
 | Bitget rToken rQQQ/USDT | 活动表中 VIP 0–3 Maker/Taker 0.05%；满足 BGB 抵扣条件时 0.04%，活动结束时间另行公告 | 0.05% 为 0.5 USDT；符合 0.04% 时为 0.4 USDT |
 
 来源：[币安 bStocks Maker 活动公告](https://www.binance.com/en/support/announcement/detail/5a326408b6404d69b474f3fab7acfa66)、[币安手续费等级](https://www.binance.com/en/vip-institutional-services)、[Bitget rToken 费率公告](https://www.bitget.com/support/articles/12560603891318)、[Bitget 活动延期说明](https://www.bitget.com/support/articles/12560603893944)。Bitget 的 StockRoute 按对应 Taker 费率处理；BGB 抵扣还需开启并满足账户条件。
@@ -525,5 +527,5 @@ QQQ 也好，国内纳指 ETF 也好，选择产品只是第一步。更重要�
 
 我是 Wise，前程序员，现在专注于美股、宏观、科技、AI 和数字资产市场的研究。我会继续用最直接的大白话，和大家分享市场行情、投资逻辑和实际操作。觉得这篇对你有帮助，也欢迎关注、收藏。
 
-[第一笔美股订单怎么核对](/articles/domestic/8iSauzix){card}
-[买入后的持有检查](/articles/index/eq4k5aIU){card}
+[第一笔美股订单怎么核对](/articles/how-to-place-your-first-us-stock-order){card}
+[买入后的持有检查](/articles/nasdaq-sp500-portfolio-management-questions){card}

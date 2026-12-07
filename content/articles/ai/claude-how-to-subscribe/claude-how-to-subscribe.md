@@ -1,5 +1,6 @@
 ---
 id: claude-how-to-subscribe
+slug: how-to-subscribe-to-claude
 authoringVersion: 1
 guideAudience: 想用 Claude 写作、阅读资料或编程，准备开通个人套餐的读者 | 已有支付卡，需要把套餐选择、计费周期与网页付款串起来的人
 guideOutcomes: 按使用需求理解 Free、Pro、Max 和 Ultra，分清月付与年付 | 从 Settings 和 Billing 找到升级入口，逐项填写卡片及账单信息后完成订阅
@@ -52,7 +53,7 @@ Pro 年付页面显示的“约 17 美元／月”，是 **200 美元一年摊�
 
 材料、充值和各张卡的教程，集中放在选卡篇，避免你在多个产品之间来回找：
 
-[AI 订阅选卡：近期实付记录、申请条件与充值准备](/articles/ai/4yMMHKEa){card}
+[AI 订阅选卡：近期实付记录、申请条件与充值准备](/articles/cards-for-chatgpt-subscription){card}
 
 **卡片能支付与 Claude 对你提供服务，仍需分别满足。** Anthropic 当前政策未将中国大陆列为支持地区；Pro 开通帮助要求用户身处支持地点，注册还需要支持地点的电话号码。大陆身份证持有人若在支持地区生活，应按真实情况核对；人在不支持地点时，持有境外卡也不会改变服务资格。[支持地区政策](https://www.anthropic.com/legal/supported-regions)、[Pro 注册条件](https://support.claude.com/en/articles/8325609-how-do-i-sign-up-for-the-pro-plan)
 
@@ -141,6 +142,6 @@ Google Play 是 Android 应用商店的订阅渠道；Google Pay 是支付工具
 
 这套操作里，最重要的就是把三件事接上：选好适合自己的套餐，准备能用的卡和真实账单资料，再从账户内 Billing 完成付款。需要对照另一个产品时，继续看：
 
-[ChatGPT 官网升级与付款教程](/articles/ai/AvKolCFm){card}
-[GamsGo 第三方订阅与交付检查](/articles/ai/AYoe5wH7){card}
+[ChatGPT 官网升级与付款教程](/articles/how-to-subscribe-to-chatgpt-plus){card}
+[GamsGo 第三方订阅与交付检查](/articles/gamsgo-subscription-guide){card}
 [AI 工具订阅指南](/articles/series/chatgpt-subscribe){card}

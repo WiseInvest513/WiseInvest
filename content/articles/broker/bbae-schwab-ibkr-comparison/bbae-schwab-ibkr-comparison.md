@@ -1,5 +1,7 @@
 ---
 id: bbae-schwab-ibkr-comparison
+seoTitle: BBAE、嘉信和盈透 IBKR 怎么选？手续费与入出金对比
+slug: bbae-schwab-interactive-brokers-comparison
 title: BBAE、嘉信理财和 IBKR 怎么选？背景、费用与入出金对比
 categoryId: broker
 subcategoryId: us-broker
@@ -182,11 +184,11 @@ IBKR 的免费次数按月合并计算，不是每种出金方式各送两次。
 
 这篇负责把三家的差别讲清楚。准备实际操作时，再看对应教程里的申请资料、账户页面和入金步骤：
 
-[BBAE 开户与入金教程](/articles/broker/I0AIBXus){card}
-[嘉信理财开户教程](/articles/broker/MWyWMwwN){card}
-[盈透 IBKR 开户与入金教程](/articles/broker/2Uh6hvvZ){card}
+[BBAE 开户与入金教程](/articles/bbae-account-opening-and-funding){card}
+[嘉信理财开户教程](/articles/charles-schwab-account-opening){card}
+[盈透 IBKR 开户与入金教程](/articles/interactive-brokers-account-opening){card}
 
 如果还在港美券商与这三家之间犹豫，可以把上一篇一起看；银行和资金路径尚未准备好的读者，则从美股账户系列继续往下查。
 
-[复星、致富、盈立与腾达对比](/articles/broker/sc92EhAt){card}
+[复星、致富、盈立与腾达对比](/articles/hong-kong-singapore-broker-fees-comparison){card}
 [美股账户准备与入金](/articles/series/us-stock-funding){card}

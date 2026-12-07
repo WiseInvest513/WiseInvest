@@ -1,5 +1,7 @@
 ---
 id: hk-sg-broker-comparison
+seoTitle: 复星、致富、盈立新加坡、腾达怎么选？费用与入出金对比
+slug: hong-kong-singapore-broker-fees-comparison
 title: 复星、致富、盈立、腾达怎么选？背景、费用与入出金完整对比
 categoryId: broker
 subcategoryId: hk-broker
@@ -217,16 +219,16 @@ GigaMoney 官网披露的香港持牌主体为腾达证券有限公司，中央�
 
 下面四篇分别处理开户材料、App 与具体操作。盈立入口对应新加坡版本，避免误入香港版流程。
 
-[复星证券开户：材料、权限选择与申请步骤](/articles/broker/sQSbLRe8){card}
-[致富证券开户与渠道权益](/articles/broker/GaobLP0X){card}
-[盈立新加坡开户：App、材料与申请流程](/articles/broker/oWZtTL7V){card}
-[腾达证券开户与入金教程](/articles/broker/4k1kTctf){card}
+[复星证券开户：材料、权限选择与申请步骤](/articles/fosun-securities-account-opening){card}
+[致富证券开户与渠道权益](/articles/chief-securities-account-opening){card}
+[盈立新加坡开户：App、材料与申请流程](/articles/usmart-singapore-account-opening){card}
+[腾达证券开户与入金教程](/articles/gigamoney-account-opening-and-funding){card}
 
 已有复星账户、需要核对汇款步骤，可以继续看现有入金实操；其他银行和券商准备内容集中在学习路线里。
 
-[复星入金：众安与 iFAST 路径](/articles/broker/myu8sVmc){card}
+[复星入金：众安与 iFAST 路径](/articles/fund-fosun-securities-with-za-bank-and-ifast){card}
 [香港银行与券商准备路线](/articles/series/hk-stock-funding#stage-brokers){card}
 
 BBAE、嘉信理财与盈透 IBKR 的对比也已整理好，继续比较签约主体、实际费用和资金往返，并单独说明碎股、换汇与闲置现金。
 
-[BBAE、嘉信理财与 IBKR 对比](/articles/broker/MSUuI0Ln){card}
+[BBAE、嘉信理财与 IBKR 对比](/articles/bbae-schwab-interactive-brokers-comparison){card}

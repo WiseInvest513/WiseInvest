@@ -1,5 +1,6 @@
 ---
 id: crypto-first-steps
+slug: bitcoin-ethereum-and-usdt-explained
 title: BTC、ETH、USDT 分别是什么？第一次接触加密货币先看这篇
 categoryId: crypto
 articleType: concept
@@ -19,8 +20,8 @@ readTime: 11
 
 我觉得，入门教程应该从这里开始。我们之前已经写了币安、OKX 等平台流程，但跟着截图开好账户，和理解自己接下来要做什么，中间还差了一段。平台注册可先打开：
 
-[币安注册与使用](/articles/crypto/GaM38JYk){card}
-[OKX 怎么买币](/articles/crypto/mAPQm7WZ){card}
+[币安注册与使用](/articles/how-to-buy-crypto-on-binance){card}
+[OKX 怎么买币](/articles/how-to-buy-crypto-on-okx){card}
 
 这一篇先把这段补上。暂时不用准备钱，也不用下载所有 App，先记住三个不同的东西：
 
@@ -52,9 +53,9 @@ readTime: 11
 
 在交易所买 ETH 和买 BTC，基本核对顺序相似，但要选择账户实际支持的 ETH 交易对，重新确认报价单位、最低下单额和费用。可以买不到 1 枚 ETH。先选符合本人地区和账户资格的入口：法币渠道可能包括银行转账、卡支付或 P2P；已有平台内可用资产时，也可能直接进入现货交易。不是所有人都需要先走 C2C，交易所现货与钱包里的链上兑换也应分别学习。
 
-[第一次买币去哪？大陆资格、手续费对比与交易所入口怎么选](/articles/crypto/gHntO7zV){card}
-[C2C 怎么买 USDT？币安付款、收币、到账与冻卡注意](/articles/crypto/mk7xplfU){card}
-[OKX 怎么买币？注册认证、C2C 订单与现货成交](/articles/crypto/mAPQm7WZ){card}
+[第一次买币去哪？大陆资格、手续费对比与交易所入口怎么选](/articles/how-to-choose-a-crypto-exchange){card}
+[C2C 怎么买 USDT？币安付款、收币、到账与冻卡注意](/articles/how-to-buy-usdt-with-p2p){card}
+[OKX 怎么买币？注册认证、C2C 订单与现货成交](/articles/how-to-buy-crypto-on-okx){card}
 
 ## 三、USDT 为什么常见，稳定又指什么
 
@@ -68,8 +69,8 @@ USDT 常被用作交易中间资产，但**买币不只有先买 USDT 这一条�
 
 对普通使用者来说，还要多想一步：即使某一时刻 1 USDT 的市场价格接近 1 美元，你以其他货币买入和卖出的价格仍可能不同。报价差、交易费用、汇率，以及稳定币偏离目标价格的情况，都会影响最终拿回多少。想走一遍真实付款→收币，或先选入口，见：
 
-[第一次给交易所入金（C2C）](/articles/crypto/mk7xplfU?series=crypto-basics){card}
-[第一次买币去哪里](/articles/crypto/gHntO7zV?series=crypto-basics){card}
+[第一次给交易所入金（C2C）](/articles/how-to-buy-usdt-with-p2p?series=crypto-basics){card}
+[第一次买币去哪里](/articles/how-to-choose-a-crypto-exchange?series=crypto-basics){card}
 
 至于 USDT 和 USDC，它们是不同发行方的产品。页面都写着“美元稳定币”，也需要分别检查，不能只认一个美元符号。
 
@@ -91,8 +92,8 @@ USDT 常被用作交易中间资产，但**买币不只有先买 USDT 这一条�
 
 图里的账户和钥匙表示两种保管关系，不是某个平台的真实界面。没有展示的协议细节、以及现货和合约按钮的差别，见：
 
-[转账：网络、地址与到账](/articles/crypto/oWHIVCLt?series=crypto-basics){card}
-[买币和开合约有什么区别](/articles/crypto/gQbW1WDG?series=crypto-basics){card}
+[转账：网络、地址与到账](/articles/how-to-transfer-crypto?series=crypto-basics){card}
+[买币和开合约有什么区别](/articles/crypto-spot-vs-futures-trading?series=crypto-basics){card}
 
 ## 五、同样显示余额，谁替你保管
 
@@ -135,25 +136,25 @@ USDT 常被用作交易中间资产，但**买币不只有先买 USDT 这一条�
 
 先把现货买到并持有弄清楚。「玩」不是一套保证盈利的策略。如果页面上出现合约或保证金，先读现货与合约的区别，不要一开始就开合约。
 
-[买币和开合约有什么区别？现货、杠杆与强平入门](/articles/crypto/gQbW1WDG){card}
+[买币和开合约有什么区别？现货、杠杆与强平入门](/articles/crypto-spot-vs-futures-trading){card}
 
 ## 八、接下来按自己的问题继续读
 
 走到这里，你应该能把“买币”这个笼统动作拆开了。按主线继续，先补上价格与稳定币两课：低单价不等于便宜，跟踪美元也不等于银行美元存款。
 
-[下一课：价格、市值与流动性](/articles/crypto/IKsi0yub?series=crypto-basics){card}
-[稳定币与美元的区别](/articles/crypto/Iak9WJzd?series=crypto-basics){card}
+[下一课：价格、市值与流动性](/articles/crypto-market-cap-and-liquidity?series=crypto-basics){card}
+[稳定币与美元的区别](/articles/usdt-usdc-and-stablecoins-explained?series=crypto-basics){card}
 
 如果已经有明确的操作问题，也可以按下面的入口查阅，不用为了学习而一次开通所有产品。
 
 还没有账户，先看购买入口，弄清哪些渠道与本人条件相符：
 
-[第一次买币去哪里](/articles/crypto/gHntO7zV?series=crypto-basics){card}
+[第一次买币去哪里](/articles/how-to-choose-a-crypto-exchange?series=crypto-basics){card}
 
 已经有账户，却不清楚资金怎么进去，接着看 C2C 的角色和订单过程：
 
-[币安 C2C 入金流程](/articles/crypto/mk7xplfU?series=crypto-basics){card}
+[币安 C2C 入金流程](/articles/how-to-buy-usdt-with-p2p?series=crypto-basics){card}
 
 如果你已经有币，正在犹豫要不要转到另一个地方，可以直接读转账这一篇。先确认路径，再碰发送按钮。
 
-[网络、地址与到账检查](/articles/crypto/oWHIVCLt?series=crypto-basics){card}
+[网络、地址与到账检查](/articles/how-to-transfer-crypto?series=crypto-basics){card}

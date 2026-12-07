@@ -1,3 +1,5 @@
+import { canonicalArticleHref } from "./article-routes";
+
 export type ArticleVipInvitation = {
   platform: string;
   kind: "exchange" | "broker";
@@ -7,6 +9,7 @@ export type ArticleVipInvitation = {
 // This is a reading-page invitation, not a membership eligibility check.
 const tutorialInvitations: Record<string, Record<string, ArticleVipInvitation>> = {
   crypto: {
+    "gate-exchange-guide": { platform: "Gate", kind: "exchange" },
     "kraken-guide": { platform: "Kraken 海妖", kind: "exchange" },
     "biance-guide": { platform: "Binance 币安", kind: "exchange" },
     "okx-guide": { platform: "OKX 欧易", kind: "exchange" },
@@ -68,18 +71,19 @@ export type ArticleVipReference = { href: string; invitation: ArticleVipInvitati
 
 // Audited canonical tutorials, also used to recognize explicit article references.
 export const vipTutorialPaths = [
-  { id: "kraken-guide", categoryId: "crypto", path: "/articles/crypto/QWWO6E4L" },
-  { id: "bit-account-guide", categoryId: "broker", path: "/articles/broker/YgNQGO57" },
-  { id: "biance-guide", categoryId: "crypto", path: "/articles/crypto/GaM38JYk" },
-  { id: "okx-guide", categoryId: "crypto", path: "/articles/crypto/mAPQm7WZ" },
-  { id: "bitget-exchange", categoryId: "crypto", path: "/articles/crypto/k3RVVcw4" },
-  { id: "bybit-guide", categoryId: "crypto", path: "/articles/crypto/e6utod7B" },
-  { id: "Gate-vcard", categoryId: "vcard", path: "/articles/vcard/GUhygjYV" },
-  { id: "BBAE", categoryId: "broker", path: "/articles/broker/I0AIBXus" },
-  { id: "zhifu", categoryId: "broker", path: "/articles/broker/GaobLP0X" },
-  { id: "futu-broker", categoryId: "broker", path: "/articles/broker/sQSbLRe8" },
-  { id: "tengda-broker", categoryId: "broker", path: "/articles/broker/4k1kTctf" },
-  { id: "galaxy-etf-guide", categoryId: "domestic", path: "/articles/domestic/o0RA5e1p" },
+  { id: "gate-exchange-guide", categoryId: "crypto", path: "/articles/gate-registration-deposit-and-spot-trading" },
+  { id: "kraken-guide", categoryId: "crypto", path: "/articles/kraken-registration-deposit-withdrawal-guide" },
+  { id: "bit-account-guide", categoryId: "broker", path: "/articles/bit-stock-account-opening-and-funding" },
+  { id: "biance-guide", categoryId: "crypto", path: "/articles/how-to-buy-crypto-on-binance" },
+  { id: "okx-guide", categoryId: "crypto", path: "/articles/how-to-buy-crypto-on-okx" },
+  { id: "bitget-exchange", categoryId: "crypto", path: "/articles/bitget-registration-and-funding" },
+  { id: "bybit-guide", categoryId: "crypto", path: "/articles/bybit-registration-and-eligibility" },
+  { id: "Gate-vcard", categoryId: "vcard", path: "/articles/gate-card-application-and-payments" },
+  { id: "BBAE", categoryId: "broker", path: "/articles/bbae-account-opening-and-funding" },
+  { id: "zhifu", categoryId: "broker", path: "/articles/chief-securities-account-opening" },
+  { id: "futu-broker", categoryId: "broker", path: "/articles/fosun-securities-account-opening" },
+  { id: "tengda-broker", categoryId: "broker", path: "/articles/gigamoney-account-opening-and-funding" },
+  { id: "galaxy-etf-guide", categoryId: "domestic", path: "/articles/china-galaxy-etf-minimum-commission" },
 ];
 
 // Only explicit, resolvable tutorial cards. Never infer eligibility from a
@@ -100,9 +104,10 @@ export function getArticleVipReferences(
     if (!match) continue;
     try {
       const url = new URL(match[1], "https://www.wise-invest.org");
-      const tutorial = available.find(item => item.path === url.pathname);
+      const canonical = new URL(canonicalArticleHref(`${url.pathname}${url.search}${url.hash}`), "https://www.wise-invest.org");
+      const tutorial = available.find(item => item.path === canonical.pathname);
       if (url.origin === "https://www.wise-invest.org" && !url.username && !url.password && tutorial && !seen.has(tutorial.id)) {
-        references.push({ href: `${url.pathname}${url.search}${url.hash}`, invitation: tutorialInvitations[tutorial.categoryId][tutorial.id] });
+        references.push({ href: `${canonical.pathname}${canonical.search}${canonical.hash}`, invitation: tutorialInvitations[tutorial.categoryId][tutorial.id] });
         seen.add(tutorial.id);
       }
     } catch { /* Unresolvable links stay ordinary article references. */ }

@@ -1,5 +1,6 @@
 ---
 id: etf-understand-returns
+slug: etf-index-and-portfolio-returns
 title: 为什么 ETF 收益和指数不一样？怎么核对账户回报
 categoryId: index
 date: 2026-11-06
@@ -116,7 +117,7 @@ WiseETF的持仓估值，是把已披露持仓权重与相关行情、汇率变�
 
 收益率还没有讲完持有体验。下面接着看历史回撤，同时关注下跌深度和恢复时间。
 
-[纳指与标普过去跌过多少](/articles/index/Cor9u5oW){card}
+[纳指与标普过去跌过多少](/articles/nasdaq-sp500-historical-drawdowns){card}
 
 ## 八、资料与阅读口径
 

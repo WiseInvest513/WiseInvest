@@ -1,5 +1,7 @@
 ---
 id: crypto-wallet-permissions
+seoTitle: 钱包授权和签名有什么区别？Approve、撤销授权与防骗
+slug: crypto-wallet-approvals-and-signatures
 title: 连接钱包以后发生了什么？授权、签名与常见骗局
 categoryId: crypto
 articleType: concept
@@ -110,7 +112,7 @@ readTime: 9
 
 到这里，试着把每个操作翻译成自己的话：我花了什么，得到了什么，把资产放在哪里，又给了谁什么权限。下一课用新的买卖、转账和授权题目检查理解，答错的部分可以直接回到对应课程。
 
-[下一课：综合练习与复盘](/articles/crypto/iIVX1Cpu?series=crypto-basics){card}
+[下一课：综合练习与复盘](/articles/crypto-trading-practice-exercises?series=crypto-basics){card}
 
 [返回加密货币从 0 到 1](/articles/series/crypto-basics){card}
-[现货与合约的区别，按需继续了解](/articles/crypto/gQbW1WDG?series=crypto-basics){card}
+[现货与合约的区别，按需继续了解](/articles/crypto-spot-vs-futures-trading?series=crypto-basics){card}

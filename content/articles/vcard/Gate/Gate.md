@@ -1,5 +1,6 @@
 ---
 id: Gate-vcard
+slug: gate-card-application-and-payments
 guideAudience: 想办 Gate Card，并核对费用、绑支付宝／微信与 Apple Pay 的人 | 已有 Gate 账户，想确认开卡后账单与积分怎么看的人
 guideOutcomes: 分清交易所注册认证、链上入金和 Gate Card 开卡三步 | 会按开卡页、充值确认页与消费账单核对费用磨损，并小额验证绑支付
 guidePrepare: 先确认本人居住地区的卡片资格，准备真实资料和可验证的手机、邮箱；链上充值前核对网络与地址；开卡与消费前打开费率／账单页，不要照搬旧截图数字。
@@ -17,13 +18,13 @@ summary: 想申请 Gate卡或 Gate U卡，先分清交易所账户和卡片资�
 
 本文按「账户准备 → 开卡申请 → **费用磨损怎么核 → 绑支付与 Apple Pay → 账单核对**」走完一遍。若还在比较「大陆现在还能办哪张」，或想对照其他卡材料门槛，先看下面几篇：
 
-[虚拟 U 卡怎么选／大陆还能办哪张](/articles/vcard/ACGrkqnQ?series=crypto-tools){card}
-[SafePal 怎么开卡](/articles/vcard/E4lD5AIn){card}
-[BenPay Delta Card 怎么开](/articles/vcard/oCyhotvX){card}
+[虚拟 U 卡怎么选／大陆还能办哪张](/articles/crypto-payment-card-comparison?series=crypto-tools){card}
+[SafePal 怎么开卡](/articles/safepal-fiat24-card-guide){card}
+[BenPay Delta Card 怎么开](/articles/benpay-delta-card-guide){card}
 
 链上充值前，建议先看清网络、地址与到账检查，避免选错网络：
 
-[网络、地址与到账检查](/articles/crypto/oWHIVCLt?series=crypto-basics){card}
+[网络、地址与到账检查](/articles/how-to-transfer-crypto?series=crypto-basics){card}
 
 ## 二、Gate 和 Gate Card 有什么区别？
 
@@ -43,7 +44,7 @@ Gate 一直在持续公布 Proof of Reserves，也就是储备金证明。根据
 第二，注册完成以后，怎么申请 Gate Card，并**核对费用、绑支付与账单**。
 OK，交易所的基本情况我们介绍完了，接下来就不再讲理论了，我们直接进入实际操作，先从 Gate 的注册开户开始。若你更熟悉 Bitget 体系，也可以对照材料与审核差异：
 
-[Bitget Wallet Card 申请流程](/articles/vcard/WK8p1cCV){card}
+[Bitget Wallet Card 申请流程](/articles/bitget-wallet-card-eligibility-and-application){card}
 
 ## 三、开户
 
@@ -83,7 +84,9 @@ OK，交易所的基本情况我们介绍完了，接下来就不再讲理论了
 ![Gate 开户流程截图 7](/content/articles/vcard/Gate/7.webp)
 
 现在对于 Gate 来说，也可以正常交易美股，大家按照流程开通美股账户即可。
-关于 Gate 美股的详细介绍及注意事项，我们在本期教程中就不深入讲解了。等到下期，我们会再出一期详细的教程，为大家介绍 Gate 交易所更多交易的细节。
+Gate 美股的产品权利和交易规则不在本篇范围内。若你要完成交易所充值和首次现货买币，可以继续看独立教程：
+
+[Gate 注册、链上入金与现货教程](/articles/gate-registration-deposit-and-spot-trading){card}
 
 <!-- wise-vip-invitation -->
 
@@ -151,7 +154,7 @@ OK，我们在聊完了这个交易所注册之后，我们就来聊一聊 gate 
 
 若主场景强依赖 Apple Pay，而本人 Gate Card 加不进去，应回到对比枢纽对照 MPCard 等更强调 Apple Pay 的卡种，而不是伪造资料换卡：
 
-[大陆现在还能办哪张 U 卡](/articles/vcard/ACGrkqnQ?series=crypto-tools){card}
+[大陆现在还能办哪张 U 卡](/articles/crypto-payment-card-comparison?series=crypto-tools){card}
 
 ## 八、消费后账单怎么核对？
 
@@ -197,4 +200,4 @@ OK，我们在聊完了这个交易所注册之后，我们就来聊一聊 gate 
 
 Gate 账户、Gate Card、消费积分和交易所返佣是不同安排。按本人资格如实申请后，先小额测试：**充值净到账 → 绑支付／Apple Pay 是否可用 → 账单与商户实付是否一致**，再决定是否作为常用支付工具。开卡时按页面提示填写邀请码 **WISEGGGG**（以申请页为准）。还在选卡阶段，回对比枢纽：
 
-[大陆现在还能办哪张 U 卡](/articles/vcard/ACGrkqnQ?series=crypto-tools){card}
+[大陆现在还能办哪张 U 卡](/articles/crypto-payment-card-comparison?series=crypto-tools){card}

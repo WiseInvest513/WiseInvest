@@ -1,5 +1,6 @@
 ---
 id: MP-vcard
+slug: mpcard-application-and-mobile-payments
 guideAudience: 想用稳定币支付订阅或日常消费，需要比较 MPCard 卡种的人 | 需要 Apple Pay 或实体刷卡，想避免选错卡片的用户
 guideOutcomes: 区分现行云影虚拟卡与无界实体卡，了解瞬行退役后的余额和支付绑定变化 | 看懂实名开卡，以及稳定币进入 MP Pay 再划到卡片的过程
 guidePrepare: 先列清实际需要的支付方式，再准备本人证件完成认证；核对选定卡种的开卡费、支持地区和充值路径，不只看能否绑定。
@@ -21,10 +22,10 @@ summary: mpcard 怎么开：注册、KYC、把 USDT/USDC 充进 MP Pay，以及�
 
 AI 订阅／低门槛认证、交易所一体开卡，以及充值选网络，可对照：
 
-[BenPay Delta Card](/articles/vcard/oCyhotvX){card}
-[Gate Card](/articles/vcard/GUhygjYV){card}
-[Bitget Wallet Card](/articles/vcard/WK8p1cCV){card}
-[转账与到账检查](/articles/crypto/oWHIVCLt?series=crypto-basics){card}
+[BenPay Delta Card](/articles/benpay-delta-card-guide){card}
+[Gate Card](/articles/gate-card-application-and-payments){card}
+[Bitget Wallet Card](/articles/bitget-wallet-card-eligibility-and-application){card}
+[转账与到账检查](/articles/how-to-transfer-crypto?series=crypto-basics){card}
 
 ---
 

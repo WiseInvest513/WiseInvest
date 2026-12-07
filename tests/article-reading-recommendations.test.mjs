@@ -1,26 +1,6 @@
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import test from 'node:test';
-import ts from 'typescript';
-
-const root = fileURLToPath(new URL('../', import.meta.url));
-const modules = new Map();
-function load(relativePath) {
-  const filename = path.join(root, relativePath);
-  if (modules.has(filename)) return modules.get(filename).exports;
-  const module = { exports: {} }; modules.set(filename, module);
-  const compiled = ts.transpileModule(fs.readFileSync(filename, 'utf8'), {
-    compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, esModuleInterop: true },
-  }).outputText;
-  new Function('require', 'module', 'exports', compiled)(name => {
-    if (name === 'fs') return fs;
-    if (name === 'path') return path;
-    return load(path.relative(root, path.resolve(path.dirname(filename), `${name}.ts`)));
-  }, module, module.exports);
-  return module.exports;
-}
+import { loadTsModule as load } from './helpers/load-ts-module.mjs';
 const { getAllArticles, toArticleListItem } = load('lib/articles.ts');
 const { getArticleReadingRecommendations: recommend, getArticleReadingNextStep: nextStep } = load('lib/article-reading-recommendations.ts');
 const articles = getAllArticles().map(toArticleListItem);

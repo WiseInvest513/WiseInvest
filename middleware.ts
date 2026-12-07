@@ -2,6 +2,8 @@ import { NextResponse, type NextRequest } from "next/server";
 import { applyFirstTouchAcquisitionCookie } from "@/lib/auth/acquisition-source";
 import { WISE_DEV_PREVIEW_COOKIE, isDevPreviewCookieValue } from "@/lib/identity/dev-preview";
 import { requiresLoginForContent } from "@/lib/content-access";
+import { getArticleIdByPath, getArticleRoute } from "@/lib/article-routes";
+import { getArticleTag } from "@/lib/article-learning-catalog";
 
 const authCookieNames = ["authjs.session-token", "__Secure-authjs.session-token"];
 
@@ -26,6 +28,25 @@ function getAuthResponse(request: NextRequest) {
 }
 
 export function middleware(request: NextRequest) {
+  // New aliases can be added while the dev server is running. Resolve them
+  // before a loading boundary can turn a page-level redirect into a 200 stream.
+  const articleId = getArticleIdByPath(request.nextUrl.pathname);
+  if (articleId) {
+    const canonicalPath = getArticleRoute({ id: articleId });
+    if (request.nextUrl.pathname !== canonicalPath) {
+      const destination = new URL(request.url);
+      destination.pathname = canonicalPath;
+      return NextResponse.redirect(destination, 308);
+    }
+  }
+  // Reject nonexistent legacy article paths before the root loading boundary
+  // starts streaming a 200 response. Tag collections are not legacy article URLs.
+  const articlePath = request.nextUrl.pathname.match(/^\/articles\/([^/]+)\/([^/]+)\/?$/);
+  const invalidTag = articlePath?.[1] === "tags" && !getArticleTag(articlePath[2]);
+  const invalidArticle = articlePath && !["series", "tags"].includes(articlePath[1]) && !getArticleIdByPath(request.nextUrl.pathname);
+  if (invalidTag || invalidArticle) {
+    return NextResponse.rewrite(new URL("/404", request.url), { status: 404 });
+  }
   const response = getAuthResponse(request);
   applyFirstTouchAcquisitionCookie(request, response);
   return response;

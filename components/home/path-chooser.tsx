@@ -17,9 +17,9 @@ const paths = [
     id: "crypto",
     title: "我想了解加密",
     description: "先分清币、交易所与钱包",
-    detail: "五课讲清买什么、去哪买、怎样入金与转账，再进注册教程。",
+    detail: "从认识币与账户开始，学习买卖、转账和钱包保管。",
     href: getSeriesOverviewHref("crypto-basics"),
-    action: "开始加密五课",
+    action: "开始加密入门系列",
     icon: Coins,
   },
   {

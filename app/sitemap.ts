@@ -7,6 +7,7 @@ import { roadmaps } from "@/lib/roadmaps-data";
 import { getAllArticles, getArticleRoute } from "@/lib/articles";
 import { categories } from "@/lib/articles-data";
 import { requiresLoginForContent } from "@/lib/content-access";
+import { articleTags, articleHasTag, getArticleTagHref } from "@/lib/article-learning-catalog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.baseUrl;
@@ -58,6 +59,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }));
 
   const articleCategoryIds = new Set(getAllArticles().map((article) => article.categoryId));
+  const allArticles = getAllArticles();
+  const tagPages = articleTags
+    .filter(tag => allArticles.filter(article => articleHasTag(article.id, tag.id)).length >= 3)
+    .map(tag => ({ url: `${baseUrl}${getArticleTagHref(tag.id)}`, priority: 0.55, changeFrequency: "weekly" as const }));
   const articleCategoryPages = categories
     .filter((category) => articleCategoryIds.has(category.id))
     .map((category) => ({
@@ -81,6 +86,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...toolPages,
     ...roadmapPages,
     ...articleCategoryPages,
+    ...tagPages,
     ...seriesPages,
     ...articlePages,
   ];

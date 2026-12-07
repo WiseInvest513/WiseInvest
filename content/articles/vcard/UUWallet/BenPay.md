@@ -1,5 +1,6 @@
 ---
 id: UUWallet-vcard
+slug: uu-wallet-card-application
 guideAudience: 想把稳定币用于订阅和日常消费，准备了解 UU Wallet 的人 | 正在比较虚拟卡与实体卡，希望先弄清申请和使用差别的用户
 guideOutcomes: 按护照认证、卡种选择与卡片申请理解钱包到支付的步骤 | 结合绑定和消费示例检查开卡费用、返现条件与商户支持
 guidePrepare: 准备本人有效护照及可用联系方式，先确定是否真正需要实体卡；核对所选卡种的开卡成本、配送安排和充值要求后再申请。
@@ -17,8 +18,8 @@ summary: UU Wallet 钱包与支付卡怎么申请：护照认证、虚拟卡或�
 
 若你还在比较同类卡，可对照下面两篇：认证材料、实体卡／虚拟卡能力和费用结构都不一样。
 
-[BenPay Delta Card](/articles/vcard/oCyhotvX){card}
-[MPCard 怎么选](/articles/vcard/ou6gFWrn){card}
+[BenPay Delta Card](/articles/benpay-delta-card-guide){card}
+[MPCard 怎么选](/articles/mpcard-application-and-mobile-payments){card}
 
 ---
 
@@ -38,7 +39,7 @@ UU Wallet 是一个专注于 Web3 支付的平台，主要提供**加密货币�
 
 平台以 Web3 支付为定位；使用前更值得核对发卡主体和资金安排，不把“最安全”作为已经得到证明的结论。
 
-一句话总结就是：**"合规、安全、低成本的 Web3 支付领导者 —— UU Wallet，助你无缝连接加密世界与现实生活。"**
+这篇重点看钱包与支付卡如何衔接，以及申请、充值和消费时分别要核对什么。
 
 ---
 

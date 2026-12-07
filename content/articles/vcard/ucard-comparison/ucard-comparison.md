@@ -1,5 +1,7 @@
 ---
 id: ucard-comparison
+seoTitle: U 卡怎么选？七款卡的开卡费、消费手续费、返现与支付绑定
+slug: crypto-payment-card-comparison
 title: 虚拟 U 卡深度对比：Bitget、Bybit、Gate 等七款卡，开卡费、消费成本、返现与支付绑定
 categoryId: vcard
 date: 2026-11-08
@@ -222,34 +224,34 @@ T0 用户一笔消费 400 USD，表面按 1% 算是 4U，但单笔上限只有 2
 
 这篇负责比较，具体 App 页面、身份材料和申请顺序继续看下面的单卡教程。邀请码和渠道权益集中保留在原教程中，避免抄成第二套规则。
 
-[Bitget Wallet Card：钱包准备、认证与地址证明](/articles/vcard/WK8p1cCV){card}
-[Bybit Card：卡片资格、申请与返现](/articles/vcard/wYKRLDvK){card}
-[Gate Card：开卡、支付宝绑定与消费记录](/articles/vcard/GUhygjYV){card}
-[MPCard：云影、无界与支付绑定](/articles/vcard/ou6gFWrn){card}
-[SafePal：Fiat24 账户与卡片激活](/articles/vcard/E4lD5AIn){card}
-[BenPay Delta：充值、开卡与订阅](/articles/vcard/oCyhotvX){card}
-[UU Wallet：申请与渠道开卡费返还](/articles/vcard/aQ7pEkbH){card}
+[Bitget Wallet Card：钱包准备、认证与地址证明](/articles/bitget-wallet-card-eligibility-and-application){card}
+[Bybit Card：卡片资格、申请与返现](/articles/bybit-card-eligibility-and-application){card}
+[Gate Card：开卡、支付宝绑定与消费记录](/articles/gate-card-application-and-payments){card}
+[MPCard：云影、无界与支付绑定](/articles/mpcard-application-and-mobile-payments){card}
+[SafePal：Fiat24 账户与卡片激活](/articles/safepal-fiat24-card-guide){card}
+[BenPay Delta：充值、开卡与订阅](/articles/benpay-delta-card-guide){card}
+[UU Wallet：申请与渠道开卡费返还](/articles/uu-wallet-card-application){card}
 
 还没有稳定币或没有转账经验，先把买币、网络和到账确认补上；充值网络必须以本人当前收款页为准。
 
-[第一次买币：交易所怎么选](/articles/crypto/gHntO7zV?series=crypto-basics){card}
-[C2C 买 USDT 的订单与付款步骤](/articles/crypto/mk7xplfU?series=crypto-basics){card}
-[转币时的网络、地址和到账检查](/articles/crypto/oWHIVCLt?series=crypto-basics){card}
-[C2C 付款后的银行卡限制怎么区分](/articles/crypto/eGSleJwI?series=crypto-basics){card}
+[第一次买币：交易所怎么选](/articles/how-to-choose-a-crypto-exchange?series=crypto-basics){card}
+[C2C 买 USDT 的订单与付款步骤](/articles/how-to-buy-usdt-with-p2p?series=crypto-basics){card}
+[转币时的网络、地址和到账检查](/articles/how-to-transfer-crypto?series=crypto-basics){card}
+[C2C 付款后的银行卡限制怎么区分](/articles/p2p-crypto-bank-account-freeze?series=crypto-basics){card}
 
 如果卡已经开好，接下来就是订阅结账。整条「开卡→充值→官网绑卡」可以先看流程文，再按需进入选卡或结账细节：
 
-[怎么用U卡订阅 ChatGPT？开卡、充值到绑卡一步走完](/articles/vcard/sWUbzCno){card}
-[ChatGPT 订阅选卡：先对照产品和付款要求](/articles/ai/4yMMHKEa){card}
-[ChatGPT 官方结账：账单地址与付款步骤](/articles/ai/AvKolCFm){card}
+[怎么用U卡订阅 ChatGPT？开卡、充值到绑卡一步走完](/articles/subscribe-to-chatgpt-with-a-crypto-card){card}
+[ChatGPT 订阅选卡：先对照产品和付款要求](/articles/cards-for-chatgpt-subscription){card}
+[ChatGPT 官方结账：账单地址与付款步骤](/articles/how-to-subscribe-to-chatgpt-plus){card}
 
 想快速查看卡片入口，可打开[虚拟 U 卡资料库](/card)。如果实际需求是香港多币种收付款，而非稳定币卡消费，则另看对应账户教程：
 
-[StarryBlu 多币种账户与充值](/articles/vcard/uQfN0J0j){card}
+[StarryBlu 多币种账户与充值](/articles/starryblu-account-and-card-guide){card}
 
 下次比较一张新卡时，拿一笔自己的真实订单按同样顺序算：**固定成本、充值到账、最终扣款、实际奖励**。四项都能对应到账单，才知道它是否适合长期使用。
 
-## 常见问题
+## 九、常见问题
 
 ### 大陆用户现在还能办 U 卡吗？
 

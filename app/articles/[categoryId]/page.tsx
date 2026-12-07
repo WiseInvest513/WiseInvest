@@ -1,13 +1,33 @@
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
 import { categories, subcategories } from "@/lib/articles-data";
-import { getAllArticles, getArticleRoute, toArticleListItem } from "@/lib/articles";
+import { getAllArticles, getArticleBySlug, getArticleRoute, toArticleListItem } from "@/lib/articles";
 import { siteConfig } from "@/lib/config";
 import { ArticlesContent } from "../articles-content";
 
+import { buildArticleMetadata, renderArticlePage } from "../article-page";
+import { canonicalArticleHref, withArticleQuery } from "@/lib/article-routes";
+
+// This segment hosts both reserved category names and stable article slugs.
+export const dynamic = "force-dynamic";
 export const dynamicParams = false;
 
 const categorySeo: Record<string, { title: string; description: string; keywords: string[] }> = {
+  earnings: {
+    title: "财报读法｜Wise 投研",
+    description: "用真实财报练习读三张表、比较预期、跟踪季度经营变化。",
+    keywords: ["投研", "财报入门", "公司指引", "季度跟踪"],
+  },
+  companies: {
+    title: "公司研究｜Wise 投研",
+    description: "从产品和客户出发，用美股公司的收入、利润与现金流检验商业模式。",
+    keywords: ["投研", "公司研究", "商业模式", "美股财报"],
+  },
+  industry: {
+    title: "产业研究｜Wise 投研",
+    description: "从存储、算力和资本开支理解产业链，追踪需求、交付与企业收入之间的关系。",
+    keywords: ["投研", "产业链", "产业研究"],
+  },
   offers: {
     title: "限时福利：每月开户奖励、节日活动与产品优惠",
     description: "按发布时间查阅 Wise Invest 每月福利汇总、节日加码和产品限时活动，核对入金门槛、留存期限、领取方式，再进入对应操作教程。",
@@ -51,7 +71,7 @@ const categorySeo: Record<string, { title: string; description: string; keywords
 };
 
 export function generateStaticParams() {
-  return categories.map((category) => ({ categoryId: category.id }));
+  return [...categories.map((category) => ({ categoryId: category.id })), ...getAllArticles().map(article => ({ categoryId: article.slug! }))];
 }
 
 export async function generateMetadata(
@@ -59,7 +79,10 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const { categoryId } = await params;
   const category = categories.find((item) => item.id === categoryId);
-  if (!category) return {};
+  if (!category) {
+    const article = getArticleBySlug(categoryId);
+    return article ? buildArticleMetadata(article) : {};
+  }
 
   const seo = categorySeo[category.id] ?? {
     title: `${category.name}文章教程合集`,
@@ -93,12 +116,20 @@ export async function generateMetadata(
 export default async function CategoryPage(
   { params, searchParams }: {
     params: Promise<{ categoryId: string }>;
-    searchParams: Promise<{ subcategory?: string }>;
+    searchParams: Promise<Record<string, string | string[] | undefined>>;
   }
 ) {
   const { categoryId } = await params;
   const category = categories.find((item) => item.id === categoryId);
-  if (!category) notFound();
+  if (!category) {
+    const article = getArticleBySlug(categoryId);
+    const query = await searchParams;
+    if (article) return renderArticlePage(article, query);
+    const path = `/articles/${categoryId}`;
+    const canonical = canonicalArticleHref(path);
+    if (canonical !== path) permanentRedirect(withArticleQuery(canonical, query));
+    notFound();
+  }
 
   const { subcategory: subcategoryId } = await searchParams;
   const subcategory = subcategories.find((item) => item.id === subcategoryId && item.categoryId === category.id);

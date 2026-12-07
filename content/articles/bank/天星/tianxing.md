@@ -1,5 +1,6 @@
 ---
 id: tianxing-register
+slug: elebank-account-opening
 guideAudience: 准备访港申请大象银行，想对照原天星截图理解申请流程的读者 | 已提交银行申请，想区分补件、开户结果与转账条件的用户
 guideOutcomes: 确认天星、象象与大象银行的名称沿革，避免误下其他银行 App | 按证件、税务、出入境记录的顺序提交资料，并核对开户后收付款信息
 guidePrepare: 准备本人有效身份证、访港证件、可接收验证码的手机号和所需出入境记录；开户申请须在香港境内提交，资料按本人真实情况填写。
@@ -18,8 +19,8 @@ subcategoryId: virtual-bank
 
 同类访港数字银行与开好后的美股账户路线：
 
-[众安银行怎么开户](/articles/bank/2aiiqnjt){card}
-[汇立银行怎么开户转账](/articles/bank/wMpXaoI5){card}
+[众安银行怎么开户](/articles/za-bank-account-opening){card}
+[汇立银行怎么开户转账](/articles/welab-bank-account-opening){card}
 [美股从 0 到 1：账户、资金与投资流程](/articles/series/us-stock-zero-to-one){card}
 
 **本文的天星银行原英文名为 Airstar Bank，现在使用 EleBank 品牌，中文名为大象银行。**它在 2026 年 4 月先更名为象象银行，同年 8 月再调整为大象银行，英文 EleBank 沿用。名称变更可核对[银行公告](https://www.elebank.com/zh-cn/PR_20260423.html)及[官方 App 的版本记录](https://apps.apple.com/cn/app/id1488056130)。

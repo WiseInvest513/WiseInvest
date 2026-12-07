@@ -1,5 +1,6 @@
 ---
 id: etf-historical-drawdowns
+slug: nasdaq-sp500-historical-drawdowns
 title: 纳指和标普历史回撤有多大？跌多少、多久才能回来
 categoryId: index
 date: 2026-11-06
@@ -117,7 +118,7 @@ guideStatus: 历史表沿用原稿引用的美元总收益记录，未重新下�
 
 历史表的用途，是帮助你写清资金边界：哪些钱近期必须使用、深跌时可能损失多少、收入减少时是否需要卖出。下一步可以跟着下面的持有问答，把投入与退出的边界落实成自己的记录。
 
-[长期投入与退出计划](/articles/index/eq4k5aIU){card}
+[长期投入与退出计划](/articles/nasdaq-sp500-portfolio-management-questions){card}
 
 ## 八、资料与阅读口径
 

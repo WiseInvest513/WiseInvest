@@ -1,5 +1,7 @@
 ---
 id: VIP
+seoTitle: WiseInvest VIP 怎么加入？申请方式、会员权益与服务说明
+slug: wise-vip-membership-guide
 guideAudience: 想了解 Wise VIP 与 SVIP 服务范围的人 | 想比较邀请绑定和付费加入方式的读者
 guideOutcomes: 认识教程、研究工具、社群及网站之间的关系 | 找到会员加入入口，并核对适合自己的核验路径
 guidePrepare: 先确定需要的学习或研究服务；选择邀请绑定路径时，准备本人账户的邀请关系和达标记录。
@@ -12,7 +14,7 @@ summary: 介绍 Wise 的教程、研究与工具体系，梳理邀请绑定和�
 ---
 
 
-> 本文保留 2026 年 9 月上线时的体系介绍。申请前核对当前会员页面中的价格、权益、渠道条件与服务范围；规划中的功能不等于已经提供。
+> 本文保留 2026 年 9 月上线时的体系介绍。申请前核对当前会员页面中的价格、权益、渠道条件与服务范围；规划中的功能不等于已经提供。主站文章的普通注册阅读与 VIP 服务分开，不能将下文的历史会员介绍理解为全文均需 VIP。
 
 ![Wise VIP 体系总览](./0.webp)
 
@@ -69,7 +71,7 @@ ok，那我们就开始吧……
 
 ![旗下网站产品总览](./8.jpeg)
 
-[查看旗下网站作品文章与详情](https://www.wise-invest.org/articles/web/EYO11DG3){card}
+[查看旗下网站作品文章与详情](https://www.wise-invest.org/articles/wise-invest-websites-and-tools){card}
 
 ### 3、书籍/Skills作品
 聊完了教程和对应的网站之后，我们目前一直都在排期的还有一个**书籍教程**，什么意思呢？

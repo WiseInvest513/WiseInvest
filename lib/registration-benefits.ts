@@ -200,7 +200,7 @@ export type ChannelBenefitPolicy = {
   benefits: RegistrationBenefits;
 };
 export const monthlyExchangeChannels = ["Binance 币安", "Bitget", "OKX 欧易", "Gate"] as const;
-const decemberArticle = "/articles/offers/Y6pzcpBm";
+const decemberArticle = "/articles/account-opening-rewards-december-2026";
 export const channelBenefitPolicies: Record<string, ChannelBenefitPolicy[]> = {
   // Add only verified monthly extras here; the permanent rebate is combined automatically.
   "Binance 币安": [], Bitget: [], "OKX 欧易": [], Gate: [],

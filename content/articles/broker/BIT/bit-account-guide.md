@@ -1,5 +1,7 @@
 ---
 id: bit-account-guide
+seoTitle: BIT 美股开户入金教程：USDT 转入、证券划转与银行电汇
+slug: bit-stock-account-opening-and-funding
 guideAudience: 手中已有 USDT、USDC，想研究美股正股与 ETF 入口的人 | 准备开通 BIT 证券账户，或想从币安转入 USDT、核对银行电汇步骤的人
 guideOutcomes: 理清综合账户结构、独立证券开户与六个 KYC 环节 | 对照截图完成 BIT 收款地址与币安 USDT／BSC 发送信息的核对，理解到账后的证券账户划转 | 区分美元、港币电汇与稳定币入金，检查证券可用余额及福利任务门槛
 guidePrepare: 备好本人证件、地址证明及税务、资金来源资料；证券账户获批后再入金。走币安路径时，先确认有可转出的 USDT，并从本人 BIT 账户获取支持的网络与收款地址。
@@ -11,12 +13,12 @@ date: 2026-11-05
 readTime: 23
 tocDepth: 2
 imageLayout: guide
-summary: BIT 系列第一篇：介绍证券账户结构、开户与 KYC，图解银行电汇及币安 USDT／BSC 转入流程，说明钱包到账后的证券划转与入金福利门槛。
+summary: BIT（原 Matrixport）美股账户如何开户和入金？对照 KYC 材料、币安 USDT 转入及银行电汇步骤，分清钱包余额、证券可用资金、费用与活动达标条件。
 ---
 
 > BIT 美股系列 · 第一篇。第二篇介绍券商对比与 11 月活动福利，入口放在下方。本文于 2026 年 11 月 7 日补充币安转入 USDT 图解与福利任务截图；开户资格、账户条款和收费以实际申请及交易页面为准。
 
-[券商对比与 11 月活动福利](/articles/broker/AEXjQDo5){card}
+[券商对比与 11 月活动福利](/articles/bit-stock-trading-review-and-comparison){card}
 
 ## 一、认识 BIT：账户与产品区别
 
@@ -174,6 +176,8 @@ CRS 是否适用、账户信息是否需要申报或交换，要结合账户实�
 
 开户成功后，再进入证券账户进行入金。不要把平台注册成功、身份认证通过和证券账户开通混为一谈。
 
+<!-- wise-vip-invitation -->
+
 ## 三、资金入账：银行电汇与稳定币
 
 证券账户开好之后，如果你的资金已经在银行账户里，可以通过银行电汇转入 BIT。
@@ -266,7 +270,7 @@ CRS 是否适用、账户信息是否需要申报或交换，要结合账户实�
 
 如果还没有完成币安注册，或想先熟悉身份认证和账户安全设置，可以先看这篇配套教程：
 
-[币安注册与使用教程](/articles/crypto/GaM38JYk){card}
+[币安注册与使用教程](/articles/how-to-buy-crypto-on-binance){card}
 
 接着，把刚才从 BIT 复制的地址粘贴进去，网络选择 **BSC／BNB Smart Chain（BEP20）**。页面提示顺序可能略有不同，但提交前必须核对下面三项：
 
@@ -335,7 +339,7 @@ CRS 是否适用、账户信息是否需要申报或交换，要结合账户实�
 
 以上 250 港币出金费适用于费用图所列的港股账户电汇通道。美元出金的门槛和费用应以美元通道页面为准。完整港股费用图放在第二篇的资金成本部分：
 
-[第二篇的资金成本部分](/articles/broker/AEXjQDo5){card}
+[第二篇的资金成本部分](/articles/bit-stock-trading-review-and-comparison){card}
 
 ### 2、汇款后还没到账，按顺序检查
 
@@ -353,4 +357,4 @@ CRS 是否适用、账户信息是否需要申报或交换，要结合账户实�
 
 接下来，第二篇会把 BIT 与链上美股、港资及美资券商放在一起对比，继续聊费用、长期定投和 11 月活动，看看这个入口适合什么样的用户：
 
-[第二篇：BIT 与链上美股、港资及美资券商对比](/articles/broker/AEXjQDo5){card}
+[第二篇：BIT 与链上美股、港资及美资券商对比](/articles/bit-stock-trading-review-and-comparison){card}

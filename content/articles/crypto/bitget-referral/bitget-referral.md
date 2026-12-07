@@ -1,5 +1,7 @@
 ---
 id: bitget-referral
+slug: bitget-referral-code-change-and-binding
+seoTitle: Bitget 邀请码忘记填能补吗？老用户换绑与账户处理条件
 guideAudience: Bitget 注册未满三天，忘填邀请码后想尽快核对处理方式的人 | 已有邀请关系想换绑，需要先弄清注销代价与流程的用户
 guideOutcomes: 分清先联系核对原账户与考虑注销重注册的两种处理路径 | 梳理注销前资产迁移、资料留存及重新注册后的关系检查
 guidePrepare: 联系前备好 UID、注册时间和当前邀请状态；涉及注销时，先确认待处理订单与资产，导出所需记录并核实迁移资金已到账。
@@ -85,7 +87,7 @@ summary: 注册三天内联系 Wise 核对补绑或换绑；老账户先确认�
 
 如果你还需要注册、KYC 和入金的图文步骤，可以接着看下面的 Bitget 注册与基础使用教程。本篇所属的交易所邀请码补填系列也放在这里；其他平台会分别整理，不套用同一套时间和条件。
 
-[Bitget 注册与基础使用教程](/articles/crypto/k3RVVcw4){card}
+[Bitget 注册与基础使用教程](/articles/bitget-registration-and-funding){card}
 [交易所邀请码补填指南](/articles/series/exchange-referral){card}
 
 记住顺序就好：**刚注册三天内，先联系 Wise 核对；老账户想换绑，先确认方案，再考虑迁移资金和注销。** 先把事情问清楚，比删完账号再补救省心得多。

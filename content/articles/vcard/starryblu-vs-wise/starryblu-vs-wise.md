@@ -1,5 +1,6 @@
 ---
 id: starryblu-vs-wise
+slug: starryblu-vs-wise
 title: StarryBlu 和 Wise 怎么选？多币种账户与卡片用途对比
 categoryId: vcard
 articleType: comparison
@@ -19,9 +20,9 @@ readTime: 10
 
 本篇是对比枢纽：缩小范围后，完整注册与核对请进各自专文。StarryBlu 还不是稳定币 U 卡，品类澄清见专栏首篇。
 
-[StarryBlu 算不算 U 卡？和 Gate、MPCard 有什么不同](/articles/vcard/G2qMg3lr?series=starryblu-guide){card}
-[StarryBlu 怎么开户充值？转账、开卡与消费要注意什么](/articles/vcard/uQfN0J0j?series=starryblu-guide){card}
-[Wise 账户怎么注册？多币种余额、验证与收款资料](/articles/bank/Ysn8tPfj){card}
+[StarryBlu 算不算 U 卡？和 Gate、MPCard 有什么不同](/articles/starryblu-vs-crypto-payment-cards?series=starryblu-guide){card}
+[StarryBlu 怎么开户充值？转账、开卡与消费要注意什么](/articles/starryblu-account-and-card-guide?series=starryblu-guide){card}
+[Wise 账户怎么注册？多币种余额、验证与收款资料](/articles/wise-account-opening-guide){card}
 
 费用、汇率、收款资料是否开放、卡片是否可申请，一律以**官方说明和本人账户页**为准；下文只用定性口径。核对日：**2026-11-08（Asia/Shanghai）**。
 
@@ -34,11 +35,11 @@ readTime: 10
 
 护照与身份证怎么分工：
 
-[StarryBlu 开卡需要护照吗？身份证能不能做 KYC](/articles/vcard/KMFe76bc?series=starryblu-guide){card}
+[StarryBlu 开卡需要护照吗？身份证能不能做 KYC](/articles/starryblu-passport-and-kyc-requirements?series=starryblu-guide){card}
 
 若主线其实是港卡实体／虚拟银行，先回港卡对比，而不是在两个支付账户里死磕：
 
-[港卡怎么选？众安、汇丰、中银与见证开户有什么区别](/articles/bank/OmOzlPII){card}
+[港卡怎么选？众安、汇丰、中银与见证开户有什么区别](/articles/hong-kong-bank-account-comparison){card}
 
 ## 三、一张表怎么比？用途与限制（定性）
 
@@ -65,7 +66,7 @@ readTime: 10
 
 完整步骤：
 
-[StarryBlu 怎么开户充值？转账、开卡与消费要注意什么](/articles/vcard/uQfN0J0j?series=starryblu-guide){card}
+[StarryBlu 怎么开户充值？转账、开卡与消费要注意什么](/articles/starryblu-account-and-card-guide?series=starryblu-guide){card}
 
 ## 五、什么情况更偏向 Wise？
 
@@ -77,7 +78,7 @@ readTime: 10
 
 完整步骤：
 
-[Wise 账户怎么注册？多币种余额、验证与收款资料](/articles/bank/Ysn8tPfj){card}
+[Wise 账户怎么注册？多币种余额、验证与收款资料](/articles/wise-account-opening-guide){card}
 
 若你的问题其实是「美股从 0～1 没有港卡先准备什么」，可以把两者都放进账户准备阶段，而不是二选一打架：
 
@@ -97,7 +98,7 @@ readTime: 10
 
 iFAST、众安等是另一组银行／数字银行选项；支付账户解决不了「必须港卡」的场景时，回到港卡或见证路径，而不是只在 StarryBlu／Wise 里循环。
 
-[iFAST 开户与汇款核对](/articles/bank/AARzryKJ){card}
+[iFAST 开户与汇款核对](/articles/ifast-global-bank-account-opening){card}
 
 ### 费用谁更低？
 

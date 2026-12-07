@@ -8,7 +8,7 @@ import { getArticleVipApplyHref, getRegistrationVipApplyHref, type ArticleVipRef
 import { ArticleLinkCard, ArticleLinkCardGroup, type ArticleLinkMetadata, type ArticleSeriesLinkMetadata } from "@/components/article-link-card";
 import { parseRegistrationCallout } from "@/lib/article-registration";
 import { getRegistrationBrand } from "@/lib/registration-brands";
-import { genUid } from "@/lib/article-uid";
+import { getArticlePaths, canonicalArticleHref } from "@/lib/article-routes";
 
 // ─── UID generation ────────────────────────────────────────
 export { genUid } from "@/lib/article-uid";
@@ -63,13 +63,12 @@ export function renderInline(text: string, allowLinks = true, mapHref?: (href: s
 export function renderMarkdown(content: string, toc: { id: string; text: string; level: number }[], imageLayout?: string, linkedArticles: readonly ArticleLinkMetadata[] = [], linkedSeries: readonly ArticleSeriesLinkMetadata[] = [], mapHref?: (href: string) => string, vip?: { references?: readonly ArticleVipReference[]; invitation?: VipInvitation | null }) {
   const vipReferences = new Map(vip?.references?.map(reference => [reference.href, reference]));
   const unfoldImages = imageLayout === "expanded" || imageLayout === "full";
-  const renderText = (text: string) => renderInline(text, true, mapHref);
+  const mapArticleHref = (href: string) => mapHref ? mapHref(canonicalArticleHref(href)) : canonicalArticleHref(href);
+  const renderText = (text: string) => renderInline(text, true, mapArticleHref);
   const lines = content.split("\n");
   const elements: React.ReactNode[] = [];
-  const articlesByPath = new Map<string, ArticleLinkMetadata | ArticleSeriesLinkMetadata>(linkedArticles.map(({ id, categoryId, title, summary, readTime, coverImage }) => [
-    `/articles/${categoryId}/${genUid(id)}`,
-    { id, categoryId, title, summary, readTime, coverImage },
-  ]));
+  const articlesByPath = new Map<string, ArticleLinkMetadata | ArticleSeriesLinkMetadata>(linkedArticles.flatMap(({ id, categoryId, title, summary, readTime, coverImage }) =>
+    getArticlePaths({ id, categoryId }).map(path => [path, { id, categoryId, title, summary, readTime, coverImage }] as const)));
   for (const { id, title, summary, articleCount, coverImage } of linkedSeries) {
     articlesByPath.set(`/articles/series/${id}`, { kind: "series", id, title, summary, articleCount, coverImage });
   }
@@ -149,7 +148,7 @@ export function renderMarkdown(content: string, toc: { id: string; text: string;
         try {
           const url = new URL(rawHref, "https://www.wise-invest.org");
           if (url.origin === "https://www.wise-invest.org" && !url.username && !url.password) {
-            href = `${url.pathname}${url.search}${url.hash}`;
+            href = canonicalArticleHref(`${url.pathname}${url.search}${url.hash}`);
           }
         } catch { /* Invalid or unavailable targets keep a visible text fallback. */ }
         const article = href ? articlesByPath.get(href.split(/[?#]/)[0]) : undefined;

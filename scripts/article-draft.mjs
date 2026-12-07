@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { syncArticleRoutes } from './sync-article-routes.mjs';
 
 // Local authoring stages only: no model calls, network requests, Git or deployment.
 import fs from 'node:fs';
@@ -8,12 +9,13 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 import { parseArticleMarkdown, validateGuide, validateArticle, walkArticleFiles } from './lib/article-validation.mjs';
+import { validateSeoPlan } from './lib/article-seo-plan.mjs';
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
 const TYPES = new Set(['tutorial', 'comparison', 'concept', 'referral', 'research', 'journal', 'overview']);
 const ACCESS = new Set(['PUBLIC', 'MEMBER', 'VIP', 'VIP_PLUS']);
-const REVIEW_KEYS = ['guide', 'facts', 'visuals', 'referrals', 'access'];
+const REVIEW_KEYS = ['guide', 'facts', 'visuals', 'referrals', 'access', 'seo'];
 const digest = value => crypto.createHash('sha256').update(value).digest('hex');
 const json = value => JSON.stringify(value, null, 2) + '\n';
 const fail = message => { throw new Error(message); };
@@ -86,7 +88,7 @@ function singleLine(value, name) {
 }
 function planMeta(plan) {
   return {
-    id: plan.id, title: plan.title, categoryId: plan.categoryId, ...(plan.subcategoryId ? { subcategoryId: plan.subcategoryId } : {}),
+    id: plan.id, slug: plan.slug, ...(plan.seoTitle ? { seoTitle: plan.seoTitle } : {}), title: plan.title, categoryId: plan.categoryId, ...(plan.subcategoryId ? { subcategoryId: plan.subcategoryId } : {}),
     articleType: plan.type, authoringVersion: 1, summary: plan.summary, date: plan.date,
     guideAudience: plan.guide.audience.join(' | '), guideOutcomes: plan.guide.outcomes.join(' | '),
     guidePrepare: plan.guide.prepare, guideStatus: plan.guide.status,
@@ -98,7 +100,8 @@ function published(root) {
 function validatePlan(input, root) {
   if (!isObject(input) || !isObject(input.guide)) fail('必须先提供计划及独立的 guide 内容');
   const plan = { ...input, id: validId(input.id) };
-  for (const field of ['title', 'summary', 'categoryId', 'date', 'target']) plan[field] = singleLine(input[field], field);
+  plan.seo = validateSeoPlan(input.seo);
+  for (const field of ['title', 'slug', 'summary', 'categoryId', 'date', 'target']) plan[field] = singleLine(input[field], field);
   if (!TYPES.has(input.type)) fail(`type 必须是：${[...TYPES].join(', ')}`);
   if (!ACCESS.has(input.access)) fail('access 必须明确指定 PUBLIC、MEMBER、VIP 或 VIP_PLUS');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(plan.date) || Number.isNaN(Date.parse(plan.date)) || new Date(plan.date).toISOString().slice(0, 10) !== plan.date) fail('date 必须是有效的 YYYY-MM-DD 日期');
@@ -121,6 +124,12 @@ function validatePlan(input, root) {
   for (const field of ['prepare', 'status']) plan.guide[field] = singleLine(input.guide[field], `guide.${field}`);
   if (input.seriesId !== undefined) plan.seriesId = singleLine(input.seriesId, 'seriesId');
   const peers = published(root);
+  if (input.seoTitle !== undefined) plan.seoTitle = singleLine(input.seoTitle, 'seoTitle');
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(plan.slug) || ['series', ...categories.map(c => c.id.toLowerCase())].includes(plan.slug)) fail('slug 必须使用小写英文与短横线，且不能与分类或 series 重名');
+  if (peers.some(entry => entry.meta.slug === plan.slug)) fail('slug 已被其他文章使用');
+  const routesFile = path.join(root, 'lib/article-url-registry.json');
+  if (fs.existsSync(routesFile) && Object.values(readJson(routesFile)).some(entry => entry.slug === plan.slug || entry.legacyPaths.includes(`/articles/${plan.slug}`))) fail('slug 与现有文章或历史地址冲突');
+
   if (peers.some(entry => entry.meta.id === plan.id)) fail(`文章 id 已存在，生成流程不覆盖既有文章：${plan.id}`);
   const { genUid } = configLoader(root)('lib/article-uid.ts');
   if (peers.some(entry => entry.meta.categoryId === plan.categoryId && genUid(entry.meta.id) === genUid(plan.id))) fail('新 ID 与现有文章路由 UID 冲突，请选择不同 ID');
@@ -259,6 +268,7 @@ export function finalizeDraft({ root = projectRoot, id, reviewFile, review: inpu
   const raw = fs.readFileSync(checked.articleFile, 'utf8');
   if (digest(raw) !== checked.articleSha256) fail('文章在检查后发生变化，请重试校验与审阅');
   fs.writeFileSync(checked.target, raw, { encoding: 'utf8', flag: 'wx', mode: 0o644 });
+  syncArticleRoutes(root);
   saveJson(receiptFile, { ...receipt, stage: 'finalized', target: checked.target, reviewSha256: digest(json(review)) });
   return { stage: 'finalized', id, target: checked.target, reviewFile: savedReview,
     message: '已加入本地网站文章目录；未提交、推送或部署', staticAccess: checked.staticAccess, accessScope: checked.accessScope };

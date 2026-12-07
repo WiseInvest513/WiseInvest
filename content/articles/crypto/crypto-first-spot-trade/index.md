@@ -1,5 +1,7 @@
 ---
 id: crypto-first-spot-trade
+seoTitle: BTC/USDT 现货怎么买卖？限价、市价、撤单与成交核对
+slug: bitcoin-spot-limit-and-market-orders
 title: 第一笔现货买卖：从 100 USDT 到买入、撤单与卖出
 categoryId: crypto
 articleType: tutorial
@@ -25,7 +27,7 @@ USDT 已经到账，打开交易页面以后，却同时出现价格、数量、
 
 第一步查看可用余额所在账户。资金账户有 100 USDT，现货页面却没有可用资金，可能还需要按平台要求进行内部划转。已经被挂单占用、处于限制中的资金，也不能当作全部可用。
 
-[C2C 买入与账户划转](/articles/crypto/mk7xplfU?series=crypto-basics){card}
+[C2C 买入与账户划转](/articles/how-to-buy-usdt-with-p2p?series=crypto-basics){card}
 
 ## 二、打开现货页面，把五个字段对上
 
@@ -47,8 +49,8 @@ USDT 已经到账，打开交易页面以后，却同时出现价格、数量、
 
 这张站内旧图可以按三个位置读：图二先确认“现货”分类和交易对；图三看价格、BTC 数量、USDT 金额与可用余额；图四、图五对照买入上限和卖出下限。图六的 K 线标记不能代替订单成交明细。截图中的行情与倍数标签不作为本课参数，实际操作仍须确认普通现货、没有借款。可点击图片放大查看。
 
-[币安注册、入金与现货入口](/articles/crypto/GaM38JYk){card}
-[OKX 现货买入图解](/articles/crypto/mAPQm7WZ){card}
+[币安注册、入金与现货入口](/articles/how-to-buy-crypto-on-binance){card}
+[OKX 现货买入图解](/articles/how-to-buy-crypto-on-okx){card}
 
 ## 三、限价买入后，钱和币怎样变化
 
@@ -101,8 +103,8 @@ USDT 已经到账，打开交易页面以后，却同时出现价格、数量、
 
 买入成交额只用了 60，所以 BTC 涨了 10%，整个 100 USDT 账户不会跟着赚 10%；剩余资金没有参与价格变化，买卖还各有费用。卖出只是把持仓换回 USDT，后续法币收款另有流程。
 
-[成交成本与盈亏怎样核算](/articles/crypto/IGa4mDO7?series=crypto-basics){card}
-[卖币、法币出金与到账核对](/articles/crypto/S0Ao7yaY?series=crypto-basics){card}
+[成交成本与盈亏怎样核算](/articles/crypto-trading-costs-and-profit-calculation?series=crypto-basics){card}
+[卖币、法币出金与到账核对](/articles/how-to-sell-crypto-and-cash-out?series=crypto-basics){card}
 
 ## 七、下不了单时按状态排查
 

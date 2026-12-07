@@ -1,0 +1,107 @@
+{
+  "checkedOn": "2026-12-07",
+  "scope": "仅本轮实际查验并用于正文取舍的一手来源，不代表全库历史事实或所有截图已重新核验。",
+  "sources": [
+    {
+      "topic": "Bitget Wallet Card",
+      "url": "https://web3.bitget.com/zh-CN/helpCenter/article/802",
+      "checked": "核对大陆新申请暂停状态，订阅卡教程不再保证所有大陆用户可新开。"
+    },
+    {
+      "topic": "BenPay Delta 费用",
+      "url": "https://support.benpay.com/eng/docs/Rate-and-limit-issues",
+      "checked": "区分开卡、月费、充值与交易费用，按本轮页面口径修正对应正文。"
+    },
+    {
+      "topic": "BenPay 保证金",
+      "url": "https://support.benpay.com/eng/docs/BenPay-Card-Security-Deposit-Guide",
+      "checked": "50 USDT 保证金与领取/退回条件独立说明，不当作费用或消费余额。"
+    },
+    {
+      "topic": "BenPay 地区资格",
+      "url": "https://support.benpay.com/eng/docs/Does-BenPay-Card-have-country-and-regional-restrictions-Does-it-require-KYC",
+      "checked": "核对 Delta 地区限制，不作大陆及香港均可使用承诺。"
+    },
+    {
+      "topic": "Anthropic IPO",
+      "url": "https://www.anthropic.com/news/anthropic-prices-initial-public-offering",
+      "checked": "核对 ANT 定价、IPO 和挂牌阶段，原公开认购段落改为历史复盘。"
+    },
+    {
+      "topic": "Anthropic 监管披露",
+      "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/ant-20261119.htm",
+      "checked": "区分公开发行、超额配售和独立私募，不能混称 IPO 公开募资。"
+    },
+    {
+      "topic": "SpaceX IPO",
+      "url": "https://ir.spacex.com/updates/releases-details/2026/Space-Exploration-Technologies-Corp--Announces-Closing-of-Initial-Public-Offering-Including-Full-Exercise-of-Underwriters-Option-to-Purchase-Additional-Shares-2026-RgoR-Y1Vwh/default.aspx",
+      "checked": "用公司上市披露修正仍按未上市情境写的购买入口。"
+    },
+    {
+      "topic": "Bitget rANT",
+      "url": "https://www.bitget.com/asia/support/articles/12560603901016",
+      "checked": "核对现货挂牌，区分链上产品与券商普通股。"
+    },
+    {
+      "topic": "Bitget IPO Prime",
+      "url": "https://www.bitget.com/campaigns/anthropic-ipo",
+      "checked": "原公开认购已结束，不作为正在开放的新认购入口。"
+    },
+    {
+      "topic": "OKX xANT",
+      "url": "https://www.okx.com/help/okx-to-list-anthropic-xant",
+      "checked": "核对产品挂牌和价格敞口边界，不把代币一概当作股东权利。"
+    },
+    {
+      "topic": "OKX 普通邀请",
+      "url": "https://www.okx.com/help/what-is-okx-referral-program",
+      "checked": "普通邀请注册后不能追加或变更，补充到现有 FAQ。"
+    },
+    {
+      "topic": "OKX 欧洲站联盟",
+      "url": "https://www.okx.com/en-eu/help/affiliate-faq-eea",
+      "checked": "单独说明 Win Back Invitation 与账户自动资格检查；不向全球账户或 Wise 渠道泛化，不重置新用户任务。"
+    },
+    {
+      "topic": "Gate 地区",
+      "url": "https://www.gate.com/zh/help/guide/faq/40959/restricted-locations?category=guide",
+      "checked": "新稿第一节明确服务限制，页面可访问不等于可开户。"
+    },
+    {
+      "topic": "Gate 注册",
+      "url": "https://www.gate.com/zh/help/guide/register_install/49476",
+      "checked": "官方 Web 注册流程与本人资料核对。"
+    },
+    {
+      "topic": "Gate 身份认证",
+      "url": "https://www.gate.com/zh/help/guide/security/17293/about-identity-verification-kyc-procedures-on-web?category=guide",
+      "checked": "居住地、国籍、证件及地址认证步骤。"
+    },
+    {
+      "topic": "Gate 充值",
+      "url": "https://www.gate.com/zh/help/guide/deposit-withdrawa/44670",
+      "checked": "链上充值的币种、网络、地址与记录。"
+    },
+    {
+      "topic": "Gate 充提",
+      "url": "https://www.gate.com/zh/help/guide/deposit-withdrawa/16447/how-to-make-onchain-deposit-withdrawal-on-gate.io-app",
+      "checked": "提现与接收端到账分开，不写成银行卡直提。"
+    },
+    {
+      "topic": "Gate 现货",
+      "url": "https://www.gate.com/zh/learn/articles/how-to-trade-on-gate-spot",
+      "checked": "买卖方向、订单与成交分开，正文数值案例明确是假设。"
+    },
+    {
+      "topic": "Gate Card 推荐",
+      "url": "https://www.gate.com/zh/help/gatecard/basics/100948/gate-card-referral-program",
+      "checked": "卡片推荐与交易所推荐系统独立；卡片提交后不能补码，不推导交易所老账户通用条件。"
+    }
+  ],
+  "unresolved": [
+    {
+      "topic": "Gate 交易所老账户补绑",
+      "status": "未找到通用官方办理条件；文章明确不保证能办，没有编造流程和链接。"
+    }
+  ]
+}

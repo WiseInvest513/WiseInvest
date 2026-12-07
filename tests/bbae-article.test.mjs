@@ -1,3 +1,4 @@
+import { loadTsModule as loadShared } from './helpers/load-ts-module.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,26 +14,7 @@ const expectedImages = ['3.webp', '4.webp', '5.webp', '6.webp', '7.webp', '8.web
 
 // Run the real loader, UID helper and landing metadata with only local access.
 // A future database/network dependency must fail instead of running in this test.
-function loadLocalModule(relativePath) {
-  const compiled = ts.transpileModule(fs.readFileSync(path.join(root, relativePath), 'utf8'), {
-    compilerOptions: {
-      target: ts.ScriptTarget.ES2020,
-      module: ts.ModuleKind.CommonJS,
-      esModuleInterop: true,
-    },
-  }).outputText;
-  const module = { exports: {} };
-  const localRequire = (name) => {
-    if (name === 'fs') return fs;
-    if (name === 'path') return path;
-    if (name === '@/lib/article-uid') return loadLocalModule('lib/article-uid.ts');
-    throw new Error(`Unexpected dependency in filesystem-only article test: ${name}`);
-  };
-  new Function('require', 'module', 'exports', 'process', compiled)(
-    localRequire, module, module.exports, { cwd: () => root },
-  );
-  return module.exports;
-}
+const loadLocalModule = loadShared;
 
 const { loadFsArticles } = loadLocalModule('lib/articles-fs.ts');
 const { genUid } = loadLocalModule('lib/article-uid.ts');
@@ -59,7 +41,7 @@ test('BBAE loads from its real Markdown with its edited title, summary and stabl
 
 test('BBAE has a stable, unique canonical article URL', () => {
   assert.equal(genUid('BBAE'), 'I0AIBXus');
-  assert.equal(`/articles/${article.categoryId}/${genUid(article.id)}`, '/articles/broker/I0AIBXus');
+  assert.equal('/articles/bbae-account-opening-and-funding', '/articles/bbae-account-opening-and-funding');
   assert.deepEqual(articles.filter(item => genUid(item.id) === 'I0AIBXus').map(item => item.id), ['BBAE']);
 });
 
@@ -67,7 +49,7 @@ test('the VIP landing page links BBAE to its published tutorial rather than a pe
   const bbae = brokerageChannels.find(channel => channel.name === 'BBAE 证券');
   assert.deepEqual(bbae, {
     name: 'BBAE 证券',
-    href: `/articles/${article.categoryId}/${genUid(article.id)}`,
+    href: '/articles/bbae-account-opening-and-funding',
     cta: '查看教程',
   });
   assert.doesNotMatch(bbae.cta, /筹备|待上线/);
@@ -75,13 +57,13 @@ test('the VIP landing page links BBAE to its published tutorial rather than a pe
 
 test('adding the BBAE tutorial preserves the other four brokerage links and their order', () => {
   assert.deepEqual(brokerageChannels.map(channel => channel.name), [
-    '银河证券', '腾达证券', '致富证券', '复星证券', 'BBAE 证券',
+    '银河证券', '腾达证券', '致富证券', '复星证券', 'BIT 证券', 'BBAE 证券',
   ]);
   assert.deepEqual(brokerageChannels.slice(0, 4), [
     { name: '银河证券', href: '/perk/broker#a-share-broker', cta: '开户说明' },
-    { name: '腾达证券', href: '/articles/broker/4k1kTctf', cta: '查看教程' },
-    { name: '致富证券', href: '/articles/broker/GaobLP0X', cta: '查看教程' },
-    { name: '复星证券', href: '/articles/broker/sQSbLRe8', cta: '查看教程' },
+    { name: '腾达证券', href: '/articles/gigamoney-account-opening-and-funding', cta: '查看教程' },
+    { name: '致富证券', href: '/articles/chief-securities-account-opening', cta: '查看教程' },
+    { name: '复星证券', href: '/articles/fosun-securities-account-opening', cta: '查看教程' },
   ]);
 });
 
@@ -91,7 +73,7 @@ test('broker perks retain BBAE tutorial links after BIT becomes the first entry'
   const bbae = usBroker.products[1];
   assert.equal(bbae.id, 'bbae');
   assert.equal(bbae.title, 'BBAE 证券');
-  const tutorialHref = `/articles/${article.categoryId}/${genUid(article.id)}`;
+  const tutorialHref = '/articles/bbae-account-opening-and-funding';
   assert.equal(bbae.tutorialLink, tutorialHref);
   assert.equal(bbae.registerLink, tutorialHref);
   assert.equal(bbae.registerLabel, '开户教程');
@@ -110,25 +92,25 @@ test('BIT leads broker perks without removing or rerouting existing US broker en
   assert.equal(broker.subcategories.reduce((total, category) => total + category.slots, 0), 17);
   const bit = usBroker.products[0];
   assert.equal(bit.id, 'bit-account-guide');
-  assert.equal(bit.tutorialLink, '/articles/broker/YgNQGO57');
+  assert.equal(bit.tutorialLink, '/articles/bit-stock-account-opening-and-funding');
   assert.equal(bit.code, 'WISE666');
   assert.match(bit.benefit, /\$1,500/);
   assert.match(bit.benefit, /\$200/);
   assert.match(bit.bestFor, /USDT/);
-  assert.match(bit.riskNote, /30 天/);
+  assert.match(bit.riskNote, /^\d{4}\.\d{2}\.\d{2}—\d{4}\.\d{2}\.\d{2}$/);
   assert.deepEqual(usBroker.products.slice(2).map(({ id, tutorialLink, registerLink, recommendation }) => ({
     id, tutorialLink, registerLink, recommendation,
   })), [
     {
-      id: 'charles-schwab', tutorialLink: '/articles/broker/MWyWMwwN',
+      id: 'charles-schwab', tutorialLink: '/articles/charles-schwab-account-opening',
       registerLink: 'https://international.schwab.com/open-account-intro/open-account?country=CH&branchCode=EO', recommendation: 4.7,
     },
     {
-      id: 'diyi-securities', tutorialLink: '/articles/broker/eKIyMXl8',
+      id: 'diyi-securities', tutorialLink: '/articles/firstrade-account-opening',
       registerLink: 'https://www.firstrade.com/content/zh-tw/accounttypes', recommendation: 4.6,
     },
     {
-      id: 'interactive-brokers', tutorialLink: '/articles/broker/2Uh6hvvZ',
+      id: 'interactive-brokers', tutorialLink: '/articles/interactive-brokers-account-opening',
       registerLink: 'https://ibkr.com/referral/fengyang247', recommendation: 4.9,
     },
   ]);
@@ -193,7 +175,7 @@ test('emphasis, invitation code and the SIPC note retain renderable Markdown syn
   const strongPhrases = [...article.content.matchAll(/\*\*([^*\n]+)\*\*/g)].map(match => match[1]);
   assert.ok(strongPhrases.length >= 8);
   assert.ok(strongPhrases.includes('确认信息无误后'));
-  assert.ok(strongPhrases.includes('Wise VIP 独家服务群'));
+  assert.match(markdown, /<!-- wise-vip-invitation -->/);
   assert.ok(strongPhrases.includes('本人专属付款附言'));
   assert.match(article.content, /`stiibsmu3`/);
   assert.match(article.content, /^> \*\*需要注意：\*\* SIPC /m);

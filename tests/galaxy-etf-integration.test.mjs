@@ -1,3 +1,4 @@
+import { loadTsModule as loadShared } from './helpers/load-ts-module.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,24 +10,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const modules = new Map();
 
 // Read the real local catalogues and access resolver without touching accounts or a DB.
-function loadModule(relativePath) {
-  const filename = path.join(root, relativePath);
-  if (modules.has(filename)) return modules.get(filename).exports;
-  const module = { exports: {} };
-  modules.set(filename, module);
-  const compiled = ts.transpileModule(fs.readFileSync(filename, 'utf8'), {
-    compilerOptions: {
-      target: ts.ScriptTarget.ES2020,
-      module: ts.ModuleKind.CommonJS,
-    },
-  }).outputText;
-  const requireLocal = (name) => {
-    if (name.startsWith('@/')) return loadModule(`${name.slice(2)}.ts`);
-    throw new Error(`Unexpected dependency in Galaxy integration test: ${name}`);
-  };
-  new Function('require', 'module', 'exports', compiled)(requireLocal, module, module.exports);
-  return module.exports;
-}
+const loadModule = loadShared;
 
 const { genUid } = loadModule('lib/article-uid.ts');
 const { publicArticleAccessRules, publicArticlePaths, defaultArticleAccessRule, vipArticleAccessRules } =
@@ -35,15 +19,15 @@ const { getContentAccessRule, requiresLoginForContent, canReadContentAccess } =
   loadModule('lib/content-access.ts');
 const { perkSections } = loadModule('app/perk/data.ts');
 const { perks } = loadModule('lib/perks-data.ts');
-const articlePath = `/articles/domestic/${genUid('galaxy-etf-guide')}`;
+const articlePath = '/articles/china-galaxy-etf-minimum-commission';
 
 test('the Galaxy ETF guide is explicitly public for signed-out readers', () => {
-  assert.equal(articlePath, '/articles/domestic/o0RA5e1p');
+  assert.equal(articlePath, '/articles/china-galaxy-etf-minimum-commission');
   const matches = publicArticleAccessRules.filter(rule => rule.articleId === 'galaxy-etf-guide');
   assert.equal(matches.length, 1);
   assert.equal(matches[0].categoryId, 'domestic');
   assert.equal(matches[0].access, 'PUBLIC');
-  assert.ok(publicArticlePaths.has(articlePath));
+  assert.ok(publicArticlePaths.has(`/articles/domestic/${genUid('galaxy-etf-guide')}`));
   for (const href of [articlePath, `${articlePath}?from=perk`, `https://www.wise-invest.org${articlePath}`]) {
     assert.equal(getContentAccessRule(href).access, 'PUBLIC');
     assert.equal(requiresLoginForContent(href), false);
@@ -70,8 +54,8 @@ test('both active Galaxy benefit entries link to the public guide and keep conta
     assert.equal(product.contactWeChat, true, id);
     assert.equal(product.registerLabel, '联系博主', id);
     assert.equal(product.code, null, id);
-    assert.match(product.benefit, /入金 1\.5 万放 2 个月/);
-    assert.match(product.benefit, /ETF\/LOF 可申请永久免五/);
+    assert.match(product.benefit, /入金 1\.5 万元并留存 2 个月/);
+    assert.match(product.benefit, /ETF\s*\/\s*LOF 可申请永久免五/);
   }
 });
 

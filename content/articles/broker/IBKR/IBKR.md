@@ -1,5 +1,6 @@
 ---
 id: IBKR
+slug: interactive-brokers-account-opening
 guideAudience: 想申请 IBKR，并弄清开户与入金先后顺序的读者 | 已有 iFAST 或香港银行账户，需要核对存款通知和到账状态的用户
 guideOutcomes: 按真实资料提交申请，区分账户获批与产品权限 | 按文字流程完成入金前检查，分清存款通知、银行汇出和券商入账
 guidePrepare: 准备本人身份、真实居住地址、税务、职业及资金来源资料；先确定汇出银行和币种，再从本人 IBKR 账户获取收款指引。
@@ -27,7 +28,7 @@ summary: 盈透证券 IBKR 怎么开户和入金：真实资料与产品权限�
 如果还没决定走哪条路径，可以先看从银行、券商到交易的总流程；已经决定使用 IBKR，就继续下面的申请和入金检查。
 
 [美股从 0~1 投资开户教程](/articles/series/us-stock-zero-to-one){card}
-[如何投资美股：账户、资金与购买流程](/articles/domestic/carWp7d7){card}
+[如何投资美股：账户、资金与购买流程](/articles/how-to-invest-in-us-stocks){card}
 
 ## 三、IBKR 开户
 
@@ -167,7 +168,7 @@ summary: 盈透证券 IBKR 怎么开户和入金：真实资料与产品权限�
 
 先看本人 IBKR 入金页是否接受该银行和币种，再在 iFAST 选择与收款指引匹配的转账方式。比较同币种汇款与跨币种汇款时，把汇率、汇出费、中间行费和收款端费用放在一起算，不只看一个“汇款费”数字。
 
-[iFAST 开户与汇款核对](/articles/bank/AARzryKJ){card}
+[iFAST 开户与汇款核对](/articles/ifast-global-bank-account-opening){card}
 
 原有视频：[iFAST 开户](https://youtu.be/2LcPWwwMSqw)、[iFAST 入金盈透](https://youtu.be/o94W7r8M2kY)。视频不代表当前所有账户都支持相同路径。
 
@@ -175,7 +176,7 @@ summary: 盈透证券 IBKR 怎么开户和入金：真实资料与产品权限�
 
 众安是原稿采用的银行示例。换成汇丰、中银香港或其他银行后，**支持的转账渠道、币种、限额、费用和附言要求要重新核对**，不能因为都是香港银行就直接照搬界面或认为都免费。
 
-[众安开户教程](/articles/bank/2aiiqnjt){card}
+[众安开户教程](/articles/za-bank-account-opening){card}
 
 原有视频：[众安开户](https://youtu.be/wqMChW__dyk)、[众安入金盈透](https://youtu.be/6NoGmOejUsI)；另有[众安转账历史演示](https://x.com/WiseInvest513/status/2043245071907369426)。保存过的收款人也要与本次指引核对，尤其是币种、收款主体和附言。
 
@@ -199,6 +200,6 @@ summary: 盈透证券 IBKR 怎么开户和入金：真实资料与产品权限�
 
 接下来可以回到完整流程，继续看首次订单和后续资金安排的文字检查。
 
-[如何投资美股：账户、资金与购买流程](/articles/domestic/carWp7d7){card}
+[如何投资美股：账户、资金与购买流程](/articles/how-to-invest-in-us-stocks){card}
 
 原有交流入口：[WiseInvest Telegram 群组](https://t.me/WiseInvest513Chat)。涉及审核与款项状态时，应通过银行或 IBKR 官方支持处理，不在公开群里发布完整证件或账户资料。

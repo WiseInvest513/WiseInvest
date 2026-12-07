@@ -1,14 +1,16 @@
 ---
 id: bitget-vcard
-guideAudience: 想申请 Bitget Wallet Card，却不清楚钱包和卡片区别的人 | 已有钱包，需要重新核对身份认证及地址证明材料的用户
-guideOutcomes: 理清钱包创建、备份、充值与卡片申请之间的先后关系 | 了解真实地址证明的提交、审核和消费返现资产选择步骤
-guidePrepare: 准备本人有效证件、真实住址证明及可用联系方式，单独保管钱包备份；先核对材料要求，缺少证明时询问接受哪些替代文件。
-guideStatus: 钱包创建成功不等于获得卡片资格，审核也无固定通过时限；截图仅说明字段位置，不能用修改账单或虚构地址代替真实材料。
+seoTitle: Bitget Wallet Card 大陆还能申请吗？资格通知与旧开卡流程
+slug: bitget-wallet-card-eligibility-and-application
+guideAudience: 想确认中国大陆还能否新办 Bitget Wallet Card 的读者 | 已持卡，希望区分申请暂停、充值通知与日常消费的用户
+guideOutcomes: 区分钱包、交易所账户和 Wallet Card 的资格 | 看懂大陆新申请通知与旧开卡记录的适用范围，再按自己卡片核对服务状态
+guidePrepare: 先打开官方帮助中心与本人卡片页面核对地区和卡种；旧截图只供回顾，无需为了阅读本篇先充值或提交材料。
+guideStatus: 2026 年 12 月 7 日重新读取官方大陆暂停新用户注册通知；申请步骤为旧记录，其他卡种、充值和消费状态仍需单独核对，不代表本轮全部重新实测。
 title: Bitget Wallet Card 怎么申请？认证、地址证明与开卡检查
 categoryId: vcard
 date: 2026-08-16
 readTime: 20
-summary: Bitget Wallet 和钱包卡怎么区分：备份、充值、身份认证与真实地址证明怎么提交，开卡审核和使用前要检查什么。
+summary: 中国大陆还能申请 Bitget Wallet Card 吗？先看官方暂停新用户申请的通知，再区分钱包、交易所和支付卡；旧开卡截图仅供回顾，已持卡用户另查充值与消费状态。
 ---
 
 ![Bitget Wallet 与 Wallet Card 的资格需要先核对](/content/articles/vcard/Bitget/wallet-card-0.jpeg)
@@ -17,7 +19,7 @@ summary: Bitget Wallet 和钱包卡怎么区分：备份、充值、身份认证
 
 先把资格说清楚，再看后面记下来的步骤。
 
-Bitget Wallet 帮助中心有一篇专门通知，标题是「中国大陆暂停新用户注册」。原文写的是：**中国大陆用户目前无法申请新的 Bitget Wallet Card。现有用户不受影响。** 本稿按这条官方文字来写。
+2026 年 12 月 7 日重新读取 Bitget Wallet 帮助中心的[中国大陆暂停新用户注册通知](https://web3.bitget.com/zh-CN/helpCenter/article/802)。原文写的是：**中国大陆用户目前无法申请新的 Bitget Wallet Card。现有用户不受影响。** 本稿按这条官方文字来写。
 
 官网介绍页的 FAQ 里，「谁可以申请」目前仍列着中国大陆，和帮助中心这条通知对不上。新申请以帮助中心为准，不要按介绍页理解成现在还能开。我这边没法打开 App 里的申请页，App 当时显示什么，以你自己打开看到的为准；但不要因为介绍页还写着可申请，就接着走新开卡流程。也不要改地址、换网络位置，或用其他办法绕过所在地和资格限制。
 
@@ -25,7 +27,7 @@ Bitget Wallet 帮助中心有一篇专门通知，标题是「中国大陆暂停
 
 大陆用户的新申请，先停在官方这个结论。若你是想比较现在还能看的其他卡，而不是继续找这张卡的新开法，可以先看对照页：
 
-[虚拟 U 卡深度对比：Bitget、Bybit、Gate 等七款卡，开卡费、消费成本、返现与支付绑定](/articles/vcard/ACGrkqnQ){card}
+[虚拟 U 卡深度对比：Bitget、Bybit、Gate 等七款卡，开卡费、消费成本、返现与支付绑定](/articles/crypto-payment-card-comparison){card}
 
 还是先分清这三样东西：Bitget Wallet 是钱包入口，Wallet Card 是钱包里的支付卡，两者都不能和 Bitget **交易所账户**混为一谈。钱包创建成功，也不等于已经获得开卡资格。
 
@@ -49,7 +51,7 @@ Bitget Wallet 帮助中心有一篇专门通知，标题是「中国大陆暂停
 
 当时如果已经有 Bitget 交易所账户，页面会引导去做转账。如果还没有，当时会走到注册。下面这篇是交易所账户教程，不是现在重新申请 Wallet Card 的办法：
 
-[Bitget 怎么注册入金](/articles/crypto/k3RVVcw4){card}
+[Bitget 怎么注册入金](/articles/bitget-registration-and-funding){card}
 
 在过去，Bitget 这个产品我们都只能用来购买加密产品。但是现在随着去年 Bitget 第一个喊出要做一个 UEX 交易所，之后也上了很多美股产品。
 
@@ -106,7 +108,7 @@ Bitget Wallet 帮助中心有一篇专门通知，标题是「中国大陆暂停
 
 若你是在比较其他卡，而不是继续找这张卡的新开法，可以回到对照页：
 
-[虚拟 U 卡深度对比：Bitget、Bybit、Gate 等七款卡，开卡费、消费成本、返现与支付绑定](/articles/vcard/ACGrkqnQ){card}
+[虚拟 U 卡深度对比：Bitget、Bybit、Gate 等七款卡，开卡费、消费成本、返现与支付绑定](/articles/crypto-payment-card-comparison){card}
 
 那如果你觉得这个内容对你有帮助的话，欢迎给我来一个一键三连了。
 

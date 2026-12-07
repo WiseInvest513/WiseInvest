@@ -1,5 +1,7 @@
 ---
 id: bank-broker-funding-details
+seoTitle: 券商入金资料怎么填？同名、收款人、银行账号与附言
+slug: brokerage-deposit-bank-details
 title: 第一次给券商入金：同名、收款资料与汇款附言怎么核对
 categoryId: bank
 articleType: tutorial
@@ -27,7 +29,7 @@ readTime: 10
 
 同样，eDDA 授权、FPS 转账和电汇不是三个可以随意替换的按钮。授权建立了怎样的扣款关系、是否需要另外发起入金，都应依相应服务流程核对；看到授权成功，不要自己推定资金已转走。
 
-[已有众安或 iFAST 账户，查看复星的实际入金图解](/articles/broker/myu8sVmc?series=hk-stock-funding){card}
+[已有众安或 iFAST 账户，查看复星的实际入金图解](/articles/fund-fosun-securities-with-za-bank-and-ifast?series=hk-stock-funding){card}
 
 ## 二、同名要求，核对的是哪两个人
 
@@ -83,7 +85,7 @@ IBKR 的官方问答说明，可以建立多家银行的入金资料，但银行
 
 “小额测试”也要符合双方门槛和费用条件。太小可能低于接收要求，固定费用也可能占去明显比例；测试金额应由实际规则决定，不照抄别人的数字。
 
-[先比较整笔汇款的总成本](/articles/bank/8492b3t5?series=hk-stock-funding){card}
+[先比较整笔汇款的总成本](/articles/currency-exchange-and-transfer-costs?series=hk-stock-funding){card}
 
 ## 五、从汇出到可用，保留三段证据
 
@@ -99,7 +101,7 @@ IBKR 的官方问答说明，可以建立多家银行的入金资料，但银行
 
 重复发一笔，不会自动修正前一笔漏填的附言。联系支持时，应围绕原交易提供证据，问清还缺哪项信息、由哪一端处理。
 
-[更完整的资金状态与到账排查](/articles/domestic/QKEIghQr?series=us-stock-zero-to-one){card}
+[更完整的资金状态与到账排查](/articles/brokerage-deposits-settlement-and-withdrawals?series=us-stock-zero-to-one){card}
 
 ## 六、三种填错场景，应该停在哪一步
 
@@ -134,4 +136,4 @@ IBKR 的官方问答说明，可以建立多家银行的入金资料，但银行
 
 [香港银行与券商的入金图解](/articles/series/hk-stock-funding#stage-transfers){card}
 [美资券商账户与资金路径](/articles/series/us-stock-funding){card}
-[账户余额与购买力](/articles/domestic/oe62xl0g?series=us-stock-zero-to-one){card}
+[账户余额与购买力](/articles/brokerage-cash-buying-power-and-margin?series=us-stock-zero-to-one){card}

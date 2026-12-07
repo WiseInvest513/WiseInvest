@@ -1,5 +1,6 @@
 ---
 id: anthropic-how-to-buy
+slug: how-to-buy-anthropic-stock
 guideAudience: 搜 Anthropic 股票怎么买、ANT 怎么买，或想确认股票代码和上市时间的人 | 已经看到 xANT 或 rANT，想分清和券商里真股票差别的人
 guideOutcomes: 分清券商真股 ANT、OKX 上的 xANT、Bitget 打新拿到的 rANT 分别是什么、是不是股东 | 知道公开轮认购已经结束，上市后按自己已有账户选择路径
 guidePrepare: 先确认自己要的是股东名册上的股票，还是价格敞口；再打开已有券商或交易所账户，看能否搜索到 ANT、xANT 或 rANT，不必先新开户。
@@ -11,10 +12,12 @@ readTime: 10
 tocDepth: 2
 imageLayout: guide
 authoringVersion: 1
-summary: ANT 已在纳斯达克上市。券商里买真股、OKX 上的 xANT、Bitget 打新拿到的 rANT，三条路买到的东西不一样。认购窗口已经结束，这篇对着讲现在怎么买。
+summary: Anthropic 股票 ANT 怎么买？分清券商普通股、OKX xANT 和 Bitget rANT 的权利与账户资格，核对代码、订单和费用；IPO 公开轮已结束，不再按旧窗口认购。
 ---
 
 Anthropic 已经上市了。2026 年 11 月 18 日，官方把发行价定在 83 美元，高于早先 70–78 美元的区间；11 月 19 日，它以代码 **ANT** 在纳斯达克开盘，11 月 20 日完成发行。现在再搜「Anthropic 股票怎么买」，要问的不是还能不能打新，而是：你准备买的，到底是不是股东名册上的那只股票。
+
+上市日期与定价可核对 [Anthropic 官方定价公告](https://www.anthropic.com/news/anthropic-prices-initial-public-offering)及 [SEC 发行完成披露](https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/ant-20261119.htm)。
 
 三条常见的路，买到的东西并不一样：
 
@@ -26,7 +29,7 @@ Anthropic 已经上市了。2026 年 11 月 18 日，官方把发行价定在 83
 
 公开轮认购已在 11 月 17 日结束。下面把三条路分开讲，你先对上自己手里的账户，再决定看哪一条。
 
-[Anthropic IPO 怎么看？估值判断与 Bitget 打新](/articles/crypto/u8bcPdDs){card}
+[Anthropic IPO 怎么看？估值判断与 Bitget 打新](/articles/anthropic-ipo-valuation-analysis){card}
 
 ## 一、Anthropic 股票怎么买？先分清三条路
 
@@ -36,7 +39,7 @@ Anthropic 已经上市了。2026 年 11 月 18 日，官方把发行价定在 83
 
 这两种差别，和「代币化美股是什么」是同一件事，只是这次具体到了 ANT：
 
-[代币化美股是什么？和券商买到的真股票有何区别](/articles/onchain/sWgrEF8f){card}
+[代币化美股是什么？和券商买到的真股票有何区别](/articles/tokenized-stocks-vs-real-shares){card}
 
 ## 二、怎么在券商账户里买 ANT 真股票？
 
@@ -46,7 +49,7 @@ Anthropic 已经上市了。2026 年 11 月 18 日，官方把发行价定在 83
 
 如果还没有账户，先看现在大陆用户还能开哪家、自己适不适合开，不要先被某一只新股带着去「找通道」：
 
-[大陆用户买美股还能开哪家？路径怎么选](/articles/broker/iy2fdMsF){card}
+[大陆用户买美股还能开哪家？路径怎么选](/articles/us-stock-investing-platforms-for-chinese-investors){card}
 
 开户、入金和交易权限，都要按你所在地的规则和券商审核来，资格不够就开不了，也完成不了入金。这篇只帮你把路径对上，不提供绕过开户、入金或监管资格限制的做法。
 
@@ -56,7 +59,7 @@ Anthropic 已经上市了。2026 年 11 月 18 日，官方把发行价定在 83
 
 OKX 上能看到的 **xANT**，属于代币化美股这一类产品：它跟踪的是 ANT 的价格，但这类产品通常并不让你直接持有上市公司股份，也不会因为持有 xANT 就自动变成股东。投票权一般不会到你手里；分红怎么处理、能不能提到自己的钱包，都要看产品条款，以及你账户里实际展示的资格。
 
-你所在地区能不能买，以 OKX 账户当天展示的为准。不要看见代码里有 ANT，就默认自己一定能交易。
+[OKX 的 xANT 上线说明](https://www.okx.com/help/okx-to-list-anthropic-xant)明确，它不提供 Anthropic 直接所有权或投票等股东权利。你所在地区能不能买，以本人账户当天展示为准，不能把公告中某一地区的购买入口推广到所有用户。
 
 xANT 和券商里的 ANT，不是「同一只股票的两个入口」，而是两种不同的东西。权利、托管和资格，回到代币化美股那篇对照更清楚。
 
@@ -66,9 +69,9 @@ xANT 和券商里的 ANT，不是「同一只股票的两个入口」，而是�
 
 公开轮已经结束：认购在 2026 年 11 月 17 日截止。现在不能再按打新文里的公开轮窗口去认购。当时的估值判断、发行方案和认购规则，还在打新原文里：
 
-[Anthropic IPO 怎么看？估值判断与 Bitget 打新](/articles/crypto/u8bcPdDs){card}
+[Anthropic IPO 怎么看？估值判断与 Bitget 打新](/articles/anthropic-ipo-valuation-analysis){card}
 
-如果你已经获配 rANT，它仍然不是股东名册上的股票。后续能不能在平台上交易、赎回安排是什么，以 Bitget 当时和现在的产品页面为准，这里不把未核到的交易规则写成步骤。
+Bitget 的[现货上线公告](https://www.bitget.com/asia/support/articles/12560603901016)已列明 rANT 于 2026 年 11 月 19 日上线。公开轮结束不等于 rANT 此后没有交易入口；符合资格的用户应在本人账户核对现货产品、可用交易时段、费用和订单状态。这里未新增实际下单演示，也不能把现货成交理解为取得 Anthropic 普通股；赎回与资产支持仍需阅读产品文件。
 
 ## 五、港股通有 ANT 吗？买 QDII 基金算买到 Anthropic 股票吗？
 

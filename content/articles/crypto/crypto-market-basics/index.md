@@ -1,5 +1,7 @@
 ---
 id: crypto-market-basics
+seoTitle: 加密货币市值和 FDV 怎么看？流通量、解锁与成交深度
+slug: crypto-market-cap-and-liquidity
 title: 币价低就是便宜吗？市值、流通量与成交深度怎么看
 categoryId: crypto
 articleType: concept
@@ -90,7 +92,7 @@ A 的单价只是 B 的万分之一，但按这一口径计算，A 的流通市�
 
 24 小时成交量记录过去发生的交易；订单簿展示现在挂着的报价。过去交易很多，不等于此刻某个平台能按当前价接住你的大额卖单。选择市价或限价时，这个区别会直接影响结果。[币安市价单原理](https://www.binance.com/en/academy/articles/what-is-a-market-order)
 
-[把报价变成一笔可核对的现货订单](/articles/crypto/ma48m64c?series=crypto-basics){card}
+[把报价变成一笔可核对的现货订单](/articles/bitcoin-spot-limit-and-market-orders?series=crypto-basics){card}
 
 ## 六、项目有人用，代币持有人得到什么
 
@@ -120,4 +122,4 @@ A 的单价只是 B 的万分之一，但按这一口径计算，A 的流通市�
 
 下一课把同样的问题用在稳定币上：既然目标是跟踪美元，为什么市场价格、赎回条件和最终回款仍然需要分别检查？
 
-[稳定币、美元与赎回](/articles/crypto/Iak9WJzd?series=crypto-basics){card}
+[稳定币、美元与赎回](/articles/usdt-usdc-and-stablecoins-explained?series=crypto-basics){card}

@@ -1,3 +1,4 @@
+import { canonicalArticleHref } from "@/lib/article-routes";
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { getPrisma, isDatabaseConfigured } from "@/lib/prisma";
@@ -101,7 +102,7 @@ export async function POST(request: Request) {
     url.origin !== "https://www.wise-invest.org" ||
     url.username ||
     url.password ||
-    url.pathname !== getArticleRoute(article)
+    canonicalArticleHref(url.pathname) !== getArticleRoute(article)
   )
     return json({ ok: false }, 400);
   const series = resolveArticleSeries(

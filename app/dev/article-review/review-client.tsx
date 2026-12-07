@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, Check, ChevronDown, Download, FileText, ImageIcon, Link2, Search } from "lucide-react";
-import { genUid } from "@/lib/article-uid";
+import { getArticleRoute } from "@/lib/article-routes";
 import type { Evidence, ReviewData, ReviewRecord } from "./types";
 import styles from "./review.module.css";
 
@@ -14,7 +14,7 @@ const categoryNames: Record<string, string> = { crypto: "加密交易所", broke
 const statusNames: Record<string, string> = { "has-referral": "含邀请信息", referral: "含邀请信息", "site-only": "仅福利页有入口", "benefits-only": "有福利，缺邀请入口", "public-registration": "普通注册 / 购买", "related-guide": "综合 / 关联教程", "no-referral": "未见邀请信息" };
 const invitationStatuses = new Set(["has-referral", "referral", "site-only", "benefits-only", "related-guide"]);
 const clean = (text: string) => text.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[*`]/g, "").replace(/^>\s*/g, "");
-const route = (id: string, category: string) => `/articles/${category}/${genUid(id)}`;
+const route = (id: string, category: string) => getArticleRoute({ id, categoryId: category });
 
 function SourceList({ title, entries }: { title: string; entries: Evidence[] }) {
   return <section className={styles.evidenceSection}>

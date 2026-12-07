@@ -9,7 +9,7 @@ import { parseArticleMarkdown } from '../scripts/lib/article-validation.mjs';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const PLAN = {
-  id: 'sample-concept', title: '从账户用途理解开户准备', categoryId: 'crypto', type: 'concept',
+  id: 'sample-concept', slug: 'sample-account-concept', title: '从账户用途理解开户准备', categoryId: 'crypto', type: 'concept',
   summary: '区分身份认证、资金转移与交易操作，按自己的任务准备资料并核对每一步结果。',
   date: '2026-11-06', access: 'PUBLIC', target: 'crypto/sample/article.md',
   guide: {
@@ -19,6 +19,15 @@ const PLAN = {
     status: '本文解释账户与资金的基本关系，不保证开户或交易成功；具体功能由真实账户状态决定。',
   },
   outline: ['账户与认证', '检查资金结果'],
+  seo: {
+    primaryQuery: '账户认证和入金有什么区别', intent: '概念解释',
+    readerScenario: '测试夹具：第一次准备交易账户，尚不清楚认证与资金之间的区别。',
+    slugRationale: '测试夹具：account concept 表达账户概念，不承诺具体平台开户。',
+    coverage: ['身份认证和资金结果两节'], notCovered: ['具体平台注册操作'], relatedArticles: [],
+    google: [{ query: '账户认证和入金有什么区别', checkedOn: '2026-12-07', locale: '测试夹具，非真实搜索证据',
+      searchUrl: 'https://www.google.com/search?q=账户认证和入金有什么区别', observedDomains: ['example.com'], resultTypes: ['测试用概念说明'],
+      observation: '此为自动测试的结构化样例，不声称执行过真实 Google 检索。' }],
+  },
 };
 const BODY = `# ${PLAN.title}\r\n\r\n先从使用账户的目的出发，认识身份核验与资金操作的区别。\r\n\r\n## 账户与认证\r\n\r\n身份核验需要本人真实资料，但通过核验不代表已经完成入金。\r\n\r\n## 五、检查资金结果\r\n\r\n转出后要检查收款账户的实际状态，不能把付款成功当作交易成交。\r\n`;
 function setRules(root, { publicRules = [], vipRules = [] } = {}) {
@@ -36,7 +45,7 @@ function fixture(t) {
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   for (const directory of ['lib', 'content/articles', 'public/images/articles/covers']) fs.mkdirSync(path.join(root, directory), { recursive: true });
   fs.writeFileSync(path.join(root, 'lib/articles-data.ts'), 'export const categories=[{id:"crypto"}]; export const subcategories=[{id:"exchange",categoryId:"crypto"}];');
-  for (const filename of ['article-registration.ts', 'article-uid.ts', 'article-release.ts', 'content-access.ts']) fs.copyFileSync(path.join(projectRoot, 'lib', filename), path.join(root, 'lib', filename));
+  for (const filename of ['article-registration.ts', 'article-uid.ts', 'article-release.ts', 'content-access.ts', 'article-routes.ts', 'article-url-registry.json']) fs.copyFileSync(path.join(projectRoot, 'lib', filename), path.join(root, 'lib', filename));
   fs.writeFileSync(path.join(root, 'lib/registration-brands.ts'), 'export function getRegistrationBrand(){return undefined;}');
   setRules(root);
   fs.writeFileSync(path.join(root, 'lib/article-library.ts'), 'export const articleSeries=[];');
@@ -57,6 +66,7 @@ function fixture(t) {
       visuals: '测试封面来自本地既有素材，尺寸与文件体积已核对。',
       referrals: '这篇概念文章没有邀请码、注册链接或优惠承诺。',
       access: '已核对文章统一公开阅读，未请求线上权限数据库。',
+      seo: '测试夹具验证搜索意图记录与最终审阅门禁，不代表实际关键词研究。',
     } };
   };
   const finish = input => finalizeDraft({ root, id: plan.id, review: input });
@@ -88,6 +98,26 @@ test('compose/check cannot run before a guide has been prepared', t => {
   assert.throws(() => f.check(), /prepare/);
   f.prepare();
   assert.throws(() => f.check(), /compose/);
+  assert(!fs.existsSync(f.target));
+});
+
+test('SEO evidence is required before creating a draft and must match its primary query', t => {
+  const f = fixture(t);
+  for (const change of [
+    p => { delete p.seo; },
+    p => { p.seo.google = []; },
+    p => { p.seo.primaryQuery = '另一个未检索的问题'; },
+    p => { p.seo.google[0].searchUrl = 'https://google.com.example.org/search?q=x'; },
+    p => { p.seo.google[0].checkedOn = '2026-02-30'; },
+    p => { p.seo.google[0].observation = '已搜索'; },
+  ]) {
+    const plan = structuredClone(f.plan); change(plan);
+    assert.throws(() => prepareDraft({ root: f.root, plan }), /SEO 计划/);
+    assert(!fs.existsSync(path.join(f.root, '.article-drafts')));
+  }
+  f.prepare(); f.compose();
+  const review = f.review(); delete review.checks.seo;
+  assert.throws(() => f.finish(review), /review.checks.seo/);
   assert(!fs.existsSync(f.target));
 });
 

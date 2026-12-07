@@ -10,6 +10,70 @@ export const articleCoverOmissions: Record<string, string> = {
 };
 
 export const articleCovers: Record<string, { src: string; alt: string; topics: string[] }> = {
+  "gate-exchange-guide": { src: "/images/articles/covers/gate-exchange-guide.webp", alt: "Gate 注册与买币：资格、链上入金与现货交易，账户和资金路径概念图", topics: ["Gate", "注册", "现货"] },
+  "ucard-subscribe-chatgpt": { src: "/images/articles/covers/ucard-subscribe-chatgpt.webp", alt: "U 卡订阅 ChatGPT：开卡、充值与官网付款，支付流程概念图", topics: ["U卡", "ChatGPT", "订阅"] },
+  "naval-leverage": { src: "/images/articles/covers/naval-leverage.webp", alt: "纳瓦尔所说的杠杆：劳动、产品与资本", topics: ["纳瓦尔", "杠杆"] },
+  "buffett-florida-1998-speech": { src: "/images/articles/covers/buffett-florida-1998-speech.webp", alt: "巴菲特 1998 年佛罗里达大学演讲中文全文", topics: ["巴菲特", "演讲"] },
+  "space-industry-top10-2026": { src: "/images/articles/covers/space-industry-top10-2026.webp", alt: "2026 商业航天十家公司：火箭、卫星与数据业务", topics: ["商业航天", "公司研究"] },
+  "sk-hynix-history": { src: "/images/articles/covers/sk-hynix-history.webp", alt: "SK 海力士四十年简史：DRAM、NAND 与 HBM", topics: ["海力士", "HBM"] },
+  "ai-capex-chain-map": { src: "/images/articles/covers/ai-capex-chain-map.webp", alt: "AI 资本开支产业链：从 GPU 到电力和软件回报", topics: ["AI", "资本开支"] },
+  "nasdaq-sp500-bluebook-guide": { src: "/images/articles/covers/nasdaq-sp500-bluebook-guide.webp", alt: "纳指与标普投资蓝皮书导读", topics: ["纳指", "标普500"] },
+  "easyclaw-ai-research-system": { src: "/images/articles/covers/easyclaw-ai-research-system.webp", alt: "EasyClaw AI 投研系统：选股、盯盘与逻辑跟踪", topics: ["AI", "投研"] },
+  "how-to-buy-bitcoin": {
+    src: "/images/articles/covers/how-to-buy-bitcoin.webp",
+    alt: "比特币怎么买：币安、Bitget 现货买入教程，图中标出币安交易对和买入按钮",
+    topics: ["比特币", "现货", "买币教程"],
+  },
+  "memory-hbm-dram-nand": {
+    src: "/images/articles/covers/memory-hbm-dram-nand.webp",
+    alt: "多生产一份 HBM，会少多少普通 DRAM？",
+    topics: ["存储","HBM","DRAM","NAND"],
+  },
+  "gpu-asic-industry": {
+    src: "/images/articles/covers/gpu-asic-industry.webp",
+    alt: "云厂商自研芯片，要跑多少请求才比买 GPU 划算？",
+    topics: ["AI 芯片","GPU","ASIC"],
+  },
+  "cloud-capex-supplier-revenue": {
+    src: "/images/articles/covers/cloud-capex-supplier-revenue.webp",
+    alt: "云厂商花 10 亿元建机房，芯片厂当季能记多少收入？",
+    topics: ["云与平台","AI 基础设施","资本开支"],
+  },
+  "apple-business-earnings": {
+    src: "/images/articles/covers/apple-business-earnings.webp",
+    alt: "苹果每股多赚的 1.38 美元，有多少来自股数减少？",
+    topics: ["硬件","服务","回购"],
+  },
+  "amazon-business-earnings": {
+    src: "/images/articles/covers/amazon-business-earnings.webp",
+    alt: "AWS 贡献了亚马逊过半经营利润，自由现金流为什么还在降？",
+    topics: ["电商","AWS","广告"],
+  },
+  "alphabet-business-earnings": {
+    src: "/images/articles/covers/alphabet-business-earnings.webp",
+    alt: "谷歌多赚的搜索广告费，能证明 AI 搜索赚钱吗？",
+    topics: ["搜索广告","云服务","AI"],
+  },
+  "meta-business-earnings": {
+    src: "/images/articles/covers/meta-business-earnings.webp",
+    alt: "Meta 的广告多卖了 22%，多赚的钱去了哪里？",
+    topics: ["广告","资本开支"],
+  },
+  "tesla-business-earnings": {
+    src: "/images/articles/covers/tesla-business-earnings.webp",
+    alt: "特斯拉少赚的汽车毛利，储能补上了多少？",
+    topics: ["汽车","储能"],
+  },
+  "adobe-business-earnings": {
+    src: "/images/articles/covers/adobe-business-earnings.webp",
+    alt: "设计师用了 Firefly，Adobe 就能多收一份钱吗？",
+    topics: ["订阅","ARR","AI 付费"],
+  },
+  "costco-business-earnings": {
+    src: "/images/articles/covers/costco-business-earnings.webp",
+    alt: "Costco 会员费涨了，顾客为什么还愿意回来？",
+    topics: ["零售","同店销售","会员费"],
+  },
   "us-earnings-reading": {
     src: "/images/articles/covers/us-earnings-reading.webp",
     alt: "一份美股财报怎么读？从营收、利润到现金流与公司指引",

@@ -50,7 +50,7 @@ test('assets must arrive before closure, and identity or account access is never
 test('article has only internal reading links and the established exchange code', () => {
   assert.doesNotMatch(body, /https?:\/\/|(?:www\.)?bitget\.com|!\[[^\]]*\]\(/i);
   assert.match(body, /\*\*wise5130\*\*，字母全部小写/);
-  assert.match(body, /\]\(\/articles\/crypto\/k3RVVcw4\)/);
+  assert.match(body, /\]\(\/articles\/bitget-registration-and-funding\)/);
   assert.match(body, /\]\(\/articles\/series\/exchange-referral\)/);
   assert.match(body, /Wise 可能获得平台佣金/);
   assert.match(body, /2026 年 11 月 5 日/);
@@ -58,7 +58,7 @@ test('article has only internal reading links and the established exchange code'
 
 test('existing guide and FAQ match the attributed 24-hour process and retain the policy difference', () => {
   const guide = read('app/guide/exchange-referral/page.tsx');
-  assert.match(guide, /genUid\("bitget-referral"\)/);
+  assert.match(guide, /getArticleRoute\(\{ id: "bitget-referral" \}\)/);
   assert.match(guide, /阅读完整 Bitget 处理指南/);
   assert.equal((guide.match(/据 Wise 反馈，注销完成后通常 24 小时即可重新注册/g) ?? []).length, 2);
   assert.equal((guide.match(/官方公开指南仍写同手机号、邮箱或身份证需等待 30 天/g) ?? []).length, 2);

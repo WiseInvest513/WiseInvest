@@ -1,0 +1,1099 @@
+{
+  "adobe-business-earnings": {
+    "slug": "adobe-ai-revenue-and-arr",
+    "legacyPaths": [
+      "/articles/adobe-subscriptions-arr-and-ai-revenue",
+      "/articles/companies/AGmY8oVD",
+      "/articles/strategy/AGmY8oVD"
+    ],
+    "storageKey": "/articles/companies/AGmY8oVD"
+  },
+  "ai-bubble-45-days": {
+    "slug": "ai-stock-selloff-november-2026",
+    "legacyPaths": [
+      "/articles/ai-stock-selloff-45-day-review",
+      "/articles/strategy/ciGoAHZf"
+    ],
+    "storageKey": "/articles/strategy/ciGoAHZf"
+  },
+  "ai-capex-chain-map": {
+    "slug": "ai-infrastructure-supply-chain",
+    "legacyPaths": [
+      "/articles/ai-capital-spending-supply-chain",
+      "/articles/industry/k6MsLLgB"
+    ],
+    "storageKey": "/articles/industry/k6MsLLgB"
+  },
+  "alphabet-business-earnings": {
+    "slug": "google-ai-search-advertising-revenue",
+    "legacyPaths": [
+      "/articles/alphabet-search-cloud-and-ai-earnings",
+      "/articles/companies/oSGTX98g",
+      "/articles/strategy/oSGTX98g"
+    ],
+    "storageKey": "/articles/companies/oSGTX98g"
+  },
+  "amazon-business-earnings": {
+    "slug": "amazon-aws-profits-and-free-cash-flow",
+    "legacyPaths": [
+      "/articles/amazon-aws-profits-and-cash-flow",
+      "/articles/companies/AcFf90Ak",
+      "/articles/strategy/AcFf90Ak"
+    ],
+    "storageKey": "/articles/companies/AcFf90Ak"
+  },
+  "anthropic-how-to-buy": {
+    "slug": "how-to-buy-anthropic-stock",
+    "legacyPaths": [
+      "/articles/broker/gmoScHqH"
+    ],
+    "storageKey": "/articles/broker/gmoScHqH"
+  },
+  "anthropic-ipo": {
+    "slug": "anthropic-ipo-valuation-analysis",
+    "legacyPaths": [
+      "/articles/anthropic-ipo-valuation-and-subscription",
+      "/articles/crypto/u8bcPdDs"
+    ],
+    "storageKey": "/articles/crypto/u8bcPdDs"
+  },
+  "aomenmayi-register": {
+    "slug": "ant-bank-macao-account-opening",
+    "legacyPaths": [
+      "/articles/bank/oYC1uLNW"
+    ],
+    "storageKey": "/articles/bank/oYC1uLNW"
+  },
+  "apple-business-earnings": {
+    "slug": "apple-stock-buybacks-and-eps",
+    "legacyPaths": [
+      "/articles/apple-services-buybacks-and-earnings",
+      "/articles/companies/S4nEpqMo",
+      "/articles/strategy/S4nEpqMo"
+    ],
+    "storageKey": "/articles/companies/S4nEpqMo"
+  },
+  "AppleID": {
+    "slug": "apple-account-registration-and-region-change",
+    "legacyPaths": [
+      "/articles/outside/W42fm0P2"
+    ],
+    "storageKey": "/articles/outside/W42fm0P2"
+  },
+  "bank-account-preparation": {
+    "slug": "overseas-bank-account-opening-checklist",
+    "legacyPaths": [
+      "/articles/bank-account-opening-checklist",
+      "/articles/bank/Gg32UQeX"
+    ],
+    "storageKey": "/articles/bank/Gg32UQeX"
+  },
+  "bank-broker-funding-details": {
+    "slug": "brokerage-deposit-bank-details",
+    "legacyPaths": [
+      "/articles/bank/UGqsjayG"
+    ],
+    "storageKey": "/articles/bank/UGqsjayG"
+  },
+  "bank-fx-transfer-cost": {
+    "slug": "currency-exchange-and-transfer-costs",
+    "legacyPaths": [
+      "/articles/bank/8492b3t5"
+    ],
+    "storageKey": "/articles/bank/8492b3t5"
+  },
+  "BBAE": {
+    "slug": "bbae-account-opening-and-funding",
+    "legacyPaths": [
+      "/articles/broker/I0AIBXus"
+    ],
+    "storageKey": "/articles/broker/I0AIBXus"
+  },
+  "bbae-schwab-ibkr-comparison": {
+    "slug": "bbae-schwab-interactive-brokers-comparison",
+    "legacyPaths": [
+      "/articles/broker/MSUuI0Ln"
+    ],
+    "storageKey": "/articles/broker/MSUuI0Ln"
+  },
+  "beesim-guide": {
+    "slug": "beesim-travel-esim-guide",
+    "legacyPaths": [
+      "/articles/simcard/OgtIzhMm"
+    ],
+    "storageKey": "/articles/simcard/OgtIzhMm"
+  },
+  "Benpay-vcard": {
+    "slug": "benpay-delta-card-guide",
+    "legacyPaths": [
+      "/articles/vcard/oCyhotvX"
+    ],
+    "storageKey": "/articles/vcard/oCyhotvX"
+  },
+  "biance-guide": {
+    "slug": "how-to-buy-crypto-on-binance",
+    "legacyPaths": [
+      "/articles/crypto/GaM38JYk"
+    ],
+    "storageKey": "/articles/crypto/GaM38JYk"
+  },
+  "binance-referral": {
+    "slug": "add-binance-referral-code-after-registration",
+    "legacyPaths": [
+      "/articles/binance-referral-code-after-registration",
+      "/articles/crypto/2WaKMVIz"
+    ],
+    "storageKey": "/articles/crypto/2WaKMVIz"
+  },
+  "bit-account-guide": {
+    "slug": "bit-stock-account-opening-and-funding",
+    "legacyPaths": [
+      "/articles/broker/YgNQGO57"
+    ],
+    "storageKey": "/articles/broker/YgNQGO57"
+  },
+  "bit-comparison": {
+    "slug": "bit-stock-trading-review-and-comparison",
+    "legacyPaths": [
+      "/articles/bit-vs-brokers-and-tokenized-stocks",
+      "/articles/broker/AEXjQDo5"
+    ],
+    "storageKey": "/articles/broker/AEXjQDo5"
+  },
+  "bitget-exchange": {
+    "slug": "bitget-registration-and-funding",
+    "legacyPaths": [
+      "/articles/crypto/k3RVVcw4"
+    ],
+    "storageKey": "/articles/crypto/k3RVVcw4"
+  },
+  "bitget-referral": {
+    "slug": "bitget-referral-code-change-and-binding",
+    "legacyPaths": [
+      "/articles/crypto/o85j85GH"
+    ],
+    "storageKey": "/articles/crypto/o85j85GH"
+  },
+  "bitget-vcard": {
+    "slug": "bitget-wallet-card-eligibility-and-application",
+    "legacyPaths": [
+      "/articles/bitget-wallet-card-application",
+      "/articles/vcard/WK8p1cCV"
+    ],
+    "storageKey": "/articles/vcard/WK8p1cCV"
+  },
+  "biyapay": {
+    "slug": "biyapay-stock-trading-and-remittance",
+    "legacyPaths": [
+      "/articles/biyapay-account-card-and-stock-trading",
+      "/articles/onchain/KewUM4Og"
+    ],
+    "storageKey": "/articles/onchain/KewUM4Og"
+  },
+  "broadcom-business-earnings": {
+    "slug": "broadcom-business-and-earnings",
+    "legacyPaths": [
+      "/articles/companies/wKrDdemb",
+      "/articles/strategy/wKrDdemb"
+    ],
+    "storageKey": "/articles/strategy/wKrDdemb"
+  },
+  "buffett-florida-1998-speech": {
+    "slug": "warren-buffett-florida-speech-1998-chinese",
+    "legacyPaths": [
+      "/articles/strategy/Wy48PP4d",
+      "/articles/warren-buffett-florida-speech-1998"
+    ],
+    "storageKey": "/articles/strategy/Wy48PP4d"
+  },
+  "bybit-guide": {
+    "slug": "bybit-registration-and-eligibility",
+    "legacyPaths": [
+      "/articles/crypto/e6utod7B"
+    ],
+    "storageKey": "/articles/crypto/e6utod7B"
+  },
+  "bybit-vcard": {
+    "slug": "bybit-card-eligibility-and-application",
+    "legacyPaths": [
+      "/articles/vcard/wYKRLDvK"
+    ],
+    "storageKey": "/articles/vcard/wYKRLDvK"
+  },
+  "chatgpt-how-to-subscribe": {
+    "slug": "how-to-subscribe-to-chatgpt-plus",
+    "legacyPaths": [
+      "/articles/ai/AvKolCFm",
+      "/articles/how-to-subscribe-to-chatgpt"
+    ],
+    "storageKey": "/articles/ai/AvKolCFm"
+  },
+  "chatgpt-which-card": {
+    "slug": "cards-for-chatgpt-subscription",
+    "legacyPaths": [
+      "/articles/ai/4yMMHKEa"
+    ],
+    "storageKey": "/articles/ai/4yMMHKEa"
+  },
+  "claude-how-to-subscribe": {
+    "slug": "how-to-subscribe-to-claude",
+    "legacyPaths": [
+      "/articles/ai/YsTIeg2d"
+    ],
+    "storageKey": "/articles/ai/YsTIeg2d"
+  },
+  "cloud-capex-supplier-revenue": {
+    "slug": "cloud-capex-and-supplier-revenue-recognition",
+    "legacyPaths": [
+      "/articles/cloud-capex-to-supplier-revenue",
+      "/articles/industry/Ggzte24M",
+      "/articles/strategy/Ggzte24M"
+    ],
+    "storageKey": "/articles/industry/Ggzte24M"
+  },
+  "collective-ipo-guide": {
+    "slug": "a-share-pooled-ipo-subscription",
+    "legacyPaths": [
+      "/articles/domestic/mcfytGaB"
+    ],
+    "storageKey": "/articles/domestic/mcfytGaB"
+  },
+  "costco-business-earnings": {
+    "slug": "costco-membership-fees-and-renewal-rates",
+    "legacyPaths": [
+      "/articles/companies/KSzSLbOd",
+      "/articles/costco-membership-and-retail-earnings",
+      "/articles/strategy/KSzSLbOd"
+    ],
+    "storageKey": "/articles/companies/KSzSLbOd"
+  },
+  "crypto-account-security": {
+    "slug": "crypto-account-security-and-recovery",
+    "legacyPaths": [
+      "/articles/crypto/kYI0KszR"
+    ],
+    "storageKey": "/articles/crypto/kYI0KszR"
+  },
+  "crypto-buying-platforms": {
+    "slug": "how-to-choose-a-crypto-exchange",
+    "legacyPaths": [
+      "/articles/crypto/gHntO7zV"
+    ],
+    "storageKey": "/articles/crypto/gHntO7zV"
+  },
+  "crypto-c2c-freeze": {
+    "slug": "p2p-crypto-bank-account-freeze",
+    "legacyPaths": [
+      "/articles/crypto/eGSleJwI"
+    ],
+    "storageKey": "/articles/crypto/eGSleJwI"
+  },
+  "crypto-c2c-funding": {
+    "slug": "how-to-buy-usdt-with-p2p",
+    "legacyPaths": [
+      "/articles/crypto/mk7xplfU"
+    ],
+    "storageKey": "/articles/crypto/mk7xplfU"
+  },
+  "crypto-cost-and-profit": {
+    "slug": "crypto-trading-costs-and-profit-calculation",
+    "legacyPaths": [
+      "/articles/crypto/IGa4mDO7"
+    ],
+    "storageKey": "/articles/crypto/IGa4mDO7"
+  },
+  "crypto-explorer-reading": {
+    "slug": "crypto-transaction-confirmed-but-not-received",
+    "legacyPaths": [
+      "/articles/crypto/mEdwAAcA",
+      "/articles/how-to-read-blockchain-transactions"
+    ],
+    "storageKey": "/articles/crypto/mEdwAAcA"
+  },
+  "crypto-first-spot-trade": {
+    "slug": "bitcoin-spot-limit-and-market-orders",
+    "legacyPaths": [
+      "/articles/crypto/ma48m64c",
+      "/articles/first-bitcoin-spot-trade"
+    ],
+    "storageKey": "/articles/crypto/ma48m64c"
+  },
+  "crypto-first-steps": {
+    "slug": "bitcoin-ethereum-and-usdt-explained",
+    "legacyPaths": [
+      "/articles/crypto/UOMdQwU3"
+    ],
+    "storageKey": "/articles/crypto/UOMdQwU3"
+  },
+  "crypto-market-basics": {
+    "slug": "crypto-market-cap-and-liquidity",
+    "legacyPaths": [
+      "/articles/crypto/IKsi0yub"
+    ],
+    "storageKey": "/articles/crypto/IKsi0yub"
+  },
+  "crypto-practice-check": {
+    "slug": "crypto-trading-practice-exercises",
+    "legacyPaths": [
+      "/articles/crypto-investing-practice-checklist",
+      "/articles/crypto/iIVX1Cpu"
+    ],
+    "storageKey": "/articles/crypto/iIVX1Cpu"
+  },
+  "crypto-selling-and-cashout": {
+    "slug": "how-to-sell-crypto-and-cash-out",
+    "legacyPaths": [
+      "/articles/crypto/S0Ao7yaY"
+    ],
+    "storageKey": "/articles/crypto/S0Ao7yaY"
+  },
+  "crypto-spot-futures": {
+    "slug": "crypto-spot-vs-futures-trading",
+    "legacyPaths": [
+      "/articles/crypto-spot-margin-and-futures",
+      "/articles/crypto/gQbW1WDG"
+    ],
+    "storageKey": "/articles/crypto/gQbW1WDG"
+  },
+  "crypto-stablecoin-basics": {
+    "slug": "usdt-usdc-and-stablecoins-explained",
+    "legacyPaths": [
+      "/articles/crypto/Iak9WJzd"
+    ],
+    "storageKey": "/articles/crypto/Iak9WJzd"
+  },
+  "crypto-transfer-basics": {
+    "slug": "how-to-transfer-crypto",
+    "legacyPaths": [
+      "/articles/crypto/oWHIVCLt"
+    ],
+    "storageKey": "/articles/crypto/oWHIVCLt"
+  },
+  "crypto-wallet-first-use": {
+    "slug": "metamask-wallet-setup-and-recovery",
+    "legacyPaths": [
+      "/articles/crypto/EglOot9G",
+      "/articles/how-to-set-up-a-crypto-wallet"
+    ],
+    "storageKey": "/articles/crypto/EglOot9G"
+  },
+  "crypto-wallet-permissions": {
+    "slug": "crypto-wallet-approvals-and-signatures",
+    "legacyPaths": [
+      "/articles/crypto/gayJJIqO"
+    ],
+    "storageKey": "/articles/crypto/gayJJIqO"
+  },
+  "december-2026-account-rewards": {
+    "slug": "account-opening-rewards-december-2026",
+    "legacyPaths": [
+      "/articles/broker/Y6pzcpBm",
+      "/articles/offers/Y6pzcpBm"
+    ],
+    "storageKey": "/articles/offers/Y6pzcpBm"
+  },
+  "diyi": {
+    "slug": "firstrade-account-opening",
+    "legacyPaths": [
+      "/articles/broker/eKIyMXl8"
+    ],
+    "storageKey": "/articles/broker/eKIyMXl8"
+  },
+  "domestic-hk-us-guide": {
+    "slug": "hong-kong-us-stock-investing-preparation",
+    "legacyPaths": [
+      "/articles/domestic/8y8UjTwP",
+      "/articles/hong-kong-us-stock-investing-for-beginners"
+    ],
+    "storageKey": "/articles/domestic/8y8UjTwP"
+  },
+  "earnings-expectations-guide": {
+    "slug": "earnings-beats-expectations-and-guidance",
+    "legacyPaths": [
+      "/articles/earnings/egpEsZ4s",
+      "/articles/strategy/egpEsZ4s"
+    ],
+    "storageKey": "/articles/strategy/egpEsZ4s"
+  },
+  "easyclaw-ai-research-system": {
+    "slug": "easyclaw-ai-investment-research",
+    "legacyPaths": [
+      "/articles/ai/mGErJPTb"
+    ],
+    "storageKey": "/articles/ai/mGErJPTb"
+  },
+  "etf-historical-drawdowns": {
+    "slug": "nasdaq-sp500-historical-drawdowns",
+    "legacyPaths": [
+      "/articles/index/Cor9u5oW"
+    ],
+    "storageKey": "/articles/index/Cor9u5oW"
+  },
+  "etf-how-it-works": {
+    "slug": "how-etfs-work",
+    "legacyPaths": [
+      "/articles/index/OOy6MP9A"
+    ],
+    "storageKey": "/articles/index/OOy6MP9A"
+  },
+  "etf-major-products": {
+    "slug": "spy-voo-qqq-vti-etf-comparison",
+    "legacyPaths": [
+      "/articles/index/ekPFyBVH",
+      "/articles/spy-qqq-vti-etf-comparison"
+    ],
+    "storageKey": "/articles/index/ekPFyBVH"
+  },
+  "etf-nasdaq-vs-sp500": {
+    "slug": "nasdaq-100-vs-sp500",
+    "legacyPaths": [
+      "/articles/index/OYI4svII"
+    ],
+    "storageKey": "/articles/index/OYI4svII"
+  },
+  "etf-premium-nav": {
+    "slug": "qdii-etf-premiums-and-net-asset-value",
+    "legacyPaths": [
+      "/articles/index/ammF22zK"
+    ],
+    "storageKey": "/articles/index/ammF22zK"
+  },
+  "etf-understand-returns": {
+    "slug": "etf-index-and-portfolio-returns",
+    "legacyPaths": [
+      "/articles/index/E4W4l3nh"
+    ],
+    "storageKey": "/articles/index/E4W4l3nh"
+  },
+  "futu-broker": {
+    "slug": "fosun-securities-account-opening",
+    "legacyPaths": [
+      "/articles/broker/sQSbLRe8"
+    ],
+    "storageKey": "/articles/broker/sQSbLRe8"
+  },
+  "galaxy-etf-guide": {
+    "slug": "china-galaxy-etf-minimum-commission",
+    "legacyPaths": [
+      "/articles/china-galaxy-etf-commission-guide",
+      "/articles/domestic/o0RA5e1p"
+    ],
+    "storageKey": "/articles/domestic/o0RA5e1p"
+  },
+  "gamsgo-guide": {
+    "slug": "gamsgo-subscription-guide",
+    "legacyPaths": [
+      "/articles/ai/AYoe5wH7"
+    ],
+    "storageKey": "/articles/ai/AYoe5wH7"
+  },
+  "gate-exchange-guide": {
+    "slug": "gate-registration-deposit-and-spot-trading",
+    "legacyPaths": [
+      "/articles/crypto/2uaTHW0z"
+    ],
+    "storageKey": "/articles/gate-registration-deposit-and-spot-trading"
+  },
+  "Gate-vcard": {
+    "slug": "gate-card-application-and-payments",
+    "legacyPaths": [
+      "/articles/vcard/GUhygjYV"
+    ],
+    "storageKey": "/articles/vcard/GUhygjYV"
+  },
+  "giffgaff-guide": {
+    "slug": "giffgaff-activation-roaming-and-number-retention",
+    "legacyPaths": [
+      "/articles/simcard/isBZdnTm"
+    ],
+    "storageKey": "/articles/simcard/isBZdnTm"
+  },
+  "google-id": {
+    "slug": "google-account-registration-and-security",
+    "legacyPaths": [
+      "/articles/outside/qGuejeoD"
+    ],
+    "storageKey": "/articles/outside/qGuejeoD"
+  },
+  "gpu-asic-industry": {
+    "slug": "gpu-vs-asic-cost-comparison",
+    "legacyPaths": [
+      "/articles/gpu-vs-asic-costs-and-economics",
+      "/articles/industry/SKoSZq0x",
+      "/articles/strategy/SKoSZq0x"
+    ],
+    "storageKey": "/articles/industry/SKoSZq0x"
+  },
+  "hk-bank-comparison": {
+    "slug": "hong-kong-bank-account-comparison",
+    "legacyPaths": [
+      "/articles/bank/OmOzlPII"
+    ],
+    "storageKey": "/articles/bank/OmOzlPII"
+  },
+  "hk-sg-broker-comparison": {
+    "slug": "hong-kong-singapore-broker-fees-comparison",
+    "legacyPaths": [
+      "/articles/broker/sc92EhAt",
+      "/articles/hong-kong-singapore-broker-comparison"
+    ],
+    "storageKey": "/articles/broker/sc92EhAt"
+  },
+  "how-to-buy-bitcoin": {
+    "slug": "how-to-buy-bitcoin",
+    "legacyPaths": [
+      "/articles/crypto/6Wi6bgLU"
+    ],
+    "storageKey": "/articles/crypto/6Wi6bgLU"
+  },
+  "huifeng-register": {
+    "slug": "hsbc-one-account-opening-and-fees",
+    "legacyPaths": [
+      "/articles/bank/WoxUXncV"
+    ],
+    "storageKey": "/articles/bank/WoxUXncV"
+  },
+  "huili": {
+    "slug": "welab-bank-account-opening",
+    "legacyPaths": [
+      "/articles/bank/wMpXaoI5"
+    ],
+    "storageKey": "/articles/bank/wMpXaoI5"
+  },
+  "IBKR": {
+    "slug": "interactive-brokers-account-opening",
+    "legacyPaths": [
+      "/articles/broker/2Uh6hvvZ"
+    ],
+    "storageKey": "/articles/broker/2Uh6hvvZ"
+  },
+  "idifferentIndex": {
+    "slug": "exchange-traded-vs-off-exchange-funds",
+    "legacyPaths": [
+      "/articles/index/26IkwBvR"
+    ],
+    "storageKey": "/articles/index/26IkwBvR"
+  },
+  "ifas-fuxing": {
+    "slug": "fund-fosun-securities-with-za-bank-and-ifast",
+    "legacyPaths": [
+      "/articles/broker/myu8sVmc"
+    ],
+    "storageKey": "/articles/broker/myu8sVmc"
+  },
+  "ifast-guide": {
+    "slug": "ifast-global-bank-account-opening",
+    "legacyPaths": [
+      "/articles/bank/AARzryKJ"
+    ],
+    "storageKey": "/articles/bank/AARzryKJ"
+  },
+  "immersive-translate-guide": {
+    "slug": "immersive-translate-guide",
+    "legacyPaths": [
+      "/articles/ai/cAXKfeOo"
+    ],
+    "storageKey": "/articles/ai/cAXKfeOo"
+  },
+  "index-guide": {
+    "slug": "how-to-choose-nasdaq-sp500-funds",
+    "legacyPaths": [
+      "/articles/index/KGs3Ns3k"
+    ],
+    "storageKey": "/articles/index/KGs3Ns3k"
+  },
+  "index-practice": {
+    "slug": "how-to-buy-index-funds-on-alipay",
+    "legacyPaths": [
+      "/articles/index/mSIqvwVp"
+    ],
+    "storageKey": "/articles/index/mSIqvwVp"
+  },
+  "index-qa-1": {
+    "slug": "nasdaq-sp500-dca-vs-lump-sum",
+    "legacyPaths": [
+      "/articles/index/iAj0LfIU",
+      "/articles/nasdaq-sp500-investing-beginner-questions"
+    ],
+    "storageKey": "/articles/index/iAj0LfIU"
+  },
+  "index-qa-2": {
+    "slug": "nasdaq-sp500-portfolio-management-questions",
+    "legacyPaths": [
+      "/articles/index/eq4k5aIU"
+    ],
+    "storageKey": "/articles/index/eq4k5aIU"
+  },
+  "indexStock": {
+    "slug": "stocks-bonds-funds-and-indexes-explained",
+    "legacyPaths": [
+      "/articles/index/UO8oZS5M"
+    ],
+    "storageKey": "/articles/index/UO8oZS5M"
+  },
+  "jianhang": {
+    "slug": "ccb-asia-account-opening",
+    "legacyPaths": [
+      "/articles/bank/0uzSFs7d"
+    ],
+    "storageKey": "/articles/bank/0uzSFs7d"
+  },
+  "jianzheng": {
+    "slug": "overseas-bank-account-opening-without-travel",
+    "legacyPaths": [
+      "/articles/bank/QonLSJp0",
+      "/articles/overseas-bank-witness-account-opening"
+    ],
+    "storageKey": "/articles/bank/QonLSJp0"
+  },
+  "jiaxin": {
+    "slug": "charles-schwab-account-opening",
+    "legacyPaths": [
+      "/articles/broker/MWyWMwwN"
+    ],
+    "storageKey": "/articles/broker/MWyWMwwN"
+  },
+  "kraken-guide": {
+    "slug": "kraken-registration-deposit-withdrawal-guide",
+    "legacyPaths": [
+      "/articles/crypto/QWWO6E4L",
+      "/articles/kraken-bank-withdrawal-guide",
+      "/articles/kraken-pro-registration-and-trading"
+    ],
+    "storageKey": "/articles/crypto/QWWO6E4L"
+  },
+  "memory-hbm-dram-nand": {
+    "slug": "hbm-production-impact-on-dram-supply",
+    "legacyPaths": [
+      "/articles/hbm-dram-nand-and-memory-capacity",
+      "/articles/industry/yS2J8QsH",
+      "/articles/strategy/yS2J8QsH"
+    ],
+    "storageKey": "/articles/industry/yS2J8QsH"
+  },
+  "meta-business-earnings": {
+    "slug": "meta-ad-revenue-and-ai-capex",
+    "legacyPaths": [
+      "/articles/companies/QesOoRI5",
+      "/articles/meta-advertising-profits-and-ai-spending",
+      "/articles/strategy/QesOoRI5"
+    ],
+    "storageKey": "/articles/companies/QesOoRI5"
+  },
+  "micron-business-earnings": {
+    "slug": "micron-dram-nand-hbm-and-earnings",
+    "legacyPaths": [
+      "/articles/companies/KcMPRAT8",
+      "/articles/strategy/KcMPRAT8"
+    ],
+    "storageKey": "/articles/strategy/KcMPRAT8"
+  },
+  "microsoft-ai-earnings": {
+    "slug": "microsoft-ai-capex-and-azure-growth",
+    "legacyPaths": [
+      "/articles/companies/6opDPqlZ",
+      "/articles/microsoft-ai-azure-and-capital-spending",
+      "/articles/strategy/6opDPqlZ"
+    ],
+    "storageKey": "/articles/strategy/6opDPqlZ"
+  },
+  "MP-vcard": {
+    "slug": "mpcard-application-and-mobile-payments",
+    "legacyPaths": [
+      "/articles/vcard/ou6gFWrn"
+    ],
+    "storageKey": "/articles/vcard/ou6gFWrn"
+  },
+  "nasdaq-fund-company-earnings": {
+    "slug": "company-earnings-and-nasdaq-funds",
+    "legacyPaths": [
+      "/articles/earnings/4QEsNWtz",
+      "/articles/index/4QEsNWtz",
+      "/articles/why-company-earnings-matter-for-nasdaq-funds"
+    ],
+    "storageKey": "/articles/index/4QEsNWtz"
+  },
+  "nasdaq-investment-guide": {
+    "slug": "nasdaq-100-investment-options",
+    "legacyPaths": [
+      "/articles/how-to-invest-in-the-nasdaq-100",
+      "/articles/index/gCSTzdEB"
+    ],
+    "storageKey": "/articles/index/gCSTzdEB"
+  },
+  "nasdaq-sp500-bluebook-guide": {
+    "slug": "nasdaq-sp500-investing-bluebook",
+    "legacyPaths": [
+      "/articles/index/WsDgdUNc"
+    ],
+    "storageKey": "/articles/index/WsDgdUNc"
+  },
+  "naval-leverage": {
+    "slug": "naval-ravikant-types-of-leverage",
+    "legacyPaths": [
+      "/articles/strategy/a6yXomPT"
+    ],
+    "storageKey": "/articles/strategy/a6yXomPT"
+  },
+  "nvidia-business-earnings": {
+    "slug": "nvidia-earnings-analysis",
+    "legacyPaths": [
+      "/articles/companies/A8DSBTUH",
+      "/articles/nvidia-business-and-earnings",
+      "/articles/strategy/A8DSBTUH"
+    ],
+    "storageKey": "/articles/strategy/A8DSBTUH"
+  },
+  "okx-guide": {
+    "slug": "how-to-buy-crypto-on-okx",
+    "legacyPaths": [
+      "/articles/crypto/mAPQm7WZ"
+    ],
+    "storageKey": "/articles/crypto/mAPQm7WZ"
+  },
+  "overseas-mobile-basics": {
+    "slug": "overseas-phone-numbers-and-esim",
+    "legacyPaths": [
+      "/articles/simcard/CodivdRd"
+    ],
+    "storageKey": "/articles/simcard/CodivdRd"
+  },
+  "overseas-start": {
+    "slug": "overseas-accounts-apps-and-phone-setup",
+    "legacyPaths": [
+      "/articles/outside/ysRBlPBJ"
+    ],
+    "storageKey": "/articles/outside/ysRBlPBJ"
+  },
+  "passive-millionaire": {
+    "slug": "dollar-cost-averaging-and-compound-growth",
+    "legacyPaths": [
+      "/articles/index/uikdmSlX"
+    ],
+    "storageKey": "/articles/index/uikdmSlX"
+  },
+  "pingan": {
+    "slug": "ping-an-digital-bank-account-opening",
+    "legacyPaths": [
+      "/articles/bank/wgBs7jp3"
+    ],
+    "storageKey": "/articles/bank/wgBs7jp3"
+  },
+  "predict": {
+    "slug": "predict-fun-beginners-guide",
+    "legacyPaths": [
+      "/articles/predict/4mu5Ts1h"
+    ],
+    "storageKey": "/articles/predict/4mu5Ts1h"
+  },
+  "qqq-buying-walkthrough": {
+    "slug": "how-to-buy-nasdaq-funds-step-by-step",
+    "legacyPaths": [
+      "/articles/index/sobbWYSr",
+      "/articles/nasdaq-fund-buying-walkthrough"
+    ],
+    "storageKey": "/articles/index/sobbWYSr"
+  },
+  "quarterly-company-checklist": {
+    "slug": "quarterly-earnings-tracking-checklist",
+    "legacyPaths": [
+      "/articles/earnings/y6avwMe0",
+      "/articles/quarterly-company-research-checklist",
+      "/articles/strategy/y6avwMe0"
+    ],
+    "storageKey": "/articles/strategy/y6avwMe0"
+  },
+  "safepal-bank-remittance": {
+    "slug": "safepal-fiat24-remittance-to-china",
+    "legacyPaths": [
+      "/articles/transfers/64Tu8Za3"
+    ],
+    "storageKey": "/articles/transfers/64Tu8Za3"
+  },
+  "safepal-vcard": {
+    "slug": "safepal-fiat24-card-guide",
+    "legacyPaths": [
+      "/articles/vcard/E4lD5AIn"
+    ],
+    "storageKey": "/articles/vcard/E4lD5AIn"
+  },
+  "safepal-za-ibkr-funding": {
+    "slug": "fund-interactive-brokers-with-safepal-and-za-bank",
+    "legacyPaths": [
+      "/articles/transfers/oO9I9Hu6"
+    ],
+    "storageKey": "/articles/transfers/oO9I9Hu6"
+  },
+  "SGB-register": {
+    "slug": "singapore-gulf-bank-account-opening",
+    "legacyPaths": [
+      "/articles/bank/cu2u5jRN"
+    ],
+    "storageKey": "/articles/bank/cu2u5jRN"
+  },
+  "sk-hynix-history": {
+    "slug": "sk-hynix-history-and-hbm",
+    "legacyPaths": [
+      "/articles/industry/Ug30DMX8"
+    ],
+    "storageKey": "/articles/industry/Ug30DMX8"
+  },
+  "sp500-midterm-strategy": {
+    "slug": "sp500-midterm-election-strategy",
+    "legacyPaths": [
+      "/articles/strategy/0MvN7QOf"
+    ],
+    "storageKey": "/articles/strategy/0MvN7QOf"
+  },
+  "space-industry-top10-2026": {
+    "slug": "space-industry-stocks-2026",
+    "legacyPaths": [
+      "/articles/industry/28IHgPle"
+    ],
+    "storageKey": "/articles/industry/28IHgPle"
+  },
+  "spacex-how-to-buy": {
+    "slug": "how-to-buy-spacex-stock",
+    "legacyPaths": [
+      "/articles/broker/Ya0o4rnr"
+    ],
+    "storageKey": "/articles/broker/Ya0o4rnr"
+  },
+  "stablestock": {
+    "slug": "stablestock-hong-kong-stock-investing",
+    "legacyPaths": [
+      "/articles/onchain/4OUbYina"
+    ],
+    "storageKey": "/articles/onchain/4OUbYina"
+  },
+  "starryblu-is-ucard": {
+    "slug": "starryblu-vs-crypto-payment-cards",
+    "legacyPaths": [
+      "/articles/vcard/G2qMg3lr"
+    ],
+    "storageKey": "/articles/vcard/G2qMg3lr"
+  },
+  "starryblu-passport-kyc": {
+    "slug": "starryblu-passport-and-kyc-requirements",
+    "legacyPaths": [
+      "/articles/vcard/KMFe76bc"
+    ],
+    "storageKey": "/articles/vcard/KMFe76bc"
+  },
+  "StarryBlu-vcard": {
+    "slug": "starryblu-account-and-card-guide",
+    "legacyPaths": [
+      "/articles/vcard/uQfN0J0j"
+    ],
+    "storageKey": "/articles/vcard/uQfN0J0j"
+  },
+  "starryblu-vs-wise": {
+    "slug": "starryblu-vs-wise",
+    "legacyPaths": [
+      "/articles/vcard/qQ8fTcmD"
+    ],
+    "storageKey": "/articles/vcard/qQ8fTcmD"
+  },
+  "StockCoin": {
+    "slug": "stockcoin-hong-kong-ipo-guide",
+    "legacyPaths": [
+      "/articles/onchain/YGkvEHeX",
+      "/articles/stockcoin-account-and-ipo-guide"
+    ],
+    "storageKey": "/articles/onchain/YGkvEHeX"
+  },
+  "tengda-broker": {
+    "slug": "gigamoney-account-opening-and-funding",
+    "legacyPaths": [
+      "/articles/broker/4k1kTctf"
+    ],
+    "storageKey": "/articles/broker/4k1kTctf"
+  },
+  "tesla-business-earnings": {
+    "slug": "tesla-automotive-and-energy-margins",
+    "legacyPaths": [
+      "/articles/companies/w2KkRQU6",
+      "/articles/strategy/w2KkRQU6",
+      "/articles/tesla-automotive-and-energy-earnings"
+    ],
+    "storageKey": "/articles/companies/w2KkRQU6"
+  },
+  "tianxing-register": {
+    "slug": "elebank-account-opening",
+    "legacyPaths": [
+      "/articles/bank/ucHyMf8P"
+    ],
+    "storageKey": "/articles/bank/ucHyMf8P"
+  },
+  "tokenized-us-stocks": {
+    "slug": "tokenized-stocks-vs-real-shares",
+    "legacyPaths": [
+      "/articles/onchain/sWgrEF8f"
+    ],
+    "storageKey": "/articles/onchain/sWgrEF8f"
+  },
+  "ucard-comparison": {
+    "slug": "crypto-payment-card-comparison",
+    "legacyPaths": [
+      "/articles/vcard/ACGrkqnQ"
+    ],
+    "storageKey": "/articles/vcard/ACGrkqnQ"
+  },
+  "ucard-subscribe-chatgpt": {
+    "slug": "subscribe-to-chatgpt-with-a-crypto-card",
+    "legacyPaths": [
+      "/articles/vcard/sWUbzCno"
+    ],
+    "storageKey": "/articles/vcard/sWUbzCno"
+  },
+  "us-earnings-reading": {
+    "slug": "how-to-read-earnings-reports",
+    "legacyPaths": [
+      "/articles/earnings/S4RNiT8v",
+      "/articles/strategy/S4RNiT8v"
+    ],
+    "storageKey": "/articles/strategy/S4RNiT8v"
+  },
+  "us-guide": {
+    "slug": "how-to-invest-in-us-stocks",
+    "legacyPaths": [
+      "/articles/domestic/carWp7d7"
+    ],
+    "storageKey": "/articles/domestic/carWp7d7"
+  },
+  "us-stock-account-basics": {
+    "slug": "brokerage-cash-buying-power-and-margin",
+    "legacyPaths": [
+      "/articles/domestic/oe62xl0g"
+    ],
+    "storageKey": "/articles/domestic/oe62xl0g"
+  },
+  "us-stock-first-order": {
+    "slug": "how-to-place-your-first-us-stock-order",
+    "legacyPaths": [
+      "/articles/domestic/8iSauzix"
+    ],
+    "storageKey": "/articles/domestic/8iSauzix"
+  },
+  "us-stock-money-status": {
+    "slug": "brokerage-deposits-settlement-and-withdrawals",
+    "legacyPaths": [
+      "/articles/domestic/QKEIghQr"
+    ],
+    "storageKey": "/articles/domestic/QKEIghQr"
+  },
+  "us-stock-platform-comparison": {
+    "slug": "us-stock-investing-platforms-for-chinese-investors",
+    "legacyPaths": [
+      "/articles/broker/iy2fdMsF",
+      "/articles/us-stock-investing-platforms"
+    ],
+    "storageKey": "/articles/broker/iy2fdMsF"
+  },
+  "us-stock-start": {
+    "slug": "us-stock-investing-account-and-funding-basics",
+    "legacyPaths": [
+      "/articles/domestic/mIBTWi7b"
+    ],
+    "storageKey": "/articles/domestic/mIBTWi7b"
+  },
+  "usmart-sg": {
+    "slug": "usmart-singapore-account-opening",
+    "legacyPaths": [
+      "/articles/broker/oWZtTL7V"
+    ],
+    "storageKey": "/articles/broker/oWZtTL7V"
+  },
+  "UUWallet-vcard": {
+    "slug": "uu-wallet-card-application",
+    "legacyPaths": [
+      "/articles/vcard/aQ7pEkbH"
+    ],
+    "storageKey": "/articles/vcard/aQ7pEkbH"
+  },
+  "VIP": {
+    "slug": "wise-vip-membership-guide",
+    "legacyPaths": [
+      "/articles/VIP/mMMvDYhI"
+    ],
+    "storageKey": "/articles/VIP/mMMvDYhI"
+  },
+  "VIP001": {
+    "slug": "market-outlook-2026-second-half",
+    "legacyPaths": [
+      "/articles/VIP/WGa8Mm2t"
+    ],
+    "storageKey": "/articles/VIP/WGa8Mm2t"
+  },
+  "VIP002": {
+    "slug": "fed-interest-rates-stocks-bitcoin-gold",
+    "legacyPaths": [
+      "/articles/VIP/Kcr8I81t",
+      "/articles/fed-policy-stocks-bitcoin-and-gold"
+    ],
+    "storageKey": "/articles/VIP/Kcr8I81t"
+  },
+  "web-guide": {
+    "slug": "wise-invest-websites-and-tools",
+    "legacyPaths": [
+      "/articles/web/EYO11DG3"
+    ],
+    "storageKey": "/articles/web/EYO11DG3"
+  },
+  "wise-register": {
+    "slug": "wise-account-opening-guide",
+    "legacyPaths": [
+      "/articles/bank/Ysn8tPfj"
+    ],
+    "storageKey": "/articles/bank/Ysn8tPfj"
+  },
+  "wise-witness-guide": {
+    "slug": "wise-witness-bank-account-opening",
+    "legacyPaths": [
+      "/articles/web/eY9HPVD5"
+    ],
+    "storageKey": "/articles/web/eY9HPVD5"
+  },
+  "xesim-guide": {
+    "slug": "xesim-x2-pro-setup",
+    "legacyPaths": [
+      "/articles/simcard/EAN52fdr"
+    ],
+    "storageKey": "/articles/simcard/EAN52fdr"
+  },
+  "xianggangmayi-register": {
+    "slug": "ant-bank-hong-kong-account-opening",
+    "legacyPaths": [
+      "/articles/bank/OwFAe2JD"
+    ],
+    "storageKey": "/articles/bank/OwFAe2JD"
+  },
+  "zhifu": {
+    "slug": "chief-securities-account-opening",
+    "legacyPaths": [
+      "/articles/broker/GaobLP0X"
+    ],
+    "storageKey": "/articles/broker/GaobLP0X"
+  },
+  "zhongan-intro": {
+    "slug": "za-bank-transfers-cards-and-investing",
+    "legacyPaths": [
+      "/articles/bank/4EB0zNOS"
+    ],
+    "storageKey": "/articles/bank/4EB0zNOS"
+  },
+  "zhongan-register": {
+    "slug": "za-bank-account-opening",
+    "legacyPaths": [
+      "/articles/bank/2aiiqnjt"
+    ],
+    "storageKey": "/articles/bank/2aiiqnjt"
+  },
+  "zhongying-register": {
+    "slug": "bank-of-china-hong-kong-account-opening",
+    "legacyPaths": [
+      "/articles/bank/AO9Yfph5"
+    ],
+    "storageKey": "/articles/bank/AO9Yfph5"
+  }
+}

@@ -1,5 +1,7 @@
 ---
 id: ifast-guide
+seoTitle: iFAST Global Bank 开户入金教程：地址证明与首次汇款
+slug: ifast-global-bank-account-opening
 guideAudience: 想申请 iFAST 多币种账户，并安排首笔本人账户汇款的读者 | 看过兴业旧案例，需要重新核对费用、用途和到账状态的用户
 guideOutcomes: 准备身份与地址证明，按申请、补件和结果确认推进开户 | 分清历史优惠与当前报价，核对汇款字段、首笔来源和实际到账金额
 guidePrepare: 准备近期真实地址资料和本人汇出银行账户，明确币种、资金来源与用途；开户后从自己的 iFAST 账户获取收款资料。
@@ -20,9 +22,9 @@ summary: iFAST Global Bank 怎么开户和首次汇款：身份地址核验、�
 
 之前的复星入金案例使用过众安和 iFAST。这里先完成银行账户与收付款基础检查；计划接入券商的读者，还要再核对券商是否接受这家银行和本次资金。地址证明与收款字段也可和 Wise 注册场景对照。
 
-[复星入金：众安与 iFAST 路径](/articles/broker/myu8sVmc){card}
-[Wise 账户怎么注册](/articles/bank/Ysn8tPfj){card}
-[盈透 IBKR 开户入金](/articles/broker/2Uh6hvvZ){card}
+[复星入金：众安与 iFAST 路径](/articles/fund-fosun-securities-with-za-bank-and-ifast){card}
+[Wise 账户怎么注册](/articles/wise-account-opening-guide){card}
+[盈透 IBKR 开户入金](/articles/interactive-brokers-account-opening){card}
 
 **iFAST 怎么开户入金？** iFAST Global Bank 可作为跨境收付款方案之一，但银行开户、券商开户和资金用途是三个需要分别确认的问题。本文先介绍银行，再讲证件、地址证明、申请步骤及汇款信息核对；不会把开户通过等同于任意投资通道都已打通。
 
@@ -160,6 +162,6 @@ iFAST Global Bank 背后有 iFAST 集团。对实际使用来说，仍要分别�
 
 如果后续要向券商转账，再从券商账户生成新的收款指引，核对资金来源与用途、同名要求、银行和币种支持情况。iFAST 可以是账户方案中的一个分支，不能把它写成没有港卡时必然能用的万能中转。
 
-[复星入金：众安与 iFAST 路径](/articles/broker/myu8sVmc){card}
-[盈透开户与入金检查](/articles/broker/2Uh6hvvZ){card}
+[复星入金：众安与 iFAST 路径](/articles/fund-fosun-securities-with-za-bank-and-ifast){card}
+[盈透开户与入金检查](/articles/interactive-brokers-account-opening){card}
 [美股从 0~1 投资开户教程](/articles/series/us-stock-zero-to-one){card}

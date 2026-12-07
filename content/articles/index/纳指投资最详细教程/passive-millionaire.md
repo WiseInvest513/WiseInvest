@@ -1,5 +1,7 @@
 ---
 id: index-guide
+seoTitle: 纳指与标普基金怎么选？比较费用、溢价和跟踪表现
+slug: how-to-choose-nasdaq-sp500-funds
 guideAudience: 已经认识纳指与标普，准备挑选具体基金的人 | 想比较场外基金、场内 ETF 和境外 ETF 的读者
 guideOutcomes: 从跟踪标的、份额和总费用筛选产品 | 建立可复查的产品比较表，而不是照搬旧清单
 guidePrepare: 先确定可用账户和投入币种，再收集候选基金的代码、跟踪指数、费用与交易限制。
@@ -21,8 +23,8 @@ tocDepth: 3
 
 还没有形成投入计划的朋友，先从建仓与定投问答补齐准备。已经确定要比较渠道的，可以直接阅读本文；若想进一步了解代币化产品等不同资产结构，再看六类投资入口的比较。两篇对应教程放在下面。
 
-[建仓与定投问答](/articles/index/iAj0LfIU){card}
-[六类投资入口比较](/articles/index/gCSTzdEB){card}
+[建仓与定投问答](/articles/nasdaq-sp500-dca-vs-lump-sum){card}
+[六类投资入口比较](/articles/nasdaq-100-investment-options){card}
 
 ## 一、先选投资目标，再选购买渠道
 
@@ -68,7 +70,7 @@ tocDepth: 3
 
 下单之后，要在交易记录中确认实际份额和适用净值。具体名称拆解、费用算例与操作过程，集中放在下面的支付宝教程中，这一篇不重复整套步骤。
 
-[支付宝购买实操](/articles/index/mSIqvwVp){card}
+[支付宝购买实操](/articles/how-to-buy-index-funds-on-alipay){card}
 
 ## 三、境内场内 ETF：除了费率，更要看买入价格
 
@@ -192,12 +194,12 @@ ETF 有市场成交价，也有基金净值。溢折价率的基本计算是：
 
 选好候选产品后，先通过复利测算和建仓问答检查自己的投入计划。已有明确计划，可以按支付宝、银河场内 ETF 或港美券商路径继续操作；需要复习场内外区别，再回看两类基金的比较。对应课程按这个顺序放在下面。
 
-[复利与定投测算](/articles/index/uikdmSlX){card}
-[定投与一次买入问答](/articles/index/iAj0LfIU){card}
-[纳指购买渠道](/articles/index/gCSTzdEB){card}
-[两类基金的详细比较](/articles/index/26IkwBvR){card}
+[复利与定投测算](/articles/dollar-cost-averaging-and-compound-growth){card}
+[定投与一次买入问答](/articles/nasdaq-sp500-dca-vs-lump-sum){card}
+[纳指购买渠道](/articles/nasdaq-100-investment-options){card}
+[两类基金的详细比较](/articles/exchange-traded-vs-off-exchange-funds){card}
 
 已经持有之后，可以继续检查资金安排与回撤应对，把买入、持续投入和退出放进同一个计划；也可以返回完整学习路线查看课程顺序。零碎的信息变成体系，靠的是这些问题能前后接上，而不只是把所有代码收集齐。
 
-[资金安排与回撤问答](/articles/index/eq4k5aIU){card}
+[资金安排与回撤问答](/articles/nasdaq-sp500-portfolio-management-questions){card}
 [纳指与标普学习路线](/articles/series/nasdaq-investing){card}

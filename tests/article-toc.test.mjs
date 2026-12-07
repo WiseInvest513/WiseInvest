@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import ts from 'typescript';
+import { loadTsModule } from './helpers/load-ts-module.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const compiled = new Map();
@@ -76,6 +77,8 @@ function createHarness(context, tocDepth, articleId = article.id, articleContent
   };
   const requireMock = name => {
     if (name === 'react') return react;
+    if (name === 'sonner') return { toast: { error() {} } };
+    if (name === '@/lib/article-routes') return loadTsModule('lib/article-routes.ts');
     if (name === 'react/jsx-runtime') return { jsx, jsxs: jsx, Fragment: 'fragment' };
     if (name === 'next/link') return { __esModule: true, default: 'a' };
     if (name === 'next/navigation') return { usePathname: () => '/articles/broker/fixture', useRouter: () => ({ refresh() {} }) };
@@ -95,7 +98,7 @@ function createHarness(context, tocDepth, articleId = article.id, articleContent
     if (name === '@/components/use-article-library-navigation') return { useArticleLibraryNavigation: () => ({ searchQuery: '', setSearchQuery() {}, filterTopic: '', sortOrder: '', onFiltersChange() {} }) };
     if (name === '@/components/content-access-gate') return { ProtectedContentLink: 'a', useContentAccessGate: () => ({ guardHref() {}, dialog: null }) };
     if (name.endsWith('.module.css')) return { __esModule: true, default: new Proxy({}, { get: (_, key) => key }) };
-    if (name.startsWith('@/components/') || ['./article-directory', './article-library', './series-reader', './article-next-step'].includes(name)) {
+    if (name.startsWith('@/components/') || ['./article-directory', './article-library', './series-reader', './article-next-step', './article-tags'].includes(name)) {
       return new Proxy({}, { get: (_, key) => `Component.${String(key)}` });
     }
     throw new Error(`Unexpected dependency: ${name}`);

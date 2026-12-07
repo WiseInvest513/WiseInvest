@@ -1,5 +1,6 @@
 ---
 id: domestic-hk-us-guide
+slug: hong-kong-us-stock-investing-preparation
 guideAudience: 想投资港美股，但还没分清基金与证券账户的人 | 准备安排境外银行、券商及资金衔接的新手
 guideOutcomes: 分清人民币基金、境外银行和证券账户的用途 | 按开户资格与资金条件排出自己的学习和办理顺序
 guidePrepare: 先列出准备投资的市场、可用币种及资金用途；不必在阅读前把文中所有账户都开好。
@@ -54,7 +55,7 @@ iFAST 是英国银行服务路径，不是香港银行账户；Wise 是支付服
 
 复星的开户步骤与注意事项，可以查阅下面的教程：
 
-[查看复星开户教程](https://www.wise-invest.org/articles/broker/sQSbLRe8){card}
+[查看复星开户教程](https://www.wise-invest.org/articles/fosun-securities-account-opening){card}
 
 下图保留的是复星证券 **4 月历史活动**，其中现金券等奖励是否仍开放，请以账户内最新活动为准：
 

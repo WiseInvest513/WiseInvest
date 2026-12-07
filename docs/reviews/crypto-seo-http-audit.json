@@ -1,0 +1,114 @@
+{
+  "checkedAt": "2026-12-07T10:58:51.834Z",
+  "baseUrl": "http://localhost:3002",
+  "results": [
+    {
+      "id": "bitget-exchange",
+      "pathname": "/articles/bitget-registration-and-funding",
+      "status": 200,
+      "title": "Bitget 交易所注册与入金教程：邀请码、认证和链上充值 - Wise Invest",
+      "description": "已有加密资产时，按图了解 Bitget 交易所注册、填写邀请码、身份认证和链上入金，再核对现货交易、返佣与简单赚币；交易所账户与 Bitget Wallet Card 分开说明。",
+      "canonical": "https://www.wise-invest.org/articles/bitget-registration-and-funding",
+      "pass": true
+    },
+    {
+      "id": "kraken-guide",
+      "pathname": "/articles/kraken-registration-deposit-withdrawal-guide",
+      "status": 200,
+      "title": "Kraken 海妖注册与出入金教程：身份认证、银行转账和提现 - Wise Invest",
+      "description": "按 25 组 Kraken Pro 操作图了解注册认证、USDT／USDC 充值与银行汇款入金，再对照众安美元、iFAST 欧元提现步骤，分清银行通道、交易返佣与其他账户功能。",
+      "canonical": "https://www.wise-invest.org/articles/kraken-registration-deposit-withdrawal-guide",
+      "pass": true
+    },
+    {
+      "id": "biance-guide",
+      "pathname": "/articles/how-to-buy-crypto-on-binance",
+      "status": 200,
+      "title": "币安注册与买币教程：邀请码、C2C 入金和手续费返佣 - Wise Invest",
+      "description": "从币安注册、填写邀请码和身份认证开始，按图了解 C2C 买 USDT、链上充值与现货买 BTC，核对手续费返佣和账户记录；已有账户漏填邀请码另看补绑条件。",
+      "canonical": "https://www.wise-invest.org/articles/how-to-buy-crypto-on-binance",
+      "pass": true
+    },
+    {
+      "id": "binance-referral",
+      "pathname": "/articles/add-binance-referral-code-after-registration",
+      "status": 200,
+      "title": "币安邀请码忘记填怎么补？邀请关系查询与老用户补绑条件 - Wise Invest",
+      "description": "已有邀请关系不能更换。没有邀请人的币安账户，分别核对注册 30 天内、近 90 天交易不足 5,000 美元，以及长期未使用三种情况，再选择对应的官方入口。",
+      "canonical": "https://www.wise-invest.org/articles/add-binance-referral-code-after-registration",
+      "pass": true
+    },
+    {
+      "id": "bitget-referral",
+      "pathname": "/articles/bitget-referral-code-change-and-binding",
+      "status": 200,
+      "title": "Bitget 邀请码忘记填能补吗？老用户换绑与账户处理条件 - Wise Invest",
+      "description": "注册三天内联系 Wise 核对补绑或换绑；老账户先确认方案、转出资金，再考虑注销重注册。据 Wise 反馈，注销完成后通常 24 小时即可重新注册，具体以账户处理结果为准。",
+      "canonical": "https://www.wise-invest.org/articles/bitget-referral-code-change-and-binding",
+      "pass": true
+    },
+    {
+      "id": "crypto-buying-platforms",
+      "pathname": "/articles/how-to-choose-a-crypto-exchange",
+      "status": 200,
+      "title": "买币选哪个交易所？币安、欧易、Bitget 怎么比较 - Wise Invest",
+      "description": "买币之前，先分清交易所和钱包，再按本人资格、法币或链上资金来源选择入口；用同一笔金额比较价差、交易手续费、返佣和提币成本。",
+      "canonical": "https://www.wise-invest.org/articles/how-to-choose-a-crypto-exchange",
+      "pass": true
+    },
+    {
+      "id": "crypto-c2c-funding",
+      "pathname": "/articles/how-to-buy-usdt-with-p2p",
+      "status": 200,
+      "title": "C2C 怎么买 USDT？币安 P2P 付款、收币与到账教程 - Wise Invest",
+      "description": "以币安 C2C／P2P 为例，走完挑订单、本人付款、等待放币和资金账户划转，分清付款成功与 USDT 到账；遇到未放币、取消订单或银行限制时知道先查哪份记录。",
+      "canonical": "https://www.wise-invest.org/articles/how-to-buy-usdt-with-p2p",
+      "pass": true
+    },
+    {
+      "id": "crypto-selling-and-cashout",
+      "pathname": "/articles/how-to-sell-crypto-and-cash-out",
+      "status": 200,
+      "title": "USDT 怎么提现到银行卡？卖币、银行出金与到账核对 - Wise Invest",
+      "description": "区分卖成稳定币、卖成平台法币余额和银行实际收款；按账户条件理解平台银行提现与 P2P 卖币两种结构，检查费用、付款人和回款记录。",
+      "canonical": "https://www.wise-invest.org/articles/how-to-sell-crypto-and-cash-out",
+      "pass": true
+    },
+    {
+      "id": "crypto-transfer-basics",
+      "pathname": "/articles/how-to-transfer-crypto",
+      "status": 200,
+      "title": "USDT 怎么转账？提币网络、地址、Memo 与到账核对 - Wise Invest",
+      "description": "从平台内划转讲到链上提币，逐项核对币种、网络、地址、Memo 与净到账金额；再用交易哈希排查等待状态，理解自托管钱包需要自己负责的部分。",
+      "canonical": "https://www.wise-invest.org/articles/how-to-transfer-crypto",
+      "pass": true
+    },
+    {
+      "id": "how-to-buy-bitcoin",
+      "pathname": "/articles/how-to-buy-bitcoin",
+      "status": 200,
+      "title": "比特币怎么买？币安、Bitget 注册到现货买入图解 - Wise Invest",
+      "description": "用币安和 Bitget 的操作图解，从认识 BTC、注册交易所账户开始，依次完成收取 USDT、划转、现货买入与成交核对。附 40 USDT 的费用算例。",
+      "canonical": "https://www.wise-invest.org/articles/how-to-buy-bitcoin",
+      "pass": true
+    },
+    {
+      "id": "okx-guide",
+      "pathname": "/articles/how-to-buy-crypto-on-okx",
+      "status": 200,
+      "title": "OKX 欧易注册与买币教程：邀请码、C2C 入金和手续费返佣 - Wise Invest",
+      "description": "按图了解 OKX 欧易交易所注册、邀请码与身份认证，分步核对 C2C 买 USDT、现货买 BTC 和手续费返佣，说明付款异常、资金账户与交易账户的区别。",
+      "canonical": "https://www.wise-invest.org/articles/how-to-buy-crypto-on-okx",
+      "pass": true
+    },
+    {
+      "id": "Gate-vcard",
+      "pathname": "/articles/gate-card-application-and-payments",
+      "status": 200,
+      "title": "Gate卡怎么申请？费用、绑支付与 Apple Pay 怎么核对 - Wise Invest",
+      "description": "想申请 Gate卡或 Gate U卡，先分清交易所账户和卡片资格；按步骤开卡后，再核对充值／兑换损耗、消费账单，以及支付宝、微信、Apple Pay 能不能绑。返佣不等于卡片返现，费率以当日账户页为准。",
+      "canonical": "https://www.wise-invest.org/articles/gate-card-application-and-payments",
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "method": "内置 image_gen；完整原始签名为输入素材；最终压缩另存为 WebP",
+  "prompts": [
+    {
+      "prompt": "Create a polished Wise Invest article list cover, landscape exactly 16:9. Pure white and silver optical glass, restrained champagne gold, deep navy large Chinese typography. Title verbatim:「U 卡订阅 ChatGPT」. Smaller subtitle:「开卡 · 充值 · 官网付款」. Concept: one elegant unbranded payment card joined to a simple browser checkout window, no invented real card design, no fees, no guarantees, no chart or extra marketing words. Very readable at 640x360. Image 1 is the required brand signature insert: preserve its complete original @Wise Invest text and right-side person without redrawing, place top right at around 16% width, modest safety margins and rounded rectangle corners. Image 2 is only a material/lighting style reference, do not copy Gate branding. Keep large calm negative space and a coherent physical 3D scene.",
+      "referenced_image_paths": [
+        "/Users/balala/Persona/Blog/MyBlog/public/images/brand/wise-invest-signature.png",
+        "/Users/balala/.codex/skills/wise-silver-glass/assets/card-reference.webp"
+      ],
+      "transparent_background": false
+    },
+    {
+      "prompt": "Create a polished Wise Invest educational article list cover, exactly landscape 16:9. Pure white silver glass and subtle champagne gold, soft studio light, deep navy large Chinese title verbatim:「Gate 注册与买币」. Subtitle verbatim:「资格 · 入金 · 现货」. Concept: three tangible silver and glass objects in a restrained clear arrangement, a verified account credential, a transfer bridge and a small coin marked BTC. No payment card, no fabricated exchange interface, no rates, rewards or profit arrows. Typography must be highly legible at 640x360. Supporting reference is the actual required brand signature: preserve original complete @Wise Invest text and the person to its right without redrawing. Place top right around 16% canvas width, safe margins, small rounded rectangle corners. White background, generous breathing room. Educational concept illustration, not an official Gate product.",
+      "referenced_image_paths": [
+        "/Users/balala/Persona/Blog/MyBlog/public/images/brand/wise-invest-signature.png"
+      ],
+      "transparent_background": false
+    }
+  ]
+}

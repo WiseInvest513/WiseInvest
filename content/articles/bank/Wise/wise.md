@@ -1,5 +1,6 @@
 ---
 id: wise-register
+slug: wise-account-opening-guide
 guideAudience: 需要多币种收付款，想先判断 Wise 哪些功能可用的读者 | 正在注册或补件，需要区分美元余额与美元收款资料的用户
 guideOutcomes: 按真实身份、居住地与用途提交资料，并核对验证结果 | 按已开放功能区分添加资金、接收汇款和汇出前的检查步骤
 guidePrepare: 准备本人长期可用的邮箱、手机号及页面接受的证件和地址资料；先核对真实居住地对应的功能，不能为申请收款资料改填地区。
@@ -18,8 +19,8 @@ subcategoryId: digital-bank
 
 若目标是给券商入金，或需要多币种支付卡路径，可先打开下面两篇对照：
 
-[iFAST 开户与汇款核对](/articles/bank/AARzryKJ){card}
-[StarryBlu 开户充值](/articles/vcard/uQfN0J0j){card}
+[iFAST 开户与汇款核对](/articles/ifast-global-bank-account-opening){card}
+[StarryBlu 开户充值](/articles/starryblu-account-and-card-guide){card}
 
 **Wise 是支付与汇款服务，不能把它直接等同于香港银行账户。** 按[Wise 账户条款](https://api.transferwise.com/v1/terms/default)，其账户并非普通银行存款账户。可用功能会随居住地与账户情况不同，[官方地区说明](https://wise.com/help/articles/2813542/where-do-i-need-to-live-to-hold-money-with-wise)也提示新旧账户可能有差异。
 
@@ -137,7 +138,7 @@ ok，那我们就开始吧！
 
 准备银行账单的方法，可参考已有 iFAST 教程；Wise 的最终文件要求需要另行核对。
 
-[iFAST 开户与地址资料准备](/articles/bank/AARzryKJ){card}
+[iFAST 开户与地址资料准备](/articles/ifast-global-bank-account-opening){card}
 
 原有视频：[iFAST 地址证明示例](https://youtu.be/2LcPWwwMSqw)（约 8 分 24 秒）。
 
@@ -172,7 +173,7 @@ ok，那我们就开始吧！
 如果目标是投资美股，先把银行、支付服务和证券账户的角色放回完整流程里判断。Wise 是一个需要单独确认功能的可选服务，并非每个人都必须经过的一站。
 
 [美股从 0~1 投资开户教程](/articles/series/us-stock-zero-to-one){card}
-[如何投资美股：账户、资金与购买流程](/articles/domestic/carWp7d7){card}
+[如何投资美股：账户、资金与购买流程](/articles/how-to-invest-in-us-stocks){card}
 
 原有补充视频：[香港实体银行](https://youtu.be/8zzn-IHIBIk)、[香港虚拟银行](https://youtu.be/wqMChW__dyk)、[iFAST 英国银行](https://youtu.be/2LcPWwwMSqw)。历史图片资料仍保留在[原稿夸克网盘](https://pan.quark.cn/s/3b232d6d7172?pwd=XQCG)，以便对照当时界面，不作为当前功能或费用证明。
 

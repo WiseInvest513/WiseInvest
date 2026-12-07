@@ -1,5 +1,5 @@
 import { articleSeries, type ArticleSeries } from "./article-library";
-import { genUid } from "./article-uid";
+import { getArticleRoute, getArticleIdByPath, canonicalArticleHref } from "./article-routes";
 
 export type SeriesArticle = { id: string; categoryId: string };
 
@@ -63,14 +63,14 @@ export function addSeriesReturnContext(href: string, returnTo?: SeriesReturnTarg
   const url = internalUrl(href);
   if (!url) return href;
   const isOverview = resourceSeries(href)?.id === returnTo.targetSeriesId;
-  const isArticle = /^\/articles\/[^/]+\/[a-zA-Z0-9]{8}$/.test(url.pathname)
+  const isArticle = (Boolean(getArticleIdByPath(url.pathname)) || /^\/articles\/[^/]+\/[a-zA-Z0-9]{8}$/.test(url.pathname))
     && url.searchParams.get("series") === returnTo.targetSeriesId;
   if (!isOverview && !isArticle) return href;
   url.searchParams.set("fromSeries", returnTo.seriesId);
   url.searchParams.set("fromStage", returnTo.stageId);
   if (returnTo.routeId) url.searchParams.set("fromRoute", returnTo.routeId);
   else url.searchParams.delete("fromRoute");
-  return localHref(url);
+  return canonicalArticleHref(localHref(url));
 }
 
 /** Classify a configured resource and keep its original query/hash when opening a child series. */
@@ -84,7 +84,7 @@ export function resolveSeriesResource(href: string, parentSeries: ArticleSeries,
     if (stage) url.searchParams.set("stage", stage.id);
     return { kind: "series", label: "系列教程", href: addSeriesReturnContext(localHref(url), returnTo), series };
   }
-  if (url && /^\/articles\/[^/]+\/[a-zA-Z0-9]{8}$/.test(url.pathname)) return { kind: "article", label: "学习文章", href };
+  if (url && (getArticleIdByPath(url.pathname) || /^\/articles\/[^/]+\/[a-zA-Z0-9]{8}$/.test(url.pathname))) return { kind: "article", label: "学习文章", href: canonicalArticleHref(href) };
   if (url && /^\/book(?:\/|$)/.test(url.pathname)) return { kind: "book", label: "电子书", href };
   if ((url && /^\/(?:tools|roadmap)(?:\/|$)/.test(url.pathname)) || /^https:\/\/(?:www\.)?wise-etf\.com(?:\/|$)/i.test(href)) return { kind: "tool", label: "查询工具", href };
   return { kind: "resource", label: "参考资料", href };
@@ -160,7 +160,7 @@ export function getSeriesOverviewHref(seriesId: string, routeId?: unknown) {
 
 export function getSeriesArticleHref(seriesId: string, article: SeriesArticle, routeId?: unknown) {
   const route = resolveMapRoute(getArticleSeries(seriesId), routeId);
-  return `/articles/${article.categoryId}/${genUid(article.id)}?series=${encodeURIComponent(seriesId)}${route ? `&route=${encodeURIComponent(route)}` : ""}`;
+  return `${getArticleRoute(article)}?series=${encodeURIComponent(seriesId)}${route ? `&route=${encodeURIComponent(route)}` : ""}`;
 }
 
 export function getSeriesReadingState(series: ArticleSeries, articles: SeriesArticle[], articleId?: string, routeId?: unknown, context?: SeriesReturnContext) {

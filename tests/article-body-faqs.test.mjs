@@ -1,31 +1,6 @@
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import test from 'node:test';
-import ts from 'typescript';
-
-const root = fileURLToPath(new URL('../', import.meta.url));
-const modules = new Map();
-function loadModule(relativePath) {
-  const filename = path.join(root, relativePath);
-  if (modules.has(filename)) return modules.get(filename).exports;
-  const module = { exports: {} };
-  modules.set(filename, module);
-  const compiled = ts.transpileModule(fs.readFileSync(filename, 'utf8'), {
-    compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, esModuleInterop: true },
-  }).outputText;
-  const requireLocal = name => {
-    if (name === 'fs') return fs;
-    if (name === 'path') return path;
-    const resolved = name.startsWith('@/') ? path.join(root, name.slice(2)) : path.resolve(path.dirname(filename), name);
-    const file = ['.ts', '.tsx'].map(ext => resolved + ext).find(candidate => fs.existsSync(candidate));
-    if (!file) throw new Error(`Unexpected dependency: ${name}`);
-    return loadModule(path.relative(root, file));
-  };
-  new Function('require', 'module', 'exports', compiled)(requireLocal, module, module.exports);
-  return module.exports;
-}
+import { loadTsModule as loadModule } from './helpers/load-ts-module.mjs';
 
 const { extractArticleBodyFaqs, getArticleFaqs, getAllArticles } = loadModule('lib/articles.ts');
 
@@ -67,7 +42,7 @@ test('a heading that only mentions 问题 is not treated as an FAQ section', () 
   assert.deepEqual(faqs, []);
 });
 
-test('the seven thickened crypto articles expose in-body FAQs instead of the generic crypto footer', () => {
+test('crypto articles with their own FAQs do not fall back to the generic crypto footer', () => {
   const articles = getAllArticles();
   const ids = [
     'crypto-buying-platforms',
@@ -77,6 +52,7 @@ test('the seven thickened crypto articles expose in-body FAQs instead of the gen
     'crypto-spot-futures',
     'crypto-first-steps',
     'bybit-guide',
+    'gate-exchange-guide',
   ];
   const expected = {
     'crypto-buying-platforms': '比特币怎么买？',
@@ -86,6 +62,7 @@ test('the seven thickened crypto articles expose in-body FAQs instead of the gen
     'crypto-spot-futures': '现货和合约的区别是什么？',
     'crypto-first-steps': '以太币 / ETH 怎么买？',
     'bybit-guide': 'Bybit 还能注册吗？大陆可以吗？',
+    'gate-exchange-guide': '注册后忘填邀请码，可以补吗？',
   };
   for (const id of ids) {
     const article = articles.find(item => item.id === id);

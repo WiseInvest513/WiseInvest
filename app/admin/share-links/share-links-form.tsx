@@ -65,7 +65,7 @@ export function ShareLinksForm({ articles }: { articles: ShareArticleOption[] })
         <input
           value={pathInput}
           onChange={(event) => setPathInput(event.target.value)}
-          placeholder="粘贴站内路径或完整 URL，例如 /articles/crypto/u8bcPdDs"
+          placeholder="粘贴站内路径或完整 URL，例如 /articles/anthropic-ipo-valuation-analysis"
           className="mt-2 h-12 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm outline-none focus:border-amber-400 dark:border-slate-700 dark:bg-slate-950"
         />
       </label>

@@ -1,0 +1,17 @@
+{
+  "planSha256": "8a2583e66d27d44205f2bb2fe0cdc603ffb109b54af57b2c837599e2e9efef79",
+  "articleSha256": "2b0b1a8d48bf174ea362880049414ac41498e30bcc74c3ec35fd00b5ddeea3f5",
+  "coverSha256": "0db75c2b76e6022d7ee8e248f873bf0f9788fa343c60729f146863d8c4f3d89f",
+  "checks": {
+    "guide": "两类读者分别对应新注册及已有 USDT 转入；正文八节兑现资格、邀请、充值、现货、提币和异常排查，未承诺开户或投资收益。",
+    "facts": "2026-12-07 核对 Gate 官方限制地区 40959、注册 49476、认证 17293、充值 44670、充提 16447、现货指南和卡推荐 100948；来源内嵌正文，50,000/100 为明确假设。未查到交易所老账户通用补绑依据，明确不承诺办理。",
+    "visuals": "已查看生成原图及 640×360 WebP：Gate 注册与买币标题清楚，账户凭证、桥和 BTC 为概念实物；右上角签名完整可辨，原始签名作为输入，文件 16,170 字节。正文没有把概念封面当操作截图。",
+    "referrals": "WISEGGGG 与 registration-channels.ts 一致，仅邀请码，无编造注册链接；邀请行读取最新政策，卡片和交易所福利及 Wise VIP 分开，站内引用逐个用卡片、表内用文字链接。",
+    "access": "本地 check 返回 PUBLIC；未指定系列，未变更线上权限；未登录线上阅读、提交和部署不在本次验证范围。",
+    "seo": "实际 Google query Gate 注册 邀请码 返佣 的结果混入钱包与卡片；本篇分离交易所注册、入金和现货意图，slug 与摘要覆盖真实步骤，相关卡文独立。",
+    "integration": "正式内容已加入注册完成位置的 wise-vip-invitation 标记；邀请码、资格与事实段落未变。FAQ 使用常见问题 H2 后，浏览器确认只提取本文三条问答，无通用 C2C 附加问题、无裸露 {card}、窄屏无横向溢出。正文引用卡、邀请卡、文末模块与相关阅读已显示。"
+  },
+  "reviewedOn": "2026-12-07",
+  "reviewScope": "finalize 后共享 VIP 标记和 FAQ 章节命名接入的最终本地复核；原 finalize 审阅与回执保留不覆盖。",
+  "articleFile": "content/articles/crypto/gate-exchange-guide/index.md"
+}

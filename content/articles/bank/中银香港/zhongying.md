@@ -1,5 +1,7 @@
 ---
 id: zhongying-register
+seoTitle: 中银香港开户教程：访港材料、手机申请与保安设置
+slug: bank-of-china-hong-kong-account-opening
 guideAudience: 准备访港时用手机申请中银香港账户的内地读者 | 想提前熟悉入境资料核验与手机银行保安编码设置的用户
 guideOutcomes: 按截图核对证件有效期、入境资料与个人申报字段 | 理清六位保安编码设置、提交审核及后续手机银行启用
 guidePrepare: 先下载并保存可上传的出入境记录，核对证件有效期和记录日期，同时保证手机在香港能接收验证码；保安编码应自行设置并妥善保管。
@@ -18,8 +20,8 @@ subcategoryId: physical-bank
 
 常见对照路径与开好后的港资券商路线：
 
-[汇丰香港 HSBC One](/articles/bank/WoxUXncV){card}
-[众安银行开户](/articles/bank/2aiiqnjt){card}
+[汇丰香港 HSBC One](/articles/hsbc-one-account-opening-and-fees){card}
+[众安银行开户](/articles/za-bank-account-opening){card}
 [港卡与港股券商开户入金系列](/articles/series/hk-stock-funding){card}
 
 本文以内地居民访港、通过手机银行申请为例，依次讲准备材料、提交资料和启用手机银行。[中银香港官方开户页面](https://www.bochk.com/dam/more/accountopening/en.html)列有申请资格；例如证件有效期、入境记录签发时间都有要求，出发前先检查自己是否符合。
@@ -42,7 +44,7 @@ subcategoryId: physical-bank
 
 ![开立账户入口](./2.webp) ![选择证件类型](./3.png) ![选择在香港](./4.png) ![点击即时开立](./5.png)
 
-**3、** 然后选择自己**不在分行**，即线上开户，其会提醒你需要什么材料，基本上就是身份证、港澳通行证、以及出入境证明等，我们也都有，接着选择**自在理财**，然后把其要求的勾选全部勾选上。
+**3、** 然后选择自己**不在分行**，即线上开户，其会提醒你需要什么材料，基本上就是身份证、港澳通行证、以及出入境证明等，我们也都有，接着选择**自在理财**，逐项阅读材料要求和声明，按本人真实情况确认后继续。
 
 ![选择线上开户](./6.webp) ![勾选材料确认](./7.png)
 

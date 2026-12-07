@@ -1,5 +1,6 @@
 ---
 id: etf-nasdaq-vs-sp500
+slug: nasdaq-100-vs-sp500
 title: 纳指和标普 500 有什么区别？重叠持仓后该怎么选
 categoryId: index
 date: 2026-11-06
@@ -119,7 +120,7 @@ A、B、C、D、E 为虚构公司。连接线表示重复持有，物件大小�
 
 理解两套指数之后，可以继续用下面的产品比较辨认具体 ETF，而不是再把产品代码当成新的独立资产。
 
-[美股主要 ETF 一览](/articles/index/ekPFyBVH){card}
+[美股主要 ETF 一览](/articles/spy-voo-qqq-vti-etf-comparison){card}
 
 ## 七、资料与阅读口径
 

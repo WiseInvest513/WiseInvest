@@ -20,11 +20,18 @@ function load(relative) {
     compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true },
   }).outputText;
   new Function('require', 'module', 'exports', js)(name => {
+    if (name.endsWith('article-url-registry.json')) return { __esModule: true, default: JSON.parse(fs.readFileSync(new URL('../lib/article-url-registry.json', import.meta.url), 'utf8')) };
+
     if (name.endsWith('.css')) return new Proxy({}, { get: (_, key) => String(key) });
     if (name === '@/components/copy-text-button') return { CopyTextButton: ({ value, children }) => createElement('button', { 'data-copy': value }, children) };
     if (name.startsWith('@/')) {
       const base = name.slice(2);
       return load(['.ts', '.tsx'].map(ext => base + ext).find(file => fs.existsSync(path.join(root, file))));
+    }
+    if (name.startsWith('.')) {
+      const base = path.resolve(path.dirname(filename), name);
+      const resolved = ['.ts', '.tsx'].map(ext => base + ext).find(file => fs.existsSync(file));
+      if (resolved) return load(path.relative(root, resolved));
     }
     return require(name);
   }, module, module.exports);
@@ -204,7 +211,7 @@ test('code-only cards explain App entry and do not turn the article into a fake 
   assert.match(html, /在 App 注册页面填写/);
   assert.match(html, /入金等值 1 万港币，可领取 20 美元渠道奖励/);
   assert.doesNotMatch(html, /rel="sponsored/);
-  assert.ok([...html.matchAll(/<a\b[^>]*href="([^"]+)"/g)].every(match => ['/articles/offers/Y6pzcpBm#h-19', '/vip/apply?partner=bbae'].includes(match[1])));
+  assert.ok([...html.matchAll(/<a\b[^>]*href="([^"]+)"/g)].every(match => ['/articles/account-opening-rewards-december-2026#h-19', '/vip/apply?partner=bbae'].includes(match[1])));
   const wise = render({ title: '注册 Wise 账户', href: 'https://wise.com/invite/ihpc/ewke85g' });
   assert.match(wise, /通过邀请链接注册/);
   assert.doesNotMatch(wise, /复制邀请码|undefined/);

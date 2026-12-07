@@ -1,10 +1,12 @@
 ---
 id: crypto-c2c-funding
+slug: how-to-buy-usdt-with-p2p
 title: C2C 怎么买 USDT？币安付款、收币、到账与冻卡注意
+seoTitle: C2C 怎么买 USDT？币安 P2P 付款、收币与到账教程
 categoryId: crypto
 articleType: tutorial
 authoringVersion: 1
-summary: C2C 买 U 时钱付给谁、币由谁释放？以币安为例走完订单、本人付款与到账核对，并补上冻卡／风控常见问法（合规表述，不教绕过）。
+summary: 以币安 C2C／P2P 为例，走完挑订单、本人付款、等待放币和资金账户划转，分清付款成功与 USDT 到账；遇到未放币、取消订单或银行限制时知道先查哪份记录。
 date: 2026-11-07
 guideAudience: 第一次接触 C2C，分不清平台、商家和收款账户的读者 | 已经看到买币入口，想弄清下单、付款、放币与可交易余额的人
 guideOutcomes: 按订单信息核对交易对手、价格、限额与本人付款条件 | 区分付款成功、收币完成和现货可用，并知道异常订单该保留哪些记录
@@ -47,9 +49,9 @@ readTime: 12
 
 注册可对照币安教程；准备充值之前，先完成登录保护与恢复准备。这篇从已经具备使用资格的账户继续往下讲。
 
-[账户安全与恢复](/articles/crypto/kYI0KszR?series=crypto-basics){card}
+[账户安全与恢复](/articles/crypto-account-security-and-recovery?series=crypto-basics){card}
 
-[币安注册与使用教程](/articles/crypto/GaM38JYk){card}
+[币安注册与使用教程](/articles/how-to-buy-crypto-on-binance){card}
 
 ## 三、挑订单时，别只看最便宜的那一行
 
@@ -138,7 +140,7 @@ readTime: 12
 
 下面几条是公开搜索里很常见的问法。**本篇只谈合规注意与核对顺序，不提供借卡、代付、改备注规避风控，或「解冻操作」步骤。** 若主问题就是「已经被冻了怎么办」，直接读专文：
 
-[C2C 买 U 冻卡怎么办](/articles/crypto/eGSleJwI?series=crypto-basics){card}
+[C2C 买 U 冻卡怎么办](/articles/p2p-crypto-bank-account-freeze?series=crypto-basics){card}
 
 ### C2C 买 U 会冻卡吗？
 
@@ -168,8 +170,8 @@ readTime: 12
 
 对许多读者来说，就是走完 C2C：完成认证后，按下单、本人付款、再点已付款、等待放币的顺序核对；币到账后如需现货，还要再划转到交易账户。买 BTC 或 ETH，接着用现货实操课走完下单与成交；要转到钱包，先读转币核对。
 
-[第一笔现货买卖：买入、撤单与卖出](/articles/crypto/ma48m64c?series=crypto-basics){card}
-[第一次转币：网络、地址怎么选，怎样确认真正到账？](/articles/crypto/oWHIVCLt){card}
+[第一笔现货买卖：买入、撤单与卖出](/articles/bitcoin-spot-limit-and-market-orders?series=crypto-basics){card}
+[第一次转币：网络、地址怎么选，怎样确认真正到账？](/articles/how-to-transfer-crypto){card}
 
 ### 可以用支付宝买吗？币安 c2c 人民币怎么付？
 
@@ -187,7 +189,7 @@ readTime: 12
 
 核对原则相同（本人付款、认订单内收款信息、异常停在原单），但各所入口名称、地区资格和取消次数规则不同。Bitget 法币路径见文内链到的专文说明；通用订单核对仍以本篇为主。
 
-[Bitget 怎么注册入金](/articles/crypto/k3RVVcw4){card}
+[Bitget 怎么注册入金](/articles/bitget-registration-and-funding){card}
 
 ## 八、这一笔完成后，留下三份记录
 
@@ -197,5 +199,5 @@ readTime: 12
 
 接下来沿主线，用同一笔假设交易核对买入、撤单与卖出；已经有币且准备转账，可以直接查转账篇。
 
-[第一笔现货买卖](/articles/crypto/ma48m64c?series=crypto-basics){card}
-[网络、地址和到账核对](/articles/crypto/oWHIVCLt?series=crypto-basics){card}
+[第一笔现货买卖](/articles/bitcoin-spot-limit-and-market-orders?series=crypto-basics){card}
+[网络、地址和到账核对](/articles/how-to-transfer-crypto?series=crypto-basics){card}

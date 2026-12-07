@@ -987,7 +987,7 @@ export default function DCAInvestmentPage() {
                 我现在的 BTC / ETH 定投是在 Bitget 里执行的。大家如果也想用同样的入口，可以先看开户教程，再通过注册链接创建账号。
                 <div className="mt-2 flex flex-wrap gap-2">
                   <a
-                    href="/articles/crypto/k3RVVcw4"
+                    href="/articles/bitget-registration-and-funding"
                     className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 transition-colors hover:border-amber-300 hover:text-amber-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
                   >
                     Bitget 教程

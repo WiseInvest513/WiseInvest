@@ -1,4 +1,6 @@
 import { genUid } from "./article-uid";
+import { getArticleIdByPath } from "./article-routes";
+export { getArticleRoute } from "./article-routes";
 import { articles as hardcodedArticles, type Article } from "./articles-data";
 import { loadFsArticles, type FsArticle } from "./articles-fs";
 import { getArticleListCover } from "./article-covers";
@@ -20,14 +22,13 @@ export function getAllArticles(): AnyArticle[] {
   return [...hardcodedArticles.filter((article) => !fsIds.has(article.id)), ...fsArticles];
 }
 
-export function getArticleRoute(article: Pick<Article, "id" | "categoryId">): string {
-  return `/articles/${article.categoryId}/${genUid(article.id)}`;
+export function getArticleBySlug(slug: string): AnyArticle | undefined {
+  return getAllArticles().find(article => article.slug === slug);
 }
 
 export function getArticleByRoute(categoryId: string, uid: string): AnyArticle | undefined {
-  return getAllArticles().find(
-    (article) => article.categoryId === categoryId && genUid(article.id) === uid
-  );
+  const id = getArticleIdByPath(`/articles/${categoryId}/${uid}`);
+  return getAllArticles().find(article => id ? article.id === id : article.categoryId === categoryId && genUid(article.id) === uid);
 }
 
 export function toArticleListItem(article: AnyArticle): ArticleListItem {
@@ -43,6 +44,8 @@ export function getArticlePrimaryImage(article: Pick<Article, "content">): strin
 
 export function getArticleSeoKeywords(article: Pick<Article, "title" | "summary" | "categoryId">): string[] {
   const categoryKeywords: Record<string, string[]> = {
+    earnings: ["投研", "美股财报", "财报读法"],
+    companies: ["投研", "公司研究", "公司财报"],
     transfers: ["出入金教程", "跨境汇款", "银行收款", "结汇", "转账费用"],
     vcard: ["虚拟 U 卡", "U 卡怎么选", "U 卡对比", "Apple Pay", "支付宝", "微信支付", "AI 订阅"],
     crypto: ["加密交易所", "交易所注册", "C2C 入金", "C2C 冻卡", "USDT", "BTC", "KYC"],
