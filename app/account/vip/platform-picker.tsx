@@ -43,7 +43,7 @@ export function PlatformPicker({ options, value, onChange, disabled }: {
       }
     }}>
       <label id={`${id}-label`} htmlFor={`${id}-trigger`} className="block text-sm font-bold text-slate-700 dark:text-slate-200">
-        选择平台 <span className="font-medium text-amber-700 dark:text-amber-300">（必选）</span>
+        选择平台 <span className="font-medium text-[var(--sample-blue-ink)]">（必选）</span>
       </label>
       <button
         id={`${id}-trigger`}
@@ -57,7 +57,7 @@ export function PlatformPicker({ options, value, onChange, disabled }: {
         onKeyDown={(event) => {
           if (event.key === "ArrowDown") { event.preventDefault(); setExpanded(true); }
         }}
-        className={cn("mt-2 flex min-h-12 w-full items-center gap-3 rounded-xl border bg-white px-4 py-3 text-left text-sm outline-none transition focus-visible:ring-2 focus-visible:ring-amber-400 dark:bg-slate-900 disabled:opacity-50", expanded ? "border-amber-400" : "border-slate-200 dark:border-slate-700")}
+        className={cn("mt-2 flex min-h-12 w-full items-center gap-3 rounded-xl border bg-[var(--sample-paper)] px-4 py-3 text-left text-sm outline-none transition focus-visible:ring-2 focus-visible:ring-[var(--sample-blue-signal)] disabled:opacity-50", expanded ? "border-[var(--sample-blue-line)]" : "border-[var(--sample-line)]")}
       >
         <span id={`${id}-value`} className={cn("flex-1", selected ? "font-bold text-slate-900 dark:text-white" : "text-slate-500 dark:text-slate-400")}>
           {selected?.name ?? "搜索或选择你的券商、交易所"}
@@ -66,7 +66,7 @@ export function PlatformPicker({ options, value, onChange, disabled }: {
         <ChevronDown className={cn("h-4 w-4 shrink-0 text-slate-400 transition-transform", expanded && "rotate-180")} />
       </button>
       {expanded && (
-        <div id={`${id}-picker`} className="mt-2 overflow-hidden rounded-xl border border-amber-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
+        <div id={`${id}-picker`} className="mt-2 overflow-hidden rounded-xl border border-[var(--sample-blue-line)] bg-[var(--sample-paper)] shadow-sm dark:border-slate-700">
           <Command label="搜索平台" className="text-slate-900 dark:text-slate-100">
             <div className="flex items-center gap-2 border-b border-slate-100 px-3 dark:border-slate-800">
               <Search aria-hidden="true" className="h-4 w-4 text-slate-400" />
@@ -79,10 +79,10 @@ export function PlatformPicker({ options, value, onChange, disabled }: {
                 return items.length ? (
                   <Command.Group key={type} heading={label} className="[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-2 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:text-slate-500">
                     {items.map((option) => (
-                      <Command.Item key={option.slug} value={option.slug} keywords={[option.name, label]} onSelect={() => select(option.slug)} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-sm outline-none data-[selected=true]:bg-amber-50 data-[selected=true]:text-amber-950 dark:data-[selected=true]:bg-amber-950/40 dark:data-[selected=true]:text-amber-100">
-                        <Icon aria-hidden="true" className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+                      <Command.Item key={option.slug} value={option.slug} keywords={[option.name, label]} onSelect={() => select(option.slug)} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-sm outline-none data-[selected=true]:bg-[var(--sample-blue-tint)] data-[selected=true]:text-[var(--sample-blue-ink)] dark:data-[selected=true]:bg-[var(--sample-blue-tint)] dark:data-[selected=true]:text-[var(--sample-blue-ink)]">
+                        <Icon aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--sample-blue-ink)]" />
                         <span className="flex-1 font-medium">{option.name}</span>
-                        {value === option.slug && <Check aria-label="已选中" className="h-4 w-4 text-amber-600" />}
+                        {value === option.slug && <Check aria-label="已选中" className="h-4 w-4 text-[var(--sample-blue-ink)]" />}
                       </Command.Item>
                     ))}
                   </Command.Group>
@@ -90,10 +90,10 @@ export function PlatformPicker({ options, value, onChange, disabled }: {
               })}
             </Command.List>
           </Command>
-          {other && <button type="button" onClick={() => select(other.slug)} className="flex w-full items-center gap-3 border-t border-slate-100 bg-slate-50 px-4 py-3 text-left text-sm outline-none hover:bg-amber-50 focus-visible:bg-amber-50 dark:border-slate-800 dark:bg-slate-950 dark:hover:bg-amber-950/30 dark:focus-visible:bg-amber-950/30">
-            <Ellipsis className="h-4 w-4 shrink-0 text-amber-600" />
+          {other && <button type="button" onClick={() => select(other.slug)} className="flex w-full items-center gap-3 border-t border-slate-100 bg-[var(--sample-canvas)] px-4 py-3 text-left text-sm outline-none hover:bg-[var(--sample-blue-tint)] focus-visible:bg-[var(--sample-blue-tint)] dark:border-slate-800">
+            <Ellipsis className="h-4 w-4 shrink-0 text-[var(--sample-blue-ink)]" />
             <span className="flex-1"><span className="block font-bold text-slate-800 dark:text-slate-100">其他</span><span className="text-xs text-slate-500 dark:text-slate-400">未列出的平台 / 产品，填写名称与补充说明</span></span>
-            {value === other.slug && <Check className="h-4 w-4 text-amber-600" />}
+            {value === other.slug && <Check className="h-4 w-4 text-[var(--sample-blue-ink)]" />}
           </button>}
         </div>
       )}

@@ -1,7 +1,7 @@
 ---
 id: index-qa-2
 seoTitle: 纳指基金下跌怎么办？资金安排、回撤应对与持有检查
-slug: nasdaq-sp500-portfolio-management-questions
+slug: index-portfolio-review
 guideAudience: 已经开始持有指数基金，想调整资金安排的人 | 遇到回撤或未来用钱需求，不知道如何复核计划的人
 guideOutcomes: 按资金用途思考投入与退出，而非套固定仓位 | 检查回撤、渠道差异和持有期间需要跟踪的指标
 guidePrepare: 列出应急资金、未来用钱时间与现有持仓；可先读第一期问答，再对照自己的持有问题。

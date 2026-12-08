@@ -1,7 +1,7 @@
 ---
 id: us-guide
 seoTitle: 如何投资美股？新手开户、入金、买入与出金完整流程
-slug: how-to-invest-in-us-stocks
+slug: us-stock-investing
 guideAudience: 想买美股，却还没把银行卡、券商和资金路径接起来的人 | 已有银行资金或稳定币，想分清证券账户与股票代币入口的人
 guideOutcomes: 按自己的账户和资金条件选择港资、美资、BIT 或交易所产品路线 | 走通入金、首笔订单、成交核对与卖出出金，并找到逐项操作教程
 guidePrepare: 列出本人居住地、开户材料、已有账户、资金来源和币种；先确认开户与资金用途符合要求，再申请账户或转账。

@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type AnchorHTMLAttributes, type MouseEvent, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
+import { useRef, useState, type AnchorHTMLAttributes, type MouseEvent, type ReactNode } from "react";
 import { ArrowRight, BookOpen, BookmarkCheck, LockKeyhole, X } from "lucide-react";
-import { buildLoginHref, isWiseInvestHref, requiresLoginForContent, toWiseInvestRelativeHref } from "@/lib/content-access";
+import { buildLoginHref, isWiseInvestHref, requiresLoginForContent, resolveContentItem, toWiseInvestRelativeHref } from "@/lib/content-access";
 import { cn } from "@/lib/utils";
 
 type SessionState = "unknown" | "guest" | "signed-in";
@@ -33,7 +34,7 @@ function getCallbackUrl(href: string) {
   try {
     const url = new URL(href, window.location.origin);
     if (url.origin === window.location.origin) {
-      return `${url.pathname}${url.search}`;
+      return `${url.pathname}${url.search}${url.hash}`;
     }
   } catch {
     return href;
@@ -77,13 +78,10 @@ function recordLoginPrompt(href: string, title?: string) {
   }).catch(() => {});
 }
 
-function isArticleDetailHref(href: string) {
-  try {
-    const url = new URL(toWiseInvestRelativeHref(href), "https://www.wise-invest.org");
-    return /^\/articles\/[^/]+\/[^/]+$/.test(url.pathname);
-  } catch {
-    return false;
-  }
+function needsAccessCheck(href: string) {
+  const item = resolveContentItem(href);
+  // Article pages apply the reading trial when rendering; catalogs are public.
+  return item !== undefined && item.contentType !== "ARTICLE";
 }
 
 export function LoginRequiredDialog({
@@ -171,17 +169,36 @@ export function LoginRequiredDialog({
 
 export function useContentAccessGate() {
   const [blocked, setBlocked] = useState<{ href: string; reason?: string } | null>(null);
+  const [checkingHref, setCheckingHref] = useState<string | null>(null);
+  const pendingCheck = useRef<{ href: string } | null>(null);
 
   const guardHref = async (href: string) => {
-    if (!isWiseInvestHref(href)) return true;
     const navigationHref = toWiseInvestRelativeHref(href);
-    if (isArticleDetailHref(navigationHref)) return true;
+    if (!isWiseInvestHref(href) || !needsAccessCheck(navigationHref)) {
+      // A newer, public destination supersedes an outstanding guarded choice.
+      pendingCheck.current = null;
+      setCheckingHref(null);
+      return true;
+    }
+    if (pendingCheck.current?.href === navigationHref) return false;
 
-    const result = await checkContentAccess(navigationHref);
-    if (result.allowed) return true;
-    recordLoginPrompt(navigationHref);
-    setBlocked({ href: navigationHref, reason: result.reason });
-    return false;
+    const request = { href: navigationHref };
+    pendingCheck.current = request;
+    setCheckingHref(navigationHref);
+    try {
+      const result = await checkContentAccess(navigationHref);
+      // Do not let a slower response navigate to a previously selected route.
+      if (pendingCheck.current !== request) return false;
+      if (result.allowed) return true;
+      recordLoginPrompt(navigationHref);
+      setBlocked({ href: navigationHref, reason: result.reason });
+      return false;
+    } finally {
+      if (pendingCheck.current === request) {
+        pendingCheck.current = null;
+        setCheckingHref(null);
+      }
+    }
   };
 
   const dialog = (
@@ -195,7 +212,7 @@ export function useContentAccessGate() {
     />
   );
 
-  return { guardHref, dialog };
+  return { guardHref, dialog, checkingHref };
 }
 
 type ProtectedContentLinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & {
@@ -213,7 +230,10 @@ export function ProtectedContentLink({
   prefetch,
   ...props
 }: ProtectedContentLinkProps) {
+  const router = useRouter();
   const [blocked, setBlocked] = useState<{ href: string; reason?: string } | null>(null);
+  const [checking, setChecking] = useState(false);
+  const pendingCheck = useRef(false);
   const navigationHref = toWiseInvestRelativeHref(href);
 
   const handleClick = async (event: MouseEvent<HTMLAnchorElement>) => {
@@ -222,17 +242,26 @@ export function ProtectedContentLink({
 
     const target = event.currentTarget.getAttribute("target");
     if (target && target !== "_self") return;
+    if (event.button !== 0 || event.currentTarget.hasAttribute("download")) return;
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    if (isArticleDetailHref(navigationHref)) return;
+    if (!needsAccessCheck(navigationHref)) return;
 
     event.preventDefault();
-    const result = await checkContentAccess(navigationHref);
-    if (result.allowed) {
-      window.location.assign(navigationHref);
-      return;
+    if (pendingCheck.current) return;
+    pendingCheck.current = true;
+    setChecking(true);
+    try {
+      const result = await checkContentAccess(navigationHref);
+      if (result.allowed) {
+        router.push(navigationHref);
+        return;
+      }
+      recordLoginPrompt(navigationHref, typeof children === "string" ? children : undefined);
+      setBlocked({ href: navigationHref, reason: result.reason });
+    } finally {
+      pendingCheck.current = false;
+      setChecking(false);
     }
-    recordLoginPrompt(navigationHref, typeof children === "string" ? children : undefined);
-    setBlocked({ href: navigationHref, reason: result.reason });
   };
 
   if (!isWiseInvestHref(href)) {
@@ -245,7 +274,7 @@ export function ProtectedContentLink({
 
   return (
     <>
-      <Link href={navigationHref} prefetch={prefetch} className={cn(className)} onClick={handleClick} {...props}>
+      <Link href={navigationHref} prefetch={prefetch} className={cn(className, checking && "cursor-progress")} onClick={handleClick} {...props} aria-busy={checking || props["aria-busy"]}>
         {children}
       </Link>
       <LoginRequiredDialog

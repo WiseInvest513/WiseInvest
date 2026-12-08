@@ -1,6 +1,6 @@
 ---
 id: bitget-referral
-slug: bitget-referral-code-change-and-binding
+slug: bitget-referral-code-changes
 seoTitle: Bitget 邀请码忘记填能补吗？老用户换绑与账户处理条件
 guideAudience: Bitget 注册未满三天，忘填邀请码后想尽快核对处理方式的人 | 已有邀请关系想换绑，需要先弄清注销代价与流程的用户
 guideOutcomes: 分清先联系核对原账户与考虑注销重注册的两种处理路径 | 梳理注销前资产迁移、资料留存及重新注册后的关系检查

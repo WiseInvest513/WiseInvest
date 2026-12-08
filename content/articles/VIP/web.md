@@ -1,7 +1,7 @@
 ---
 id: VIP
 seoTitle: WiseInvest VIP 怎么加入？申请方式、会员权益与服务说明
-slug: wise-vip-membership-guide
+slug: vip-membership
 guideAudience: 想了解 Wise VIP 与 SVIP 服务范围的人 | 想比较邀请绑定和付费加入方式的读者
 guideOutcomes: 认识教程、研究工具、社群及网站之间的关系 | 找到会员加入入口，并核对适合自己的核验路径
 guidePrepare: 先确定需要的学习或研究服务；选择邀请绑定路径时，准备本人账户的邀请关系和达标记录。

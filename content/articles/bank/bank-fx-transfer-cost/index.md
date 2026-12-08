@@ -1,7 +1,7 @@
 ---
 id: bank-fx-transfer-cost
 seoTitle: 跨境汇款费用怎么算？换汇价差、中转扣费与净到账
-slug: currency-exchange-and-transfer-costs
+slug: fx-transfer-costs
 title: 零手续费就便宜吗？换汇、汇款与到账总成本怎么算
 categoryId: bank
 articleType: concept

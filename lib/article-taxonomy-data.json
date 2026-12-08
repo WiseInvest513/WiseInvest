@@ -1,0 +1,2936 @@
+{
+  "schemaVersion": 1,
+  "domains": [
+    {
+      "id": "etf",
+      "title": "ETF 投资",
+      "routeSegment": "etf",
+      "description": "从 ETF 与指数的基本机制开始，比较纳指、标普和不同基金产品，再学习购买渠道、交易成本、定投与持有检查。把选什么、怎么买和怎样持续跟踪连起来。",
+      "navigationGroup": "primary",
+      "order": 1,
+      "entryPath": "/articles/categories/etf",
+      "primaryArticleCount": 19,
+      "iconKey": "index"
+    },
+    {
+      "id": "us-stocks",
+      "title": "美股投资",
+      "routeSegment": "us-stocks",
+      "description": "围绕美股交易、公司研究和产业分析，学习看懂订单、财报、商业模式与市场预期。公司案例与行业供应链相互连接，开户和跨境汇款另有配套入口。",
+      "navigationGroup": "primary",
+      "order": 2,
+      "entryPath": "/articles/categories/us-stocks",
+      "primaryArticleCount": 31,
+      "iconKey": "companies"
+    },
+    {
+      "id": "crypto",
+      "title": "加密资产",
+      "routeSegment": "crypto",
+      "description": "从比特币、以太坊与稳定币开始，学习交易所买卖、资金进出、链上转账、钱包保管和安全核对，再按需要了解 U 卡与链上应用。",
+      "navigationGroup": "primary",
+      "order": 3,
+      "entryPath": "/articles/categories/crypto",
+      "primaryArticleCount": 38,
+      "iconKey": "crypto"
+    },
+    {
+      "id": "cross-border",
+      "title": "跨境投资",
+      "routeSegment": "cross-border",
+      "description": "集中整理境外银行、证券账户、跨境支付和资金中转教程。按账户准备、资金转入转出、费用核对和出海账号通信等问题，找到对应的操作入口。",
+      "navigationGroup": "primary",
+      "order": 4,
+      "entryPath": "/articles/categories/cross-border",
+      "primaryArticleCount": 49,
+      "iconKey": "bank"
+    },
+    {
+      "id": "ai",
+      "title": "AI 工具与应用",
+      "routeSegment": "ai",
+      "description": "围绕 ChatGPT、Claude、AI 投研与翻译工具，学习服务选择、订阅付款和实际使用。工具操作与结果核验放在一起，相关公司的投资分析在美股板块查阅。",
+      "navigationGroup": "primary",
+      "order": 5,
+      "entryPath": "/articles/categories/ai",
+      "primaryArticleCount": 6,
+      "iconKey": "ai"
+    },
+    {
+      "id": "offers",
+      "title": "限时福利",
+      "routeSegment": "offers",
+      "description": "按时间查阅每月开户奖励、产品活动和限时优惠。逐项核对适用对象、活动窗口和领取条件，再进入长期操作教程；历史活动保留原有日期。",
+      "navigationGroup": "campaign",
+      "order": 6,
+      "entryPath": "/articles/offers",
+      "primaryArticleCount": 1,
+      "iconKey": "offers"
+    },
+    {
+      "id": "site-guides",
+      "title": "网站指南",
+      "routeSegment": "site-guides",
+      "description": "了解 Wise 各网站和工具的用途，以及会员服务、申请与使用方式。市场研究和投资教程按实际主题归类，不再按 VIP 身份混放。",
+      "navigationGroup": "utility",
+      "order": 7,
+      "entryPath": "/articles/categories/site-guides",
+      "primaryArticleCount": 2,
+      "iconKey": "web"
+    },
+    {
+      "id": "extended-reading",
+      "title": "延伸阅读",
+      "routeSegment": "extended-reading",
+      "description": "保留 A 股机制与通用财富认知等已有阅读资料，作为五个主板块之外的补充。按文章实际范围查阅，不将其他市场的规则套用到美股或 ETF。",
+      "navigationGroup": "archive",
+      "order": 8,
+      "entryPath": "/articles/categories/extended-reading",
+      "primaryArticleCount": 2,
+      "iconKey": "strategy"
+    }
+  ],
+  "topics": [
+    {
+      "id": "etf-basics",
+      "parentId": "etf",
+      "domainId": "etf",
+      "level": 2,
+      "title": "基础与运作",
+      "slug": "basics",
+      "description": "先认识股票、基金和指数的关系，再理解 ETF 份额、申购赎回，以及场内和场外基金的交易区别。",
+      "entryArticleIds": [
+        "etf-how-it-works",
+        "idifferentIndex",
+        "indexStock"
+      ],
+      "standalonePage": true,
+      "navigationVisible": true,
+      "primaryArticleCount": 4,
+      "relatedArticleCount": 0,
+      "entryPath": "/articles/categories/etf/basics",
+      "indexingProposal": "index-after-editorial-and-route-validation",
+      "publicationState": "published"
+    },
+    {
+      "id": "etf-selection",
+      "parentId": "etf",
+      "domainId": "etf",
+      "level": 2,
+      "title": "指数与产品选择",
+      "slug": "selection",
+      "description": "对照指数成分、持仓重叠、费率、净值与溢价，比较纳指、标普及常见 ETF，判断产品是否符合自己的投资目标。",
+      "entryArticleIds": [
+        "etf-major-products",
+        "etf-nasdaq-vs-sp500",
+        "etf-premium-nav"
+      ],
+      "standalonePage": true,
+      "navigationVisible": true,
+      "primaryArticleCount": 4,
+      "relatedArticleCount": 7,
+      "entryPath": "/articles/categories/etf/selection",
+      "indexingProposal": "index-after-editorial-and-route-validation",
+      "publicationState": "published"
+    },
+    {
+      "id": "etf-buying",
+      "parentId": "etf",
+      "domainId": "etf",
+      "level": 2,
+      "title": "购买渠道与成本",
+      "slug": "buying",
+      "description": "按支付宝基金、境内证券账户和海外券商等入口查阅实操，核对下单、成交及佣金等费用。",
+      "entryArticleIds": [
+        "galaxy-etf-guide",
+        "index-practice",
+        "nasdaq-investment-guide"
+      ],
+      "standalonePage": true,
+      "navigationVisible": true,
+      "primaryArticleCount": 4,
+      "relatedArticleCount": 0,
+      "entryPath": "/articles/categories/etf/buying",
+      "indexingProposal": "index-after-editorial-and-route-validation",
+      "publicationState": "published"
+    },
+    {
+      "id": "etf-holding",
+      "parentId": "etf",
+      "domainId": "etf",
+      "level": 2,
+      "title": "定投与持有",
+      "slug": "holding",
+      "description": "把本金、复利、收益差异和历史回撤放在一起理解，再通过持仓、成分股财报与计划复查跟踪投资。",
+      "entryArticleIds": [
+        "etf-historical-drawdowns",
+        "etf-understand-returns",
+        "index-qa-1"
+      ],
+      "standalonePage": true,
+      "navigationVisible": true,
+      "primaryArticleCount": 7,
+      "relatedArticleCount": 0,
+      "entryPath": "/articles/categories/etf/holding",
+      "indexingProposal": "index-after-editorial-and-route-validation",
+      "publicationState": "published"
+    },
+    {
+      "id": "us-stocks-trading",
+      "parentId": "us-stocks",
+      "domainId": "us-stocks",
+      "level": 2,
+      "title": "交易入门",
+      "slug": "trading",
+      "description": "从美股账户、报价与购买力出发，分清委托、成交、结算和取款，并查阅具体股票的购买路径。",
+      "entryArticleIds": [
+        "anthropic-how-to-buy",
+        "spacex-how-to-buy",
+        "us-stock-account-basics"
+      ],
+      "standalonePage": true,
+      "navigationVisible": true,
+      "primaryArticleCount": 6,
+      "relatedArticleCount": 9,
+      "entryPath": "/articles/categories/us-stocks/trading",
+      "indexingProposal": "index-after-editorial-and-route-validation",
+      "publicationState": "published"
+    },
+    {
+      "id": "us-stocks-companies",
+      "parentId": "us-stocks",
+      "domainId": "us-stocks",
+      "level": 2,
+      "title": "公司研究",
+      "slug": "companies",
+      "description": "从客户、产品和收入来源理解企业，再用利润、现金流与业务数据核对判断。美股公司及相关全球供应链企业按具体案例展开。",
+      "entryArticleIds": [
+        "adobe-business-earnings",
+        "alphabet-business-earnings",
+        "amazon-business-earnings"
+      ],
+      "standalonePage": true,
+      "navigationVisible": true,
+      "primaryArticleCount": 13,
+      "relatedArticleCount": 7,
+      "entryPath": "/articles/categories/us-stocks/companies",
+      "indexingProposal": "index-after-editorial-and-route-validation",
+      "publicationState": "published"
+    },
+    {
+      "id": "us-stocks-earnings",
+      "parentId": "us-stocks",
+      "domainId": "us-stocks",
+      "level": 2,
+      "title": "财报与投资方法",
+      "slug": "earnings",
+      "description": "学习营收、利润、现金流、业绩预期与季度跟踪方法，并结合巴菲特等投资者的原文思考分析框架。",
+      "entryArticleIds": [
+        "buffett-florida-1998-speech",
+        "earnings-expectations-guide",
+        "quarterly-company-checklist"
+      ],
+      "standalonePage": true,
+      "navigationVisible": true,
+      "primaryArticleCount": 4,
+      "relatedArticleCount": 12,
+      "entryPath": "/articles/categories/us-stocks/earnings",
+      "indexingProposal": "index-after-editorial-and-route-validation",
+      "publicationState": "published"
+    },
+    {
+      "id": "us-stocks-industries",
+      "parentId": "us-stocks",
+      "domainId": "us-stocks",
+      "level": 2,
+      "title": "产业研究",
+      "slug": "industries",
+      "description": "沿 AI 算力、存储、资本开支与商业航天等产业链，理解上下游需求怎样转化成企业收入与成本。",
+      "entryArticleIds": [
+        "ai-capex-chain-map",
+        "cloud-capex-supplier-revenue",
+        "gpu-asic-industry"
+      ],
+      "standalonePage": true,
+      "navigationVisible": true,
+      "primaryArticleCount": 5,
+      "relatedArticleCount": 9,
+      "entryPath": "/articles/categories/us-stocks/industries",
+      "indexingProposal": "index-after-editorial-and-route-validation",
+      "publicationState": "published"
+    },
+    {
+      "id": "us-stocks-market",
+      "parentId": "us-stocks",
+      "domainId": "us-stocks",
+      "level": 2,
+      "title": "市场与宏观",
+      "slug": "market",
+      "description": "结合特定时期的市场记录，理解利率、政策、估值与资产价格的联系；历史观察保留原有时间背景。",
+      "entryArticleIds": [
+        "ai-bubble-45-days",
+        "VIP001",
+        "VIP002"
+      ],
+      "standalonePage": true,
+      "navigationVisible": true,
+      "primaryArticleCount": 3,
+      "relatedArticleCount": 1,
+      "entryPath": "/articles/categories/us-stocks/market",
+      "indexingProposal": "index-after-editorial-and-route-validation",
+      "publicationState": "published"
+    },
+    {
+      "id": "crypto-basics",
+      "parentId": "crypto",
+      "domainId": "crypto",
+      "level": 2,
+      "title": "资产与基础知识",
+      "slug": "basics",
+      "description": "认识 BTC、ETH、稳定币、价格与流动性，并通过综合练习检查基础理解。",
+      "entryArticleIds": [
+        "crypto-first-steps",
+        "crypto-market-basics",
+        "crypto-practice-check"
+      ],
+      "standalonePage": true,
+      "navigationVisible": true,
+      "primaryArticleCount": 4,
+      "relatedArticleCount": 2,
+      "entryPath": "/articles/categories/crypto/basics",
+      "indexingProposal": "index-after-editorial-and-route-validation",
+      "publicationState": "published"
+    },
+    {
+      "id": "crypto-exchanges",
+      "parentId": "crypto",
+      "domainId": "crypto",
+      "level": 2,
+      "title": "交易所与账户",
+      "slug": "exchanges",
+      "description": "按用途选择交易入口，查各平台注册认证、已有账户和邀请关系问题。",
+      "entryArticleIds": [
+        "biance-guide",
+        "binance-referral",
+        "bitget-exchange"
+      ],
+      "standalonePage": true,
+      "navigationVisible": true,
+      "primaryArticleCount": 9,
+      "relatedArticleCount": 3,
+      "entryPath": "/articles/categories/crypto/exchanges",
+      "indexingProposal": "index-after-editorial-and-route-validation",
+      "publicationState": "published"
+    },
+    {
+      "id": "crypto-trading",
+      "parentId": "crypto",
+      "domainId": "crypto",
+      "level": 2,
+      "title": "买卖、入金与回款",
+      "slug": "trading",
+      "description": "从准备资金到现货买卖、成本计算和退出，逐项核对订单、余额与法币回款。",
+      "entryArticleIds": [
+        "crypto-c2c-funding",
+        "crypto-cost-and-profit",
+        "crypto-first-spot-trade"
+      ],
+      "standalonePage": true,
+      "navigationVisible": true,
+      "primaryArticleCount": 6,
+      "relatedArticleCount": 12,
+      "entryPath": "/articles/categories/crypto/trading",
+      "indexingProposal": "index-after-editorial-and-route-validation",
+      "publicationState": "published"
+    },
+    {
+      "id": "crypto-wallets",
+      "parentId": "crypto",
+      "domainId": "crypto",
+      "level": 2,
+      "title": "钱包与链上转账",
+      "slug": "wallets",
+      "description": "学习自管钱包创建与恢复、网络地址核对和区块浏览器查账，分清提交与到账。",
+      "entryArticleIds": [
+        "crypto-explorer-reading",
+        "crypto-transfer-basics",
+        "crypto-wallet-first-use"
+      ],
+      "standalonePage": true,
+      "navigationVisible": true,
+      "primaryArticleCount": 3,
+      "relatedArticleCount": 4,
+      "entryPath": "/articles/categories/crypto/wallets",
+      "indexingProposal": "index-after-editorial-and-route-validation",
+      "publicationState": "published"
+    },
+    {
+      "id": "crypto-security",
+      "parentId": "crypto",
+      "domainId": "crypto",
+      "level": 2,
+      "title": "安全与异常处理",
+      "slug": "security",
+      "description": "配置账户恢复、判断钱包授权，并在 C2C 或转账异常时找到对应记录与处理主体。",
+      "entryArticleIds": [
+        "crypto-account-security",
+        "crypto-c2c-freeze",
+        "crypto-wallet-permissions"
+      ],
+      "standalonePage": true,
+      "navigationVisible": true,
+      "primaryArticleCount": 3,
+      "relatedArticleCount": 6,
+      "entryPath": "/articles/categories/crypto/security",
+      "indexingProposal": "index-after-editorial-and-route-validation",
+      "publicationState": "published"
+    },
+    {
+      "id": "crypto-payment-cards",
+      "parentId": "crypto",
+      "domainId": "crypto",
+      "level": 2,
+      "title": "U 卡与支付",
+      "slug": "payment-cards",
+      "description": "比较稳定币相关支付卡的资格、开卡、充值、消费与费用；多币种支付账户另设说明入口。",
+      "entryArticleIds": [
+        "Benpay-vcard",
+        "bitget-vcard",
+        "bybit-vcard"
+      ],
+      "standalonePage": true,
+      "navigationVisible": true,
+      "primaryArticleCount": 8,
+      "relatedArticleCount": 9,
+      "entryPath": "/articles/categories/crypto/payment-cards",
+      "indexingProposal": "index-after-editorial-and-route-validation",
+      "publicationState": "published"
+    },
+    {
+      "id": "crypto-onchain-apps",
+      "parentId": "crypto",
+      "domainId": "crypto",
+      "level": 2,
+      "title": "链上资产与应用",
+      "slug": "onchain-apps",
+      "description": "理解代币化资产、稳定币相关投资入口和预测市场，按产品分清权益、结算及退出条件。",
+      "entryArticleIds": [
+        "biyapay",
+        "predict",
+        "stablestock"
+      ],
+      "standalonePage": true,
+      "navigationVisible": true,
+      "primaryArticleCount": 5,
+      "relatedArticleCount": 8,
+      "entryPath": "/articles/categories/crypto/onchain-apps",
+      "indexingProposal": "index-after-editorial-and-route-validation",
+      "publicationState": "published"
+    },
+    {
+      "id": "cross-border-banks",
+      "parentId": "cross-border",
+      "domainId": "cross-border",
+      "level": 2,
+      "title": "境外银行开户",
+      "slug": "banks",
+      "description": "比较境外银行和见证开户方式，核对身份、地址、税务与资金用途资料，再按具体银行完成申请和启用检查。",
+      "entryArticleIds": [
+        "aomenmayi-register",
+        "bank-account-preparation",
+        "hk-bank-comparison"
+      ],
+      "standalonePage": true,
+      "navigationVisible": true,
+      "primaryArticleCount": 16,
+      "relatedArticleCount": 3,
+      "entryPath": "/articles/categories/cross-border/banks",
+      "indexingProposal": "index-after-editorial-and-route-validation",
+      "publicationState": "published"
+    },
+    {
+      "id": "cross-border-brokers",
+      "parentId": "cross-border",
+      "domainId": "cross-border",
+      "level": 2,
+      "title": "券商选择与开户",
+      "slug": "brokers",
+      "description": "比较美资、港资与数字证券账户，核对申请资格、账户主体、费用和权限，再进入各家券商教程。",
+      "entryArticleIds": [
+        "BBAE",
+        "bbae-schwab-ibkr-comparison",
+        "bit-account-guide"
+      ],
+      "standalonePage": true,
+      "navigationVisible": true,
+      "primaryArticleCount": 13,
+      "relatedArticleCount": 10,
+      "entryPath": "/articles/categories/cross-border/brokers",
+      "indexingProposal": "index-after-editorial-and-route-validation",
+      "publicationState": "published"
+    },
+    {
+      "id": "cross-border-transfers",
+      "parentId": "cross-border",
+      "domainId": "cross-border",
+      "level": 2,
+      "title": "资金中转与汇款",
+      "slug": "transfers",
+      "description": "从银行到券商、从境外汇回本人账户，核对同名要求、收款资料、附言、币种与到账成本，区分银行汇出和实际可用余额。",
+      "entryArticleIds": [
+        "bank-broker-funding-details",
+        "bank-fx-transfer-cost",
+        "ifas-fuxing"
+      ],
+      "standalonePage": true,
+      "navigationVisible": true,
+      "primaryArticleCount": 5,
+      "relatedArticleCount": 17,
+      "entryPath": "/articles/categories/cross-border/transfers",
+      "indexingProposal": "index-after-editorial-and-route-validation",
+      "publicationState": "published"
+    },
+    {
+      "id": "cross-border-payments",
+      "parentId": "cross-border",
+      "domainId": "cross-border",
+      "level": 2,
+      "title": "跨境支付与订阅",
+      "slug": "payments",
+      "description": "分清多币种支付账户、卡片和订阅服务，查阅注册、收付款、消费与交付核对；支付账户不等同银行存款。",
+      "entryArticleIds": [
+        "gamsgo-guide",
+        "starryblu-is-ucard",
+        "starryblu-passport-kyc"
+      ],
+      "standalonePage": true,
+      "navigationVisible": true,
+      "primaryArticleCount": 6,
+      "relatedArticleCount": 3,
+      "entryPath": "/articles/categories/cross-border/payments",
+      "indexingProposal": "index-after-editorial-and-route-validation",
+      "publicationState": "published"
+    },
+    {
+      "id": "cross-border-preparation",
+      "parentId": "cross-border",
+      "domainId": "cross-border",
+      "level": 2,
+      "title": "出海准备与通信",
+      "slug": "preparation",
+      "description": "从港美股资金路线总览到 Google、Apple 账号和境外手机号，按自己的实际用途准备应用下载、短信和旅行上网工具。",
+      "entryArticleIds": [
+        "AppleID",
+        "beesim-guide",
+        "domestic-hk-us-guide"
+      ],
+      "standalonePage": true,
+      "navigationVisible": true,
+      "primaryArticleCount": 9,
+      "relatedArticleCount": 2,
+      "entryPath": "/articles/categories/cross-border/preparation",
+      "indexingProposal": "index-after-editorial-and-route-validation",
+      "publicationState": "published"
+    },
+    {
+      "id": "ai-tools",
+      "parentId": "ai",
+      "domainId": "ai",
+      "level": 2,
+      "title": "工具使用与工作流",
+      "slug": "tools",
+      "description": "通过 AI 投研和双语阅读案例学习工具使用，理解提示词、资料整理、跟踪和翻译结果的核验方法。",
+      "entryArticleIds": [
+        "easyclaw-ai-research-system",
+        "immersive-translate-guide"
+      ],
+      "standalonePage": true,
+      "navigationVisible": true,
+      "primaryArticleCount": 2,
+      "relatedArticleCount": 0,
+      "entryPath": "/articles/categories/ai/tools",
+      "indexingProposal": "index-after-editorial-and-route-validation",
+      "publicationState": "published"
+    },
+    {
+      "id": "ai-subscriptions",
+      "parentId": "ai",
+      "domainId": "ai",
+      "level": 2,
+      "title": "账号订阅与付款",
+      "slug": "subscriptions",
+      "description": "围绕 ChatGPT 与 Claude 的订阅流程，核对服务资格、套餐、卡片、账单资料和付款后的状态，再查找对应工具教程。",
+      "entryArticleIds": [
+        "chatgpt-how-to-subscribe",
+        "chatgpt-which-card",
+        "claude-how-to-subscribe"
+      ],
+      "standalonePage": true,
+      "navigationVisible": true,
+      "primaryArticleCount": 4,
+      "relatedArticleCount": 5,
+      "entryPath": "/articles/categories/ai/subscriptions",
+      "indexingProposal": "index-after-editorial-and-route-validation",
+      "publicationState": "published"
+    },
+    {
+      "id": "offers-campaigns",
+      "parentId": "offers",
+      "domainId": "offers",
+      "level": 2,
+      "title": "活动与每月福利",
+      "slug": "campaigns",
+      "description": "按活动原有时间和条件查阅月度汇总，不把过期奖励放回当前报名入口。",
+      "entryArticleIds": [
+        "december-2026-account-rewards"
+      ],
+      "standalonePage": false,
+      "navigationVisible": false,
+      "primaryArticleCount": 1,
+      "relatedArticleCount": 0,
+      "entryPath": "/articles/offers",
+      "indexingProposal": "index-after-editorial-and-route-validation",
+      "publicationState": "published"
+    },
+    {
+      "id": "site-guides-help",
+      "parentId": "site-guides",
+      "domainId": "site-guides",
+      "level": 2,
+      "title": "网站与会员使用",
+      "slug": "help",
+      "description": "认识网站、数据工具和会员申请流程，保留帮助内容与投资研究的边界。",
+      "entryArticleIds": [
+        "VIP",
+        "web-guide"
+      ],
+      "standalonePage": false,
+      "navigationVisible": false,
+      "primaryArticleCount": 2,
+      "relatedArticleCount": 1,
+      "entryPath": "/articles/categories/site-guides",
+      "indexingProposal": "index-after-editorial-and-route-validation",
+      "publicationState": "published"
+    },
+    {
+      "id": "extended-reading-library",
+      "parentId": "extended-reading",
+      "domainId": "extended-reading",
+      "level": 2,
+      "title": "补充阅读",
+      "slug": "library",
+      "description": "A 股集合打新与纳瓦尔财富认知等补充资料，保留原文适用范围和阅读入口。",
+      "entryArticleIds": [
+        "collective-ipo-guide",
+        "naval-leverage"
+      ],
+      "standalonePage": false,
+      "navigationVisible": false,
+      "primaryArticleCount": 2,
+      "relatedArticleCount": 0,
+      "entryPath": "/articles/categories/extended-reading",
+      "indexingProposal": "index-after-editorial-and-route-validation",
+      "publicationState": "published"
+    }
+  ],
+  "articleAssignments": [
+    {
+      "articleId": "adobe-business-earnings",
+      "domainId": "us-stocks",
+      "topicId": "us-stocks-companies",
+      "secondaryTopicIds": [
+        "us-stocks-earnings"
+      ],
+      "initialRouteCategory": "research",
+      "routeCategory": "us-stocks",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "ai-bubble-45-days",
+      "domainId": "us-stocks",
+      "topicId": "us-stocks-market",
+      "secondaryTopicIds": [
+        "us-stocks-industries"
+      ],
+      "initialRouteCategory": "research",
+      "routeCategory": "us-stocks",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "ai-capex-chain-map",
+      "domainId": "us-stocks",
+      "topicId": "us-stocks-industries",
+      "secondaryTopicIds": [
+        "us-stocks-companies"
+      ],
+      "initialRouteCategory": "research",
+      "routeCategory": "us-stocks",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "alphabet-business-earnings",
+      "domainId": "us-stocks",
+      "topicId": "us-stocks-companies",
+      "secondaryTopicIds": [
+        "us-stocks-industries"
+      ],
+      "initialRouteCategory": "research",
+      "routeCategory": "us-stocks",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "amazon-business-earnings",
+      "domainId": "us-stocks",
+      "topicId": "us-stocks-companies",
+      "secondaryTopicIds": [
+        "us-stocks-earnings"
+      ],
+      "initialRouteCategory": "research",
+      "routeCategory": "us-stocks",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "anthropic-how-to-buy",
+      "domainId": "us-stocks",
+      "topicId": "us-stocks-trading",
+      "secondaryTopicIds": [
+        "cross-border-brokers",
+        "crypto-onchain-apps"
+      ],
+      "initialRouteCategory": "investing",
+      "routeCategory": "us-stocks",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "anthropic-ipo",
+      "domainId": "us-stocks",
+      "topicId": "us-stocks-companies",
+      "secondaryTopicIds": [
+        "us-stocks-trading",
+        "crypto-onchain-apps"
+      ],
+      "initialRouteCategory": "research",
+      "routeCategory": "us-stocks",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "aomenmayi-register",
+      "domainId": "cross-border",
+      "topicId": "cross-border-banks",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "banking",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "apple-business-earnings",
+      "domainId": "us-stocks",
+      "topicId": "us-stocks-companies",
+      "secondaryTopicIds": [
+        "us-stocks-earnings"
+      ],
+      "initialRouteCategory": "research",
+      "routeCategory": "us-stocks",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "AppleID",
+      "domainId": "cross-border",
+      "topicId": "cross-border-preparation",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "tools",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "bank-account-preparation",
+      "domainId": "cross-border",
+      "topicId": "cross-border-banks",
+      "secondaryTopicIds": [
+        "cross-border-payments"
+      ],
+      "initialRouteCategory": "banking",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "bank-broker-funding-details",
+      "domainId": "cross-border",
+      "topicId": "cross-border-transfers",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "brokers",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "bank-fx-transfer-cost",
+      "domainId": "cross-border",
+      "topicId": "cross-border-transfers",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "banking",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "BBAE",
+      "domainId": "cross-border",
+      "topicId": "cross-border-brokers",
+      "secondaryTopicIds": [
+        "cross-border-transfers"
+      ],
+      "initialRouteCategory": "brokers",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "bbae-schwab-ibkr-comparison",
+      "domainId": "cross-border",
+      "topicId": "cross-border-brokers",
+      "secondaryTopicIds": [
+        "cross-border-transfers"
+      ],
+      "initialRouteCategory": "brokers",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "beesim-guide",
+      "domainId": "cross-border",
+      "topicId": "cross-border-preparation",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "tools",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "Benpay-vcard",
+      "domainId": "crypto",
+      "topicId": "crypto-payment-cards",
+      "secondaryTopicIds": [
+        "ai-subscriptions"
+      ],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "biance-guide",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [
+        "crypto-trading",
+        "crypto-security"
+      ],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "binance-referral",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "bit-account-guide",
+      "domainId": "cross-border",
+      "topicId": "cross-border-brokers",
+      "secondaryTopicIds": [
+        "crypto-onchain-apps",
+        "cross-border-transfers"
+      ],
+      "initialRouteCategory": "brokers",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "bit-comparison",
+      "domainId": "cross-border",
+      "topicId": "cross-border-brokers",
+      "secondaryTopicIds": [
+        "crypto-onchain-apps"
+      ],
+      "initialRouteCategory": "brokers",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "bitget-exchange",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [
+        "crypto-trading"
+      ],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "bitget-referral",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "bitget-vcard",
+      "domainId": "crypto",
+      "topicId": "crypto-payment-cards",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "biyapay",
+      "domainId": "crypto",
+      "topicId": "crypto-onchain-apps",
+      "secondaryTopicIds": [
+        "crypto-payment-cards",
+        "cross-border-transfers"
+      ],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "broadcom-business-earnings",
+      "domainId": "us-stocks",
+      "topicId": "us-stocks-companies",
+      "secondaryTopicIds": [
+        "us-stocks-industries"
+      ],
+      "initialRouteCategory": "research",
+      "routeCategory": "us-stocks",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "buffett-florida-1998-speech",
+      "domainId": "us-stocks",
+      "topicId": "us-stocks-earnings",
+      "secondaryTopicIds": [
+        "us-stocks-companies"
+      ],
+      "initialRouteCategory": "investing",
+      "routeCategory": "us-stocks",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "bybit-guide",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [
+        "crypto-trading"
+      ],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "bybit-vcard",
+      "domainId": "crypto",
+      "topicId": "crypto-payment-cards",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "chatgpt-how-to-subscribe",
+      "domainId": "ai",
+      "topicId": "ai-subscriptions",
+      "secondaryTopicIds": [
+        "crypto-payment-cards"
+      ],
+      "initialRouteCategory": "tools",
+      "routeCategory": "ai",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "chatgpt-which-card",
+      "domainId": "ai",
+      "topicId": "ai-subscriptions",
+      "secondaryTopicIds": [
+        "crypto-payment-cards"
+      ],
+      "initialRouteCategory": "tools",
+      "routeCategory": "ai",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "claude-how-to-subscribe",
+      "domainId": "ai",
+      "topicId": "ai-subscriptions",
+      "secondaryTopicIds": [
+        "crypto-payment-cards"
+      ],
+      "initialRouteCategory": "tools",
+      "routeCategory": "ai",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "cloud-capex-supplier-revenue",
+      "domainId": "us-stocks",
+      "topicId": "us-stocks-industries",
+      "secondaryTopicIds": [
+        "us-stocks-earnings"
+      ],
+      "initialRouteCategory": "research",
+      "routeCategory": "us-stocks",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "collective-ipo-guide",
+      "domainId": "extended-reading",
+      "topicId": "extended-reading-library",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "investing",
+      "routeCategory": "extended-reading",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "costco-business-earnings",
+      "domainId": "us-stocks",
+      "topicId": "us-stocks-companies",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "research",
+      "routeCategory": "us-stocks",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "crypto-account-security",
+      "domainId": "crypto",
+      "topicId": "crypto-security",
+      "secondaryTopicIds": [
+        "crypto-exchanges",
+        "cross-border-preparation"
+      ],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "crypto-buying-platforms",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [
+        "crypto-trading"
+      ],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "crypto-c2c-freeze",
+      "domainId": "crypto",
+      "topicId": "crypto-security",
+      "secondaryTopicIds": [
+        "crypto-trading",
+        "cross-border-transfers"
+      ],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "crypto-c2c-funding",
+      "domainId": "crypto",
+      "topicId": "crypto-trading",
+      "secondaryTopicIds": [
+        "crypto-exchanges",
+        "crypto-security"
+      ],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "crypto-cost-and-profit",
+      "domainId": "crypto",
+      "topicId": "crypto-trading",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "crypto-explorer-reading",
+      "domainId": "crypto",
+      "topicId": "crypto-wallets",
+      "secondaryTopicIds": [
+        "crypto-security"
+      ],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "crypto-first-spot-trade",
+      "domainId": "crypto",
+      "topicId": "crypto-trading",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "crypto-first-steps",
+      "domainId": "crypto",
+      "topicId": "crypto-basics",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "crypto-market-basics",
+      "domainId": "crypto",
+      "topicId": "crypto-basics",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "crypto-practice-check",
+      "domainId": "crypto",
+      "topicId": "crypto-basics",
+      "secondaryTopicIds": [
+        "crypto-trading",
+        "crypto-wallets",
+        "crypto-security"
+      ],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "crypto-selling-and-cashout",
+      "domainId": "crypto",
+      "topicId": "crypto-trading",
+      "secondaryTopicIds": [
+        "cross-border-transfers",
+        "crypto-security"
+      ],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "crypto-spot-futures",
+      "domainId": "crypto",
+      "topicId": "crypto-trading",
+      "secondaryTopicIds": [
+        "crypto-basics"
+      ],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "crypto-stablecoin-basics",
+      "domainId": "crypto",
+      "topicId": "crypto-basics",
+      "secondaryTopicIds": [
+        "crypto-trading"
+      ],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "crypto-transfer-basics",
+      "domainId": "crypto",
+      "topicId": "crypto-wallets",
+      "secondaryTopicIds": [
+        "crypto-trading"
+      ],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "crypto-wallet-first-use",
+      "domainId": "crypto",
+      "topicId": "crypto-wallets",
+      "secondaryTopicIds": [
+        "crypto-security"
+      ],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "crypto-wallet-permissions",
+      "domainId": "crypto",
+      "topicId": "crypto-security",
+      "secondaryTopicIds": [
+        "crypto-wallets"
+      ],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "december-2026-account-rewards",
+      "domainId": "offers",
+      "topicId": "offers-campaigns",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "offers",
+      "routeCategory": "offers",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "diyi",
+      "domainId": "cross-border",
+      "topicId": "cross-border-brokers",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "brokers",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "domestic-hk-us-guide",
+      "domainId": "cross-border",
+      "topicId": "cross-border-preparation",
+      "secondaryTopicIds": [
+        "cross-border-brokers",
+        "cross-border-banks",
+        "us-stocks-trading"
+      ],
+      "initialRouteCategory": "investing",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "earnings-expectations-guide",
+      "domainId": "us-stocks",
+      "topicId": "us-stocks-earnings",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "research",
+      "routeCategory": "us-stocks",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "easyclaw-ai-research-system",
+      "domainId": "ai",
+      "topicId": "ai-tools",
+      "secondaryTopicIds": [
+        "us-stocks-earnings",
+        "us-stocks-companies"
+      ],
+      "initialRouteCategory": "tools",
+      "routeCategory": "ai",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "etf-historical-drawdowns",
+      "domainId": "etf",
+      "topicId": "etf-holding",
+      "secondaryTopicIds": [
+        "us-stocks-earnings"
+      ],
+      "initialRouteCategory": "investing",
+      "routeCategory": "etf",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "etf-how-it-works",
+      "domainId": "etf",
+      "topicId": "etf-basics",
+      "secondaryTopicIds": [
+        "us-stocks-trading"
+      ],
+      "initialRouteCategory": "investing",
+      "routeCategory": "etf",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "etf-major-products",
+      "domainId": "etf",
+      "topicId": "etf-selection",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "investing",
+      "routeCategory": "etf",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "etf-nasdaq-vs-sp500",
+      "domainId": "etf",
+      "topicId": "etf-selection",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "investing",
+      "routeCategory": "etf",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "etf-premium-nav",
+      "domainId": "etf",
+      "topicId": "etf-selection",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "investing",
+      "routeCategory": "etf",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "etf-understand-returns",
+      "domainId": "etf",
+      "topicId": "etf-holding",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "investing",
+      "routeCategory": "etf",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "futu-broker",
+      "domainId": "cross-border",
+      "topicId": "cross-border-brokers",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "brokers",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "galaxy-etf-guide",
+      "domainId": "etf",
+      "topicId": "etf-buying",
+      "secondaryTopicIds": [
+        "etf-selection"
+      ],
+      "initialRouteCategory": "brokers",
+      "routeCategory": "etf",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "gamsgo-guide",
+      "domainId": "cross-border",
+      "topicId": "cross-border-payments",
+      "secondaryTopicIds": [
+        "ai-subscriptions"
+      ],
+      "initialRouteCategory": "tools",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "gate-exchange-guide",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [
+        "crypto-trading"
+      ],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "Gate-vcard",
+      "domainId": "crypto",
+      "topicId": "crypto-payment-cards",
+      "secondaryTopicIds": [
+        "ai-subscriptions"
+      ],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "giffgaff-guide",
+      "domainId": "cross-border",
+      "topicId": "cross-border-preparation",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "tools",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "google-id",
+      "domainId": "cross-border",
+      "topicId": "cross-border-preparation",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "tools",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "gpu-asic-industry",
+      "domainId": "us-stocks",
+      "topicId": "us-stocks-industries",
+      "secondaryTopicIds": [
+        "us-stocks-companies"
+      ],
+      "initialRouteCategory": "research",
+      "routeCategory": "us-stocks",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "hk-bank-comparison",
+      "domainId": "cross-border",
+      "topicId": "cross-border-banks",
+      "secondaryTopicIds": [
+        "cross-border-payments"
+      ],
+      "initialRouteCategory": "banking",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "hk-sg-broker-comparison",
+      "domainId": "cross-border",
+      "topicId": "cross-border-brokers",
+      "secondaryTopicIds": [
+        "cross-border-transfers"
+      ],
+      "initialRouteCategory": "brokers",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "how-to-buy-bitcoin",
+      "domainId": "crypto",
+      "topicId": "crypto-trading",
+      "secondaryTopicIds": [
+        "crypto-exchanges",
+        "crypto-wallets"
+      ],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "huifeng-register",
+      "domainId": "cross-border",
+      "topicId": "cross-border-banks",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "banking",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "huili",
+      "domainId": "cross-border",
+      "topicId": "cross-border-banks",
+      "secondaryTopicIds": [
+        "cross-border-transfers"
+      ],
+      "initialRouteCategory": "banking",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "IBKR",
+      "domainId": "cross-border",
+      "topicId": "cross-border-brokers",
+      "secondaryTopicIds": [
+        "cross-border-transfers"
+      ],
+      "initialRouteCategory": "brokers",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "idifferentIndex",
+      "domainId": "etf",
+      "topicId": "etf-basics",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "investing",
+      "routeCategory": "etf",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "ifas-fuxing",
+      "domainId": "cross-border",
+      "topicId": "cross-border-transfers",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "brokers",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "ifast-guide",
+      "domainId": "cross-border",
+      "topicId": "cross-border-banks",
+      "secondaryTopicIds": [
+        "cross-border-transfers"
+      ],
+      "initialRouteCategory": "banking",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "immersive-translate-guide",
+      "domainId": "ai",
+      "topicId": "ai-tools",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "tools",
+      "routeCategory": "ai",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "index-guide",
+      "domainId": "etf",
+      "topicId": "etf-selection",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "investing",
+      "routeCategory": "etf",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "index-practice",
+      "domainId": "etf",
+      "topicId": "etf-buying",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "investing",
+      "routeCategory": "etf",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "index-qa-1",
+      "domainId": "etf",
+      "topicId": "etf-holding",
+      "secondaryTopicIds": [
+        "us-stocks-earnings"
+      ],
+      "initialRouteCategory": "investing",
+      "routeCategory": "etf",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "index-qa-2",
+      "domainId": "etf",
+      "topicId": "etf-holding",
+      "secondaryTopicIds": [
+        "us-stocks-earnings"
+      ],
+      "initialRouteCategory": "investing",
+      "routeCategory": "etf",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "indexStock",
+      "domainId": "etf",
+      "topicId": "etf-basics",
+      "secondaryTopicIds": [
+        "etf-selection"
+      ],
+      "initialRouteCategory": "investing",
+      "routeCategory": "etf",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "jianhang",
+      "domainId": "cross-border",
+      "topicId": "cross-border-banks",
+      "secondaryTopicIds": [
+        "cross-border-transfers"
+      ],
+      "initialRouteCategory": "banking",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "jianzheng",
+      "domainId": "cross-border",
+      "topicId": "cross-border-banks",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "banking",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "jiaxin",
+      "domainId": "cross-border",
+      "topicId": "cross-border-brokers",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "brokers",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "kraken-guide",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [
+        "crypto-trading",
+        "cross-border-transfers"
+      ],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "memory-hbm-dram-nand",
+      "domainId": "us-stocks",
+      "topicId": "us-stocks-industries",
+      "secondaryTopicIds": [
+        "us-stocks-companies"
+      ],
+      "initialRouteCategory": "research",
+      "routeCategory": "us-stocks",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "meta-business-earnings",
+      "domainId": "us-stocks",
+      "topicId": "us-stocks-companies",
+      "secondaryTopicIds": [
+        "us-stocks-earnings"
+      ],
+      "initialRouteCategory": "research",
+      "routeCategory": "us-stocks",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "micron-business-earnings",
+      "domainId": "us-stocks",
+      "topicId": "us-stocks-companies",
+      "secondaryTopicIds": [
+        "us-stocks-industries"
+      ],
+      "initialRouteCategory": "research",
+      "routeCategory": "us-stocks",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "microsoft-ai-earnings",
+      "domainId": "us-stocks",
+      "topicId": "us-stocks-companies",
+      "secondaryTopicIds": [
+        "us-stocks-industries",
+        "us-stocks-earnings"
+      ],
+      "initialRouteCategory": "research",
+      "routeCategory": "us-stocks",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "MP-vcard",
+      "domainId": "crypto",
+      "topicId": "crypto-payment-cards",
+      "secondaryTopicIds": [
+        "ai-subscriptions"
+      ],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "nasdaq-fund-company-earnings",
+      "domainId": "etf",
+      "topicId": "etf-holding",
+      "secondaryTopicIds": [
+        "etf-selection",
+        "us-stocks-industries",
+        "us-stocks-earnings"
+      ],
+      "initialRouteCategory": "research",
+      "routeCategory": "etf",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "nasdaq-investment-guide",
+      "domainId": "etf",
+      "topicId": "etf-buying",
+      "secondaryTopicIds": [
+        "cross-border-brokers",
+        "crypto-onchain-apps",
+        "etf-selection"
+      ],
+      "initialRouteCategory": "investing",
+      "routeCategory": "etf",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "nasdaq-sp500-bluebook-guide",
+      "domainId": "etf",
+      "topicId": "etf-basics",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "investing",
+      "routeCategory": "etf",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "naval-leverage",
+      "domainId": "extended-reading",
+      "topicId": "extended-reading-library",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "investing",
+      "routeCategory": "extended-reading",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "nvidia-business-earnings",
+      "domainId": "us-stocks",
+      "topicId": "us-stocks-companies",
+      "secondaryTopicIds": [
+        "us-stocks-industries"
+      ],
+      "initialRouteCategory": "research",
+      "routeCategory": "us-stocks",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "okx-guide",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [
+        "crypto-trading"
+      ],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "overseas-mobile-basics",
+      "domainId": "cross-border",
+      "topicId": "cross-border-preparation",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "tools",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "overseas-start",
+      "domainId": "cross-border",
+      "topicId": "cross-border-preparation",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "tools",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "passive-millionaire",
+      "domainId": "etf",
+      "topicId": "etf-holding",
+      "secondaryTopicIds": [
+        "etf-selection"
+      ],
+      "initialRouteCategory": "investing",
+      "routeCategory": "etf",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "pingan",
+      "domainId": "cross-border",
+      "topicId": "cross-border-banks",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "banking",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "predict",
+      "domainId": "crypto",
+      "topicId": "crypto-onchain-apps",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "qqq-buying-walkthrough",
+      "domainId": "etf",
+      "topicId": "etf-buying",
+      "secondaryTopicIds": [
+        "cross-border-brokers",
+        "crypto-onchain-apps"
+      ],
+      "initialRouteCategory": "investing",
+      "routeCategory": "etf",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "quarterly-company-checklist",
+      "domainId": "us-stocks",
+      "topicId": "us-stocks-earnings",
+      "secondaryTopicIds": [
+        "us-stocks-companies"
+      ],
+      "initialRouteCategory": "research",
+      "routeCategory": "us-stocks",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "safepal-bank-remittance",
+      "domainId": "cross-border",
+      "topicId": "cross-border-transfers",
+      "secondaryTopicIds": [
+        "crypto-payment-cards"
+      ],
+      "initialRouteCategory": "banking",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "safepal-vcard",
+      "domainId": "crypto",
+      "topicId": "crypto-payment-cards",
+      "secondaryTopicIds": [
+        "cross-border-payments",
+        "crypto-wallets"
+      ],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "safepal-za-ibkr-funding",
+      "domainId": "cross-border",
+      "topicId": "cross-border-transfers",
+      "secondaryTopicIds": [
+        "crypto-payment-cards"
+      ],
+      "initialRouteCategory": "brokers",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "SGB-register",
+      "domainId": "cross-border",
+      "topicId": "cross-border-banks",
+      "secondaryTopicIds": [
+        "cross-border-transfers",
+        "crypto-trading"
+      ],
+      "initialRouteCategory": "banking",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "sk-hynix-history",
+      "domainId": "us-stocks",
+      "topicId": "us-stocks-companies",
+      "secondaryTopicIds": [
+        "us-stocks-industries"
+      ],
+      "initialRouteCategory": "research",
+      "routeCategory": "us-stocks",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "sp500-midterm-strategy",
+      "domainId": "etf",
+      "topicId": "etf-holding",
+      "secondaryTopicIds": [
+        "etf-selection",
+        "us-stocks-market"
+      ],
+      "initialRouteCategory": "investing",
+      "routeCategory": "etf",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "space-industry-top10-2026",
+      "domainId": "us-stocks",
+      "topicId": "us-stocks-industries",
+      "secondaryTopicIds": [
+        "us-stocks-companies"
+      ],
+      "initialRouteCategory": "research",
+      "routeCategory": "us-stocks",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "spacex-how-to-buy",
+      "domainId": "us-stocks",
+      "topicId": "us-stocks-trading",
+      "secondaryTopicIds": [
+        "cross-border-brokers",
+        "crypto-onchain-apps"
+      ],
+      "initialRouteCategory": "investing",
+      "routeCategory": "us-stocks",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "stablestock",
+      "domainId": "crypto",
+      "topicId": "crypto-onchain-apps",
+      "secondaryTopicIds": [
+        "us-stocks-trading"
+      ],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "starryblu-is-ucard",
+      "domainId": "cross-border",
+      "topicId": "cross-border-payments",
+      "secondaryTopicIds": [
+        "crypto-payment-cards"
+      ],
+      "initialRouteCategory": "banking",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "starryblu-passport-kyc",
+      "domainId": "cross-border",
+      "topicId": "cross-border-payments",
+      "secondaryTopicIds": [
+        "cross-border-banks"
+      ],
+      "initialRouteCategory": "banking",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "StarryBlu-vcard",
+      "domainId": "cross-border",
+      "topicId": "cross-border-payments",
+      "secondaryTopicIds": [
+        "cross-border-transfers"
+      ],
+      "initialRouteCategory": "banking",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "starryblu-vs-wise",
+      "domainId": "cross-border",
+      "topicId": "cross-border-payments",
+      "secondaryTopicIds": [
+        "crypto-payment-cards"
+      ],
+      "initialRouteCategory": "banking",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "StockCoin",
+      "domainId": "crypto",
+      "topicId": "crypto-onchain-apps",
+      "secondaryTopicIds": [
+        "us-stocks-trading"
+      ],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "tengda-broker",
+      "domainId": "cross-border",
+      "topicId": "cross-border-brokers",
+      "secondaryTopicIds": [
+        "cross-border-transfers"
+      ],
+      "initialRouteCategory": "brokers",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "tesla-business-earnings",
+      "domainId": "us-stocks",
+      "topicId": "us-stocks-companies",
+      "secondaryTopicIds": [
+        "us-stocks-earnings"
+      ],
+      "initialRouteCategory": "research",
+      "routeCategory": "us-stocks",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "tianxing-register",
+      "domainId": "cross-border",
+      "topicId": "cross-border-banks",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "banking",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "tokenized-us-stocks",
+      "domainId": "crypto",
+      "topicId": "crypto-onchain-apps",
+      "secondaryTopicIds": [
+        "us-stocks-trading",
+        "cross-border-brokers"
+      ],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "ucard-comparison",
+      "domainId": "crypto",
+      "topicId": "crypto-payment-cards",
+      "secondaryTopicIds": [
+        "ai-subscriptions"
+      ],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "ucard-subscribe-chatgpt",
+      "domainId": "ai",
+      "topicId": "ai-subscriptions",
+      "secondaryTopicIds": [
+        "crypto-payment-cards"
+      ],
+      "initialRouteCategory": "tools",
+      "routeCategory": "ai",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "us-earnings-reading",
+      "domainId": "us-stocks",
+      "topicId": "us-stocks-earnings",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "research",
+      "routeCategory": "us-stocks",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "us-guide",
+      "domainId": "cross-border",
+      "topicId": "cross-border-preparation",
+      "secondaryTopicIds": [
+        "us-stocks-trading",
+        "cross-border-brokers"
+      ],
+      "initialRouteCategory": "investing",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "us-stock-account-basics",
+      "domainId": "us-stocks",
+      "topicId": "us-stocks-trading",
+      "secondaryTopicIds": [
+        "cross-border-brokers"
+      ],
+      "initialRouteCategory": "brokers",
+      "routeCategory": "us-stocks",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "us-stock-first-order",
+      "domainId": "us-stocks",
+      "topicId": "us-stocks-trading",
+      "secondaryTopicIds": [
+        "cross-border-brokers"
+      ],
+      "initialRouteCategory": "investing",
+      "routeCategory": "us-stocks",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "us-stock-money-status",
+      "domainId": "us-stocks",
+      "topicId": "us-stocks-trading",
+      "secondaryTopicIds": [
+        "cross-border-transfers"
+      ],
+      "initialRouteCategory": "brokers",
+      "routeCategory": "us-stocks",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "us-stock-platform-comparison",
+      "domainId": "cross-border",
+      "topicId": "cross-border-brokers",
+      "secondaryTopicIds": [
+        "us-stocks-trading",
+        "etf-selection",
+        "crypto-onchain-apps"
+      ],
+      "initialRouteCategory": "brokers",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "us-stock-start",
+      "domainId": "us-stocks",
+      "topicId": "us-stocks-trading",
+      "secondaryTopicIds": [
+        "cross-border-brokers",
+        "cross-border-banks",
+        "cross-border-preparation"
+      ],
+      "initialRouteCategory": "investing",
+      "routeCategory": "us-stocks",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "usmart-sg",
+      "domainId": "cross-border",
+      "topicId": "cross-border-brokers",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "brokers",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "UUWallet-vcard",
+      "domainId": "crypto",
+      "topicId": "crypto-payment-cards",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "VIP",
+      "domainId": "site-guides",
+      "topicId": "site-guides-help",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "site-guides",
+      "routeCategory": "site-guides",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "VIP001",
+      "domainId": "us-stocks",
+      "topicId": "us-stocks-market",
+      "secondaryTopicIds": [
+        "us-stocks-industries",
+        "crypto-basics"
+      ],
+      "initialRouteCategory": "research",
+      "routeCategory": "us-stocks",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "VIP002",
+      "domainId": "us-stocks",
+      "topicId": "us-stocks-market",
+      "secondaryTopicIds": [
+        "us-stocks-trading"
+      ],
+      "initialRouteCategory": "research",
+      "routeCategory": "us-stocks",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "web-guide",
+      "domainId": "site-guides",
+      "topicId": "site-guides-help",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "site-guides",
+      "routeCategory": "site-guides",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "wise-register",
+      "domainId": "cross-border",
+      "topicId": "cross-border-payments",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "banking",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "wise-witness-guide",
+      "domainId": "cross-border",
+      "topicId": "cross-border-banks",
+      "secondaryTopicIds": [
+        "site-guides-help"
+      ],
+      "initialRouteCategory": "banking",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "xesim-guide",
+      "domainId": "cross-border",
+      "topicId": "cross-border-preparation",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "tools",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "xianggangmayi-register",
+      "domainId": "cross-border",
+      "topicId": "cross-border-banks",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "banking",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "zhifu",
+      "domainId": "cross-border",
+      "topicId": "cross-border-brokers",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "brokers",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "zhongan-intro",
+      "domainId": "cross-border",
+      "topicId": "cross-border-banks",
+      "secondaryTopicIds": [
+        "cross-border-transfers"
+      ],
+      "initialRouteCategory": "banking",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "zhongan-register",
+      "domainId": "cross-border",
+      "topicId": "cross-border-banks",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "banking",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "zhongying-register",
+      "domainId": "cross-border",
+      "topicId": "cross-border-banks",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "banking",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    }
+  ],
+  "legacyCategoryEntries": [
+    {
+      "legacyPath": "/articles/offers",
+      "behavior": "preserve",
+      "statusCode": 200,
+      "destinationNodeId": "offers",
+      "destinationPath": "/articles/offers",
+      "preserveRelatedArticleIds": [],
+      "reason": "目标主列表与明确标注的相关内容合计须能找到旧入口全部文章，不新增第二主分类。"
+    },
+    {
+      "legacyPath": "/articles/web",
+      "behavior": "permanent-redirect",
+      "statusCode": 308,
+      "destinationNodeId": "site-guides",
+      "destinationPath": "/articles/categories/site-guides",
+      "preserveRelatedArticleIds": [
+        "wise-witness-guide"
+      ],
+      "reason": "目标主列表与明确标注的相关内容合计须能找到旧入口全部文章，不新增第二主分类。"
+    },
+    {
+      "legacyPath": "/articles/VIP",
+      "behavior": "compatibility-bridge",
+      "statusCode": 200,
+      "indexingProposal": "noindex-follow-self-canonical",
+      "articleIds": [
+        "VIP",
+        "VIP001",
+        "VIP002"
+      ],
+      "destinationNodeIds": [
+        "site-guides",
+        "us-stocks-market"
+      ],
+      "reason": "原入口混有会员说明和两篇市场手记，不能全部跳到会员分类；桥接页给两类入口及原文章的最终链接。"
+    },
+    {
+      "legacyPath": "/articles/domestic",
+      "behavior": "permanent-redirect",
+      "statusCode": 308,
+      "destinationNodeId": "etf",
+      "destinationPath": "/articles/categories/etf",
+      "preserveRelatedArticleIds": [
+        "collective-ipo-guide",
+        "domestic-hk-us-guide",
+        "us-guide",
+        "us-stock-account-basics",
+        "us-stock-first-order",
+        "us-stock-money-status",
+        "us-stock-start"
+      ],
+      "reason": "目标主列表与明确标注的相关内容合计须能找到旧入口全部文章，不新增第二主分类。"
+    },
+    {
+      "legacyPath": "/articles/crypto",
+      "behavior": "permanent-redirect",
+      "statusCode": 308,
+      "destinationNodeId": "crypto",
+      "destinationPath": "/articles/categories/crypto",
+      "preserveRelatedArticleIds": [
+        "anthropic-ipo"
+      ],
+      "reason": "目标主列表与明确标注的相关内容合计须能找到旧入口全部文章，不新增第二主分类。"
+    },
+    {
+      "legacyPath": "/articles/predict",
+      "behavior": "permanent-redirect",
+      "statusCode": 308,
+      "destinationNodeId": "crypto-onchain-apps",
+      "destinationPath": "/articles/categories/crypto/onchain-apps",
+      "preserveRelatedArticleIds": [],
+      "reason": "目标主列表与明确标注的相关内容合计须能找到旧入口全部文章，不新增第二主分类。"
+    },
+    {
+      "legacyPath": "/articles/broker",
+      "behavior": "permanent-redirect",
+      "statusCode": 308,
+      "destinationNodeId": "cross-border-brokers",
+      "destinationPath": "/articles/categories/cross-border/brokers",
+      "preserveRelatedArticleIds": [
+        "anthropic-how-to-buy",
+        "ifas-fuxing",
+        "spacex-how-to-buy"
+      ],
+      "reason": "目标主列表与明确标注的相关内容合计须能找到旧入口全部文章，不新增第二主分类。"
+    },
+    {
+      "legacyPath": "/articles/bank",
+      "behavior": "permanent-redirect",
+      "statusCode": 308,
+      "destinationNodeId": "cross-border-banks",
+      "destinationPath": "/articles/categories/cross-border/banks",
+      "preserveRelatedArticleIds": [
+        "bank-broker-funding-details",
+        "bank-fx-transfer-cost",
+        "wise-register"
+      ],
+      "reason": "目标主列表与明确标注的相关内容合计须能找到旧入口全部文章，不新增第二主分类。"
+    },
+    {
+      "legacyPath": "/articles/transfers",
+      "behavior": "permanent-redirect",
+      "statusCode": 308,
+      "destinationNodeId": "cross-border-transfers",
+      "destinationPath": "/articles/categories/cross-border/transfers",
+      "preserveRelatedArticleIds": [],
+      "reason": "目标主列表与明确标注的相关内容合计须能找到旧入口全部文章，不新增第二主分类。"
+    },
+    {
+      "legacyPath": "/articles/simcard",
+      "behavior": "permanent-redirect",
+      "statusCode": 308,
+      "destinationNodeId": "cross-border-preparation",
+      "destinationPath": "/articles/categories/cross-border/preparation",
+      "preserveRelatedArticleIds": [],
+      "reason": "目标主列表与明确标注的相关内容合计须能找到旧入口全部文章，不新增第二主分类。"
+    },
+    {
+      "legacyPath": "/articles/ai",
+      "behavior": "permanent-redirect",
+      "statusCode": 308,
+      "destinationNodeId": "cross-border",
+      "destinationPath": "/articles/categories/cross-border",
+      "preserveRelatedArticleIds": [
+        "chatgpt-how-to-subscribe",
+        "chatgpt-which-card",
+        "claude-how-to-subscribe",
+        "easyclaw-ai-research-system",
+        "immersive-translate-guide"
+      ],
+      "reason": "目标主列表与明确标注的相关内容合计须能找到旧入口全部文章，不新增第二主分类。"
+    },
+    {
+      "legacyPath": "/articles/vcard",
+      "behavior": "permanent-redirect",
+      "statusCode": 308,
+      "destinationNodeId": "crypto-payment-cards",
+      "destinationPath": "/articles/categories/crypto/payment-cards",
+      "preserveRelatedArticleIds": [
+        "starryblu-is-ucard",
+        "starryblu-passport-kyc",
+        "StarryBlu-vcard",
+        "starryblu-vs-wise",
+        "ucard-subscribe-chatgpt"
+      ],
+      "reason": "目标主列表与明确标注的相关内容合计须能找到旧入口全部文章，不新增第二主分类。"
+    },
+    {
+      "legacyPath": "/articles/index",
+      "behavior": "permanent-redirect",
+      "statusCode": 308,
+      "destinationNodeId": "etf-selection",
+      "destinationPath": "/articles/categories/etf/selection",
+      "preserveRelatedArticleIds": [
+        "etf-historical-drawdowns",
+        "etf-how-it-works",
+        "etf-understand-returns",
+        "idifferentIndex",
+        "index-practice",
+        "index-qa-1",
+        "index-qa-2",
+        "indexStock",
+        "nasdaq-investment-guide",
+        "nasdaq-sp500-bluebook-guide",
+        "passive-millionaire",
+        "qqq-buying-walkthrough"
+      ],
+      "reason": "目标主列表与明确标注的相关内容合计须能找到旧入口全部文章，不新增第二主分类。"
+    },
+    {
+      "legacyPath": "/articles/industry",
+      "behavior": "permanent-redirect",
+      "statusCode": 308,
+      "destinationNodeId": "us-stocks-industries",
+      "destinationPath": "/articles/categories/us-stocks/industries",
+      "preserveRelatedArticleIds": [
+        "sk-hynix-history"
+      ],
+      "reason": "目标主列表与明确标注的相关内容合计须能找到旧入口全部文章，不新增第二主分类。"
+    },
+    {
+      "legacyPath": "/articles/earnings",
+      "behavior": "permanent-redirect",
+      "statusCode": 308,
+      "destinationNodeId": "us-stocks-earnings",
+      "destinationPath": "/articles/categories/us-stocks/earnings",
+      "preserveRelatedArticleIds": [
+        "nasdaq-fund-company-earnings"
+      ],
+      "reason": "目标主列表与明确标注的相关内容合计须能找到旧入口全部文章，不新增第二主分类。"
+    },
+    {
+      "legacyPath": "/articles/companies",
+      "behavior": "permanent-redirect",
+      "statusCode": 308,
+      "destinationNodeId": "us-stocks-companies",
+      "destinationPath": "/articles/categories/us-stocks/companies",
+      "preserveRelatedArticleIds": [],
+      "reason": "目标主列表与明确标注的相关内容合计须能找到旧入口全部文章，不新增第二主分类。"
+    },
+    {
+      "legacyPath": "/articles/onchain",
+      "behavior": "permanent-redirect",
+      "statusCode": 308,
+      "destinationNodeId": "crypto-onchain-apps",
+      "destinationPath": "/articles/categories/crypto/onchain-apps",
+      "preserveRelatedArticleIds": [],
+      "reason": "目标主列表与明确标注的相关内容合计须能找到旧入口全部文章，不新增第二主分类。"
+    },
+    {
+      "legacyPath": "/articles/strategy",
+      "behavior": "permanent-redirect",
+      "statusCode": 308,
+      "destinationNodeId": "us-stocks-earnings",
+      "destinationPath": "/articles/categories/us-stocks/earnings",
+      "preserveRelatedArticleIds": [
+        "ai-bubble-45-days",
+        "naval-leverage",
+        "sp500-midterm-strategy"
+      ],
+      "reason": "目标主列表与明确标注的相关内容合计须能找到旧入口全部文章，不新增第二主分类。"
+    },
+    {
+      "legacyPath": "/articles/outside",
+      "behavior": "permanent-redirect",
+      "statusCode": 308,
+      "destinationNodeId": "cross-border-preparation",
+      "destinationPath": "/articles/categories/cross-border/preparation",
+      "preserveRelatedArticleIds": [],
+      "reason": "目标主列表与明确标注的相关内容合计须能找到旧入口全部文章，不新增第二主分类。"
+    }
+  ],
+  "nodeAliases": {
+    "investing-basics": "us-stocks-trading",
+    "investing-etfs": "etf-selection",
+    "investing-stock-trading": "us-stocks-trading",
+    "investing-methods": "us-stocks-earnings",
+    "research-earnings": "us-stocks-earnings",
+    "research-company": "us-stocks-companies",
+    "research-industry": "us-stocks-industries",
+    "research-market": "us-stocks-market",
+    "brokers-selection": "cross-border-brokers",
+    "brokers-accounts": "cross-border-brokers",
+    "brokers-funding": "cross-border-transfers",
+    "banking-preparation": "cross-border-banks",
+    "banking-accounts": "cross-border-banks",
+    "banking-multicurrency": "cross-border-payments",
+    "banking-transfers": "cross-border-transfers",
+    "tools-ai": "ai-tools",
+    "tools-subscriptions": "ai-subscriptions",
+    "tools-accounts": "cross-border-preparation",
+    "tools-mobile": "cross-border-preparation",
+    "investing": "etf",
+    "research": "us-stocks",
+    "brokers": "cross-border-brokers",
+    "banking": "cross-border-banks",
+    "tools": "cross-border"
+  },
+  "categoryAliases": [
+    {
+      "path": "/articles/categories/investing",
+      "destinationNodeId": "etf"
+    },
+    {
+      "path": "/articles/categories/research",
+      "destinationNodeId": "us-stocks"
+    },
+    {
+      "path": "/articles/categories/brokers",
+      "destinationNodeId": "cross-border-brokers"
+    },
+    {
+      "path": "/articles/categories/banking",
+      "destinationNodeId": "cross-border-banks"
+    },
+    {
+      "path": "/articles/categories/tools",
+      "destinationNodeId": "cross-border"
+    },
+    {
+      "path": "/articles/categories/investing/basics",
+      "destinationNodeId": "us-stocks-trading"
+    },
+    {
+      "path": "/articles/categories/investing/etfs",
+      "destinationNodeId": "etf-selection"
+    },
+    {
+      "path": "/articles/categories/investing/stock-trading",
+      "destinationNodeId": "us-stocks-trading"
+    },
+    {
+      "path": "/articles/categories/investing/methods",
+      "destinationNodeId": "us-stocks-earnings"
+    },
+    {
+      "path": "/articles/categories/research/earnings",
+      "destinationNodeId": "us-stocks-earnings"
+    },
+    {
+      "path": "/articles/categories/research/companies",
+      "destinationNodeId": "us-stocks-companies"
+    },
+    {
+      "path": "/articles/categories/research/industries",
+      "destinationNodeId": "us-stocks-industries"
+    },
+    {
+      "path": "/articles/categories/research/market",
+      "destinationNodeId": "us-stocks-market"
+    },
+    {
+      "path": "/articles/categories/brokers/comparison",
+      "destinationNodeId": "cross-border-brokers"
+    },
+    {
+      "path": "/articles/categories/brokers/accounts",
+      "destinationNodeId": "cross-border-brokers"
+    },
+    {
+      "path": "/articles/categories/brokers/funding",
+      "destinationNodeId": "cross-border-transfers"
+    },
+    {
+      "path": "/articles/categories/banking/preparation",
+      "destinationNodeId": "cross-border-banks"
+    },
+    {
+      "path": "/articles/categories/banking/bank-accounts",
+      "destinationNodeId": "cross-border-banks"
+    },
+    {
+      "path": "/articles/categories/banking/payment-accounts",
+      "destinationNodeId": "cross-border-payments"
+    },
+    {
+      "path": "/articles/categories/banking/transfers",
+      "destinationNodeId": "cross-border-transfers"
+    },
+    {
+      "path": "/articles/categories/tools/ai-tools",
+      "destinationNodeId": "ai-tools"
+    },
+    {
+      "path": "/articles/categories/tools/subscriptions",
+      "destinationNodeId": "ai-subscriptions"
+    },
+    {
+      "path": "/articles/categories/tools/accounts",
+      "destinationNodeId": "cross-border-preparation"
+    },
+    {
+      "path": "/articles/categories/tools/mobile",
+      "destinationNodeId": "cross-border-preparation"
+    }
+  ],
+  "historicalCategoryMemberships": [
+    {
+      "path": "/articles/categories/investing",
+      "destinationNodeId": "etf",
+      "articleIds": [
+        "anthropic-how-to-buy",
+        "buffett-florida-1998-speech",
+        "collective-ipo-guide",
+        "domestic-hk-us-guide",
+        "etf-historical-drawdowns",
+        "etf-how-it-works",
+        "etf-major-products",
+        "etf-nasdaq-vs-sp500",
+        "etf-premium-nav",
+        "etf-understand-returns",
+        "idifferentIndex",
+        "index-guide",
+        "index-practice",
+        "index-qa-1",
+        "index-qa-2",
+        "indexStock",
+        "nasdaq-investment-guide",
+        "nasdaq-sp500-bluebook-guide",
+        "naval-leverage",
+        "passive-millionaire",
+        "qqq-buying-walkthrough",
+        "sp500-midterm-strategy",
+        "spacex-how-to-buy",
+        "us-guide",
+        "us-stock-first-order",
+        "us-stock-start"
+      ]
+    },
+    {
+      "path": "/articles/categories/research",
+      "destinationNodeId": "us-stocks",
+      "articleIds": [
+        "adobe-business-earnings",
+        "ai-bubble-45-days",
+        "ai-capex-chain-map",
+        "alphabet-business-earnings",
+        "amazon-business-earnings",
+        "anthropic-ipo",
+        "apple-business-earnings",
+        "broadcom-business-earnings",
+        "cloud-capex-supplier-revenue",
+        "costco-business-earnings",
+        "earnings-expectations-guide",
+        "gpu-asic-industry",
+        "memory-hbm-dram-nand",
+        "meta-business-earnings",
+        "micron-business-earnings",
+        "microsoft-ai-earnings",
+        "nasdaq-fund-company-earnings",
+        "nvidia-business-earnings",
+        "quarterly-company-checklist",
+        "sk-hynix-history",
+        "space-industry-top10-2026",
+        "tesla-business-earnings",
+        "us-earnings-reading",
+        "VIP001",
+        "VIP002"
+      ]
+    },
+    {
+      "path": "/articles/categories/brokers",
+      "destinationNodeId": "cross-border-brokers",
+      "articleIds": [
+        "bank-broker-funding-details",
+        "BBAE",
+        "bbae-schwab-ibkr-comparison",
+        "bit-account-guide",
+        "bit-comparison",
+        "diyi",
+        "futu-broker",
+        "galaxy-etf-guide",
+        "hk-sg-broker-comparison",
+        "IBKR",
+        "ifas-fuxing",
+        "jiaxin",
+        "safepal-za-ibkr-funding",
+        "tengda-broker",
+        "us-stock-account-basics",
+        "us-stock-money-status",
+        "us-stock-platform-comparison",
+        "usmart-sg",
+        "zhifu"
+      ]
+    },
+    {
+      "path": "/articles/categories/banking",
+      "destinationNodeId": "cross-border-banks",
+      "articleIds": [
+        "aomenmayi-register",
+        "bank-account-preparation",
+        "bank-fx-transfer-cost",
+        "hk-bank-comparison",
+        "huifeng-register",
+        "huili",
+        "ifast-guide",
+        "jianhang",
+        "jianzheng",
+        "pingan",
+        "safepal-bank-remittance",
+        "SGB-register",
+        "starryblu-is-ucard",
+        "starryblu-passport-kyc",
+        "StarryBlu-vcard",
+        "starryblu-vs-wise",
+        "tianxing-register",
+        "wise-register",
+        "wise-witness-guide",
+        "xianggangmayi-register",
+        "zhongan-intro",
+        "zhongan-register",
+        "zhongying-register"
+      ]
+    },
+    {
+      "path": "/articles/categories/tools",
+      "destinationNodeId": "cross-border",
+      "articleIds": [
+        "AppleID",
+        "beesim-guide",
+        "chatgpt-how-to-subscribe",
+        "chatgpt-which-card",
+        "claude-how-to-subscribe",
+        "easyclaw-ai-research-system",
+        "gamsgo-guide",
+        "giffgaff-guide",
+        "google-id",
+        "immersive-translate-guide",
+        "overseas-mobile-basics",
+        "overseas-start",
+        "ucard-subscribe-chatgpt",
+        "xesim-guide"
+      ]
+    },
+    {
+      "path": "/articles/categories/investing/basics",
+      "destinationNodeId": "us-stocks-trading",
+      "articleIds": [
+        "domestic-hk-us-guide",
+        "indexStock",
+        "us-guide",
+        "us-stock-start"
+      ]
+    },
+    {
+      "path": "/articles/categories/investing/etfs",
+      "destinationNodeId": "etf-selection",
+      "articleIds": [
+        "etf-historical-drawdowns",
+        "etf-how-it-works",
+        "etf-major-products",
+        "etf-nasdaq-vs-sp500",
+        "etf-premium-nav",
+        "etf-understand-returns",
+        "idifferentIndex",
+        "index-guide",
+        "index-practice",
+        "index-qa-1",
+        "index-qa-2",
+        "nasdaq-investment-guide",
+        "nasdaq-sp500-bluebook-guide",
+        "qqq-buying-walkthrough"
+      ]
+    },
+    {
+      "path": "/articles/categories/investing/stock-trading",
+      "destinationNodeId": "us-stocks-trading",
+      "articleIds": [
+        "anthropic-how-to-buy",
+        "collective-ipo-guide",
+        "spacex-how-to-buy",
+        "us-stock-first-order"
+      ]
+    },
+    {
+      "path": "/articles/categories/investing/methods",
+      "destinationNodeId": "us-stocks-earnings",
+      "articleIds": [
+        "buffett-florida-1998-speech",
+        "naval-leverage",
+        "passive-millionaire",
+        "sp500-midterm-strategy"
+      ]
+    },
+    {
+      "path": "/articles/categories/research/earnings",
+      "destinationNodeId": "us-stocks-earnings",
+      "articleIds": [
+        "earnings-expectations-guide",
+        "nasdaq-fund-company-earnings",
+        "quarterly-company-checklist",
+        "us-earnings-reading"
+      ]
+    },
+    {
+      "path": "/articles/categories/research/companies",
+      "destinationNodeId": "us-stocks-companies",
+      "articleIds": [
+        "adobe-business-earnings",
+        "alphabet-business-earnings",
+        "amazon-business-earnings",
+        "anthropic-ipo",
+        "apple-business-earnings",
+        "broadcom-business-earnings",
+        "costco-business-earnings",
+        "meta-business-earnings",
+        "micron-business-earnings",
+        "microsoft-ai-earnings",
+        "nvidia-business-earnings",
+        "sk-hynix-history",
+        "tesla-business-earnings"
+      ]
+    },
+    {
+      "path": "/articles/categories/research/industries",
+      "destinationNodeId": "us-stocks-industries",
+      "articleIds": [
+        "ai-capex-chain-map",
+        "cloud-capex-supplier-revenue",
+        "gpu-asic-industry",
+        "memory-hbm-dram-nand",
+        "space-industry-top10-2026"
+      ]
+    },
+    {
+      "path": "/articles/categories/research/market",
+      "destinationNodeId": "us-stocks-market",
+      "articleIds": [
+        "ai-bubble-45-days",
+        "VIP001",
+        "VIP002"
+      ]
+    },
+    {
+      "path": "/articles/categories/brokers/comparison",
+      "destinationNodeId": "cross-border-brokers",
+      "articleIds": [
+        "bbae-schwab-ibkr-comparison",
+        "bit-comparison",
+        "hk-sg-broker-comparison",
+        "us-stock-platform-comparison"
+      ]
+    },
+    {
+      "path": "/articles/categories/brokers/accounts",
+      "destinationNodeId": "cross-border-brokers",
+      "articleIds": [
+        "BBAE",
+        "bit-account-guide",
+        "diyi",
+        "futu-broker",
+        "galaxy-etf-guide",
+        "IBKR",
+        "jiaxin",
+        "tengda-broker",
+        "us-stock-account-basics",
+        "usmart-sg",
+        "zhifu"
+      ]
+    },
+    {
+      "path": "/articles/categories/brokers/funding",
+      "destinationNodeId": "cross-border-transfers",
+      "articleIds": [
+        "bank-broker-funding-details",
+        "ifas-fuxing",
+        "safepal-za-ibkr-funding",
+        "us-stock-money-status"
+      ]
+    },
+    {
+      "path": "/articles/categories/banking/preparation",
+      "destinationNodeId": "cross-border-banks",
+      "articleIds": [
+        "bank-account-preparation",
+        "hk-bank-comparison",
+        "jianzheng",
+        "wise-witness-guide"
+      ]
+    },
+    {
+      "path": "/articles/categories/banking/bank-accounts",
+      "destinationNodeId": "cross-border-banks",
+      "articleIds": [
+        "aomenmayi-register",
+        "huifeng-register",
+        "huili",
+        "ifast-guide",
+        "jianhang",
+        "pingan",
+        "SGB-register",
+        "tianxing-register",
+        "xianggangmayi-register",
+        "zhongan-intro",
+        "zhongan-register",
+        "zhongying-register"
+      ]
+    },
+    {
+      "path": "/articles/categories/banking/payment-accounts",
+      "destinationNodeId": "cross-border-payments",
+      "articleIds": [
+        "starryblu-is-ucard",
+        "starryblu-passport-kyc",
+        "StarryBlu-vcard",
+        "starryblu-vs-wise",
+        "wise-register"
+      ]
+    },
+    {
+      "path": "/articles/categories/banking/transfers",
+      "destinationNodeId": "cross-border-transfers",
+      "articleIds": [
+        "bank-fx-transfer-cost",
+        "safepal-bank-remittance"
+      ]
+    },
+    {
+      "path": "/articles/categories/tools/ai-tools",
+      "destinationNodeId": "ai-tools",
+      "articleIds": [
+        "easyclaw-ai-research-system",
+        "immersive-translate-guide"
+      ]
+    },
+    {
+      "path": "/articles/categories/tools/subscriptions",
+      "destinationNodeId": "ai-subscriptions",
+      "articleIds": [
+        "chatgpt-how-to-subscribe",
+        "chatgpt-which-card",
+        "claude-how-to-subscribe",
+        "gamsgo-guide",
+        "ucard-subscribe-chatgpt"
+      ]
+    },
+    {
+      "path": "/articles/categories/tools/accounts",
+      "destinationNodeId": "cross-border-preparation",
+      "articleIds": [
+        "AppleID",
+        "google-id",
+        "overseas-start"
+      ]
+    },
+    {
+      "path": "/articles/categories/tools/mobile",
+      "destinationNodeId": "cross-border-preparation",
+      "articleIds": [
+        "beesim-guide",
+        "giffgaff-guide",
+        "overseas-mobile-basics",
+        "xesim-guide"
+      ]
+    }
+  ],
+  "routeMigration": {
+    "id": "five-pillar-url-v2-2026-12-08",
+    "status": "approved",
+    "approvedOn": "2026-12-08",
+    "approvalBasis": "总控明确批准 url-v2-plan.json 全部 148 条显式迁移；用户要求 URL 与五大主线一次对齐，并指定 us-stocks/first-order。",
+    "planPath": "docs/content-upgrade/url-v2-plan.json",
+    "approvedArticleRowsSha256": "1fd9d93072f6a9d64301edf5947ae75e426c02bc89467de5cd2b04df2a2a7a2d",
+    "initialRouteCategoryMeaning": "首次 v1 路由分类，作为历史审计保留，不再用来推导本轮批准后的规范地址。",
+    "routeCategoryMeaning": "本轮逐篇批准并冻结的 URL 首段；网站目录继续读取可编辑 domainId/topicId。",
+    "futureRule": "日常分类、标题、主题编辑不能改变 routeCategory 或 slug。未来迁移必须另有明确批准清单，保存全部旧地址和原 storageKey。",
+    "supersededApprovedArticleRowsSha256": [
+      "02841ddd74bc65c4ebc6b776198fa91f8b531f38ee8763e0ebbfdcda570ac61b"
+    ],
+    "approvalAmendments": [
+      {
+        "articleId": "chatgpt-how-to-subscribe",
+        "intermediatePath": "/articles/ai/chatgpt-plus-subscription",
+        "finalPath": "/articles/ai/chatgpt-subscription",
+        "basis": "总控再次明确批准：现文覆盖 Plus/Pro，最终短名不再限定 Plus；保留中间地址为历史别名。"
+      }
+    ]
+  }
+}

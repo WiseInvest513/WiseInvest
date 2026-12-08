@@ -1,7 +1,7 @@
 ---
 id: easyclaw-ai-research-system
 seoTitle: EasyClaw 投研教程：AI 选股、美光分析与自动盯盘
-slug: easyclaw-ai-investment-research
+slug: easyclaw-stock-research
 title: EasyClaw 是什么？一套会选股、盯盘、追踪逻辑的 AI 投研系统
 categoryId: ai
 date: 2026-07-15

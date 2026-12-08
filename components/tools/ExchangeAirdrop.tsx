@@ -19,7 +19,7 @@ interface ExchangeAirdropItem {
 const getTypeColor = (type: ExchangeAirdropItem['type']) => {
   switch (type) {
     case 'Launchpool':
-      return 'bg-yellow-100 text-yellow-700 border-yellow-200';
+      return 'bg-blue-100 text-blue-700 border-blue-200';
     case 'Megadrop':
       return 'bg-purple-100 text-purple-700 border-purple-200';
     case 'Jumpstart':
@@ -149,7 +149,7 @@ export function ExchangeAirdrop() {
       {/* Loading State */}
       {loading && items.length === 0 && (
         <div className="flex flex-col items-center justify-center py-16">
-          <Loader2 className="h-12 w-12 text-yellow-400 animate-spin mb-4" />
+          <Loader2 className="h-12 w-12 text-blue-400 animate-spin mb-4" />
           <p className="text-slate-600">正在获取最新空投信息...</p>
         </div>
       )}
@@ -175,7 +175,7 @@ export function ExchangeAirdrop() {
           {items.map((item) => (
             <Card
               key={item.id}
-              className="border-slate-200 hover:border-yellow-400 transition-all hover:shadow-md"
+              className="border-slate-200 hover:border-blue-400 transition-all hover:shadow-md"
             >
               <CardContent className="pt-6">
                 <div className="flex items-start justify-between gap-4">
@@ -193,7 +193,7 @@ export function ExchangeAirdrop() {
                       <span
                         className={`px-2 py-1 rounded text-xs font-semibold ${
                           item.exchange === 'Binance'
-                            ? 'bg-yellow-100 text-yellow-800'
+                            ? 'bg-blue-100 text-blue-800'
                             : 'bg-blue-100 text-blue-800'
                         }`}
                       >
@@ -220,7 +220,7 @@ export function ExchangeAirdrop() {
                   {/* Action Button */}
                   <Button
                     onClick={() => openSafeExternalUrl(item.link)}
-                    className="bg-yellow-400 hover:bg-yellow-500 text-black shrink-0"
+                    className="bg-blue-400 hover:bg-blue-500 text-black shrink-0"
                     size="sm"
                   >
                     <ExternalLink className="h-4 w-4 mr-2" />

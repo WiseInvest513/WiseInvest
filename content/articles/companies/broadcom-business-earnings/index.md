@@ -1,6 +1,6 @@
 ---
 id: broadcom-business-earnings
-slug: broadcom-business-and-earnings
+slug: broadcom-business-model
 title: 博通靠什么赚钱？定制芯片、网络与软件业务怎么拆开看
 categoryId: companies
 articleType: research

@@ -216,7 +216,7 @@ export function FirstMillion() {
           <Card className="flex-1 flex flex-col">
             <CardHeader className="pb-4">
               <CardTitle className="flex items-center gap-2 text-xl">
-                <Target className="h-5 w-5 text-yellow-500" />
+                <Target className="h-5 w-5 text-blue-500" />
                 计算参数
               </CardTitle>
             </CardHeader>
@@ -385,14 +385,14 @@ export function FirstMillion() {
 
         {/* Right Side: Result Card */}
         <div className="flex flex-col">
-          <Card ref={shareRef} className="flex-1 bg-gradient-to-br from-yellow-50 to-orange-50 dark:from-yellow-900/20 dark:to-orange-900/20 border-2 border-yellow-200 dark:border-yellow-800 shadow-xl flex flex-col">
+          <Card ref={shareRef} className="flex-1 bg-gradient-to-br from-blue-50 to-orange-50 dark:from-blue-900/20 dark:to-orange-900/20 border-2 border-blue-200 dark:border-blue-800 shadow-xl flex flex-col">
             <CardContent className="p-6 flex-1 flex flex-col">
               {calculation.isPossible ? (
                 <div className="space-y-5 text-center flex-1 flex flex-col">
                   {/* 分享说明文字 */}
-                  <div className="mb-3 p-3 bg-white/80 dark:bg-slate-900/80 rounded-lg border border-yellow-200 dark:border-yellow-800">
+                  <div className="mb-3 p-3 bg-white/80 dark:bg-slate-900/80 rounded-lg border border-blue-200 dark:border-blue-800">
                     <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-                      如果你在 <span className="font-bold text-yellow-600 dark:text-yellow-400 text-base">{currentAge}</span> 岁时，拿出 <span className="font-bold text-yellow-600 dark:text-yellow-400 text-base">{formatCurrency(currentPrincipal)}</span> 开始定投，你如果每个月定投 <span className="font-bold text-yellow-600 dark:text-yellow-400 text-base">{formatCurrency(monthlyInvestment)}</span>，在确保 <span className="font-bold text-yellow-600 dark:text-yellow-400 text-base">{annualRate}%</span> 年化收益率的情况下。
+                      如果你在 <span className="font-bold text-blue-600 dark:text-blue-400 text-base">{currentAge}</span> 岁时，拿出 <span className="font-bold text-blue-600 dark:text-blue-400 text-base">{formatCurrency(currentPrincipal)}</span> 开始定投，你如果每个月定投 <span className="font-bold text-blue-600 dark:text-blue-400 text-base">{formatCurrency(monthlyInvestment)}</span>，在确保 <span className="font-bold text-blue-600 dark:text-blue-400 text-base">{annualRate}%</span> 年化收益率的情况下。
                     </p>
                   </div>
 
@@ -402,7 +402,7 @@ export function FirstMillion() {
                       您将在
                     </p>
                     <div className="flex items-baseline justify-center gap-2">
-                      <span className="text-6xl md:text-7xl font-black text-yellow-600 dark:text-yellow-400 drop-shadow-lg">
+                      <span className="text-6xl md:text-7xl font-black text-blue-600 dark:text-blue-400 drop-shadow-lg">
                         {calculation.targetAge}
                       </span>
                       <span className="text-3xl font-bold text-slate-700 dark:text-slate-300">
@@ -415,7 +415,7 @@ export function FirstMillion() {
                   </div>
 
                   {/* Time Breakdown */}
-                  <div className="grid grid-cols-2 gap-3 pt-4 border-t border-yellow-200 dark:border-yellow-800">
+                  <div className="grid grid-cols-2 gap-3 pt-4 border-t border-blue-200 dark:border-blue-800">
                     <div className="p-3 bg-white/80 dark:bg-slate-900/80 rounded-lg">
                       <div className="flex items-center justify-center gap-1.5 mb-1.5">
                         <Clock className="h-4 w-4 text-slate-500" />
@@ -434,7 +434,7 @@ export function FirstMillion() {
                     </div>
                     <div className="p-3 bg-white/80 dark:bg-slate-900/80 rounded-lg">
                       <div className="flex items-center justify-center gap-1.5 mb-1.5">
-                        <Target className="h-4 w-4 text-yellow-500" />
+                        <Target className="h-4 w-4 text-blue-500" />
                         <p className="text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase">
                           总月数
                         </p>
@@ -447,7 +447,7 @@ export function FirstMillion() {
                   </div>
 
                   {/* Financial Breakdown */}
-                  <div className="pt-4 border-t border-yellow-200 dark:border-yellow-800">
+                  <div className="pt-4 border-t border-blue-200 dark:border-blue-800">
                     <p className="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3">
                       资金构成
                     </p>
@@ -501,11 +501,11 @@ export function FirstMillion() {
                       </div>
 
                       {/* Final Balance */}
-                      <div className="p-4 bg-yellow-100 dark:bg-yellow-900/30 rounded-lg border-2 border-yellow-300 dark:border-yellow-700">
-                        <p className="text-xs text-yellow-800 dark:text-yellow-200 mb-1 font-semibold uppercase">
+                      <div className="p-4 bg-blue-100 dark:bg-blue-900/30 rounded-lg border-2 border-blue-300 dark:border-blue-700">
+                        <p className="text-xs text-blue-800 dark:text-blue-200 mb-1 font-semibold uppercase">
                           最终资产
                         </p>
-                        <p className="text-2xl font-black text-yellow-900 dark:text-yellow-100">
+                        <p className="text-2xl font-black text-blue-900 dark:text-blue-100">
                           {formatCurrency(calculation.finalBalance)}
                         </p>
                       </div>
@@ -539,7 +539,7 @@ export function FirstMillion() {
           {/* Share Button - 扁平样式，对齐左侧底部 */}
           <Button
             onClick={handleShare}
-            className="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-900 font-semibold py-3 text-base shadow-md shadow-amber-500/20"
+            className="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-slate-900 font-semibold py-3 text-base shadow-md shadow-blue-500/20"
           >
             <Download className="mr-2 h-4 w-4" />
             分享好运
@@ -551,7 +551,7 @@ export function FirstMillion() {
       <Dialog open={showShareDialog} onOpenChange={setShowShareDialog}>
         <DialogContent className="sm:max-w-2xl bg-slate-900 border-slate-800 max-h-[90vh] flex flex-col [&>button]:text-slate-300 [&>button]:hover:text-white [&>button]:hover:bg-slate-800">
           <DialogHeader className="flex-shrink-0 pb-2">
-            <DialogTitle className="text-amber-400">分享好运</DialogTitle>
+            <DialogTitle className="text-blue-400">分享好运</DialogTitle>
             <DialogDescription className="text-slate-400">
               预览图片后，选择复制或下载
             </DialogDescription>
@@ -563,7 +563,7 @@ export function FirstMillion() {
               {isGenerating ? (
                 <div className="flex items-center justify-center h-64">
                   <div className="text-center">
-                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-amber-500 mx-auto mb-2"></div>
+                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 mx-auto mb-2"></div>
                     <p className="text-sm text-slate-400">正在生成预览...</p>
                   </div>
                 </div>
@@ -603,7 +603,7 @@ export function FirstMillion() {
               </Button>
               <Button
                 onClick={handleDownloadImage}
-                className="flex-1 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-900 font-semibold"
+                className="flex-1 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-slate-900 font-semibold"
                 disabled={!imagePreview || isGenerating}
               >
                 <Download className="mr-2 h-4 w-4" />

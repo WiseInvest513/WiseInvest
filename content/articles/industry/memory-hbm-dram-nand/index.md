@@ -1,6 +1,6 @@
 ---
 id: memory-hbm-dram-nand
-slug: hbm-production-impact-on-dram-supply
+slug: hbm-dram-capacity
 seoTitle: HBM 为什么挤占 DRAM 产能？存储用途与硅资源取舍
 title: 多生产一份 HBM，会少多少普通 DRAM？
 categoryId: industry

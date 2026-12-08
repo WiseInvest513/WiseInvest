@@ -1,7 +1,7 @@
 ---
 id: index-qa-1
 seoTitle: 纳指和标普定投还是一次性买入？建仓时机与资金安排
-slug: nasdaq-sp500-dca-vs-lump-sum
+slug: dca-vs-lump-sum
 guideAudience: 在定投与一次性买入之间犹豫的指数新手 | 担心买在高位，还没形成建仓规则的人
 guideOutcomes: 区分工资定投与已有资金的分批投入 | 梳理择时、回调和 A/C 份额问题，写出自己的建仓计划
 guidePrepare: 先说明资金是已经在手上，还是以后每月获得；同时列出投资周期与能承受的回撤。

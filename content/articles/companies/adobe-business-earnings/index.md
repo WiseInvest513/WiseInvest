@@ -1,6 +1,6 @@
 ---
 id: adobe-business-earnings
-slug: adobe-ai-revenue-and-arr
+slug: adobe-ai-revenue
 seoTitle: Adobe AI 如何变成收入？Firefly 付费与 ARR 财报分析
 title: 设计师用了 Firefly，Adobe 就能多收一份钱吗？
 categoryId: companies

@@ -1,6 +1,6 @@
 ---
 id: usmart-sg
-slug: usmart-singapore-account-opening
+slug: usmart-sg-account
 title: 盈立新加坡怎么用身份证开户？别下成香港 App
 categoryId: broker
 subcategoryId: hk-broker

@@ -1,7 +1,7 @@
 ---
 id: bit-account-guide
 seoTitle: BIT 美股开户入金教程：USDT 转入、证券划转与银行电汇
-slug: bit-stock-account-opening-and-funding
+slug: bit-stock-account
 guideAudience: 手中已有 USDT、USDC，想研究美股正股与 ETF 入口的人 | 准备开通 BIT 证券账户，或想从币安转入 USDT、核对银行电汇步骤的人
 guideOutcomes: 理清综合账户结构、独立证券开户与六个 KYC 环节 | 对照截图完成 BIT 收款地址与币安 USDT／BSC 发送信息的核对，理解到账后的证券账户划转 | 区分美元、港币电汇与稳定币入金，检查证券可用余额及福利任务门槛
 guidePrepare: 备好本人证件、地址证明及税务、资金来源资料；证券账户获批后再入金。走币安路径时，先确认有可转出的 USDT，并从本人 BIT 账户获取支持的网络与收款地址。

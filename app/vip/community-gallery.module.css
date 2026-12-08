@@ -12,7 +12,7 @@
   touch-action: pan-y pinch-zoom;
 }
 
-.stage:focus-visible { outline: 2px solid var(--vip-gold, #99722a); outline-offset: -3px; border-radius: 12px; }
+.stage:focus-visible { outline: 2px solid var(--vip-active, #99722a); outline-offset: -3px; border-radius: 12px; }
 
 .card {
   --fan-x: 0px;

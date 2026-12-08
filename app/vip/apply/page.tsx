@@ -15,9 +15,9 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "申请 Wise VIP", description: "了解会员权益，使用合作账户提交 Wise VIP 资格核验。" };
 
 const benefits = [
-  { icon: MessagesSquare, title: "社群交流", text: "在会员群讨论财报和市场事件，交流各自的判断与疑问。" },
-  { icon: BookOpen, title: "市场投研", text: "阅读公司研究与市场手记，跟进同一主题的后续复盘。" },
-  { icon: ChartNoAxesCombined, title: "研究工具", text: "用观察清单和点位工具记录标的，跟踪价格与关注条件。" },
+  { icon: MessagesSquare, tone: "blue", title: "社群交流", text: "在会员群讨论财报和市场事件，交流各自的判断与疑问。" },
+  { icon: BookOpen, tone: "red", title: "市场投研", text: "阅读公司研究与市场手记，跟进同一主题的后续复盘。" },
+  { icon: ChartNoAxesCombined, tone: "green", title: "研究工具", text: "用观察清单和点位工具记录标的，跟踪价格与关注条件。" },
 ];
 
 export default async function VipApplyPage({ searchParams }: { searchParams: Promise<{ partner?: string | string[] }> }) {
@@ -43,12 +43,12 @@ export default async function VipApplyPage({ searchParams }: { searchParams: Pro
           <p>与关注美股和加密市场的朋友一起读研究、看市场、做复盘。已有 Wise 合作账户，就可以从这里申请会员资格。</p>
           <div className={styles.actions}>
             <a href="#application" className={styles.primary}>{selected ? `用${selected.name}申请` : "开始申请"} <ArrowRight size={16} /></a>
-            <a href="https://vip.wise-invest.org/join" className={styles.secondary}>了解全部权益 <ArrowUpRight size={15} /></a>
+            <Link href="/vip" className={styles.secondary}>了解全部权益 <ArrowUpRight size={15} /></Link>
           </div>
         </div>
       </header>
       <section aria-label="会员权益" className={styles.benefits}>
-        {benefits.map(({ icon: Icon, title, text }) => <div key={title}>
+        {benefits.map(({ icon: Icon, tone, title, text }) => <div key={title} data-sample-tone={tone}>
           <h2><Icon size={20} strokeWidth={1.5} aria-hidden="true" />{title}</h2>
           <p>{text}</p>
         </div>)}

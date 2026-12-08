@@ -1,10 +1,10 @@
 .surface {
-  --ambient-base: #f5f6f7;
+  --ambient-base: var(--sample-canvas, #f2f5fb);
   --ambient-grain: #53627408;
-  --ambient-line: #e8ebee;
-  --ambient-ink: #727b88;
+  --ambient-line: var(--sample-line, #e2e5ea);
+  --ambient-ink: var(--sample-muted, #58616f);
   --ambient-glow: #9eb6cf5c;
-  --ambient-warm: #dfc59142;
+  --ambient-warm: #eab99b24;
   --ambient-particle: #71869e66;
   position: relative;
   isolation: isolate;
@@ -95,7 +95,7 @@
 }
 
 .toggle:focus-visible {
-  outline: 2px solid var(--vip-gold, #a45c13);
+  outline: 2px solid var(--vip-active, #3654a7);
   outline-offset: 3px;
 }
 
@@ -115,12 +115,9 @@
 }
 
 :global(.dark) .surface {
-  --ambient-base: #151e2e;
   --ambient-grain: #c4d3e608;
-  --ambient-line: #263145;
-  --ambient-ink: #98a4b6;
   --ambient-glow: #608fb752;
-  --ambient-warm: #b197653b;
+  --ambient-warm: #9f674529;
   --ambient-particle: #bed2ec59;
 }
 

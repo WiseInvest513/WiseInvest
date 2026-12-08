@@ -2,6 +2,8 @@ import fs from "fs";
 import path from "path";
 import type { Article, ArticleGuideProfile } from "./articles-data";
 
+import { getArticleTaxonomyFields } from "./article-taxonomy";
+
 const CONTENT_ROOT = path.join(process.cwd(), "content", "articles");
 
 /** Reading-guide copy belongs to one article, never to a category template. */
@@ -81,12 +83,14 @@ export function loadFsArticles(): FsArticle[] {
 
       results.push({
         id: meta.id,
+        ...getArticleTaxonomyFields(meta.id),
         slug: meta.slug,
         seoTitle: meta.seoTitle,
         title: meta.title,
         categoryId: meta.categoryId ?? "",
         subcategoryId: meta.subcategoryId,
         date: meta.date ?? "",
+        updated: meta.updated,
         readTime: parseInt(meta.readTime ?? "5", 10),
         summary: meta.summary ?? "",
         content: resolveImagePaths(content, basePath),

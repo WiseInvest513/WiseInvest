@@ -1,6 +1,6 @@
 ---
 id: apple-business-earnings
-slug: apple-stock-buybacks-and-eps
+slug: apple-buybacks-eps
 seoTitle: 苹果股票回购如何影响 EPS？服务利润与税项拆解
 title: 苹果每股多赚的 1.38 美元，有多少来自股数减少？
 categoryId: companies

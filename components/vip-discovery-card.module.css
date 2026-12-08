@@ -99,3 +99,28 @@
   .card::before { transform: none; opacity: .25; }
   .card:hover .arrow, .card:hover .footer svg { transform: none; }
 }
+
+:global([data-article-appearance="silver"]) .card {
+  --vip-ink: var(--sample-ink);
+  --vip-muted: var(--sample-muted);
+  border-color: var(--sample-line);
+  background: var(--sample-paper);
+  box-shadow: none;
+}
+
+:global([data-article-appearance="silver"]) .card::before {
+  display: none;
+}
+
+:global([data-article-appearance="silver"]) .icon {
+  border-color: var(--sample-line);
+  background: var(--sample-canvas);
+  color: var(--sample-muted);
+  box-shadow: none;
+  animation: none;
+}
+
+:global([data-article-appearance="silver"]) :is(.card:focus-visible, .footer) {
+  border-color: var(--sample-line);
+  outline-color: var(--sample-link);
+}

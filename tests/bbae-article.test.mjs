@@ -41,7 +41,7 @@ test('BBAE loads from its real Markdown with its edited title, summary and stabl
 
 test('BBAE has a stable, unique canonical article URL', () => {
   assert.equal(genUid('BBAE'), 'I0AIBXus');
-  assert.equal('/articles/bbae-account-opening-and-funding', '/articles/bbae-account-opening-and-funding');
+  assert.equal(loadLocalModule('lib/article-routes.ts').getArticleRoute(article), '/articles/cross-border/bbae-account');
   assert.deepEqual(articles.filter(item => genUid(item.id) === 'I0AIBXus').map(item => item.id), ['BBAE']);
 });
 
@@ -49,7 +49,7 @@ test('the VIP landing page links BBAE to its published tutorial rather than a pe
   const bbae = brokerageChannels.find(channel => channel.name === 'BBAE 证券');
   assert.deepEqual(bbae, {
     name: 'BBAE 证券',
-    href: '/articles/bbae-account-opening-and-funding',
+    href: '/articles/cross-border/bbae-account',
     cta: '查看教程',
   });
   assert.doesNotMatch(bbae.cta, /筹备|待上线/);
@@ -61,9 +61,9 @@ test('adding the BBAE tutorial preserves the other four brokerage links and thei
   ]);
   assert.deepEqual(brokerageChannels.slice(0, 4), [
     { name: '银河证券', href: '/perk/broker#a-share-broker', cta: '开户说明' },
-    { name: '腾达证券', href: '/articles/gigamoney-account-opening-and-funding', cta: '查看教程' },
-    { name: '致富证券', href: '/articles/chief-securities-account-opening', cta: '查看教程' },
-    { name: '复星证券', href: '/articles/fosun-securities-account-opening', cta: '查看教程' },
+    { name: '腾达证券', href: '/articles/cross-border/gigamoney-account', cta: '查看教程' },
+    { name: '致富证券', href: '/articles/cross-border/chief-securities-account', cta: '查看教程' },
+    { name: '复星证券', href: '/articles/cross-border/fosun-securities-account', cta: '查看教程' },
   ]);
 });
 
@@ -73,7 +73,7 @@ test('broker perks retain BBAE tutorial links after BIT becomes the first entry'
   const bbae = usBroker.products[1];
   assert.equal(bbae.id, 'bbae');
   assert.equal(bbae.title, 'BBAE 证券');
-  const tutorialHref = '/articles/bbae-account-opening-and-funding';
+  const tutorialHref = '/articles/cross-border/bbae-account';
   assert.equal(bbae.tutorialLink, tutorialHref);
   assert.equal(bbae.registerLink, tutorialHref);
   assert.equal(bbae.registerLabel, '开户教程');
@@ -92,7 +92,7 @@ test('BIT leads broker perks without removing or rerouting existing US broker en
   assert.equal(broker.subcategories.reduce((total, category) => total + category.slots, 0), 17);
   const bit = usBroker.products[0];
   assert.equal(bit.id, 'bit-account-guide');
-  assert.equal(bit.tutorialLink, '/articles/bit-stock-account-opening-and-funding');
+  assert.equal(bit.tutorialLink, '/articles/cross-border/bit-stock-account');
   assert.equal(bit.code, 'WISE666');
   assert.match(bit.benefit, /\$1,500/);
   assert.match(bit.benefit, /\$200/);
@@ -102,15 +102,15 @@ test('BIT leads broker perks without removing or rerouting existing US broker en
     id, tutorialLink, registerLink, recommendation,
   })), [
     {
-      id: 'charles-schwab', tutorialLink: '/articles/charles-schwab-account-opening',
+      id: 'charles-schwab', tutorialLink: '/articles/cross-border/schwab-international-account',
       registerLink: 'https://international.schwab.com/open-account-intro/open-account?country=CH&branchCode=EO', recommendation: 4.7,
     },
     {
-      id: 'diyi-securities', tutorialLink: '/articles/firstrade-account-opening',
+      id: 'diyi-securities', tutorialLink: '/articles/cross-border/firstrade-account',
       registerLink: 'https://www.firstrade.com/content/zh-tw/accounttypes', recommendation: 4.6,
     },
     {
-      id: 'interactive-brokers', tutorialLink: '/articles/interactive-brokers-account-opening',
+      id: 'interactive-brokers', tutorialLink: '/articles/cross-border/ibkr-account',
       registerLink: 'https://ibkr.com/referral/fengyang247', recommendation: 4.9,
     },
   ]);

@@ -1,8 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
-import { genUid } from "@/lib/article-uid";
-import { getAllArticles, getArticleRoute } from "@/lib/articles";
+import { getArticleIdByPath, getArticleRoute } from "@/lib/article-routes";
+import { getArticleRequestOrigin } from "@/lib/article-request-origin";
+import { isWiseInvestHref } from "@/lib/content-access";
 import { getOriginalUrl, isRedisConfigured } from "@/lib/short-url";
 import { getRedirectLimit, getClientIp } from "@/lib/ratelimit";
+
+function articleDestination(articleId: string, source: URL, origin: string) {
+  return new URL(getArticleRoute({ id: articleId }) + source.search + source.hash, origin);
+}
 
 /**
  * GET /s/[id]
@@ -14,17 +19,19 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
+  const origin = getArticleRequestOrigin(request);
 
   if (!id) {
-    return NextResponse.redirect(new URL("/", request.url));
+    return NextResponse.redirect(new URL("/", origin));
   }
 
   // Article IDs are already deterministic eight-character identifiers. Resolve
   // them before Redis so every published article has a shareable short link,
   // including local previews and deployments without the optional URL service.
-  const article = getAllArticles().find((item) => genUid(item.id) === id);
-  if (article) {
-    return NextResponse.redirect(new URL(getArticleRoute(article) + new URL(request.url).search, request.url), 308);
+  const incoming = new URL(request.url);
+  const articleId = getArticleIdByPath(`/s/${id}`);
+  if (articleId) {
+    return NextResponse.redirect(articleDestination(articleId, incoming, origin), 308);
   }
 
   if (!isRedisConfigured()) {
@@ -58,6 +65,21 @@ export async function GET(
     );
   }
 
-  // 302 临时重定向，方便以后修改目标
-  return NextResponse.redirect(originalUrl, 302);
+  const stored = new URL(originalUrl, origin);
+  if (isWiseInvestHref(stored.href)) {
+    const storedArticleId = getArticleIdByPath(stored.pathname);
+    if (storedArticleId) {
+      const destination = articleDestination(storedArticleId, stored, origin);
+      // A newly selected series/stage overrides the stored value. Keep all
+      // values of repeated parameters and the original chapter fragment.
+      if (incoming.search) {
+        for (const key of new Set(incoming.searchParams.keys())) destination.searchParams.delete(key);
+        for (const [key, value] of incoming.searchParams) destination.searchParams.append(key, value);
+      }
+      return NextResponse.redirect(destination, 308);
+    }
+  }
+
+  // 非文章短链仍可调整目标。
+  return NextResponse.redirect(stored, 302);
 }

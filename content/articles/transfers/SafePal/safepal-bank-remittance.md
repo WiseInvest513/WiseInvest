@@ -1,6 +1,6 @@
 ---
 id: safepal-bank-remittance
-slug: safepal-fiat24-remittance-to-china
+slug: safepal-remittance-to-china
 title: SafePal 汇款回国内实操：USDC 充值、建行收款与结汇
 categoryId: transfers
 articleType: tutorial

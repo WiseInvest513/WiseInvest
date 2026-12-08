@@ -97,20 +97,19 @@ export default async function VipContentPage() {
   const unlocked = currentTier === "VIP" || currentTier === "VIP_PLUS";
 
   return (
-    <main className="min-h-[calc(100vh-4rem)] bg-slate-50 text-slate-950 dark:bg-slate-950 dark:text-white">
+    <main className="min-h-[calc(100svh-64px)] bg-[var(--sample-canvas)] text-[var(--sample-ink)]">
       <div className="mx-auto max-w-6xl space-y-8 px-4 py-10">
-        <Button asChild variant="outline" className="h-10 rounded-xl border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900">
+        <Button asChild variant="outline" className="h-10 rounded-xl border-[var(--sample-line)] bg-[var(--sample-paper)]">
           <Link href="/account/vip">
             <ArrowLeft className="mr-2 h-4 w-4" />
             VIP 中心
           </Link>
         </Button>
 
-        <section className="relative overflow-hidden rounded-3xl border border-amber-200 bg-[linear-gradient(135deg,#fff7ed_0%,#ffffff_48%,#fef3c7_100%)] p-6 shadow-sm dark:border-amber-900/50 dark:bg-[linear-gradient(135deg,#1f1305_0%,#0f172a_58%,#111827_100%)] md:p-8">
-          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-amber-300 via-orange-300 to-transparent" />
+        <section className="relative overflow-hidden rounded-3xl border border-[var(--sample-blue-line)] bg-[linear-gradient(135deg,var(--sample-paper),var(--sample-blue-tint))] p-6 shadow-sm md:p-8">
           <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
             <div>
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-amber-300 bg-white/80 px-3 py-1 text-xs font-black text-amber-700 shadow-sm dark:border-amber-800 dark:bg-white/10 dark:text-amber-200">
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--sample-blue-line)] bg-white/80 px-3 py-1 text-xs font-black text-[var(--sample-blue-ink)] shadow-sm dark:bg-white/10">
                 <Crown className="h-3.5 w-3.5" />
                 {getPublicTierLabel(currentTier)}
               </div>
@@ -125,7 +124,7 @@ export default async function VipContentPage() {
             </div>
 
             {unlocked ? (
-              <div className="w-full max-w-sm rounded-2xl border border-amber-200 bg-white/80 p-4 shadow-sm dark:border-amber-800 dark:bg-white/10">
+              <div className="w-full max-w-sm rounded-2xl border border-[var(--sample-blue-line)] bg-white/80 p-4 shadow-sm dark:bg-white/10">
                 <div className="flex items-start gap-3">
                   <MessageCircle className="h-4 w-4" />
                   <div>
@@ -133,13 +132,13 @@ export default async function VipContentPage() {
                     <p className="mt-1 text-sm leading-6 text-slate-500 dark:text-slate-400">如果还没进群，请添加微信 WiseInvest520。</p>
                   </div>
                 </div>
-                <div className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-amber-50 px-3 py-2 dark:bg-amber-950/30">
-                  <span className="font-mono text-sm font-black text-amber-800 dark:text-amber-200">WiseInvest520</span>
-                  <CopyTextButton value="WiseInvest520" className="h-9 border-amber-200 px-3 py-1.5 text-xs dark:border-amber-800">
+                <div className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-[var(--sample-blue-tint)] px-3 py-2">
+                  <span className="font-mono text-sm font-black text-[var(--sample-blue-ink)]">WiseInvest520</span>
+                  <CopyTextButton value="WiseInvest520" className="h-9 border-[var(--sample-blue-line)] px-3 py-1.5 text-xs">
                     复制微信号
                   </CopyTextButton>
                 </div>
-                <Button asChild variant="outline" className="mt-3 h-11 w-full rounded-xl border-amber-200 bg-white/80 px-5 dark:border-amber-800 dark:bg-white/10">
+                <Button asChild variant="outline" className="mt-3 h-11 w-full rounded-xl border-[var(--sample-blue-line)] bg-white/80 px-5 dark:bg-white/10">
                   <Link href="/book/nasdaq">
                     纳指投资策略
                     <ArrowRight className="ml-2 h-4 w-4" />
@@ -147,7 +146,7 @@ export default async function VipContentPage() {
                 </Button>
               </div>
             ) : (
-              <Button asChild className="h-12 rounded-xl bg-slate-950 px-5 text-amber-300 hover:bg-slate-900 dark:bg-amber-300 dark:text-slate-950 dark:hover:bg-amber-200">
+              <Button asChild className="h-12 rounded-xl bg-[var(--site-action)] text-white px-5 hover:bg-[var(--site-action-hover)]">
                 <Link href="/account/vip">
                   去完成 VIP 核验
                   <ArrowRight className="ml-2 h-4 w-4" />
@@ -158,9 +157,9 @@ export default async function VipContentPage() {
         </section>
 
         {!unlocked ? (
-          <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 md:p-8">
+          <section className="rounded-3xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-6 shadow-sm md:p-8">
             <div className="flex gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-50 text-amber-600 dark:bg-amber-950/30 dark:text-amber-300">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--sample-blue-tint)] text-[var(--sample-blue-ink)]">
                 <LockKeyhole className="h-5 w-5" />
               </div>
               <div>
@@ -168,7 +167,7 @@ export default async function VipContentPage() {
                 <p className="mt-2 max-w-2xl text-sm leading-7 text-slate-500 dark:text-slate-400">
                   VIP 内容不是单纯注册后开放，需要提交 Wise 支持的合作账户并通过核验。通过后，群入口和专属内容会自动显示。
                 </p>
-                <Button asChild className="mt-5 h-11 rounded-xl bg-slate-950 px-5 text-amber-300 hover:bg-slate-900 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100">
+                <Button asChild className="mt-5 h-11 rounded-xl bg-[var(--site-action)] text-white px-5 hover:bg-[var(--site-action-hover)]">
                   <Link href="/account/vip">查看可核验渠道</Link>
                 </Button>
               </div>
@@ -182,16 +181,16 @@ export default async function VipContentPage() {
                 return (
                   <article
                     key={card.title}
-                    className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-amber-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-amber-800"
+                    className="relative overflow-hidden rounded-3xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-5 shadow-sm transition hover:border-[var(--sample-blue-line)] hover:shadow-md"
                   >
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-50 text-amber-600 dark:bg-amber-950/30 dark:text-amber-300">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--sample-blue-tint)] text-[var(--sample-blue-ink)]">
                       <Icon className="h-5 w-5" />
                     </div>
                     <h2 className="mt-5 text-xl font-black">{card.title}</h2>
                     <p className="mt-2 text-sm leading-7 text-slate-500 dark:text-slate-400">{card.description}</p>
                     <div className="mt-4 flex flex-wrap gap-2">
                       {card.items.map((item) => (
-                        <span key={item} className="rounded-full bg-slate-50 px-2.5 py-1 text-xs font-bold text-slate-500 dark:bg-slate-950 dark:text-slate-300">
+                        <span key={item} className="rounded-full bg-[var(--sample-canvas)] px-2.5 py-1 text-xs font-bold text-slate-500 dark:text-slate-300">
                           {item}
                         </span>
                       ))}
@@ -201,10 +200,10 @@ export default async function VipContentPage() {
               })}
             </section>
 
-            <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 md:p-8">
+            <section className="rounded-3xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-6 shadow-sm md:p-8">
               <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
                 <div>
-                  <p className="text-sm font-black uppercase text-amber-600 dark:text-amber-300">VIP Tools</p>
+                  <p className="text-sm font-black uppercase text-[var(--sample-blue-ink)]">VIP Tools</p>
                   <h2 className="mt-1 text-2xl font-black">常用内容和工具入口</h2>
                 </div>
                 <p className="max-w-xl text-sm leading-6 text-slate-500 dark:text-slate-400">
@@ -219,15 +218,15 @@ export default async function VipContentPage() {
                     <Link
                       key={item.href}
                       href={item.href}
-                      className="group flex items-start gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 transition hover:border-amber-300 hover:bg-white hover:shadow-sm dark:border-slate-800 dark:bg-slate-950 dark:hover:border-amber-800 dark:hover:bg-slate-900"
+                      className="group flex items-start gap-4 rounded-2xl border border-[var(--sample-line)] bg-[var(--sample-canvas)] p-4 transition hover:border-[var(--sample-blue-line)] hover:bg-white hover:shadow-sm dark:hover:bg-slate-900"
                     >
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-amber-600 shadow-sm ring-1 ring-slate-100 dark:bg-slate-900 dark:text-amber-300 dark:ring-slate-800">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--sample-paper)] text-[var(--sample-blue-ink)] shadow-sm ring-1 ring-slate-100 dark:ring-slate-800">
                         <Icon className="h-5 w-5" />
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between gap-3">
                           <h3 className="font-black">{item.title}</h3>
-                          <ArrowRight className="h-4 w-4 shrink-0 text-slate-300 transition group-hover:text-amber-500" />
+                          <ArrowRight className="h-4 w-4 shrink-0 text-slate-300 transition group-hover:text-[var(--sample-blue-ink)]" />
                         </div>
                         <p className="mt-1 text-sm leading-6 text-slate-500 dark:text-slate-400">{item.description}</p>
                       </div>
@@ -238,7 +237,7 @@ export default async function VipContentPage() {
             </section>
 
             <section className="grid gap-6 lg:grid-cols-[1fr_0.9fr]">
-              <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 md:p-8">
+              <div className="rounded-3xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-6 shadow-sm md:p-8">
                 <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/30 dark:text-emerald-300">
                   <BadgeCheck className="h-5 w-5" />
                 </div>
@@ -246,13 +245,13 @@ export default async function VipContentPage() {
                 <p className="mt-2 text-sm leading-7 text-slate-500 dark:text-slate-400">
                   你的 Wise ID 已经通过合作账户核验。VIP 群名称为“要买就买十年”，如果还没有加入，请添加微信 WiseInvest520 联系进群。
                 </p>
-                <div className="mt-5 flex flex-wrap items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50/70 p-4 dark:border-amber-900/50 dark:bg-amber-950/20">
-                  <span className="font-mono text-base font-black text-amber-800 dark:text-amber-200">WiseInvest520</span>
-                  <CopyTextButton value="WiseInvest520" className="border-amber-200 dark:border-amber-800">
+                <div className="mt-5 flex flex-wrap items-center gap-3 rounded-2xl border border-[var(--sample-blue-line)] bg-[var(--sample-blue-tint)] p-4">
+                  <span className="font-mono text-base font-black text-[var(--sample-blue-ink)]">WiseInvest520</span>
+                  <CopyTextButton value="WiseInvest520" className="border-[var(--sample-blue-line)]">
                     复制微信号
                   </CopyTextButton>
                 </div>
-                <div className="mt-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950">
+                <div className="mt-4 rounded-2xl border border-[var(--sample-line)] bg-[var(--sample-canvas)] p-4">
                   <p className="font-black">免费微信群聊</p>
                   <p className="mt-1 text-sm leading-6 text-slate-500 dark:text-slate-400">
                     免费群对所有用户开放，用于公开教程、网站更新和基础交流。
@@ -264,16 +263,16 @@ export default async function VipContentPage() {
                 </div>
               </div>
 
-              <div className="relative overflow-hidden rounded-3xl border border-amber-300 bg-[linear-gradient(135deg,#020617_0%,#111827_55%,#78350f_100%)] p-6 text-white shadow-sm dark:border-amber-800 md:p-8">
-                <div className="inline-flex items-center gap-2 rounded-full border border-amber-300/40 bg-white/10 px-3 py-1 text-xs font-black text-amber-200">
+              <div className="relative overflow-hidden rounded-3xl border border-[var(--sample-blue-line)] bg-[linear-gradient(135deg,var(--sample-paper),var(--sample-blue-tint))] p-6 text-[var(--sample-ink)] shadow-sm md:p-8">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[var(--sample-blue-line)] bg-[var(--sample-paper)] px-3 py-1 text-xs font-black text-[var(--sample-blue-ink)]">
                   <Sparkles className="h-3.5 w-3.5" />
                   Wise SVIP
                 </div>
                 <h2 className="mt-5 text-2xl font-black">更高等级资源入口</h2>
-                <p className="mt-3 text-sm leading-7 text-slate-300">
+                <p className="mt-3 text-sm leading-7 text-[var(--sample-muted)]">
                   SVIP 会围绕资源对接、周边福利、线下见面和重点机会沟通继续展开。当前先保留入口，后续按资格开放。
                 </p>
-                <Button asChild className="mt-6 h-11 rounded-xl bg-amber-300 px-5 text-slate-950 hover:bg-amber-200">
+                <Button asChild className="mt-6 h-11 rounded-xl border border-[var(--sample-blue-line)] bg-[var(--sample-paper)] px-5 text-[var(--sample-blue-ink)] hover:bg-[var(--sample-blue-tint)]">
                   <Link href="/account/vip">
                     查看我的资格
                     <ArrowRight className="ml-2 h-4 w-4" />

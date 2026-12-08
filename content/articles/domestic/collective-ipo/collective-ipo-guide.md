@@ -1,6 +1,6 @@
 ---
 id: collective-ipo-guide
-slug: a-share-pooled-ipo-subscription
+slug: a-share-pooled-ipo
 title: A 股集合打新是什么？已有持仓如何参与，收益又怎么分？
 categoryId: domestic
 articleType: concept

@@ -21,10 +21,10 @@ interface HoldingsListProps {
 export function HoldingsList({ assets, prices, isLoading, onDelete }: HoldingsListProps) {
   if (assets.length === 0) {
     return (
-      <Card className="bg-gradient-to-br from-gray-900/80 to-black/80 backdrop-blur-xl border-amber-500/20">
+      <Card className="bg-[var(--sample-paper)] rounded-[13px] border-[var(--sample-line)] shadow-[var(--sample-shadow)]">
         <CardContent className="p-6">
           <div className="text-center py-12">
-            <div className="text-gray-400 mb-2">还没有添加任何资产</div>
+            <div className="text-[var(--sample-muted)] mb-2">还没有添加任何资产</div>
           </div>
         </CardContent>
       </Card>
@@ -32,11 +32,11 @@ export function HoldingsList({ assets, prices, isLoading, onDelete }: HoldingsLi
   }
 
   return (
-    <Card className="bg-gradient-to-br from-gray-900/80 to-black/80 backdrop-blur-xl border-amber-500/20">
+    <Card className="bg-[var(--sample-paper)] rounded-[13px] border-[var(--sample-line)] shadow-[var(--sample-shadow)]">
       <CardContent className="p-6">
         <div className="flex items-center justify-between mb-6">
-          <h3 className="text-xl font-serif font-semibold text-white">持仓详情</h3>
-          <div className="text-sm text-gray-400">{assets.length} 个资产</div>
+          <h3 className="text-xl tracking-tight font-semibold text-[var(--sample-ink)]">持仓详情</h3>
+          <div className="text-sm text-[var(--sample-muted)]">{assets.length} 个资产</div>
         </div>
 
         <div className="space-y-3">
@@ -52,71 +52,71 @@ export function HoldingsList({ assets, prices, isLoading, onDelete }: HoldingsLi
             return (
               <div
                 key={asset.id}
-                className="grid grid-cols-12 gap-4 p-4 bg-white/5 rounded-lg hover:bg-white/10 transition-all items-center backdrop-blur-sm"
+                className="grid grid-cols-2 gap-3 p-3 sm:grid-cols-12 sm:gap-4 sm:p-4 bg-[var(--sample-canvas)] rounded-lg hover:bg-[var(--sample-soft)] transition-all items-center backdrop-blur-sm"
               >
                 {/* 资产名称 */}
-                <div className="col-span-3 flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center text-xs font-mono font-bold text-amber-400">
+                <div className="col-span-2 sm:col-span-3 flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-[var(--sample-blue-tint)] flex items-center justify-center text-xs font-mono font-bold text-[var(--sample-blue-ink)]">
                     {asset.symbol}
                   </div>
                   <div>
-                    <div className="text-white font-medium">{asset.name}</div>
-                    <div className="text-xs text-gray-400 font-mono">{asset.amount} {asset.symbol}</div>
+                    <div className="text-[var(--sample-ink)] font-medium">{asset.name}</div>
+                    <div className="text-xs text-[var(--sample-muted)] font-mono">{asset.amount} {asset.symbol}</div>
                   </div>
                 </div>
 
                 {/* 实时价格 */}
-                <div className="col-span-2">
-                  <div className="text-xs text-gray-400 mb-1">实时价格</div>
-                  <div className="text-white font-mono">
+                <div className="min-w-0 sm:col-span-2">
+                  <div className="text-xs text-[var(--sample-muted)] mb-1">实时价格</div>
+                  <div className="text-[var(--sample-ink)] font-mono">
                     {isLoading ? '...' : currentPrice > 0 ? `$${currentPrice.toLocaleString(undefined, { maximumFractionDigits: 2 })}` : 'N/A'}
                   </div>
                   {change24h !== 0 && (
-                    <div className={`text-xs font-mono ${change24h >= 0 ? 'text-green-400' : 'text-red-400'}`}>
+                    <div className={`text-xs font-mono ${change24h >= 0 ? 'text-[var(--sample-green-ink)]' : 'text-[var(--sample-red-ink)]'}`}>
                       {change24h >= 0 ? '+' : ''}{change24h.toFixed(2)}%
                     </div>
                   )}
                 </div>
 
                 {/* 持仓价值 */}
-                <div className="col-span-2">
-                  <div className="text-xs text-gray-400 mb-1">持仓价值</div>
-                  <div className="text-white font-mono">${value.toLocaleString(undefined, { maximumFractionDigits: 2 })}</div>
+                <div className="min-w-0 sm:col-span-2">
+                  <div className="text-xs text-[var(--sample-muted)] mb-1">持仓价值</div>
+                  <div className="text-[var(--sample-ink)] font-mono">${value.toLocaleString(undefined, { maximumFractionDigits: 2 })}</div>
                 </div>
 
                 {/* 浮动盈亏 */}
-                <div className="col-span-2">
-                  <div className="text-xs text-gray-400 mb-1">浮动盈亏</div>
-                  <div className={`font-mono ${profit >= 0 ? 'text-green-400' : 'text-red-400'}`}>
+                <div className="min-w-0 sm:col-span-2">
+                  <div className="text-xs text-[var(--sample-muted)] mb-1">浮动盈亏</div>
+                  <div className={`font-mono ${profit >= 0 ? 'text-[var(--sample-green-ink)]' : 'text-[var(--sample-red-ink)]'}`}>
                     {profit >= 0 ? '+' : ''}${profit.toLocaleString(undefined, { maximumFractionDigits: 2 })}
                   </div>
-                  <div className={`text-xs font-mono ${profitPercent >= 0 ? 'text-green-400' : 'text-red-400'}`}>
+                  <div className={`text-xs font-mono ${profitPercent >= 0 ? 'text-[var(--sample-green-ink)]' : 'text-[var(--sample-red-ink)]'}`}>
                     {profitPercent >= 0 ? '+' : ''}{profitPercent.toFixed(2)}%
                   </div>
                 </div>
 
                 {/* 平均成本 */}
-                <div className="col-span-2">
-                  <div className="text-xs text-gray-400 mb-1">平均成本</div>
-                  <div className="text-white font-mono">${asset.avgPrice.toLocaleString(undefined, { maximumFractionDigits: 2 })}</div>
+                <div className="min-w-0 sm:col-span-2">
+                  <div className="text-xs text-[var(--sample-muted)] mb-1">平均成本</div>
+                  <div className="text-[var(--sample-ink)] font-mono">${asset.avgPrice.toLocaleString(undefined, { maximumFractionDigits: 2 })}</div>
                 </div>
 
                 {/* 操作按钮 */}
-                <div className="col-span-1 flex justify-end gap-2">
+                <div className="col-span-2 sm:col-span-1 flex justify-end gap-2">
                   {asset.practiceLink && (
                     <a
                       href={getSafeExternalUrl(asset.practiceLink)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-2 hover:bg-white/10 rounded-lg transition-colors group"
+                      className="p-2 hover:bg-[var(--sample-soft)] rounded-lg transition-colors group"
                       title="查看实践链接"
                     >
-                      <ExternalLink className="w-4 h-4 text-gray-400 group-hover:text-amber-400 transition-colors" />
+                      <ExternalLink className="w-4 h-4 text-[var(--sample-muted)] group-hover:text-[var(--sample-blue-ink)] transition-colors" />
                     </a>
                   )}
                   <button
                     onClick={() => onDelete(asset.id)}
-                    className="p-2 hover:bg-red-500/20 rounded-lg transition-colors text-gray-400 hover:text-red-400"
+                    className="p-2 hover:bg-red-500/20 rounded-lg transition-colors text-[var(--sample-muted)] hover:text-[var(--sample-red-ink)]"
                     title="删除资产"
                   >
                     <X className="w-4 h-4" />

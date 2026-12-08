@@ -1,7 +1,7 @@
 ---
 id: bit-comparison
 seoTitle: BIT 美股靠谱吗？账户风险、费用与盈透等券商对比
-slug: bit-stock-trading-review-and-comparison
+slug: bit-stock-account-review
 guideAudience: 在 BIT、传统券商与代币化美股之间犹豫的稳定币用户 | 已有证券账户，想判断小额定投或转仓是否值得更换平台的人
 guideOutcomes: 从持有权益、资金入口和碎股成本比较不同美股路径 | 拆解十一月新人礼与转仓任务，分清净入金、留存和卡券用途
 guidePrepare: 先列出自己的资金币种、常见订单金额、目标资产与现有账户条件；这是一篇选平台的比较文，无需为了阅读先开户或搬动持仓。

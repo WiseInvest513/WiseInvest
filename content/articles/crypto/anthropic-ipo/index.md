@@ -1,7 +1,7 @@
 ---
 id: anthropic-ipo
 seoTitle: Anthropic IPO 估值怎么看？ANT 发行与 Bitget 公开轮复盘
-slug: anthropic-ipo-valuation-analysis
+slug: anthropic-ipo-valuation
 guideAudience: 想复盘 Anthropic ANT 发行定价与估值逻辑的读者 | 曾参与 Bitget IPO Prime 公开轮，或想分清 rANT 与普通股的人
 guideOutcomes: 看懂发行价格、募资规模和完全摊薄估值的区别 | 用市销率框架判断 1.4 万亿美元贵不贵，并对照 SpaceX 与其他大型科技 IPO | 核对该轮认购资产、额度、费用、截止时间和未获配资金安排
 guidePrepare: 先区分路演估值、最终发行价与当前市场价格；参与过公开轮的读者准备本人配售和退款记录。认购窗口已结束，无需为阅读本文新开户或转入资金。

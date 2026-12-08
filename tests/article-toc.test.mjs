@@ -79,7 +79,12 @@ function createHarness(context, tocDepth, articleId = article.id, articleContent
     if (name === 'react') return react;
     if (name === 'sonner') return { toast: { error() {} } };
     if (name === '@/lib/article-routes') return loadTsModule('lib/article-routes.ts');
+    if (name === '@/lib/article-favorite-status') return loadTsModule('lib/article-favorite-status.ts');
+    if (name === '@/lib/article-lead') return loadTsModule('lib/article-lead.ts');
+    if (name === '@/lib/article-icons') return loadTsModule('lib/article-icons.ts');
+    if (name === '@/lib/article-taxonomy') return loadTsModule('lib/article-taxonomy.ts');
     if (name === 'react/jsx-runtime') return { jsx, jsxs: jsx, Fragment: 'fragment' };
+    if (name === 'next/image') return { __esModule: true, default: 'img' };
     if (name === 'next/link') return { __esModule: true, default: 'a' };
     if (name === 'next/navigation') return { usePathname: () => '/articles/broker/fixture', useRouter: () => ({ refresh() {} }) };
     if (name === 'lucide-react') return new Proxy({}, { get: (_, key) => `Icon.${String(key)}` });
@@ -155,6 +160,7 @@ test('frontmatter accepts only explicit depths 2, 3, 4 and preserves the default
   const { loadFsArticles } = load('lib/articles-fs.ts', name => {
     if (name === 'fs') return virtualFs;
     if (name === 'path') return path;
+    if (name === './article-taxonomy') return loadTsModule('lib/article-taxonomy.ts');
     throw new Error(`Unexpected dependency: ${name}`);
   });
   const loaded = new Map(loadFsArticles().map(item => [item.id, item]));

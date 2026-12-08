@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { loadTsModule as loadModule } from './helpers/load-ts-module.mjs';
+import { createTsLoader, loadTsModule as loadModule } from './helpers/load-ts-module.mjs';
 
 const { extractArticleBodyFaqs, getArticleFaqs, getAllArticles } = loadModule('lib/articles.ts');
 
@@ -80,4 +80,58 @@ test('prediction articles without a body FAQ still use the category Q&A', () => 
   const faqs = getArticleFaqs(article);
   assert.ok(faqs.some(item => item.question.includes('预测市场')));
   assert.ok(faqs.some(item => item.answer.includes('地区限制')));
+});
+
+function createPageRenderer({ locked = false, faqs } = {}) {
+  const ArticlesContent = () => null;
+  const jsx = (type, props) => ({ type, props });
+  const pageLoad = createTsLoader({
+    'react/jsx-runtime': { jsx, jsxs: jsx, Fragment: 'fragment' },
+    '@/app/articles/articles-content': { ArticlesContent },
+    '@/lib/article-reading-meter-server': { requiresReadingRegistration: async () => locked },
+    ...(faqs === undefined ? {} : {
+      '@/lib/articles': { ...loadModule('lib/articles.ts'), getArticleFaqs: () => faqs },
+    }),
+  });
+  return { ...pageLoad('app/articles/article-page.tsx'), ArticlesContent };
+}
+
+function readPageSchemas(tree) {
+  return tree.props.children
+    .filter(child => child?.type === 'script')
+    .map(child => JSON.parse(child.props.dangerouslySetInnerHTML.__html));
+}
+
+test('readable article renders its real questions and answers in FAQ structured data', async () => {
+  const article = getAllArticles().find(item => item.id === 'bitget-exchange');
+  const { renderArticlePage } = createPageRenderer();
+  const schemas = readPageSchemas(await renderArticlePage(article));
+  const faq = schemas.find(item => item['@type'] === 'FAQPage');
+  assert.ok(faq);
+  assert.deepEqual(faq.mainEntity.map(item => ({
+    question: item.name,
+    answer: item.acceptedAnswer.text,
+  })), extractArticleBodyFaqs(article.content));
+  assert.ok(faq.mainEntity.length > 0);
+});
+
+test('empty FAQ data omits FAQPage while retaining article and breadcrumb structured data', async () => {
+  const article = getAllArticles().find(item => item.id === 'bitget-exchange');
+  const { renderArticlePage } = createPageRenderer({ faqs: [] });
+  const schemas = readPageSchemas(await renderArticlePage(article));
+  assert.deepEqual(schemas.map(item => item['@type']), ['Article', 'BreadcrumbList']);
+});
+
+test('metered preview omits full-article FAQ structured data and keeps the reading gate', async () => {
+  const article = getAllArticles().find(item => item.id === 'bitget-exchange');
+  assert.ok(getArticleFaqs(article).length > 0);
+  const { renderArticlePage, ArticlesContent } = createPageRenderer({ locked: true });
+  const tree = await renderArticlePage(article, { series: 'crypto-basics' });
+  const schemas = readPageSchemas(tree);
+  assert.deepEqual(schemas.map(item => item['@type']), ['Article', 'BreadcrumbList']);
+  const reader = tree.props.children.find(child => child?.type === ArticlesContent);
+  assert.equal(reader.props.initialFaqs.length, 0);
+  assert.ok(reader.props.initialArticle.content.length < article.content.length);
+  assert.equal(reader.props.lockedContent.readingTrial, true);
+  assert.match(reader.props.lockedContent.loginHref, /series%3Dcrypto-basics/);
 });

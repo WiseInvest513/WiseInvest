@@ -1,4 +1,3 @@
-import { genUid } from "./article-uid";
 import { getArticleIdByPath } from "./article-routes";
 export { getArticleRoute } from "./article-routes";
 import { articles as hardcodedArticles, type Article } from "./articles-data";
@@ -28,7 +27,7 @@ export function getArticleBySlug(slug: string): AnyArticle | undefined {
 
 export function getArticleByRoute(categoryId: string, uid: string): AnyArticle | undefined {
   const id = getArticleIdByPath(`/articles/${categoryId}/${uid}`);
-  return getAllArticles().find(article => id ? article.id === id : article.categoryId === categoryId && genUid(article.id) === uid);
+  return id ? getAllArticles().find(article => article.id === id) : undefined;
 }
 
 export function toArticleListItem(article: AnyArticle): ArticleListItem {

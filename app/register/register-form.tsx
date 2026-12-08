@@ -2,10 +2,12 @@
 
 import { useMemo, useState, useTransition } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { CheckCircle2, Loader2, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import identityStyles from "@/components/wise-identity-shell.module.css";
 import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/ui/password-input";
 import { notifyNavSessionChanged } from "@/lib/auth/nav-session-client";
@@ -117,48 +119,50 @@ export function RegisterForm({ callbackUrl, databaseConfigured, googleEnabled, g
         <Button
           type="button"
           variant="outline"
-          className="h-12 rounded-xl border-slate-200 bg-white text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+          className={identityStyles.provider}
           disabled={!databaseConfigured || !googleEnabled || isPending}
           onClick={() => handleOAuth("google")}
         >
-          {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <img src="/images/auth/google.jpg" alt="" className="mr-2 h-5 w-5 rounded-md object-cover" />}
+          {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Image src="/images/auth/google.jpg" alt="" width={20} height={20} className="mr-2 h-5 w-5 rounded-md object-cover" />}
           使用 Google 注册
         </Button>
         <Button
           type="button"
           variant="outline"
-          className="h-12 rounded-xl border-slate-200 bg-white text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+          className={identityStyles.provider}
           disabled={!databaseConfigured || !githubEnabled || isPending}
           onClick={() => handleOAuth("github")}
         >
-          {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <img src="/images/auth/github.jpg" alt="" className="mr-2 h-5 w-5 rounded-md object-cover" />}
+          {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Image src="/images/auth/github.jpg" alt="" width={20} height={20} className="mr-2 h-5 w-5 rounded-md object-cover" />}
           使用 GitHub 注册
         </Button>
       </div>
 
       <div className="relative">
         <div className="absolute inset-0 flex items-center">
-          <span className="w-full border-t border-slate-200 dark:border-slate-800" />
+          <span className="w-full border-t border-[var(--sample-line)]" />
         </div>
         <div className="relative flex justify-center text-xs uppercase">
-          <span className="bg-white px-3 text-slate-400 dark:bg-slate-950">邮箱注册</span>
+          <span className="bg-[var(--sample-paper)] px-3 text-[var(--sample-muted)]">邮箱注册</span>
         </div>
       </div>
 
-      <div className="space-y-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900/70">
+      <div className={identityStyles.formBlock + " space-y-3"}>
         <Input
           type="email"
+          autoComplete="email"
           value={email}
           disabled={!databaseConfigured || step === "register" || isPending}
           onChange={(event) => setEmail(event.target.value)}
           placeholder="输入邮箱"
-          className="h-12 rounded-xl border-slate-200 bg-white text-base dark:border-slate-700 dark:bg-slate-950"
+          aria-label="输入邮箱"
+          className={identityStyles.control}
         />
 
         {step === "email" ? (
           <Button
             type="button"
-            className="h-12 w-full rounded-xl bg-slate-950 text-amber-300 hover:bg-slate-900 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100"
+            className={identityStyles.action}
             disabled={!emailReady || !databaseConfigured || isPending}
             onClick={requestOtp}
           >
@@ -173,14 +177,18 @@ export function RegisterForm({ callbackUrl, databaseConfigured, googleEnabled, g
               disabled={isPending}
               onChange={(event) => setCode(event.target.value)}
               placeholder="输入 6 位验证码"
-              className="h-12 rounded-xl border-slate-200 bg-white text-base tracking-[0.3em] dark:border-slate-700 dark:bg-slate-950"
+              aria-label="输入 6 位验证码"
+              autoComplete="one-time-code"
+              className={identityStyles.control + " tracking-[0.3em]"}
             />
             <PasswordInput
+              autoComplete="new-password"
               value={password}
               disabled={isPending}
               onChange={(event) => setPassword(event.target.value)}
               placeholder="设置密码"
-              className="h-12 rounded-xl border-slate-200 bg-white text-base dark:border-slate-700 dark:bg-slate-950"
+              aria-label="设置密码"
+              className={identityStyles.control}
             />
             <div className="grid gap-2 text-xs text-slate-500 dark:text-slate-400 sm:grid-cols-2">
               {passwordRules.map((rule) => (
@@ -191,7 +199,7 @@ export function RegisterForm({ callbackUrl, databaseConfigured, googleEnabled, g
             </div>
             <Button
               type="button"
-              className="h-12 w-full rounded-xl bg-slate-950 text-amber-300 hover:bg-slate-900 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100"
+              className={identityStyles.action}
               disabled={!codeReady || !passwordReady || isPending}
               onClick={registerWithEmail}
             >
@@ -203,20 +211,20 @@ export function RegisterForm({ callbackUrl, databaseConfigured, googleEnabled, g
       </div>
 
       {!databaseConfigured && (
-        <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-900/40 dark:bg-amber-950/30 dark:text-amber-200">
+        <p className={identityStyles.note}>
           当前环境还没有配置数据库，注册和登录需要 `DATABASE_URL` 后才能创建真实 Wise ID。
         </p>
       )}
-      {message && <p className="text-sm text-slate-600 dark:text-slate-300">{message}</p>}
+      {message && <p className="text-sm text-[var(--sample-ink)]" role="status">{message}</p>}
       {devCode && (
         <p className="rounded-xl bg-slate-100 px-4 py-3 font-mono text-sm text-slate-700 dark:bg-slate-900 dark:text-slate-200">
           本地开发验证码：{devCode}
         </p>
       )}
 
-      <div className="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-center text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
+      <div className="border-t border-[var(--sample-line)] pt-4 text-center text-sm text-[var(--sample-muted)]">
         已经有 Wise 账户？
-        <Link href={`/login?callbackUrl=${encodeURIComponent(callbackUrl)}`} className="ml-1 font-black text-amber-700 hover:text-amber-600 dark:text-amber-300">
+        <Link href={`/login?callbackUrl=${encodeURIComponent(callbackUrl)}`} className="ml-1 font-black text-[var(--sample-link)] hover:underline">
           去登录
         </Link>
       </div>

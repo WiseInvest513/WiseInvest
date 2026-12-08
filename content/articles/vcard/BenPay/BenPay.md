@@ -1,7 +1,7 @@
 ---
 id: Benpay-vcard
 seoTitle: BenPay Delta Card 怎么开？地区资格、费用与旧申请流程
-slug: benpay-delta-card-guide
+slug: benpay-delta-card
 guideAudience: 想确认 BenPay Delta Card 申请资格与成本的读者 | 已持卡或符合支持地区条件，希望对照旧版充值、开卡与付款记录的用户
 guideOutcomes: 梳理登录、支付密码、链上充值和 Delta Card 申请流程 | 分清开卡费、月费、保证金与可消费余额，核对订阅及自动续费条件
 guidePrepare: 确认本人可用的联系方式、账户恢复方式与独立支付密码；充值时核对双方币种和网络，并先查看目标订阅的卡片与地区要求。

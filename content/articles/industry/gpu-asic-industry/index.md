@@ -1,6 +1,6 @@
 ---
 id: gpu-asic-industry
-slug: gpu-vs-asic-cost-comparison
+slug: gpu-vs-asic-cost
 seoTitle: GPU 与 ASIC 有什么区别？定制芯片成本与回本规模
 title: 云厂商自研芯片，要跑多少请求才比买 GPU 划算？
 categoryId: industry

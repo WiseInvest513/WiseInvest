@@ -1,7 +1,7 @@
 ---
 id: index-practice
 seoTitle: 支付宝怎么买纳指和标普基金？买入、定投与赎回教程
-slug: how-to-buy-index-funds-on-alipay
+slug: alipay-index-funds
 guideAudience: 准备在支付宝第一次购买纳指或标普基金的人 | 想检查定投是否执行，或准备赎回已有基金份额的人
 guideOutcomes: 核对基金全称、代码、跟踪指数与 A/C 费用 | 走清买入确认、定投维护和赎回到账的检查顺序
 guidePrepare: 先确定研究的基金代码与份额类别；核对风险测评、付款账户和资金安排，已有持仓另查各笔确认日期与可赎回份额。

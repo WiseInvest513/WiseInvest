@@ -26,3 +26,34 @@
 :global(.dark) .benefits { border-color:#414047; }
 :global(.dark) .primary { background:#eac77f; color:#172033; }
 @media(max-width:480px) { .card{padding:24px}.title{font-size:23px}.icon{margin-bottom:16px}.description{margin-bottom:16px}.benefits{padding:16px 0;gap:13px;margin-bottom:20px} }
+
+:global(body:has([data-article-appearance="silver"])) .card {
+  border-color: var(--sample-line);
+  border-radius: 14px;
+  background: var(--sample-paper);
+  color: var(--sample-ink);
+}
+
+:global(body:has([data-article-appearance="silver"])) :is(.description, .benefits small, .note, .actions button) {
+  color: var(--sample-muted);
+}
+
+:global(body:has([data-article-appearance="silver"])) :is(.icon, .eyebrow, .title span, .actions a, .benefits svg) {
+  color: var(--sample-link);
+}
+
+:global(body:has([data-article-appearance="silver"])) :is(.icon, .close) {
+  border-color: var(--sample-line);
+  background: var(--sample-canvas);
+}
+
+:global(body:has([data-article-appearance="silver"])) .benefits { border-color: var(--sample-line); }
+
+:global(body:has([data-article-appearance="silver"])) .primary {
+  background: var(--sample-ink);
+  color: var(--sample-paper);
+}
+
+:global(body:has([data-article-appearance="silver"])) .card :is(a, button):focus-visible {
+  outline-color: var(--sample-link);
+}

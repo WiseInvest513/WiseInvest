@@ -96,7 +96,7 @@ export function ApyCalculator() {
                     onClick={() => setSelectedFrequency(freq.value)}
                     className={`p-4 rounded-lg border-2 transition-all text-left ${
                       isSelected
-                        ? "border-yellow-400 bg-yellow-50 shadow-md"
+                        ? "border-blue-400 bg-blue-50 shadow-md"
                         : "border-slate-200 bg-white hover:border-slate-300 hover:shadow-sm"
                     }`}
                   >
@@ -107,7 +107,7 @@ export function ApyCalculator() {
                       {freq.description}
                     </div>
                     {isSelected && (
-                      <div className="mt-2 text-xs font-medium text-yellow-700">
+                      <div className="mt-2 text-xs font-medium text-blue-700">
                         ✓ 已选择
                       </div>
                     )}
@@ -120,10 +120,10 @@ export function ApyCalculator() {
       </Card>
 
       {/* Result Display */}
-      <Card className="bg-gradient-to-br from-yellow-50 to-white border-yellow-200">
+      <Card className="bg-gradient-to-br from-blue-50 to-white border-blue-200">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <TrendingUp className="h-5 w-5 text-yellow-600" />
+            <TrendingUp className="h-5 w-5 text-blue-600" />
             计算结果
           </CardTitle>
         </CardHeader>
@@ -134,7 +134,7 @@ export function ApyCalculator() {
               实际年化收益率 (APY)
             </p>
             <div className="flex items-baseline justify-center gap-2">
-              <span className="text-7xl font-black text-yellow-500">
+              <span className="text-7xl font-black text-blue-500">
                 {apy.toFixed(2)}
               </span>
               <span className="text-3xl font-bold text-slate-700">%</span>
@@ -172,14 +172,14 @@ export function ApyCalculator() {
 
           {/* Explanation */}
           {hiddenProfit > 0 && (
-            <div className="p-4 bg-yellow-100 rounded-lg border border-yellow-300">
-              <p className="text-sm text-yellow-900 leading-relaxed">
+            <div className="p-4 bg-blue-100 rounded-lg border border-blue-300">
+              <p className="text-sm text-blue-900 leading-relaxed">
                 <strong>💡 复利的力量：</strong>
                 由于复利效应，您实际获得的年化收益率（APY）为{" "}
-                <strong className="text-yellow-700">{apy.toFixed(2)}%</strong>，
+                <strong className="text-blue-700">{apy.toFixed(2)}%</strong>，
                 比标称利率（APR）{" "}
-                <strong className="text-yellow-700">{apr.toFixed(2)}%</strong> 高出{" "}
-                <strong className="text-yellow-700">{hiddenProfit.toFixed(2)}%</strong>！
+                <strong className="text-blue-700">{apr.toFixed(2)}%</strong> 高出{" "}
+                <strong className="text-blue-700">{hiddenProfit.toFixed(2)}%</strong>！
                 复利频率越高，实际收益越大。
               </p>
             </div>

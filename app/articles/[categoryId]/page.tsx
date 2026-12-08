@@ -1,16 +1,16 @@
 import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
-import { categories, subcategories } from "@/lib/articles-data";
-import { getAllArticles, getArticleBySlug, getArticleRoute, toArticleListItem } from "@/lib/articles";
+import Link from "next/link";
+import { categories } from "@/lib/articles-data";
+import { getCategoryArticles, getLegacyCategoryEntry, getTaxonomyNode } from "@/lib/article-taxonomy";
+import { getAllArticles, getArticleRoute, toArticleListItem } from "@/lib/articles";
 import { siteConfig } from "@/lib/config";
 import { ArticlesContent } from "../articles-content";
 
-import { buildArticleMetadata, renderArticlePage } from "../article-page";
 import { canonicalArticleHref, withArticleQuery } from "@/lib/article-routes";
 
-// This segment hosts both reserved category names and stable article slugs.
+// Flat article URLs and retired directory entrances only redirect; offers and the VIP bridge render here.
 export const dynamic = "force-dynamic";
-export const dynamicParams = false;
 
 const categorySeo: Record<string, { title: string; description: string; keywords: string[] }> = {
   earnings: {
@@ -44,8 +44,8 @@ const categorySeo: Record<string, { title: string; description: string; keywords
     keywords: ["虚拟 U 卡", "U卡", "U 卡教程", "大陆用户虚拟卡", "AI 订阅卡", "Apple Pay", "支付宝", "微信支付"],
   },
   crypto: {
-    title: "加密交易所注册入金教程：Binance、OKX、Bybit、Bitget 大陆用户指南",
-    description: "Wise Invest 加密交易所教程合集，覆盖 Binance 币安、OKX 欧易、Bybit、Bitget 的注册、KYC、C2C 入金、买币和理财使用。",
+    title: "加密货币入门教程：交易所注册、买币、转账与钱包",
+    description: "按你手里的是法币、USDT 还是 BTC 找教程。先核对所在地和账户资格，再查交易所注册、现货买入、手续费或转账到账的分步图解。",
     keywords: ["币安注册", "OKX 注册", "Bybit 注册", "Bitget 注册", "C2C 入金", "USDT", "KYC"],
   },
   predict: {
@@ -70,18 +70,23 @@ const categorySeo: Record<string, { title: string; description: string; keywords
   },
 };
 
-export function generateStaticParams() {
-  return [...categories.map((category) => ({ categoryId: category.id })), ...getAllArticles().map(article => ({ categoryId: article.slug! }))];
-}
+type Props = {
+  params: Promise<{ categoryId: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
 
-export async function generateMetadata(
-  { params }: { params: Promise<{ categoryId: string }> }
-): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { categoryId } = await params;
-  const category = categories.find((item) => item.id === categoryId);
-  if (!category) {
-    const article = getArticleBySlug(categoryId);
-    return article ? buildArticleMetadata(article) : {};
+  const entry = getLegacyCategoryEntry(categoryId);
+  const category = categories.find(item => item.id === categoryId);
+  if (!category || !entry) return {};
+  if (entry.behavior === "compatibility-bridge") {
+    return {
+      title: "会员说明与市场手记 - Wise Invest",
+      description: "查阅会员说明，并继续阅读往期市场手记。",
+      robots: { index: false, follow: true },
+      alternates: { canonical: siteConfig.url(entry.legacyPath) },
+    };
   }
 
   const seo = categorySeo[category.id] ?? {
@@ -89,7 +94,7 @@ export async function generateMetadata(
     description: `Wise Invest ${category.name}文章合集，整理相关投资、出海、Web3 和工具教程。`,
     keywords: [category.name, "Wise Invest", "投资教程"],
   };
-  const url = siteConfig.url(`/articles/${category.id}`);
+  const url = siteConfig.url(entry.destinationPath ?? entry.legacyPath);
 
   return {
     title: `${seo.title} - ${siteConfig.name}`,
@@ -113,29 +118,36 @@ export async function generateMetadata(
   };
 }
 
-export default async function CategoryPage(
-  { params, searchParams }: {
-    params: Promise<{ categoryId: string }>;
-    searchParams: Promise<Record<string, string | string[] | undefined>>;
-  }
-) {
-  const { categoryId } = await params;
-  const category = categories.find((item) => item.id === categoryId);
-  if (!category) {
-    const article = getArticleBySlug(categoryId);
-    const query = await searchParams;
-    if (article) return renderArticlePage(article, query);
-    const path = `/articles/${categoryId}`;
-    const canonical = canonicalArticleHref(path);
-    if (canonical !== path) permanentRedirect(withArticleQuery(canonical, query));
-    notFound();
-  }
+export default async function CategoryPage({ params, searchParams }: Props) {
+  const [{ categoryId }, query] = await Promise.all([params, searchParams]);
+  const path = `/articles/${categoryId}`;
+  const entry = getLegacyCategoryEntry(categoryId);
+  const destination = entry?.destinationPath ?? canonicalArticleHref(path);
+  if (destination !== path) permanentRedirect(withArticleQuery(destination, query));
 
-  const { subcategory: subcategoryId } = await searchParams;
-  const subcategory = subcategories.find((item) => item.id === subcategoryId && item.categoryId === category.id);
+  const category = categories.find(item => item.id === categoryId);
+  if (!entry || !category) notFound();
   const allArticles = getAllArticles();
-  const articles = allArticles.filter((article) => article.categoryId === category.id);
-  if (category.id === "offers") articles.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+  if (entry.behavior === "compatibility-bridge") {
+    const topics = (entry.destinationNodeIds ?? []).flatMap(id => getTaxonomyNode(id) ?? []);
+    const archived = allArticles.filter(article => entry.articleIds?.includes(article.id));
+    return (
+      <main className="mx-auto max-w-5xl px-6 py-10">
+        <h1 className="text-2xl font-bold">会员说明与市场手记</h1>
+        <p className="my-5 rounded-xl border border-amber-200/60 bg-amber-50/50 p-4 dark:bg-amber-950/20">
+          📚 会员说明和往期市场手记已分别归入以下栏目。
+        </p>
+        <nav aria-label="新的分类入口" className="mb-8 flex flex-wrap gap-5">
+          {topics.map(node => <Link key={node.id} href={node.entryPath} className="font-semibold underline">{node.title}</Link>)}
+        </nav>
+        <h2 className="text-lg font-semibold">原栏目文章</h2>
+        <ul className="mt-3 space-y-3">
+          {archived.map(article => <li key={article.id}><Link href={getArticleRoute(article)} className="underline">{article.title}</Link></li>)}
+        </ul>
+      </main>
+    );
+  }
+  const articles = getCategoryArticles(allArticles, category.id).sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 
   const seo = categorySeo[category.id] ?? {
     title: `${category.name}文章教程合集`,
@@ -177,10 +189,10 @@ export default async function CategoryPage(
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
       />
       <ArticlesContent
-        key={`${category.id}:${subcategory?.id ?? "all"}`}
+        key={category.id}
         initialArticles={allArticles.map(toArticleListItem)}
         initialCategoryId={category.id}
-        initialSubcategoryId={subcategory?.id}
+        initialTaxonomyId={category.id}
       />
     </>
   );

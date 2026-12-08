@@ -10,7 +10,7 @@ const moduleCache = new Map();
 const allowedModules = new Set([
   'app/perk/overview-content.ts', 'app/perk/data.ts', 'app/card/data.ts',
   'app/perk/overview-guides.ts', 'lib/article-vip-invitation.ts', 'lib/channel-products.ts', 'lib/registration-channels.ts', 'lib/registration-benefits.ts',
-  'lib/article-routes.ts', 'lib/articles-fs.ts', 'lib/article-uid.ts', 'app/vip/landing-content.ts',
+  'lib/article-taxonomy.ts', 'lib/article-routes.ts', 'lib/articles-fs.ts', 'lib/article-uid.ts', 'app/vip/landing-content.ts',
 ]);
 
 // Execute the actual catalogue with filesystem-only dependencies. No server,
@@ -28,6 +28,7 @@ function loadLocalModule(relativePath) {
   const module = { exports: {} };
   const localRequire = (name) => {
     if (name.endsWith('article-url-registry.json')) return JSON.parse(fs.readFileSync(path.join(root, 'lib/article-url-registry.json'), 'utf8'));
+    if (name.endsWith('article-taxonomy-data.json')) return JSON.parse(fs.readFileSync(path.join(root, 'lib/article-taxonomy-data.json'), 'utf8'));
     if (name === 'fs') return fs;
     if (name === 'path') return path;
     if (name === '@/lib/article-uid') return loadLocalModule('lib/article-uid.ts');
@@ -66,12 +67,12 @@ test('featured order is Binance, BBAE, Gate Card, with the real configured desti
   assert.equal(featuredPerks[0].action, '查看注册福利');
   const bbae = productsFor('broker').find(product => product.id === 'bbae');
   assert.equal(featuredPerks[1].href, bbae.tutorialLink);
-  assert.equal(featuredPerks[1].href, '/articles/bbae-account-opening-and-funding');
+  assert.equal(featuredPerks[1].href, '/articles/cross-border/bbae-account');
   assert.equal(featuredPerks[1].action, '开户教程');
   const gate = virtualCardProducts.find(card => card.id === 'gate-card');
   assert.equal(featuredPerks[2].title, 'Gate Card');
   assert.equal(featuredPerks[2].href, internalHref(gate.tutorialLink));
-  assert.equal(featuredPerks[2].href, '/articles/gate-card-application-and-payments');
+  assert.equal(featuredPerks[2].href, '/articles/crypto/gate-card');
 });
 
 test('six full-size topics retain both international-access and other-resource destinations', () => {
@@ -259,21 +260,21 @@ test('BIT leads the broker overview while the existing BBAE article and status a
   assert.deepEqual(usBrokers.products.map(product => product.id), ['bit-account-guide', 'bbae', 'charles-schwab', 'diyi-securities', 'interactive-brokers']);
   assert.equal(usBrokers.slots, 5);
   const bit = usBrokers.products[0];
-  assert.equal(bit.tutorialLink, '/articles/bit-stock-account-opening-and-funding');
+  assert.equal(bit.tutorialLink, '/articles/cross-border/bit-stock-account');
   assert.equal(bit.code, 'WISE666');
   assert.equal(bit.benefit, loadLocalModule('lib/registration-benefits.ts').getChannelBenefits('BIT').summaryText ?? bit.benefit);
   assert.deepEqual(bit.benefitPolicy, loadLocalModule('lib/registration-benefits.ts').getChannelBenefits('BIT'));
   assert.ok(bit.benefitPolicy.items.every(item => item.condition), 'all reward tasks retain their conditions');
   const bbae = usBrokers.products[1];
-  assert.equal(bbae.registerLink, '/articles/bbae-account-opening-and-funding');
-  assert.equal(bbae.tutorialLink, '/articles/bbae-account-opening-and-funding');
+  assert.equal(bbae.registerLink, '/articles/cross-border/bbae-account');
+  assert.equal(bbae.tutorialLink, '/articles/cross-border/bbae-account');
   assert.equal(bbae.registerLabel, '开户教程');
   assert.equal(bbae.code, 'stiibsmu3');
   assert.equal(bbae.lastVerified, loadLocalModule('lib/registration-benefits.ts').getChannelBenefits('BBAE').updatedAt);
   assert.equal(bbae.claimedCount, undefined);
   assert.equal(bbae.recommendation, undefined);
   assert.deepEqual(brokerageChannels.find(channel => channel.name === 'BBAE 证券'), {
-    name: 'BBAE 证券', href: '/articles/bbae-account-opening-and-funding', cta: '查看教程',
+    name: 'BBAE 证券', href: '/articles/cross-border/bbae-account', cta: '查看教程',
   });
   const defaults = detailSource.match(/\bbroker: \{[\s\S]*?\n  \}/)?.[0];
   assert.match(defaults, /availability: "已确认"/);

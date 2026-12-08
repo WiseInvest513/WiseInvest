@@ -66,29 +66,40 @@ export function validateGuide(meta, { peers = [] } = {}) {
   return issues;
 }
 
-/** Reuse current application mappings/parsers. This loader runs in Node tooling only. */
-export function loadValidationConfig(root) {
+/** Load trusted project modules for the Node editorial checks, including their real JSON imports. */
+export function createArticleModuleLoader(root) {
+  const projectRoot = fs.realpathSync(root);
   const cache = new Map();
   function load(relative) {
-    const filename = path.resolve(root, relative);
+    const filename = fs.realpathSync(path.resolve(projectRoot, relative));
+    const local = path.relative(projectRoot, filename);
+    if (local === '..' || local.startsWith('..' + path.sep) || path.isAbsolute(local)) throw new Error(`配置依赖不在项目内：${relative}`);
     if (cache.has(filename)) return cache.get(filename).exports;
     const module = { exports: {} };
     cache.set(filename, module);
+    if (filename.endsWith('.json')) {
+      module.exports = JSON.parse(fs.readFileSync(filename, 'utf8'));
+      return module.exports;
+    }
     const code = ts.transpileModule(fs.readFileSync(filename, 'utf8'), {
       compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, esModuleInterop: true },
     }).outputText;
     new Function('require', 'module', 'exports', code)(name => {
       if (name.startsWith('@/') || name.startsWith('.')) {
-        const base = name.startsWith('@/') ? path.resolve(root, name.slice(2)) : path.resolve(path.dirname(filename), name);
-        const resolved = ['.ts', '.js', '.json'].map(ext => base + ext).find(candidate => fs.existsSync(candidate));
+        const base = name.startsWith('@/') ? path.resolve(projectRoot, name.slice(2)) : path.resolve(path.dirname(filename), name);
+        const resolved = ['', '.ts', '.js', '.json'].map(ext => base + ext).find(candidate => fs.statSync(candidate, { throwIfNoEntry: false })?.isFile());
         if (!resolved) throw new Error(`无法读取 ${name}（${relative}）`);
-        if (resolved.endsWith('.json')) return JSON.parse(fs.readFileSync(resolved, 'utf8'));
-        return load(path.relative(root, resolved));
+        return load(path.relative(projectRoot, resolved));
       }
       return require(name);
     }, module, module.exports);
     return module.exports;
   }
+  return load;
+}
+
+export function loadValidationConfig(root) {
+  const load = createArticleModuleLoader(root);
   return {
     covers: load('lib/article-covers.ts').articleCovers,
     coverOmissions: load('lib/article-covers.ts').articleCoverOmissions ?? {},
@@ -141,7 +152,13 @@ export function validateArticle({ raw, file, root, peers = [], strict = false, c
     if (!meta[field]?.trim()) issues.push(issue('metadata.required', `缺少文章字段 ${field}。`, field));
   }
   if (meta.id && !/^[A-Za-z0-9_-]+$/.test(meta.id)) issues.push(issue('metadata.id', '文章 ID 只能使用英文字母、数字、下划线及短横线。', 'id'));
-  if (meta.date && (!/^\d{4}-\d{2}-\d{2}$/.test(meta.date) || Number.isNaN(Date.parse(meta.date)) || new Date(meta.date).toISOString().slice(0, 10) !== meta.date)) issues.push(issue('metadata.date', '文章日期必须是有效的 YYYY-MM-DD，不代表规则核验日期。', 'date'));
+  for (const field of ['date', 'updated']) {
+    const value = meta[field];
+    if (value && (!/^\d{4}-\d{2}-\d{2}$/.test(value) || Number.isNaN(Date.parse(value)) || new Date(value).toISOString().slice(0, 10) !== value)) {
+      issues.push(issue(`metadata.${field}`, '文章日期必须是有效的 YYYY-MM-DD。', field));
+    }
+  }
+  if (meta.updated && meta.date && meta.updated < meta.date) issues.push(issue('metadata.updated', '修订日期不能早于发布日期。', 'updated'));
   if (meta.readTime && !/^[1-9]\d*$/.test(meta.readTime)) issues.push(issue('metadata.readTime', 'readTime 必须为正整数分钟。', 'readTime'));
   if (meta.title && normalize(meta.summary) === normalize(meta.title)) issues.push(issue('metadata.summaryDuplicate', '摘要不能重复标题，应概括具体内容。', 'summary'));
   if (meta.summary && PLACEHOLDER.test(meta.summary)) issues.push(issue('metadata.placeholder', '摘要仍为占位内容。', 'summary'));

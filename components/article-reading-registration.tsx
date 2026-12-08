@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import * as Dialog from "@radix-ui/react-dialog";
 import { BookOpen, Bookmark, Gift, ArrowRight, X } from "lucide-react";
 import { readNavSession, subscribeNavSession } from "@/lib/auth/nav-session-client";
@@ -18,7 +17,6 @@ function hasOtherDialog() {
 }
 
 export function ArticleReadingRegistration({ articleId, onLockChange }: { articleId: string; onLockChange: (locked: boolean) => void }) {
-  const router = useRouter();
   const [prompt, setPrompt] = useState<{ count: number; locked: boolean; callback: string } | null>(null);
   const promptRef = useRef(false);
   useEffect(() => {
@@ -49,8 +47,18 @@ export function ArticleReadingRegistration({ articleId, onLockChange }: { articl
       } finally { window.clearTimeout(timeout); controllers.delete(controller); }
     };
     const refresh = () => { if (!document.hidden && !busy) void request().catch(() => {}); };
+    let sessionInitialized = false, signedIn = false;
     const unsubscribe = subscribeNavSession(session => {
-      if (session?.user && !disposed) { setPrompt(null); promptRef.current = false; refresh(); router.refresh(); }
+      if (disposed) return;
+      const nextSignedIn = Boolean(session?.user);
+      const changed = sessionInitialized && nextSignedIn !== signedIn;
+      sessionInitialized = true;
+      signedIn = nextSignedIn;
+      if (signedIn) { setPrompt(null); promptRef.current = false; }
+      // The subscription immediately emits its cached value; the initial request
+      // below already handles it. Recheck only actual sign-in/out transitions.
+      // onLockChange refreshes the server article when its reading lock changes.
+      if (changed) refresh();
     });
     const sync = (event: StorageEvent) => { if (event.key === SYNC_KEY) refresh(); };
     const hide = () => { setPrompt(null); promptRef.current = false; };
@@ -97,7 +105,7 @@ export function ArticleReadingRegistration({ articleId, onLockChange }: { articl
       window.removeEventListener("focus", refresh); document.removeEventListener("visibilitychange", refresh);
       window.removeEventListener("storage", sync); window.removeEventListener("wise-community:opening", hide); window.removeEventListener("wise-campaign:opening", hide);
     };
-  }, [articleId, onLockChange, router]);
+  }, [articleId, onLockChange]);
 
   const close = () => { promptRef.current = false; setPrompt(null); };
   return <Dialog.Root open={Boolean(prompt)} onOpenChange={open => { if (!open) close(); }}>

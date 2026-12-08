@@ -1,4 +1,3 @@
-import articleUrlRegistry from "./lib/article-url-registry.json";
 import type { NextConfig } from "next";
 import { buildContentSecurityPolicy } from "./lib/security/content-security-policy";
 
@@ -31,6 +30,17 @@ const cspHeader = [
 ];
 
 const nextConfig: NextConfig = {
+  distDir: process.env.NEXT_BUILD_DIR || ".next",
+  // Keep the main sections warm while switching between local previews.
+  // This affects only the development server, never published-page caching.
+  onDemandEntries: {
+    maxInactiveAge: 5 * 60 * 1000,
+    pagesBufferLength: 10,
+  },
+  // Article middleware combines slash, host and historical-path redirects in one hop.
+  skipTrailingSlashRedirect: true,
+  // Keep our validated Location intact: Next's adapter otherwise rewrites 127.0.0.1 to localhost.
+  skipMiddlewareUrlNormalize: true,
   // 告诉 Next.js 不要将这些重型 Node.js 库打包进 Serverless Function
   // 改为运行时 require，避免 Vercel 250MB 限制
   serverExternalPackages: [
@@ -117,23 +127,16 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      ...Object.values(articleUrlRegistry).flatMap(entry => entry.legacyPaths.map(source => ({
-        source,
-        destination: `/articles/${entry.slug}`,
-        permanent: true,
-      }))),
       {
-        // Prefer permanent apex→www when the request reaches the app.
-        // If Vercel Domains already redirects apex with 307, change apex from
-        // "Redirect" to an attached alias so this 308/301 can take effect.
-        source: "/:path*",
+        source: "/:path((?!articles(?:/|$)|s(?:/|$)).*)",
         has: [{ type: "host", value: "wise-invest.org" }],
-        destination: "https://www.wise-invest.org/:path*",
+        destination: "https://www.wise-invest.org/:path",
         permanent: true,
       },
       {
-        source: "/vip",
-        destination: "https://vip.wise-invest.org/join",
+        // Retain the framework's usual no-trailing-slash policy for the rest of the site.
+        source: "/:path((?!articles(?:/|$)|s(?:/|$)).+)/",
+        destination: "/:path",
         permanent: true,
       },
       {

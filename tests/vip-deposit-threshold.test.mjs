@@ -71,7 +71,11 @@ test('inline VIP conditions and shared tutorial invitations lead to the same rev
 
 test('recorded promotions, card fees, transfer examples and regular investments stay separate from Wise VIP eligibility', () => {
   assert.doesNotMatch(read('app/card/data.ts'), /教程里提到 100U 入金后解锁高比例优惠/);
-  assert.match(read('content/articles/vcard/Gate/Gate.md'), /首笔充值大于 100U 之后，也可以领取到额外的 50U 奖励/);
+  const gateCard = read('content/articles/vcard/Gate/Gate.md');
+  assert.match(gateCard, /首充那 10 USDT 是手续费吗？.*将它列为免充值费的首充：申请成功后作为卡余额/);
+  assert.match(gateCard, /交易所交易返佣、卡片积分抵扣与消费返现（若有）口径不同/);
+  assert.doesNotMatch(gateCard, /首笔充值大于 100U 之后，也可以领取到额外的 50U 奖励/);
+  assert.match(read('lib/registration-benefits.ts'), /"Gate Card": \{\s*title: "卡片消费权益",\s*items: \[\{ value: "积分返还"/);
   assert.match(read('content/articles/vcard/MP/MP.md'), /开卡及制卡费用是 \*\*100 USDT\*\*/);
   assert.match(read('content/articles/vcard/Bybit/bybit.md'), /原稿记录过充值约 \*\*100U\*\*.*历史活动样本/);
   assert.match(read('content/articles/crypto/Bitget/bitget.md'), /!\[Bitget 首页显示约 100 USDT 的总资产估值，单笔到账请查充值记录\]\(\.\/22.png\)/);
@@ -89,8 +93,13 @@ test('recorded promotions, card fees, transfer examples and regular investments 
   const okx = read('content/articles/crypto/okx/okx.md');
   assert.match(okx, /福利：同步最新政策/);
   assert.doesNotMatch(okx, /价值 100U (?:的)?新手奖励/);
-  assert.match(read('content/articles/crypto/biance/biance.md'), /连续 23 周记录自己的 BTC 和 ETH 定投/);
-  assert.match(read('app/practice/dca-investment/page.tsx'), /每周末定投 BTC \/ ETH 各 100U/);
+  const binance = read('content/articles/crypto/biance/biance.md');
+  assert.match(binance, /符合规则的交易手续费享永久 20% 返佣.*无需先成为 Wise VIP/);
+  const dcaPage = read('app/practice/dca-investment/page.tsx');
+  assert.match(dcaPage, /<h1>BTC \/ ETH 定投实盘<\/h1>/);
+  const dcaPlan = dcaPage.split('\n').find(line => /每周末定投 BTC \/ ETH 各 100U/.test(line));
+  assert.ok(dcaPlan, 'The live DCA page owns the regular contribution example');
+  assert.doesNotMatch(dcaPlan, /VIP|申请资格|领取/, 'Recurring contributions are presented as an investment plan');
 });
 
 test('broker requirements, USD300 SVIP payment, UID validation and pending manual review remain unchanged', () => {

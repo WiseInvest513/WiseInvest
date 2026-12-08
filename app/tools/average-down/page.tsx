@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ToolFrame } from "../tool-frame";
 import { AverageDownCalc } from "@/components/tools/AverageDownCalc";
 import { Metadata } from "next";
 
@@ -20,8 +19,8 @@ export const metadata: Metadata = {
 
 export default function AverageDownPage() {
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-900">
+    <ToolFrame>
       <AverageDownCalc />
-    </div>
+    </ToolFrame>
   );
 }

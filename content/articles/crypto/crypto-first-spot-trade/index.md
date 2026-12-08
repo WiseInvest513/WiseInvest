@@ -1,7 +1,7 @@
 ---
 id: crypto-first-spot-trade
 seoTitle: BTC/USDT 现货怎么买卖？限价、市价、撤单与成交核对
-slug: bitcoin-spot-limit-and-market-orders
+slug: bitcoin-spot-orders
 title: 第一笔现货买卖：从 100 USDT 到买入、撤单与卖出
 categoryId: crypto
 articleType: tutorial

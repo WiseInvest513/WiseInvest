@@ -238,9 +238,11 @@ function EventInsightCard({
 interface EventCalendarProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  showTodayReminder?: boolean;
+  onCloseAutoFocus?: (event: Event) => void;
 }
 
-export function EventCalendar({ open, onOpenChange }: EventCalendarProps) {
+export function EventCalendar({ open, onOpenChange, showTodayReminder = true, onCloseAutoFocus }: EventCalendarProps) {
   const [todayKey, setTodayKey] = useState(() => getBeijingTodayKey());
   const todayMonthKey = todayKey.slice(0, 7);
   const focusWeekRange = useMemo(() => getFocusWeekRange(todayKey), [todayKey]);
@@ -290,13 +292,13 @@ export function EventCalendar({ open, onOpenChange }: EventCalendarProps) {
   }, [open]);
 
   useEffect(() => {
-    if (!open || todayEvents.length === 0) return;
+    if (!open || !showTodayReminder || todayEvents.length === 0) return;
 
     const dismissedKey = window.sessionStorage.getItem(
       "wise-invest-calendar-reminder-dismissed"
     );
     setTodayReminderOpen(dismissedKey !== todayKey);
-  }, [open, todayEvents.length, todayKey]);
+  }, [open, showTodayReminder, todayEvents.length, todayKey]);
 
   const [year, monthNumber] = currentMonthKey.split("-").map(Number);
   const monthIndex = monthNumber - 1;
@@ -494,7 +496,7 @@ export function EventCalendar({ open, onOpenChange }: EventCalendarProps) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[96dvh] w-[calc(100%-0.5rem)] max-w-6xl overflow-y-auto bg-white p-3 text-slate-900 [&>button]:z-50 [&>button]:bg-white [&>button]:text-slate-500 [&>button]:opacity-100 [&>button]:hover:bg-slate-100 sm:w-[calc(100%-1rem)] sm:p-6">
+      <DialogContent onCloseAutoFocus={onCloseAutoFocus} className="max-h-[96dvh] w-[calc(100%-0.5rem)] max-w-6xl overflow-y-auto bg-white p-3 text-slate-900 [&>button]:z-50 [&>button]:bg-white [&>button]:text-slate-500 [&>button]:opacity-100 [&>button]:hover:bg-slate-100 sm:w-[calc(100%-1rem)] sm:p-6">
         <DialogHeader>
           <div className="flex flex-wrap items-center gap-2 pr-8">
             <Calendar className="h-5 w-5 text-amber-600" />

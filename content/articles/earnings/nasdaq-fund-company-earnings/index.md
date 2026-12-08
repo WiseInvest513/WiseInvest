@@ -1,7 +1,7 @@
 ---
 id: nasdaq-fund-company-earnings
 seoTitle: 英伟达、微软财报怎样影响纳指基金？持仓、汇率与净值
-slug: company-earnings-and-nasdaq-funds
+slug: nasdaq-holdings-earnings
 title: 买的是纳指基金，为什么还要看英伟达、微软的财报？
 categoryId: earnings
 articleType: concept

@@ -1,7 +1,7 @@
 ---
 id: quarterly-company-checklist
 seoTitle: 财报季度跟踪清单怎么做？投资者复盘模板与美光实例
-slug: quarterly-earnings-tracking-checklist
+slug: quarterly-earnings-checklist
 title: 看完财报之后做什么？建立自己的季度跟踪清单
 categoryId: earnings
 articleType: concept
@@ -131,6 +131,8 @@ Q4 公告提供了新的部门数据。云内存 CMBU 收入由 Q3 的 3.386 增
 ## 八、换成另外三家公司，跟踪重点也要换
 
 英伟达的主线，是系统交付能否继续形成收入、毛利和回款。网络占比、应收库存与客户资本开支，比照搬美光的 bit 出货更合适。
+
+[用英伟达财报核对网络收入、毛利和回款](/articles/research/nvidia-earnings-analysis){card}
 
 博通的主线，是定制项目进入哪个阶段、软件按什么方式确认收入，以及高利润能留下多少现金。新增项目数量不能直接替代当季芯片收入，软件合同总额也不能替代当季销售。
 

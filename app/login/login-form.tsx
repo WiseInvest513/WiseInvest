@@ -2,10 +2,12 @@
 
 import { useMemo, useState, useTransition } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { Loader2, LockKeyhole } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import identityStyles from "@/components/wise-identity-shell.module.css";
 import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/ui/password-input";
 import { notifyNavSessionChanged } from "@/lib/auth/nav-session-client";
@@ -68,34 +70,34 @@ export function LoginForm({
         <Button
           type="button"
           variant="outline"
-          className="h-12 rounded-xl border-slate-200 bg-white text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+          className={identityStyles.provider}
           disabled={!effectiveGoogleEnabled || isPending}
           onClick={() => handleOAuth("google")}
         >
           {isPending ? (
             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
           ) : (
-            <img src="/images/auth/google.jpg" alt="" className="mr-2 h-5 w-5 rounded-md object-cover" />
+            <Image src="/images/auth/google.jpg" alt="" width={20} height={20} className="mr-2 h-5 w-5 rounded-md object-cover" />
           )}
           Google 登录
         </Button>
         <Button
           type="button"
           variant="outline"
-          className="h-12 rounded-xl border-slate-200 bg-white text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+          className={identityStyles.provider}
           disabled={!effectiveGithubEnabled || isPending}
           onClick={() => handleOAuth("github")}
         >
           {isPending ? (
             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
           ) : (
-            <img src="/images/auth/github.jpg" alt="" className="mr-2 h-5 w-5 rounded-md object-cover" />
+            <Image src="/images/auth/github.jpg" alt="" width={20} height={20} className="mr-2 h-5 w-5 rounded-md object-cover" />
           )}
           GitHub 登录
         </Button>
       </div>
 
-      <div className="space-y-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900/70">
+      <div className={identityStyles.formBlock + " space-y-3"}>
         <div className="flex items-start justify-between gap-3">
           <div>
           <p className="text-sm font-black text-slate-950 dark:text-white">邮箱 / 密码登录</p>
@@ -103,29 +105,33 @@ export function LoginForm({
           </div>
           <Link
             href={`/reset-password?callbackUrl=${encodeURIComponent(callbackUrl)}`}
-            className="shrink-0 text-xs font-black text-amber-700 hover:text-amber-600 dark:text-amber-300"
+            className="shrink-0 text-xs font-black text-[var(--sample-link)] hover:underline"
           >
             忘记密码
           </Link>
         </div>
         <Input
           type="email"
+          autoComplete="email"
           value={passwordEmail}
           disabled={!databaseConfigured || isPending}
           onChange={(event) => setPasswordEmail(event.target.value)}
           placeholder="邮箱"
-          className="h-12 rounded-xl border-slate-200 bg-white text-base dark:border-slate-700 dark:bg-slate-950"
+          aria-label="邮箱"
+          className={identityStyles.control}
         />
         <PasswordInput
+          autoComplete="current-password"
           value={password}
           disabled={!databaseConfigured || isPending}
           onChange={(event) => setPassword(event.target.value)}
           placeholder="密码"
-          className="h-12 rounded-xl border-slate-200 bg-white text-base dark:border-slate-700 dark:bg-slate-950"
+          aria-label="密码"
+          className={identityStyles.control}
         />
         <Button
           type="button"
-          className="h-12 w-full rounded-xl bg-slate-950 text-amber-300 hover:bg-slate-900 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100"
+          className={identityStyles.action}
           disabled={!passwordEmailReady || !password || !databaseConfigured || isPending}
           onClick={loginWithPassword}
         >
@@ -135,7 +141,7 @@ export function LoginForm({
       </div>
 
       {!databaseConfigured && (
-        <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-900/40 dark:bg-amber-950/30 dark:text-amber-200">
+        <p className={identityStyles.note}>
           当前环境还没有配置数据库，OAuth 和邮箱密码登录都需要 `DATABASE_URL` 后才能创建真实 Wise ID。
         </p>
       )}
@@ -144,11 +150,11 @@ export function LoginForm({
           未配置数据库或对应 OAuth 密钥时，第三方登录会自动禁用，不影响页面构建。
         </p>
       ) : null}
-      {message && <p className="text-sm text-slate-600 dark:text-slate-300">{message}</p>}
+      {message && <p className="text-sm text-[var(--sample-ink)]" role="status">{message}</p>}
 
-      <div className="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-center text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
+      <div className="border-t border-[var(--sample-line)] pt-4 text-center text-sm text-[var(--sample-muted)]">
         还没有 Wise 账户？
-        <Link href={`/register?callbackUrl=${encodeURIComponent(callbackUrl)}`} className="ml-1 font-black text-amber-700 hover:text-amber-600 dark:text-amber-300">
+        <Link href={`/register?callbackUrl=${encodeURIComponent(callbackUrl)}`} className="ml-1 font-black text-[var(--sample-link)] hover:underline">
           去注册
         </Link>
       </div>

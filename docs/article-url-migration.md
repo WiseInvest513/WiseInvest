@@ -1,4 +1,36 @@
-# 文章英文网址迁移（本地待审）
+# 文章英文网址迁移
+
+## 五大主分类与文章短网址
+
+148 篇已发表文章使用 `/articles/<冻结的主领域>/<英文短名>`。本轮将地址与 ETF、美股、加密、跨境投资、AI 五个主分类，以及限时福利、网站指南、延伸阅读三个辅助分类对齐。109 篇调整英文短名，39 篇沿用原名。计入主领域变化，139 个完整地址发生变化，9 个沿用。
+
+| 文章 | 上一版地址 | 当前规范地址 |
+| --- | --- | --- |
+| 美股首笔订单 | `/articles/investing/how-to-place-your-first-us-stock-order` | `/articles/us-stocks/first-order` |
+| iFAST 开户 | `/articles/banking/ifast-account` | `/articles/cross-border/ifast-account` |
+| 纳指与标普比较 | `/articles/investing/nasdaq-100-vs-sp500` | `/articles/etf/nasdaq-100-vs-sp500` |
+| ChatGPT Plus 与 Pro 订阅 | `/articles/tools/how-to-subscribe-to-chatgpt-plus`（中间地址 `/articles/ai/chatgpt-plus-subscription`） | `/articles/ai/chatgpt-subscription` |
+| 币安注册与上手 | `/articles/crypto/how-to-buy-crypto-on-binance` | `/articles/crypto/binance-beginners-guide` |
+
+[逐篇批准映射](content-upgrade/url-v2-plan.json) 记录每篇的范围、搜索意图、新旧完整地址与历史路径。注册表中的 `routeCategory`、`slug` 和 `storageKey` 分别控制正式地址与存储身份。发布后调整目录展示归属不会自动改网址。需要再次迁移时，明确登记旧完整路径，再核对所有来源与原文章 ID 的对应关系。
+
+645 个已知历史入口包括原 505 个入口、本轮变更的 139 个旧规范地址，以及 ChatGPT 订阅教程曾使用的中间地址。注册表持久保存 497 个历史文章路径，另外 148 个固定短链由原 ID 生成。自定义短链另按存储目标解析。旧入口一次永久跳转到最终页面，保留查询参数，浏览器继承原章节片段。主站列表、正文引用、分享、二维码、搜索引擎元信息与 sitemap 应以同一 `getArticleRoute` 生成地址。
+
+148 个终址与 645 个历史入口已在本地逐条核验。ChatGPT 中间地址一步返回 308 到最终地址；原文章 ID、固定短链、收藏与阅读记录键一致，sitemap 每个 ID 只列终址。路由与阅读预览的 32 项回归通过，另已通过文章网址、内容、列表元信息与分类检查。可运行 `npm run article:routes -- --check` 重验注册表。独立生产构建与实际 HTTP 验收由总控执行。
+
+### 跨模块内链核对
+
+正文编辑应从文章 ID 获取完整地址。正文编辑已修复三篇稿件中省略领域的七处引用。以下五个目标已复核，七处均使用完整的规范地址。
+
+| 引用所在文章 | 正确的目标地址 |
+| --- | --- |
+| 境外银行开户准备 | `/articles/cross-border/hsbc-one-account`、`/articles/cross-border/bochk-account` |
+| 盈透开户与入金 | `/articles/cross-border/ibkr-deposit-safepal-za`（正文表格两处）、`/articles/cross-border/broker-deposit-details`、`/articles/us-stocks/settlement-and-withdrawal` |
+| 美股账户资金状态 | `/articles/cross-border/broker-deposit-details` |
+
+币安和 Bitget 的定投实盘页、VIP 申请的海妖条件链接、U 卡问答仍有直接写入页面的已登记旧地址。它们能通过一次 308 打开文章；这些页面的维护者可以按文章 ID 输出最终地址，减少站内点击的中转。首页推荐（`lib/daily-recommendations.ts`）、起步指南（`lib/get-started.ts`）及 VIP 绑定备用教程（`lib/vip/binding-platforms.ts`）同样有该类旧链接。渠道政策脚注源头是 `lib/registration-benefits.ts` 的 12 月活动文章地址，集成模块调整它时需同步 `tests/article-registration.test.mjs` 中 BBAE 白名单的 `#h-19` 预期并保留原章节定位。
+
+## 此前阶段的平铺迁移档案
 
 148 篇文章的正式地址统一为 `/articles/<english-kebab-slug>`。文章 ID 与已有收藏、阅读进度的存储标识保持稳定；分类从公开文章地址中移除，分类页和系列页仍保留各自入口。**尚未提交、推送或部署。** 搜索意图复核进度另见 [逐篇 SEO 对照](article-search-intent.md)，本轮原有文章的主意图检索已完成；技术验收与逐篇搜索证据分别记录。
 

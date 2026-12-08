@@ -1,12 +1,14 @@
-import { getContentAccessRule, isPublicArticleHref, resolveContentItem, type ContentAccessLevel } from "@/lib/content-access";
+import { getContentAccessRule, resolveContentItem, type ContentAccessLevel } from "@/lib/content-access";
 import { getCachedContentPermissions } from "@/lib/content-permission-cache";
 
 export async function getResolvedContentAccessRules(hrefs: string[]) {
   const rules = new Map(hrefs.map((href) => [href, getContentAccessRule(href)]));
   // Article reading is an authoritative public policy. Old database restrictions
   // must not relock an article, and article-only requests do not depend on the DB.
-  const items = hrefs.filter((href) => !isPublicArticleHref(href))
-    .map((href) => ({ ...resolveContentItem(href), href }));
+  const items = hrefs.flatMap((href) => {
+    const item = resolveContentItem(href);
+    return item && item.contentType !== "ARTICLE" ? [{ ...item, href }] : [];
+  });
 
   if (items.length > 0) {
     // Other content keeps its stored permissions and fails closed on DB errors.

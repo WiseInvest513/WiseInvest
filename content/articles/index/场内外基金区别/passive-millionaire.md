@@ -1,6 +1,6 @@
 ---
 id: idifferentIndex
-slug: exchange-traded-vs-off-exchange-funds
+slug: on-vs-off-exchange-funds
 guideAudience: 纠结在证券账户还是基金平台买指数基金的人 | 发现同一指数相关基金价格或涨幅不同的读者
 guideOutcomes: 分清场内市价交易与场外净值申赎 | 比较溢价、佣金、持有费用和到账时间
 guidePrepare: 找出想比较的 ETF 与联接基金名称、代码和份额类型；不要只拿两个相似简称作比较。

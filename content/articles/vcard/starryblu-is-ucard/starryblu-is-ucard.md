@@ -1,7 +1,7 @@
 ---
 id: starryblu-is-ucard
 seoTitle: StarryBlu 是银行还是 U 卡？支付账户、托管与卡片区别
-slug: starryblu-vs-crypto-payment-cards
+slug: starryblu-vs-crypto-cards
 title: StarryBlu 算不算 U 卡？和 Gate、MPCard 有什么不同
 categoryId: vcard
 articleType: concept

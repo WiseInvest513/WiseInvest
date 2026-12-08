@@ -21,6 +21,7 @@ function loadModule(relativePath) {
   }).outputText;
   const requireMock = (name) => {
     if (name.endsWith('article-url-registry.json')) return { __esModule: true, default: JSON.parse(fs.readFileSync(new URL('../lib/article-url-registry.json', import.meta.url), 'utf8')) };
+    if (name.endsWith('article-taxonomy-data.json')) return { __esModule: true, default: JSON.parse(fs.readFileSync(new URL('../lib/article-taxonomy-data.json', import.meta.url), 'utf8')) };
 
     if (name === "@/lib/article-reading-meter-server") return { requiresReadingRegistration: async () => false };
     if (name === 'fs') return fs;
@@ -38,19 +39,19 @@ function loadModule(relativePath) {
 }
 
 const { getAllArticles, getArticleRoute, toArticleListItem, getArticlePrimaryImage } = loadModule('lib/articles.ts');
-const { categories } = loadModule('lib/articles-data.ts');
+const { articleDomains, articleTopics } = loadModule('lib/article-taxonomy.ts');
 const { articleCovers, articleCoverOmissions, preservedArticleCovers, getArticleListCover } = loadModule('lib/article-covers.ts');
 const { articleSeries } = loadModule('lib/article-library.ts');
-const categoryPage = loadModule('app/articles/[categoryId]/page.tsx');
+const categoryPage = loadModule('app/articles/categories/[...segments]/page.tsx');
 const indexPage = loadModule('app/articles/page.tsx');
 const articles = getAllArticles();
-const renderCategory = (categoryId, subcategory) => categoryPage.default({ params: Promise.resolve({ categoryId }), searchParams: Promise.resolve({ subcategory }) });
+const renderCategory = (categoryId, subcategory) => categoryPage.default({ params: Promise.resolve({ segments: categoryId.split('/') }), searchParams: Promise.resolve({ legacySubcategory: subcategory }) });
 const browserProps = tree => tree.props.children.find(child => child.type === ArticlesContent).props;
 
 test('pilot covers point to real WebP assets and use canonical article URLs', () => {
   for (const [id, uid] of [['biance-guide', 'GaM38JYk'], ['okx-guide', 'mAPQm7WZ']]) {
     const article = articles.find(item => item.id === id);
-    assert.equal(getArticleRoute(article), `/articles/${article.slug}`);
+    assert.equal(getArticleRoute(article), `/articles/crypto/${article.slug}`);
     const item = toArticleListItem(article);
     assert.equal(item.coverImage, articleCovers[id].src);
     const image = fs.readFileSync(path.join(root, 'public', item.coverImage));
@@ -62,7 +63,7 @@ test('pilot covers point to real WebP assets and use canonical article URLs', ()
 
 test('Nasdaq investment guide has its own list cover without adding a body cover', () => {
   const article = articles.find(item => item.id === 'nasdaq-investment-guide');
-  assert.equal(getArticleRoute(article), '/articles/nasdaq-100-investment-options');
+  assert.equal(getArticleRoute(article), '/articles/etf/nasdaq-100-investment-options');
   assert.equal(toArticleListItem(article).coverImage, '/images/articles/covers/nasdaq-investment-guide.webp');
   assert.ok(!article.content.includes('/images/articles/covers/nasdaq-investment-guide.webp'));
   assert.ok(fs.existsSync(path.join(root, 'assets/source-images/article-covers/nasdaq-investment-guide.png')));
@@ -101,7 +102,7 @@ test('BIT uses dedicated list covers while keeping all instructional images and 
     const cover = articleCovers[id];
     assert.equal(cover?.src, `/images/articles/covers/${id}.webp`);
     assert.ok(fs.existsSync(path.join(root, 'public', cover.src)));
-    assert.equal(getArticleRoute(article), `/articles/${article.slug}`);
+    assert.equal(getArticleRoute(article), `/articles/cross-border/${article.slug}`);
     assert.equal(toArticleListItem(article).coverImage, cover.src);
     assert.ok(!article.content.includes(cover.src), `${id} must not repeat its list cover in the body`);
     assert.equal(preservedArticleCovers[id], `/content/articles/broker/BIT/${screenshots[0]}.webp`);
@@ -143,11 +144,11 @@ test('explicitly coverless articles keep text metadata without using body images
 
 test('the five reported missing covers are repaired with canonical URLs', () => {
   const routes = {
-    'us-guide': '/articles/how-to-invest-in-us-stocks',
-    'bybit-guide': '/articles/bybit-registration-and-eligibility',
-    biyapay: '/articles/biyapay-stock-trading-and-remittance',
-    StockCoin: '/articles/stockcoin-hong-kong-ipo-guide',
-    stablestock: '/articles/stablestock-hong-kong-stock-investing',
+    'us-guide': '/articles/cross-border/us-stock-investing',
+    'bybit-guide': '/articles/crypto/bybit-signup-requirements',
+    biyapay: '/articles/crypto/biyapay-stocks-remittance',
+    StockCoin: '/articles/crypto/stockcoin-ipo',
+    stablestock: '/articles/crypto/stablestock-hong-kong-stocks',
   };
   for (const [id, route] of Object.entries(routes)) {
     assert.ok(articleCovers[id]);
@@ -233,14 +234,14 @@ test('list thumbnails are independent from article body illustrations and SEO im
 
 test('missing, broken and yellow-text covers all have dedicated replacements with canonical routes', () => {
   const expected = {
-    VIP002: '/articles/fed-interest-rates-stocks-bitcoin-gold',
-    VIP001: '/articles/market-outlook-2026-second-half',
-    'google-id': '/articles/google-account-registration-and-security',
-    'index-qa-2': '/articles/nasdaq-sp500-portfolio-management-questions',
-    'ifast-guide': '/articles/ifast-global-bank-account-opening',
-    zhifu: '/articles/chief-securities-account-opening',
-    jiaxin: '/articles/charles-schwab-account-opening',
-    'aomenmayi-register': '/articles/ant-bank-macao-account-opening',
+    VIP002: '/articles/us-stocks/fed-rates-asset-prices',
+    VIP001: '/articles/us-stocks/market-outlook-2026-h2',
+    'google-id': '/articles/cross-border/google-account-signup',
+    'index-qa-2': '/articles/etf/index-portfolio-review',
+    'ifast-guide': '/articles/cross-border/ifast-account',
+    zhifu: '/articles/cross-border/chief-securities-account',
+    jiaxin: '/articles/cross-border/schwab-international-account',
+    'aomenmayi-register': '/articles/cross-border/ant-bank-macao-account',
   };
   for (const [id, route] of Object.entries(expected)) {
     const article = articles.find(item => item.id === id);
@@ -262,39 +263,26 @@ test('saved prompt set and cover mappings agree on every refreshed asset', () =>
 
 test('category SSR retains all published crypto articles but never serializes article bodies', async () => {
   const props = browserProps(await renderCategory('crypto'));
-  assert.equal(props.initialCategoryId, 'crypto');
+  assert.equal(props.initialTaxonomyId, 'crypto');
   assert.deepEqual(
-    props.initialArticles.filter(article => article.categoryId === 'crypto').map(article => article.id).sort(),
-    articles.filter(article => article.categoryId === 'crypto').map(article => article.id).sort(),
+    props.initialArticles.filter(article => article.domainId === 'crypto').map(article => article.id).sort(),
+    articles.filter(article => article.domainId === 'crypto').map(article => article.id).sort(),
   );
   assert.ok(props.initialArticles.every(article => !Object.hasOwn(article, 'content')));
   assert.ok(props.initialArticles.every(article => !Object.hasOwn(article, 'lockedContent')));
 });
 
 test('subcategory links resolve only within their owning category', async () => {
-  assert.equal(browserProps(await renderCategory('bank', 'digital-bank')).initialSubcategoryId, 'digital-bank');
+  assert.equal(browserProps(await renderCategory('cross-border/banks', 'digital-bank')).initialSubcategoryId, 'digital-bank');
   assert.equal(browserProps(await renderCategory('crypto', 'digital-bank')).initialSubcategoryId, undefined);
 });
 
-test('every visible category has a route, including empty categories; unknown categories still 404', async () => {
-  assert.deepEqual(categoryPage.generateStaticParams(), [...categories.map(category => ({ categoryId: category.id })), ...articles.map(article => ({ categoryId: article.slug }))]);
-  const props = browserProps(await renderCategory('strategy'));
-  assert.equal(props.initialCategoryId, 'strategy');
-  assert.deepEqual(
-    props.initialArticles.filter(article => article.categoryId === 'strategy').map(article => article.id),
-    articles.filter(article => article.categoryId === 'strategy').map(article => article.id),
-  );
-  // Explicitly exercise an empty category, independent of newly published articles.
-  categories.push({ id: 'empty-test-category', name: 'Empty test category', emoji: '' });
-  try {
-    assert.ok(categoryPage.generateStaticParams().some(category => category.categoryId === 'empty-test-category'),
-      'empty categories must be included in static routes, not just rendered dynamically');
-    const empty = browserProps(await renderCategory('empty-test-category'));
-    assert.equal(empty.initialCategoryId, 'empty-test-category');
-    assert.equal(empty.initialArticles.filter(article => article.categoryId === 'empty-test-category').length, 0);
-  } finally {
-    categories.pop();
-  }
+test('category params cover published domains and standalone topics, excluding planning-only topics', async () => {
+  const paths = new Set(categoryPage.generateStaticParams().map(({ segments }) => '/articles/categories/' + segments.join('/')));
+  for (const domain of articleDomains.filter(item => item.id !== 'offers')) assert(paths.has(domain.entryPath));
+  for (const topic of articleTopics.filter(item => item.standalonePage)) assert(paths.has(topic.entryPath));
+  assert(!paths.has('/articles/categories/offers'));
+  await assert.rejects(renderCategory('crypto/defi'), /not found/);
   await assert.rejects(renderCategory('missing'), /not found/);
 });
 

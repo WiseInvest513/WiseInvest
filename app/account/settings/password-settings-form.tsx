@@ -59,7 +59,7 @@ export function PasswordSettingsForm({ hasPassword }: PasswordSettingsFormProps)
   return (
     <div className="space-y-4">
       <div className="flex items-start gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-amber-50 text-amber-600 ring-1 ring-amber-200 dark:bg-amber-950/30 dark:text-amber-300 dark:ring-amber-900/50">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[var(--sample-blue-tint)] text-[var(--sample-blue-ink)] ring-1 ring-[var(--sample-blue-signal)]">
           <KeyRound className="h-4 w-4" />
         </div>
         <div>
@@ -77,7 +77,7 @@ export function PasswordSettingsForm({ hasPassword }: PasswordSettingsFormProps)
             disabled={isPending}
             onChange={(event) => setCurrentPassword(event.target.value)}
             placeholder="当前密码"
-            className="h-12 rounded-xl border-slate-200 bg-white text-base dark:border-slate-700 dark:bg-slate-950"
+            className="h-12 rounded-xl border-[var(--sample-line)] bg-[var(--sample-paper)] text-base"
           />
         )}
         <PasswordInput
@@ -85,14 +85,14 @@ export function PasswordSettingsForm({ hasPassword }: PasswordSettingsFormProps)
           disabled={isPending}
           onChange={(event) => setNewPassword(event.target.value)}
           placeholder="新密码"
-          className="h-12 rounded-xl border-slate-200 bg-white text-base dark:border-slate-700 dark:bg-slate-950"
+          className="h-12 rounded-xl border-[var(--sample-line)] bg-[var(--sample-paper)] text-base"
         />
         <PasswordInput
           value={confirmPassword}
           disabled={isPending}
           onChange={(event) => setConfirmPassword(event.target.value)}
           placeholder="确认新密码"
-          className="h-12 rounded-xl border-slate-200 bg-white text-base dark:border-slate-700 dark:bg-slate-950"
+          className="h-12 rounded-xl border-[var(--sample-line)] bg-[var(--sample-paper)] text-base"
         />
       </div>
 
@@ -113,7 +113,7 @@ export function PasswordSettingsForm({ hasPassword }: PasswordSettingsFormProps)
         </p>
         <Button
           type="button"
-          className="h-12 rounded-xl bg-slate-950 px-5 text-amber-300 hover:bg-slate-900 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100"
+          className="h-12 rounded-xl bg-[var(--site-action)] text-white px-5 hover:bg-[var(--site-action-hover)]"
           disabled={!currentReady || !passwordReady || !confirmReady || isPending}
           onClick={submit}
         >

@@ -119,7 +119,7 @@ const memberVipBenefitPreview = [
 
 function getStatusTone(status: string) {
   if (status === "VERIFIED") return "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-300";
-  if (status === "PENDING" || status === "NEEDS_REVIEW") return "bg-amber-50 text-amber-800 dark:bg-amber-950/30 dark:text-amber-200";
+  if (status === "PENDING" || status === "NEEDS_REVIEW") return "bg-[var(--sample-orange-tint)] text-[var(--sample-orange-ink)]";
   if (status === "REJECTED") return "bg-rose-50 text-rose-700 dark:bg-rose-950/30 dark:text-rose-300";
   return "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200";
 }
@@ -146,18 +146,18 @@ export default async function AccountVipPage({ searchParams }: { searchParams: P
     vipPlusPartners.some((partner) => partner.slug === account.partner.slug && account.status === "VERIFIED")
   );
   return (
-    <main className="min-h-[calc(100vh-4rem)] bg-slate-50 text-slate-950 dark:bg-slate-950 dark:text-white">
+    <main className="min-h-[calc(100svh-64px)] bg-[var(--sample-canvas)] text-[var(--sample-ink)]">
       <div className="mx-auto max-w-6xl space-y-8 px-4 py-10">
-        <Button asChild variant="outline" className="h-10 rounded-xl border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900">
+        <Button asChild variant="outline" className="h-10 rounded-xl border-[var(--sample-line)] bg-[var(--sample-paper)]">
           <Link href="/account">
             <ArrowLeft className="mr-2 h-4 w-4" />
             账户中心
           </Link>
         </Button>
 
-        <section className="grid gap-6 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 md:p-8 lg:grid-cols-[1fr_360px] lg:items-center">
+        <section className="grid gap-6 rounded-3xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-6 shadow-sm md:p-8 lg:grid-cols-[1fr_360px] lg:items-center">
           <div>
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800 dark:border-amber-900/40 dark:bg-amber-950/30 dark:text-amber-200">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--sample-blue-line)] bg-[var(--sample-blue-tint)] px-3 py-1 text-xs font-bold text-[var(--sample-blue-ink)]">
               <Crown className="h-3.5 w-3.5" />
               {getPublicTierLabel(currentTier)}
             </div>
@@ -179,23 +179,23 @@ export default async function AccountVipPage({ searchParams }: { searchParams: P
               <p className="mt-3 text-xs font-bold text-slate-400">已验证合作账户：{verifiedAccounts.length} 个</p>
             )}
           </div>
-          <div className="rounded-3xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950">
+          <div className="rounded-3xl border border-[var(--sample-line)] bg-[var(--sample-canvas)] p-4">
             {(currentTier === "VIP" || currentTier === "VIP_PLUS") && (
               <div className="space-y-3">
-                <div className="rounded-2xl border border-amber-200 bg-white p-4 dark:border-amber-900/50 dark:bg-slate-900">
-                  <p className="text-xs font-black uppercase text-amber-600 dark:text-amber-300">VIP Group</p>
+                <div className="rounded-2xl border border-[var(--sample-blue-line)] bg-[var(--sample-paper)] p-4">
+                  <p className="text-xs font-black uppercase text-[var(--sample-blue-ink)]">VIP Group</p>
                   <h2 className="mt-1 text-lg font-black">要买就买十年</h2>
                   <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
                     如果还没有加入 VIP 群，请添加微信号联系进群。
                   </p>
-                  <div className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-amber-50 px-3 py-2 dark:bg-amber-950/30">
-                    <span className="font-mono text-sm font-black text-amber-800 dark:text-amber-200">WiseInvest520</span>
-                    <CopyTextButton value="WiseInvest520" className="h-9 border-amber-200 px-3 py-1.5 text-xs dark:border-amber-800">
+                  <div className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-[var(--sample-blue-tint)] px-3 py-2">
+                    <span className="font-mono text-sm font-black text-[var(--sample-blue-ink)]">WiseInvest520</span>
+                    <CopyTextButton value="WiseInvest520" className="h-9 border-[var(--sample-blue-line)] px-3 py-1.5 text-xs">
                       复制微信号
                     </CopyTextButton>
                   </div>
                 </div>
-                <Button asChild className="h-11 w-full rounded-xl bg-slate-950 px-4 text-amber-300 hover:bg-slate-900 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100">
+                <Button asChild className="h-11 w-full rounded-xl bg-[var(--site-action)] text-white px-4 hover:bg-[var(--site-action-hover)]">
                   <Link href="/account/vip/content">
                     <BookOpen className="mr-2 h-4 w-4" />
                     VIP 内容中心
@@ -206,7 +206,7 @@ export default async function AccountVipPage({ searchParams }: { searchParams: P
             )}
             {currentTier === "MEMBER" && (
               <div className="space-y-3">
-                <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+                <div className="rounded-2xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-4">
                   <p className="font-black">还没加入免费群？</p>
                   <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
                     免费微信群对所有用户开放，可以先加入了解网站更新、教程和活动。
@@ -216,15 +216,15 @@ export default async function AccountVipPage({ searchParams }: { searchParams: P
                     加入免费微信群聊
                   </CommunityDialogButton>
                 </div>
-                <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-4 dark:border-amber-900/50 dark:bg-amber-950/20">
+                <div className="rounded-2xl border border-[var(--sample-blue-line)] bg-[var(--sample-blue-tint)] p-4">
                   <p className="font-black">想成为 Wise VIP？</p>
                   <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
                     选择一个真实会使用的券商或交易所账户，提交账户标识后等待人工核验。
                   </p>
                   <div className="mt-3 grid gap-2">
                     {["进入 VIP 群和策略讨论", "使用专属服务与专属工具", "获得更明确的开单观察区间"].map((item) => (
-                      <div key={item} className="flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-xs font-bold text-slate-600 dark:bg-slate-950 dark:text-slate-300">
-                        <CircleCheck className="h-3.5 w-3.5 text-amber-500" />
+                      <div key={item} className="flex items-center gap-2 rounded-xl bg-[var(--sample-paper)] px-3 py-2 text-xs font-bold text-slate-600 dark:text-slate-300">
+                        <CircleCheck className="h-3.5 w-3.5 text-[var(--sample-blue-ink)]" />
                         {item}
                       </div>
                     ))}
@@ -236,7 +236,7 @@ export default async function AccountVipPage({ searchParams }: { searchParams: P
               </div>
             )}
             {currentTier !== "MEMBER" && (
-              <div className="mt-3 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+              <div className="mt-3 rounded-2xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-4">
                 <p className="font-black">免费微信群聊</p>
                 <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
                   免费群仍然对所有用户开放，适合查看公开教程、网站更新和基础交流。
@@ -310,9 +310,9 @@ export default async function AccountVipPage({ searchParams }: { searchParams: P
         />
 
         {currentTier === "MEMBER" ? (
-          <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 md:p-8">
+          <section className="rounded-3xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-6 shadow-sm md:p-8">
             <div className="flex items-start gap-4">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-50 text-amber-600 dark:bg-amber-950/30 dark:text-amber-300">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--sample-blue-tint)] text-[var(--sample-blue-ink)]">
                 <ShieldCheck className="h-5 w-5" />
               </div>
               <div>
@@ -323,10 +323,10 @@ export default async function AccountVipPage({ searchParams }: { searchParams: P
               </div>
             </div>
 
-            <div className="mt-6 rounded-3xl border border-amber-200 bg-[linear-gradient(135deg,#fff7ed_0%,#ffffff_60%,#fef3c7_100%)] p-5 dark:border-amber-900/50 dark:bg-[linear-gradient(135deg,#1f1305_0%,#0f172a_65%,#111827_100%)]">
+            <div className="mt-6 rounded-3xl border border-[var(--sample-blue-line)] bg-[linear-gradient(135deg,var(--sample-paper),var(--sample-blue-tint))] p-5">
               <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
                 <div>
-                  <p className="text-xs font-black uppercase text-amber-600 dark:text-amber-300">VIP Access</p>
+                  <p className="text-xs font-black uppercase text-[var(--sample-blue-ink)]">VIP Access</p>
                   <h3 className="mt-1 text-xl font-black">成为 VIP 后，可以做什么</h3>
                 </div>
                 <p className="max-w-md text-sm leading-6 text-slate-500 dark:text-slate-400">
@@ -338,7 +338,7 @@ export default async function AccountVipPage({ searchParams }: { searchParams: P
                   const Icon = benefit.icon;
                   return (
                     <div key={benefit.title} className="flex gap-3 rounded-2xl border border-white/80 bg-white/80 p-4 shadow-sm dark:border-white/10 dark:bg-white/5">
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-200">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--sample-blue-tint)] text-[var(--sample-blue-ink)]">
                         <Icon className="h-5 w-5" />
                       </div>
                       <div>
@@ -353,8 +353,8 @@ export default async function AccountVipPage({ searchParams }: { searchParams: P
 
             <div className="mt-6 grid gap-4 md:grid-cols-3">
               {memberUpgradeGuide.map(([step, title, text]) => (
-                <div key={step} className="rounded-2xl border border-amber-200 bg-amber-50/60 p-5 dark:border-amber-900/40 dark:bg-amber-950/20">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-950 font-mono text-xs font-black text-amber-300 dark:bg-white dark:text-slate-950">
+                <div key={step} className="rounded-2xl border border-[var(--sample-blue-line)] bg-[var(--sample-blue-tint)] p-5">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--site-action)] text-white font-mono text-xs font-black">
                     {step}
                   </div>
                   <h3 className="mt-4 font-black">{title}</h3>
@@ -365,7 +365,7 @@ export default async function AccountVipPage({ searchParams }: { searchParams: P
             <div className="mt-7">
               <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
                 <div>
-                  <p className="text-sm font-black uppercase text-amber-600 dark:text-amber-300">Choose Your Route</p>
+                  <p className="text-sm font-black uppercase text-[var(--sample-blue-ink)]">Choose Your Route</p>
                   <h3 className="mt-1 text-xl font-black">选择你真正会用的交易路径</h3>
                 </div>
                 <p className="max-w-md text-sm leading-6 text-slate-500 dark:text-slate-400">
@@ -379,13 +379,13 @@ export default async function AccountVipPage({ searchParams }: { searchParams: P
                   return (
                     <article
                       key={route.title}
-                      className="flex min-h-[280px] flex-col rounded-3xl border border-slate-200 bg-slate-50 p-5 shadow-sm transition hover:border-amber-300 hover:bg-white dark:border-slate-800 dark:bg-slate-950 dark:hover:border-amber-800 dark:hover:bg-slate-900"
+                      className="flex min-h-[280px] flex-col rounded-3xl border border-[var(--sample-line)] bg-[var(--sample-canvas)] p-5 shadow-sm transition hover:border-[var(--sample-blue-line)] hover:bg-white dark:hover:bg-slate-900"
                     >
                       <div className="flex items-start justify-between gap-3">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-amber-600 shadow-sm ring-1 ring-slate-100 dark:bg-slate-900 dark:text-amber-300 dark:ring-slate-800">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--sample-paper)] text-[var(--sample-blue-ink)] shadow-sm ring-1 ring-slate-100 dark:ring-slate-800">
                           <Icon className="h-5 w-5" />
                         </div>
-                        <span className="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-black text-amber-700 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-200">
+                        <span className="rounded-full border border-[var(--sample-blue-line)] bg-[var(--sample-blue-tint)] px-3 py-1 text-xs font-black text-[var(--sample-blue-ink)]">
                           {route.badge}
                         </span>
                       </div>
@@ -393,14 +393,14 @@ export default async function AccountVipPage({ searchParams }: { searchParams: P
                       <p className="mt-2 text-sm leading-7 text-slate-500 dark:text-slate-400">{route.description}</p>
                       <div className="mt-4 flex flex-wrap gap-2">
                         {route.points.map((point) => (
-                          <span key={point} className="rounded-full bg-white px-2.5 py-1 text-xs font-bold text-slate-500 dark:bg-slate-900 dark:text-slate-300">
+                          <span key={point} className="rounded-full bg-[var(--sample-paper)] px-2.5 py-1 text-xs font-bold text-slate-500 dark:text-slate-300">
                             {point}
                           </span>
                         ))}
                       </div>
                       <Link
                         href={route.href}
-                        className="mt-auto inline-flex items-center pt-5 text-sm font-black text-amber-700 transition hover:text-amber-600 dark:text-amber-300"
+                        className="mt-auto inline-flex items-center pt-5 text-sm font-black text-[var(--sample-blue-ink)] transition hover:text-[var(--sample-blue-ink)]"
                       >
                         {route.cta}
                         <ArrowUpRight className="ml-1.5 h-4 w-4" />
@@ -408,7 +408,7 @@ export default async function AccountVipPage({ searchParams }: { searchParams: P
                       {route.helpHref && route.helpLabel && (
                         <Link
                           href={route.helpHref}
-                          className="mt-3 inline-flex items-center justify-between rounded-xl border border-amber-200 bg-amber-50 px-3 py-2.5 text-xs font-black text-amber-800 transition-colors hover:border-amber-300 hover:bg-amber-100 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-200"
+                          className="mt-3 inline-flex items-center justify-between rounded-xl border border-[var(--sample-blue-line)] bg-[var(--sample-blue-tint)] px-3 py-2.5 text-xs font-black text-[var(--sample-blue-ink)] transition-colors hover:border-[var(--sample-blue-line)] hover:bg-[var(--sample-blue-tint)]"
                         >
                           {route.helpLabel}
                           <ArrowUpRight className="ml-2 h-3.5 w-3.5 shrink-0" />
@@ -419,9 +419,9 @@ export default async function AccountVipPage({ searchParams }: { searchParams: P
                 })}
               </div>
 
-              <div className="mt-5 rounded-3xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-950">
+              <div className="mt-5 rounded-3xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-5">
                 <div className="flex items-start gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-slate-950 text-amber-300 dark:bg-white dark:text-slate-950">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[var(--site-action)] text-white">
                     <Sparkles className="h-5 w-5" />
                   </div>
                   <div>
@@ -436,7 +436,7 @@ export default async function AccountVipPage({ searchParams }: { searchParams: P
           </section>
         ) : (
           <section className="grid gap-6 lg:grid-cols-[1fr_0.9fr]">
-            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 md:p-8">
+            <div className="rounded-3xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-6 shadow-sm md:p-8">
               <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/30 dark:text-emerald-300">
                 <BadgeCheck className="h-5 w-5" />
               </div>
@@ -447,7 +447,7 @@ export default async function AccountVipPage({ searchParams }: { searchParams: P
                     权益已经记录到你的 Wise ID，下方可以进入群聊和内容中心。
                   </p>
                 </div>
-                <Button asChild className="h-11 shrink-0 rounded-xl bg-slate-950 px-4 text-amber-300 hover:bg-slate-900 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100">
+                <Button asChild className="h-11 shrink-0 rounded-xl bg-[var(--site-action)] text-white px-4 hover:bg-[var(--site-action-hover)]">
                   <Link href="/account/vip/content">
                     进入内容中心
                     <ArrowUpRight className="ml-2 h-4 w-4" />
@@ -455,15 +455,15 @@ export default async function AccountVipPage({ searchParams }: { searchParams: P
                 </Button>
               </div>
               <div className="mt-5 space-y-3">
-                <div className="flex gap-3 rounded-2xl border border-amber-200 bg-amber-50/70 p-4 dark:border-amber-900/50 dark:bg-amber-950/20">
-                  <MessageCircle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-300" />
+                <div className="flex gap-3 rounded-2xl border border-[var(--sample-blue-line)] bg-[var(--sample-blue-tint)] p-4">
+                  <MessageCircle className="mt-0.5 h-5 w-5 shrink-0 text-[var(--sample-blue-ink)]" />
                   <div className="flex-1">
                     <p className="font-black">VIP 群：要买就买十年</p>
                     <p className="mt-1 text-sm leading-6 text-slate-500 dark:text-slate-400">
                       如果你已经是 VIP 但还没有加入 VIP 群，请添加微信 WiseInvest520 联系进群。
                     </p>
                     <div className="mt-3 flex flex-wrap items-center gap-2">
-                      <span className="rounded-xl bg-white px-3 py-2 font-mono text-sm font-black text-amber-800 dark:bg-slate-900 dark:text-amber-200">
+                      <span className="rounded-xl bg-[var(--sample-paper)] px-3 py-2 font-mono text-sm font-black text-[var(--sample-blue-ink)]">
                         WiseInvest520
                       </span>
                       <CopyTextButton value="WiseInvest520" className="h-10 px-4 py-2">
@@ -473,7 +473,7 @@ export default async function AccountVipPage({ searchParams }: { searchParams: P
                   </div>
                 </div>
                 {getEntitlementBenefitDisplays(currentTier, activeEntitlements.map((entitlement) => entitlement.key)).map((display) => (
-                  <div key={display.title} className="flex gap-3 rounded-2xl border border-slate-200 p-4 dark:border-slate-800">
+                  <div key={display.title} className="flex gap-3 rounded-2xl border border-[var(--sample-line)] p-4">
                     <CircleCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-500" />
                     <div>
                       <p className="font-black">{display.title}</p>
@@ -486,7 +486,7 @@ export default async function AccountVipPage({ searchParams }: { searchParams: P
                   .map((entitlement) => {
                     const display = getEntitlementDisplay(entitlement.key);
                     return (
-                      <div key={entitlement.id} className="flex gap-3 rounded-2xl border border-slate-200 p-4 dark:border-slate-800">
+                      <div key={entitlement.id} className="flex gap-3 rounded-2xl border border-[var(--sample-line)] p-4">
                         <CircleCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-500" />
                         <div>
                           <p className="font-black">{display.title}</p>
@@ -498,8 +498,8 @@ export default async function AccountVipPage({ searchParams }: { searchParams: P
               </div>
             </div>
 
-            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 md:p-8">
-              <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-50 text-amber-600 dark:bg-amber-950/30 dark:text-amber-300">
+            <div className="rounded-3xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-6 shadow-sm md:p-8">
+              <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--sample-blue-tint)] text-[var(--sample-blue-ink)]">
                 <Sparkles className="h-5 w-5" />
               </div>
               <h2 className="text-2xl font-black">{currentTier === "VIP_PLUS" ? "SVIP 状态" : "升级 Wise SVIP"}</h2>
@@ -513,13 +513,13 @@ export default async function AccountVipPage({ searchParams }: { searchParams: P
               {vipPlusPartners.length > 0 && currentTier !== "VIP_PLUS" && (
                 <div className="mt-4 space-y-2">
                   {vipPlusPartners.map((partner) => (
-                    <details key={partner.slug} className="rounded-xl bg-slate-50 px-3 py-2 text-sm dark:bg-slate-950">
+                    <details key={partner.slug} className="rounded-xl bg-[var(--sample-canvas)] px-3 py-2 text-sm">
                       <summary className="cursor-pointer list-none font-bold text-slate-900 dark:text-slate-100">
                         {partner.name}
-                        <span className="float-right text-xs font-black text-amber-700 dark:text-amber-300">查看升级规则</span>
+                        <span className="float-right text-xs font-black text-[var(--sample-blue-ink)]">查看升级规则</span>
                       </summary>
                       {partner.qualificationRules && (
-                        <div className="mt-3 space-y-1 border-t border-slate-200 pt-3 text-xs leading-6 text-slate-500 dark:border-slate-800 dark:text-slate-400">
+                        <div className="mt-3 space-y-1 border-t border-[var(--sample-line)] pt-3 text-xs leading-6 text-slate-500 dark:text-slate-400">
                           <p>指标：{partner.qualificationRules.metricType}</p>
                           <p>门槛：{partner.qualificationRules.threshold ? `读取 Partner 配置：${partner.qualificationRules.threshold}` : "按 Partner 配置"}</p>
                           <p>周期：{partner.qualificationRules.period}</p>
@@ -534,7 +534,7 @@ export default async function AccountVipPage({ searchParams }: { searchParams: P
           </section>
         )}
 
-        <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 md:p-8">
+        <section className="rounded-3xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-6 shadow-sm md:p-8">
           <h2 className="text-2xl font-black">会员等级</h2>
           <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
             你现在是 {getPublicTierLabel(currentTier)}
@@ -550,11 +550,11 @@ export default async function AccountVipPage({ searchParams }: { searchParams: P
                   key={tier}
                   className={`rounded-2xl border p-5 ${
                     isCurrent
-                      ? "border-amber-300 bg-amber-50/70 dark:border-amber-800/60 dark:bg-amber-950/25"
-                      : "border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-950"
+                      ? "border-[var(--sample-blue-line)] bg-[var(--sample-blue-tint)]"
+                      : "border-[var(--sample-line)] bg-[var(--sample-canvas)]"
                   }`}
                 >
-                  <Icon className={`mb-4 h-5 w-5 ${isDone || isCurrent ? "text-amber-500" : "text-slate-300 dark:text-slate-600"}`} />
+                  <Icon className={`mb-4 h-5 w-5 ${isDone || isCurrent ? "text-[var(--sample-blue-ink)]" : "text-slate-300 dark:text-slate-600"}`} />
                   <p className="font-black">{membershipJourneyCopy[tier].label}</p>
                   <p className="mt-1 text-xs font-bold text-slate-400">{membershipJourneyCopy[tier].short}</p>
                   <p className="mt-3 text-sm leading-6 text-slate-500 dark:text-slate-400">{membershipJourneyCopy[tier].description}</p>
@@ -564,7 +564,7 @@ export default async function AccountVipPage({ searchParams }: { searchParams: P
           </div>
         </section>
 
-        <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 md:p-8">
+        <section className="rounded-3xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-6 shadow-sm md:p-8">
           <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
             <div>
               <h2 className="text-2xl font-black">我的合作账户</h2>
@@ -591,11 +591,11 @@ export default async function AccountVipPage({ searchParams }: { searchParams: P
                         ? "border-rose-200 bg-rose-50/60 dark:border-rose-900/50 dark:bg-rose-950/20"
                         : account.status === "NEEDS_REVIEW"
                           ? "border-blue-200 bg-blue-50/60 dark:border-blue-900/50 dark:bg-blue-950/20"
-                          : "border-slate-200 dark:border-slate-800"
+                          : "border-[var(--sample-line)]"
                     }`}
                   >
                     <div className="flex items-start gap-3">
-                      <Icon className="mt-0.5 h-5 w-5 shrink-0 text-amber-500" />
+                      <Icon className="mt-0.5 h-5 w-5 shrink-0 text-[var(--sample-blue-ink)]" />
                       <div>
                         <p className="font-black">{account.partner.name}</p>
                         <p className="mt-1 text-xs font-bold text-slate-400">{partnerTypeLabels[account.partner.type]}</p>
@@ -605,7 +605,7 @@ export default async function AccountVipPage({ searchParams }: { searchParams: P
                     <div className="space-y-2">
                       <p className="font-mono font-bold text-slate-500 dark:text-slate-400">{maskIdentifier(account.externalIdentifier)}</p>
                       <details className="text-xs text-slate-500 dark:text-slate-400">
-                        <summary className="cursor-pointer font-bold text-amber-700 dark:text-amber-300">查看详情</summary>
+                        <summary className="cursor-pointer font-bold text-[var(--sample-blue-ink)]">查看详情</summary>
                         <p className="mt-2 break-all font-mono">{account.externalIdentifier}</p>
                       </details>
                     </div>

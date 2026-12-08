@@ -1,7 +1,7 @@
 ---
 id: sk-hynix-history
 seoTitle: SK 海力士为什么领先 HBM？发展史、技术与存储周期
-slug: sk-hynix-history-and-hbm
+slug: sk-hynix-hbm-history
 title: SK海力士是怎么成为AI内存之王的？四十年简史
 categoryId: industry
 date: 2026-07-08

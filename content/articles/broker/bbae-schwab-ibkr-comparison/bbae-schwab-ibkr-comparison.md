@@ -1,7 +1,7 @@
 ---
 id: bbae-schwab-ibkr-comparison
 seoTitle: BBAE、嘉信和盈透 IBKR 怎么选？手续费与入出金对比
-slug: bbae-schwab-interactive-brokers-comparison
+slug: bbae-schwab-ibkr-comparison
 title: BBAE、嘉信理财和 IBKR 怎么选？背景、费用与入出金对比
 categoryId: broker
 subcategoryId: us-broker

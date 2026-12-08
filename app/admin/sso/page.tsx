@@ -38,8 +38,8 @@ export default async function AdminSsoPage() {
 
   return (
     <AdminShell>
-        <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 md:p-8">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800 dark:border-amber-900/40 dark:bg-amber-950/30 dark:text-amber-200">
+        <section className="rounded-3xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-6 shadow-sm md:p-8">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--sample-blue-line)] bg-[var(--sample-blue-tint)] px-3 py-1 text-xs font-bold text-[var(--sample-blue-ink)]">
             <KeyRound className="h-3.5 w-3.5" />
             Wise SSO
           </div>
@@ -48,11 +48,11 @@ export default async function AdminSsoPage() {
             为每个 Wise 产品创建独立登录客户端。保存精确回调地址后即可通过标准授权码流程接入 Wise ID。
           </p>
           <div className="mt-5 grid gap-3 text-sm md:grid-cols-2">
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950">
+            <div className="rounded-2xl border border-[var(--sample-line)] bg-[var(--sample-canvas)] p-4">
               <p className="text-xs font-black uppercase text-slate-400">Issuer</p>
               <code className="mt-2 block break-all text-sm font-bold text-slate-900 dark:text-slate-100">{issuer}</code>
             </div>
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950">
+            <div className="rounded-2xl border border-[var(--sample-line)] bg-[var(--sample-canvas)] p-4">
               <p className="text-xs font-black uppercase text-slate-400">Discovery</p>
               <code className="mt-2 block break-all text-sm font-bold text-slate-900 dark:text-slate-100">
                 {issuer}/.well-known/openid-configuration

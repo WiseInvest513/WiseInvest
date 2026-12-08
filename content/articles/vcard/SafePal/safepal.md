@@ -1,7 +1,7 @@
 ---
 id: safepal-vcard
 seoTitle: SafePal Fiat24 开卡教程：认证、充值激活与冷钱包领取
-slug: safepal-fiat24-card-guide
+slug: safepal-fiat24-card
 guideAudience: 想从 SafePal 钱包进入 Fiat24 账户和卡片服务的读者 | 分不清创建钱包、激活卡片与领取冷钱包分别怎么完成的人
 guideOutcomes: 区分钱包备份、Fiat24 身份认证和卡片激活的不同环节 | 看懂 ETH 网络费准备、USDC 充值与 USD 余额之间的关系
 guidePrepare: 先确认手机具备流程所需的 NFC 能力及本人证件可用，安全保管钱包备份；按页面支持情况准备对应网络的手续费和充值资产。

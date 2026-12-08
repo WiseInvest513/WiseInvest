@@ -1,6 +1,6 @@
 ---
 id: meta-business-earnings
-slug: meta-ad-revenue-and-ai-capex
+slug: meta-ads-ai-capex
 seoTitle: Meta 财报怎么看？广告量价、AI 资本开支与现金流
 title: Meta 的广告多卖了 22%，多赚的钱去了哪里？
 categoryId: companies

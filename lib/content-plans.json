@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 2,
+  "sourcePolicy": "Only 9 evidence-screened new-article candidates; 24 expansions and 3 link tasks remain work on existing articles; 39 research candidates are private. Demand approval does not mean writing or publication gates passed.",
+  "plans": [
+    {
+      "todoId": "seo-exchange-yield-mechanics",
+      "title": "币安赚币怎么申购、计息和赎回？",
+      "readerQuestion": "币安赚币要在哪申购、何时开始计息、何时能赎回？",
+      "kind": "new-article",
+      "status": "awaiting-materials",
+      "domainId": "crypto",
+      "topicId": "crypto-trading",
+      "seriesPlacements": [
+        {
+          "seriesId": "binance",
+          "stageId": null
+        },
+        {
+          "seriesId": "crypto-basics",
+          "stageId": "trade"
+        }
+      ],
+      "relatedArticleIds": [
+        "crypto-stablecoin-basics",
+        "biance-guide",
+        "okx-guide",
+        "bitget-exchange"
+      ],
+      "legacyPlanningKeys": [
+        "binance:chapter:5"
+      ],
+      "publicationApproval": "demand-reviewed-not-published"
+    },
+    {
+      "todoId": "seo-alphabet-share-classes",
+      "title": "GOOG 和 GOOGL 有什么区别？",
+      "readerQuestion": "想投资同一家谷歌公司，两个股票代码的投票权和经济权益有什么不同？",
+      "kind": "new-article",
+      "status": "awaiting-materials",
+      "domainId": "us-stocks",
+      "topicId": "us-stocks-trading",
+      "seriesPlacements": [],
+      "relatedArticleIds": [
+        "alphabet-business-earnings",
+        "us-stock-first-order",
+        "nasdaq-fund-company-earnings"
+      ],
+      "legacyPlanningKeys": [],
+      "publicationApproval": "demand-reviewed-not-published"
+    },
+    {
+      "todoId": "seo-eth-purchase",
+      "title": "第一次买以太币，怎样核对报价和到账？",
+      "readerQuestion": "花同样金额实际收到多少 ETH，在哪条网络？",
+      "kind": "new-article",
+      "status": "awaiting-materials",
+      "domainId": "crypto",
+      "topicId": "crypto-trading",
+      "seriesPlacements": [
+        {
+          "seriesId": "crypto-basics",
+          "stageId": "trade"
+        }
+      ],
+      "relatedArticleIds": [
+        "how-to-buy-bitcoin",
+        "crypto-first-steps",
+        "crypto-transfer-basics"
+      ],
+      "legacyPlanningKeys": [],
+      "publicationApproval": "demand-reviewed-not-published"
+    },
+    {
+      "todoId": "seo-btc-hardware-wallet",
+      "title": "买到的 BTC 怎样转入硬件钱包？",
+      "readerQuestion": "如何在硬件屏上核收款地址，再确认主网到账？",
+      "kind": "new-article",
+      "status": "awaiting-materials",
+      "domainId": "crypto",
+      "topicId": "crypto-wallets",
+      "seriesPlacements": [
+        {
+          "seriesId": "crypto-basics",
+          "stageId": "transfer"
+        }
+      ],
+      "relatedArticleIds": [
+        "how-to-buy-bitcoin",
+        "crypto-wallet-first-use",
+        "crypto-transfer-basics"
+      ],
+      "legacyPlanningKeys": [],
+      "publicationApproval": "demand-reviewed-not-published"
+    },
+    {
+      "todoId": "seo-hk-phone-number",
+      "title": "香港手机卡在内地怎么收短信和保号？",
+      "readerQuestion": "我需要长期保留香港号码，旅行流量包可以替代吗？",
+      "kind": "new-article",
+      "status": "awaiting-materials",
+      "domainId": "cross-border",
+      "topicId": "cross-border-preparation",
+      "seriesPlacements": [
+        {
+          "seriesId": "overseas",
+          "stageId": "mobile"
+        }
+      ],
+      "relatedArticleIds": [
+        "overseas-mobile-basics",
+        "overseas-start"
+      ],
+      "legacyPlanningKeys": [],
+      "publicationApproval": "demand-reviewed-not-published"
+    },
+    {
+      "todoId": "seo-magnificent-seven-holdings",
+      "title": "想用一只 ETF 持有美股七巨头，MAGS 和 QQQ 差在哪？",
+      "readerQuestion": "七巨头 ETF 实际持有哪些公司，和买 QQQ 的敞口差多少？",
+      "kind": "new-article",
+      "status": "awaiting-materials",
+      "domainId": "etf",
+      "topicId": "etf-selection",
+      "seriesPlacements": [
+        {
+          "seriesId": "nasdaq-investing",
+          "stageId": "compare"
+        }
+      ],
+      "relatedArticleIds": [
+        "etf-nasdaq-vs-sp500",
+        "etf-major-products",
+        "nasdaq-fund-company-earnings"
+      ],
+      "legacyPlanningKeys": [],
+      "publicationApproval": "demand-reviewed-not-published"
+    },
+    {
+      "todoId": "seo-gemini-membership",
+      "title": "Gemini 个人订阅和家庭共享怎么选、怎么开？",
+      "readerQuestion": "我看到的会员权益是否对所在地区和家庭成员都开放？",
+      "kind": "new-article",
+      "status": "awaiting-materials",
+      "domainId": "ai",
+      "topicId": "ai-subscriptions",
+      "seriesPlacements": [
+        {
+          "seriesId": "ai-reading",
+          "stageId": "subscription"
+        }
+      ],
+      "relatedArticleIds": [
+        "chatgpt-how-to-subscribe",
+        "claude-how-to-subscribe",
+        "gamsgo-guide"
+      ],
+      "legacyPlanningKeys": [],
+      "publicationApproval": "demand-reviewed-not-published"
+    },
+    {
+      "todoId": "seo-w8ben-investor",
+      "title": "美股券商要求 W-8BEN 时，个人如何看懂并填写？",
+      "readerQuestion": "不同券商要求提交的 W-8BEN 各字段怎样对应我的身份，何时需要更新？",
+      "kind": "new-article",
+      "status": "awaiting-materials",
+      "domainId": "cross-border",
+      "topicId": "cross-border-brokers",
+      "seriesPlacements": [
+        {
+          "seriesId": "us-stock-funding",
+          "stageId": "accounts"
+        }
+      ],
+      "relatedArticleIds": [
+        "IBKR",
+        "jiaxin",
+        "us-stock-account-basics",
+        "diyi",
+        "bbae-schwab-ibkr-comparison"
+      ],
+      "legacyPlanningKeys": [],
+      "publicationApproval": "demand-reviewed-not-published"
+    },
+    {
+      "todoId": "seo-hk-bank-home-remittance",
+      "title": "从香港银行汇回内地本人账户，怎样核对收付款？",
+      "readerQuestion": "汇出币种、收款行要求和中间费用应在哪里核对？",
+      "kind": "new-article",
+      "status": "awaiting-materials",
+      "domainId": "cross-border",
+      "topicId": "cross-border-transfers",
+      "seriesPlacements": [
+        {
+          "seriesId": "hk-stock-funding",
+          "stageId": "transfers"
+        }
+      ],
+      "relatedArticleIds": [
+        "bank-fx-transfer-cost",
+        "safepal-bank-remittance",
+        "bank-account-preparation",
+        "jianhang",
+        "zhongan-intro"
+      ],
+      "legacyPlanningKeys": [],
+      "publicationApproval": "demand-reviewed-not-published"
+    }
+  ]
+}

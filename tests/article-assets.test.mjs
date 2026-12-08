@@ -5,6 +5,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import ts from 'typescript';
+import { loadTsModule } from './helpers/load-ts-module.mjs';
 
 const require = createRequire(import.meta.url);
 const { nodeFileTrace } = require('next/dist/compiled/@vercel/nft');
@@ -31,16 +32,8 @@ test('article loader traces Markdown, not the static image library', async () =>
 });
 
 test('VIP article images use static URLs without changing article metadata', () => {
-  const compiled = ts.transpileModule(source, {
-    compilerOptions: {
-      target: ts.ScriptTarget.ES2020,
-      module: ts.ModuleKind.CommonJS,
-      esModuleInterop: true,
-    },
-  }).outputText;
-  const module = { exports: {} };
-  new Function('require', 'module', 'exports', compiled)(require, module, module.exports);
-  const articles = module.exports.loadFsArticles();
+  const { loadFsArticles } = loadTsModule('lib/articles-fs.ts');
+  const articles = loadFsArticles();
   const intro = articles.find(article => article.id === 'VIP');
   const journal = articles.find(article => article.id === 'VIP001');
   assert.ok(intro?.content.includes('/content/articles/VIP/0.webp'));

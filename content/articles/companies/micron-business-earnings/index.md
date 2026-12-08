@@ -1,7 +1,7 @@
 ---
 id: micron-business-earnings
 seoTitle: 美光财报怎么看？DRAM、NAND 与 HBM 怎样影响利润
-slug: micron-dram-nand-hbm-and-earnings
+slug: micron-memory-business
 title: 美光靠什么赚钱？从 DRAM、NAND 到 HBM，怎样读懂它的财报
 categoryId: companies
 articleType: research

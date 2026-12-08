@@ -53,7 +53,7 @@ export function MembershipForm({ userId, currentTier, mode = "full" }: Membershi
           value={membershipTier}
           onChange={(event) => setMembershipTier(event.target.value as keyof typeof membershipTierLabels)}
           disabled={!canEdit}
-          className="mt-2 h-12 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none transition focus:border-amber-400 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+          className="mt-2 h-12 w-full rounded-xl border border-[var(--sample-line)] bg-[var(--sample-paper)] px-3 text-sm text-slate-900 outline-none transition focus:border-[var(--sample-blue-line)] dark:text-white"
         >
           {options.map(([value, label]) => (
             <option key={value} value={value}>
@@ -68,13 +68,13 @@ export function MembershipForm({ userId, currentTier, mode = "full" }: Membershi
         placeholder={mode === "vip-only" ? "升级 VIP 备注，可选" : "内部备注，可选"}
         rows={3}
         disabled={!canEdit}
-        className="w-full resize-none rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-amber-400 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+        className="w-full resize-none rounded-xl border border-[var(--sample-line)] bg-[var(--sample-paper)] px-3 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[var(--sample-blue-line)] dark:text-white"
       />
       <Button
         type="button"
         disabled={isPending || !canEdit}
         onClick={submit}
-        className="h-12 w-full rounded-xl bg-slate-950 text-amber-300 hover:bg-slate-900 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100"
+        className="h-12 w-full rounded-xl bg-[var(--site-action)] text-white hover:bg-[var(--site-action-hover)]"
       >
         {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}
         {mode === "vip-only" ? "升级为 Wise VIP" : "保存会员状态"}

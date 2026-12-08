@@ -1,54 +1,27 @@
-'use client';
+"use client";
 
-// @ts-ignore
+import { CircleAlert } from "lucide-react";
+import styles from "./status-page.module.css";
 
-export default function GlobalError({
-  error,
-  reset,
-}: {
+export default function GlobalError({ error, reset }: {
   error: Error & { digest?: string };
   reset: () => void;
 }) {
   return (
     <html lang="zh-CN">
-      <body style={{ margin: 0, padding: 0 }}>
-        <div style={{ 
-          display: 'flex', 
-          minHeight: '100vh', 
-          flexDirection: 'column', 
-          alignItems: 'center', 
-          justifyContent: 'center', 
-          padding: '1rem' 
-        }}>
-          <div style={{ maxWidth: '28rem', width: '100%', textAlign: 'center' }}>
-            <h1 style={{ fontSize: '2.25rem', fontWeight: 'bold', marginBottom: '1rem' }}>
-              严重错误
-            </h1>
-            <p style={{ marginBottom: '1rem', color: '#666' }}>
-              {error.message || '应用程序发生了严重错误'}
-            </p>
-            {error.digest && (
-              <p style={{ fontSize: '0.75rem', color: '#999', fontFamily: 'monospace', marginBottom: '1rem' }}>
-                错误 ID: {error.digest}
-              </p>
-            )}
-            <button
-              onClick={reset}
-              style={{
-                padding: '0.5rem 1rem',
-                backgroundColor: '#3b82f6',
-                color: 'white',
-                borderRadius: '0.375rem',
-                border: 'none',
-                cursor: 'pointer'
-              }}
-            >
-              重试
-            </button>
-          </div>
+      <body className={styles.rootError}>
+        <div className={styles.page}>
+          <section className={styles.card} role="alert">
+            <span className={styles.tile}><CircleAlert size={21} aria-hidden /></span>
+            <h1>应用程序暂时无法加载</h1>
+            <p>{error.message || "应用程序发生了严重错误"}</p>
+            {error.digest && <code>错误 ID {error.digest}</code>}
+            <div className={styles.actions}>
+              <button type="button" className={`${styles.action} ${styles.primary}`} onClick={reset}>重试</button>
+            </div>
+          </section>
         </div>
       </body>
     </html>
   );
 }
-

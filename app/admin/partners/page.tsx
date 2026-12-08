@@ -41,13 +41,13 @@ export default async function AdminPartnersPage() {
 
   return (
     <AdminShell>
-        <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 md:p-8">
+        <section className="rounded-3xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-6 shadow-sm md:p-8">
           <h1 className="font-heading text-3xl font-black md:text-4xl">合作方配置</h1>
           <p className="mt-2 text-sm leading-7 text-slate-500 dark:text-slate-400">
             这里决定哪些渠道可以提交 VIP 核验，以及哪些渠道未来可参与 SVIP 资格判断。
           </p>
           {isMockAdmin && !isDatabaseConfigured() && (
-            <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-bold text-amber-800 dark:border-amber-900/40 dark:bg-amber-950/30 dark:text-amber-200">
+            <p className="mt-4 rounded-xl border border-[var(--sample-blue-line)] bg-[var(--sample-blue-tint)] px-4 py-3 text-sm font-bold text-[var(--sample-blue-ink)]">
               本地预览数据：新增和编辑合作方只返回 mock 成功，不会保存。
             </p>
           )}

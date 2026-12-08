@@ -15,6 +15,7 @@ const localDependencies = new Map([
   ['./article-routes', 'lib/article-routes.ts'],
   ['./article-covers', 'lib/article-covers.ts'],
   ['./articles-data', 'lib/articles-data.ts'],
+  ['./article-taxonomy', 'lib/article-taxonomy.ts'],
   ['./articles-fs', 'lib/articles-fs.ts'],
 ]);
 
@@ -32,6 +33,7 @@ function loadLocalModule(relativePath) {
   const module = { exports: {} };
   const localRequire = name => {
     if (name.endsWith('article-url-registry.json')) return { __esModule: true, default: JSON.parse(fs.readFileSync(new URL('../lib/article-url-registry.json', import.meta.url), 'utf8')) };
+    if (name.endsWith('article-taxonomy-data.json')) return { __esModule: true, default: JSON.parse(fs.readFileSync(new URL('../lib/article-taxonomy-data.json', import.meta.url), 'utf8')) };
 
     if (name === 'fs') return fs;
     if (name === 'path') return path;
@@ -79,7 +81,7 @@ test('the prediction article loads from its real Markdown as a top-level categor
 test('the prediction article has a unique source ID and a working canonical slug and a preserved unique legacy UID route', () => {
   const uid = genUid('predict');
   assert.match(uid, /^[a-zA-Z0-9]{8}$/);
-  assert.equal(getArticleRoute(article), `/articles/${article.slug}`);
+  assert.equal(getArticleRoute(article), `/articles/crypto/${article.slug}`);
   assert.equal(getArticleByRoute('predict', uid)?.id, article.id);
   assert.deepEqual(getAllArticles().filter(item => genUid(item.id) === uid).map(item => item.id), ['predict']);
 
@@ -157,7 +159,8 @@ test('all six exchange registration links and invitation codes match the live re
   const cex = getPerks2Section('crypto').subcategories.find(category => category.slug === 'uex-exchange');
   const links = [...article.content.matchAll(/(?<!!)\[([^\]]+)\]\(((?:https?:\/\/|\/)[^)]+)\)/g)]
     .map(([, label, url]) => ({ label, url }));
-  const absoluteHref = href => new URL(href, 'https://www.wise-invest.org').href;
+  const { canonicalArticleHref } = loadTsModule('lib/article-routes.ts');
+  const absoluteHref = href => new URL(canonicalArticleHref(href), 'https://www.wise-invest.org').href;
   for (const id of ['binance', 'bybit', 'bitget', 'okx', 'weex', 'gate']) {
     const product = cex.products.find(item => item.id === id);
     assert.ok(product, `Missing exchange in perk catalogue: ${id}`);
@@ -176,9 +179,8 @@ test('prediction-specific SEO keywords and FAQ do not fall back to unrelated art
   assert.ok(faqs.length > 0);
   assert.ok(faqs.some(item => item.question.includes('预测市场')));
   assert.ok(faqs.some(item => item.answer.includes('地区限制')));
-  const categoryPage = fs.readFileSync(path.join(root, 'app/articles/[categoryId]/page.tsx'), 'utf8');
-  const categorySeo = categoryPage.match(/\bpredict: \{[\s\S]*?\n  \}/)?.[0];
-  assert.ok(categorySeo, 'The category landing page needs prediction-market SEO');
-  assert.match(categorySeo, /title: ".*预测市场/);
-  assert.match(categorySeo, /description: ".*预测市场/);
+  const { getLegacyCategoryEntry, getTaxonomyNode } = loadTsModule('lib/article-taxonomy.ts');
+  const topic = getTaxonomyNode(getLegacyCategoryEntry('predict').destinationNodeId);
+  assert.ok(topic.entryArticleIds.includes(article.id));
+  assert.match(topic.description, /预测市场/);
 });

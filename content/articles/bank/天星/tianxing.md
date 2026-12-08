@@ -1,6 +1,6 @@
 ---
 id: tianxing-register
-slug: elebank-account-opening
+slug: elebank-account
 guideAudience: 准备访港申请大象银行，想对照原天星截图理解申请流程的读者 | 已提交银行申请，想区分补件、开户结果与转账条件的用户
 guideOutcomes: 确认天星、象象与大象银行的名称沿革，避免误下其他银行 App | 按证件、税务、出入境记录的顺序提交资料，并核对开户后收付款信息
 guidePrepare: 准备本人有效身份证、访港证件、可接收验证码的手机号和所需出入境记录；开户申请须在香港境内提交，资料按本人真实情况填写。

@@ -3,24 +3,11 @@
 // Read-only editorial audit. Run manually; findings never block builds or rewrite drafts.
 import fs from "node:fs";
 import path from "node:path";
-import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
-import ts from "typescript";
+import { createArticleModuleLoader } from "./lib/article-validation.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const require = createRequire(import.meta.url);
-const cache = new Map();
-function load(relativePath) {
-  const filename = path.join(root, relativePath);
-  if (cache.has(filename)) return cache.get(filename);
-  const compiled = ts.transpileModule(fs.readFileSync(filename, "utf8"), {
-    compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, esModuleInterop: true },
-  }).outputText;
-  const module = { exports: {} };
-  new Function("require", "module", "exports", compiled)(require, module, module.exports);
-  cache.set(filename, module.exports);
-  return module.exports;
-}
+const load = createArticleModuleLoader(root);
 
 // The real loader uses process.cwd() to locate articles; match the app's project root.
 process.chdir(root);

@@ -29,6 +29,8 @@ function loadModule(relativePath) {
   }).outputText;
   const requireMock = (name) => {
     if (name.endsWith('article-url-registry.json')) return { __esModule: true, default: JSON.parse(fs.readFileSync(new URL('../lib/article-url-registry.json', import.meta.url), 'utf8')) };
+    if (name.endsWith('article-taxonomy-data.json')) return { __esModule: true, default: JSON.parse(fs.readFileSync(new URL('../lib/article-taxonomy-data.json', import.meta.url), 'utf8')) };
+    if (name.endsWith('content-plans.json')) return { __esModule: true, default: JSON.parse(fs.readFileSync(new URL('../lib/content-plans.json', import.meta.url), 'utf8')) };
 
     if (name === "@/lib/article-reading-meter-server") return { requiresReadingRegistration: async () => false };
     if (name === 'fs') return fs;
@@ -36,7 +38,7 @@ function loadModule(relativePath) {
     if (name === 'next/cache') return { unstable_cache: (callback) => callback };
     if (name === 'react/jsx-runtime') return { jsx, jsxs: jsx, Fragment: 'fragment' };
     if (name === 'next/navigation') return { notFound: () => { throw new Error('not found'); } };
-    if (name === 'next/server') return { NextResponse: { json: (body, init) => ({ body, ...init }), next: () => ({ kind: 'next' }), redirect: (url) => ({ kind: 'redirect', url: String(url) }) } };
+    if (name === 'next/server') return { NextResponse: { json: (body, init) => ({ body, ...init }), next: () => ({ kind: 'next' }), redirect: (url, status) => ({ kind: 'redirect', url: String(url), status }) } };
     if (name === '@/app/articles/articles-content') return { ArticlesContent };
     if (name === '@/lib/identity/content-viewer') return { getContentViewerTier: async () => { identityReads++; if (failIdentity) throw new Error('Identity unavailable'); return viewerTier; } };
     if (name === '@/lib/prisma') return {
@@ -59,8 +61,13 @@ function loadModule(relativePath) {
 const { createArticlePreview, getArticlePreviewPercentage } = loadModule('lib/article-preview.ts');
 const { createContentPreview, canReadContentAccess, getContentAccessRule } = loadModule('lib/content-access.ts');
 const { getAllArticles, getArticleRoute } = loadModule('lib/articles.ts');
-const page = { default: async ({ params, searchParams }) => { const { categoryId, uid } = await params; const a = loadModule('lib/articles.ts').getAllArticles().find(a => a.categoryId === categoryId && (a.slug === uid || loadModule('lib/article-uid.ts').genUid(a.id) === uid)); if (!a) throw Error('not found'); return loadModule('app/articles/article-page.tsx').renderArticlePage(a, await searchParams); } };
+const page = loadModule('app/articles/[categoryId]/[uid]/page.tsx');
+function pageParams(article) {
+  const [, , categoryId, uid] = getArticleRoute(article).split('/');
+  return Promise.resolve({ categoryId, uid });
+}
 const api = loadModule('app/api/articles-fs/route.ts');
+const articleListRequest = { nextUrl: new URL('http://localhost/api/articles-fs'), headers: new Headers() };
 const accessApi = loadModule('app/api/content-access/check/route.ts');
 const { middleware } = loadModule('middleware.ts');
 const articles = getAllArticles();
@@ -69,7 +76,7 @@ const trial = createArticlePreview(journal);
 const secretEnding = '真正做成一个属于自己的丰收之年';
 
 test('VIP001 gets a complete-block prefix close to 35%, with the remaining text absent', () => {
-  assert.equal(getArticleRoute(journal), '/articles/market-outlook-2026-second-half');
+  assert.equal(getArticleRoute(journal), '/articles/us-stocks/market-outlook-2026-h2');
   assert.equal(getArticlePreviewPercentage(journal), 35);
   assert.ok(trial.length / journal.content.length > 0.33);
   assert.ok(trial.length / journal.content.length <= 0.35);
@@ -114,13 +121,13 @@ test('unmetered guests receive complete SSR articles while the list API contains
   viewerTier = null;
   failIdentity = true;
   identityReads = 0;
-  const response = await api.GET();
+  const response = await api.GET(articleListRequest);
   assert.equal(response.headers['Cache-Control'], 'no-store');
   assert.equal(response.body.length, articles.length);
   assert.ok(articles.length >= 91);
   for (const article of articles) {
     const route = getArticleRoute(article);
-    const tree = await page.default({ params: Promise.resolve({ categoryId: article.categoryId, uid: route.split('/').at(-1) }) });
+    const tree = await page.default({ params: pageParams(article) });
     const props = tree.props.children.find(child => child.type === ArticlesContent).props;
     assert.equal(getContentAccessRule(route).access, 'PUBLIC', article.id);
     assert.equal(props.initialArticle.content, article.content, article.id);
@@ -143,7 +150,7 @@ test('unmetered guests receive complete SSR articles while the list API contains
 test('members and VIP readers receive the same full body as guests', async () => {
   for (const tier of [null, 'MEMBER', 'VIP', 'VIP_PLUS']) {
     viewerTier = tier;
-    const tree = await page.default({ params: Promise.resolve({ categoryId: 'VIP', uid: 'WGa8Mm2t' }) });
+    const tree = await page.default({ params: pageParams(journal) });
     const props = tree.props.children.find(child => child.type === ArticlesContent).props;
     assert.equal(props.initialArticle.content, journal.content);
     assert.ok(props.initialArticle.content.includes(secretEnding));
@@ -160,9 +167,8 @@ test('series and map-route context survive without a login wall', async () => {
     ['bitget-referral', 'exchange-referral'],
   ]) {
     const article = articles.find(item => item.id === id);
-    const uid = getArticleRoute(article).split('/').at(-1);
     for (const requestedSeries of [undefined, series]) {
-      const tree = await page.default({ params: Promise.resolve({ categoryId: article.categoryId, uid }), searchParams: Promise.resolve({ series: requestedSeries, route }) });
+      const tree = await page.default({ params: pageParams(article), searchParams: Promise.resolve({ series: requestedSeries, route }) });
       const props = tree.props.children.find(child => child.type === ArticlesContent).props;
       if (requestedSeries) assert.equal(props.initialSeriesId, series);
       assert.equal(props.initialMapRouteId, route);
@@ -174,15 +180,19 @@ test('series and map-route context survive without a login wall', async () => {
 });
 
 test('unrelated series parameters do not create a fake learning path', async () => {
-  const tree = await page.default({ params: Promise.resolve({ categoryId: 'VIP', uid: 'WGa8Mm2t' }), searchParams: Promise.resolve({ series: 'overseas' }) });
+  const tree = await page.default({ params: pageParams(journal), searchParams: Promise.resolve({ series: 'overseas' }) });
   const props = tree.props.children.find(child => child.type === ArticlesContent).props;
   assert.equal(props.initialSeriesId, undefined);
   assert.equal(props.initialArticle.content, journal.content);
 });
 
 test('anonymous account and admin routes remain protected while articles stay public', () => {
-  for (const pathname of ['/articles/market-outlook-2026-second-half', '/articles/series/exchange-referral', '/account', '/admin/content', '/roadmap/private-route']) {
-    const result = middleware({ url: 'http://localhost' + pathname, nextUrl: new URL('http://localhost' + pathname), cookies: { get: () => undefined } });
+  const previous = new URL('http://localhost/articles/research/market-outlook-2026-second-half?series=example');
+  const moved = middleware({ url: previous.href, nextUrl: previous, headers: new Headers(), cookies: { get: () => undefined } });
+  assert.equal(moved.status, 308);
+  assert.equal(moved.url, 'http://localhost/articles/us-stocks/market-outlook-2026-h2?series=example');
+  for (const pathname of ['/articles/us-stocks/market-outlook-2026-h2', '/articles/series/exchange-referral', '/account', '/admin/content', '/roadmap/private-route']) {
+    const result = middleware({ url: 'http://localhost' + pathname, nextUrl: new URL('http://localhost' + pathname), headers: new Headers(), cookies: { get: () => undefined } });
     assert.equal(result.kind, pathname.startsWith('/articles/') ? 'next' : 'redirect');
     if (result.kind === 'redirect') assert.equal(new URL(result.url).pathname, '/login');
   }

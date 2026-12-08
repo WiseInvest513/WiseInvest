@@ -3,6 +3,7 @@ import { Inter, Nunito, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import { SiteContent } from "@/components/site-content";
 import { Toaster } from "sonner";
 import { ThemeProvider } from "@/components/theme-provider";
 import Script from "next/script";
@@ -55,9 +56,12 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: [{ url: "/wise-invest-icon.svg", type: "image/svg+xml", sizes: "any" }],
-    shortcut: "/wise-invest-icon.svg",
-    apple: "/apple-touch-icon.png",
+    icon: [
+      { url: "/favicon-32.png?v=orbit-c1", type: "image/png", sizes: "32x32" },
+      { url: "/wise-invest-icon.svg?v=orbit-c1", type: "image/svg+xml", sizes: "any" },
+    ],
+    shortcut: "/wise-invest-icon.svg?v=orbit-c1",
+    apple: "/apple-touch-icon.png?v=orbit-c1",
   },
   openGraph: {
     title: `${siteConfig.name} - 专业的投资内容平台`,
@@ -127,7 +131,7 @@ export default function RootLayout({
           {/* 春节烟花：下次春节取消注释 */}
           {/* <SingleFireworkOverlay /> */}
           <Navbar />
-          <main className="flex-1">{children}</main>
+          <SiteContent>{children}</SiteContent>
           <Footer />
           <Script id="wise-global-popup-script" src="/wise-popup.js" strategy="afterInteractive" data-site="main" data-config-url="/api/public/popup" />
           <Toaster position="bottom-right" richColors />

@@ -19,6 +19,8 @@ function loadModule(relativePath) {
   }).outputText;
   const requireMock = (name) => {
     if (name.endsWith('article-url-registry.json')) return { __esModule: true, default: JSON.parse(fs.readFileSync(new URL('../lib/article-url-registry.json', import.meta.url), 'utf8')) };
+    if (name.endsWith('content-plans.json')) return { __esModule: true, default: JSON.parse(fs.readFileSync(new URL('../lib/content-plans.json', import.meta.url), 'utf8')) };
+    if (name.endsWith('article-taxonomy-data.json')) return { __esModule: true, default: JSON.parse(fs.readFileSync(new URL('../lib/article-taxonomy-data.json', import.meta.url), 'utf8')) };
 
     if (name === 'fs') return fs;
     if (name === 'path') return path;
@@ -101,7 +103,7 @@ test('display overrides do not mutate published metadata, IDs or article routes'
     assert.ok(!Object.hasOwn(recommended, 'lockedContent'));
   }
   assert.deepEqual(listItems, originalItems);
-  assert.equal(getArticleRoute(getRecommendedArticles(listItems).find(article => article.id === 'BBAE')), '/articles/bbae-account-opening-and-funding');
+  assert.equal(getArticleRoute(getRecommendedArticles(listItems).find(article => article.id === 'BBAE')), '/articles/cross-border/bbae-account');
 });
 
 test('missing source articles are omitted without inventing placeholder entries', () => {
@@ -119,7 +121,7 @@ test('series are clearly planned metadata, with no fabricated chapters, articles
   assert.equal(binance.status, 'updating');
   assert.equal(binance.existingArticleId, 'biance-guide');
   assert.ok(binance.chapters.every(chapter => !chapter.articleId));
-  assert.ok(binance.chapters.every(chapter => chapter.summary && /规划中/.test(chapter.summary)));
+  assert.ok(binance.chapters.every(chapter => chapter.summary && /待补充/.test(chapter.summary)));
   assert.ok(!articles.some(article => article.id === 'binance'), 'a series plan must not become a published article');
   assert.ok(!Object.hasOwn(binance, 'content'));
   const crypto = articleSeries.find(series => series.id === 'crypto-basics');
@@ -132,7 +134,7 @@ test('series are clearly planned metadata, with no fabricated chapters, articles
     'crypto-wallet-permissions', 'crypto-practice-check', 'crypto-spot-futures', 'crypto-c2c-freeze',
   ]);
   assert.ok(crypto.chapters.every(chapter => articles.some(article => article.id === chapter.articleId)));
-  assert.equal(articleSeries[1].chapters.length, 6);
+  assert.equal(articleSeries[1].chapters.length, 1);
   assert.ok(!Object.hasOwn(articleSeries[0], 'existingArticleId'));
 });
 
@@ -141,11 +143,10 @@ test('the existing Binance guide remains a separate real article, not six repeat
   assert.equal(binance.existingArticleId, 'biance-guide');
   const existing = articles.find(article => article.id === binance.existingArticleId);
   assert.ok(existing);
-  assert.equal(getArticleRoute(existing), '/articles/how-to-buy-crypto-on-binance');
+  assert.equal(getArticleRoute(existing), '/articles/crypto/binance-beginners-guide');
   assert.ok(binance.chapters.every(chapter => !chapter.articleId));
-  for (const topic of ['产品介绍', '注册', '认证', '安全', '入金', '买币', '福利政策', '常用产品', '钱包', '生态']) {
-    assert.ok(binance.chapters.some(chapter => chapter.title.includes(topic)), `Missing planned topic: ${topic}`);
-  }
+  assert.deepEqual(binance.chapters.map(chapter => chapter.todoId), ['seo-exchange-yield-mechanics']);
+  assert.doesNotMatch(binance.introduction, /六篇|拆章规划/);
 });
 
 test('series search covers titles, descriptions and planned chapter titles', () => {
@@ -183,22 +184,21 @@ test('retained series cover assets remain available', () => {
   }
 });
 
-test('overseas starts with orientation and groups seven distinct articles plus a Telegram plan', () => {
+test('overseas groups seven real articles without promoting internal Telegram research', () => {
   const overseas = articleSeries.find(series => series.id === 'overseas');
   assert.equal(overseas.status, 'updating');
   assert.equal(overseas.kind, 'tutorial');
   assert.deepEqual(overseas.stages.map(stage => stage.id), ['start', 'accounts', 'mobile']);
-  assert.deepEqual(overseas.chapters.map(chapter => chapter.articleId), ['overseas-start', 'google-id', 'AppleID', undefined, 'overseas-mobile-basics', 'giffgaff-guide', 'xesim-guide', 'beesim-guide']);
+  assert.deepEqual(overseas.chapters.map(chapter => chapter.articleId), ['overseas-start', 'google-id', 'AppleID', 'overseas-mobile-basics', 'giffgaff-guide', 'xesim-guide', 'beesim-guide']);
   const published = overseas.chapters.filter(chapter => chapter.articleId);
   assert.equal(new Set(published.map(chapter => chapter.articleId)).size, 7);
   const planned = overseas.chapters.filter(chapter => !chapter.articleId);
-  assert.equal(planned.length, 1);
-  assert.equal(planned[0].title, 'Telegram 注册');
-  assert.equal(planned[0].stageId, 'accounts');
+  assert.equal(planned.length, 0);
+  assert.doesNotMatch(overseas.introduction, /Telegram/);
   for (const chapter of published) {
     const article = articles.find(article => article.id === chapter.articleId);
     assert.ok(article, `Missing article: ${chapter.articleId}`);
-    assert.match(getArticleRoute(article), /^\/articles\/[a-z0-9]+(?:-[a-z0-9]+)*$/);
+    assert.match(getArticleRoute(article), /^\/articles\/[a-z][a-z-]*\/[a-z0-9]+(?:-[a-z0-9]+)*$/);
   }
 });
 
@@ -231,26 +231,25 @@ test('unpublished or missing chapters have no href and are skipped by reading na
   const partial = listItems.filter(article => article.id !== 'AppleID');
   const state = getSeriesReadingState(series, partial, 'google-id');
   assert.equal(state.chapters.find(chapter => chapter.articleId === 'AppleID').href, undefined);
-  assert.equal(state.chapters.find(chapter => chapter.title === 'Telegram 注册').href, undefined);
+  assert.equal(state.chapters.find(chapter => chapter.title === 'Telegram 注册'), undefined);
   assert.equal(state.next.articleId, 'overseas-mobile-basics');
   assert.equal(getSeriesReadingState(series, [], 'google-id').currentIndex, -1);
   assert.equal(getSeriesReadingState(series, []).first, undefined);
   const binance = getSeriesReadingState(getArticleSeries('binance'), listItems);
   assert.equal(binance.first, undefined);
   assert.equal(binance.publishedCount, 0);
-  assert.equal(binance.existingHref, '/articles/how-to-buy-crypto-on-binance?series=binance');
+  assert.equal(binance.existingHref, '/articles/crypto/binance-beginners-guide?series=binance');
   assert.ok(binance.chapters.every(chapter => !chapter.href));
 });
 
-test('exchange referral publishes Binance and Bitget while skipping three unlinked plans', () => {
+test('exchange referral links two real guides without publishing maintenance tasks as new chapters', () => {
   const series = getArticleSeries('exchange-referral');
   assert.equal(series.kind, 'topic');
   assert.equal(series.status, 'updating');
-  assert.equal(series.chapters.length, 5);
+  assert.equal(series.chapters.length, 2);
   assert.equal(series.chapters[0].articleId, 'binance-referral');
-  assert.equal(series.chapters[2].articleId, 'bitget-referral');
-  assert.deepEqual([1, 3, 4].map(index => Object.keys(series.chapters[index]).sort()), Array.from({ length: 3 }, () => ['summary', 'title']));
-  assert.ok([1, 3, 4].every(index => /待补写/.test(series.chapters[index].summary)));
+  assert.equal(series.chapters[1].articleId, 'bitget-referral');
+  assert.ok(series.chapters.every(chapter => chapter.articleId && !chapter.todoId));
   assert.match(series.introduction, /各平台规则独立核实/);
   const article = articles.find(item => item.id === 'binance-referral');
   assert.ok(article, 'The linked Binance article must actually exist');
@@ -260,16 +259,16 @@ test('exchange referral publishes Binance and Bitget while skipping three unlink
   assert.equal(reading.first.href, `${getArticleRoute(article)}?series=exchange-referral`);
   assert.equal(reading.previous, undefined);
   assert.equal(reading.next.articleId, 'bitget-referral');
-  assert.equal(reading.next.href, '/articles/bitget-referral-code-change-and-binding?series=exchange-referral');
-  assert.ok([1, 3, 4].every(index => reading.chapters[index].href === undefined));
+  assert.equal(reading.next.href, '/articles/crypto/bitget-referral-code-changes?series=exchange-referral');
+  assert.ok(reading.chapters.every(chapter => chapter.href));
   const bitget = articles.find(item => item.id === 'bitget-referral');
   assert.ok(bitget, 'The linked Bitget article must actually exist');
-  assert.equal(getArticleRoute(bitget), '/articles/bitget-referral-code-change-and-binding');
+  assert.equal(getArticleRoute(bitget), '/articles/crypto/bitget-referral-code-changes');
   const bitgetReading = getSeriesReadingState(series, listItems, bitget.id);
-  assert.equal(bitgetReading.currentIndex, 2);
+  assert.equal(bitgetReading.currentIndex, 1);
   assert.equal(bitgetReading.publishedCount, 2);
   assert.equal(bitgetReading.previous.articleId, 'binance-referral');
-  assert.equal(bitgetReading.previous.href, '/articles/add-binance-referral-code-after-registration?series=exchange-referral');
+  assert.equal(bitgetReading.previous.href, '/articles/crypto/binance-missing-referral-code?series=exchange-referral');
   assert.equal(bitgetReading.next, undefined);
   assert.equal(getArticleSeries('exchange-referral', 'biance-guide'), undefined);
 });
@@ -281,18 +280,19 @@ test('topic navigation uses neutral reading copy and omits an empty learning-out
   const context = { series, reading, articleId: 'binance-referral' };
   const overview = SeriesOverview(context);
   const text = renderedText(overview);
-  assert.match(text, /2 篇已发布 · 5 篇内容/);
+  assert.match(text, /2 篇已发布/);
+  assert.doesNotMatch(text, /项待补充/);
   assert.match(text, /开始阅读/);
   assert.match(text, /内容目录/);
   assert.doesNotMatch(text, /开始学习|学习目录|你将在这个系列学到/);
   assert.ok(!renderedNodes(overview).some(node => node?.props?.id === 'series-learning-heading'));
-  assert.equal(renderedNodes(overview).filter(node => node?.props?.['aria-disabled'] === 'true').length, 3);
+  assert.equal(renderedNodes(overview).filter(node => node?.props?.['data-todo-id']).length, 0);
   assert.match(renderedText(SeriesNavigation(context)), /第 1 篇/);
-  assert.match(renderedText(SeriesPagination({ ...context, compact: true })), /第 1 \/ 5 篇/);
+  assert.match(renderedText(SeriesPagination({ ...context, compact: true })), /第 1 \/ 2 篇/);
   assert.equal(renderedNodes(SeriesPagination({ ...context, compact: true })).filter(node => node?.type === 'button' && node.props.disabled).length, 1);
   const lastContext = { series, reading: getSeriesReadingState(series, available, 'bitget-referral'), articleId: 'bitget-referral' };
   assert.match(renderedText(SeriesPagination(lastContext)), /后续文章持续更新/);
-  assert.match(renderedText(SeriesPagination({ ...lastContext, compact: true })), /第 3 \/ 5 篇/);
+  assert.match(renderedText(SeriesPagination({ ...lastContext, compact: true })), /第 2 \/ 2 篇/);
 });
 
 test('topic classification stays independent from per-article reading guides', () => {
@@ -305,7 +305,7 @@ test('topic classification stays independent from per-article reading guides', (
   assert.doesNotMatch(source, /shouldShowGuideProfile|defaultGuideProfile/);
 });
 
-test('staged tutorial overview and navigation explain the phases and fold the Telegram plan', () => {
+test('staged tutorial keeps learning phases while hiding unapproved Telegram research', () => {
   const series = getArticleSeries('overseas');
   const reading = getSeriesReadingState(series, listItems, 'google-id');
   const context = { series, reading, articles: listItems, articleId: 'google-id' };
@@ -316,8 +316,7 @@ test('staged tutorial overview and navigation explain the phases and fold the Te
   const overview = renderedNodes(SeriesOverview(context));
   assert.deepEqual(overview.filter(node => node?.type === 'section' && node.props.id?.startsWith('stage-')).map(node => node.props.id), ['stage-start', 'stage-accounts', 'stage-mobile']);
   const plan = overview.find(node => node?.type === 'details' && renderedText(node).includes('Telegram 注册'));
-  assert.ok(plan && !plan.props.open);
-  assert.ok(!renderedNodes(plan).some(node => node?.type === 'a'));
+  assert.equal(plan, undefined);
   const navigation = renderedNodes(SeriesNavigation(context));
   const toggles = navigation.filter(node => node?.type === 'button' && node.props['aria-controls']);
   assert.deepEqual(toggles.map(node => node.props['aria-expanded']), [false, true, false]);
@@ -351,7 +350,7 @@ test('overseas readiness map links real preparation articles and preserves condi
   assert.ok(!renderedNodes(SeriesOverview({ series: other, reading: getSeriesReadingState(other, listItems), articles: listItems })).some(node => node?.props?.['data-overseas-readiness']));
 });
 
-test('learning paths group distinct published articles into valid stages and allow only the named bank placeholder', () => {
+test('learning paths group distinct published articles into valid stages without internal bank placeholders', () => {
   const paths = articleSeries.filter(series => series.kind === 'path');
   assert.equal(paths.length, 8);
   for (const series of paths) {
@@ -362,11 +361,7 @@ test('learning paths group distinct published articles into valid stages and all
     for (const chapter of series.chapters) {
       assert.ok(series.stages.some(stage => stage.id === chapter.stageId), `Missing stage ${chapter.stageId}`);
       assert.ok(!Object.hasOwn(chapter, 'content'), 'existing article bodies must not be duplicated');
-      if (!chapter.articleId) {
-        assert.equal(series.id, 'us-stock-zero-to-one');
-        assert.deepEqual(chapter, { title: '华美银行开户', stageId: 'banks', summary: '规划中（不可点开）：华美／East West 开户文尚未发表，仅占位；勿当作已有教程。' });
-        continue;
-      }
+      assert.ok(chapter.articleId);
       assert.ok(articles.some(article => article.id === chapter.articleId), `Missing ${chapter.articleId}`);
     }
     assert.equal(getSeriesReadingState(series, listItems).publishedCount, series.chapters.filter(chapter => chapter.articleId).length);
@@ -393,19 +388,17 @@ test('the independent US investing curriculum starts with the new introduction a
   assert.equal(getMapArticleSeries('hk-card-to-hk-broker').id, 'hk-stock-funding');
 });
 
-test('the East West Bank chapter is visible planning, never a fake article link or next-reading destination', () => {
+test('the East West Bank research candidate is absent from public planning and reading navigation', () => {
   const series = getArticleSeries('us-stock-zero-to-one');
   const reading = getSeriesReadingState(series, listItems, 'tianxing-register');
   const placeholder = reading.chapters.find(chapter => chapter.title === '华美银行开户');
-  assert.equal(placeholder.articleId, undefined);
-  assert.equal(placeholder.href, undefined);
-  assert.equal(reading.chapters.filter(chapter => !chapter.href).length, 1);
+  assert.equal(placeholder, undefined);
+  assert.equal(reading.chapters.filter(chapter => !chapter.href).length, 0);
   assert.equal(reading.next.articleId, 'bbae-schwab-ibkr-comparison');
   const overview = renderedNodes(SeriesOverview({ series, reading, articles: listItems }));
-  const planning = overview.find(node => node?.props?.['aria-disabled'] === 'true' && renderedText(node).includes('华美银行开户'));
-  assert.ok(planning, 'the bank placeholder stays visible and explicitly disabled');
-  assert.ok(!renderedNodes(planning).some(node => node?.props?.href));
-  assert.match(renderedText(planning), /筹备|待更新/);
+  const planning = overview.find(node => node?.props?.['data-todo-id'] === 'seo-east-west-bank-account');
+  assert.equal(planning, undefined);
+  assert.doesNotMatch(series.stages.find(stage => stage.id === 'banks').description, /华美|待写/);
   assert.ok(!articles.some(article => /华美银行/.test(article.title)), 'the series placeholder must not publish an empty bank article');
 });
 
@@ -526,9 +519,9 @@ test('map teaching panels include the crypto curriculum, contextual chapters and
   assert.ok(links.every(node => node.props.href.includes('route=traditional-us-stocks')));
   const partial = RoadmapLearning({ routeId: 'traditional-us-stocks', articles: [], relatedArticles: [] });
   assert.equal(renderedNodes(partial).filter(node => node.type === 'a').length, 1, 'missing articles must not become working-looking links');
-  const fallback = RoadmapLearning({ routeId: 'onchain-us-stocks', articles: listItems, relatedArticles: [{ title: '已有教程', href: '/articles/how-to-buy-crypto-on-binance' }] });
+  const fallback = RoadmapLearning({ routeId: 'onchain-us-stocks', articles: listItems, relatedArticles: [{ title: '已有教程', href: '/articles/crypto/binance-beginners-guide' }] });
   assert.match(renderedText(fallback), /已有相关文章/);
-  assert.equal(renderedNodes(fallback).find(node => node.type === 'a').props.href, '/articles/how-to-buy-crypto-on-binance');
+  assert.equal(renderedNodes(fallback).find(node => node.type === 'a').props.href, '/articles/crypto/binance-beginners-guide');
   assert.equal(RoadmapLearning({ routeId: 'unknown', articles: listItems, relatedArticles: [] }), null);
 });
 

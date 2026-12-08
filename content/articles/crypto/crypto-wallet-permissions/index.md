@@ -1,7 +1,7 @@
 ---
 id: crypto-wallet-permissions
 seoTitle: 钱包授权和签名有什么区别？Approve、撤销授权与防骗
-slug: crypto-wallet-approvals-and-signatures
+slug: wallet-approvals-and-signatures
 title: 连接钱包以后发生了什么？授权、签名与常见骗局
 categoryId: crypto
 articleType: concept

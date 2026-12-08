@@ -1,7 +1,7 @@
 ---
 id: overseas-start
 seoTitle: 使用海外 App 要准备什么？Google、Apple 账号与手机号
-slug: overseas-accounts-apps-and-phone-setup
+slug: overseas-app-setup
 title: 出海准备从哪里开始：账号、应用下载与手机号
 categoryId: outside
 articleType: overview

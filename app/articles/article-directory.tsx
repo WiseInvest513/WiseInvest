@@ -5,23 +5,49 @@ import Link from "next/link";
 import Image from "next/image";
 import * as Dialog from "@radix-ui/react-dialog";
 import * as Tabs from "@radix-ui/react-tabs";
-import { ChevronRight, X } from "lucide-react";
-import { categories } from "@/lib/articles-data";
+import {
+  ArrowLeftRight, BadgeDollarSign, Blocks, BookOpen, BriefcaseBusiness, Building2,
+  CalendarClock, CandlestickChart, ChartNoAxesCombined, ChevronRight, Coins,
+  CreditCard, Factory, FileChartColumn, Globe2, Landmark, ListFilter, PanelLeft,
+  Receipt, Send, ShieldCheck, ShoppingCart, Wallet, Workflow, X, type LucideIcon,
+} from "lucide-react";
+import { articleDomains, getDomainTopics, getDomainForNode, getCategoryHref } from "@/lib/article-taxonomy";
 import { articleCategoryIcons, articleLibraryIcons } from "@/lib/article-icons";
 import styles from "./article-directory.module.css";
 import { SeriesNavigation, type SeriesReaderContext } from "./series-reader";
+import { getArticlePreviewTone } from "./article-preview-palette";
 
-export const articleTopicGroups = [
-  { id: "offers", name: "活动与福利", categoryIds: ["offers"] },
-  { id: "market", name: "投资与市场", categoryIds: ["domestic", "index", "strategy"] },
-  { id: "research", name: "投研", categoryIds: ["earnings", "industry", "companies"] },
-  { id: "crypto", name: "加密与 Web3", categoryIds: ["crypto", "predict", "onchain"] },
-  { id: "accounts", name: "开户与资金", categoryIds: ["broker", "bank", "vcard", "transfers"] },
-  { id: "tools", name: "工具与出海", categoryIds: ["simcard", "ai", "outside"] },
-  { id: "wise", name: "Wise 指南", categoryIds: ["web", "VIP"] },
-] as const;
+export const articleTopicGroups = articleDomains.filter(domain => domain.navigationGroup === "primary").map(domain => ({
+  id: domain.id, name: domain.title, iconKey: domain.iconKey,
+  categoryIds: getDomainTopics(domain.id).map(topic => topic.id),
+}));
+type TopicGroupId = string;
 
-type TopicGroupId = (typeof articleTopicGroups)[number]["id"];
+const topicIcons: Record<string, LucideIcon> = {
+  "etf-basics": BookOpen,
+  "etf-selection": ListFilter,
+  "etf-buying": ShoppingCart,
+  "etf-holding": CalendarClock,
+  "us-stocks-trading": CandlestickChart,
+  "us-stocks-companies": Building2,
+  "us-stocks-earnings": FileChartColumn,
+  "us-stocks-industries": Factory,
+  "us-stocks-market": ChartNoAxesCombined,
+  "crypto-basics": Coins,
+  "crypto-exchanges": Landmark,
+  "crypto-trading": ArrowLeftRight,
+  "crypto-wallets": Wallet,
+  "crypto-security": ShieldCheck,
+  "crypto-payment-cards": CreditCard,
+  "crypto-onchain-apps": Blocks,
+  "cross-border-banks": Landmark,
+  "cross-border-brokers": BriefcaseBusiness,
+  "cross-border-transfers": Send,
+  "cross-border-payments": Receipt,
+  "cross-border-preparation": Globe2,
+  "ai-tools": Workflow,
+  "ai-subscriptions": BadgeDollarSign,
+};
 
 export interface ArticleDirectoryProps {
   seriesContext?: SeriesReaderContext;
@@ -44,18 +70,6 @@ const directoryViews = [
   { id: "series", name: "系列内容", href: "/articles?view=series" },
   { id: "all", name: "全部文章", href: "/articles?view=all" },
 ] as const;
-
-const groupIcons = {
-  offers: articleCategoryIcons.offers,
-  market: articleCategoryIcons.index,
-  research: articleCategoryIcons.earnings,
-  crypto: articleCategoryIcons.crypto,
-  accounts: articleCategoryIcons.bank,
-  tools: articleCategoryIcons.ai,
-  wise: articleCategoryIcons.web,
-} satisfies Record<TopicGroupId, string>;
-
-const categoriesById = new Map(categories.map((category) => [category.id, category]));
 
 interface DirectoryNavigationProps {
   categoryCounts: ArticleDirectoryProps["categoryCounts"];
@@ -86,6 +100,7 @@ function DirectoryNavigation({
             onClick={onNavigate}
             aria-current={activeView === id && !activeCategoryId ? "page" : undefined}
             className={styles.navigationLink}
+            data-sample-tone={id === "series" ? "green" : "blue"}
           >
             <Image src={articleLibraryIcons[id]} alt="" width={28} height={28} className={styles.artwork} unoptimized draggable={false} />
             <span>{name}</span>
@@ -94,45 +109,43 @@ function DirectoryNavigation({
       </div>
 
       <div className={styles.topics}>
-        <p className={styles.sectionLabel}>按主题浏览</p>
+        <p className={styles.sectionLabel}>按分类查找</p>
         {articleTopicGroups.map((group) => {
           const expanded = expandedGroups.includes(group.id);
           const panelId = `${navigationId}-${group.id}`;
 
           return (
-            <div key={group.id} className={styles.topicGroup} data-topic={group.id}>
-              <button
-                type="button"
-                className={styles.groupButton}
-                data-active={group.categoryIds.some((categoryId) => categoryId === activeCategoryId)}
-                aria-expanded={expanded}
-                aria-controls={panelId}
-                onClick={() => onToggleGroup(group.id)}
-              >
-                <span className={styles.groupIcon} aria-hidden="true">
-                  <Image src={groupIcons[group.id]} alt="" width={28} height={28} className={styles.artwork} unoptimized draggable={false} />
-                </span>
-                <span>{group.name}</span>
-                <span className={styles.chevron} data-expanded={expanded}>
-                  <ChevronRight className={styles.icon} aria-hidden="true" strokeWidth={1.5} />
-                </span>
-              </button>
+            <div key={group.id} className={styles.topicGroup} data-topic={group.id}
+              data-sample-tone={getArticlePreviewTone(group.id)}>
+              <div className={styles.groupRow}>
+                <Link href={getCategoryHref(group.id)} onClick={onNavigate} className={styles.groupButton}
+                  aria-current={activeCategoryId === group.id ? "page" : undefined}
+                  data-active={getDomainForNode(activeCategoryId ?? "")?.id === group.id}>
+                  <Image src={articleCategoryIcons[group.iconKey as keyof typeof articleCategoryIcons]} alt="" width={28} height={28} className={styles.artwork} unoptimized draggable={false} />
+                  <span>{group.name}</span>
+                </Link>
+                {group.categoryIds.length > 0 && <button type="button" className={styles.groupToggle}
+                  aria-label={`${expanded ? "收起" : "展开"}${group.name}分类`} aria-expanded={expanded} aria-controls={panelId} onClick={() => onToggleGroup(group.id)}>
+                  <span className={styles.chevron} data-expanded={expanded}><ChevronRight className={styles.icon} aria-hidden="true" /></span>
+                </button>}
+              </div>
               <ul id={panelId} hidden={!expanded} className={styles.categoryList}>
                 {group.categoryIds.map((categoryId) => {
-                  const category = categoriesById.get(categoryId);
+                  const category = getDomainTopics(group.id).find(topic => topic.id === categoryId);
                   if (!category) return null;
+                  const TopicIcon = topicIcons[category.id] ?? BookOpen;
 
                   return (
                     <li key={category.id}>
                       <Link
-                        href={`/articles/${category.id}`}
+                        href={getCategoryHref(category.id)}
                         className={styles.categoryLink}
                         aria-current={activeCategoryId === category.id ? "page" : undefined}
                         onClick={onNavigate}
                       >
-                        <Image src={articleCategoryIcons[categoryId]} alt="" width={26} height={26} className={styles.categoryIcon} unoptimized draggable={false} />
+                        <TopicIcon className={styles.categoryIcon} size={14} strokeWidth={1.75} aria-hidden="true" />
                         <span>
-                          {category.name}
+                          {category.title}
                           <span className={styles.categoryCount}>（{categoryCounts[category.id] ?? 0}）</span>
                         </span>
                       </Link>
@@ -146,12 +159,21 @@ function DirectoryNavigation({
       </div>
 
       <div className={styles.classics}>
+        <p className={styles.sectionLabel}>更多内容</p>
+        {articleDomains.filter(domain => domain.navigationGroup !== "primary").map(domain => <Link
+          key={domain.id} href={domain.entryPath} onClick={onNavigate} className={styles.navigationLink}
+          data-sample-tone={getArticlePreviewTone(domain.id)}
+          aria-current={getDomainForNode(activeCategoryId ?? "")?.id === domain.id ? "page" : undefined}>
+          <Image src={articleCategoryIcons[domain.iconKey as keyof typeof articleCategoryIcons]} alt="" width={28} height={28} className={styles.artwork} unoptimized draggable={false} />
+          <span>{domain.title}</span>
+        </Link>)}
         <a
           href="https://www.wise-hold.com/"
           target="_blank"
           rel="noopener noreferrer"
           onClick={onNavigate}
           className={styles.navigationLink}
+          data-sample-tone="green"
         >
           <Image src={articleLibraryIcons.recommended} alt="" width={28} height={28} className={styles.artwork} unoptimized draggable={false} />
           <span>经典文集</span>
@@ -172,12 +194,8 @@ export function ArticleDirectory({
 }: ArticleDirectoryProps) {
   const desktopRef = useRef<HTMLElement>(null);
   const pendingHeadingRef = useRef<string | null>(null);
-  const activeGroupId = articleTopicGroups.find((group) =>
-    group.categoryIds.some((categoryId) => categoryId === activeCategoryId),
-  )?.id;
-  const [expandedGroups, setExpandedGroups] = useState<TopicGroupId[]>(() =>
-    activeGroupId && activeGroupId !== "crypto" ? ["crypto", activeGroupId] : ["crypto"],
-  );
+  const activeGroupId = getDomainForNode(activeCategoryId ?? "")?.id;
+  const [expandedGroups, setExpandedGroups] = useState<TopicGroupId[]>(() => activeGroupId ? [activeGroupId] : []);
 
   useEffect(() => {
     if (!activeGroupId) return;
@@ -216,7 +234,7 @@ export function ArticleDirectory({
   return (
     <>
       <aside ref={desktopRef} className={styles.desktop} aria-label="文章导航">
-        {!seriesContext && <h2 className={styles.title}>文章目录</h2>}
+        {!seriesContext && <h2 className={styles.title}><span className={styles.titleIcon} aria-hidden="true"><PanelLeft size={17} strokeWidth={1.7} /></span>文章目录</h2>}
         {seriesContext ? <SeriesNavigation {...seriesContext} /> : <DirectoryNavigation {...navigationProps} />}
       </aside>
 

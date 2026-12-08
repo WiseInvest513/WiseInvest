@@ -1,8 +1,10 @@
 "use client";
 
+import styles from "../practice.module.css";
+
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ExternalLink, Calendar } from "lucide-react";
+import { ArrowLeft, BookOpen, ExternalLink, Calendar } from "lucide-react";
 import {
   Table,
   TableBody,
@@ -149,33 +151,22 @@ export default function AirdropTutorialsPage() {
   );
 
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-950">
-      <div className="max-w-7xl mx-auto px-4 py-8 md:py-12">
-        {/* Header */}
-        <div className="mb-8">
-          <Link 
-            href="/practice"
-            className="inline-flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 mb-4"
-          >
-            ← 返回实践主页
-          </Link>
-          <div className="flex items-center gap-3 mb-2">
-            <img
-              src="https://cdn.simpleicons.org/gitbook/7C3AED"
-              alt="Airdrop"
-              className="w-8 h-8"
-            />
-            <h1 className="font-serif text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white">
-              空投系列教程
-            </h1>
+    <div className={styles.page}>
+      <div className="max-w-7xl mx-auto px-4 py-5 md:px-6 md:py-7">
+        <Link href="/practice" className={styles.back}>
+          <ArrowLeft size={15} aria-hidden="true" />
+          返回实盘
+        </Link>
+        <header className={styles.hero}>
+          <span className={styles.tile} data-sample-tone="blue"><BookOpen size={22} aria-hidden="true" /></span>
+          <div>
+            <h1>空投系列教程</h1>
+            <p>按照「人生作弊指南」教程领取币安 Alpha / 欧易 Boost 空投，收入在盈透投入纳指 QQQ。</p>
           </div>
-          <p className="text-slate-600 dark:text-slate-400">
-            按照"人生作弊指南"教程，严格领取币安 Alpha/欧易Boost空投，收入全部在盈透投入纳指QQQ
-          </p>
-        </div>
+        </header>
 
         {/* Tutorials Table */}
-        <div className="bg-white dark:bg-slate-900 rounded-xl border border-gray-100 dark:border-slate-800 overflow-hidden shadow-sm">
+        <div className={`${styles.panel} overflow-hidden`}>
           <div className="overflow-x-auto">
             <Table>
               <TableHeader>
@@ -216,8 +207,8 @@ export default function AirdropTutorialsPage() {
                         isEven ? "bg-white dark:bg-slate-900" : "bg-slate-50/80 dark:bg-slate-900/70"
                       } ${
                         isActiveRow
-                          ? "bg-amber-50/65 dark:bg-amber-900/15 [transform:translateY(-2px)] shadow-[0_12px_26px_-18px_rgba(245,158,11,0.9)]"
-                          : "hover:bg-amber-50/40 dark:hover:bg-slate-800/70 hover:[transform:translateY(-2px)] hover:shadow-[0_10px_22px_-16px_rgba(15,23,42,0.45)]"
+                          ? "bg-blue-50/65 dark:bg-blue-900/15 [transform:translateY(-2px)] shadow-[0_12px_26px_-18px_rgba(74,101,184,0.26)]"
+                          : "hover:bg-blue-50/40 dark:hover:bg-slate-800/70 hover:[transform:translateY(-2px)] hover:shadow-[0_10px_22px_-16px_rgba(15,23,42,0.45)]"
                       } active:[transform:translateY(-1px)] ${
                         index !== sortedAirdropTutorialsData.length - 1 ? "border-b border-slate-200/80 dark:border-slate-800" : ""
                       }`}
@@ -231,7 +222,7 @@ export default function AirdropTutorialsPage() {
                         </div>
                       </TableCell>
                       <TableCell className="w-auto py-3 border-r border-slate-200 dark:border-slate-700">
-                        <h3 className="font-semibold text-[15px] text-slate-900 dark:text-white group-hover:text-amber-700 dark:group-hover:text-amber-300 transition-colors">
+                        <h3 className="font-semibold text-[15px] text-slate-900 dark:text-white group-hover:text-blue-700 dark:group-hover:text-blue-300 transition-colors">
                           {tutorial.title}
                         </h3>
                       </TableCell>
@@ -245,7 +236,7 @@ export default function AirdropTutorialsPage() {
                           href={getSafeExternalUrl(tutorial.tweetLink)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium text-amber-600 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-900/20 transition-colors group-hover:text-amber-700 dark:group-hover:text-amber-300"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors group-hover:text-blue-700 dark:group-hover:text-blue-300"
                           onClick={(e) => e.stopPropagation()}
                         >
                           查看

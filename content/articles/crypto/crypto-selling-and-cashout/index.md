@@ -1,6 +1,6 @@
 ---
 id: crypto-selling-and-cashout
-slug: how-to-sell-crypto-and-cash-out
+slug: sell-and-cash-out
 title: 卖币以后钱怎么回来？现货卖出、法币出金与到账核对
 seoTitle: USDT 怎么提现到银行卡？卖币、银行出金与到账核对
 categoryId: crypto

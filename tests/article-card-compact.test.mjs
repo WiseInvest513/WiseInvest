@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import ts from 'typescript';
+import { loadTsModule } from './helpers/load-ts-module.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const source = fs.readFileSync(root + 'components/article-card.tsx', 'utf8');
@@ -29,6 +30,7 @@ function harness() {
     '@/lib/article-covers': { ARTICLE_COVER_WIDTH: 640, ARTICLE_COVER_HEIGHT: 360, articleCovers: { covered: { src: '/images/articles/covers/bitget-referral.webp', alt: 'Bitget referral cover', topics: ['Bitget', '邀请码'] } } },
     '@/lib/article-routes': { getArticleRoute: () => '/articles/example-guide' },
     '@/lib/articles-data': { categories: [{ id: 'crypto', name: '加密货币' }], subcategories: [] },
+    '@/lib/article-topic-appearance': loadTsModule('lib/article-topic-appearance.ts'),
   };
   const compiled = ts.transpileModule(source, {
     compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true },

@@ -1,7 +1,7 @@
 ---
 id: bitget-vcard
 seoTitle: Bitget Wallet Card 大陆还能申请吗？资格通知与旧开卡流程
-slug: bitget-wallet-card-eligibility-and-application
+slug: bitget-wallet-card
 guideAudience: 想确认中国大陆还能否新办 Bitget Wallet Card 的读者 | 已持卡，希望区分申请暂停、充值通知与日常消费的用户
 guideOutcomes: 区分钱包、交易所账户和 Wallet Card 的资格 | 看懂大陆新申请通知与旧开卡记录的适用范围，再按自己卡片核对服务状态
 guidePrepare: 先打开官方帮助中心与本人卡片页面核对地区和卡种；旧截图只供回顾，无需为了阅读本篇先充值或提交材料。

@@ -4,30 +4,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import ts from 'typescript';
+import { loadTsModule as loadModule } from './helpers/load-ts-module.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const modules = new Map();
-function loadModule(relativePath) {
-  const filename = path.join(root, relativePath);
-  if (modules.has(filename)) return modules.get(filename).exports;
-  const module = { exports: {} };
-  modules.set(filename, module);
-  const compiled = ts.transpileModule(fs.readFileSync(filename, 'utf8'), {
-    compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, esModuleInterop: true },
-  }).outputText;
-  const requireMock = name => {
-    if (name.endsWith('article-url-registry.json')) return { __esModule: true, default: JSON.parse(fs.readFileSync(new URL('../lib/article-url-registry.json', import.meta.url), 'utf8')) };
-
-    if (name === 'fs') return fs;
-    if (name === 'path') return path;
-    const resolved = path.resolve(path.dirname(filename), `${name}.ts`);
-    if (fs.existsSync(resolved)) return loadModule(path.relative(root, resolved));
-    throw new Error(`Unexpected dependency: ${name}`);
-  };
-  new Function('require', 'module', 'exports', compiled)(requireMock, module, module.exports);
-  return module.exports;
-}
-
 const { articleSeries } = loadModule('lib/article-library.ts');
 const { getAllArticles, getArticleRoute, toArticleListItem } = loadModule('lib/articles.ts');
 const { getSeriesOverviewHref } = loadModule('lib/article-series.ts');

@@ -6,6 +6,7 @@ import Link from "next/link";
 import {
   ArrowLeft,
   Check,
+  Compass,
   Clock,
   ExternalLink,
   ChevronDown,
@@ -17,6 +18,7 @@ import {
 import { roadmaps, type RoadmapStep } from "@/lib/roadmaps-data";
 import { cn } from "@/lib/utils";
 import { ProtectedContentLink } from "@/components/content-access-gate";
+import styles from "../roadmap.module.css";
 
 type StepStatus = "locked" | "active" | "completed";
 type StageStatus = "locked" | "active" | "completed";
@@ -36,65 +38,39 @@ function StepCard({
   onComplete: (id: string) => void;
 }) {
   const isCompleted = status === "completed";
-  const isActive = status === "active";
   const isLocked = status === "locked";
 
   return (
-    <div
-      className={cn(
-        "rounded-lg border p-3 transition-all duration-200",
-        isCompleted &&
-          "border-amber-200 bg-amber-50/50 dark:bg-amber-900/10 dark:border-amber-900/40",
-        isActive &&
-          "border-gray-300 dark:border-gray-600 bg-white dark:bg-slate-900 shadow-md cursor-pointer hover:shadow-lg hover:-translate-y-0.5",
-        isLocked &&
-          "border-slate-100 dark:border-slate-800/50 bg-white dark:bg-slate-900 opacity-50 cursor-not-allowed",
-        !isLocked &&
-          !isActive &&
-          isCompleted &&
-          "bg-white dark:bg-slate-900 cursor-pointer hover:shadow-md hover:-translate-y-0.5"
-      )}
-      onClick={() => !isLocked && onToggle(step.id)}
-    >
-      {/* Card header */}
-      <div className="flex items-start justify-between gap-1">
-        <div className="flex-1 min-w-0">
-          <h3
-            className={cn(
-              "text-sm font-bold leading-tight mb-1 line-clamp-2",
-              isCompleted && "text-amber-700 dark:text-amber-500",
-              isActive && "text-slate-900 dark:text-slate-50",
-              isLocked && "text-slate-400"
-            )}
-          >
-            {step.title}
-          </h3>
-          <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
-            {step.description}
-          </p>
-        </div>
-        <div className="flex-shrink-0 mt-0.5">
-          {isCompleted ? (
-            <div className="w-5 h-5 rounded-full bg-amber-500 flex items-center justify-center">
-              <Check className="w-3 h-3 text-white" />
-            </div>
-          ) : isLocked ? (
-            <div className="w-4 h-4 rounded-full bg-slate-200 dark:bg-slate-700" />
-          ) : isExpanded ? (
-            <ChevronUp className="w-4 h-4 text-slate-400" />
-          ) : (
-            <ChevronDown className="w-4 h-4 text-slate-400" />
+    <div className={styles.step} data-status={status}>
+      <button
+        type="button"
+        className={styles.stepHeading}
+        aria-expanded={isLocked ? undefined : isExpanded}
+        disabled={isLocked}
+        onClick={() => onToggle(step.id)}
+      >
+        <span className="min-w-0">
+          <span className="mb-1 block text-sm font-bold leading-tight">{step.title}</span>
+          <span className="block line-clamp-2 text-xs leading-relaxed text-[var(--sample-muted)]">{step.description}</span>
+          {step.estimatedTime && (
+            <span className="mt-1.5 flex items-center gap-1 text-xs text-[var(--sample-muted)]">
+              <Clock className="h-3 w-3" aria-hidden />
+              {step.estimatedTime}
+            </span>
           )}
-        </div>
-      </div>
-
-      {/* Time */}
-      {step.estimatedTime && (
-        <div className="flex items-center gap-1 mt-1.5">
-          <Clock className="w-3 h-3 text-slate-400" />
-          <span className="text-xs text-slate-400">{step.estimatedTime}</span>
-        </div>
-      )}
+        </span>
+        <span className="mt-0.5 shrink-0" aria-hidden>
+          {isCompleted ? (
+            <Check className={`h-4 w-4 ${styles.complete}`} />
+          ) : isLocked ? (
+            <span className="block h-3 w-3 rounded-full bg-slate-200 dark:bg-slate-700" />
+          ) : isExpanded ? (
+            <ChevronUp className="h-4 w-4" />
+          ) : (
+            <ChevronDown className="h-4 w-4" />
+          )}
+        </span>
+      </button>
 
       {/* Expanded content */}
       {isExpanded && !isLocked && (
@@ -103,8 +79,7 @@ function StepCard({
             <Link
               href={step.articleLink}
               target={step.articleLink.startsWith("http") ? "_blank" : undefined}
-              className="flex items-center gap-1.5 text-xs text-amber-700 dark:text-amber-500 hover:text-amber-800 font-medium transition-colors"
-              onClick={(e) => e.stopPropagation()}
+              className="flex items-center gap-1.5 text-xs text-[var(--sample-blue-ink)] hover:underline font-medium transition-colors"
             >
               <ExternalLink className="w-3.5 h-3.5" />
               阅读相关文章
@@ -112,17 +87,15 @@ function StepCard({
           )}
           {!isCompleted && (
             <button
-              onClick={(e) => {
-                e.stopPropagation();
-                onComplete(step.id);
-              }}
-              className="w-full px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white text-xs font-medium rounded-md transition-colors"
+              type="button"
+              onClick={() => onComplete(step.id)}
+              className={`${styles.action} w-full rounded-md px-3 py-1.5 text-xs font-semibold transition-colors`}
             >
               标记为已完成
             </button>
           )}
           {isCompleted && (
-            <div className="flex items-center gap-1.5 text-xs text-amber-700 dark:text-amber-500 font-medium">
+            <div className={`${styles.complete} flex items-center gap-1.5 text-xs font-semibold`}>
               <Check className="w-3.5 h-3.5" />
               <span>已完成</span>
             </div>
@@ -174,16 +147,32 @@ export default function RoadmapDetailPage() {
     }
   }, [isFullyCompleted]);
 
+  // Group steps into horizontal stages
+  // Steps with the same `stage` number appear in the same column.
+  // Steps without a `stage` field each get their own column (auto-indexed).
+  const stages = useMemo(() => {
+    const stageMap = new Map<number, RoadmapStep[]>();
+    roadmap?.steps.forEach((step, index) => {
+      const stageNum = step.stage !== undefined ? step.stage : index + 1000; // offset to avoid collision with explicit stages
+      if (!stageMap.has(stageNum)) stageMap.set(stageNum, []);
+      stageMap.get(stageNum)!.push(step);
+    });
+    return Array.from(stageMap.entries())
+      .sort(([a], [b]) => a - b)
+      .map(([, steps]) => ({ steps }));
+  }, [roadmap]);
+
   if (!roadmap) {
     return (
-      <div className="min-h-screen bg-bg-primary flex items-center justify-center">
-        <div className="text-center">
+      <div className={`${styles.detail} flex items-center justify-center px-4`}>
+        <div className={`${styles.detailHero} text-center`}>
+          <Compass className="mx-auto mb-3 h-7 w-7 text-[var(--sample-blue-ink)]" aria-hidden />
           <h1 className="text-2xl font-bold text-text-primary mb-2">
             路线图未找到
           </h1>
           <Link
             href="/roadmap"
-            className="text-yellow-600 dark:text-yellow-500 hover:underline"
+            className="text-sm font-semibold text-[var(--sample-blue-ink)] hover:underline"
           >
             返回路线图列表
           </Link>
@@ -252,7 +241,7 @@ export default function RoadmapDetailPage() {
       index_investing:
         "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400",
       overseas_earning:
-        "bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400",
+        "bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-300",
       ai_zone:
         "bg-violet-100 text-violet-700 dark:bg-violet-900/30 dark:text-violet-400",
     };
@@ -261,21 +250,6 @@ export default function RoadmapDetailPage() {
 
   const progressPercentage =
     (completedSteps.size / roadmap.steps.length) * 100;
-
-  // Group steps into horizontal stages
-  // Steps with the same `stage` number appear in the same column.
-  // Steps without a `stage` field each get their own column (auto-indexed).
-  const stages = useMemo(() => {
-    const stageMap = new Map<number, RoadmapStep[]>();
-    roadmap.steps.forEach((step, index) => {
-      const stageNum = step.stage !== undefined ? step.stage : index + 1000; // offset to avoid collision with explicit stages
-      if (!stageMap.has(stageNum)) stageMap.set(stageNum, []);
-      stageMap.get(stageNum)!.push(step);
-    });
-    return Array.from(stageMap.entries())
-      .sort(([a], [b]) => a - b)
-      .map(([, steps]) => ({ steps }));
-  }, [roadmap.steps]);
 
   const getStageStatus = (stageSteps: RoadmapStep[]): StageStatus => {
     const statuses = stageSteps.map((step) => {
@@ -296,24 +270,24 @@ export default function RoadmapDetailPage() {
     roadmaps[currentIndex < roadmaps.length - 1 ? currentIndex + 1 : 0];
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 relative dot-grid dot-grid-subtle">
-      <div className="max-w-5xl mx-auto px-6 py-12">
+    <div className={styles.detail}>
+      <div className="mx-auto max-w-5xl px-4 md:px-6">
         {/* Back */}
         <Link
           href="/roadmap"
-          className="inline-flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 mb-8 transition-colors"
+          className="inline-flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 mb-4 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           返回路线图列表
         </Link>
 
         {/* Header */}
-        <div className="mb-12">
-          <div className="flex items-start gap-4 mb-6">
-            <div className="text-5xl">{roadmap.icon}</div>
+        <div className={styles.detailHero}>
+          <div className="mb-4 flex items-start gap-4">
+            <div className={styles.tile} aria-hidden>{roadmap.icon}</div>
             <div className="flex-1">
-              <div className="flex items-center gap-3 mb-3">
-                <h1 className="font-heading text-3xl font-bold text-slate-900 dark:text-slate-50">
+              <div className="mb-2 flex flex-wrap items-center gap-2">
+                <h1 className={styles.title}>
                   {roadmap.title}
                 </h1>
                 <span
@@ -322,7 +296,7 @@ export default function RoadmapDetailPage() {
                   {getCategoryLabel(roadmap.category)}
                 </span>
               </div>
-              <p className="text-base text-slate-600 dark:text-slate-400 mb-4">
+              <p className="mb-3 text-sm text-[var(--sample-muted)]">
                 {roadmap.description}
               </p>
               {roadmap.estimatedTotalTime && (
@@ -335,7 +309,7 @@ export default function RoadmapDetailPage() {
           </div>
 
           {/* Progress Bar */}
-          <div className="bg-slate-50 dark:bg-slate-900 rounded-lg p-4 border border-slate-200 dark:border-slate-800">
+          <div className={styles.progress}>
             <div className="flex items-center justify-between mb-2">
               <span className="text-sm font-medium text-slate-700 dark:text-slate-300">
                 学习进度
@@ -355,9 +329,9 @@ export default function RoadmapDetailPage() {
                 )}
               </div>
             </div>
-            <div className="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div className={styles.progressTrack} role="progressbar" aria-label="学习进度" aria-valuenow={Math.round(progressPercentage)}>
               <div
-                className="h-full progress-shimmer transition-all duration-500 ease-out rounded-full"
+                className={styles.progressFill}
                 style={{ width: `${progressPercentage}%` }}
               />
             </div>
@@ -393,7 +367,8 @@ export default function RoadmapDetailPage() {
         </div>
 
         {/* ── Horizontal Timeline ── */}
-        <div className="overflow-x-auto pb-8 -mx-6 px-6">
+        <section className={styles.timeline} aria-label="学习阶段">
+        <div className={`${styles.scrollArea} pb-4`} tabIndex={0}>
           <div className="flex items-start min-w-max">
             {stages.map((stage, stageIdx) => {
               const stageStatus = getStageStatus(stage.steps);
@@ -410,17 +385,17 @@ export default function RoadmapDetailPage() {
                     {/* Timeline node — fixed 40px height for alignment */}
                     <div className="flex items-center justify-center w-full h-10 mb-4">
                       {isStageCompleted ? (
-                        <div className="w-10 h-10 rounded-full bg-amber-600 flex items-center justify-center shadow-sm animate-check-pop z-10">
+                        <div className="w-10 h-10 rounded-full bg-emerald-600 flex items-center justify-center shadow-sm animate-check-pop z-10">
                           <Check className="w-5 h-5 text-white" />
                         </div>
                       ) : isStageActive ? (
                         <div className="relative z-10">
-                          <div className="w-10 h-10 rounded-full bg-gray-700 dark:bg-gray-500 flex items-center justify-center shadow-sm ring-4 ring-gray-100 dark:ring-gray-800">
+                          <div className="w-10 h-10 rounded-full bg-[var(--site-action)] flex items-center justify-center shadow-sm ring-4 ring-[var(--sample-blue-tint)]">
                             <span className="text-sm font-bold text-white">
                               {stageIdx + 1}
                             </span>
                           </div>
-                          <div className="absolute inset-0 rounded-full bg-gray-500 animate-breathe" />
+                          <div className="absolute inset-0 rounded-full bg-blue-500 animate-breathe" />
                         </div>
                       ) : (
                         <div className="w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-800 z-10 flex items-center justify-center">
@@ -458,7 +433,7 @@ export default function RoadmapDetailPage() {
                       className={cn(
                         "h-0.5 w-10 flex-shrink-0 mt-5 transition-colors duration-500",
                         isStageCompleted
-                          ? "bg-amber-500"
+                          ? "bg-[var(--sample-green-signal)]"
                           : "bg-slate-200 dark:bg-slate-800"
                       )}
                     />
@@ -469,8 +444,10 @@ export default function RoadmapDetailPage() {
           </div>
         </div>
 
+        </section>
+
         {/* Continue Learning Navigation */}
-        <div className="mt-16">
+        <div className="mt-8">
           <div className="mb-6">
             <h3 className="text-2xl font-bold text-slate-900 dark:text-slate-50 mb-2">
               继续学习
@@ -571,11 +548,11 @@ export default function RoadmapDetailPage() {
                 : "opacity-0 translate-y-4"
             )}
           >
-            <div className="bg-amber-50 dark:bg-amber-900/10 rounded-xl border border-amber-200 dark:border-amber-800/50 overflow-hidden">
+            <div className="bg-[var(--sample-green-tint)] rounded-xl border border-[var(--sample-green-line)] overflow-hidden">
               <div className="p-8 md:p-10">
                 <div className="flex flex-col md:flex-row items-start md:items-center gap-6 mb-6">
                   <div className="flex-shrink-0">
-                    <div className="w-16 h-16 rounded-full bg-amber-600 flex items-center justify-center animate-check-pop">
+                    <div className="w-16 h-16 rounded-full bg-emerald-600 flex items-center justify-center animate-check-pop">
                       <Trophy className="w-8 h-8 text-white" />
                     </div>
                   </div>
@@ -585,7 +562,7 @@ export default function RoadmapDetailPage() {
                     </h2>
                     <p className="text-base text-slate-600 dark:text-slate-400">
                       已掌握{" "}
-                      <span className="font-semibold text-amber-700 dark:text-amber-500">
+                      <span className={`${styles.complete} font-semibold`}>
                         {roadmap.title}
                       </span>{" "}
                       的核心知识，准备好迎接下一个挑战了吗？
@@ -594,7 +571,7 @@ export default function RoadmapDetailPage() {
                 </div>
                 <Link
                   href="/roadmap"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-amber-600 hover:bg-amber-700 text-white font-semibold rounded-lg transition-all"
+                  className={`${styles.action} inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 font-semibold transition-colors`}
                 >
                   <ArrowLeft className="w-4 h-4" />
                   返回路线图列表

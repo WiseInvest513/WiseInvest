@@ -1,7 +1,7 @@
 ---
 id: zhongying-register
 seoTitle: 中银香港开户教程：访港材料、手机申请与保安设置
-slug: bank-of-china-hong-kong-account-opening
+slug: bochk-account
 guideAudience: 准备访港时用手机申请中银香港账户的内地读者 | 想提前熟悉入境资料核验与手机银行保安编码设置的用户
 guideOutcomes: 按截图核对证件有效期、入境资料与个人申报字段 | 理清六位保安编码设置、提交审核及后续手机银行启用
 guidePrepare: 先下载并保存可上传的出入境记录，核对证件有效期和记录日期，同时保证手机在香港能接收验证码；保安编码应自行设置并妥善保管。

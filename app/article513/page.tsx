@@ -73,8 +73,9 @@ export default function Article513Page() {
 
   return (
     <div className="min-h-[60vh] flex items-center justify-center px-4 py-16">
-      <div className="w-full max-w-lg">
-        <div className="text-center mb-8">
+      <div className="w-full max-w-lg p-5 sm:p-7" data-site-panel>
+        <div className="mb-6">
+          <span className="mb-3" data-site-tile><Link2 aria-hidden /></span>
           <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-50 mb-2">
             飞书文章注册
           </h1>
@@ -96,7 +97,7 @@ export default function Article513Page() {
           <Button
             type="submit"
             disabled={loading}
-            className="w-full h-11 bg-amber-500 hover:bg-amber-600 text-slate-900 font-medium"
+            className="w-full h-11 bg-primary hover:bg-primary/90 text-slate-900 font-medium"
           >
             {loading ? (
               <>
@@ -120,20 +121,20 @@ export default function Article513Page() {
         )}
 
         {articleUrl && (
-          <div className="mt-6 p-4 rounded-lg bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800">
-            <p className="text-xs text-amber-800 dark:text-amber-200 mb-2">
+          <div className="mt-6 p-4 rounded-lg bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800">
+            <p className="text-xs text-blue-800 dark:text-blue-200 mb-2">
               文章已注册，可直接访问
             </p>
             <div className="flex items-center gap-2">
               <Input
                 readOnly
                 value={articleUrl}
-                className="font-mono text-sm bg-white dark:bg-slate-900 border-amber-200 dark:border-amber-800"
+                className="font-mono text-sm bg-white dark:bg-slate-900 border-blue-200 dark:border-blue-800"
               />
               <Button
                 variant="outline"
                 size="icon"
-                className="flex-shrink-0 border-amber-300 dark:border-amber-700"
+                className="flex-shrink-0 border-blue-300 dark:border-blue-700"
                 onClick={handleCopy}
                 title="复制"
               >

@@ -14,6 +14,7 @@ import {
   Sparkles,
   Target,
 } from "lucide-react";
+import styles from "./start.module.css";
 import { siteConfig } from "@/lib/config";
 import { quickAnswerItems, starterPaths, starterSeoKeywords } from "@/lib/get-started";
 
@@ -87,7 +88,7 @@ const flowNodes = [
     phase: "入口",
     label: "先有交易所",
     hint: "注册、KYC、入金、买币",
-    x: 7,
+    x: 9,
     y: 18,
   },
   {
@@ -137,6 +138,8 @@ const flowNodes = [
   },
 ];
 
+const flowTones = ["blue", "orange", "green", "red", "blue", "green"] as const;
+
 const featuredPathIds = new Set(["crypto", "vcard"]);
 
 export default function StartPage() {
@@ -144,87 +147,66 @@ export default function StartPage() {
   const secondaryPaths = starterPaths.filter((path) => !featuredPathIds.has(path.id));
 
   return (
-    <main className="min-h-screen bg-slate-50 dot-grid dot-grid-light dark:bg-slate-950">
+    <main className={`${styles.page} py-4 md:py-6`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
-      <section className="relative overflow-hidden border-b border-slate-200 bg-slate-950 px-4 pb-10 pt-14 text-white dark:border-slate-800 md:px-6 md:pb-14 md:pt-18">
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(245,158,11,0.11)_1px,transparent_1px),linear-gradient(0deg,rgba(245,158,11,0.09)_1px,transparent_1px)] bg-[size:44px_44px] opacity-35" aria-hidden />
-        <div className="absolute left-1/2 top-0 h-64 w-[44rem] -translate-x-1/2 rounded-full bg-amber-500/18 blur-3xl" aria-hidden />
-        <div className="relative mx-auto max-w-6xl">
-          <div className="grid gap-8 lg:grid-cols-[1fr_25rem] lg:items-end">
-            <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/35 bg-amber-400/10 px-3 py-1 text-xs font-black text-amber-300">
-                <Map className="h-3.5 w-3.5" />
-                Wise Invest 路线图
-              </div>
-              <h1 className="mt-5 max-w-4xl text-4xl font-black leading-tight text-white md:text-6xl">
-                不要先逛菜单，先走一条清晰的投资入门路线
-              </h1>
-              <p className="mt-5 max-w-3xl text-base leading-8 text-slate-300">
-                Wise Invest 把交易所、虚拟 U 卡、港美股券商、境外银行和长期定投串成可执行路径。你只需要判断自己在哪一步，然后沿着路线进入教程、产品、邀请码和工具。
-              </p>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <a
-                  href="#route"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-amber-400 px-6 py-3 text-sm font-black text-slate-950 transition-colors hover:bg-amber-300"
-                >
-                  查看四步路线
-                  <ArrowRight className="h-4 w-4" />
-                </a>
-                <Link
-                  href="/roadmap"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/8 px-6 py-3 text-sm font-black text-white transition-colors hover:bg-white/14"
-                >
-                  进入学习路线
-                </Link>
-              </div>
+      <section className={styles.hero}>
+        <div className={styles.heroGrid}>
+          <div>
+            <div className={styles.heroLabel}>
+              <span className={styles.iconTile}><Map className="h-4 w-4" aria-hidden /></span>
+              Wise Invest 路线图
             </div>
-            <div className="rounded-[24px] border border-white/12 bg-white/8 p-4 shadow-2xl shadow-black/20 backdrop-blur">
-              <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                <span className="text-xs font-black text-amber-300">PATH STATUS</span>
-                <Sparkles className="h-4 w-4 text-amber-300" />
-              </div>
-              <div className="mt-4 space-y-3">
-                {["识别需求", "选择产品", "完成操作", "长期跟踪"].map((item, index) => (
-                  <div key={item} className="flex items-center gap-3">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-amber-400 text-xs font-black text-slate-950">
-                      {index + 1}
-                    </div>
-                    <div className="h-px flex-1 bg-white/12" />
-                    <span className="w-20 text-right text-sm font-bold text-slate-200">{item}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="mt-5 rounded-2xl border border-amber-400/25 bg-amber-400/10 px-4 py-3 text-sm font-semibold leading-6 text-amber-100">
-                适合第一次进入网站、不知道先看哪篇教程的人。
-              </div>
+            <h1 className={styles.heroTitle}>不要先逛菜单，先走一条清晰的投资入门路线</h1>
+            <p className={styles.heroText}>
+              Wise Invest 把交易所、虚拟 U 卡、港美股券商、境外银行和长期定投串成可执行路径。你只需要判断自己在哪一步，然后沿着路线进入教程、产品、邀请码和工具。
+            </p>
+            <div className="mt-5 flex flex-wrap gap-2.5">
+              <a href="#route" className={styles.action}>
+                查看四步路线 <ArrowRight className="h-4 w-4" aria-hidden />
+              </a>
+              <Link href="/roadmap" className={styles.secondary}>进入学习路线</Link>
             </div>
           </div>
+          <aside className={styles.schedule} aria-label="入门顺序">
+            <h2 className={styles.scheduleTitle}><Sparkles className="h-4 w-4" aria-hidden />入门顺序</h2>
+            <ol>
+              {["识别需求", "选择产品", "完成操作", "长期跟踪"].map((item, index) => {
+                const Icon = routeStages[index].icon;
+                return (
+                  <li className={styles.scheduleRow} data-sample-tone={flowTones[index]} key={item}>
+                    <span className={styles.iconTile}><Icon className="h-4 w-4" aria-hidden /></span>
+                    {index + 1}. {item}
+                  </li>
+                );
+              })}
+            </ol>
+            <p className={styles.scheduleNote}>适合第一次进入网站、不知道先看哪篇教程的人。</p>
+          </aside>
         </div>
       </section>
-
       <div className="mx-auto max-w-6xl px-4 py-8 md:px-6 md:py-12">
-        <section id="route" className="overflow-hidden rounded-[28px] border border-slate-200 bg-white p-4 shadow-[0_18px_52px_rgba(15,23,42,0.06)] dark:border-slate-800 dark:bg-slate-900 md:p-6">
+        <section id="route" className={`${styles.panel} scroll-mt-20 overflow-hidden border p-4 md:p-6`}>
           <div className="mb-6 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
             <div>
-              <div className="flex items-center gap-2 text-sm font-black text-amber-600 dark:text-amber-300">
+              <div className="flex items-center gap-2 text-sm font-black text-blue-600 dark:text-blue-300">
                 <Link2 className="h-4 w-4" />
                 链路地图
               </div>
               <h2 className="mt-2 text-2xl font-black text-slate-950 dark:text-white md:text-3xl">一条路径，把产品、教程、福利和工具串起来</h2>
             </div>
-            <Link href="/get" className="inline-flex items-center gap-2 text-sm font-black text-amber-700 hover:text-amber-600 dark:text-amber-300">
+            <Link href="/get" className="inline-flex items-center gap-2 text-sm font-black text-blue-700 hover:text-blue-600 dark:text-blue-300">
               已经知道要做什么，去行动入口
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
-          <div className="relative hidden min-h-[500px] rounded-[26px] border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-950 md:block">
+          <div className="relative hidden min-h-[500px] rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-950 lg:block">
             <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(148,163,184,0.16)_1px,transparent_1px),linear-gradient(0deg,rgba(148,163,184,0.14)_1px,transparent_1px)] bg-[size:36px_36px]" aria-hidden />
-            <div className="absolute left-5 top-5 z-10 rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-black text-amber-700 shadow-sm dark:border-amber-800 dark:bg-slate-900 dark:text-amber-300">
+            <div className="absolute left-5 top-5 z-10 rounded-full border border-blue-200 bg-white px-3 py-1 text-xs font-black text-blue-700 shadow-sm dark:border-blue-800 dark:bg-slate-900 dark:text-blue-300">
               从资金入口流向长期系统
             </div>
             <svg
@@ -236,28 +218,28 @@ export default function StartPage() {
               <path
                 d="M72 122 C 178 42 275 248 393 162 C 508 78 555 92 632 236 C 700 364 801 132 878 300 C 910 370 936 386 970 358"
                 fill="none"
-                stroke="rgba(245,158,11,0.16)"
+                stroke="var(--sample-blue-tint)"
                 strokeWidth="38"
                 strokeLinecap="round"
               />
               <path
                 d="M72 122 C 178 42 275 248 393 162 C 508 78 555 92 632 236 C 700 364 801 132 878 300 C 910 370 936 386 970 358"
                 fill="none"
-                stroke="rgba(245,158,11,0.75)"
+                stroke="var(--sample-blue-signal)"
                 strokeWidth="5"
                 strokeLinecap="round"
               />
               <path
                 d="M72 122 C 178 42 275 248 393 162 C 508 78 555 92 632 236 C 700 364 801 132 878 300 C 910 370 936 386 970 358"
                 fill="none"
-                stroke="rgba(255,255,255,0.82)"
+                stroke="var(--sample-paper)"
                 strokeDasharray="10 18"
                 strokeWidth="2"
                 strokeLinecap="round"
               />
             </svg>
 
-            {flowNodes.map((node) => {
+            {flowNodes.map((node, index) => {
               const path = starterPaths.find((item) => item.id === node.pathId);
               if (!path) return null;
               const Icon = path.icon;
@@ -266,17 +248,18 @@ export default function StartPage() {
                 <Link
                   key={node.pathId}
                   href={path.href}
-                  className="group absolute z-20 w-44 -translate-x-1/2 -translate-y-1/2"
+                  className="group absolute z-20 w-36 -translate-x-1/2 -translate-y-1/2"
+                  data-sample-tone={flowTones[index]}
                   style={{ left: `${node.x}%`, top: `${node.y}%` }}
                 >
-                  <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full border-4 border-white bg-slate-950 text-amber-300 shadow-[0_18px_40px_rgba(15,23,42,0.24)] transition-transform group-hover:scale-105 dark:border-slate-900 dark:bg-amber-400 dark:text-slate-950">
+                  <div className={`${styles.iconTile} ${styles.mapTile}`}>
                     <div className="text-center">
-                      <Icon className="mx-auto h-7 w-7" />
+                      <Icon className="h-7 w-7" aria-hidden />
                       <div className="mt-1 text-[11px] font-black">{node.step}</div>
                     </div>
                   </div>
-                  <div className="mt-3 rounded-2xl border border-slate-200 bg-white/95 px-3 py-2 text-center shadow-[0_12px_28px_rgba(15,23,42,0.1)] backdrop-blur transition-colors group-hover:border-amber-300 group-hover:bg-amber-50 dark:border-slate-800 dark:bg-slate-900/95 dark:group-hover:border-amber-700 dark:group-hover:bg-amber-900/20">
-                    <div className="text-[11px] font-black uppercase text-amber-600 dark:text-amber-300">{node.phase}</div>
+                  <div className="mt-3 rounded-2xl border border-slate-200 bg-white/95 px-3 py-2 text-center shadow-[0_12px_28px_rgba(15,23,42,0.1)] backdrop-blur transition-colors group-hover:border-blue-300 group-hover:bg-blue-50 dark:border-slate-800 dark:bg-slate-900/95 dark:group-hover:border-blue-700 dark:group-hover:bg-blue-900/20">
+                    <div className="text-[11px] font-black uppercase text-blue-600 dark:text-blue-300">{node.phase}</div>
                     <h3 className="mt-0.5 text-sm font-black text-slate-950 dark:text-white">{node.label}</h3>
                     <p className="mt-1 text-[11px] font-semibold leading-4 text-slate-500 dark:text-slate-400">{node.hint}</p>
                   </div>
@@ -285,28 +268,28 @@ export default function StartPage() {
             })}
 
             <div className="absolute bottom-5 left-5 z-10 flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-xs font-semibold text-slate-500 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
-              <Milestone className="h-4 w-4 text-amber-500" />
+              <Milestone className="h-4 w-4 text-blue-500" />
               每个圆点都可以直接进入对应页面
             </div>
           </div>
 
-          <div className="relative rounded-[24px] border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950 md:hidden">
-            <div className="absolute bottom-8 left-9 top-8 w-px bg-gradient-to-b from-amber-300 via-slate-300 to-amber-300 dark:from-amber-500 dark:via-slate-700 dark:to-amber-500" aria-hidden />
+          <div className="relative rounded-[24px] border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950 lg:hidden">
+            <div className="absolute bottom-8 left-9 top-8 w-px bg-gradient-to-b from-blue-300 via-slate-300 to-blue-300 dark:from-blue-500 dark:via-slate-700 dark:to-blue-500" aria-hidden />
             <div className="space-y-4">
-              {flowNodes.map((node) => {
+              {flowNodes.map((node, index) => {
                 const path = starterPaths.find((item) => item.id === node.pathId);
                 if (!path) return null;
                 const Icon = path.icon;
 
                 return (
-                  <Link key={node.pathId} href={path.href} className="group relative flex gap-4">
-                    <div className="z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-950 text-amber-300 ring-4 ring-slate-50 dark:bg-amber-400 dark:text-slate-950 dark:ring-slate-950">
+                  <Link key={node.pathId} href={path.href} className="group relative flex gap-4" data-sample-tone={flowTones[index]}>
+                    <div className={`${styles.iconTile} ${styles.railTile}`}>
                       <Icon className="h-5 w-5" />
                     </div>
-                    <div className="flex-1 rounded-2xl border border-slate-200 bg-white p-3 transition-colors group-hover:border-amber-300 group-hover:bg-amber-50 dark:border-slate-800 dark:bg-slate-900 dark:group-hover:border-amber-700 dark:group-hover:bg-amber-900/15">
+                    <div className="flex-1 rounded-2xl border border-slate-200 bg-white p-3 transition-colors group-hover:border-blue-300 group-hover:bg-blue-50 dark:border-slate-800 dark:bg-slate-900 dark:group-hover:border-blue-700 dark:group-hover:bg-blue-900/15">
                       <div className="flex items-center justify-between gap-3">
-                        <span className="text-[11px] font-black text-amber-600 dark:text-amber-300">{node.step} · {node.phase}</span>
-                        <ArrowRight className="h-4 w-4 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-amber-500" />
+                        <span className="text-[11px] font-black text-blue-600 dark:text-blue-300">{node.step} · {node.phase}</span>
+                        <ArrowRight className="h-4 w-4 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-blue-500" />
                       </div>
                       <h3 className="mt-1 text-sm font-black text-slate-950 dark:text-white">{node.label}</h3>
                       <p className="mt-1 text-xs font-semibold leading-5 text-slate-500 dark:text-slate-400">{node.hint}</p>
@@ -322,7 +305,7 @@ export default function StartPage() {
               const Icon = stage.icon;
               return (
                 <div key={stage.step} className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950">
-                  <div className="flex items-center gap-2 text-xs font-black text-amber-600 dark:text-amber-300">
+                  <div className="flex items-center gap-2 text-xs font-black text-blue-600 dark:text-blue-300">
                     <Icon className="h-4 w-4" />
                     {stage.step}
                   </div>
@@ -335,9 +318,9 @@ export default function StartPage() {
         </section>
 
         <section className="mt-6 grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
-          <div className="rounded-[28px] border border-slate-200 bg-white p-5 shadow-[0_18px_52px_rgba(15,23,42,0.055)] dark:border-slate-800 dark:bg-slate-900">
+          <div className={`${styles.panel} border p-5`}>
             <div className="mb-5 flex items-center gap-2">
-              <Flag className="h-4 w-4 text-amber-500" />
+              <Flag className="h-4 w-4 text-blue-500" />
               <h2 className="text-xl font-black text-slate-950 dark:text-white">优先路线</h2>
             </div>
             <div className="grid gap-3">
@@ -347,19 +330,19 @@ export default function StartPage() {
                   <Link
                     key={path.id}
                     href={path.href}
-                    className="group grid gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 transition-colors hover:border-amber-300 hover:bg-amber-50 dark:border-slate-800 dark:bg-slate-950 dark:hover:border-amber-700 dark:hover:bg-amber-900/15 md:grid-cols-[4rem_1fr_auto]"
+                    className="group grid gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 transition-colors hover:border-blue-300 hover:bg-blue-50 dark:border-slate-800 dark:bg-slate-950 dark:hover:border-blue-700 dark:hover:bg-blue-900/15 md:grid-cols-[4rem_1fr_auto]"
                   >
-                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-950 text-amber-300 dark:bg-amber-400 dark:text-slate-950">
+                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-blue-200 bg-blue-50 text-blue-700 dark:border-blue-800 dark:bg-blue-900/40 dark:text-blue-200">
                       <Icon className="h-7 w-7" />
                     </div>
                     <div>
-                      <div className="text-xs font-black text-amber-600 dark:text-amber-300">主线 {String(index + 1).padStart(2, "0")}</div>
+                      <div className="text-xs font-black text-blue-600 dark:text-blue-300">主线 {String(index + 1).padStart(2, "0")}</div>
                       <h3 className="mt-1 text-lg font-black text-slate-950 dark:text-white">{path.title}</h3>
                       <p className="mt-1 text-sm font-semibold leading-6 text-slate-600 dark:text-slate-300">{path.question}</p>
                       <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">{path.description}</p>
                     </div>
                     <div className="flex items-end justify-end">
-                      <ArrowRight className="h-5 w-5 text-slate-300 transition-transform group-hover:translate-x-1 group-hover:text-amber-500" />
+                      <ArrowRight className="h-5 w-5 text-slate-300 transition-transform group-hover:translate-x-1 group-hover:text-blue-500" />
                     </div>
                   </Link>
                 );
@@ -367,9 +350,9 @@ export default function StartPage() {
             </div>
           </div>
 
-          <div className="rounded-[28px] border border-slate-200 bg-white p-5 shadow-[0_18px_52px_rgba(15,23,42,0.055)] dark:border-slate-800 dark:bg-slate-900">
+          <div className={`${styles.panel} border p-5`}>
             <div className="mb-5 flex items-center gap-2">
-              <BookOpen className="h-4 w-4 text-amber-500" />
+              <BookOpen className="h-4 w-4 text-blue-500" />
               <h2 className="text-xl font-black text-slate-950 dark:text-white">分支路线</h2>
             </div>
             <div className="space-y-3">
@@ -379,16 +362,16 @@ export default function StartPage() {
                   <Link
                     key={path.id}
                     href={path.href}
-                    className="group flex items-start gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-3 transition-colors hover:border-amber-300 hover:bg-amber-50 dark:border-slate-800 dark:bg-slate-950 dark:hover:border-amber-700 dark:hover:bg-amber-900/15"
+                    className="group flex items-start gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-3 transition-colors hover:border-blue-300 hover:bg-blue-50 dark:border-slate-800 dark:bg-slate-950 dark:hover:border-blue-700 dark:hover:bg-blue-900/15"
                   >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-amber-600 ring-1 ring-slate-200 dark:bg-slate-900 dark:text-amber-300 dark:ring-slate-800">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-blue-600 ring-1 ring-slate-200 dark:bg-slate-900 dark:text-blue-300 dark:ring-slate-800">
                       <Icon className="h-5 w-5" />
                     </div>
                     <div className="min-w-0 flex-1">
                       <h3 className="text-sm font-black text-slate-950 dark:text-white">{path.title}</h3>
                       <p className="mt-1 text-xs font-semibold leading-5 text-slate-500 dark:text-slate-400">{path.description}</p>
                     </div>
-                    <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-amber-500" />
+                    <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-blue-500" />
                   </Link>
                 );
               })}
@@ -396,9 +379,9 @@ export default function StartPage() {
           </div>
         </section>
 
-        <section className="mt-6 rounded-[28px] border border-slate-200 bg-white p-5 shadow-[0_16px_46px_rgba(15,23,42,0.055)] dark:border-slate-800 dark:bg-slate-900">
+        <section className={`${styles.panel} mt-6 border p-5`}>
           <div className="mb-4 flex items-center gap-2">
-            <Search className="h-4 w-4 text-amber-500" />
+            <Search className="h-4 w-4 text-blue-500" />
             <h2 className="text-xl font-black text-slate-950 dark:text-white">不知道怎么搜时，看这些问题</h2>
           </div>
           <div className="grid gap-3 md:grid-cols-2">
@@ -408,9 +391,9 @@ export default function StartPage() {
                 <Link
                   key={item.question}
                   href={item.href}
-                  className="group flex items-start gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 transition-colors hover:border-amber-300 hover:bg-amber-50 dark:border-slate-800 dark:bg-slate-950 dark:hover:border-amber-700 dark:hover:bg-amber-900/15"
+                  className="group flex items-start gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 transition-colors hover:border-blue-300 hover:bg-blue-50 dark:border-slate-800 dark:bg-slate-950 dark:hover:border-blue-700 dark:hover:bg-blue-900/15"
                 >
-                  <Icon className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
+                  <Icon className="mt-0.5 h-4 w-4 shrink-0 text-blue-500" />
                   <div>
                     <h3 className="text-sm font-black text-slate-950 dark:text-white">{item.question}</h3>
                     <p className="mt-1 text-xs font-semibold leading-5 text-slate-500 dark:text-slate-400">{item.answer}</p>
@@ -421,10 +404,10 @@ export default function StartPage() {
           </div>
         </section>
 
-        <section className="mt-6 rounded-[28px] border border-amber-200 bg-amber-50 p-5 dark:border-amber-800 dark:bg-amber-900/20">
+        <section className="mt-6 rounded-[28px] border border-orange-200 bg-orange-50 p-5 dark:border-orange-800 dark:bg-orange-900/20">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>
-              <div className="flex items-center gap-2 text-sm font-black text-amber-800 dark:text-amber-200">
+              <div className="flex items-center gap-2 text-sm font-black text-orange-800 dark:text-orange-200">
                 <CheckCircle2 className="h-4 w-4" />
                 下一步不是阅读更多，而是完成一个动作
               </div>
@@ -434,7 +417,7 @@ export default function StartPage() {
             </div>
             <Link
               href="/get"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-950 px-5 py-3 text-sm font-black text-amber-300 transition-colors hover:bg-amber-400 hover:text-slate-950 dark:bg-amber-400 dark:text-slate-950 dark:hover:bg-amber-300"
+              className={styles.action}
             >
               进入行动入口
               <ArrowRight className="h-4 w-4" />

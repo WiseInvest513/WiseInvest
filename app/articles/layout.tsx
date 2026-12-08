@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/config";
+import { EditorialSurface } from "@/components/editorial-surface";
 
 export const metadata: Metadata = {
   title: `精选文章 - ${siteConfig.name}`,
@@ -27,5 +28,5 @@ export const metadata: Metadata = {
 };
 
 export default function ArticlesLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return <EditorialSurface section="articles">{children}</EditorialSurface>;
 }

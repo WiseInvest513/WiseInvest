@@ -1,3 +1,5 @@
+import { articleDomains, getArticleTaxonomy, getCategoryHref, getLegacyDomainArticleIds } from "./article-taxonomy";
+
 /** Editorial taxonomy and reader questions. IDs stay stable when display names change.
  * Four facets describe a reading path, not a single-parent tree: a concept may span topics.
  * No article body, permission, fee or eligibility rule is generated from these labels.
@@ -9,7 +11,7 @@ export const articleTagLevels = {
   task: { label: "任务", color: "blue" }, concept: { label: "知识点", color: "green" },
 } as const;
 const names: Record<ArticleTagLevel, Record<string, string>> = {
-  domain: { investing: "投资基础", research: "投研", crypto: "加密资产", banking: "银行与资金", payments: "支付与账户", ai: "AI 工具", overseas: "出海工具", wise: "Wise 服务" },
+  domain: { investing: "投资基础", research: "投研", crypto: "加密资产", banking: "银行与资金", brokers: "券商与证券账户", tools: "海外工具与订阅", payments: "支付与账户", ai: "AI 工具", overseas: "出海工具", wise: "Wise 服务" },
   topic: {
     chatgpt: "ChatGPT", claude: "Claude", easyclaw: "EasyClaw", gamsgo: "GamsGo", translate: "沉浸式翻译",
     banks: "境外银行", hkbank: "香港银行", antmacau: "澳门蚂蚁银行", hsbc: "汇丰香港", welab: "汇立银行", ifast: "iFAST", ccb: "建行亚洲", witness: "见证开户", pingan: "平安数字银行", sgb: "SGB", elebank: "大象银行", wise: "Wise", anthk: "香港蚂蚁银行", za: "众安银行", bochk: "中银香港",
@@ -23,11 +25,16 @@ const names: Record<ArticleTagLevel, Record<string, string>> = {
   task: { learn: "理解原理", compare: "比较选择", register: "账号注册", openbank: "银行开户", openbroker: "券商开户", opencard: "支付开卡", fund: "账户入金", trade: "买入卖出", transfer: "资金转账", fees: "核算费用", security: "账户安全", company: "公司研究", industry: "产业研究", earnings: "读懂财报", plan: "制定计划", review: "跟踪复盘", subscribe: "订阅支付", use: "工具使用", verify: "结果核对", benefits: "领取福利" },
   concept: { kyc: "身份与地址核验", details: "收款资料", samename: "同名入金", costs: "综合成本", multicurrency: "多币种余额", accounts: "账户分工", cardpay: "U 卡付款", billing: "账单资料", recovery: "账号恢复", sim: "漫游与保号", esim: "eSIM 兼容", subscriptions: "订阅管理", translation: "双语阅读", automation: "自动化研究", rights: "资产权利", commissions: "交易佣金", tax: "税务资料", arr: "订阅与 ARR", ads: "广告量价", cash: "自由现金流", eps: "每股收益", margin: "毛利与利润", members: "会员续费", capex: "资本开支", hbm: "HBM 产能", moat: "竞争优势", referrals: "邀请关系", c2c: "C2C 订单", spot: "现货订单", balance: "可用余额", pnl: "成本与盈亏", depth: "市值与深度", custody: "托管与密钥", chain: "网络与地址", approvals: "授权与签名", freeze: "账户限制", redemption: "赎回与脱锚", liquidation: "保证金与强平", ipo: "申购与配售", settlement: "交易结算", guidance: "业绩预期与指引", weights: "持仓与权重", nav: "净值与溢价", returns: "收益核对", dca: "定投与复利", drawdown: "回撤与恢复", channels: "购买渠道", revenue: "收入确认", chipcost: "芯片成本", cycle: "产业周期", valuation: "估值与利率", leverage: "生产力杠杆", policy: "政策与利率", entitlement: "会员权益", navigation: "学习路线", eligibility: "申请条件", payout: "出金与到账", rewards: "奖励条件" },
 };
+Object.assign(names.domain, Object.fromEntries(articleDomains.map(domain => [domain.id, domain.title])));
+
 export const articleTags: ArticleTag[] = (Object.keys(names) as ArticleTagLevel[]).flatMap(level =>
   Object.entries(names[level]).map(([key, name]) => ({ id: `${level}-${key}`, name, level, color: articleTagLevels[level].color })));
 const tagsById = new Map(articleTags.map(tag => [tag.id, tag]));
 export function getArticleTag(id: string) { return tagsById.get(id); }
-export function getArticleTagHref(id: string) { return `/articles/tags/${encodeURIComponent(id)}`; }
+export function getArticleTagHref(id: string) {
+  const domain = articleDomains.find(domain => id === `domain-${domain.id}`);
+  return domain ? getCategoryHref(domain.id) : `/articles/tags/${encodeURIComponent(id)}`;
+}
 
 export type ArticleLearningProfile = { tagIds: string[]; question: string; solution: string };
 // id | domain/topic/task/concept | the reader's question | how this article helps.
@@ -185,13 +192,24 @@ const rows = [
 export const articleLearningProfiles: Record<string, ArticleLearningProfile> = Object.fromEntries(rows.map(row => {
   const [id, facets, question, solution] = row.split("|");
   const levels = Object.keys(articleTagLevels);
-  return [id, { tagIds: facets.split("/").map((key, index) => `${levels[index]}-${key}`), question, solution }];
+  const keys = facets.split("/");
+  keys[0] = getArticleTaxonomy(id)?.domainId ?? keys[0];
+  return [id, { tagIds: keys.map((key, index) => `${levels[index]}-${key}`), question, solution }];
 }));
 export function getArticleLearningProfile(id: string) { return Object.hasOwn(articleLearningProfiles, id) ? articleLearningProfiles[id] : undefined; }
 export function getArticleTags(id: string): ArticleTag[] {
   return (getArticleLearningProfile(id)?.tagIds ?? []).flatMap(id => { const tag = getArticleTag(id); return tag ? [tag] : []; });
 }
-export function articleHasTag(articleId: string, tagId: string) { return getArticleLearningProfile(articleId)?.tagIds.includes(tagId) ?? false; }
+// Retired domain facets retain their historical membership without appearing on new article headers.
+const retiredDomainIds = new Set(Object.keys(names.domain).filter(id => !articleDomains.some(domain => domain.id === id)).map(id => `domain-${id}`));
+const legacyDomains = new Map(rows.map(row => { const [id, facets] = row.split("|"); return [id, `domain-${facets.split("/")[0]}`]; }));
+export function articleHasTag(articleId: string, tagId: string) {
+  if (retiredDomainIds.has(tagId)) {
+    const members = getLegacyDomainArticleIds(tagId.slice("domain-".length));
+    return members ? members.includes(articleId) : legacyDomains.get(articleId) === tagId;
+  }
+  return getArticleLearningProfile(articleId)?.tagIds.includes(tagId) ?? false;
+}
 /** Shared topical evidence; task words alone must not connect unrelated domains. */
 export function getArticleTagSimilarity(a: string, b: string) {
   const left = getArticleTags(a), right = new Set(getArticleTags(b).map(tag => tag.id));

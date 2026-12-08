@@ -1,7 +1,7 @@
 ---
 id: jianzheng
 seoTitle: 内地见证开境外银行账户：汇丰、渣打等条件与费用比较
-slug: overseas-bank-account-opening-without-travel
+slug: account-opening-by-attestation
 guideAudience: 不方便亲赴境外网点，希望了解见证开户办理方式的读者 | 正在比较多家银行的资产要求、维护成本与家庭服务的用户
 guideOutcomes: 分清境内见证、资料转交和境外银行独立审批的关系 | 从资产留存、办理费用与账户用途比较文中五家银行方案
 guidePrepare: 先列清目标地区、收付款用途、可安排的资产与留存时间，再向办理方索取书面条件，问清见证费用、管理费及未获批时的处理方式。

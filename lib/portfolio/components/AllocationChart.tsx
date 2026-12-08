@@ -38,10 +38,10 @@ export function AllocationChart({ assets, prices, totalValue }: AllocationChartP
 
   if (data.length === 0) {
     return (
-      <Card className="bg-gradient-to-br from-gray-900/80 to-black/80 backdrop-blur-xl border-amber-500/20">
+      <Card className="bg-[var(--sample-paper)] rounded-[13px] border-[var(--sample-line)] shadow-[var(--sample-shadow)]">
         <CardContent className="p-6">
-          <h3 className="text-xl font-serif font-semibold text-white mb-4">资产分配</h3>
-          <div className="text-center text-gray-400 py-8">
+          <h3 className="text-xl tracking-tight font-semibold text-[var(--sample-ink)] mb-4">资产分配</h3>
+          <div className="text-center text-[var(--sample-muted)] py-8">
             <div className="text-sm">暂无数据</div>
           </div>
         </CardContent>
@@ -50,9 +50,9 @@ export function AllocationChart({ assets, prices, totalValue }: AllocationChartP
   }
 
   return (
-    <Card className="bg-gradient-to-br from-gray-900/80 to-black/80 backdrop-blur-xl border-amber-500/20">
+    <Card className="bg-[var(--sample-paper)] rounded-[13px] border-[var(--sample-line)] shadow-[var(--sample-shadow)]">
       <CardContent className="p-6">
-        <h3 className="text-xl font-serif font-semibold text-white mb-4">资产分配</h3>
+        <h3 className="text-xl tracking-tight font-semibold text-[var(--sample-ink)] mb-4">资产分配</h3>
         <ResponsiveContainer width="100%" height={250}>
           <PieChart>
             <Pie
@@ -92,9 +92,9 @@ export function AllocationChart({ assets, prices, totalValue }: AllocationChartP
                   className="w-3 h-3 rounded-full"
                   style={{ backgroundColor: COLORS[index % COLORS.length] }}
                 />
-                <span className="text-gray-300">{item.name}</span>
+                <span className="text-[var(--sample-ink)]">{item.name}</span>
               </div>
-              <span className="text-gray-400 font-mono">{item.value.toFixed(1)}%</span>
+              <span className="text-[var(--sample-muted)] font-mono">{item.value.toFixed(1)}%</span>
             </div>
           ))}
         </div>

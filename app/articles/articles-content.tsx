@@ -1,16 +1,19 @@
 "use client";
 import { getArticleRoute, getArticleIdByPath } from "@/lib/article-routes";
+import { getArticleFavoriteHrefs } from "@/lib/article-favorite-status";
 
 import { useState, useMemo, useEffect, useRef, useCallback } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   BookOpen, Clock, Calendar,
   ArrowRight, Menu, CheckCircle2, ShieldCheck, LockKeyhole,
   Bookmark, BookmarkCheck,
-  ArrowUpRight,
+  ArrowUpRight, ClipboardList, Info, ListTree,
 } from "lucide-react";
 import { categories, subcategories, type Article } from "@/lib/articles-data";
+import { articleCategoryIcons } from "@/lib/article-icons";
 import { extractArticleBodyFaqs, type ArticleFaqItem, type ArticleListItem } from "@/lib/articles";
 import { cn } from "@/lib/utils";
 import { extractToc, renderInline, renderMarkdown, genUid } from "@/lib/article-renderer";
@@ -38,6 +41,7 @@ import { ArticleLibrary, type ArticleLibraryView } from "./article-library";
 import styles from "./article-library.module.css";
 import readingStyles from "./article-reading.module.css";
 import { getArticleSeries, getSeriesReadingState, resolveSeriesResource, addSeriesReturnContext, type SeriesReturnContext } from "@/lib/article-series";
+import { getArticleBreadcrumb, getArticleTaxonomy, getTaxonomyCounts, getTaxonomyNode, getCategoryHref, getLegacyCategoryEntry } from "@/lib/article-taxonomy";
 import { articleSeries } from "@/lib/article-library";
 import { LearningPathLinks, SeriesOverview, SeriesPagination } from "./series-reader";
 
@@ -51,6 +55,7 @@ interface ArticlesPageProps {
   initialArticle?: ArticleItem & { content: string };
   initialArticleId?: string;
   initialCategoryId?: string;
+  initialTaxonomyId?: string;
   initialSubcategoryId?: string;
   showAllArticles?: boolean;
   showSeries?: boolean;
@@ -229,6 +234,7 @@ export function ArticlesContent({
   initialArticle,
   initialArticleId,
   initialCategoryId,
+  initialTaxonomyId,
   initialSubcategoryId,
   showAllArticles = false,
   showSeries = false,
@@ -248,6 +254,7 @@ export function ArticlesContent({
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [favoriteHrefs, setFavoriteHrefs] = useState<Set<string>>(() => new Set());
   const [favoriteBusy, setFavoriteBusy] = useState(false);
+  const favoriteRevision = useRef(0);
   const [expiredReleaseKey, setExpiredReleaseKey] = useState<string | null>(null);
   const { dialog: contentGateDialog } = useContentAccessGate();
   const contentRef = useRef<HTMLDivElement>(null);
@@ -262,13 +269,7 @@ export function ArticlesContent({
     byId.set(initialArticle.id, initialArticle);
     return Array.from(byId.values());
   });
-  const categoryCounts = useMemo(() => {
-    const counts: Record<string, number> = {};
-    for (const article of allArticles) {
-      counts[article.categoryId] = (counts[article.categoryId] ?? 0) + 1;
-    }
-    return counts;
-  }, [allArticles]);
+  const categoryCounts = useMemo(() => getTaxonomyCounts(allArticles), [allArticles]);
   const activeSeries = getArticleSeries(initialSeriesId, initialArticleId);
   const seriesContext = useMemo(() => activeSeries ? {
     series: activeSeries,
@@ -278,7 +279,7 @@ export function ArticlesContent({
 
   // Detect URL article target on first paint — show skeleton instead of empty state
   const [isLoadingArticle, setIsLoadingArticle] = useState(() =>
-    !initialArticle && !initialSeriesId && (Boolean(getArticleIdByPath(pathname)) || /^\/articles\/[^/]+\/[a-zA-Z0-9]{8}$/.test(pathname))
+    !initialArticle && !initialSeriesId && Boolean(getArticleIdByPath(pathname))
   );
 
   const activeLimitedRelease = selectedArticleId === initialArticleId ? limitedRelease : undefined;
@@ -367,6 +368,7 @@ export function ArticlesContent({
     if (initialArticle?.id === selectedArticleId) return initialArticle;
     return allArticles.find(a => a.id === selectedArticleId) ?? null;
   }, [activeLimitedRelease, allArticles, initialArticle, selectedArticleId, initialSeriesId]);
+  const titleParts = selectedArticle?.title.match(/^(.+?[？?])(\s*)(\S.*)$/u);
   const selectedArticleHref = useMemo(
     () => selectedArticle ? getArticleHref(selectedArticle) : "",
     [selectedArticle]
@@ -446,8 +448,13 @@ export function ArticlesContent({
   );
 
   const activeCategoryId = initialCategoryId ?? selectedArticle?.categoryId;
-  const activeCategory = categories.find((category) => category.id === activeCategoryId);
-  const activeSubcategoryId = initialSubcategoryId ?? selectedArticle?.subcategoryId;
+  const selectedTaxonomy = selectedArticle ? getArticleTaxonomy(selectedArticle.id) : undefined;
+  const categoryArtwork = selectedArticle && articleCategoryIcons[selectedArticle.categoryId as keyof typeof articleCategoryIcons];
+  const readingArtwork = categoryArtwork ?? articleCategoryIcons[selectedTaxonomy?.domain.iconKey as keyof typeof articleCategoryIcons];
+  const activeTaxonomyId = selectedTaxonomy?.topicId ?? initialTaxonomyId ?? (initialCategoryId === "offers" ? "offers" : undefined);
+  const activeNode = getTaxonomyNode(activeTaxonomyId);
+  const activeCategory = activeNode ? { name: activeNode.title } : categories.find((category) => category.id === activeCategoryId);
+  const activeSubcategoryId = initialSubcategoryId ?? (activeNode ? undefined : selectedArticle?.subcategoryId);
   const activeSubcategory = subcategories.find((subcategory) => subcategory.id === activeSubcategoryId);
   const libraryView: ArticleLibraryView = showSeries ? "series" : showAllArticles ? "all" : "recommended";
   const closeSidebar = useCallback(() => setSidebarOpen(false), []);
@@ -472,22 +479,24 @@ export function ArticlesContent({
     }).catch(() => {});
   }, [effectiveLockedContent, selectedArticle, selectedArticleHref]);
 
+  const nextFavoriteHref = readingNextStep?.next ? getArticleHref(readingNextStep.next) : undefined;
   useEffect(() => {
     if (!selectedArticleHref) return;
-
-    fetch("/api/account/content-library", { cache: "no-store" })
-      .then((response) => response.ok ? response.json() : null)
-      .then((payload) => {
-        if (!payload?.favorites) return;
-        setFavoriteHrefs(new Set(payload.favorites.map((item: { href: string }) => item.href)));
-      })
-      .catch(() => {});
-  }, [selectedArticleHref]);
+    const controller = new AbortController();
+    const revision = favoriteRevision.current;
+    // Query actual items by stable storage identity, not the account's eight-item preview.
+    void getArticleFavoriteHrefs([selectedArticleHref, nextFavoriteHref].filter((href): href is string => Boolean(href)), fetch, controller.signal)
+      .then(hrefs => {
+        if (!controller.signal.aborted && favoriteRevision.current === revision) setFavoriteHrefs(hrefs);
+      });
+    return () => controller.abort();
+  }, [selectedArticleHref, nextFavoriteHref]);
 
   const toggleFavorite = async (article = selectedArticle) => {
     if (!article || favoriteBusy) return;
     const href = getArticleHref(article);
     const favorited = favoriteHrefs.has(href);
+    favoriteRevision.current += 1;
     setFavoriteBusy(true);
     try {
       const response = await fetch("/api/content/activity", {
@@ -502,7 +511,7 @@ export function ArticlesContent({
         }),
       });
       if (response.status === 401) {
-        router.push(`/login?callbackUrl=${encodeURIComponent(window.location.pathname + window.location.search)}`);
+        router.push(`/login?callbackUrl=${encodeURIComponent(window.location.pathname + window.location.search + window.location.hash)}`);
         return;
       }
       if (!response.ok) throw new Error("收藏暂时未保存，请稍后重试。");
@@ -554,7 +563,7 @@ export function ArticlesContent({
   );
 
   return (
-    <div className={cn(styles.shell, immersiveStyles.reader)} data-article-reader>
+    <div className={cn(styles.shell, immersiveStyles.reader, readingStyles.editorialReader)} data-article-reader>
       {contentGateDialog}
       {selectedArticle && !isSearching && <ArticleReadingRegistration key={selectedArticle.id} articleId={selectedArticle.id} onLockChange={handleReadingLock} />}
 
@@ -569,8 +578,8 @@ export function ArticlesContent({
             isPreview: Boolean(effectiveLockedContent),
           } : undefined}
           categoryCounts={categoryCounts}
-          activeView={activeCategoryId || initialArticleId ? null : libraryView}
-          activeCategoryId={activeCategoryId}
+          activeView={activeTaxonomyId || activeCategoryId || initialArticleId ? null : libraryView}
+          activeCategoryId={activeTaxonomyId ?? getLegacyCategoryEntry(activeCategoryId ?? "")?.destinationNodeId}
           mobileOpen={sidebarOpen}
           onMobileClose={closeSidebar}
         />
@@ -619,12 +628,18 @@ export function ArticlesContent({
               </div>
             </div>
           ) : selectedArticle && !isSearching ? (
-            <article key={selectedArticleId} className={cn("max-w-6xl mx-auto px-4 md:px-8 py-6 md:py-8", immersiveStyles.article)}>
-              <div data-reading-chrome>{seriesContext ? <SeriesPagination {...seriesContext} compact /> : <LearningPathLinks articleId={selectedArticle.id} />}</div>
-              <div className={cn("flex items-center justify-between gap-2 mb-5", immersiveStyles.toolbar, mobileReadingStyles.toolbar)}>
-                <Link data-reading-chrome href={seriesContext ? `${seriesContext.reading.overviewHref}${seriesContext.reading.stages[seriesContext.reading.currentStageIndex] ? `#stage-${seriesContext.reading.stages[seriesContext.reading.currentStageIndex].id}` : ""}` : `/articles/${selectedArticle.categoryId}`} className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full bg-amber-100 hover:bg-amber-200 dark:bg-amber-900/30 text-amber-800 dark:text-amber-400">
+            <article key={selectedArticleId} data-reading-article className={cn("max-w-6xl mx-auto px-4 md:px-8 py-6 md:py-8", immersiveStyles.article)}>
+              <nav aria-label="文章分类路径" className={styles.taxonomyBreadcrumb}>
+                {readingArtwork && <span className={readingStyles.breadcrumbMark} aria-hidden="true">
+                  <Image src={readingArtwork} alt="" width={25} height={25} unoptimized />
+                </span>}
+                {getArticleBreadcrumb(selectedArticle.id).map((item, index) => <span key={item.href}>{index > 0 && <span aria-hidden="true">/</span>}<Link href={item.href}>{item.title}</Link></span>)}
+              </nav>
+              <div data-reading-chrome className={readingStyles.context}>{seriesContext ? <SeriesPagination {...seriesContext} compact /> : <LearningPathLinks articleId={selectedArticle.id} />}</div>
+              <div data-reading-toolbar className={cn("flex items-center justify-between gap-2 mb-5", immersiveStyles.toolbar, mobileReadingStyles.toolbar)}>
+                <Link data-reading-chrome href={seriesContext ? `${seriesContext.reading.overviewHref}${seriesContext.reading.stages[seriesContext.reading.currentStageIndex] ? `#stage-${seriesContext.reading.stages[seriesContext.reading.currentStageIndex].id}` : ""}` : getCategoryHref(selectedTaxonomy?.topicId ?? "")} className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full bg-amber-100 hover:bg-amber-200 dark:bg-amber-900/30 text-amber-800 dark:text-amber-400">
                   <ArrowRight className="h-3.5 w-3.5 rotate-180" />
-                  {activeSeries ? "返回本系列" : <>{categories.find(c => c.id === selectedArticle.categoryId)?.emoji}{categories.find(c => c.id === selectedArticle.categoryId)?.name}</>}
+                  {activeSeries ? "返回本系列" : <>{selectedTaxonomy?.topic.title ?? "文章中心"}</>}
                 </Link>
                 <div className={cn("flex items-center gap-2", immersiveStyles.actions, mobileReadingStyles.actions)}>
                   <ArticleReadingModeButton />
@@ -633,6 +648,7 @@ export function ArticlesContent({
                       type="button"
                       onClick={() => void toggleFavorite()}
                       disabled={favoriteBusy}
+                      aria-pressed={favoriteHrefs.has(selectedArticleHref)}
                       className={cn(
                         mobileReadingStyles.favorite,
                         "inline-flex h-9 items-center gap-2 rounded-lg border px-3 text-xs font-black transition-colors",
@@ -656,7 +672,7 @@ export function ArticlesContent({
                       summary={selectedArticle.summary}
                       date={selectedArticle.date}
                       readTime={selectedArticle.readTime}
-                      categoryName={categories.find(c => c.id === selectedArticle.categoryId)?.name ?? ""}
+                      categoryName={selectedTaxonomy?.domain.title ?? ""}
                       categoryEmoji={categories.find(c => c.id === selectedArticle.categoryId)?.emoji ?? ""}
                       content={selectedContent}
                     />
@@ -666,13 +682,14 @@ export function ArticlesContent({
               </div>
               <header className={readingStyles.header}>
                 <h1 className="text-xl md:text-[28px] font-bold text-slate-900 dark:text-white leading-snug mb-3 md:mb-4 tracking-tight">
-                  {selectedArticle.title}
+                  {titleParts ? <><span>{titleParts[1]}</span>{titleParts[2]}<span>{titleParts[3]}</span></> : selectedArticle.title}
                 </h1>
                 <p className="text-sm md:text-base text-slate-500 dark:text-slate-400 leading-relaxed mb-4 md:mb-5 border-l-2 border-slate-200 dark:border-slate-700 pl-4">
                   {selectedArticle.summary}
                 </p>
                 <div data-reading-chrome className="flex flex-wrap items-center gap-5 text-xs text-slate-500 dark:text-slate-300 pb-5 md:pb-7 border-b border-slate-100 dark:border-slate-800">
-                  <span className="flex items-center gap-1.5"><Calendar className="w-3.5 h-3.5" />{selectedArticle.date}</span>
+                  <span className="flex items-center gap-1.5"><Calendar className="w-3.5 h-3.5" />{selectedArticle.updated && "发布 "}<time dateTime={selectedArticle.date}>{selectedArticle.date}</time></span>
+                  {selectedArticle.updated && <span>更新 <time dateTime={selectedArticle.updated}>{selectedArticle.updated}</time></span>}
                   <span className="flex items-center gap-1.5"><Clock className="w-3.5 h-3.5" />约 {selectedArticle.readTime} 分钟阅读</span>
                   <ArticleTags key={selectedArticle.id} articleId={selectedArticle.id} articles={allArticles} mapHref={mapSeriesLink} />
                 </div>
@@ -699,7 +716,7 @@ export function ArticlesContent({
               {guideProfile && (
                 <section data-reading-chrome data-article-guide={selectedArticle.id} aria-label="本文阅读导读" className={readingStyles.guide}>
                   <div className={readingStyles.guideHighlights}>
-                    <div className={readingStyles.guideColumn}>
+                    <div className={readingStyles.guideColumn} data-sample-tone="blue">
                       <h2 className={readingStyles.guideTitle}>
                         <CheckCircle2 aria-hidden="true" />
                         本文适合谁
@@ -708,7 +725,7 @@ export function ArticlesContent({
                         {guideProfile.audience.map((item) => <li key={item}>{renderInline(item, false)}</li>)}
                       </ul>
                     </div>
-                    <div className={readingStyles.guideColumn}>
+                    <div className={readingStyles.guideColumn} data-sample-tone="green">
                       <h2 className={readingStyles.guideTitle}>
                         <BookOpen aria-hidden="true" />
                         你会得到什么
@@ -719,12 +736,12 @@ export function ArticlesContent({
                     </div>
                   </div>
                   <dl className={readingStyles.guideNotes}>
-                    <div className={readingStyles.guideNote}>
-                      <dt>阅读准备</dt>
+                    <div className={readingStyles.guideNote} data-sample-tone="orange">
+                      <dt><ClipboardList size={14} aria-hidden="true" />阅读准备</dt>
                       <dd>{renderInline(guideProfile.prepare, false)}</dd>
                     </div>
-                    <div className={readingStyles.guideNote}>
-                      <dt>内容说明</dt>
+                    <div className={readingStyles.guideNote} data-sample-tone="red">
+                      <dt><Info size={14} aria-hidden="true" />内容说明</dt>
                       <dd>{renderInline(guideProfile.status, false)}</dd>
                     </div>
                   </dl>
@@ -822,6 +839,7 @@ export function ArticlesContent({
               articles={allArticles}
               view={libraryView}
               categoryId={activeCategoryId}
+              taxonomyId={activeTaxonomyId}
               subcategoryId={activeSubcategoryId}
               searchQuery={searchQuery}
               filterTopic={filterTopic}
@@ -833,43 +851,52 @@ export function ArticlesContent({
         </section>
 
         {/* ══ RIGHT TOC ══════════════════════════════════ */}
-        {selectedArticle && !isSearching && <aside className="w-72 shrink-0 overflow-y-auto border-l border-slate-200/80 bg-white dark:border-slate-800 dark:bg-slate-900 hidden lg:block scrollbar-hide">
-          <div className="px-5 pt-6 pb-4">
-            <p className="text-[11px] font-black uppercase tracking-[0.16em] text-slate-400 dark:text-slate-500">阅读导航</p>
-            <p className="mt-1 text-sm font-black text-slate-900 dark:text-slate-100">本页目录</p>
-          </div>
-          <nav aria-label="本页目录" className={cn("pb-5", readingStyles.toc)}>
-            {navigationToc.length > 0 ? (
-              <div className="relative">
-                <div className="absolute left-5 top-0 bottom-0 w-px bg-slate-100 dark:bg-slate-800" />
-                {visibleNavigationToc.map(item => (
-                  <a
-                    key={item.id}
-                    href={`#${item.id}`}
-                    data-level={item.level}
-                    aria-current={activeId === item.id ? "location" : undefined}
-                    onClick={e => { e.preventDefault(); document.getElementById(item.id)?.scrollIntoView({ behavior: "smooth" }); }}
-                    className={cn(
-                      "relative flex items-start pl-8 pr-4 py-1.5 text-sm leading-snug transition-all duration-150",
-                      item.level >= 3 && "pl-12",
-                      activeId === item.id || activeChapterId === item.id
-                        ? "text-amber-600 dark:text-amber-400 font-semibold"
-                        : "text-slate-900 dark:text-slate-100 hover:text-amber-600 dark:hover:text-amber-400"
-                    )}
-                  >
-                    {activeId === item.id && (
-                      <span className="absolute left-[17px] top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-amber-400 ring-2 ring-white dark:ring-slate-900" />
-                    )}
-                    {item.text}
-                  </a>
-                ))}
-              </div>
-            ) : (
-              <p className="px-5 py-3 text-xs text-slate-500 dark:text-slate-400 italic leading-relaxed">
-                {selectedArticle ? "暂无目录" : "选择文章后显示目录"}
+        {selectedArticle && !isSearching && <aside data-reading-rail className="w-72 shrink-0 overflow-y-auto border-l border-slate-200/80 bg-white dark:border-slate-800 dark:bg-slate-900 hidden lg:block scrollbar-hide">
+          <div className={readingStyles.railContents}>
+            <div className={cn("px-5 pt-6 pb-4", readingStyles.railHeading)}>
+              <p className="text-[11px] font-black uppercase tracking-[0.16em] text-slate-400 dark:text-slate-500">阅读导航</p>
+              <p className="mt-1 text-sm font-black text-slate-900 dark:text-slate-100">
+                <span className={readingStyles.railIcon} data-sample-tone="blue" aria-hidden="true"><ListTree size={16} /></span>
+                本页目录
+                {navigationToc.length > 0 && !effectiveLockedContent && <small className={readingStyles.railCount}>
+                  {navigationToc.filter(item => item.level <= 2).length || navigationToc.length} 节
+                </small>}
               </p>
-            )}
-          </nav>
+            </div>
+            <nav aria-label="本页目录" className={cn("pb-5", readingStyles.toc)}>
+              {navigationToc.length > 0 ? (
+                <div className="relative">
+                  <div className="absolute left-5 top-0 bottom-0 w-px bg-slate-100 dark:bg-slate-800" />
+                  {visibleNavigationToc.map(item => (
+                    <a
+                      key={item.id}
+                      href={`#${item.id}`}
+                      data-level={item.level}
+                      data-active-chapter={activeChapterId === item.id ? "true" : undefined}
+                      aria-current={activeId === item.id ? "location" : undefined}
+                      onClick={e => { e.preventDefault(); document.getElementById(item.id)?.scrollIntoView({ behavior: "smooth" }); }}
+                      className={cn(
+                        "relative flex items-start pl-8 pr-4 py-1.5 text-sm leading-snug transition-all duration-150",
+                        item.level >= 3 && "pl-12",
+                        activeId === item.id || activeChapterId === item.id
+                          ? "text-amber-600 dark:text-amber-400 font-semibold"
+                          : "text-slate-900 dark:text-slate-100 hover:text-amber-600 dark:hover:text-amber-400"
+                      )}
+                    >
+                      {activeId === item.id && (
+                        <span className="absolute left-[17px] top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-amber-400 ring-2 ring-white dark:ring-slate-900" />
+                      )}
+                      {item.text}
+                    </a>
+                  ))}
+                </div>
+              ) : (
+                <p className="px-5 py-3 text-xs text-slate-500 dark:text-slate-400 italic leading-relaxed">
+                  {selectedArticle ? "暂无目录" : "选择文章后显示目录"}
+                </p>
+              )}
+            </nav>
+          </div>
           {readingNextStep && (
             <ArticleReadingSidebar step={readingNextStep} links={topicLinks} mapHref={mapSeriesLink} />
           )}

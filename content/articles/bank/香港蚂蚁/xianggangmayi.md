@@ -1,6 +1,6 @@
 ---
 id: xianggangmayi-register
-slug: ant-bank-hong-kong-account-opening
+slug: ant-bank-hk-account
 guideAudience: 访港期间想申请蚂蚁银行香港基础账户的内地读者 | 容易混淆香港与澳门蚂蚁银行，想先理清申请入口的用户
 guideOutcomes: 识别香港版 App，完成手机号、证件与入境记录核验 | 知道提交后如何关注补件，并检查账户实际开放的服务
 guidePrepare: 本文按内地人士访港场景展开，先确认所在地区与所选 App；将出入境记录保存为可上传文件，并准备真实住址和能收短信的手机号。

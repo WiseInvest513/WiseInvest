@@ -1,6 +1,6 @@
 ---
 id: cloud-capex-supplier-revenue
-slug: cloud-capex-and-supplier-revenue-recognition
+slug: cloud-capex-supplier-revenue
 seoTitle: 云厂商资本开支何时变成收入？供应商确认与回款
 title: 云厂商花 10 亿元建机房，芯片厂当季能记多少收入？
 categoryId: industry

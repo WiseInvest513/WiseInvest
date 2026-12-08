@@ -1,6 +1,6 @@
 ---
 id: etf-understand-returns
-slug: etf-index-and-portfolio-returns
+slug: index-vs-investor-returns
 title: 为什么 ETF 收益和指数不一样？怎么核对账户回报
 categoryId: index
 date: 2026-11-06

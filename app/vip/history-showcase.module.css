@@ -8,7 +8,7 @@
 }
 
 .section:focus-visible {
-  outline: 2px solid var(--vip-gold, #a68149);
+  outline: 2px solid var(--vip-active, #3654a7);
   outline-offset: 5px;
 }
 
@@ -52,7 +52,7 @@
 }
 
 .eyebrow {
-  color: var(--vip-gold, #a68149);
+  color: var(--vip-active, #3654a7);
   font-size: 12px;
   line-height: 1.5;
   letter-spacing: .06em;

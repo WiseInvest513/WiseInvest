@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { prepareDraft, composeDraft, checkDraft, finalizeDraft, normalizeArticleBody } from '../scripts/article-draft.mjs';
 import { parseArticleMarkdown } from '../scripts/lib/article-validation.mjs';
+import { syncArticleRoutes } from '../scripts/sync-article-routes.mjs';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const PLAN = {
@@ -45,7 +46,12 @@ function fixture(t) {
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   for (const directory of ['lib', 'content/articles', 'public/images/articles/covers']) fs.mkdirSync(path.join(root, directory), { recursive: true });
   fs.writeFileSync(path.join(root, 'lib/articles-data.ts'), 'export const categories=[{id:"crypto"}]; export const subcategories=[{id:"exchange",categoryId:"crypto"}];');
-  for (const filename of ['article-registration.ts', 'article-uid.ts', 'article-release.ts', 'content-access.ts', 'article-routes.ts', 'article-url-registry.json']) fs.copyFileSync(path.join(projectRoot, 'lib', filename), path.join(root, 'lib', filename));
+  fs.writeFileSync(path.join(root, 'lib/article-taxonomy-data.json'), JSON.stringify({
+    domains: [{ id: 'crypto', routeSegment: 'crypto' }, { id: 'banking', routeSegment: 'banking' }],
+    articleAssignments: [{ articleId: PLAN.id, domainId: 'crypto', initialRouteCategory: 'crypto' }],
+  }));
+  fs.writeFileSync(path.join(root, 'lib/article-url-registry.json'), '{}\n');
+  for (const filename of ['article-registration.ts', 'article-uid.ts', 'article-release.ts', 'content-access.ts', 'article-routes.ts']) fs.copyFileSync(path.join(projectRoot, 'lib', filename), path.join(root, 'lib', filename));
   fs.writeFileSync(path.join(root, 'lib/registration-brands.ts'), 'export function getRegistrationBrand(){return undefined;}');
   setRules(root);
   fs.writeFileSync(path.join(root, 'lib/article-library.ts'), 'export const articleSeries=[];');
@@ -211,6 +217,8 @@ test('finalize refuses missing, empty and stale reviews, then creates exactly on
   assert(fs.existsSync(f.target));
   assert.equal(fs.readFileSync(f.target, 'utf8'), fs.readFileSync(f.draftFile('article.md'), 'utf8'));
   assert.deepEqual(JSON.parse(fs.readFileSync(f.draftFile('review.json'), 'utf8')), review);
+  const entry = JSON.parse(fs.readFileSync(path.join(f.root, 'lib/article-url-registry.json'), 'utf8'))[f.plan.id];
+  assert.deepEqual(entry, { slug: f.plan.slug, routeCategory: 'crypto', legacyPaths: [], storageKey: '/articles/crypto/sample-account-concept' });
   const previous = fs.readFileSync(f.target);
   assert.throws(() => f.finish(review), /已经完成/);
   assert.deepEqual(fs.readFileSync(f.target), previous);
@@ -257,11 +265,71 @@ test('finalization never overwrites an existing target or accepts a duplicate ID
   assert.throws(() => f.prepare(), /id 已存在/);
 });
 
-test('same-category hashed UID collision is rejected before making a draft', t => {
+test('a shared short UID across different domains is rejected before making a draft', t => {
   const f = fixture(t);
   fs.writeFileSync(path.join(f.root, 'lib/article-uid.ts'), 'export const genUid=()=>"collision";');
-  fs.writeFileSync(path.join(f.root, 'content/articles/existing.md'), '---\nid: other\ncategoryId: crypto\n---\n正文');
-  assert.throws(() => f.prepare(), /UID 冲突/);
+  const taxonomyPath = path.join(f.root, 'lib/article-taxonomy-data.json');
+  const taxonomy = JSON.parse(fs.readFileSync(taxonomyPath, 'utf8'));
+  taxonomy.articleAssignments.push({ articleId: 'other', domainId: 'banking' });
+  fs.writeFileSync(taxonomyPath, JSON.stringify(taxonomy));
+  fs.writeFileSync(path.join(f.root, 'content/articles/existing.md'), '---\nid: other\ncategoryId: bank\nslug: other-account\n---\n正文');
+  assert.throws(() => f.prepare(), /\/s\/collision/);
+});
+
+test('an explicit planned domain allows a draft, but publishing needs the real taxonomy assignment', t => {
+  const f = fixture(t);
+  const taxonomyPath = path.join(f.root, 'lib/article-taxonomy-data.json');
+  const taxonomy = JSON.parse(fs.readFileSync(taxonomyPath, 'utf8'));
+  taxonomy.articleAssignments = [];
+  fs.writeFileSync(taxonomyPath, JSON.stringify(taxonomy));
+  assert.throws(() => f.prepare(), /主领域/);
+  f.plan.routeCategory = 'crypto';
+  f.prepare(); f.compose();
+  const review = f.review();
+  assert.throws(() => f.finish(review), /主领域/);
+  assert(!fs.existsSync(f.target));
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(f.root, 'lib/article-url-registry.json'))), {});
+  taxonomy.articleAssignments.push({ articleId: f.plan.id, domainId: 'banking' });
+  fs.writeFileSync(taxonomyPath, JSON.stringify(taxonomy));
+  assert.throws(() => f.finish(review), /主领域不一致/);
+  assert(!fs.existsSync(f.target));
+});
+
+test('first publication uses the current domain and ordinary taxonomy edits keep its registered URL', t => {
+  const f = fixture(t);
+  const taxonomyFile = path.join(f.root, 'lib/article-taxonomy-data.json');
+  const taxonomy = JSON.parse(fs.readFileSync(taxonomyFile, 'utf8'));
+  taxonomy.domains.push({ id: 'us-stocks', routeSegment: 'us-stocks' });
+  const assignment = taxonomy.articleAssignments[0];
+  assignment.domainId = 'us-stocks';
+  assignment.initialRouteCategory = 'research';
+  fs.writeFileSync(taxonomyFile, JSON.stringify(taxonomy));
+
+  f.prepare(); f.compose(); f.finish(f.review());
+  const registered = JSON.parse(fs.readFileSync(path.join(f.root, 'lib/article-url-registry.json'), 'utf8'));
+  assert.equal(registered[f.plan.id].routeCategory, 'us-stocks');
+  assert.equal(registered[f.plan.id].storageKey, '/articles/us-stocks/sample-account-concept');
+
+  assignment.domainId = 'crypto';
+  fs.writeFileSync(taxonomyFile, JSON.stringify(taxonomy));
+  assert.equal(syncArticleRoutes(f.root, { check: true }), 1);
+});
+
+test('reserved root namespaces cannot become an article domain; ordinary final segments remain available', t => {
+  const f = fixture(t);
+  const file = path.join(f.root, 'lib/article-taxonomy-data.json');
+  const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+  for (const segment of ['api', 'feed', 'search', 'all']) {
+    data.domains[0].routeSegment = segment;
+    data.articleAssignments[0].initialRouteCategory = segment;
+    fs.writeFileSync(file, JSON.stringify(data));
+    assert.throws(() => f.prepare(), /主领域/);
+  }
+  data.domains[0].routeSegment = data.articleAssignments[0].initialRouteCategory = 'crypto';
+  fs.writeFileSync(file, JSON.stringify(data));
+  for (const slug of ['api', 'feed', 'search', 'all']) {
+    assert.equal(prepareDraft({ root: f.root, plan: { ...f.plan, slug } }).stage, 'prepared');
+  }
 });
 
 test('managed target and draft paths reject traversal, absolute paths and symlinks', t => {

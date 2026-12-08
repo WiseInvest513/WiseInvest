@@ -20,17 +20,17 @@ export const metadata: Metadata = {
 
 export default function DcaPage() {
   return (
-    <main className="min-h-screen bg-slate-100 py-6 text-slate-950 dark:bg-slate-950 dark:text-white md:py-10">
+    <div data-site-canvas className="min-h-screen py-5 md:py-8">
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
         <Link
           href="/"
-          className="mb-5 inline-flex min-h-11 items-center gap-1.5 rounded-full px-2 text-sm font-medium text-slate-600 transition-colors hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 dark:text-slate-400 dark:hover:text-white"
+          className="mb-5 inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-[var(--sample-link)] transition-colors hover:bg-[var(--sample-blue-tint)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
         >
           <ArrowLeft className="h-4 w-4" />
           返回首页
         </Link>
         <DcaBattingZone />
       </div>
-    </main>
+    </div>
   );
 }

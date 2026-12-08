@@ -1,4 +1,5 @@
 import Link from "next/link";
+import styles from "./card.module.css";
 import { getArticleRoute } from "@/lib/article-routes";
 import { createFaqJsonLd, SeoFaqBlock, SeoJsonLd, type SeoFaqItem } from "@/lib/seo-jsonld";
 
@@ -76,7 +77,7 @@ export function CardSearchAnswer() {
   return (
     <>
       <SeoJsonLd data={createFaqJsonLd({ faqs: cardPageFaqs })} />
-      <section className="border-t border-slate-200 pt-7 dark:border-slate-800">
+      <section className={styles.guide}>
         <h2 className="text-xl font-bold text-slate-950 dark:text-white">
           办卡可以按这四步
         </h2>
@@ -95,7 +96,7 @@ export function CardSearchAnswer() {
                   <Link
                     key={link.href + link.label}
                     href={link.href}
-                    className="text-xs font-medium text-slate-700 underline decoration-slate-300 underline-offset-2 hover:text-amber-700 dark:text-slate-300 dark:decoration-slate-600 dark:hover:text-amber-300"
+                    className="text-xs font-medium text-slate-700 underline decoration-slate-300 underline-offset-2 hover:text-blue-700 dark:text-slate-300 dark:decoration-slate-600 dark:hover:text-blue-300"
                   >
                     {link.label}
                   </Link>

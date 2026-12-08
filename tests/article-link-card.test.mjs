@@ -21,6 +21,8 @@ function load(relative) {
   }).outputText;
   new Function('require', 'module', 'exports', compiled)(name => {
     if (name.endsWith('article-url-registry.json')) return { __esModule: true, default: JSON.parse(fs.readFileSync(new URL('../lib/article-url-registry.json', import.meta.url), 'utf8')) };
+    if (name.endsWith('article-taxonomy-data.json')) return { __esModule: true, default: JSON.parse(fs.readFileSync(new URL('../lib/article-taxonomy-data.json', import.meta.url), 'utf8')) };
+    if (name.endsWith('content-plans.json')) return { __esModule: true, default: JSON.parse(fs.readFileSync(new URL('../lib/content-plans.json', import.meta.url), 'utf8')) };
 
     if (name.endsWith('.css')) return { __esModule: true, default: new Proxy({}, { get: (_, key) => String(key) }) };
     if (name === '@/components/article-image') return { ArticleImage: () => null };
@@ -232,11 +234,12 @@ test('the Nasdaq purchase guide renders its authored article and route cards in 
       coverImage: item.cardArtwork ?? item.cover ?? item.artwork,
     };
   });
+  const { canonicalArticleHref } = load('lib/article-routes.ts');
   const articleLinks = /\[[^\]]+\]\((\/articles\/[^)]+)\)/g;
   const lines = guide.content.split('\n');
   const cards = lines.flatMap(line => {
     const match = line.trim().match(/^\[[^\]]+\]\((\/articles\/[^)]+)\)\{card\}$/);
-    return match ? [{ href: match[1], kind: match[1].startsWith('/articles/series/') ? 'series' : 'article' }] : [];
+    return match ? [{ href: canonicalArticleHref(match[1]), kind: match[1].startsWith('/articles/series/') ? 'series' : 'article' }] : [];
   });
   assert.ok(cards.some(card => card.kind === 'article'), 'the guide includes article references');
   assert.ok(cards.some(card => card.kind === 'series'), 'the guide includes series references');
@@ -244,7 +247,7 @@ test('the Nasdaq purchase guide renders its authored article and route cards in 
     .flatMap(line => [...line.matchAll(articleLinks)]);
   assert.deepEqual(plainBodyLinks, [], 'all non-table site article and series references opt into cards');
   const tableLinks = lines.filter(line => line.trim().startsWith('|'))
-    .flatMap(line => [...line.matchAll(articleLinks)].map(match => match[1]));
+    .flatMap(line => [...line.matchAll(articleLinks)].map(match => canonicalArticleHref(match[1])));
 
   const html = render(guide.content, articles.map(toArticleListItem), linkedSeries);
   assert.equal(cardCount(html), cards.length, 'every requested card resolves to an existing article or series');

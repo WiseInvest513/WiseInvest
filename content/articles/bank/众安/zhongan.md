@@ -1,6 +1,6 @@
 ---
 id: zhongan-register
-slug: za-bank-account-opening
+slug: za-bank-account
 guideAudience: 准备访港申请众安银行，想按材料清单完成开户的读者 | 开户被拒或反复补件，想知道先查什么、下一步换哪家的用户
 guideOutcomes: 理清基本银行申请中手机、证件和本人银行卡的核验步骤 | 被拒时按通知补真实材料，并按用途进入港卡对比枢纽选择下一家
 guidePrepare: 提前备好用于验证的本人内地储蓄卡卡号，并核对英文姓名与证件一致；出入境记录要保存到可上传位置，手机在港能正常接收短信。被拒后先保留通知原文，再决定补件或换行。

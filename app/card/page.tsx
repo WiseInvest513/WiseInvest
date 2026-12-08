@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import styles from "./card.module.css";
 import { siteConfig } from "@/lib/config";
 import { virtualCardProducts } from "./data";
 import CardPageClient from "./card-page-client";
@@ -47,7 +48,7 @@ export default function CardPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(cardJsonLd) }}
       />
-      <div className="relative min-h-screen bg-slate-50 dot-grid dot-grid-light dark:bg-slate-950">
+      <div className={styles.page}>
         <CardPageClient />
         <div className="relative z-[1] mx-auto max-w-7xl px-4 pb-2 md:px-6">
           <CardSearchAnswer />

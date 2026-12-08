@@ -74,9 +74,9 @@ const CRYPTO_ASSETS: Asset[] = [
     name: "BNB",
     symbol: "BNB",
     icon: "🔶",
-    color: "text-yellow-500",
-    borderColor: "border-yellow-500",
-    bg: "bg-yellow-50 dark:bg-yellow-900/20",
+    color: "text-blue-500",
+    borderColor: "border-blue-500",
+    bg: "bg-blue-50 dark:bg-blue-900/20",
   },
   {
     id: "okb",
@@ -643,7 +643,7 @@ export function RoiCalculator() {
                     }}
                     className={
                       investmentAmount === amount
-                        ? "bg-yellow-400 border-yellow-500"
+                        ? "bg-blue-400 border-blue-500"
                         : ""
                     }
                   >
@@ -670,7 +670,7 @@ export function RoiCalculator() {
                       }}
                       className={`p-4 rounded-lg border-2 transition-all ${
                         isSelected
-                          ? "bg-yellow-400 dark:bg-yellow-500 border-yellow-500 dark:border-yellow-600 text-black font-bold shadow-md"
+                          ? "bg-blue-400 dark:bg-blue-500 border-blue-500 dark:border-blue-600 text-black font-bold shadow-md"
                           : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-600"
                       }`}
                     >
@@ -704,12 +704,12 @@ export function RoiCalculator() {
       </Card>
 
       {/* Calculate Button */}
-      <Card className="bg-gradient-to-r from-yellow-50 to-orange-50 dark:from-yellow-900/20 dark:to-orange-900/20 border-yellow-200 dark:border-yellow-800">
+      <Card className="bg-gradient-to-r from-blue-50 to-orange-50 dark:from-blue-900/20 dark:to-orange-900/20 border-blue-200 dark:border-blue-800">
         <CardContent className="p-6">
           <Button
             onClick={handleCalculate}
             disabled={isLoading || investmentAmount <= 0}
-            className="w-full bg-yellow-400 hover:bg-yellow-500 text-black font-bold py-6 text-lg shadow-lg hover:shadow-xl transition-all"
+            className="w-full bg-blue-400 hover:bg-blue-500 text-black font-bold py-6 text-lg shadow-lg hover:shadow-xl transition-all"
           >
             {isLoading ? (
               <>
@@ -947,15 +947,15 @@ export function RoiCalculator() {
               </div>
 
               {/* Emotional Message */}
-              <div className="mt-8 p-6 bg-yellow-100 dark:bg-yellow-900/30 rounded-xl border-2 border-yellow-300 dark:border-yellow-700">
-                <p className="text-lg font-bold text-yellow-900 dark:text-yellow-100">
+              <div className="mt-8 p-6 bg-blue-100 dark:bg-blue-900/30 rounded-xl border-2 border-blue-300 dark:border-blue-700">
+                <p className="text-lg font-bold text-blue-900 dark:text-blue-100">
                   {calculation.profit > investmentAmount * 2
                     ? "🚀 错过了财富自由的机会？"
                     : calculation.profit > investmentAmount
                     ? "💎 时间是最好的朋友"
                     : "📈 投资需要耐心"}
                 </p>
-                <p className="text-sm text-yellow-800 dark:text-yellow-200 mt-2">
+                <p className="text-sm text-blue-800 dark:text-blue-200 mt-2">
                   {calculation.profit > investmentAmount * 2
                     ? `如果${selectedYears === 0.5 ? '半年前' : `${selectedYears}年前`}投资 ${formatUSD(investmentAmount)}，现在价值 ${formatUSD(calculation.finalValue)}！`
                     : `历史不会重演，但未来仍有机会。长期投资是关键。`}
@@ -968,7 +968,7 @@ export function RoiCalculator() {
         {/* Export Button */}
         <Button
           onClick={handleShare}
-          className="w-full bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black font-bold py-6 text-lg shadow-lg hover:shadow-xl transition-all"
+          className="w-full bg-gradient-to-r from-blue-400 to-blue-500 hover:from-blue-500 hover:to-blue-600 text-black font-bold py-6 text-lg shadow-lg hover:shadow-xl transition-all"
         >
           <Download className="h-5 w-5 mr-2" />
           导出结果图片
@@ -980,7 +980,7 @@ export function RoiCalculator() {
       <Dialog open={showShareDialog} onOpenChange={setShowShareDialog}>
         <DialogContent className="sm:max-w-2xl bg-slate-900 border-slate-800 max-h-[90vh] flex flex-col [&>button]:text-slate-300 [&>button]:hover:text-white [&>button]:hover:bg-slate-800">
           <DialogHeader className="flex-shrink-0 pb-2">
-            <DialogTitle className="text-yellow-400">导出 ROI 计算结果</DialogTitle>
+            <DialogTitle className="text-blue-400">导出 ROI 计算结果</DialogTitle>
             <DialogDescription className="text-slate-400">
               预览图片后，选择复制或下载
             </DialogDescription>
@@ -992,7 +992,7 @@ export function RoiCalculator() {
               {isGenerating ? (
                 <div className="flex items-center justify-center h-64">
                   <div className="text-center">
-                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-yellow-500 mx-auto mb-2"></div>
+                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 mx-auto mb-2"></div>
                     <p className="text-sm text-slate-400">正在生成预览...</p>
                   </div>
                 </div>
@@ -1032,7 +1032,7 @@ export function RoiCalculator() {
               </Button>
               <Button
                 onClick={handleDownloadImage}
-                className="flex-1 bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black font-bold"
+                className="flex-1 bg-gradient-to-r from-blue-400 to-blue-500 hover:from-blue-500 hover:to-blue-600 text-black font-bold"
                 disabled={!imagePreview || isGenerating}
               >
                 <Download className="mr-2 h-4 w-4" />

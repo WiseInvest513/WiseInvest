@@ -13,6 +13,8 @@ import {
   XCircle,
 } from "lucide-react";
 import { CopyTextButton } from "@/components/copy-text-button";
+import { EditorialSurface } from "@/components/editorial-surface";
+import styles from "./guide.module.css";
 import { siteConfig } from "@/lib/config";
 import { getArticleRoute } from "@/lib/article-routes";
 
@@ -95,52 +97,52 @@ const faqJsonLd = {
 
 export default function ExchangeReferralGuidePage() {
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-950 dot-grid dot-grid-light dark:bg-slate-950 dark:text-white">
+    <EditorialSurface section="perks">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
-      <div className="mx-auto max-w-5xl px-4 py-8 md:px-6 md:py-12">
+      <div className={styles.guide}>
         <Link
           href="/perk/crypto"
-          className="inline-flex h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-black text-slate-600 shadow-sm transition-colors hover:border-amber-300 hover:text-amber-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
+          className={styles.button}
         >
           <ArrowLeft className="h-4 w-4" />
           返回交易所福利
         </Link>
 
-        <section className="mt-5 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_24px_70px_rgba(15,23,42,0.08)] dark:border-slate-800 dark:bg-slate-900">
+        <section className={`${styles.hero} mt-5`}>
           <div className="grid gap-0 lg:grid-cols-[1fr_330px]">
             <div className="p-6 md:p-9">
-              <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-black text-amber-700 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-200">
+              <div className={styles.pill} data-sample-tone="blue">
                 <CircleHelp className="h-3.5 w-3.5" />
                 邀请码绑定异常处理
               </div>
-              <h1 className="mt-5 max-w-3xl text-3xl font-black leading-tight md:text-5xl">
+              <h1 className={`${styles.title} mt-4 max-w-3xl`}>
                 交易所绑定了他人邀请码，应该怎么办？
               </h1>
-              <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-600 dark:text-slate-300 md:text-base">
+              <p className="mt-4 max-w-3xl text-sm leading-7 md:text-base">
                 先确认交易所、注册时间、近三个月交易情况和当前邀请关系，再选择对应处理方式。不要重复提交随机 UID，也不要在未确认平台规则前注销账户。
               </p>
             </div>
-            <aside className="border-t border-slate-200 bg-slate-950 p-6 text-white dark:border-slate-800 lg:border-l lg:border-t-0">
-              <ShieldCheck className="h-7 w-7 text-amber-300" />
-              <h2 className="mt-4 text-xl font-black">先做一次官方核验</h2>
-              <p className="mt-3 text-sm leading-7 text-slate-300">
+            <aside className={`${styles.heroAside} p-6`} data-sample-tone="green">
+              <ShieldCheck className={styles.icon} />
+              <h2 className="mt-4 text-xl font-semibold">先做一次官方核验</h2>
+              <p className="mt-3 text-sm leading-7">
                 不确定是否绑定过邀请码，或不记得交易记录时，先询问交易所官方客服。也可以把 UID 发给 Wise 协助查询合作关系。
               </p>
-              <div className="mt-5 rounded-2xl border border-white/10 bg-white/5 p-4 text-xs leading-6 text-slate-300">
+              <div className={`${styles.note} mt-4 p-3 text-xs leading-6`}>
                 平台活动、补绑资格、KYC 与账户注销规则可能变化，最终以平台当前页面和官方客服答复为准。
               </div>
             </aside>
           </div>
         </section>
 
-        <section className="mt-6 rounded-3xl border border-amber-200 bg-amber-50/70 p-5 dark:border-amber-900/50 dark:bg-amber-950/20 md:p-6">
+        <section className={`${styles.panel} mt-5 p-5 md:p-6`} data-sample-tone="orange">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>
-              <p className="text-xs font-black uppercase text-amber-700 dark:text-amber-300">Wise Binance Referral</p>
-              <h2 className="mt-1 text-2xl font-black">币安邀请码：WISEBNB1</h2>
-              <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">符合活动条件时，可按页面显示享受对应返佣权益。</p>
+              <p className="text-xs font-semibold">Wise Binance Referral</p>
+              <h2 className="mt-1 text-2xl font-semibold">币安邀请码：WISEBNB1</h2>
+              <p className="mt-2 text-sm leading-6">符合活动条件时，可按页面显示享受对应返佣权益。</p>
             </div>
-            <CopyTextButton value="WISEBNB1" className="h-11 shrink-0 border-amber-300 px-5">
+            <CopyTextButton value="WISEBNB1" className={`${styles.button} shrink-0 px-5`}>
               复制邀请码
             </CopyTextButton>
           </div>
@@ -148,36 +150,36 @@ export default function ExchangeReferralGuidePage() {
 
         <section className="mt-9">
           <div className="flex items-start gap-3">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-100 text-amber-700 dark:bg-amber-950/50 dark:text-amber-200">
+            <div className={`${styles.icon} flex shrink-0 items-center justify-center`} data-sample-tone="orange">
               <BadgeCheck className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-xs font-black uppercase text-amber-600 dark:text-amber-300">Binance</p>
-              <h2 className="mt-1 text-2xl font-black">币安：按账户使用状态选择</h2>
-              <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">
+              <p className="text-xs font-semibold">Binance</p>
+              <h2 className="mt-1 text-2xl font-semibold">币安：按账户使用状态选择</h2>
+              <p className="mt-3 text-sm leading-7">
                 已有邀请关系不能更改或解除。没有邀请人，再核对下面三种方式；不要借用他人身份或为邀请福利注销后重开。
-                <Link href={binanceArticleHref} className="ml-1 font-bold text-amber-700 underline underline-offset-4 dark:text-amber-300">阅读完整币安补绑指南</Link>
+                <Link href={binanceArticleHref} className={`${styles.link} ml-1`}>阅读完整币安补绑指南</Link>
               </p>
             </div>
           </div>
 
           <div className="mt-5 grid gap-4">
             {binanceRoutes.map((route) => (
-              <article key={route.step} className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 md:p-6">
-                <div className="grid gap-5 lg:grid-cols-[80px_1fr_230px] lg:items-center">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-950 font-mono text-sm font-black text-amber-300 dark:bg-white dark:text-slate-950">
+              <article key={route.step} className={`${styles.panel} p-5 md:p-6`}>
+                <div className={styles.steps}>
+                  <div className={`${styles.icon} flex items-center justify-center tabular-nums`} data-sample-tone="blue">
                     {route.step}
                   </div>
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="text-lg font-black">{route.title}</h3>
-                      <span className="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-black text-amber-700 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-200">
+                      <h3 className="text-lg font-semibold">{route.title}</h3>
+                      <span className={styles.pill} data-sample-tone="orange">
                         {route.tag}
                       </span>
                     </div>
-                    <p className="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-300">{route.description}</p>
-                    <div className="mt-3 flex items-start gap-2 text-xs font-bold leading-6 text-slate-500 dark:text-slate-400">
-                      <Clock3 className="mt-1 h-3.5 w-3.5 shrink-0 text-amber-500" />
+                    <p className="mt-2 text-sm leading-7">{route.description}</p>
+                    <div className="mt-3 flex items-start gap-2 text-xs font-bold leading-6">
+                      <Clock3 className={`${styles.status} mt-1 h-3.5 w-3.5 shrink-0`} data-sample-tone="orange" />
                       {route.condition}
                     </div>
                   </div>
@@ -185,7 +187,7 @@ export default function ExchangeReferralGuidePage() {
                     href={route.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-slate-950 px-4 text-sm font-black text-amber-300 transition-colors hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100"
+                    className={`${styles.button} justify-self-start lg:justify-self-end`}
                   >
                     {route.action}
                     <ArrowUpRight className="h-4 w-4" />
@@ -194,7 +196,7 @@ export default function ExchangeReferralGuidePage() {
               </article>
             ))}
           </div>
-          <p className="mt-4 text-xs leading-6 text-slate-500 dark:text-slate-400">
+          <p className="mt-4 text-xs leading-6">
             币安规则核验于 2026-11-05：
             <a href="https://www.binance.com/en/support/faq/detail/6233094e540b4ea4ac50387d1518911b" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">自助补绑与邀请关系规则</a> · {" "}
             <a href="https://www.binance.com/en/support/faq/detail/185520b0cb3d43d2a1ab0d12ba223d35" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Rebind 申请规则</a> · {" "}
@@ -203,46 +205,46 @@ export default function ExchangeReferralGuidePage() {
         </section>
 
         <section className="mt-9 grid gap-5 md:grid-cols-2">
-          <article className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-            <RefreshCcw className="h-6 w-6 text-amber-600 dark:text-amber-300" />
-            <p className="mt-4 text-xs font-black uppercase text-amber-600 dark:text-amber-300">Bitget</p>
-            <h2 className="mt-1 text-xl font-black">两种情况，都先联系 Wise 核对</h2>
-            <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">
+          <article className={`${styles.panel} p-5 md:p-6`}>
+            <RefreshCcw className={styles.icon} data-sample-tone="blue" />
+            <p className="mt-4 text-xs font-semibold">Bitget</p>
+            <h2 className="mt-1 text-xl font-semibold">两种情况，都先联系 Wise 核对</h2>
+            <p className="mt-3 text-sm leading-7">
               注册三天内发现邀请码漏填或绑定不符，可联系 Wise 协助向平台核对是否能处理。已绑定其他邀请人的老账户，先确认方案；只有平台确认适用后，才考虑迁移资金、注销和重新注册。
             </p>
-            <p className="mt-3 text-xs leading-6 text-slate-500 dark:text-slate-400">
+            <p className="mt-3 text-xs leading-6">
               据 Wise 反馈，注销完成后通常 24 小时即可重新注册，并非 Wise 专属渠道待遇。官方公开指南仍写同手机号、邮箱或身份证需等待 30 天；注销前确认本人账户是否适用，以实际处理结果为准。
             </p>
-            <Link href={bitgetArticleHref} className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-amber-700 underline underline-offset-4 dark:text-amber-300">
+            <Link href={bitgetArticleHref} className={`${styles.link} mt-4 inline-flex items-center gap-2 text-sm`}>
               阅读完整 Bitget 处理指南 <ArrowUpRight className="h-4 w-4" />
             </Link>
           </article>
-          <article className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-            <XCircle className="h-6 w-6 text-rose-500" />
-            <p className="mt-4 text-xs font-black uppercase text-amber-600 dark:text-amber-300">OKX</p>
-            <h2 className="mt-1 text-xl font-black">原邀请关系通常无法修改</h2>
-            <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">
+          <article className={`${styles.panel} p-5 md:p-6`}>
+            <XCircle className={styles.icon} data-sample-tone="red" />
+            <p className="mt-4 text-xs font-semibold">OKX</p>
+            <h2 className="mt-1 text-xl font-semibold">原邀请关系通常无法修改</h2>
+            <p className="mt-3 text-sm leading-7">
               OKX 邀请关系通常在注册时确定，完成注册或认证后一般不能直接更换。当前账户可采用何种处理方式，应先咨询官方客服，不要使用他人身份资料。
             </p>
           </article>
         </section>
 
-        <section className="mt-6 rounded-3xl border border-rose-200 bg-rose-50/70 p-5 dark:border-rose-900/50 dark:bg-rose-950/20 md:p-6">
+        <section className={`${styles.panel} mt-5 p-5 md:p-6`} data-sample-tone="red">
           <div className="flex gap-3">
-            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600 dark:text-rose-300" />
+            <AlertTriangle className={`${styles.status} mt-0.5 h-5 w-5 shrink-0`} />
             <div>
-              <h2 className="font-black">已经明确绑定其他邀请人时</h2>
-              <p className="mt-2 text-sm leading-7 text-slate-700 dark:text-slate-300">
+              <h2 className="font-semibold">已经明确绑定其他邀请人时</h2>
+              <p className="mt-2 text-sm leading-7">
                 不要继续重复填写 UID。先确认平台是否允许补绑、注销或重新注册；无法修改原邀请关系时，只能依据平台当前规则选择新的合规账户方案。Wise 不会要求你的交易所密码、验证码、API Secret、钱包私钥或助记词。
               </p>
             </div>
           </div>
         </section>
 
-        <section className="mt-6 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <section className={`${styles.panel} mt-5 p-5 md:p-6`}>
           <div className="flex items-center gap-3">
-            <UserRoundCheck className="h-6 w-6 text-amber-600 dark:text-amber-300" />
-            <h2 className="text-xl font-black">重新提交 VIP 核验前检查</h2>
+            <UserRoundCheck className={styles.icon} data-sample-tone="green" />
+            <h2 className="text-xl font-semibold">重新提交 VIP 核验前检查</h2>
           </div>
           <div className="mt-5 grid gap-3 md:grid-cols-2">
             {[
@@ -251,7 +253,7 @@ export default function ExchangeReferralGuidePage() {
               "确认账户使用了 Wise 邀请渠道",
               "在补绑正式生效后再重新提交",
             ].map((item) => (
-              <div key={item} className="flex items-center gap-3 rounded-2xl bg-slate-50 px-4 py-3 text-sm font-bold text-slate-700 dark:bg-slate-950 dark:text-slate-200">
+              <div key={item} className={`${styles.note} flex items-center gap-3 px-4 py-3 text-sm font-medium`}>
                 <BadgeCheck className="h-4 w-4 shrink-0 text-emerald-500" />
                 {item}
               </div>
@@ -259,13 +261,13 @@ export default function ExchangeReferralGuidePage() {
           </div>
           <Link
             href="/account/vip"
-            className="mt-5 inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-slate-950 px-5 text-sm font-black text-amber-300 transition-colors hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100"
+            className={`${styles.button} mt-5`}
           >
             返回 VIP 账户中心
             <ArrowUpRight className="h-4 w-4" />
           </Link>
         </section>
       </div>
-    </main>
+    </EditorialSurface>
   );
 }

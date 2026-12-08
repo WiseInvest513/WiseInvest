@@ -2,6 +2,9 @@
 
 import { useState, useEffect, useRef } from "react";
 import { TrendingUp, DollarSign, BarChart2, Award, Users, Zap, Shield, ChevronRight } from "lucide-react";
+import { WechatQrImage } from "@/components/wechat-qr-image";
+import { MarketPageHeader } from "@/components/market-page-header";
+import styles from "@/components/market-page-header.module.css";
 import { cn } from "@/lib/utils";
 
 // ── 微信弹窗组件 ───────────────────────────────────────────────────────────────
@@ -15,7 +18,7 @@ function WxDialog({ id, title, desc }: { id: string; title: string; desc: string
         <p className="text-base font-bold text-slate-900 dark:text-white mb-1">{title}</p>
         <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">{desc}</p>
         <div className="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 mx-auto" style={{ maxWidth: 320 }}>
-          <img src="/images/微信图片520.png" alt="微信二维码" className="w-full h-auto block" />
+          <WechatQrImage />
         </div>
         <p className="text-xs text-slate-400 mt-3">长按或扫码识别二维码</p>
       </div>
@@ -209,13 +212,13 @@ const faqs = [
 
 // ── 奖牌样式 ──────────────────────────────────────────────────────────────────
 const medalStyle: Record<number, string> = {
-  1: "bg-amber-400 text-amber-950",
+  1: "bg-orange-400 text-orange-950",
   2: "bg-slate-300 dark:bg-slate-500 text-slate-700 dark:text-slate-100",
-  3: "bg-amber-700 text-amber-50",
+  3: "bg-orange-700 text-orange-50",
 };
 
 const tagColorMap: Record<string, string> = {
-  amber: "bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400",
+  amber: "bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-400",
   blue: "bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400",
   emerald: "bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400",
   violet: "bg-violet-100 dark:bg-violet-900/30 text-violet-700 dark:text-violet-400",
@@ -224,7 +227,7 @@ const tagColorMap: Record<string, string> = {
 };
 
 const highlightAccentMap: Record<string, string> = {
-  amber: "border-amber-200 dark:border-amber-800/50 bg-amber-50 dark:bg-amber-900/20",
+  amber: "border-orange-200 dark:border-orange-800/50 bg-orange-50 dark:bg-orange-900/20",
   blue: "border-blue-200 dark:border-blue-800/50 bg-blue-50 dark:bg-blue-900/20",
   emerald: "border-emerald-200 dark:border-emerald-800/50 bg-emerald-50 dark:bg-emerald-900/20",
   violet: "border-violet-200 dark:border-violet-800/50 bg-violet-50 dark:bg-violet-900/20",
@@ -233,7 +236,7 @@ const highlightAccentMap: Record<string, string> = {
 };
 
 const valueColorMap: Record<string, string> = {
-  amber: "text-amber-600 dark:text-amber-400",
+  amber: "text-orange-600 dark:text-orange-400",
   blue: "text-blue-600 dark:text-blue-400",
   emerald: "text-emerald-600 dark:text-emerald-400",
   violet: "text-violet-600 dark:text-violet-400",
@@ -242,7 +245,7 @@ const valueColorMap: Record<string, string> = {
 };
 
 const stepColorMap: Record<string, { ring: string; bg: string; text: string; connector: string }> = {
-  amber: { ring: "ring-amber-400 dark:ring-amber-500", bg: "bg-amber-400 dark:bg-amber-500", text: "text-amber-600 dark:text-amber-400", connector: "via-amber-400" },
+  amber: { ring: "ring-orange-400 dark:ring-orange-500", bg: "bg-orange-400 dark:bg-orange-500", text: "text-orange-600 dark:text-orange-400", connector: "via-orange-400" },
   blue: { ring: "ring-blue-400 dark:ring-blue-500", bg: "bg-blue-500", text: "text-blue-600 dark:text-blue-400", connector: "via-blue-400" },
   violet: { ring: "ring-violet-400 dark:ring-violet-500", bg: "bg-violet-500", text: "text-violet-600 dark:text-violet-400", connector: "via-violet-400" },
   emerald: { ring: "ring-emerald-400 dark:ring-emerald-500", bg: "bg-emerald-500", text: "text-emerald-600 dark:text-emerald-400", connector: "via-emerald-400" },
@@ -312,7 +315,7 @@ function RankCard({ title, unit, data, icon }: {
 }) {
   const ordered = [data[1], data[0], data[2]];
   const heights = { 1: "h-14", 2: "h-9", 3: "h-7" };
-  const bgHeights = { 2: "bg-slate-200/60 dark:bg-slate-700/40", 1: "bg-amber-300/20 dark:bg-amber-400/10", 3: "bg-amber-700/10 dark:bg-amber-700/10" };
+  const bgHeights = { 2: "bg-slate-200/60 dark:bg-slate-700/40", 1: "bg-orange-300/20 dark:bg-orange-400/10", 3: "bg-orange-700/10 dark:bg-orange-700/10" };
 
   return (
     <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex-1 min-w-0 shadow-sm">
@@ -329,7 +332,7 @@ function RankCard({ title, unit, data, icon }: {
             </div>
             <div className={cn("w-16 rounded-t-lg", heights[item.rank as 1|2|3], bgHeights[item.rank as 1|2|3])} />
             <span className="text-xs font-medium text-slate-600 dark:text-slate-300 text-center leading-tight">{item.name}</span>
-            <span className={cn("text-sm font-black", item.rank === 1 ? "text-amber-500" : "text-slate-700 dark:text-slate-200")}>{item.value}</span>
+            <span className={cn("text-sm font-black", item.rank === 1 ? "text-orange-500" : "text-slate-700 dark:text-slate-200")}>{item.value}</span>
           </div>
         ))}
       </div>
@@ -341,26 +344,16 @@ export default function IpoPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 relative dot-grid dot-grid-subtle">
+    <div className={styles.page}>
 
-      <div className="relative z-[1] max-w-6xl mx-auto px-4 md:px-6 pt-10 pb-0 space-y-10">
+      <div className="relative z-[1] max-w-6xl mx-auto px-4 md:px-6 pt-5 pb-7 md:pt-7 space-y-7">
 
-        {/* ── HERO ── */}
-        <div className="pb-8 border-b border-slate-200/50 dark:border-slate-800/50">
-          <div className="flex items-center gap-2 mb-3">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-400 text-xs font-semibold">
-              <Zap className="w-3 h-3" />
-              A 股集合打新
-            </span>
-            <span className="text-xs text-slate-400 dark:text-slate-500">创富支点 · WiseInvest</span>
-          </div>
-          <h1 className="text-3xl md:text-4xl font-black text-slate-900 dark:text-white mb-2">
-            集合打新，获取超额财富
-          </h1>
-          <p className="text-base text-slate-600 dark:text-slate-300 max-w-xl">
-            利用现有 A 股持仓参与集合申购，在股票涨跌之外获取稳定的阿尔法超额收益，年化预期 3%～10%。
-          </p>
-        </div>
+        <MarketPageHeader
+          icon={<Zap />}
+          title="集合打新，获取超额财富"
+          description="利用现有 A 股持仓参与集合申购，在股票涨跌之外获取稳定的阿尔法超额收益，年化预期 3%～10%。"
+          context={<><strong>A 股集合打新</strong><span>创富支点 · WiseInvest</span></>}
+        />
 
         {/* ── 实时数据看板 ── */}
         <section>
@@ -372,13 +365,13 @@ export default function IpoPage() {
               <div key={s.label} className={cn(
                 "rounded-xl p-3 text-center border shadow-sm",
                 s.accent
-                  ? "bg-amber-50 dark:bg-amber-900/20 border-amber-200 dark:border-amber-800/40"
+                  ? "bg-orange-50 dark:bg-orange-900/20 border-orange-200 dark:border-orange-800/40"
                   : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800"
               )}>
                 <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">{s.label}</div>
                 <div className={cn(
                   "text-xl md:text-2xl font-black leading-none tabular-nums",
-                  s.accent ? "text-amber-600 dark:text-amber-400" : "text-slate-800 dark:text-white"
+                  s.accent ? "text-orange-600 dark:text-orange-400" : "text-slate-800 dark:text-white"
                 )}>
                   {s.countUp != null
                     ? <CountUp target={s.countUp} />
@@ -405,7 +398,7 @@ export default function IpoPage() {
               </div>
             </div>
 
-            <RankCard title="最赚钱排行榜" unit="元" data={rankMoney} icon={<DollarSign className="w-4 h-4 text-amber-500" />} />
+            <RankCard title="最赚钱排行榜" unit="元" data={rankMoney} icon={<DollarSign className="w-4 h-4 text-orange-500" />} />
             <RankCard title="收益率排行榜" unit="%" data={rankRate} icon={<TrendingUp className="w-4 h-4 text-emerald-500" />} />
             <RankCard title="中签最多排行榜" unit="股" data={rankCount} icon={<Award className="w-4 h-4 text-violet-500" />} />
           </div>
@@ -418,7 +411,7 @@ export default function IpoPage() {
           {/* 一句话核心 */}
           <div className="mb-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-5">
             <p className="text-lg md:text-xl font-bold text-slate-900 dark:text-white leading-relaxed mb-2">
-              用你已有的 A 股持仓，<span className="text-amber-500">零占用额外资金</span>，集合放大中签概率，共享新股上市超额收益。
+              用你已有的 A 股持仓，<span className="text-orange-500">零占用额外资金</span>，集合放大中签概率，共享新股上市超额收益。
             </p>
             <p className="text-base text-slate-600 dark:text-slate-300">
               这是一种「阿尔法」策略——收益叠加在你持仓涨跌之上，而非替代它。
@@ -439,7 +432,7 @@ export default function IpoPage() {
                 <div key={node.label} className="flex md:flex-row flex-col items-center flex-1 min-w-0 w-full md:w-auto">
                   <div className={cn(
                     "flex flex-col items-center text-center px-3 py-2 rounded-xl w-full md:w-auto",
-                    node.color === "amber" && "bg-amber-50 dark:bg-amber-900/20",
+                    node.color === "amber" && "bg-orange-50 dark:bg-orange-900/20",
                     node.color === "blue" && "bg-blue-50 dark:bg-blue-900/20",
                     node.color === "violet" && "bg-violet-50 dark:bg-violet-900/20",
                     node.color === "emerald" && "bg-emerald-50 dark:bg-emerald-900/20",
@@ -454,16 +447,16 @@ export default function IpoPage() {
                       {/* 桌面：横向箭头 */}
                       <div className="hidden md:flex flex-col items-center w-8 shrink-0">
                         <div className="relative w-full h-[2px] bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
-                          <div className="animate-flow-dot absolute inset-y-0 w-6 bg-gradient-to-r from-transparent via-amber-400 to-transparent" style={{ animationDelay: `${i * 0.35}s` }} />
+                          <div className="animate-flow-dot absolute inset-y-0 w-6 bg-gradient-to-r from-transparent via-orange-400 to-transparent" style={{ animationDelay: `${i * 0.35}s` }} />
                         </div>
-                        <div className="w-0 h-0 border-t-[4px] border-t-transparent border-b-[4px] border-b-transparent border-l-[6px] border-l-amber-400 -mt-0.5 ml-auto mr-0.5" />
+                        <div className="w-0 h-0 border-t-[4px] border-t-transparent border-b-[4px] border-b-transparent border-l-[6px] border-l-orange-400 -mt-0.5 ml-auto mr-0.5" />
                       </div>
                       {/* 移动：竖向箭头 */}
                       <div className="md:hidden flex flex-col items-center py-1">
                         <div className="relative h-5 w-[2px] bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
-                          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-amber-400 to-transparent animate-flow-dot-vertical" style={{ animationDelay: `${i * 0.35}s` }} />
+                          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-orange-400 to-transparent animate-flow-dot-vertical" style={{ animationDelay: `${i * 0.35}s` }} />
                         </div>
-                        <div className="w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[6px] border-t-amber-400 -mt-0.5" />
+                        <div className="w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[6px] border-t-orange-400 -mt-0.5" />
                       </div>
                     </>
                   )}
@@ -491,7 +484,7 @@ export default function IpoPage() {
                     />
                     {/* 30% 创富支点 — yellow */}
                     <circle cx="100" cy="100" r="80"
-                      fill="none" stroke="#facc15" strokeWidth="28"
+                      fill="none" stroke="#f2a36e" strokeWidth="28"
                       strokeDasharray="150.80 502.65"
                       strokeDashoffset="-301.59"
                       strokeLinecap="butt"
@@ -646,7 +639,7 @@ export default function IpoPage() {
                     </div>
                     {i < steps.length - 1 && (
                       <div className="relative w-[3px] flex-1 bg-slate-100 dark:bg-slate-800 rounded-full mt-1 overflow-hidden min-h-[24px]">
-                        <div className="absolute inset-0 w-full bg-gradient-to-b from-transparent via-amber-400 to-transparent animate-flow-dot-vertical" style={{ animationDelay: `${i * 0.4}s` }} />
+                        <div className="absolute inset-0 w-full bg-gradient-to-b from-transparent via-orange-400 to-transparent animate-flow-dot-vertical" style={{ animationDelay: `${i * 0.4}s` }} />
                       </div>
                     )}
                   </div>
@@ -746,7 +739,7 @@ export default function IpoPage() {
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="font-bold text-slate-900 dark:text-white text-base">银河证券</span>
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400 text-amber-950">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-400 text-orange-950">
                         ⭐ 编辑推荐
                       </span>
                     </div>
@@ -814,11 +807,11 @@ export default function IpoPage() {
           <SectionTitle>我们的初心</SectionTitle>
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
             {/* 渐变背景头部 */}
-            <div className="bg-gradient-to-br from-amber-50 to-white dark:from-slate-800 dark:to-slate-900 px-6 pt-6 pb-5 border-b border-slate-100 dark:border-slate-800">
+            <div className="bg-gradient-to-br from-orange-50 to-white dark:from-slate-800 dark:to-slate-900 px-6 pt-6 pb-5 border-b border-slate-100 dark:border-slate-800">
               <div className="text-4xl mb-3">🌱</div>
               <h3 className="text-xl font-black text-slate-900 dark:text-white mb-2 leading-snug">
                 在你现有的基础上，<br />
-                <span className="text-amber-500">持续叠加财富复利</span>
+                <span className="text-orange-500">持续叠加财富复利</span>
               </h3>
               <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
                 就像投资纳斯达克和标普 500 的人，不需要每天盯盘，只是把钱放在那里，让时间和复利替你工作——我希望带你做的，也是同一件事。
@@ -866,7 +859,7 @@ export default function IpoPage() {
               const el = document.getElementById("ipo-cta-wx-dialog");
               if (el) el.style.display = "flex";
             }}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-amber-950 font-bold text-base transition-colors shadow-md shadow-amber-200 dark:shadow-amber-900/40"
+            className={`inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors ${styles.action}`}
           >
             <Users className="w-4 h-4" />
             联系 WiseInvest 进行登记

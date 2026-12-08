@@ -1,5 +1,7 @@
 "use client";
 
+import styles from "../practice.module.css";
+
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Bitcoin, CalendarDays, ListChecks, TrendingUp } from "lucide-react";
@@ -61,23 +63,23 @@ export default function BinanceDcaPage() {
   const latestRecord = plan.records[plan.records.length - 1];
 
   return (
-    <main className="min-h-screen bg-slate-50 dot-grid dot-grid-light px-4 py-8 dark:bg-slate-950 md:px-6 md:py-12">
+    <main className={`${styles.page} px-4 py-5 md:px-6 md:py-7`}>
       <div className="mx-auto max-w-6xl">
         <div className="mb-5">
           <Link
             href="/aboutme"
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white/85 px-3 py-2 text-sm font-bold text-slate-600 shadow-sm transition-colors hover:border-amber-300 hover:text-amber-700 dark:border-slate-800 dark:bg-slate-900/85 dark:text-slate-300"
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white/85 px-3 py-2 text-sm font-bold text-slate-600 shadow-sm transition-colors hover:border-blue-300 hover:text-blue-700 dark:border-slate-800 dark:bg-slate-900/85 dark:text-slate-300"
           >
             <ArrowLeft className="h-4 w-4" />
             返回关于我
           </Link>
         </div>
 
-        <section className="overflow-hidden rounded-[28px] border border-yellow-200/80 bg-white/92 shadow-[0_24px_70px_rgba(15,23,42,0.08)] backdrop-blur-xl dark:border-yellow-900/50 dark:bg-slate-900/92">
+        <section className={`${styles.panel} overflow-hidden`}>
           <div className="grid gap-0 lg:grid-cols-[0.88fr_1.12fr]">
-            <div className="border-b border-slate-200/80 bg-gradient-to-br from-yellow-50 via-white to-indigo-50 p-6 dark:border-slate-800 dark:from-yellow-900/15 dark:via-slate-900 dark:to-indigo-950/20 lg:border-b-0 lg:border-r md:p-8">
-              <p className="text-xs font-black uppercase tracking-[0.2em] text-amber-600 dark:text-amber-300">Binance DCA</p>
-              <h1 className="mt-2 text-3xl font-black tracking-tight text-slate-950 dark:text-white md:text-5xl">BNB / QQQ 定投</h1>
+            <div className="border-b border-slate-200/80 bg-gradient-to-br from-blue-50 via-white to-indigo-50 p-6 dark:border-slate-800 dark:from-blue-900/15 dark:via-slate-900 dark:to-indigo-950/20 lg:border-b-0 lg:border-r md:p-8">
+              <span className={styles.tile} data-sample-tone="orange"><TrendingUp size={22} aria-hidden="true" /></span>
+              <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-950 dark:text-white md:text-4xl">BNB / QQQ 定投</h1>
               <p className="mt-4 max-w-xl text-sm leading-7 text-slate-600 dark:text-slate-300">
                 这里是币安定投入口。外层只保留一个入口，进来后再选择查看 BNB 或 QQQ；当前两项都刚开始第一期，所以先记录执行价格，暂不绘制收益曲线。
               </p>
@@ -95,8 +97,8 @@ export default function BinanceDcaPage() {
                       onClick={() => setActive(key)}
                       className={`rounded-2xl border p-4 text-left transition-all ${
                         selected
-                          ? "border-amber-300 bg-white shadow-lg shadow-amber-100/70 dark:border-amber-700 dark:bg-slate-950 dark:shadow-none"
-                          : "border-slate-200 bg-white/60 hover:border-amber-200 dark:border-slate-800 dark:bg-slate-950/45 dark:hover:border-amber-800"
+                          ? "border-blue-300 bg-white shadow-lg shadow-blue-100/70 dark:border-blue-700 dark:bg-slate-950 dark:shadow-none"
+                          : "border-slate-200 bg-white/60 hover:border-blue-200 dark:border-slate-800 dark:bg-slate-950/45 dark:hover:border-blue-800"
                       }`}
                     >
                       <div className="flex items-center gap-2">
@@ -176,7 +178,7 @@ export default function BinanceDcaPage() {
                 <div className="mt-2 flex flex-wrap gap-2">
                   <Link
                     href="/articles/how-to-buy-crypto-on-binance"
-                    className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 transition-colors hover:border-amber-300 hover:text-amber-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+                    className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 transition-colors hover:border-blue-300 hover:text-blue-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
                   >
                     币安教程
                   </Link>
@@ -184,7 +186,7 @@ export default function BinanceDcaPage() {
                     href={getSafeExternalUrl("https://www.bsmkweb.cc/register?ref=WISEBNB1")}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-full border border-amber-200 bg-white px-3 py-1.5 text-xs font-bold text-amber-700 transition-colors hover:border-amber-300 hover:bg-amber-50 dark:border-amber-800 dark:bg-slate-900 dark:text-amber-300"
+                    className="rounded-full border border-blue-200 bg-white px-3 py-1.5 text-xs font-bold text-blue-700 transition-colors hover:border-blue-300 hover:bg-blue-50 dark:border-blue-800 dark:bg-slate-900 dark:text-blue-300"
                   >
                     币安注册账号
                   </a>

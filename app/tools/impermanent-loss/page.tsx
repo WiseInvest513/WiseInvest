@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ToolFrame, ToolHeading } from "../tool-frame";
 import { ImpermanentLoss } from "@/components/tools/ImpermanentLoss";
 import { Metadata } from "next";
 
@@ -10,23 +9,9 @@ export const metadata: Metadata = {
 
 export default function ImpermanentLossPage() {
   return (
-    <div className="min-h-screen bg-background">
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        {/* Back Button */}
-        <div className="mb-6">
-          <Link
-            href="/tools"
-            className="inline-flex items-center text-sm text-muted-foreground hover:text-primary transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4 mr-1" />
-            返回工具列表
-          </Link>
-        </div>
-
-        {/* Tool Component */}
-        <ImpermanentLoss />
-      </div>
-    </div>
+    <ToolFrame wide>
+      <ToolHeading title="无常损失计算器" description="对照持有与提供流动性的估算结果。" />
+      <ImpermanentLoss />
+    </ToolFrame>
   );
 }
-

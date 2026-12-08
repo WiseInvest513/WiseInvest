@@ -9,6 +9,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import styles from "./section-intro.module.css";
+import { WechatQrImage } from "@/components/wechat-qr-image";
 
 export function WechatContactButton({
   platform,
@@ -30,12 +32,12 @@ export function WechatContactButton({
       </button>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="w-[90vw] max-w-sm overflow-hidden p-0">
+        <DialogContent className={`w-[90vw] max-w-sm max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl p-0 sm:rounded-2xl ${styles.dialogSurface}`}>
           <DialogHeader className="sr-only">
             <DialogTitle>微信联系二维码</DialogTitle>
           </DialogHeader>
-          <div className="bg-gradient-to-b from-slate-50 to-white p-6 text-center dark:from-slate-900 dark:to-slate-900">
-            <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300">
+          <div className={`p-6 text-center ${styles.dialogBody}`}>
+            <div className={`mx-auto mb-3 h-11 w-11 ${styles.iconTile}`}>
               <MessageCircle className="h-5 w-5" />
             </div>
             <p className="text-base font-black text-slate-950 dark:text-white">
@@ -47,12 +49,12 @@ export function WechatContactButton({
               」即可获取开户协助。
             </p>
             {contactNotice && (
-              <p className="mt-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-bold leading-5 text-amber-800 dark:border-amber-800/60 dark:bg-amber-900/20 dark:text-amber-200">
+              <p className={`mt-2 px-3 py-2 text-xs font-bold leading-5 ${styles.dialogNotice}`}>
                 {contactNotice}
               </p>
             )}
-            <div className="mx-auto mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-950" style={{ maxWidth: 260 }}>
-              <img src="/images/微信图片520.png" alt="微信二维码" className="block h-auto w-full" />
+            <div className="mx-auto mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-700" style={{ maxWidth: 260 }}>
+              <WechatQrImage />
             </div>
             <p className="mt-3 text-[11px] text-slate-400 dark:text-slate-500">
               这张图片是 WiseInvest 微信咨询入口，用于获取开户支持和费率协助。

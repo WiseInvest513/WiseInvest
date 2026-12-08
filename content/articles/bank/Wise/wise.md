@@ -1,6 +1,6 @@
 ---
 id: wise-register
-slug: wise-account-opening-guide
+slug: wise-account
 guideAudience: 需要多币种收付款，想先判断 Wise 哪些功能可用的读者 | 正在注册或补件，需要区分美元余额与美元收款资料的用户
 guideOutcomes: 按真实身份、居住地与用途提交资料，并核对验证结果 | 按已开放功能区分添加资金、接收汇款和汇出前的检查步骤
 guidePrepare: 准备本人长期可用的邮箱、手机号及页面接受的证件和地址资料；先核对真实居住地对应的功能，不能为申请收款资料改填地区。

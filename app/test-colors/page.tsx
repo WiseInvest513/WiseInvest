@@ -209,9 +209,9 @@ function PreviewCard({ t }: { t: Theme }) {
 
 export default function ColorPreviewPage() {
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 py-12 px-6">
+    <div className="min-h-screen p-4 sm:p-8" data-site-canvas>
       <div className="max-w-6xl mx-auto">
-        <div className="mb-10">
+        <div className="mb-6 p-5" data-site-hero>
           <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">主色调预览</h1>
           <p className="text-slate-500 dark:text-slate-400">
             设计思路：<span className="font-medium text-slate-700 dark:text-slate-300">灰色主调</span>（导航、卡片、普通状态）+

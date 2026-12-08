@@ -1,6 +1,6 @@
 ---
 id: kraken-guide
-slug: kraken-registration-deposit-withdrawal-guide
+slug: kraken-pro-guide
 seoTitle: Kraken 海妖注册与出入金教程：身份认证、银行转账和提现
 title: 海妖 Kraken Pro 教程：注册认证、入金出金、理财与交易
 categoryId: crypto

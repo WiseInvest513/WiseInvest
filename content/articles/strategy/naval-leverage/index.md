@@ -1,7 +1,7 @@
 ---
 id: naval-leverage
 seoTitle: 纳瓦尔的杠杆是什么意思？劳动力、资本、代码与媒体怎么用
-slug: naval-ravikant-types-of-leverage
+slug: naval-ravikant-leverage
 title: 纳瓦尔说的杠杆是什么？劳动力、产品与资本如何叠加
 categoryId: strategy
 date: 2026-01-30

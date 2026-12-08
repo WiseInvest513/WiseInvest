@@ -1,6 +1,6 @@
 ---
 id: diyi
-slug: firstrade-account-opening
+slug: firstrade-account
 guideAudience: 考虑通过第一证券买美股、ETF，想看清开户步骤的人 | 已进入申请页面，想核对证件上传与账户安全设置的人
 guideOutcomes: 找准国际个人账户申请中的身份、地址与税务资料项 | 了解登录密码、PIN 和安全问题设置，以及审核结果怎么看
 guidePrepare: 备好本人的护照、真实英文住址和税务识别资料，确认手机可以接收验证信息；设置账户凭证时妥善保管密码与 PIN。

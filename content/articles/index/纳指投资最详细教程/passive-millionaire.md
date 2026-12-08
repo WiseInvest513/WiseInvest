@@ -1,7 +1,7 @@
 ---
 id: index-guide
 seoTitle: 纳指与标普基金怎么选？比较费用、溢价和跟踪表现
-slug: how-to-choose-nasdaq-sp500-funds
+slug: nasdaq-sp500-fund-selection
 guideAudience: 已经认识纳指与标普，准备挑选具体基金的人 | 想比较场外基金、场内 ETF 和境外 ETF 的读者
 guideOutcomes: 从跟踪标的、份额和总费用筛选产品 | 建立可复查的产品比较表，而不是照搬旧清单
 guidePrepare: 先确定可用账户和投入币种，再收集候选基金的代码、跟踪指数、费用与交易限制。

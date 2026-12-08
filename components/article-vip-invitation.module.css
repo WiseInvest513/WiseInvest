@@ -32,3 +32,23 @@
 :global(.dark) .card { --vip-ink: #e2e8f0; --vip-muted: #a1adbd; --vip-gold: #dab675; --vip-line: #534933; background: linear-gradient(120deg, #1c293c, #252b32); border-color: #74603c; }
 :global(.dark) .intro { color: #b6c1d1; }
 @media (prefers-reduced-motion: reduce) { .card * { transition: none; } .primary:hover { transform: none; } }
+
+:global([data-article-appearance="silver"]) .card {
+  --vip-ink: var(--sample-ink);
+  --vip-muted: var(--sample-muted);
+  --vip-gold: var(--sample-link);
+  --vip-line: var(--sample-line);
+  border-color: var(--sample-line);
+  border-radius: 10px;
+  background: var(--sample-canvas);
+  box-shadow: none;
+}
+
+:global([data-article-appearance="silver"]) .intro { color: var(--sample-muted); }
+
+:global([data-article-appearance="silver"]) .primary {
+  color: var(--sample-link);
+  background: var(--sample-paper);
+  border: 1px solid var(--sample-line);
+  box-shadow: none;
+}

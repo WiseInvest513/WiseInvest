@@ -78,16 +78,16 @@ export default async function AdminAuditPage({ searchParams }: AdminAuditPagePro
 
   return (
     <AdminShell>
-        <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 md:p-8">
+        <section className="rounded-3xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-6 shadow-sm md:p-8">
           <h1 className="font-heading text-3xl font-black md:text-4xl">审计日志</h1>
           <form className="mt-5 flex flex-col gap-3 sm:flex-row">
             <input
               name="q"
               defaultValue={query}
               placeholder="搜索操作人或目标用户"
-              className="h-12 flex-1 rounded-xl border border-slate-200 bg-white px-3 text-sm outline-none focus:border-amber-400 dark:border-slate-700 dark:bg-slate-950"
+              className="h-12 flex-1 rounded-xl border border-[var(--sample-line)] bg-[var(--sample-paper)] px-3 text-sm outline-none focus:border-[var(--sample-blue-line)]"
             />
-            <button className="h-12 rounded-xl bg-slate-950 px-5 text-sm font-black text-amber-300 dark:bg-white dark:text-slate-950">
+            <button className="h-12 rounded-xl bg-[var(--site-action)] text-white px-5 text-sm font-black">
               搜索
             </button>
           </form>
@@ -95,16 +95,16 @@ export default async function AdminAuditPage({ searchParams }: AdminAuditPagePro
 
         <section className="space-y-3">
           {logs.map((log) => (
-            <article key={log.id} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <article key={log.id} className="rounded-2xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-4 shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <p className="font-mono text-sm font-black">{log.action}</p>
                 <time className="text-xs text-slate-400">{log.createdAt.toISOString()}</time>
               </div>
               <div className="mt-3 grid gap-3 text-sm sm:grid-cols-2">
-                <p className="rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-950">
+                <p className="rounded-xl bg-[var(--sample-canvas)] px-3 py-2">
                   操作人：{log.actorUser?.email ?? log.actorUser?.wiseUserId ?? "System"}
                 </p>
-                <p className="rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-950">
+                <p className="rounded-xl bg-[var(--sample-canvas)] px-3 py-2">
                   目标用户：{log.targetUser?.email ?? log.targetUser?.wiseUserId ?? "无"}
                 </p>
               </div>
@@ -116,7 +116,7 @@ export default async function AdminAuditPage({ searchParams }: AdminAuditPagePro
             </article>
           ))}
           {logs.length === 0 && (
-            <p className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400">
+            <p className="rounded-2xl border border-dashed border-slate-300 bg-[var(--sample-paper)] p-8 text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400">
               暂无审计记录。
             </p>
           )}

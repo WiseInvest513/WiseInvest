@@ -4,8 +4,10 @@ import {
   ArrowRight,
   CheckCircle2,
   ExternalLink,
-  Flag,
   Gift,
+  BookOpen,
+  Calculator,
+  CreditCard,
   Landmark,
   MessageCircle,
   MousePointerClick,
@@ -14,6 +16,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { CommunityDialogLauncher } from "./community-dialog-launcher";
+import styles from "./get.module.css";
 import { siteConfig } from "@/lib/config";
 import { starterPaths, starterSeoKeywords } from "@/lib/get-started";
 
@@ -88,24 +91,32 @@ const howToJsonLd = {
 const actionSteps = [
   {
     step: "01",
+    tone: "blue",
+    icon: Route,
     title: "选入口",
     desc: "交易所、U 卡、券商、银行、定投和工具先分流。",
     href: "/start",
   },
   {
     step: "02",
+    tone: "red",
+    icon: BookOpen,
     title: "看教程",
     desc: "进入对应文章，确认注册、KYC、入金、开卡或开户条件。",
     href: "/articles",
   },
   {
     step: "03",
+    tone: "orange",
+    icon: MousePointerClick,
     title: "去完成",
     desc: "使用站内整理过的链接、邀请码和操作说明。",
     href: "/perk",
   },
   {
     step: "04",
+    tone: "green",
+    icon: Calculator,
     title: "回头检查",
     desc: "用工具算成本、仓位、收益率，必要时进群反馈。",
     href: "/tools",
@@ -113,169 +124,107 @@ const actionSteps = [
 ];
 
 const heroActions = [
-  { label: "交易所福利", href: "/perk/crypto", desc: "买币、USDT、C2C、返佣", icon: ShieldCheck },
-  { label: "虚拟 U 卡", href: "/card", desc: "AI 订阅、Apple Pay、消费", icon: Gift },
-  { label: "港美股开户", href: "/perk/broker", desc: "美股、ETF、港股", icon: Landmark },
+  { label: "交易所福利", href: "/perk/crypto", desc: "买币、USDT、C2C、返佣", icon: ShieldCheck, tone: "red" },
+  { label: "虚拟 U 卡", href: "/card", desc: "AI 订阅、Apple Pay、消费", icon: CreditCard, tone: "orange" },
+  { label: "港美股开户", href: "/perk/broker", desc: "美股、ETF、港股", icon: Landmark, tone: "blue" },
 ];
 
 export default function GetPage() {
   return (
-    <main className="min-h-screen bg-slate-50 dot-grid dot-grid-light dark:bg-slate-950">
+    <main className={styles.page}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJsonLd) }}
       />
 
-      <section className="relative overflow-hidden border-b border-slate-200 bg-white px-4 py-10 dark:border-slate-800 dark:bg-slate-950 md:px-6 md:py-14">
-        <div className="absolute inset-x-0 top-0 h-44 bg-[radial-gradient(circle_at_20%_20%,rgba(245,158,11,0.18),transparent_34%),radial-gradient(circle_at_80%_10%,rgba(15,23,42,0.08),transparent_30%)] dark:bg-[radial-gradient(circle_at_20%_20%,rgba(245,158,11,0.16),transparent_34%),radial-gradient(circle_at_80%_10%,rgba(255,255,255,0.07),transparent_30%)]" aria-hidden />
-        <div className="relative mx-auto max-w-6xl">
-          <div className="grid gap-7 lg:grid-cols-[1fr_28rem] lg:items-center">
-            <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-black text-amber-700 dark:border-amber-800 dark:bg-amber-900/20 dark:text-amber-300">
-                <Gift className="h-3.5 w-3.5" />
-                Wise Invest 领取站
-              </div>
-              <h1 className="mt-5 max-w-3xl text-4xl font-black leading-tight text-slate-950 dark:text-white md:text-6xl">
-                先确认路径，再领取链接和邀请码
-              </h1>
-              <p className="mt-5 max-w-3xl text-base leading-8 text-slate-600 dark:text-slate-300">
-                这里不做大目录。先把常见动作拆成四步：选入口、看教程、去完成、回头检查。用户知道自己要做什么后，再进入对应产品页。
-              </p>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <Link
-                  href="/start"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-950 px-6 py-3 text-sm font-black text-amber-300 transition-colors hover:bg-amber-400 hover:text-slate-950 dark:bg-amber-400 dark:text-slate-950 dark:hover:bg-amber-300"
-                >
-                  先看路线图
-                  <Route className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="/perk"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-6 py-3 text-sm font-black text-slate-700 transition-colors hover:border-amber-300 hover:bg-amber-50 hover:text-amber-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-amber-700 dark:hover:bg-amber-900/20"
-                >
-                  直接看福利
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
-            </div>
-            <div className="rounded-[28px] border border-slate-200 bg-slate-950 p-4 text-white shadow-[0_24px_70px_rgba(15,23,42,0.18)] dark:border-slate-800">
-              <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                <span className="text-xs font-black text-amber-300">QUICK ACTION</span>
-                <MousePointerClick className="h-4 w-4 text-amber-300" />
-              </div>
-              <div className="mt-4 grid gap-3">
-                {heroActions.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/8 p-3 transition-colors hover:border-amber-300/60 hover:bg-amber-300/12"
-                    >
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-400 text-slate-950">
-                        <Icon className="h-5 w-5" />
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <div className="text-sm font-black">{item.label}</div>
-                        <div className="mt-0.5 text-xs font-semibold text-slate-300">{item.desc}</div>
-                      </div>
-                      <ArrowRight className="h-4 w-4 text-slate-500 transition-transform group-hover:translate-x-0.5 group-hover:text-amber-300" />
-                    </Link>
-                  );
-                })}
-              </div>
-            </div>
+      <section className={styles.hero}>
+        <div>
+          <div className={styles.eyebrow}>
+            <span className={styles.tile}><Gift aria-hidden /></span>
+            Wise Invest 行动入口
           </div>
+          <h1>先确认路径，再领取链接和邀请码</h1>
+          <p>从选入口、看教程到完成注册，按自己的进度找到对应的产品和工具。</p>
+          <div className={styles.actions}>
+            <Link href="/start" className={`${styles.button} ${styles.primary}`}>
+              先看路线图 <Route aria-hidden />
+            </Link>
+            <Link href="/perk" className={styles.button}>
+              直接看福利 <ArrowRight aria-hidden />
+            </Link>
+          </div>
+        </div>
+
+        <div className={styles.quick}>
+          <h2><MousePointerClick aria-hidden /> 快速入口</h2>
+          {heroActions.map(({ href, label, desc, icon: Icon, tone }) => (
+            <Link key={href} href={href} className={styles.quickRow} data-sample-tone={tone}>
+              <span className={styles.tile}><Icon aria-hidden /></span>
+              <span><strong>{label}</strong><small>{desc}</small></span>
+              <ArrowRight aria-hidden />
+            </Link>
+          ))}
         </div>
       </section>
 
-      <div className="mx-auto max-w-6xl px-4 py-8 md:px-6 md:py-12">
-        <section className="grid gap-4 lg:grid-cols-4">
-          {actionSteps.map((item) => (
-            <Link
-              key={item.step}
-              href={item.href}
-              className="group relative rounded-[24px] border border-slate-200 bg-white p-4 shadow-[0_16px_42px_rgba(15,23,42,0.055)] transition-colors hover:border-amber-300 hover:bg-amber-50 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-amber-700 dark:hover:bg-amber-900/15"
-            >
-              <div className="mb-8 flex items-center justify-between">
-                <span className="text-xs font-black text-amber-600 dark:text-amber-300">{item.step}</span>
-                <Flag className="h-4 w-4 text-slate-300 transition-colors group-hover:text-amber-500" />
-              </div>
-              <h2 className="text-lg font-black text-slate-950 dark:text-white">{item.title}</h2>
-              <p className="mt-2 text-sm font-semibold leading-6 text-slate-500 dark:text-slate-400">{item.desc}</p>
+      <section className={styles.steps} aria-label="操作流程">
+        {actionSteps.map(({ step, title, desc, href, tone, icon: Icon }) => (
+          <Link key={step} href={href} className={styles.step} data-sample-tone={tone}>
+            <div className={styles.stepTop}>
+              <span className={styles.tile}><Icon aria-hidden /></span>
+              <span aria-hidden>{step}</span>
+            </div>
+            <h2>{title}</h2>
+            <p>{desc}</p>
+          </Link>
+        ))}
+      </section>
+
+      <div className={styles.directory}>
+        <section className={styles.panel} aria-labelledby="entry-goals">
+          <h2 id="entry-goals" className={styles.panelTitle}>
+            <span className={styles.tile}><Sparkles aria-hidden /></span>
+            按目标找入口
+          </h2>
+          {starterPaths.map((path) => (
+            <Link key={path.id} href={path.href} className={styles.row}>
+              <span><strong>{path.title}</strong><small>{path.primaryAction}</small></span>
+              <ArrowRight aria-hidden />
             </Link>
           ))}
         </section>
 
-        <section className="mt-6 grid gap-4 lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="rounded-[28px] border border-slate-200 bg-white p-5 shadow-[0_18px_52px_rgba(15,23,42,0.055)] dark:border-slate-800 dark:bg-slate-900">
-            <div className="mb-5 flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-amber-500" />
-              <h2 className="text-xl font-black text-slate-950 dark:text-white">按目标拿入口</h2>
-            </div>
-            <div className="grid gap-3">
-              {starterPaths.map((path) => (
-                <Link
-                  key={path.id}
-                  href={path.href}
-                  className="group flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-3 transition-colors hover:border-amber-300 hover:bg-amber-50 dark:border-slate-800 dark:bg-slate-950 dark:hover:border-amber-700 dark:hover:bg-amber-900/15"
-                >
-                  <div>
-                    <div className="text-sm font-black text-slate-950 dark:text-white">{path.title}</div>
-                    <div className="mt-0.5 text-xs font-semibold text-slate-500 dark:text-slate-400">{path.primaryAction}</div>
-                  </div>
-                  <ArrowRight className="h-4 w-4 shrink-0 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-amber-500" />
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          <div className="rounded-[28px] border border-slate-200 bg-white p-5 shadow-[0_18px_52px_rgba(15,23,42,0.055)] dark:border-slate-800 dark:bg-slate-900">
-            <div className="mb-5 flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-amber-500" />
-              <h2 className="text-xl font-black text-slate-950 dark:text-white">常用动作</h2>
-            </div>
-            <div className="grid gap-3 md:grid-cols-3">
-              {actionGroups.map((group) => (
-                <div key={group.title} className="rounded-2xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950">
-                  <h3 className="text-sm font-black text-slate-950 dark:text-white">{group.title}</h3>
-                  <p className="mt-1 text-xs font-semibold leading-5 text-slate-500 dark:text-slate-400">{group.description}</p>
-                  <div className="mt-3 space-y-2">
-                    {group.items.map((item) => (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        className="block rounded-xl bg-white px-3 py-2 text-xs font-black text-slate-700 ring-1 ring-slate-200 transition-colors hover:bg-amber-50 hover:text-amber-700 dark:bg-slate-900 dark:text-slate-200 dark:ring-slate-800 dark:hover:bg-amber-900/20 dark:hover:text-amber-200"
-                      >
-                        {item.label}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="mt-6 rounded-[28px] border border-amber-200 bg-amber-50 p-5 dark:border-amber-800 dark:bg-amber-900/20">
-          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <div>
-              <div className="flex items-center gap-2 text-sm font-black text-amber-800 dark:text-amber-200">
-                <CheckCircle2 className="h-4 w-4" />
-                找不到或者遇到问题
+        <section className={styles.panel} aria-labelledby="entry-actions">
+          <h2 id="entry-actions" className={styles.panelTitle}>
+            <span className={styles.tile} data-sample-tone="green"><CheckCircle2 aria-hidden /></span>
+            常用动作
+          </h2>
+          <div className={styles.groups}>
+            {actionGroups.map((group) => (
+              <div key={group.title} className={styles.group}>
+                <h3>{group.title}</h3>
+                <p>{group.description}</p>
+                {group.items.map((item) => (
+                  <Link key={item.href} href={item.href}>{item.label}</Link>
+                ))}
               </div>
-              <p className="mt-2 max-w-3xl text-sm font-semibold leading-6 text-slate-600 dark:text-slate-300">
-                链接失效、邀请码没绑上、费率变化、开户卡住，直接进群反馈。站内教程会根据实际问题持续更新。
-              </p>
-            </div>
-            <CommunityDialogLauncher>
-              <MessageCircle className="h-4 w-4" />
-              加入群聊反馈
-              <ExternalLink className="h-3.5 w-3.5" />
-            </CommunityDialogLauncher>
+            ))}
           </div>
         </section>
       </div>
+
+      <section className={styles.help}>
+        <div>
+          <h2 className={styles.helpTitle}>
+            <span className={styles.tile} data-sample-tone="orange"><MessageCircle aria-hidden /></span>
+            找不到或者遇到问题
+          </h2>
+          <p>链接失效、邀请码没绑上、费率变化、开户卡住，可以进群反馈。</p>
+        </div>
+        <CommunityDialogLauncher>
+          加入群聊反馈 <ExternalLink aria-hidden />
+        </CommunityDialogLauncher>
+      </section>
     </main>
   );
 }

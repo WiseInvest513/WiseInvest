@@ -105,7 +105,7 @@ export function ContractCalculator() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="space-y-2">
+      <div data-site-hero className="p-4 md:p-6 space-y-2">
         <h1 className="text-3xl font-bold text-foreground flex items-center gap-2">
           <Calculator className="w-8 h-8 text-primary" />
           合约交易计算器
@@ -283,7 +283,7 @@ export function ContractCalculator() {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <AlertTriangle className="w-5 h-5 text-yellow-500" />
+                  <AlertTriangle className="w-5 h-5 text-blue-500" />
                   强平价格
                 </CardTitle>
               </CardHeader>
@@ -318,8 +318,8 @@ export function ContractCalculator() {
                   )}
                 </div>
 
-                <div className="mt-4 p-3 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg">
-                  <p className="text-xs text-yellow-800 dark:text-yellow-400">
+                <div className="mt-4 p-3 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg">
+                  <p className="text-xs text-blue-800 dark:text-blue-400">
                     ⚠️ 当价格达到强平价格时，您的仓位将被强制平仓，保证金可能全部损失
                   </p>
                 </div>

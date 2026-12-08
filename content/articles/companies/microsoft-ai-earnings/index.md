@@ -1,7 +1,7 @@
 ---
 id: microsoft-ai-earnings
 seoTitle: 微软 AI 投入怎样赚钱？Azure 增长、资本开支与现金流
-slug: microsoft-ai-capex-and-azure-growth
+slug: microsoft-ai-capex
 title: 微软的 AI 投入怎样变成收入？Azure、软件订阅与资本开支怎么读
 categoryId: companies
 articleType: research

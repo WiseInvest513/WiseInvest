@@ -1,6 +1,6 @@
 ---
 id: tokenized-us-stocks
-slug: tokenized-stocks-vs-real-shares
+slug: tokenized-vs-real-stocks
 authoringVersion: 1
 guideAudience: 搜到代币化美股、币安 bStocks 或 OKX 美股代币，想先分清和券商真股票差别的人 | 已在交易所看到股票代码，但还不确定自己是不是股东、能不能分红投票的人
 guideOutcomes: 能说明代币化美股通常给的是价格敞口，并不等于在券商或 BIT 买到的登记股份 | 能把币安 bStocks、OKX 统一代币化股票和面向美国合格用户的 OKXICE 分开，并知道地区资格、盘后定价与流动性要看官方当日页面

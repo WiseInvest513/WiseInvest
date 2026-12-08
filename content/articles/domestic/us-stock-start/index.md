@@ -1,7 +1,7 @@
 ---
 id: us-stock-start
 seoTitle: 美股开户、入金先做什么？新手账户与资金流程
-slug: us-stock-investing-account-and-funding-basics
+slug: accounts-and-funding
 title: 开始投资美股前：先把账户、资金和交易流程理清
 categoryId: domestic
 articleType: overview

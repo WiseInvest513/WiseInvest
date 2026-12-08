@@ -18,6 +18,7 @@ import {
   Star,
   X,
 } from "lucide-react";
+import styles from "./card.module.css";
 import { ResourceIcon } from "@/components/ui/resource-icon";
 import { cn } from "@/lib/utils";
 import { getSafeExternalUrl } from "@/lib/security/external-links";
@@ -34,7 +35,7 @@ const filters: Array<{ key: FilterKey; label: string }> = [
 ];
 
 const aiToneClass: Record<CardAiTone, string> = {
-  strong: "border-amber-300 bg-amber-50 text-amber-700 dark:border-amber-800 dark:bg-amber-900/20 dark:text-amber-300",
+  strong: "border-orange-300 bg-orange-50 text-orange-700 dark:border-orange-800 dark:bg-orange-900/20 dark:text-orange-300",
   stable: "border-emerald-300 bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-900/20 dark:text-emerald-300",
   usable: "border-sky-300 bg-sky-50 text-sky-700 dark:border-sky-800 dark:bg-sky-900/20 dark:text-sky-300",
   watch: "border-slate-300 bg-slate-50 text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300",
@@ -42,7 +43,7 @@ const aiToneClass: Record<CardAiTone, string> = {
 };
 
 const statusClass: Record<string, string> = {
-  主力使用: "border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-800 dark:bg-amber-900/20 dark:text-amber-300",
+  主力使用: "border-orange-200 bg-orange-50 text-orange-700 dark:border-orange-800 dark:bg-orange-900/20 dark:text-orange-300",
   主力备选: "border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-800 dark:bg-sky-900/20 dark:text-sky-300",
   订阅常用: "border-violet-200 bg-violet-50 text-violet-700 dark:border-violet-800 dark:bg-violet-900/20 dark:text-violet-300",
   轻量开卡: "border-fuchsia-200 bg-fuchsia-50 text-fuchsia-700 dark:border-fuchsia-800 dark:bg-fuchsia-900/20 dark:text-fuchsia-300",
@@ -56,7 +57,7 @@ const statusClass: Record<string, string> = {
 const paymentClass: Record<CardPaymentSupport, string> = {
   yes: "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-900/20 dark:text-emerald-300",
   no: "border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-800 dark:bg-rose-900/20 dark:text-rose-300",
-  partial: "border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-800 dark:bg-amber-900/20 dark:text-amber-300",
+  partial: "border-orange-200 bg-orange-50 text-orange-700 dark:border-orange-800 dark:bg-orange-900/20 dark:text-orange-300",
   unknown: "border-slate-200 bg-slate-50 text-slate-400 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-500",
 };
 
@@ -91,7 +92,7 @@ function CopyInviteButton({ code }: { code: string }) {
         setCopied(true);
         window.setTimeout(() => setCopied(false), 1200);
       }}
-      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition-colors hover:border-amber-300 hover:bg-amber-50 hover:text-amber-700 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:border-amber-700 dark:hover:bg-amber-900/20 dark:hover:text-amber-300"
+      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition-colors hover:border-orange-300 hover:bg-orange-50 hover:text-orange-700 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:border-orange-700 dark:hover:bg-orange-900/20 dark:hover:text-orange-300"
       aria-label="复制邀请码"
     >
       {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
@@ -107,9 +108,9 @@ function ScoreStars({ score }: { score?: number }) {
   return (
     <div className="inline-flex items-center gap-0.5">
       {Array.from({ length: 5 }).map((_, index) => (
-        <Star key={index} className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+        <Star key={index} className="h-3.5 w-3.5 fill-orange-400 text-orange-400" />
       ))}
-      <span className="ml-1 text-xs font-black text-amber-700 dark:text-amber-300">{score.toFixed(1)}</span>
+      <span className="ml-1 text-xs font-black text-orange-700 dark:text-orange-300">{score.toFixed(1)}</span>
     </div>
   );
 }
@@ -138,12 +139,7 @@ function ActionLink({
       href={resolvedHref}
       target="_blank"
       rel="noopener noreferrer"
-      className={cn(
-        "inline-flex h-9 items-center justify-center gap-1.5 rounded-xl px-3 text-xs font-black transition-colors",
-        variant === "dark"
-          ? "bg-slate-950 text-amber-300 hover:bg-amber-400 hover:text-slate-950 dark:bg-amber-400 dark:text-slate-950 dark:hover:bg-amber-300"
-          : "border border-slate-200 bg-white text-slate-700 hover:border-amber-300 hover:bg-amber-50 hover:text-amber-700 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:border-amber-700 dark:hover:bg-amber-900/20 dark:hover:text-amber-300"
-      )}
+      className={variant === "dark" ? styles.primary : styles.button}
     >
       {children}
     </a>
@@ -161,8 +157,8 @@ function FeeModal({
 
   return createPortal(
     <div className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/35 px-4 py-6 backdrop-blur-sm">
-      <div className="max-h-[calc(100dvh-3rem)] w-full max-w-xl overflow-y-auto rounded-3xl border border-slate-200 bg-white shadow-[0_28px_80px_rgba(15,23,42,0.24)] dark:border-slate-800 dark:bg-slate-950">
-        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-slate-100 bg-white p-5 dark:border-slate-800 dark:bg-slate-950">
+      <div className={cn(styles.dialog, "max-h-[calc(100dvh-3rem)] w-full max-w-xl overflow-y-auto")}>
+        <div className={cn(styles.dialogHead, "sticky top-0 z-10 flex items-start justify-between gap-4 border-b p-5")}>
           <div className="flex min-w-0 items-center gap-3">
             <ResourceIcon
               url={card.issuerUrl}
@@ -173,7 +169,7 @@ function FeeModal({
               flush
             />
             <div className="min-w-0">
-              <div className="text-xs font-black uppercase tracking-[0.18em] text-amber-600 dark:text-amber-400">
+              <div className="text-xs font-black uppercase tracking-[0.18em] text-orange-600 dark:text-orange-400">
                 Fee Detail
               </div>
               <h2 className="mt-1 truncate text-xl font-black text-slate-950 dark:text-white">{card.name}</h2>
@@ -182,7 +178,7 @@ function FeeModal({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 text-slate-500 transition-colors hover:border-amber-300 hover:bg-amber-50 hover:text-amber-700 dark:border-slate-700 dark:text-slate-300 dark:hover:border-amber-700 dark:hover:bg-amber-900/20 dark:hover:text-amber-300"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 text-slate-500 transition-colors hover:border-orange-300 hover:bg-orange-50 hover:text-orange-700 dark:border-slate-700 dark:text-slate-300 dark:hover:border-orange-700 dark:hover:bg-orange-900/20 dark:hover:text-orange-300"
             aria-label="关闭费率弹窗"
           >
             <X className="h-4 w-4" />
@@ -190,7 +186,7 @@ function FeeModal({
         </div>
 
         <div className="p-5">
-          <p className="rounded-2xl border border-amber-200 bg-amber-50/80 px-4 py-3 text-sm font-semibold leading-6 text-amber-800 dark:border-amber-800 dark:bg-amber-900/20 dark:text-amber-200">
+          <p className={cn(styles.note, "rounded-xl border px-4 py-3 text-sm font-semibold leading-6")}>
             {card.feeSummary}
           </p>
 
@@ -228,7 +224,7 @@ function FeeModal({
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[11px] font-black text-slate-600 transition-colors hover:border-amber-300 hover:bg-amber-50 hover:text-amber-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-amber-700 dark:hover:bg-amber-900/20 dark:hover:text-amber-300"
+                      className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[11px] font-black text-slate-600 transition-colors hover:border-orange-300 hover:bg-orange-50 hover:text-orange-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-orange-700 dark:hover:bg-orange-900/20 dark:hover:text-orange-300"
                     >
                       {source.label}
                       <ExternalLink className="h-3 w-3" />
@@ -240,7 +236,7 @@ function FeeModal({
           )}
 
           <div className="mt-4 flex items-start gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-xs leading-5 text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-orange-500" />
             费率会随地区、卡种和活动调整。这里优先采用官方公开页面；申请前仍请以 App 或开卡确认页显示的实时费用为准。
           </div>
         </div>
@@ -258,7 +254,7 @@ function CardRow({
   onOpenFee: (card: VirtualCardProduct) => void;
 }) {
   return (
-    <article className="group grid gap-4 rounded-3xl border border-slate-200/80 bg-white/90 p-4 shadow-[0_12px_32px_rgba(15,23,42,0.055)] backdrop-blur transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-300/80 hover:shadow-[0_18px_44px_rgba(245,158,11,0.13)] dark:border-slate-800/80 dark:bg-slate-900/90 dark:hover:border-amber-700/80 lg:grid-cols-[1.24fr_0.92fr_1.08fr_0.98fr_1.34fr_0.72fr_1.02fr] lg:items-center">
+    <article className={styles.cardRow}>
       <div className="flex min-w-0 items-center gap-3">
         <ResourceIcon
           url={card.issuerUrl}
@@ -338,7 +334,7 @@ function CardRow({
       <button
         type="button"
         onClick={() => onOpenFee(card)}
-        className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border border-amber-200 bg-amber-50 px-3 text-xs font-black text-amber-700 transition-colors hover:border-amber-300 hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-900/20 dark:text-amber-300 dark:hover:bg-amber-900/35"
+        className={styles.feeButton}
       >
         <FileText className="h-3.5 w-3.5" />
         费率
@@ -375,10 +371,10 @@ function CardComparisonTable({
 
   return createPortal(
     <div className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/35 px-4 py-6 backdrop-blur-sm">
-      <section className="max-h-[calc(100dvh-3rem)] w-full max-w-6xl overflow-y-auto rounded-[28px] border border-slate-200/80 bg-white p-4 shadow-[0_28px_80px_rgba(15,23,42,0.24)] dark:border-slate-800 dark:bg-slate-950">
+      <section className={cn(styles.dialog, "max-h-[calc(100dvh-3rem)] w-full max-w-6xl overflow-y-auto p-4")}>
         <div className="mb-4 flex flex-col gap-3 border-b border-slate-100 pb-4 dark:border-slate-800 md:flex-row md:items-start md:justify-between">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-black text-amber-700 dark:border-amber-800 dark:bg-amber-900/20 dark:text-amber-300">
+            <div className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-xs font-black text-orange-700 dark:border-orange-800 dark:bg-orange-900/20 dark:text-orange-300">
               <FileText className="h-3.5 w-3.5" />
               快速对比
             </div>
@@ -392,7 +388,7 @@ function CardComparisonTable({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 text-slate-500 transition-colors hover:border-amber-300 hover:bg-amber-50 hover:text-amber-700 dark:border-slate-700 dark:text-slate-300 dark:hover:border-amber-700 dark:hover:bg-amber-900/20"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 text-slate-500 transition-colors hover:border-orange-300 hover:bg-orange-50 hover:text-orange-700 dark:border-slate-700 dark:text-slate-300 dark:hover:border-orange-700 dark:hover:bg-orange-900/20"
             aria-label="关闭对比表"
           >
             <X className="h-4 w-4" />
@@ -415,7 +411,7 @@ function CardComparisonTable({
               <tr key={card.id} className="align-top">
                 <td className="border-b border-slate-100 px-3 py-3 font-black text-slate-950 dark:border-slate-800 dark:text-white">
                   {card.name}
-                  <div className="mt-1 text-xs font-bold text-amber-600 dark:text-amber-300">{card.ratingLabel}</div>
+                  <div className="mt-1 text-xs font-bold text-orange-600 dark:text-orange-300">{card.ratingLabel}</div>
                 </td>
                 <td className="border-b border-slate-100 px-3 py-3 text-xs font-semibold leading-5 text-slate-600 dark:border-slate-800 dark:text-slate-300">
                   {card.bestFor.slice(0, 3).join(" / ")}
@@ -479,14 +475,14 @@ export default function CardPageClient() {
   return (
     <div className="relative">
       <main className="relative z-[1] mx-auto max-w-7xl px-4 py-6 md:px-6 md:py-8">
-        <section className="overflow-hidden rounded-[28px] border border-amber-200/70 bg-white/90 p-5 shadow-[0_18px_52px_rgba(15,23,42,0.07)] backdrop-blur-xl dark:border-amber-900/50 dark:bg-slate-900/90">
+        <section className={styles.hero}>
           <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_25rem] lg:items-end">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-black text-amber-700 dark:border-amber-800 dark:bg-amber-900/20 dark:text-amber-300">
-                <CreditCard className="h-3.5 w-3.5" />
-                WiseInvest Card Library
+              <div className={styles.eyebrow}>
+                <span className={styles.tile}><CreditCard aria-hidden /></span>
+                福利中心 / 支付卡
               </div>
-              <h1 className="mt-4 text-3xl font-black tracking-tight text-slate-950 dark:text-white md:text-4xl">
+              <h1>
                 虚拟 U 卡（U卡）资料库
               </h1>
               <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600 dark:text-slate-300">
@@ -498,17 +494,17 @@ export default function CardPageClient() {
               {cardStats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="rounded-2xl border border-slate-200/80 bg-slate-50/75 px-3 py-3 shadow-inner shadow-white/70 dark:border-slate-800 dark:bg-slate-950/60 dark:shadow-none"
+                  className={styles.stat}
                 >
-                  <div className="text-2xl font-black text-slate-950 dark:text-white">{stat.value}</div>
-                  <div className="mt-1 text-[11px] font-semibold text-slate-400">{stat.label}</div>
+                  <strong>{stat.value}</strong>
+                  <span>{stat.label}</span>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="mt-5 rounded-[28px] border border-slate-200/80 bg-white/90 p-4 shadow-[0_16px_46px_rgba(15,23,42,0.055)] backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/90">
+        <section className={styles.catalog} aria-label="虚拟 U 卡筛选和对照">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-wrap gap-2">
               {filters.map((item) => (
@@ -516,12 +512,8 @@ export default function CardPageClient() {
                   key={item.key}
                   type="button"
                   onClick={() => setFilter(item.key)}
-                  className={cn(
-                    "inline-flex h-9 items-center gap-1.5 rounded-xl border px-3 text-xs font-black transition-colors",
-                    filter === item.key
-                      ? "border-amber-300 bg-amber-100 text-amber-800 dark:border-amber-700 dark:bg-amber-900/30 dark:text-amber-200"
-                      : "border-slate-200 bg-white text-slate-500 hover:border-amber-200 hover:bg-amber-50 hover:text-amber-700 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400 dark:hover:border-amber-800 dark:hover:bg-amber-900/20 dark:hover:text-amber-300"
-                  )}
+                  className={styles.filter}
+                  aria-pressed={filter === item.key}
                 >
                   {item.key === "all" && <Sparkles className="h-3.5 w-3.5" />}
                   {item.key === "ai" && <ShieldCheck className="h-3.5 w-3.5" />}
@@ -539,20 +531,21 @@ export default function CardPageClient() {
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="搜索卡片、邀请码、场景..."
-                className="h-10 w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 text-sm font-semibold text-slate-700 outline-none transition-colors placeholder:text-slate-400 focus:border-amber-300 focus:ring-2 focus:ring-amber-100 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-200 dark:focus:border-amber-700 dark:focus:ring-amber-900/30"
+                className={styles.input}
+                aria-label="搜索卡片、邀请码、场景"
               />
             </label>
             <button
               type="button"
               onClick={() => setComparisonOpen(true)}
-              className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 text-xs font-black text-amber-700 transition-colors hover:border-amber-300 hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-900/20 dark:text-amber-300 dark:hover:bg-amber-900/35"
+              className={styles.button}
             >
               <FileText className="h-3.5 w-3.5" />
               对比卡片
             </button>
           </div>
 
-          <div className="mt-4 hidden rounded-2xl border border-slate-200 bg-slate-50/80 px-4 py-3 text-[11px] font-black uppercase tracking-[0.12em] text-slate-400 dark:border-slate-800 dark:bg-slate-950/60 lg:grid lg:grid-cols-[1.24fr_0.92fr_1.08fr_0.98fr_1.34fr_0.72fr_1.02fr] lg:items-center">
+          <div className={cn(styles.columns, "mt-4")}>
             <span>卡片</span>
             <span>邀请码</span>
             <span>AI 订阅</span>
@@ -566,6 +559,7 @@ export default function CardPageClient() {
             {filteredCards.map((card) => (
               <CardRow key={card.id} card={card} onOpenFee={setActiveFeeCard} />
             ))}
+            {filteredCards.length === 0 && <p className={styles.empty}>没有找到符合条件的卡片。</p>}
           </div>
         </section>
       </main>

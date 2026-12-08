@@ -1,7 +1,7 @@
 ---
 id: etf-how-it-works
 seoTitle: ETF 是什么、怎么运作？基金份额与申购赎回机制
-slug: how-etfs-work
+slug: fund-mechanics
 title: ETF 如何运作？从基金份额到申购赎回机制
 categoryId: index
 date: 2026-11-06

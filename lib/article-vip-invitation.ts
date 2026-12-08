@@ -1,4 +1,4 @@
-import { canonicalArticleHref } from "./article-routes";
+import { canonicalArticleHref, getArticleRoute } from "./article-routes";
 
 export type ArticleVipInvitation = {
   platform: string;
@@ -71,20 +71,20 @@ export type ArticleVipReference = { href: string; invitation: ArticleVipInvitati
 
 // Audited canonical tutorials, also used to recognize explicit article references.
 export const vipTutorialPaths = [
-  { id: "gate-exchange-guide", categoryId: "crypto", path: "/articles/gate-registration-deposit-and-spot-trading" },
-  { id: "kraken-guide", categoryId: "crypto", path: "/articles/kraken-registration-deposit-withdrawal-guide" },
-  { id: "bit-account-guide", categoryId: "broker", path: "/articles/bit-stock-account-opening-and-funding" },
-  { id: "biance-guide", categoryId: "crypto", path: "/articles/how-to-buy-crypto-on-binance" },
-  { id: "okx-guide", categoryId: "crypto", path: "/articles/how-to-buy-crypto-on-okx" },
-  { id: "bitget-exchange", categoryId: "crypto", path: "/articles/bitget-registration-and-funding" },
-  { id: "bybit-guide", categoryId: "crypto", path: "/articles/bybit-registration-and-eligibility" },
-  { id: "Gate-vcard", categoryId: "vcard", path: "/articles/gate-card-application-and-payments" },
-  { id: "BBAE", categoryId: "broker", path: "/articles/bbae-account-opening-and-funding" },
-  { id: "zhifu", categoryId: "broker", path: "/articles/chief-securities-account-opening" },
-  { id: "futu-broker", categoryId: "broker", path: "/articles/fosun-securities-account-opening" },
-  { id: "tengda-broker", categoryId: "broker", path: "/articles/gigamoney-account-opening-and-funding" },
-  { id: "galaxy-etf-guide", categoryId: "domestic", path: "/articles/china-galaxy-etf-minimum-commission" },
-];
+  { id: "gate-exchange-guide", categoryId: "crypto" },
+  { id: "kraken-guide", categoryId: "crypto" },
+  { id: "bit-account-guide", categoryId: "broker" },
+  { id: "biance-guide", categoryId: "crypto" },
+  { id: "okx-guide", categoryId: "crypto" },
+  { id: "bitget-exchange", categoryId: "crypto" },
+  { id: "bybit-guide", categoryId: "crypto" },
+  { id: "Gate-vcard", categoryId: "vcard" },
+  { id: "BBAE", categoryId: "broker" },
+  { id: "zhifu", categoryId: "broker" },
+  { id: "futu-broker", categoryId: "broker" },
+  { id: "tengda-broker", categoryId: "broker" },
+  { id: "galaxy-etf-guide", categoryId: "domestic" },
+].map(tutorial => ({ ...tutorial, path: getArticleRoute(tutorial) }));
 
 // Only explicit, resolvable tutorial cards. Never infer eligibility from a
 // brand mention, table link, card/wallet name, code example or generic ETF topic.

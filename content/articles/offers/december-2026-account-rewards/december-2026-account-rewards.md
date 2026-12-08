@@ -1,7 +1,7 @@
 ---
 id: december-2026-account-rewards
 seoTitle: 2026 年 12 月开户奖励：致富、复星、腾达、BIT、BBAE 与海妖
-slug: account-opening-rewards-december-2026
+slug: account-rewards-2026-12
 title: 2026 年 12 月限时福利：致富、复星、腾达、BIT、BBAE 与海妖怎么领
 categoryId: offers
 articleType: comparison

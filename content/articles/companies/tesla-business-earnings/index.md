@@ -1,6 +1,6 @@
 ---
 id: tesla-business-earnings
-slug: tesla-automotive-and-energy-margins
+slug: tesla-auto-energy-margins
 seoTitle: 特斯拉汽车与储能利润怎么看？毛利率与业务对比
 title: 特斯拉少赚的汽车毛利，储能补上了多少？
 categoryId: companies

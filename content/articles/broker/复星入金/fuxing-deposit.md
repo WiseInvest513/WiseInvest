@@ -1,7 +1,7 @@
 ---
 id: ifas-fuxing
 seoTitle: 复星证券怎么入金？众安 eDDA 与 iFAST 汇款教程
-slug: fund-fosun-securities-with-za-bank-and-ifast
+slug: fosun-deposit-za-ifast
 guideAudience: 复星证券账户已获批，准备用本人众安账户入金的人 | 已有 iFAST，想把汇款、入金通知与到账记录对上的人
 guideOutcomes: 区分众安 eDDA 授权扣款与 iFAST 国际汇款的操作路径 | 核对币种、收款资料和附言，了解未到账时如何按顺序排查
 guidePrepare: 先确认复星证券账户已获批，并持有可用的本人众安或 iFAST 银行账户及符合用途要求的资金；每次从券商账户获取收款资料。

@@ -5,10 +5,11 @@ import { usePathname } from "next/navigation";
 import { ArrowUpRight, Send } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import styles from "./footer.module.css";
+import { WiseWordmark } from "./wise-wordmark";
 
 const navigation = [
   { title: "学习与工具", links: [
-    ["新手入门", "/start"], ["学习路线", "/roadmap"], ["文章目录", "/articles"],
+    ["新手入门", "/start"], ["学习路线", "/roadmap"], ["文章目录", "/articles"], ["产品平台", "/platforms"],
     ["投资工具", "/tools"], ["产品福利指南", "/get"], ["福利中心", "/perk"], ["VIP 中心", "/vip"],
   ] },
   { title: "热门教程", links: [
@@ -18,7 +19,7 @@ const navigation = [
 ] as const;
 
 const ecosystem = [
-  { name: "Wise ETF", detail: "基金查询、额度与溢价", href: "https://www.wise-etf.com/", icon: "wiseticks-icon.svg" },
+  { name: "WiseTicks", detail: "基金查询、额度与溢价", href: "https://www.wise-etf.com/", icon: "wiseticks-icon.svg" },
   { name: "Wise HOLD", detail: "机构持仓与投资研究", href: "https://www.wise-hold.com/", icon: "wise-hold.svg" },
   { name: "Wise VIP", detail: "会员内容与研究服务", href: "https://vip.wise-invest.org/join", icon: "wise-vip.webp" },
 ];
@@ -43,8 +44,8 @@ export function Footer() {
         <div className={styles.columns}>
           <div className={styles.intro}>
             <Link href="/" aria-label="Wise Invest 首页" className={styles.brand}>
-              <img src="/wise-invest-icon.svg" width="36" height="36" alt="" />
-              <span>Wise Invest</span>
+              <img src="/wise-invest-icon.svg?v=orbit-c1" width="36" height="36" alt="" />
+              <WiseWordmark />
             </Link>
             <p>从认识指数、读懂美股，到使用加密工具、理清跨境账户与资金路径。</p>
           </div>
@@ -66,6 +67,7 @@ export function Footer() {
                 </a>
               </li>
             ))}</ul>
+            <Link href="/website" className={styles.link}>查看全部网站 <ArrowUpRight size={12} aria-hidden="true" /></Link>
           </nav>
           <nav aria-label="我的社媒平台" className={styles.social}>
             <h2>我的社媒平台</h2>

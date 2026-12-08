@@ -14,8 +14,8 @@ const config: Config = {
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         primary: {
-          DEFAULT: "#FACC15",
-          foreground: "#000000",
+          DEFAULT: "rgb(var(--wise-primary, 250 204 21) / <alpha-value>)",
+          foreground: "rgb(var(--wise-primary-foreground, 0 0 0) / <alpha-value>)",
         },
         muted: {
           DEFAULT: "hsl(var(--muted))",

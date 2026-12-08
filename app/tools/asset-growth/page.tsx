@@ -112,7 +112,7 @@ export default function AssetGrowthPage() {
   const activeDotStroke = isDark ? "#0f172a" : "#fff";
 
   return (
-    <div className="min-h-screen bg-background text-foreground p-4 md:p-6">
+    <div data-site-canvas className="min-h-screen bg-background text-foreground p-4 md:p-6">
       <div className="max-w-7xl mx-auto space-y-6">
         {/* Back Button */}
         <div className="mb-4">
@@ -126,7 +126,7 @@ export default function AssetGrowthPage() {
         </div>
 
         {/* Header */}
-        <Card className="border-border bg-background">
+        <Card data-site-hero className="border-border bg-background">
           <CardHeader className="text-left">
             <div className="flex items-center gap-3">
               <TrendingUp className="w-8 h-8 text-primary" />

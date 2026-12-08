@@ -108,11 +108,11 @@ export function ContentPermissionTable({ rows }: { rows: ContentPermissionRow[] 
   };
 
   return (
-    <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+    <section className="overflow-hidden rounded-3xl border border-[var(--sample-line)] bg-[var(--sample-paper)] shadow-sm">
       <div className="border-b border-slate-100 p-5 dark:border-slate-800 md:p-6">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
-            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-black text-amber-800 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-200">
+            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-[var(--sample-blue-line)] bg-[var(--sample-blue-tint)] px-3 py-1 text-xs font-black text-[var(--sample-blue-ink)]">
               <Shield className="h-3.5 w-3.5" />
               Content Access
             </div>
@@ -127,7 +127,7 @@ export function ContentPermissionTable({ rows }: { rows: ContentPermissionRow[] 
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="搜索标题、路径"
-              className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-3 text-sm font-semibold outline-none transition focus:border-amber-300 focus:bg-white dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100"
+              className="h-11 w-full rounded-xl border border-[var(--sample-line)] bg-[var(--sample-canvas)] pl-10 pr-3 text-sm font-semibold outline-none transition focus:border-[var(--sample-blue-line)] focus:bg-white dark:text-slate-100"
             />
           </div>
         </div>
@@ -138,7 +138,7 @@ export function ContentPermissionTable({ rows }: { rows: ContentPermissionRow[] 
             ["公开", stats.public],
             ["登录可看", stats.member],
           ].map(([label, value]) => (
-            <div key={label} className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-800 dark:bg-slate-950">
+            <div key={label} className="rounded-2xl border border-[var(--sample-line)] bg-[var(--sample-canvas)] px-4 py-3">
               <p className="text-xs font-black text-slate-400">{label}</p>
               <p className="mt-1 text-2xl font-black">{value}</p>
             </div>
@@ -147,7 +147,7 @@ export function ContentPermissionTable({ rows }: { rows: ContentPermissionRow[] 
       </div>
 
       <div className="grid lg:grid-cols-[240px_minmax(0,1fr)]">
-        <aside className="border-b border-slate-100 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/60 lg:border-b-0 lg:border-r">
+        <aside className="border-b border-slate-100 bg-[var(--sample-canvas)] p-4 dark:border-slate-800 lg:border-b-0 lg:border-r">
           <div>
             <p className="px-2 text-xs font-black uppercase text-slate-400">内容类型</p>
             <div className="mt-2 space-y-1">
@@ -165,7 +165,7 @@ export function ContentPermissionTable({ rows }: { rows: ContentPermissionRow[] 
                     className={cn(
                       "flex h-10 w-full items-center justify-between rounded-xl px-3 text-left text-sm font-black transition",
                       active
-                        ? "bg-slate-950 text-amber-300 dark:bg-white dark:text-slate-950"
+                        ? "bg-[var(--site-action)] text-white "
                         : "text-slate-600 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-900"
                     )}
                   >
@@ -186,7 +186,7 @@ export function ContentPermissionTable({ rows }: { rows: ContentPermissionRow[] 
                 className={cn(
                   "flex h-10 w-full items-center justify-between rounded-xl px-3 text-left text-sm font-black transition",
                   selectedGroup === "ALL"
-                    ? "bg-amber-100 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200"
+                    ? "bg-[var(--sample-blue-tint)] text-[var(--sample-blue-ink)]"
                     : "text-slate-600 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-900"
                 )}
               >
@@ -201,7 +201,7 @@ export function ContentPermissionTable({ rows }: { rows: ContentPermissionRow[] 
                   className={cn(
                     "flex min-h-10 w-full items-center justify-between gap-3 rounded-xl px-3 py-2 text-left text-sm font-black transition",
                     selectedGroup === group
-                      ? "bg-amber-100 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200"
+                      ? "bg-[var(--sample-blue-tint)] text-[var(--sample-blue-ink)]"
                       : "text-slate-600 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-900"
                   )}
                 >
@@ -219,7 +219,7 @@ export function ContentPermissionTable({ rows }: { rows: ContentPermissionRow[] 
             <select
               value={selectedAccess}
               onChange={(event) => setSelectedAccess(event.target.value as "ALL" | ContentAccessLevel)}
-              className="mt-2 h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm font-black outline-none transition focus:border-amber-300 dark:border-slate-800 dark:bg-slate-900"
+              className="mt-2 h-11 w-full rounded-xl border border-[var(--sample-line)] bg-[var(--sample-paper)] px-3 text-sm font-black outline-none transition focus:border-[var(--sample-blue-line)]"
             >
               <option value="ALL">全部权限</option>
               {accessOptions.map((option) => (
@@ -249,7 +249,7 @@ export function ContentPermissionTable({ rows }: { rows: ContentPermissionRow[] 
                     <TypeIcon className="mr-1 inline h-3 w-3" />
                     {typeLabels[row.contentType]}
                   </span>
-                  <span className="rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-black text-amber-700 dark:bg-amber-950/30 dark:text-amber-200">
+                  <span className="rounded-full bg-[var(--sample-blue-tint)] px-2.5 py-1 text-[11px] font-black text-[var(--sample-blue-ink)]">
                     {row.group}
                   </span>
                   <span
@@ -272,7 +272,7 @@ export function ContentPermissionTable({ rows }: { rows: ContentPermissionRow[] 
                 value={row.access}
                 disabled={isPublicArticle}
                 onChange={(event) => updateLocal(row, { access: event.target.value as ContentAccessLevel })}
-                className="h-11 rounded-xl border border-slate-200 bg-white px-3 text-sm font-black outline-none transition focus:border-amber-300 dark:border-slate-800 dark:bg-slate-950"
+                className="h-11 rounded-xl border border-[var(--sample-line)] bg-[var(--sample-paper)] px-3 text-sm font-black outline-none transition focus:border-[var(--sample-blue-line)]"
               >
                 {accessOptions.map((option) => (
                   <option key={option.value} value={option.value}>
@@ -286,7 +286,7 @@ export function ContentPermissionTable({ rows }: { rows: ContentPermissionRow[] 
                 disabled={isPublicArticle}
                 onChange={(event) => updateLocal(row, { reason: event.target.value })}
                 rows={2}
-                className="min-h-20 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold leading-6 outline-none transition focus:border-amber-300 focus:bg-white dark:border-slate-800 dark:bg-slate-950"
+                className="min-h-20 rounded-xl border border-[var(--sample-line)] bg-[var(--sample-canvas)] px-3 py-2 text-sm font-semibold leading-6 outline-none transition focus:border-[var(--sample-blue-line)] focus:bg-white"
                 placeholder="登录墙提示原因"
               />
 
@@ -294,7 +294,7 @@ export function ContentPermissionTable({ rows }: { rows: ContentPermissionRow[] 
                 type="button"
                 onClick={() => void saveRow(row)}
                 disabled={isSaving || isPublicArticle}
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-slate-950 px-4 text-sm font-black text-amber-300 transition hover:bg-amber-400 hover:text-slate-950 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-amber-400 dark:text-slate-950"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[var(--site-action)] text-white px-4 text-sm font-black transition hover:bg-[var(--site-action-hover)] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isSaving ? <Sparkles className="h-4 w-4 animate-pulse" /> : <Check className="h-4 w-4" />}
                 {isPublicArticle ? "公开阅读" : "保存"}

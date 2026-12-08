@@ -1,7 +1,7 @@
 ---
 id: crypto-cost-and-profit
 seoTitle: 加密货币盈亏怎么算？现货成本价、手续费与部分卖出
-slug: crypto-trading-costs-and-profit-calculation
+slug: trading-costs-and-profit
 title: 买币到底赚了多少？成交均价、手续费与实际盈亏怎么算
 categoryId: crypto
 articleType: concept

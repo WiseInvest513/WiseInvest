@@ -1,6 +1,6 @@
 ---
 id: huifeng-register
-slug: hsbc-one-account-opening-and-fees
+slug: hsbc-one-account
 guideAudience: 准备申请汇丰香港 HSBC One、想先算清 2026 月费／低结存的读者 | 正在填写开户资料，需要处理证件读取和入境记录的访港用户
 guideOutcomes: 按身份与开户日算清全面理财总值门槛与每月 100 港币低结存费是否可能发生 | 理清 NFC 读证、入境记录上传到提交申请的步骤，并知道获批后如何核对费用页
 guidePrepare: 先对照汇丰官网收费／开户页确认自己是否属于「2026-01-01 起新开的非香港身份证持有人」；并备好可接收短信的手机、出入境记录 PDF 和真实中英文地址。

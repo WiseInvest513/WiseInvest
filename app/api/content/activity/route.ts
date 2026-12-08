@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import type { Prisma } from "@prisma/client";
 import { auth } from "@/auth";
-import { resolveContentItem, type ContentItemType } from "@/lib/content-access";
+import { resolveSavedContentItem } from "@/lib/content-access";
 import { getPrisma, isDatabaseConfigured } from "@/lib/prisma";
 
 export const runtime = "nodejs";
@@ -16,12 +16,13 @@ type ContentActivityPayload = {
 
 function normalizePayload(body: ContentActivityPayload) {
   const href = typeof body.href === "string" && body.href.trim() ? body.href : "/";
-  const item = resolveContentItem(href);
+  const item = resolveSavedContentItem(href);
+  if (!item) return;
   const eventType = body.eventType ?? "VIEW";
 
   return {
     eventType,
-    contentType: item.contentType as ContentItemType,
+    contentType: item.contentType,
     contentKey: item.contentKey,
     href: item.href,
     title: typeof body.title === "string" ? body.title.slice(0, 180) : null,
@@ -33,6 +34,7 @@ function normalizePayload(body: ContentActivityPayload) {
 export async function POST(request: NextRequest) {
   const body = (await request.json().catch(() => ({}))) as ContentActivityPayload;
   const payload = normalizePayload(body);
+  if (!payload) return NextResponse.json({ ok: false, message: "Invalid content link" }, { status: 400 });
   const session = await auth();
   const userId = session?.user?.id;
 

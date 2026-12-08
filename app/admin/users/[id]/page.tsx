@@ -109,7 +109,7 @@ export default async function AdminUserDetailPage({ params }: AdminUserDetailPag
 
   return (
     <AdminShell role={adminUser.role}>
-        <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 md:p-8">
+        <section className="rounded-3xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-6 shadow-sm md:p-8">
           <h1 className="font-heading text-3xl font-black md:text-4xl">{user.name ?? user.email ?? "用户详情"}</h1>
           <p className="mt-2 break-all text-sm text-slate-500 dark:text-slate-400">{user.email ?? "未绑定邮箱"}</p>
           <p className="mt-1 break-all font-mono text-sm text-slate-400">{user.wiseUserId}</p>
@@ -120,7 +120,7 @@ export default async function AdminUserDetailPage({ params }: AdminUserDetailPag
 
         <section className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
           <div className="space-y-6">
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div className="rounded-2xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-5 shadow-sm">
               <h2 className="text-xl font-black">会员状态</h2>
               <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
                 当前：<span className="font-black text-slate-950 dark:text-white">{membershipTierLabels[user.membershipTier]}</span>
@@ -130,7 +130,7 @@ export default async function AdminUserDetailPage({ params }: AdminUserDetailPag
               </div>
             </div>
 
-            {!isAssistant && <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            {!isAssistant && <div className="rounded-2xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-5 shadow-sm">
               <h2 className="text-xl font-black">登录方式</h2>
               <div className="mt-4 flex flex-wrap gap-2">
                 {getLoginProviderLabels(user.accounts ?? []).length > 0 ? (
@@ -148,10 +148,10 @@ export default async function AdminUserDetailPage({ params }: AdminUserDetailPag
               </p>
             </div>}
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div className="rounded-2xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-5 shadow-sm">
               <h2 className="text-xl font-black">VIP 联系方式</h2>
               {user.wechatId ? (
-                <div className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 px-3 py-3 dark:border-amber-900/50 dark:bg-amber-950/20">
+                <div className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-[var(--sample-blue-line)] bg-[var(--sample-blue-tint)] px-3 py-3">
                   <div className="min-w-0">
                     <p className="text-xs font-bold text-slate-400">微信号</p>
                     <p className="mt-1 truncate font-mono font-black text-slate-950 dark:text-white">{user.wechatId}</p>
@@ -165,11 +165,11 @@ export default async function AdminUserDetailPage({ params }: AdminUserDetailPag
               <p className="mt-3 text-xs leading-5 text-slate-400">仅用于 VIP 服务联系及未来周边发放前确认收件信息。</p>
             </div>
 
-            {!isAssistant && <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            {!isAssistant && <div className="rounded-2xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-5 shadow-sm">
               <h2 className="text-xl font-black">权益</h2>
               <div className="mt-4 space-y-3">
                 {user.entitlements.map((entitlement) => (
-                  <div key={entitlement.id} className="rounded-xl border border-slate-200 p-3 text-sm dark:border-slate-800">
+                  <div key={entitlement.id} className="rounded-xl border border-[var(--sample-line)] p-3 text-sm">
                     <div className="flex items-center justify-between gap-3">
                       <span className="font-mono font-black">{entitlement.key}</span>
                       <span className="text-xs font-bold text-slate-400">
@@ -185,11 +185,11 @@ export default async function AdminUserDetailPage({ params }: AdminUserDetailPag
           </div>
 
           <div className="space-y-6">
-            {!isAssistant && <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            {!isAssistant && <div className="rounded-2xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-5 shadow-sm">
               <h2 className="text-xl font-black">合作账户绑定</h2>
               <div className="mt-4 space-y-3">
                 {user.partnerAccounts.map((account) => (
-                  <div key={account.id} className="rounded-xl border border-slate-200 p-4 text-sm dark:border-slate-800">
+                  <div key={account.id} className="rounded-xl border border-[var(--sample-line)] p-4 text-sm">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div>
                         <p className="font-black">{account.partner.name}</p>
@@ -208,11 +208,11 @@ export default async function AdminUserDetailPage({ params }: AdminUserDetailPag
               </div>
             </div>}
 
-            {!isAssistant && <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            {!isAssistant && <div className="rounded-2xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-5 shadow-sm">
               <h2 className="text-xl font-black">最近审计</h2>
               <div className="mt-4 space-y-3">
                 {user.targetAuditLogs.map((log) => (
-                  <div key={log.id} className="rounded-xl border border-slate-200 p-3 text-sm dark:border-slate-800">
+                  <div key={log.id} className="rounded-xl border border-[var(--sample-line)] p-3 text-sm">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <span className="font-mono font-black">{log.action}</span>
                       <span className="text-xs text-slate-400">{log.createdAt.toISOString().slice(0, 10)}</span>

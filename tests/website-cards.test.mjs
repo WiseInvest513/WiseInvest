@@ -7,6 +7,12 @@ const source = fs.readFileSync(new URL('../app/website/page.tsx', import.meta.ur
 const jsx = (type, props) => ({ type, props });
 const Image = () => null;
 const icon = () => null;
+const sitesSource = fs.readFileSync(new URL('../lib/wise-sites.ts', import.meta.url), 'utf8');
+const sitesModule = { exports: {} };
+const sitesScript = ts.transpileModule(sitesSource, {
+  compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS },
+}).outputText;
+new Function('exports', sitesScript)(sitesModule.exports);
 const compiled = ts.transpileModule(source, {
   compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true },
 }).outputText;
@@ -15,6 +21,9 @@ new Function('require', 'module', 'exports', compiled)((name) => {
   if (name === 'react/jsx-runtime') return { jsx, jsxs: jsx };
   if (name === 'next/image') return { __esModule: true, default: Image };
   if (name === 'lucide-react') return { ArrowUpRight: icon, Globe2: icon };
+  if (name === '@/lib/wise-sites') return sitesModule.exports;
+  if (name === '@/components/about-section-nav') return { AboutSectionNav: () => null };
+  if (name === '@/lib/config') return { siteConfig: { url: path => `https://www.wise-invest.org${path}` } };
   throw new Error(`Unexpected dependency: ${name}`);
 }, module, module.exports);
 
@@ -37,12 +46,13 @@ test('all eight website cards are direct links with VIP first', () => {
     'https://crypto.wise-invest.org/', 'https://www.wise-sim.org/',
     'https://www.wise-witness.com/', 'https://www.wise-hold.com/',
   ];
+  const titles = ['Wise VIP', 'WiseTicks', 'Wise IPO', 'Wise Chain', 'Wise Crypto', 'Wise Sim', 'Wise Witness', 'Wise Hold'];
   cards.forEach((card, index) => {
     assert.equal(card.type, 'a');
     assert.equal(card.props.href, destinations[index]);
     assert.equal(card.props.target, '_blank');
     assert.equal(card.props.rel, 'noopener noreferrer');
-    assert.match(card.props['aria-label'], /^访问 Wise /);
+    assert.equal(card.props['aria-label'], `访问 ${titles[index]}：${destinations[index]}`);
   });
 });
 

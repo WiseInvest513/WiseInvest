@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, useEffect, useRef, type KeyboardEvent } from "react";
+import { useMemo, useState, useEffect, useRef } from "react";
 import {
   Calculator,
   TrendingUp,
@@ -17,27 +17,35 @@ import {
   CreditCard,
   Building2,
   Landmark,
-  Radio,
+  ArrowRight,
+  ArrowUpRight,
+  ChevronRight,
   type LucideIcon,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
+import Image from "next/image";
 import { virtualCardProducts } from "@/app/card/data";
 import { perkSections } from "@/app/perk/data";
 import { tools, type Tool } from "@/lib/data";
 import type { ArticleListItem } from "@/lib/articles";
+import { categories } from "@/lib/articles-data";
 import { getArticleRoute } from "@/lib/article-routes";
+import { articleCategoryIcons } from "@/lib/article-icons";
+import { platforms, getPlatformHref, getPlatformCategory } from "@/lib/platforms";
+import { getSearchResults, type SearchEntry, type SearchGroup } from "@/lib/site-search";
 import { quickAnswerItems, starterPaths } from "@/lib/get-started";
 import { getSafeExternalUrl } from "@/lib/security/external-links";
 import {
-  CommandDialog,
+  Command,
   CommandGroup,
   CommandInput,
+  CommandItem,
   CommandList,
-  CommandShortcut,
 } from "@/components/ui/command";
 import { useContentAccessGate } from "@/components/content-access-gate";
-import { DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { isWiseInvestHref, toWiseInvestRelativeHref } from "@/lib/content-access";
+import styles from "./search-command.module.css";
 
 // Icon mapping
 const iconMap: Record<string, LucideIcon> = {
@@ -50,6 +58,30 @@ const iconMap: Record<string, LucideIcon> = {
   Zap,
   Search: SearchIcon,
 };
+const categoryNames = new Map(categories.map(category => [category.id, category.name]));
+const groupTones: Record<SearchGroup, string> = {
+  "常用入口": "blue",
+  "产品专题": "blue",
+  "新手问题": "green",
+  "文章教程": "blue",
+  "福利产品": "orange",
+  "虚拟 U 卡": "green",
+  "工具": "green",
+};
+const shortcutTones: Record<string, string> = {
+  "quick-vcard": "green",
+  "quick-bank": "green",
+  "quick-crypto": "orange",
+  "quick-get": "orange",
+};
+const shortcutDescriptions: Record<string, string> = {
+  "quick-home": "文章、行情与每周观察",
+  "quick-start": "按问题选择学习路径",
+  "quick-get": "开户、注册与领取福利",
+  "quick-platforms": "券商、交易所与银行目录",
+  "quick-vcard": "查卡片费用与适用场景",
+  "quick-crypto": "交易所教程与返佣",
+};
 
 interface SearchCommandProps {
   open: boolean;
@@ -57,17 +89,11 @@ interface SearchCommandProps {
   onToolSelect?: (tool: Tool) => void;
 }
 
-type SearchGroup = "常用入口" | "新手问题" | "文章教程" | "福利产品" | "虚拟 U 卡" | "工具";
-
-type SearchItem = {
-  id: string;
-  label: string;
+type SearchItem = SearchEntry & {
   href: string;
-  description: string;
-  group: SearchGroup;
   icon: LucideIcon;
-  searchText: string;
-  priority: number;
+  imageSrc?: string;
+  categoryLabel?: string;
 };
 
 const toolRoutes: Record<string, string> = {
@@ -86,6 +112,11 @@ const toolRoutes: Record<string, string> = {
 };
 
 const quickItems: SearchItem[] = [
+  {
+    id: "quick-platforms", label: "产品平台", href: "/platforms",
+    description: "按券商、交易所、银行、虚拟 U 卡和中转账户查找专题教程",
+    group: "常用入口", icon: Building2, searchText: "产品 平台 专题 目录 platforms", priority: 95,
+  },
   {
     id: "quick-home",
     label: "首页",
@@ -178,49 +209,6 @@ const quickItems: SearchItem[] = [
   },
 ];
 
-const aliases: Record<string, string[]> = {
-  币安: ["binance", "biance", "bnb", "wisebnb1"],
-  binance: ["币安", "biance", "bnb", "wisebnb1"],
-  biance: ["币安", "binance", "bnb", "wisebnb1"],
-  欧易: ["okx", "ouyi", "wise6666"],
-  okx: ["欧易", "ouyi", "wise6666"],
-  bybit: ["bybit card", "jjkzwa4", "wise6666"],
-  bitget: ["bitget wallet", "bgb", "wise5130", "wise6666"],
-  mp: ["mpcard", "mp card", "wiseinvest", "虚拟卡"],
-  mpcard: ["mp", "mp card", "虚拟 u 卡", "apple pay"],
-  ibkr: ["盈透", "interactive brokers", "美股券商"],
-  盈透: ["ibkr", "interactive brokers", "美股券商"],
-  schwab: ["嘉信", "charles schwab", "美股券商"],
-  嘉信: ["schwab", "charles schwab", "美股券商"],
-  wise: ["美元账户", "跨境收款", "境外银行"],
-  dca: ["定投", "btc", "eth", "qqq"],
-  定投: ["dca", "btc", "eth", "qqq"],
-  纳指: ["nasdaq", "qqq", "纳斯达克", "蓝皮书", "标普"],
-  nasdaq: ["纳指", "纳斯达克", "qqq", "蓝皮书"],
-  标普: ["s&p 500", "sp500", "spy", "voo", "蓝皮书"],
-};
-
-function expandQuery(query: string) {
-  const normalized = query.trim().toLowerCase();
-  if (!normalized) return [];
-  const tokens = normalized.split(/\s+/).filter(Boolean);
-  return Array.from(new Set([
-    normalized,
-    ...tokens,
-    ...tokens.flatMap((token) => aliases[token] ?? []),
-    ...(aliases[normalized] ?? []),
-  ])).map((item) => item.toLowerCase());
-}
-
-function getMatchScore(item: SearchItem, terms: string[]) {
-  if (terms.length === 0) return item.priority;
-  const haystack = `${item.label} ${item.description} ${item.searchText}`.toLowerCase();
-  const matches = terms.filter((term) => haystack.includes(term));
-  if (matches.length === 0) return -1;
-  const titleBoost = terms.some((term) => item.label.toLowerCase().includes(term)) ? 50 : 0;
-  return item.priority + titleBoost + matches.length * 12;
-}
-
 function isExternalUrl(href: string) {
   return (href.startsWith("http://") || href.startsWith("https://")) && !isWiseInvestHref(href);
 }
@@ -248,7 +236,7 @@ function renderHighlightedText(text: string, terms: string[], className: string)
         return isMatch ? (
           <mark
             key={`${part}-${index}`}
-            className="rounded bg-amber-200/80 px-0.5 text-slate-950 dark:bg-amber-400/80 dark:text-slate-950"
+            className={styles.match}
           >
             {part}
           </mark>
@@ -267,7 +255,9 @@ export function SearchCommand({
 }: SearchCommandProps) {
   const pathname = usePathname();
   const lastPathnameRef = useRef(pathname);
+  const opener = useRef<HTMLElement | null>(null);
   const [search, setSearch] = useState("");
+  const [expandedGroups, setExpandedGroups] = useState<SearchGroup[]>([]);
   const [articles, setArticles] = useState<ArticleListItem[] | null>(null);
   const [articleLoadFailed, setArticleLoadFailed] = useState(false);
   const [loadAttempt, setLoadAttempt] = useState(0);
@@ -299,6 +289,13 @@ export function SearchCommand({
   }, [articles, open, loadAttempt]);
 
   const searchItems = useMemo<SearchItem[]>(() => {
+    const platformItems: SearchItem[] = platforms.map(platform => ({
+      id: `platform-${platform.slug}`, label: platform.name, platformSlug: platform.slug,
+      href: getPlatformHref(platform.slug), description: platform.description,
+      group: "产品专题", icon: Building2, imageSrc: platform.icon, categoryLabel: getPlatformCategory(platform.categoryId).name,
+      searchText: `${platform.name} ${platform.aliases.join(" ")} ${getPlatformCategory(platform.categoryId).name}`,
+      priority: 92,
+    }));
     const starterItems = starterPaths.map((path) => ({
       id: `starter-${path.id}`,
       label: path.title,
@@ -323,12 +320,14 @@ export function SearchCommand({
 
     const articleItems = (articles ?? []).map((article) => ({
       id: `article-${article.id}`,
+      articleId: article.id,
       label: article.title,
       href: getArticleRoute(article),
       description: article.summary || "查看完整教程",
       group: "文章教程" as const,
       icon: FileText,
-      searchText: `${article.title} ${article.summary} ${article.categoryId}`,
+      imageSrc: articleCategoryIcons[article.categoryId as keyof typeof articleCategoryIcons],
+      searchText: `${article.categoryId} ${categoryNames.get(article.categoryId) ?? ""}`,
       priority: 70,
     }));
 
@@ -369,33 +368,15 @@ export function SearchCommand({
       priority: 72,
     }));
 
-    return [...quickItems, ...starterItems, ...answerItems, ...cardItems, ...perkItems, ...toolItems, ...articleItems];
+    return [...quickItems, ...starterItems, ...answerItems, ...platformItems, ...cardItems, ...perkItems, ...toolItems, ...articleItems];
   }, [articles]);
 
-  const filteredItems = useMemo(() => {
-    const terms = expandQuery(search);
-    if (terms.length === 0) return searchItems.slice(0, 48);
-    return searchItems
-      .map((item) => ({ item, score: getMatchScore(item, terms) }))
-      .filter((entry) => entry.score >= 0)
-      .sort((a, b) => b.score - a.score)
-      .map((entry) => entry.item)
-      .slice(0, 60);
-  }, [search, searchItems]);
-  const highlightTerms = useMemo(() => expandQuery(search), [search]);
+  const { items: filteredItems, highlightTerms, groups: resultGroups, articleCount } = useMemo(
+    () => getSearchResults(searchItems, search, { expandedGroups }), [searchItems, search, expandedGroups],
+  );
 
-  const itemsByGroup = useMemo(() => {
-    const groups: Record<SearchGroup, SearchItem[]> = {
-      常用入口: [],
-      新手问题: [],
-      文章教程: [],
-      福利产品: [],
-      "虚拟 U 卡": [],
-      工具: [],
-    };
-    filteredItems.forEach((item) => groups[item.group].push(item));
-    return groups;
-  }, [filteredItems]);
+  const query = search.trim();
+  const allArticlesHref = `/articles?q=${encodeURIComponent(query)}`;
 
   const handleToolSelect = (tool: Tool) => {
     if (tool.status === "Available" && onToolSelect) {
@@ -432,93 +413,132 @@ export function SearchCommand({
     setSearch("");
   };
 
-  const handleInputKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (event.key !== "Enter" || event.nativeEvent.isComposing) return;
-    const firstItem = filteredItems[0];
-    if (!firstItem) return;
-    event.preventDefault();
-    void handleItemSelect(firstItem);
-  };
-
   return (
     <>
-    {contentGateDialog}
-    <CommandDialog open={open} onOpenChange={onOpenChange}>
-      <DialogTitle className="sr-only">搜索全站</DialogTitle>
-      <DialogDescription className="sr-only">搜索文章、产品和投资工具。</DialogDescription>
-      <CommandInput
-        placeholder="搜索文章、福利、虚拟卡、工具..."
-        value={search}
-        onValueChange={setSearch}
-        onKeyDown={handleInputKeyDown}
-      />
-      <CommandList>
-        {articles === null && search.trim() && (
-          <div role="status" className="px-3 py-2 text-sm text-slate-500">
-            {articleLoadFailed ? (
-              <>文章列表加载失败。 <button type="button" className="underline" onClick={() => setLoadAttempt(n => n + 1)}>重新加载</button></>
-            ) : "正在加载文章…"}
-          </div>
-        )}
-        {articles !== null && filteredItems.length === 0 && (
-          <div className="px-3 py-6 text-center">
-            <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
-              没有直接结果
-            </p>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-              可以先从这些入口继续找答案
-            </p>
-            <div className="mt-4 grid gap-2">
-              {quickItems.slice(1, 4).map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => void handleItemSelect(item)}
-                  className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-left text-xs font-semibold text-slate-700 transition-colors hover:border-amber-300 hover:bg-amber-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-amber-700 dark:hover:bg-amber-950/30"
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
+      {contentGateDialog}
+      <Dialog open={open} onOpenChange={onOpenChange}>
+        <DialogContent
+          className={styles.dialog}
+          overlayClassName={styles.overlay}
+          closeLabel="关闭搜索"
+          data-wise-search=""
+          onOpenAutoFocus={() => {
+            opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+          }}
+          onCloseAutoFocus={(event) => {
+            if (opener.current?.isConnected && opener.current !== document.body) {
+              event.preventDefault();
+              opener.current.focus({ preventScroll: true });
+            }
+          }}
+        >
+          <Command label="全站搜索" shouldFilter={false} className={styles.palette}>
+            <header className={styles.header}>
+              <DialogTitle className={styles.title}>全站搜索</DialogTitle>
+              <DialogDescription className="sr-only">搜索文章、产品、福利或投资工具。</DialogDescription>
+              <div className={styles.field}>
+                <CommandInput
+                  className={styles.input}
+                  placeholder="搜索文章、产品、福利或工具"
+                  value={search}
+                  onValueChange={value => { setSearch(value); setExpandedGroups([]); }}
+                />
+              </div>
+            </header>
 
-        {(Object.entries(itemsByGroup) as [SearchGroup, SearchItem[]][]).map(([group, items]) => (
-          items.length > 0 && (
-            <CommandGroup key={group} heading={group}>
-              {items.map((item) => {
-                const Icon = item.icon;
-                const content = (
-                  <>
-                    <Icon className="mr-2 h-4 w-4" />
-                    <div className="min-w-0 flex-1">
-                      {renderHighlightedText(item.label, highlightTerms, "block truncate text-sm font-medium")}
-                      {renderHighlightedText(item.description, highlightTerms, "block truncate text-xs text-slate-500")}
-                    </div>
-                    {isExternalUrl(item.href) && (
-                      <CommandShortcut>
-                        <Radio className="h-3 w-3" />
-                      </CommandShortcut>
-                    )}
-                  </>
-                );
+            <CommandList className={styles.list}>
+              {articles === null && query && (
+                <div role="status" className={styles.status}>
+                  {articleLoadFailed ? (
+                    <>文章列表加载失败。 <button type="button" onClick={() => setLoadAttempt(n => n + 1)}>重新加载</button></>
+                  ) : "正在加载文章…"}
+                </div>
+              )}
+              {articles !== null && filteredItems.length === 0 && (
+                <div className={styles.empty}>
+                  <SearchIcon size={22} aria-hidden="true" />
+                  <p>没有找到相关内容</p>
+                  <span>可以换个关键词，或从常用入口继续查找。</span>
+                  <div className={styles.alternatives}>
+                    {quickItems.slice(1, 4).map((item) => (
+                      <button key={item.id} type="button" onClick={() => void handleItemSelect(item)}>
+                        {item.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {resultGroups.map(({ group, items, totalCount }) => {
+                const quickGroup = !query && group === "常用入口";
+                const starterGroup = !query && group === "新手问题";
                 return (
-                <button
-                  key={item.id}
-                  type="button"
-                  data-search-result={item.id}
-                  onClick={() => void handleItemSelect(item)}
-                  className="relative flex w-full min-w-0 cursor-pointer select-none items-center rounded-sm px-2 py-1.5 text-left text-sm outline-none transition-colors hover:bg-yellow-400 hover:text-black focus-visible:bg-yellow-400 focus-visible:text-black"
-                >
-                  {content}
-                </button>
+                  <CommandGroup
+                    key={group}
+                    heading={group}
+                    className={quickGroup ? styles.quickGroup : starterGroup ? styles.starterGroup : styles.group}
+                  >
+                    {items.map((item) => {
+                      const Icon = item.icon;
+                      const external = isExternalUrl(item.href);
+                      return (
+                        <CommandItem
+                          key={item.id}
+                          value={item.id}
+                          data-search-result={item.id}
+                          className={styles.result}
+                          onSelect={() => void handleItemSelect(item)}
+                        >
+                          <span className={styles.resultIcon} data-sample-tone={shortcutTones[item.id] ?? groupTones[group]} aria-hidden="true">
+                            {item.imageSrc
+                              ? <Image src={item.imageSrc} alt="" width={30} height={30} className={styles.resultImage} />
+                              : <Icon size={17} strokeWidth={1.8} />}
+                          </span>
+                          <span className={styles.resultCopy}>
+                            <span className={styles.resultHeading}>
+                              {renderHighlightedText(item.label, highlightTerms, styles.resultTitle)}
+                              {item.categoryLabel && <span className={styles.category}>{item.categoryLabel}</span>}
+                            </span>
+                            {!starterGroup && renderHighlightedText(
+                              quickGroup ? (shortcutDescriptions[item.id] ?? item.description) : item.description,
+                              highlightTerms,
+                              styles.resultDescription,
+                            )}
+                          </span>
+                          {external
+                            ? <ArrowUpRight className={styles.resultArrow} size={15} aria-hidden="true" />
+                            : <ChevronRight className={styles.resultArrow} size={15} aria-hidden="true" />}
+                        </CommandItem>
+                      );
+                    })}
+                    {totalCount > items.length && group !== "文章教程" && query && (
+                      <CommandItem
+                        value={`expand-${group}`}
+                        className={styles.expand}
+                        onSelect={() => setExpandedGroups(current => [...current, group])}
+                      >
+                        展开其余 {totalCount - items.length} 条{group}
+                      </CommandItem>
+                    )}
+                  </CommandGroup>
                 );
               })}
-            </CommandGroup>
-          )
-        ))}
-      </CommandList>
-    </CommandDialog>
+            </CommandList>
+
+            {query && articleCount > 0 && (
+              <a href={allArticlesHref} className={styles.seeAll} data-search-see-all="">
+                <span>查看全部 {articleCount} 篇相关文章</span><ArrowRight size={15} aria-hidden="true" />
+              </a>
+            )}
+
+            <footer className={styles.keys}>
+              <span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span>
+              <span><kbd>↵</kbd> 打开</span>
+              <span><kbd>Esc</kbd> 关闭</span>
+            </footer>
+          </Command>
+        </DialogContent>
+      </Dialog>
     </>
   );
 }

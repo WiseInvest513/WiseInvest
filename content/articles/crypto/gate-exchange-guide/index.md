@@ -1,6 +1,6 @@
 ---
 id: gate-exchange-guide
-slug: gate-registration-deposit-and-spot-trading
+slug: gate-exchange-guide
 seoTitle: Gate 怎么注册买币？邀请码、链上充值与现货交易教程
 title: Gate 怎么注册和买币？从账户资格、链上入金到现货成交
 categoryId: crypto

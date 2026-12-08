@@ -1,7 +1,7 @@
 ---
 id: passive-millionaire
 seoTitle: 长期定投复利怎么算？本金、投入时点与收益情景实例
-slug: dollar-cost-averaging-and-compound-growth
+slug: dca-compounding
 guideAudience: 想知道长期定投能否接近自己的资金目标的人 | 容易把年化回报假设当成确定结果的读者
 guideOutcomes: 算清初始本金、追加投入与投入时点的影响 | 用不同回报情景检查目标，再考虑通胀和回撤
 guidePrepare: 准备初始本金、每年可追加金额和计划年限；先把生活备用金与长期投资资金分开。

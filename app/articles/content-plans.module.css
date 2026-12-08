@@ -1,0 +1,34 @@
+.plans { margin-top: 26px; border-top: 1px solid #e2e8f0; padding: 18px 0 0; color: #475569; }
+.plans summary { cursor: pointer; font-size: 15px; font-weight: 600; color: #334155; }
+.plans summary > span { margin-left: 10px; color: #64748b; font-size: 12px; font-weight: 400; }
+.note { margin: 12px 0; color: #64748b; font-size: 13px; line-height: 1.8; }
+.plans ul { margin: 0; padding: 0; list-style: none; }
+.plans li { padding: 15px 0; border-bottom: 1px solid #eef0f3; }
+.title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 14px; }
+.title strong { font-weight: 600; }
+.title > span { flex-shrink: 0; color: #64748b; font-size: 11px; }
+.plans li > p { margin-top: 7px; font-size: 13px; line-height: 1.8; }
+.available { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 10px; font-size: 12px; }
+.available a { color: #95600a; text-decoration: underline; text-underline-offset: 3px; }
+.plans[data-compact] summary > span { display: block; margin-left: 0; }
+.plans[data-compact] .title { font-size: 12px; }
+:global(.dark) .plans { color: #cbd5e1; border-color: #334155; }
+:global(.dark) .plans summary { color: #e2e8f0; }
+:global(.dark) .plans li { border-color: #293548; }
+:global(.dark) .plans summary > span, :global(.dark) .note, :global(.dark) .title > span { color: #a8b6c9; }
+:global(.dark) .available a { color: #e7c477; }
+
+:global([data-article-appearance="silver"]) .plans {
+  padding: 14px 16px;
+  border: 1px solid var(--sample-line);
+  border-radius: 11px;
+  background: var(--sample-paper);
+  color: var(--sample-ink);
+  box-shadow: var(--sample-shadow);
+}
+
+:global([data-article-appearance="silver"]) .plans summary { color: var(--sample-ink); }
+:global([data-article-appearance="silver"]) .plans summary::marker { color: var(--sample-link); }
+:global([data-article-appearance="silver"]) .plans li { border-color: var(--sample-line); }
+:global([data-article-appearance="silver"]) .plans :is(summary > span, .note, .title > span) { color: var(--sample-muted); }
+:global([data-article-appearance="silver"]) .available a { color: var(--sample-link); }

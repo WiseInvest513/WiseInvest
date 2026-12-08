@@ -7,6 +7,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Crown,
+  Crosshair,
   LockKeyhole,
   Search,
   TrendingDown,
@@ -202,6 +203,7 @@ export function PointList({
         <header className={s.header}>
           <div className={s.headerIdentity}>
             <h1 className={s.title}>
+              <span className={s.titleIcon}><Crosshair size={20} aria-hidden="true" /></span>
               点位观察{" "}
               <span className={s.badge}>
                 <Crown size={13} />

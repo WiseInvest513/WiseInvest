@@ -1,6 +1,6 @@
 ---
 id: crypto-stablecoin-basics
-slug: usdt-usdc-and-stablecoins-explained
+slug: stablecoins-vs-dollars
 title: USDT、USDC 和美元一样吗？稳定币、赎回与多链版本
 categoryId: crypto
 articleType: concept

@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ToolFrame } from "../tool-frame";
 import { ContractCalculator } from "@/components/tools/ContractCalculator";
 import { Metadata } from "next";
 
@@ -20,22 +19,8 @@ export const metadata: Metadata = {
 
 export default function ContractCalculatorPage() {
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 py-10">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        {/* Back Button */}
-        <div className="mb-6">
-          <Link
-            href="/tools"
-            className="inline-flex items-center text-sm text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4 mr-1" />
-            返回工具列表
-          </Link>
-        </div>
-
-        {/* Tool Component */}
-        <ContractCalculator />
-      </div>
-    </div>
+    <ToolFrame>
+      <ContractCalculator />
+    </ToolFrame>
   );
 }

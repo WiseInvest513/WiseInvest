@@ -23,110 +23,81 @@ export type ContentItemRef = {
   href: string;
 };
 
-export function isWiseInvestHref(value: string) {
+function ownedUrl(value: string): URL | undefined {
   const trimmed = value.trim();
-  if (trimmed.startsWith("/")) return true;
+  if (!trimmed.startsWith("/") && !/^https?:\/\//i.test(trimmed)) return;
+  if (trimmed.startsWith("//")) return;
   try {
-    return WISE_INVEST_HOSTS.has(new URL(trimmed).hostname);
+    const url = new URL(trimmed, "https://www.wise-invest.org");
+    if (WISE_INVEST_HOSTS.has(url.hostname) && !url.username && !url.password) return url;
   } catch {
-    return false;
+    // An invalid address has no matching content item.
   }
+}
+
+export function isWiseInvestHref(value: string) {
+  return Boolean(ownedUrl(value));
 }
 
 export function toWiseInvestRelativeHref(value: string) {
-  const trimmed = value.trim();
-  if (trimmed.startsWith("/")) return trimmed;
-
-  try {
-    const url = new URL(trimmed);
-    if (!WISE_INVEST_HOSTS.has(url.hostname)) return trimmed;
-    return `${url.pathname}${url.search}${url.hash}`;
-  } catch {
-    return trimmed;
-  }
+  const url = ownedUrl(value);
+  return url ? `${url.pathname}${url.search}${url.hash}` : value.trim();
 }
 
 export function normalizePath(value: string) {
-  const trimmed = value.trim();
-  if (!trimmed) return "/";
-
-  if (!isWiseInvestHref(trimmed)) return trimmed;
-
-  try {
-    const url = new URL(trimmed, "https://www.wise-invest.org");
-    return `${url.pathname.replace(/\/$/, "") || "/"}${url.search}`;
-  } catch {
-    const [pathname = "/", search = ""] = trimmed.split("?");
-    const normalizedPathname = pathname.replace(/\/$/, "") || "/";
-    return search ? `${normalizedPathname}?${search}` : normalizedPathname;
-  }
+  const url = ownedUrl(value);
+  return url ? `${url.pathname.replace(/\/$/, "") || "/"}${url.search}` : value.trim() || "/";
 }
 
-function splitPathAndSearch(value: string) {
-  const normalized = normalizePath(value);
-  const [pathname = "/", search = ""] = normalized.split("?");
-  return {
-    pathname,
-    searchParams: new URLSearchParams(search),
-  };
-}
-
-export function resolveContentItem(value: string): ContentItemRef {
-  const normalized = normalizePath(value);
-  const { pathname } = splitPathAndSearch(normalized);
-
-  const articleId = isWiseInvestHref(value) && !value.trim().startsWith("//") ? getArticleIdByPath(pathname) : undefined;
+/** Only registered articles and roadmap pages have a content access policy. */
+export function resolveContentItem(value: string): ContentItemRef | undefined {
+  const url = ownedUrl(value);
+  if (!url) return;
+  const pathname = url.pathname.replace(/\/$/, "") || "/";
+  const normalized = pathname + url.search;
+  const href = normalized + url.hash;
+  const articleId = getArticleIdByPath(pathname);
   if (articleId) return {
     contentType: "ARTICLE",
     contentKey: getArticleStorageKey({ id: articleId }),
-    href: canonicalArticleHref(normalized),
+    href: canonicalArticleHref(href),
   };
 
-  if (/^\/articles\/[^/]+\/[^/]+$/.test(pathname)) {
-    return {
-      contentType: "ARTICLE",
-      contentKey: pathname,
-      href: normalized,
-    };
-  }
-
   if (/^\/roadmap\/[^/]+$/.test(pathname)) {
-    return {
-      contentType: "ROADMAP_DETAIL",
-      contentKey: pathname,
-      href: normalized,
-    };
+    return { contentType: "ROADMAP_DETAIL", contentKey: pathname, href };
   }
 
   if (pathname === "/roadmap") {
-    return {
-      contentType: "ROADMAP_ROUTE",
-      contentKey: normalized,
-      href: normalized,
-    };
+    return { contentType: "ROADMAP_ROUTE", contentKey: normalized, href };
   }
+}
 
-  return {
-    contentType: "ARTICLE",
-    contentKey: normalized,
-    href: normalized,
-  };
+/** Series favorites predate a dedicated series type in the saved-items table. */
+export function resolveSavedContentItem(value: string): ContentItemRef | undefined {
+  const item = resolveContentItem(value);
+  if (item) return item;
+  const url = ownedUrl(value);
+  const pathname = url?.pathname.replace(/\/$/, "");
+  if (url && pathname && /^\/articles\/series\/[^/]+$/.test(pathname)) {
+    return { contentType: "ARTICLE", contentKey: pathname, href: pathname + url.search + url.hash };
+  }
 }
 
 /** Base article policy ignores legacy VIP rules; server entry points apply the browser reading trial. */
 export function isPublicArticleHref(href: string) {
-  const pathname = splitPathAndSearch(href).pathname;
-  return isWiseInvestHref(href) && !href.trim().startsWith("//") && (Boolean(getArticleIdByPath(pathname)) || /^\/articles\/[^/]+\/[^/]+$/.test(pathname));
+  const url = ownedUrl(href);
+  return Boolean(url && getArticleIdByPath(url.pathname));
 }
 
 export function getContentAccessRule(hrefOrPath: string): ContentAccessRule {
-  const { pathname, searchParams } = splitPathAndSearch(hrefOrPath);
+  const url = ownedUrl(hrefOrPath);
+  const pathname = url?.pathname.replace(/\/$/, "");
 
-  if (isPublicArticleHref(hrefOrPath)) {
+  if (pathname && getArticleIdByPath(pathname)) {
     return { ...defaultArticleAccessRule };
   }
 
-  const roadmapDetail = pathname.match(/^\/roadmap\/([^/]+)$/);
+  const roadmapDetail = pathname?.match(/^\/roadmap\/([^/]+)$/);
   if (roadmapDetail) {
     const roadmapId = decodeURIComponent(roadmapDetail[1]);
     return publicRoadmapDetailIds.has(roadmapId)
@@ -135,7 +106,7 @@ export function getContentAccessRule(hrefOrPath: string): ContentAccessRule {
   }
 
   if (pathname === "/roadmap") {
-    const routeId = searchParams.get("route") ?? "overview";
+    const routeId = url?.searchParams.get("route") ?? "overview";
     return publicCapitalFlowRouteIds.has(routeId)
       ? { access: "PUBLIC", reason: "公开资金路径" }
       : defaultRoadmapAccessRule;

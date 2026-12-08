@@ -2,12 +2,13 @@
 id: nasdaq-investment-guide
 slug: nasdaq-100-investment-options
 guideAudience: 想投资纳斯达克，却不知道从哪个入口开始的人 | 正在比较人民币基金、境外账户和链上产品的人
-guideOutcomes: 拆清六类入口对应的资产权利与资金路径 | 找到支付宝买入、银河开户及港资与美资券商的具体教程
+guideOutcomes: 分清纳斯达克综合指数、纳斯达克 100 与可交易 ETF 代码 | 拆清六类入口对应的资产权利与资金路径 | 找到购买、开户和入金的具体教程
 guidePrepare: 先明确想持有基金或股票权益，还是了解价格敞口；列出已有账户、币种与长期投入方式。
 guideStatus: 六条路径不是同等权利的替代品；平台名称相似，也要分别检查账户实体、发行方和退出安排。
 title: 纳斯达克怎么买？支付宝、券商与链上六类入口怎么选
 categoryId: index
 date: 2026-11-05
+updated: 2026-12-08
 readTime: 16
 summary: 想定投纳斯达克，支付宝、港美券商还是 QQQ？按资产权利、资金路径与账户门槛拆开六种入口，找到适合长期执行的一条。
 imageLayout: guide
@@ -39,6 +40,17 @@ QQQ 本身追踪纳斯达克 100 指数，覆盖在纳斯达克上市的 100 家
 [美资券商开户与入金](/articles/series/us-stock-funding#stage-brokers){card}
 
 ## 一、先确定目标：价格表现、资产权利与执行条件
+
+**先确认你说的“纳斯达克”是哪一个指数。** 行情首页的纳斯达克综合指数与很多基金追踪的纳斯达克 100，并不是同一个篮子。指数代码用于查指数，基金代码才用于核对你准备买入的份额。
+
+| 要了解的指数 | 指数代表什么 | 对应的可交易基金例子 |
+| --- | --- | --- |
+| 纳斯达克综合指数，COMP | 覆盖纳斯达克市场符合规则的本土与国际普通类股票，范围更广 | Fidelity Nasdaq Composite Index ETF，代码 ONEQ，目标是跟踪综合指数表现 |
+| 纳斯达克 100，NDX | 选取纳斯达克上市的大型非金融企业 | Invesco QQQ，代码 QQQ，追踪纳斯达克 100 |
+
+依据分别是 [Nasdaq 综合指数说明](https://indexes.nasdaq.com/index/Overview/COMP)、[Nasdaq 100 说明](https://indexes.nasdaq.com/index/Overview/NDX)、[ONEQ 招募说明书](https://institutional.fidelity.com/app/proxy/content?literatureURL=%2FB-CETF.PDF)与 [QQQ 官方产品说明](https://www.invesco.com/qqq-etf/en/about.html)。这些例子用于识别产品，不代表每个账户都有购买资格。
+
+例如，查 COMP 看到的是指数点位；在券商搜索 ONEQ，看到的才是该基金每份报价。下单填“2 股 ONEQ”，买入的是 2 份 ETF，不是 2 点综合指数。同理，买 2 股 QQQ 也不是买 2 点 NDX；不能把新闻里的指数点位填进 ETF 的限价栏。接下来六条路径主要围绕**纳斯达克 100**展开，人民币基金还要查看合同中的实际跟踪目标。
 
 下面把六类常见入口拆开。它们不是互不重叠的法律分类，例如一个轻量证券 App 也可能属于美资券商；这里是按用户接触产品的入口来比较，最终仍要落到账户协议。
 

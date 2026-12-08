@@ -1,6 +1,6 @@
 ---
 id: claude-how-to-subscribe
-slug: how-to-subscribe-to-claude
+slug: claude-subscription
 authoringVersion: 1
 guideAudience: 想用 Claude 写作、阅读资料或编程，准备开通个人套餐的读者 | 已有支付卡，需要把套餐选择、计费周期与网页付款串起来的人
 guideOutcomes: 按使用需求理解 Free、Pro、Max 和 Ultra，分清月付与年付 | 从 Settings 和 Billing 找到升级入口，逐项填写卡片及账单信息后完成订阅

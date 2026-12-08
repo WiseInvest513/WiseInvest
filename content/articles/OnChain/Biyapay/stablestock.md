@@ -1,7 +1,7 @@
 ---
 id: biyapay
 seoTitle: BiyaPay 怎么用？USDT 入金买美股、虚拟卡与银行汇款
-slug: biyapay-stock-trading-and-remittance
+slug: biyapay-stocks-remittance
 guideAudience: 已有数字资产，想了解 BiyaPay 如何衔接交易、卡片和汇款的人 | 希望查看资金账户到股票账户及本人银行账户流转步骤的用户
 guideOutcomes: 分开理解证券交易、虚拟卡和银行汇款各自的账户关系 | 按入金、账户划转、订单检查和转出记录梳理资金完整路径
 guidePrepare: 准备本人实名资料与真实收款账户，先确认资金来源和用途被双方接受；分别查阅交易、卡片与汇款条款，再核对充值网络和地址。

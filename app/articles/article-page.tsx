@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { withArticleQuery } from "@/lib/article-routes";
+import { getArticleBreadcrumb } from "@/lib/article-taxonomy";
 import { siteConfig } from "@/lib/config";
 import {
   getAllArticles,
@@ -38,6 +40,7 @@ export function buildArticleMetadata(article: AnyArticle): Metadata {
       url,
       siteName: siteConfig.name,
       publishedTime: article.date || undefined,
+      modifiedTime: article.updated,
       authors: [siteConfig.name],
       images,
     },
@@ -50,13 +53,12 @@ export function buildArticleMetadata(article: AnyArticle): Metadata {
   };
 }
 
-export async function renderArticlePage(article: AnyArticle, query: Record<string, string | string[] | undefined> = {}) {
+export async function renderArticlePage(
+  article: AnyArticle,
+  query: Record<string, string | string[] | undefined> = {},
+) {
   const readingLocked = await requiresReadingRegistration();
-  const callbackQuery = new URLSearchParams();
-  for (const [key, value] of Object.entries(query)) {
-    if (typeof value === "string") callbackQuery.set(key, value);
-  }
-  const callbackUrl = getArticleRoute(article) + (callbackQuery.size ? `?${callbackQuery}` : "");
+  const callbackUrl = withArticleQuery(getArticleRoute(article), query);
   const series = resolveArticleSeries(query?.series, article.id);
   const mapRouteId = typeof query?.route === "string" ? query.route : undefined;
 
@@ -78,7 +80,7 @@ export async function renderArticlePage(article: AnyArticle, query: Record<strin
     headline: article.title,
     description: article.summary,
     datePublished: article.date || undefined,
-    dateModified: article.date || undefined,
+    dateModified: article.updated || article.date || undefined,
     keywords,
     author: {
       "@type": "Organization",
@@ -101,25 +103,10 @@ export async function renderArticlePage(article: AnyArticle, query: Record<strin
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: siteConfig.name,
-        item: siteConfig.baseUrl,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "文章",
-        item: siteConfig.url("/articles"),
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: article.title,
-        item: url,
-      },
-    ],
+      { title: siteConfig.name, href: "/" },
+      ...getArticleBreadcrumb(article.id),
+      { title: article.title, href: getArticleRoute(article) },
+    ].map((item, index) => ({ "@type": "ListItem", position: index + 1, name: item.title, item: siteConfig.url(item.href) })),
   };
   const faqJsonLd = {
     "@context": "https://schema.org",
@@ -144,10 +131,12 @@ export async function renderArticlePage(article: AnyArticle, query: Record<strin
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
+      {articleFaqs.length > 0 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      )}
       <ArticlesContent
         key={`${article.id}:${series?.id ?? "article"}`}
         initialSeriesId={series?.id}

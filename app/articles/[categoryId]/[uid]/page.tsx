@@ -1,21 +1,30 @@
 import { notFound, permanentRedirect } from "next/navigation";
 import { getArticleByRoute, getArticleRoute } from "@/lib/articles";
-import { articleUrlRegistry, withArticleQuery } from "@/lib/article-routes";
+import { withArticleQuery } from "@/lib/article-routes";
+import { buildArticleMetadata, renderArticlePage } from "../../article-page";
 
-export const dynamicParams = false;
-export function generateStaticParams() {
-  return Object.values(articleUrlRegistry).flatMap(entry => entry.legacyPaths.flatMap(path => {
-    const match = path.match(/^\/articles\/([^/]+)\/([^/]+)$/);
-    return match ? [{ categoryId: match[1], uid: match[2] }] : [];
-  }));
-}
+// The same canonical URL can return a full article or a metered preview.
+export const dynamic = "force-dynamic";
 
-export default async function LegacyArticlePage({ params, searchParams }: {
+type Props = {
   params: Promise<{ categoryId: string; uid: string }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
+};
+
+export async function generateMetadata({ params }: Props) {
   const { categoryId, uid } = await params;
   const article = getArticleByRoute(categoryId, uid);
+  return article ? buildArticleMetadata(article) : {};
+}
+
+export default async function ArticlePage({ params, searchParams }: Props) {
+  const [{ categoryId, uid }, query] = await Promise.all([params, searchParams]);
+  const article = getArticleByRoute(categoryId, uid);
   if (!article) notFound();
-  permanentRedirect(withArticleQuery(getArticleRoute(article), await searchParams));
+
+  const canonical = getArticleRoute(article);
+  if (canonical !== `/articles/${categoryId}/${uid}`) {
+    permanentRedirect(withArticleQuery(canonical, query));
+  }
+  return renderArticlePage(article, query);
 }

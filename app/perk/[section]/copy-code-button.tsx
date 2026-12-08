@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
+import styles from "./section-intro.module.css";
 
 export function CopyCodeButton({ code, compact = false }: { code: string; compact?: boolean }) {
   const [copied, setCopied] = useState(false);
@@ -32,11 +33,12 @@ export function CopyCodeButton({ code, compact = false }: { code: string; compac
     <button
       type="button"
       onClick={handleCopy}
-      className="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-200/80 bg-white px-2.5 text-xs font-black text-slate-600 transition-colors hover:border-amber-300 hover:bg-amber-50 hover:text-amber-700 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:border-amber-700 dark:hover:bg-amber-900/20 dark:hover:text-amber-300"
+      data-copied={copied}
+      className={`shrink-0 ${styles.compactAction}`}
     >
       {copied ? (
         <>
-          <Check className="h-3.5 w-3.5 text-amber-500" />
+          <Check className="h-3.5 w-3.5" aria-hidden="true" />
           <span className={compact ? "sr-only sm:not-sr-only" : undefined}>已复制</span>
         </>
       ) : (

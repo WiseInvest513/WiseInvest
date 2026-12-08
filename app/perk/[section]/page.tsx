@@ -5,7 +5,6 @@ import type { Metadata } from "next";
 import {
   ArrowLeft,
   ArrowRight,
-  Banknote,
   BookOpen,
   Building2,
   Crown,
@@ -38,6 +37,7 @@ import { CexComparisonDialog } from "./cex-comparison-dialog";
 import { FeeDetailsDialog } from "./fee-details-dialog";
 import { CexRewardDialog, RegisterRewardButton } from "./register-reward-button";
 import { WechatContactButton } from "./wechat-contact-button";
+import { WechatQrImage } from "@/components/wechat-qr-image";
 import { ProtectedContentLink } from "@/components/content-access-gate";
 import { isWiseInvestHref } from "@/lib/content-access";
 import { VipDiscoveryCard } from "@/components/vip-discovery-card";
@@ -50,7 +50,7 @@ export const dynamic = "force-dynamic";
 function ProductVipLink({ product }: { product: Perks2Product }) {
   if (!product.vipApplyHref) return null;
   return <Link href={product.vipApplyHref} aria-label={`通过${product.title}申请 Wise VIP`}
-    className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg px-2 text-xs font-bold text-amber-800 underline-offset-4 hover:underline dark:text-amber-300">
+    className={styles.vipLink}>
     <Crown size={14} aria-hidden="true" />申请 Wise VIP
   </Link>;
 }
@@ -67,8 +67,7 @@ const sectionIcons: Record<string, LucideIcon> = {
 const formatCount = (value: number) =>
   value >= 1000 ? `${(value / 1000).toFixed(1)}k` : String(value);
 
-const learningLinkClass =
-  "inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-200/80 bg-white px-3 py-2.5 text-sm font-black text-slate-700 transition-colors hover:border-amber-300 hover:bg-amber-50 hover:text-amber-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-amber-700 dark:hover:bg-amber-900/20 dark:hover:text-amber-300";
+const learningLinkClass = `${styles.secondaryAction} flex-1`;
 
 const isExternalUrl = (url: string) => (url.startsWith("http://") || url.startsWith("https://")) && !isWiseInvestHref(url);
 
@@ -223,21 +222,21 @@ function ProductCard({
     <FeeDetailsDialog details={product.feeDetails} productTitle={product.title} variant="panel" />
   ) : (
     <div
-      className={`rounded-xl border border-slate-200/80 bg-slate-50/75 shadow-inner shadow-white/70 dark:border-slate-800/80 dark:bg-slate-900/70 dark:shadow-none ${
+      className={`${styles.codePanel} ${
         wide ? "p-2.5" : "p-3"
       }`}
     >
-      <div className="mb-2 flex items-center gap-1.5 text-[11px] font-black text-slate-400">
-        <Ticket className="h-3.5 w-3.5 text-amber-500" />
+      <div className={`${styles.codeLabel} mb-2`}>
+        <Ticket size={15} aria-hidden="true" />
         邀请码
       </div>
       <div className="flex min-w-0 items-center gap-2">
         <div
-          className={`flex min-h-8 min-w-0 flex-1 items-center overflow-hidden rounded-lg border border-dashed border-slate-300/90 bg-white px-2.5 font-mono font-black text-slate-950 dark:border-slate-700 dark:bg-slate-950 dark:text-white ${
+          className={`${styles.codeValue} flex min-h-9 min-w-0 flex-1 items-center px-2.5 py-1 font-mono font-bold ${
             isLongCode ? "text-xs tracking-[0.03em]" : "text-xs tracking-[0.03em] sm:text-sm sm:tracking-[0.08em]"
           }`}
         >
-          <span className="truncate whitespace-nowrap">{product.code ?? "无需填写"}</span>
+          <span className="break-all">{product.code ?? "无需填写"}</span>
         </div>
         {product.code && <CopyCodeButton code={product.code} compact={!wide} />}
       </div>
@@ -245,28 +244,28 @@ function ProductCard({
   );
   const benefitPanel = (
     <div
-      className={`rounded-xl border border-amber-200/80 bg-amber-50/90 shadow-inner shadow-white/70 dark:border-amber-800/60 dark:bg-amber-900/20 dark:shadow-none ${
+      className={`${styles.benefitPanel} ${
         wide ? "p-2.5" : "p-3"
       }`}
     >
       <div className={`flex flex-col justify-between ${wide ? "min-h-[76px]" : "min-h-[92px]"}`}>
         <div>
-          <div className="text-[11px] font-black text-amber-700 dark:text-amber-300">
+          <div className={styles.benefitLabel}>
             {product.benefitLabel ?? "福利权益"}
           </div>
           <div
-            className={`mt-2 inline-flex max-w-full items-center rounded-lg border border-amber-200/80 bg-white/75 px-2.5 py-1.5 font-black leading-none text-amber-600 shadow-sm shadow-amber-100/60 dark:border-amber-800/50 dark:bg-slate-950/30 dark:text-amber-300 ${
+            className={`${styles.benefitValue} mt-1 inline-flex max-w-full items-center font-extrabold leading-none ${
               wide ? "text-[24px]" : "text-[28px]"
             }`}
           >
-            <span className="truncate whitespace-nowrap">{product.highlightValue}</span>
+            <span>{product.highlightValue}</span>
           </div>
         </div>
-        <div className="mt-2 text-[13px] font-black leading-5 text-slate-800 dark:text-slate-100">
+        <div className={`${styles.benefitCopy} mt-2 text-[13px] font-bold leading-5`}>
           {product.benefit}
         </div>
         {product.benefitPolicy ? <details className="mt-2 text-xs leading-5 text-slate-600 dark:text-slate-300">
-          <summary className="cursor-pointer py-1 font-semibold text-amber-800 dark:text-amber-300">查看福利条件与期限</summary>
+          <summary className={`${styles.benefitSummary} cursor-pointer py-1 font-semibold`}>查看福利条件与期限</summary>
           {product.benefitPolicy.period ? <p className="mt-2">{product.benefitPolicy.period}</p> : null}
           <ul className="mt-2 space-y-2">{product.benefitPolicy.items.map(item => <li key={item.label}>{(item.value || item.label) && <><strong>{item.value} {item.label}</strong> · </>}{item.condition}</li>)}</ul>
           {product.benefitPolicy.sourceHref ? <a className="mt-2 inline-block underline underline-offset-2" href={product.benefitPolicy.sourceHref} target="_blank" rel="noopener noreferrer">查看活动来源 ↗</a> : null}
@@ -277,7 +276,7 @@ function ProductCard({
   const renderActions = (stacked = wide) => (
     <div
       className={`flex flex-col gap-2 border-t border-slate-100 pt-3 dark:border-slate-800 ${
-        stacked ? "lg:border-l lg:border-t-0 lg:pl-3 lg:pt-0" : "sm:flex-row"
+        stacked ? `${styles.wideActions} sm:flex-row lg:flex-col lg:border-l lg:border-t-0 lg:pl-3 lg:pt-0` : "sm:flex-row"
       } ${stacked ? "" : "mt-auto"}`}
     >
       {product.tutorialLink && tutorialIsExternal && (
@@ -304,7 +303,7 @@ function ProductCard({
         <WechatContactButton
           platform={product.title}
           contactNotice={product.feeDetails ? "添加好友之前请认真看费率，加好友只做对接，不回答问题。" : undefined}
-          className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-slate-950 px-3 py-2.5 text-sm font-black text-amber-300 shadow-[0_10px_22px_rgba(15,23,42,0.16)] transition-colors hover:bg-amber-400 hover:text-slate-950 dark:bg-amber-400 dark:text-slate-950 dark:hover:bg-amber-300"
+          className={`${styles.primaryAction} flex-1`}
         >
           {product.registerLabel ?? "联系博主"}
           <MessageCircle className="h-4 w-4" />
@@ -322,44 +321,43 @@ function ProductCard({
   return (
     <article
       id={`product-${product.id}`}
-      className={`group relative flex h-full scroll-mt-28 flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_14px_34px_rgba(15,23,42,0.08)] ring-1 ring-white/80 transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-300/80 hover:shadow-[0_18px_42px_rgba(245,158,11,0.16)] dark:border-slate-800/80 dark:bg-slate-950 dark:ring-white/5 dark:hover:border-amber-700/80 dark:hover:shadow-amber-950/20 ${
+      className={`${styles.productCard} group relative flex h-full scroll-mt-28 flex-col p-4 md:p-5 ${
         wide ? "min-h-[176px] lg:col-span-2" : "min-h-[244px]"
       }`}
     >
-      <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-slate-950/80 via-amber-400 to-yellow-300/90 dark:from-amber-500 dark:via-yellow-300 dark:to-amber-500" />
-
       <div
         className={`flex shrink-0 items-start justify-between gap-4 ${
           wide ? "mb-3 min-h-[58px]" : "mb-4 min-h-[74px]"
         }`}
       >
         <div className="flex min-w-0 items-center gap-3">
-          <ResourceIcon
-            url={product.iconUrl ?? product.registerLink}
-            iconUrl={product.iconUrl}
-            name={product.title}
-            size={44}
-            className="shrink-0"
-            rounded
-          />
+          <div className={styles.productIcon}>
+            <ResourceIcon
+              url={product.iconUrl ?? product.registerLink}
+              iconUrl={product.iconUrl}
+              name={product.title}
+              size={36}
+              rounded
+            />
+          </div>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <h3 className="text-base font-black text-slate-950 dark:text-white">{product.title}</h3>
               {product.badge && (
-                <span className="rounded-full bg-amber-400 px-2.5 py-0.5 text-[11px] font-black text-slate-950 shadow-sm shadow-amber-200/60">
+                <span className={styles.warmPill}>
                   {product.badge}
                 </span>
               )}
-              <span className="inline-flex items-center gap-1 rounded-full border border-amber-200/80 bg-amber-50/90 px-2.5 py-0.5 text-[11px] font-black text-amber-700 dark:border-amber-800/60 dark:bg-amber-900/20 dark:text-amber-300">
+              <span className={styles.ratingPill}>
                 <ShieldCheck className="h-3 w-3" />
                 {product.recommendationText}
                 {score !== null && (
                   <>
-                    <span className="mx-0.5 h-3 w-px bg-amber-200 dark:bg-amber-800" />
+                    <span className={`${styles.ratingDivider} mx-0.5 h-3 w-px`} />
                     {stars.map((_, index) => (
                       <Star
                         key={index}
-                        className={`h-3 w-3 ${index < score ? "fill-amber-400 text-amber-400" : "text-slate-200 dark:text-slate-700"}`}
+                        className={`h-3 w-3 ${index < score ? styles.starFilled : styles.starEmpty}`}
                       />
                     ))}
                     {score.toFixed(1)}
@@ -371,10 +369,10 @@ function ProductCard({
               {product.description}
             </p>
             <div className="mt-2 flex flex-wrap gap-1.5 text-[10px] font-black text-slate-500 dark:text-slate-400">
-              <span className="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 dark:border-slate-800 dark:bg-slate-900">
+              <span className={styles.neutralPill}>
                 {product.benefitPolicy ? "资料更新" : "最后核验"} {trustMeta.lastVerified}
               </span>
-              <span className="rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-amber-700 dark:border-amber-800/60 dark:bg-amber-900/20 dark:text-amber-300">
+              <span className={styles.statusPill} data-status={trustMeta.availability}>
                 {trustMeta.availability}
               </span>
             </div>
@@ -383,7 +381,7 @@ function ProductCard({
 
         {product.claimedCount && (
           <div className="shrink-0 text-right">
-            <div className="flex items-center justify-end gap-1 text-sm font-black text-amber-600 dark:text-amber-400">
+            <div className={`${styles.blueText} flex items-center justify-end gap-1 text-sm font-bold`}>
               <Users className="h-3.5 w-3.5" />
               {formatCount(product.claimedCount)}
             </div>
@@ -395,7 +393,7 @@ function ProductCard({
       {product.imageUrl ? (
         <div className="flex flex-1 flex-col">
           <div className="mb-4 grid gap-3 md:grid-cols-[11rem_minmax(0,1fr)]">
-            <div className="overflow-hidden rounded-xl border border-slate-200/80 bg-gradient-to-br from-slate-50 via-white to-amber-50/45 p-2 shadow-inner shadow-white/80 dark:border-slate-800/80 dark:from-slate-900 dark:via-slate-950 dark:to-amber-950/15 dark:shadow-none">
+            <div className={`${styles.codePanel} overflow-hidden p-2`}>
               <div className="relative h-40 w-full md:h-full md:min-h-[154px]">
                 <Image
                   src={product.imageUrl}
@@ -411,7 +409,7 @@ function ProductCard({
               {benefitPanel}
             </div>
           </div>
-          <div className="mb-4 rounded-xl border border-slate-200/80 bg-slate-50/75 p-3 text-xs leading-5 text-slate-500 dark:border-slate-800 dark:bg-slate-900/70 dark:text-slate-400">
+          <div className={`${styles.trustPanel} mb-4 p-3 text-xs leading-5`}>
             <span className="font-black text-slate-800 dark:text-slate-100">适合人群：</span>{trustMeta.bestFor}
             <span className="mx-2 text-slate-300">|</span>
             <span className="font-black text-slate-800 dark:text-slate-100">风险提示：</span>{trustMeta.riskNote}
@@ -419,12 +417,12 @@ function ProductCard({
           {renderActions(false)}
         </div>
       ) : (
-        <div className={wide ? "grid gap-3 lg:grid-cols-[minmax(0,1fr)_16rem]" : "flex flex-1 flex-col"}>
-          <div className={`${wide ? "grid gap-3 md:grid-cols-2" : "mb-4 grid gap-3 md:grid-cols-2"}`}>
+        <div className={wide ? `${styles.wideProductDetails} grid gap-3` : "flex flex-1 flex-col"}>
+          <div className={`grid gap-3 md:grid-cols-2 ${wide ? "" : "mb-4"}`}>
             {codePanel}
             {benefitPanel}
           </div>
-          <div className={`${wide ? "mb-0" : "mb-4"} rounded-xl border border-slate-200/80 bg-slate-50/75 p-3 text-xs leading-5 text-slate-500 dark:border-slate-800 dark:bg-slate-900/70 dark:text-slate-400`}>
+          <div className={`${wide ? "mb-0" : "mb-4"} ${styles.trustPanel} p-3 text-xs leading-5`}>
             <span className="font-black text-slate-800 dark:text-slate-100">适合人群：</span>{trustMeta.bestFor}
             <span className="mx-2 text-slate-300">|</span>
             <span className="font-black text-slate-800 dark:text-slate-100">风险提示：</span>{trustMeta.riskNote}
@@ -448,12 +446,12 @@ function ProductSlot({
   const displayIndex = `${section.index}-${String(index + 1).padStart(2, "0")}`;
 
   return (
-    <button className="group flex h-full min-h-[244px] flex-col rounded-2xl border border-dashed border-slate-300/90 bg-white/85 p-4 text-left shadow-[0_10px_26px_rgba(15,23,42,0.05)] ring-1 ring-white/70 backdrop-blur transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-300/80 hover:bg-white hover:shadow-[0_16px_36px_rgba(245,158,11,0.12)] dark:border-slate-800/80 dark:bg-slate-950/75 dark:ring-white/5 dark:hover:border-amber-700/80 dark:hover:shadow-amber-950/20">
+    <button className={`${styles.emptySlot} group flex h-full min-h-[244px] flex-col p-4 text-left`}>
       <div className="mb-3 flex items-center justify-between gap-3">
-        <span className="rounded-md bg-slate-950 px-2 py-1 font-mono text-[11px] font-black text-amber-300 dark:bg-amber-400 dark:text-slate-950">
+        <span className={`${styles.statusPill} font-mono`}>
           {displayIndex}
         </span>
-        <ExternalLink className="h-3.5 w-3.5 text-slate-300 transition-colors group-hover:text-amber-500" />
+        <ExternalLink className={`${styles.blueText} h-3.5 w-3.5`} />
       </div>
       <div className="flex-1">
         <h3 className="text-base font-black text-slate-950 dark:text-white">
@@ -475,7 +473,7 @@ function ProductSlot({
       </div>
       <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2 dark:border-slate-800">
         <span className="text-[11px] font-bold text-slate-400">待接入</span>
-        <ArrowRight className="h-3.5 w-3.5 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-amber-500" />
+        <ArrowRight className={`${styles.blueText} h-3.5 w-3.5`} />
       </div>
     </button>
   );
@@ -486,9 +484,9 @@ function CexComparisonTable({ products }: { products: Perks2Product[] }) {
 
   return (
     <section className="mb-5 overflow-hidden rounded-[24px] border border-slate-200/90 bg-white/95 p-4 shadow-[0_18px_54px_rgba(15,23,42,0.07)] ring-1 ring-white/80 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/95 dark:ring-white/5">
-      <div className="mb-4 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+      <div className={`${styles.blockHeader} flex flex-col gap-2 md:flex-row md:items-end md:justify-between`}>
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-black text-amber-700 dark:border-amber-800/60 dark:bg-amber-900/20 dark:text-amber-300">
+          <div className={`${styles.statusPill} gap-2`}>
             <Sparkles className="h-3.5 w-3.5" />
             CEX 对比
           </div>
@@ -519,7 +517,7 @@ function CexComparisonTable({ products }: { products: Perks2Product[] }) {
                 <tr key={product.id} className="align-top">
                   <td className="border-b border-slate-100 px-3 py-3 dark:border-slate-800">
                     <div className="font-black text-slate-950 dark:text-white">{product.title}</div>
-                    <div className="mt-1 text-xs font-bold text-amber-600 dark:text-amber-300">{product.recommendationText}</div>
+                    <div className={`${styles.blueText} mt-1 text-xs font-bold`}>{product.recommendationText}</div>
                   </td>
                   <td className="border-b border-slate-100 px-3 py-3 text-xs font-semibold leading-5 text-slate-600 dark:border-slate-800 dark:text-slate-300">
                     {product.description}
@@ -533,7 +531,7 @@ function CexComparisonTable({ products }: { products: Perks2Product[] }) {
                     </div>
                   </td>
                   <td className="border-b border-slate-100 px-3 py-3 text-xs font-semibold leading-5 text-slate-600 dark:border-slate-800 dark:text-slate-300">
-                    <span className="font-black text-amber-600 dark:text-amber-300">{product.highlightValue}</span>
+                    <span className={`${styles.warmText} font-bold`}>{product.highlightValue}</span>
                     <span className="ml-1">{product.benefit}</span>
                   </td>
                   <td className="border-b border-slate-100 px-3 py-3 text-xs font-semibold leading-5 text-slate-600 dark:border-slate-800 dark:text-slate-300">
@@ -577,13 +575,13 @@ function WitnessAccountBlock({
   return (
     <section
       id={subcategory.slug}
-      className="scroll-mt-24 overflow-hidden rounded-[26px] border border-slate-200/90 bg-white/95 p-4 shadow-[0_24px_70px_rgba(15,23,42,0.08)] ring-1 ring-white/80 backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-900/95 dark:ring-white/5"
+      className={`${styles.block} scroll-mt-24`}
     >
-      <div className="mb-4 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+      <div className={`${styles.blockHeader} flex flex-col gap-2 md:flex-row md:items-end md:justify-between`}>
         <div>
           <div className="mb-1 flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 text-amber-500" />
-            <span className="text-xs font-black uppercase tracking-[0.16em] text-amber-600 dark:text-amber-400">
+            <CheckCircle2 className={`${styles.blueText} h-4 w-4`} />
+            <span className={styles.eyebrow}>
               {section.eyebrow}
             </span>
           </div>
@@ -592,16 +590,16 @@ function WitnessAccountBlock({
             {subcategory.description}
           </p>
         </div>
-        <span className="w-fit rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-700 dark:border-amber-800/60 dark:bg-amber-900/20 dark:text-amber-300">
+        <span className={`${styles.statusPill} w-fit`}>
           详细方案入口
         </span>
       </div>
 
-      <div className="rounded-[22px] border border-slate-200/80 bg-slate-100/75 p-3 shadow-inner shadow-slate-200/70 dark:border-slate-800/80 dark:bg-slate-950/55 dark:shadow-none md:p-4">
-        <div className="rounded-2xl border border-amber-200/80 bg-gradient-to-br from-amber-50 via-white to-white p-5 shadow-[0_14px_34px_rgba(15,23,42,0.06)] dark:border-amber-900/50 dark:from-amber-950/25 dark:via-slate-950 dark:to-slate-950">
+      <div className={styles.well}>
+        <div className={`${styles.specialIntro} p-5`}>
           <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
             <div className="max-w-3xl">
-              <p className="text-xs font-black uppercase tracking-[0.18em] text-amber-600 dark:text-amber-400">
+              <p className={styles.eyebrow}>
                 Mainland Witness Account Opening
               </p>
               <h3 className="mt-2 text-2xl font-black tracking-tight text-slate-950 dark:text-white">
@@ -613,7 +611,7 @@ function WitnessAccountBlock({
               </p>
             </div>
             <div className="rounded-2xl border border-slate-200/80 bg-white/90 px-4 py-3 text-right shadow-inner shadow-white/70 dark:border-slate-800 dark:bg-slate-900/80 dark:shadow-none">
-              <div className="text-3xl font-black text-amber-600 dark:text-amber-300">98%</div>
+              <div className={`${styles.warmText} text-3xl font-extrabold`}>98%</div>
               <div className="mt-1 text-xs font-bold text-slate-500 dark:text-slate-400">综合下卡率参考</div>
             </div>
           </div>
@@ -635,7 +633,7 @@ function WitnessAccountBlock({
         <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[1fr_0.9fr]">
           <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_12px_30px_rgba(15,23,42,0.06)] dark:border-slate-800 dark:bg-slate-950">
             <div className="mb-3 flex items-center gap-2">
-              <Landmark className="h-4 w-4 text-amber-500" />
+              <Landmark className={`${styles.blueText} h-4 w-4`} />
               <h3 className="text-base font-black text-slate-950 dark:text-white">五家主要见证银行</h3>
             </div>
             <div className="grid gap-2">
@@ -653,7 +651,7 @@ function WitnessAccountBlock({
 
           <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_12px_30px_rgba(15,23,42,0.06)] dark:border-slate-800 dark:bg-slate-950">
             <div className="mb-3 flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-amber-500" />
+              <ShieldCheck className={`${styles.blueText} h-4 w-4`} />
               <h3 className="text-base font-black text-slate-950 dark:text-white">办理流程</h3>
             </div>
             <div className="space-y-2">
@@ -662,7 +660,7 @@ function WitnessAccountBlock({
                   key={step}
                   className="flex gap-3 rounded-xl border border-slate-200/80 bg-slate-50/80 px-3 py-2.5 dark:border-slate-800 dark:bg-slate-900/70"
                 >
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-950 font-mono text-[11px] font-black text-amber-300 dark:bg-amber-400 dark:text-slate-950">
+                  <span className={`${styles.stepNumber} flex h-6 w-6 shrink-0 items-center justify-center font-mono text-[11px] font-bold`}>
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <p className="text-xs font-semibold leading-6 text-slate-600 dark:text-slate-300">{step}</p>
@@ -676,21 +674,21 @@ function WitnessAccountBlock({
           href="https://www.wise-witness.com/"
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-4 grid grid-cols-1 overflow-hidden rounded-2xl border border-amber-300 bg-slate-950 shadow-[0_18px_48px_rgba(15,23,42,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-400 hover:shadow-[0_24px_58px_rgba(245,158,11,0.22)] dark:border-amber-700 dark:bg-slate-950"
+          className={`${styles.specialCallout} mt-4 grid grid-cols-1 overflow-hidden`}
         >
           <div className="flex flex-col gap-4 p-5 md:flex-row md:items-center md:justify-between md:p-6">
             <div>
-              <div className="mb-2 inline-flex rounded-full border border-amber-300/60 bg-amber-300/10 px-3 py-1 text-xs font-black text-amber-300">
+              <div className={`${styles.statusPill} mb-2`}>
                 见证开户完整页面
               </div>
-              <h3 className="text-2xl font-black tracking-tight text-white">
+              <h3 className={`${styles.specialTitle} text-2xl font-extrabold tracking-tight`}>
                 查看可办理银行、门槛、费用和对接流程
               </h3>
-              <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-300">
+              <p className={`${styles.specialCopy} mt-2 max-w-3xl text-sm leading-6`}>
                 需要更详细的银行对比、适合人群、材料准备和后续安排，可以进入独立页面继续看完整方案。
               </p>
             </div>
-            <span className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-amber-400 px-5 py-3 text-sm font-black text-slate-950 shadow-[0_12px_28px_rgba(245,158,11,0.25)] md:w-auto">
+            <span className={`${styles.primaryAction} w-full whitespace-nowrap md:w-auto`}>
               打开详细内容
               <ExternalLink className="h-4 w-4" />
             </span>
@@ -711,13 +709,13 @@ function EastWestBankBlock({
   return (
     <section
       id={subcategory.slug}
-      className="scroll-mt-24 overflow-hidden rounded-[26px] border border-slate-200/90 bg-white/95 p-4 shadow-[0_24px_70px_rgba(15,23,42,0.08)] ring-1 ring-white/80 backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-900/95 dark:ring-white/5"
+      className={`${styles.block} scroll-mt-24`}
     >
-      <div className="mb-4 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+      <div className={`${styles.blockHeader} flex flex-col gap-2 md:flex-row md:items-end md:justify-between`}>
         <div>
           <div className="mb-1 flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 text-amber-500" />
-            <span className="text-xs font-black uppercase tracking-[0.16em] text-amber-600 dark:text-amber-400">
+            <CheckCircle2 className={`${styles.blueText} h-4 w-4`} />
+            <span className={styles.eyebrow}>
               {section.eyebrow}
             </span>
           </div>
@@ -726,12 +724,12 @@ function EastWestBankBlock({
             {subcategory.description}
           </p>
         </div>
-        <span className="w-fit rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-700 dark:border-amber-800/60 dark:bg-amber-900/20 dark:text-amber-300">
+        <span className={`${styles.statusPill} w-fit`}>
           联系博主协助
         </span>
       </div>
 
-      <div className="rounded-[22px] border border-slate-200/80 bg-slate-100/75 p-3 shadow-inner shadow-slate-200/70 dark:border-slate-800/80 dark:bg-slate-950/55 dark:shadow-none md:p-4">
+      <div className={styles.well}>
         <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_14px_34px_rgba(15,23,42,0.08)] dark:border-slate-800 dark:bg-slate-950">
           <div className="grid gap-0 lg:grid-cols-[1.15fr_0.85fr]">
             <div className="p-5 md:p-6">
@@ -749,7 +747,7 @@ function EastWestBankBlock({
                       <h3 className="text-2xl font-black tracking-tight text-slate-950 dark:text-white">
                         华美银行
                       </h3>
-                      <span className="rounded-full bg-amber-400 px-2.5 py-0.5 text-[11px] font-black text-slate-950 shadow-sm shadow-amber-200/60">
+                      <span className={styles.warmPill}>
                         美国本土银行
                       </span>
                     </div>
@@ -758,8 +756,8 @@ function EastWestBankBlock({
                     </p>
                   </div>
                 </div>
-                <div className="w-fit rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-left dark:border-amber-800/60 dark:bg-amber-900/20 sm:text-right">
-                  <div className="text-3xl font-black leading-none text-amber-600 dark:text-amber-300">无 CRS</div>
+                <div className={`${styles.benefitPanel} w-fit px-4 py-3 text-left sm:text-right`}>
+                  <div className={`${styles.warmText} text-3xl font-extrabold leading-none`}>无 CRS</div>
                   <div className="mt-1 text-xs font-bold text-slate-500 dark:text-slate-400">核心优势</div>
                 </div>
               </div>
@@ -774,7 +772,7 @@ function EastWestBankBlock({
                     key={item.label}
                     className="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4 shadow-inner shadow-white/70 dark:border-slate-800 dark:bg-slate-900/70 dark:shadow-none"
                   >
-                    <div className="text-[11px] font-black uppercase tracking-[0.14em] text-amber-600 dark:text-amber-400">
+                    <div className={styles.eyebrow}>
                       {item.label}
                     </div>
                     <div className="mt-2 text-xl font-black text-slate-950 dark:text-white">{item.value}</div>
@@ -796,7 +794,7 @@ function EastWestBankBlock({
                     <div className="mt-3 space-y-2">
                       {group.items.map((item) => (
                         <div key={item} className="flex gap-2">
-                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400" />
+                          <span className={`${styles.marker} mt-2 h-1.5 w-1.5 shrink-0 rounded-full`} />
                           <p className="text-xs font-semibold leading-6 text-slate-600 dark:text-slate-300">{item}</p>
                         </div>
                       ))}
@@ -806,31 +804,31 @@ function EastWestBankBlock({
               </div>
             </div>
 
-            <div className="border-t border-slate-200/80 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 p-5 text-white dark:border-slate-800 lg:border-l lg:border-t-0 md:p-6">
-              <div className="mb-4 inline-flex rounded-full border border-amber-300/50 bg-amber-300/10 px-3 py-1 text-xs font-black text-amber-300">
+            <div className={`${styles.specialRail} p-5 md:p-6`}>
+              <div className={`${styles.statusPill} mb-4`}>
                 联系入口
               </div>
               <h3 className="text-2xl font-black tracking-tight">扫码或点击按钮联系博主</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-300">
+              <p className={`${styles.specialCopy} mt-2 text-sm leading-6`}>
                 华美银行开户需要联系博主协助。添加好友后发送「华美银行」，即可获取开户支持和具体安排。
               </p>
 
               <WechatContactButton
                 platform="华美银行"
-                className="group mt-5 block w-full overflow-hidden rounded-2xl border border-amber-300/40 bg-white p-3 text-left shadow-[0_18px_46px_rgba(0,0,0,0.22)] transition-all hover:-translate-y-0.5 hover:border-amber-300"
+                className={`${styles.qrButton} group mt-5 block w-full overflow-hidden p-3 text-left`}
               >
                 <div className="mx-auto max-w-[220px] overflow-hidden rounded-xl border border-slate-200 bg-white">
-                  <img src="/images/微信图片520.png" alt="微信二维码" className="block h-auto w-full" />
+                  <WechatQrImage />
                 </div>
                 <div className="mt-3 flex items-center justify-center gap-2 text-sm font-black text-slate-950">
                   点击放大二维码
-                  <ExternalLink className="h-4 w-4 text-amber-600 transition-transform group-hover:translate-x-0.5" />
+                  <ExternalLink className={`${styles.blueText} h-4 w-4 transition-transform group-hover:translate-x-0.5`} />
                 </div>
               </WechatContactButton>
 
               <WechatContactButton
                 platform="华美银行"
-                className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-amber-400 px-5 py-3 text-sm font-black text-slate-950 shadow-[0_12px_28px_rgba(245,158,11,0.25)] transition-colors hover:bg-amber-300"
+                className={`${styles.primaryAction} mt-4 w-full`}
               >
                 <MessageCircle className="h-4 w-4" />
                 联系博主
@@ -865,25 +863,25 @@ function SubcategoryBlock({
   return (
     <section
       id={subcategory.slug}
-      className="scroll-mt-24 overflow-hidden rounded-[26px] border border-slate-200/90 bg-white/95 p-4 shadow-[0_24px_70px_rgba(15,23,42,0.08)] ring-1 ring-white/80 backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-900/95 dark:ring-white/5"
+      className={`${styles.block} scroll-mt-24`}
     >
-      <div className="mb-4 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+      <div className={`${styles.blockHeader} flex flex-col gap-2 md:flex-row md:items-end md:justify-between`}>
         <div>
           <div className="mb-1 flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 text-amber-500" />
-            <span className="text-xs font-black uppercase tracking-[0.16em] text-amber-600 dark:text-amber-400">
+            <CheckCircle2 className={`${styles.blueText} h-4 w-4`} />
+            <span className={styles.eyebrow}>
               {section.eyebrow}
             </span>
           </div>
           <h2 className="text-xl font-black text-slate-950 dark:text-white">{subcategory.title}</h2>
           <p className="mt-1 text-sm leading-6 text-slate-500 dark:text-slate-400">{subcategory.description}</p>
         </div>
-        <span className="w-fit rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-700 dark:border-amber-800/60 dark:bg-amber-900/20 dark:text-amber-300">
+        <span className={`${styles.statusPill} w-fit`}>
           {subcategory.slots} 个产品位
         </span>
       </div>
 
-      <div className="rounded-[22px] border border-slate-200/80 bg-slate-100/75 p-3 shadow-inner shadow-slate-200/70 dark:border-slate-800/80 dark:bg-slate-950/55 dark:shadow-none md:p-4">
+      <div className={styles.well}>
         <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-2">
           {products.map((product, index) => (
             <ProductCard
@@ -919,40 +917,41 @@ export default async function Perks2SectionPage(
   const shouldShowCexRewardDialog = section.slug === "crypto";
   const cexProducts = (section.subcategories.find((subcategory) => subcategory.slug === "uex-exchange")?.products ?? [])
     // BIT is a securities account; keep its deposit reward out of the exchange comparison.
-    .filter((product) => product.id !== "bit-account-guide");
+    .filter((product) => product.id !== "bit-account-guide")
+    .map(({ id, title, recommendationText, description, code, highlightValue, benefit, badge, tutorialLink, registerLink }) => ({
+      id,
+      title,
+      recommendationText,
+      description,
+      code,
+      highlightValue,
+      benefit,
+      badge,
+      tutorialLink,
+      registerLink,
+    }));
 
   return (
-    <div className="relative min-h-screen bg-slate-50 dot-grid dot-grid-light dark:bg-slate-950">
+    <div className={styles.page}>
       {shouldShowCexRewardDialog && <CexRewardDialog />}
-      <main className="relative z-[1] mx-auto max-w-6xl px-4 py-7 md:px-6 md:py-9">
-        <div className="mb-4 flex items-center justify-between gap-3">
+      <main className={styles.frame}>
+        <div className="mb-4">
           <Link
             href="/perk"
-            className="inline-flex items-center gap-2 rounded-md border border-slate-200 bg-white/86 px-3 py-2 text-sm font-bold text-slate-600 shadow-sm backdrop-blur transition-colors hover:border-amber-300 hover:text-amber-700 dark:border-slate-800 dark:bg-slate-900/86 dark:text-slate-300 dark:hover:border-amber-700 dark:hover:text-amber-300"
+            className={styles.backLink}
           >
             <ArrowLeft className="h-4 w-4" />
-            福利
+            福利中心
           </Link>
-          <div className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-black text-amber-700 dark:border-amber-800/60 dark:bg-amber-900/20 dark:text-amber-300">
-            {slotCount} 个产品位
-          </div>
         </div>
 
-        <section className="mb-5 overflow-hidden rounded-[24px] border border-slate-200/90 bg-white/95 shadow-[0_18px_54px_rgba(15,23,42,0.07)] ring-1 ring-white/80 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/95 dark:ring-white/5">
+        <section className={`${styles.hero} mb-6`}>
           <div className={styles.layout}>
-            <div className={styles.introduction}>
-              <div className="mb-5 flex items-start justify-between gap-4">
-                <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-slate-950 text-amber-300 shadow-sm dark:bg-amber-400 dark:text-slate-950">
-                  <Icon className="h-6 w-6" />
-                </div>
-                <span className="font-mono text-sm font-black text-amber-600 dark:text-amber-300">
-                  {section.index}
-                </span>
+            <div className={styles.introduction} data-sample-tone={section.slug === "crypto" ? "orange" : "blue"}>
+              <div className={`${styles.heroIcon} mb-5`}>
+                <Icon className="h-6 w-6" aria-hidden />
               </div>
-              <p className="text-[11px] font-black uppercase tracking-[0.18em] text-amber-600 dark:text-amber-400">
-                {section.eyebrow}
-              </p>
-              <h1 className="mt-1 text-3xl font-black tracking-tight text-slate-950 dark:text-white">
+              <h1 className={styles.title}>
                 {section.pageTitle ?? section.title}
               </h1>
               <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">
@@ -964,10 +963,7 @@ export default async function Perks2SectionPage(
             <div className={styles.directions}>
               <div className={styles.directionsHeader}>
                 <div>
-                  <p className="text-xs font-black uppercase tracking-[0.18em] text-amber-600 dark:text-amber-400">
-                    选择适合你的方向
-                  </p>
-                  <h2 className="mt-1 text-xl font-black text-slate-950 dark:text-white">
+                  <h2 className="text-xl font-black text-slate-950 dark:text-white">
                     {section.title}产品入口
                   </h2>
                 </div>
@@ -980,8 +976,8 @@ export default async function Perks2SectionPage(
                     href={`#${subcategory.slug}`}
                     className={styles.direction}
                   >
-                      <span className={styles.directionNumber}>
-                        {String(subcategory.slots).padStart(2, "0")}
+                      <span className={styles.directionNumber} aria-label={`${subcategory.slots} 个产品入口`}>
+                        {subcategory.slots}
                       </span>
                       <div className={styles.directionCopy}>
                         <h3>{subcategory.title}</h3>
@@ -1000,7 +996,7 @@ export default async function Perks2SectionPage(
           <div className="mb-5 flex flex-col justify-end gap-2 sm:flex-row">
             <Link
               href="/guide/exchange-referral"
-              className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-amber-300 bg-white px-4 text-sm font-black text-amber-700 shadow-sm transition-colors hover:bg-amber-50 dark:border-amber-800 dark:bg-slate-900 dark:text-amber-300 dark:hover:bg-amber-950/30"
+              className={`${styles.secondaryAction} px-4`}
             >
               <CircleHelp className="h-4 w-4" />
               如果绑定了他人邀请码应该怎么办
@@ -1009,7 +1005,7 @@ export default async function Perks2SectionPage(
           </div>
         )}
 
-        <div className="space-y-4">
+        <div className={styles.sections}>
           {section.subcategories.map((subcategory) => (
             <SubcategoryBlock
               key={subcategory.slug}

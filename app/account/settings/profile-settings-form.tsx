@@ -46,8 +46,8 @@ export function ProfileSettingsForm({ name, email, image }: ProfileSettingsFormP
       </p>
 
       <div className="mt-5 flex flex-col gap-5 md:flex-row md:items-start">
-        <div className="flex min-w-0 flex-1 items-center gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950">
-          <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900">
+        <div className="flex min-w-0 flex-1 items-center gap-4 rounded-2xl border border-[var(--sample-line)] bg-[var(--sample-canvas)] p-4">
+          <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-[var(--sample-line)] bg-[var(--sample-paper)]">
             {previewImage ? (
               <img src={previewImage} alt={previewName} className="h-full w-full object-cover" />
             ) : (
@@ -66,7 +66,7 @@ export function ProfileSettingsForm({ name, email, image }: ProfileSettingsFormP
             <input
               value={displayName}
               onChange={(event) => setDisplayName(event.target.value)}
-              className="h-11 rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-900 outline-none transition focus:border-amber-300 focus:ring-4 focus:ring-amber-100 dark:border-slate-800 dark:bg-slate-950 dark:text-white dark:focus:ring-amber-950/40"
+              className="h-11 rounded-xl border border-[var(--sample-line)] bg-[var(--sample-paper)] px-3 text-sm font-semibold text-slate-900 outline-none transition focus:border-[var(--sample-blue-line)] focus:ring-4 focus:ring-[var(--sample-blue-signal)] dark:text-white"
               placeholder="输入你希望显示的名字"
             />
           </label>
@@ -77,12 +77,12 @@ export function ProfileSettingsForm({ name, email, image }: ProfileSettingsFormP
               <input
                 value={avatarUrl}
                 onChange={(event) => setAvatarUrl(event.target.value)}
-                className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 pl-9 text-sm font-semibold text-slate-900 outline-none transition focus:border-amber-300 focus:ring-4 focus:ring-amber-100 dark:border-slate-800 dark:bg-slate-950 dark:text-white dark:focus:ring-amber-950/40"
+                className="h-11 w-full rounded-xl border border-[var(--sample-line)] bg-[var(--sample-paper)] px-3 pl-9 text-sm font-semibold text-slate-900 outline-none transition focus:border-[var(--sample-blue-line)] focus:ring-4 focus:ring-[var(--sample-blue-signal)] dark:text-white"
                 placeholder="https://..."
               />
             </div>
           </label>
-          <Button type="button" onClick={submit} disabled={isPending} className="h-11 rounded-xl bg-slate-950 text-amber-300 hover:bg-amber-400 hover:text-slate-950">
+          <Button type="button" onClick={submit} disabled={isPending} className="h-11 rounded-xl bg-[var(--site-action)] text-white hover:bg-[var(--site-action-hover)]">
             <Save className="mr-2 h-4 w-4" />
             {isPending ? "保存中..." : "保存资料"}
           </Button>

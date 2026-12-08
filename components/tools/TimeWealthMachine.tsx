@@ -61,9 +61,9 @@ const ASSETS: Asset[] = [
     coingeckoId: "binancecoin",
     dexScreenerQuery: "binancecoin",
     icon: "🔶",
-    color: "text-yellow-500",
-    borderColor: "border-yellow-500",
-    bg: "bg-yellow-50 dark:bg-yellow-900/20",
+    color: "text-blue-500",
+    borderColor: "border-blue-500",
+    bg: "bg-blue-50 dark:bg-blue-900/20",
   },
   {
     id: "okb",
@@ -204,12 +204,12 @@ const SkeletonShimmer = () => (
 const ScanningAnimation = () => (
   <div className="flex flex-col items-center justify-center py-12 space-y-6">
     <div className="relative w-32 h-32">
-      <div className="absolute inset-0 border-4 border-amber-400/30 border-t-amber-500 rounded-full animate-spin"></div>
+      <div className="absolute inset-0 border-4 border-blue-400/30 border-t-amber-500 rounded-full animate-spin"></div>
       <div className="absolute inset-4 border-4 border-orange-400/30 border-t-orange-500 rounded-full animate-spin" style={{ animationDirection: 'reverse', animationDuration: '1.5s' }}></div>
       <div className="absolute inset-0 flex items-center justify-center">
         <div className="relative">
-          <Search className="h-10 w-10 text-amber-500 animate-pulse" />
-          <div className="absolute -inset-2 bg-amber-500/20 rounded-full blur-xl animate-pulse"></div>
+          <Search className="h-10 w-10 text-blue-500 animate-pulse" />
+          <div className="absolute -inset-2 bg-blue-500/20 rounded-full blur-xl animate-pulse"></div>
         </div>
       </div>
     </div>
@@ -560,8 +560,8 @@ export function TimeWealthMachine() {
       
       <div className="relative z-10 space-y-6">
         {/* Header */}
-        <div className="text-center mb-8">
-          <h1 className="font-serif text-4xl md:text-5xl font-bold bg-gradient-to-r from-amber-600 via-orange-500 to-amber-600 dark:from-amber-400 dark:via-orange-400 dark:to-amber-400 bg-clip-text text-transparent tracking-tight mb-2">
+        <div data-site-hero className="p-4 md:p-6 text-center mb-8">
+          <h1 className="text-3xl md:text-4xl font-bold text-[var(--sample-ink)] tracking-tight mb-2">
             财富时光机
           </h1>
           <p className="text-slate-600 dark:text-slate-400 font-sans">
@@ -667,7 +667,7 @@ export function TimeWealthMachine() {
                     }}
                     className={`font-sans ${
                       investmentAmount === amount
-                        ? "bg-amber-400 border-amber-500"
+                        ? "bg-blue-400 border-blue-500"
                         : ""
                     }`}
                   >
@@ -696,7 +696,7 @@ export function TimeWealthMachine() {
                         }}
                         className={`p-4 rounded-xl border-2 transition-all font-sans ${
                           isSelected
-                            ? "bg-amber-400 dark:bg-amber-500 border-amber-500 dark:border-amber-600 text-black font-bold shadow-md"
+                            ? "bg-blue-400 dark:bg-blue-500 border-blue-500 dark:border-blue-600 text-black font-bold shadow-md"
                             : "border-slate-200 dark:border-slate-700 bg-white/50 dark:bg-slate-800/50 hover:border-slate-300 dark:hover:border-slate-600"
                         }`}
                       >
@@ -750,7 +750,7 @@ export function TimeWealthMachine() {
         {/* Calculate Button */}
         <Card className={`bg-gradient-to-r rounded-2xl shadow-xl border-2 ${
           isProfit 
-            ? "from-amber-50 to-orange-50 dark:from-amber-900/20 dark:to-orange-900/20 border-amber-200 dark:border-amber-800"
+            ? "from-blue-50 to-orange-50 dark:from-blue-900/20 dark:to-orange-900/20 border-blue-200 dark:border-blue-800"
             : "from-slate-50 to-blue-50 dark:from-slate-900/20 dark:to-blue-900/20 border-slate-200 dark:border-slate-800"
         }`}>
           <CardContent className="p-6">
@@ -759,7 +759,7 @@ export function TimeWealthMachine() {
               disabled={isLoading || investmentAmount <= 0}
               className={`w-full font-bold py-6 text-lg shadow-lg hover:shadow-xl transition-all font-sans ${
                 isProfit
-                  ? "bg-amber-400 hover:bg-amber-500 text-black"
+                  ? "bg-blue-400 hover:bg-blue-500 text-black"
                   : "bg-slate-600 hover:bg-slate-700 text-white"
               }`}
             >
@@ -815,7 +815,7 @@ export function TimeWealthMachine() {
               {/* Dynamic Glow based on profit */}
               <div className={`absolute -inset-4 bg-gradient-to-br rounded-2xl blur-3xl opacity-50 transition-all duration-700 ${
                 isProfit
-                  ? "from-amber-400/30 to-orange-500/20"
+                  ? "from-blue-400/30 to-orange-500/20"
                   : "from-slate-400/30 to-blue-500/20"
               }`} />
               
@@ -888,7 +888,7 @@ export function TimeWealthMachine() {
                             value={calculation.historicalPrice} 
                             decimals={2} 
                             prefix="$ " 
-                            className={calculation.isVolatile ? "text-amber-500 font-bold" : ""}
+                            className={calculation.isVolatile ? "text-blue-500 font-bold" : ""}
                           /> / {selectedAsset.symbol}
                       </p>
                     </div>
@@ -916,7 +916,7 @@ export function TimeWealthMachine() {
                             value={calculation.currentPrice} 
                             decimals={2} 
                             prefix="$ " 
-                            className={`${calculation.isVolatile ? "text-amber-500 font-bold animate-pulse" : ""} ${priceUpdateCount % 2 === 0 ? "opacity-100" : "opacity-90"} transition-opacity duration-500`}
+                            className={`${calculation.isVolatile ? "text-blue-500 font-bold animate-pulse" : ""} ${priceUpdateCount % 2 === 0 ? "opacity-100" : "opacity-90"} transition-opacity duration-500`}
                           /> / {selectedAsset.symbol}
                       </p>
                     </div>
@@ -954,7 +954,7 @@ export function TimeWealthMachine() {
                   {calculation.sources && calculation.sources.length > 0 && (
                     <div className={`mt-6 p-4 rounded-xl border-2 transition-all ${
                       calculation.isVolatile 
-                        ? "bg-amber-50 dark:bg-amber-900/20 border-amber-400 dark:border-amber-600 animate-pulse"
+                        ? "bg-blue-50 dark:bg-blue-900/20 border-blue-400 dark:border-blue-600 animate-pulse"
                         : calculation.isVerified
                         ? "bg-green-50 dark:bg-green-900/20 border-green-300 dark:border-green-700"
                         : "bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800"
@@ -996,7 +996,7 @@ export function TimeWealthMachine() {
                             </div>
                           </div>
                           {calculation.isVolatile && (
-                            <div className="flex items-center gap-2 text-xs text-amber-700 dark:text-amber-300 font-sans">
+                            <div className="flex items-center gap-2 text-xs text-blue-700 dark:text-blue-300 font-sans">
                               <AlertTriangle className="h-4 w-4" />
                               <span className="font-semibold">极端行情预警：</span>
                               <span>1分钟内价格波动 {calculation.priceChange24h?.toFixed(2)}%</span>
@@ -1041,13 +1041,13 @@ export function TimeWealthMachine() {
 
                   {/* Purchasing Power Comparison */}
                   {purchasingPower && (
-                    <div className="mt-8 p-6 bg-gradient-to-br from-amber-50 to-orange-50 dark:from-amber-900/20 dark:to-orange-900/20 rounded-xl border-2 border-amber-200 dark:border-amber-800">
-                      <p className="text-sm font-semibold text-amber-900 dark:text-amber-100 mb-4 font-sans">
+                    <div className="mt-8 p-6 bg-gradient-to-br from-blue-50 to-orange-50 dark:from-blue-900/20 dark:to-orange-900/20 rounded-xl border-2 border-blue-200 dark:border-blue-800">
+                      <p className="text-sm font-semibold text-blue-900 dark:text-blue-100 mb-4 font-sans">
                         💰 购买力对比
                       </p>
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <div className="flex items-center gap-3 p-3 bg-white/50 dark:bg-slate-900/50 rounded-lg">
-                          <Smartphone className="h-6 w-6 text-amber-600 dark:text-amber-400" />
+                          <Smartphone className="h-6 w-6 text-blue-600 dark:text-blue-400" />
                           <div>
                             <p className="text-xs text-slate-500 dark:text-slate-400 font-sans">iPhone</p>
                             <p className="text-lg font-bold text-slate-900 dark:text-slate-50 font-serif">
@@ -1056,7 +1056,7 @@ export function TimeWealthMachine() {
                           </div>
                         </div>
                         <div className="flex items-center gap-3 p-3 bg-white/50 dark:bg-slate-900/50 rounded-lg">
-                          <Car className="h-6 w-6 text-amber-600 dark:text-amber-400" />
+                          <Car className="h-6 w-6 text-blue-600 dark:text-blue-400" />
                           <div>
                             <p className="text-xs text-slate-500 dark:text-slate-400 font-sans">Tesla Model 3</p>
                             <p className="text-lg font-bold text-slate-900 dark:text-slate-50 font-serif">
@@ -1065,7 +1065,7 @@ export function TimeWealthMachine() {
                           </div>
                         </div>
                         <div className="flex items-center gap-3 p-3 bg-white/50 dark:bg-slate-900/50 rounded-lg">
-                          <Briefcase className="h-6 w-6 text-amber-600 dark:text-amber-400" />
+                          <Briefcase className="h-6 w-6 text-blue-600 dark:text-blue-400" />
                           <div>
                             <p className="text-xs text-slate-500 dark:text-slate-400 font-sans">平均年薪</p>
                             <p className="text-lg font-bold text-slate-900 dark:text-slate-50 font-serif">
@@ -1167,7 +1167,7 @@ export function TimeWealthMachine() {
 
             {/* Shareable Report Card (Hidden, for export) */}
             <div ref={reportRef} className="hidden">
-              <div className="w-[800px] h-[600px] bg-gradient-to-br from-amber-50 to-orange-50 p-8">
+              <div className="w-[800px] h-[600px] bg-gradient-to-br from-blue-50 to-orange-50 p-8">
                 <div className="text-center space-y-6">
                   <h1 className="text-4xl font-serif font-bold text-slate-900">财富时光机报告</h1>
                   <div className="space-y-4">
@@ -1185,11 +1185,11 @@ export function TimeWealthMachine() {
                     </div>
                     <div>
                       <p className="text-sm text-slate-600">当前价值</p>
-                      <p className="text-4xl font-serif font-bold text-amber-600">{formatCurrency(calculation.finalValue)}</p>
+                      <p className="text-4xl font-serif font-bold text-blue-600">{formatCurrency(calculation.finalValue)}</p>
                     </div>
                     <div>
                       <p className="text-sm text-slate-600">投资回报率</p>
-                      <p className="text-5xl font-serif font-bold text-amber-600">
+                      <p className="text-5xl font-serif font-bold text-blue-600">
                         {calculation.roi > 0 ? "+" : ""}{formatNumber(calculation.roi)}%
                       </p>
                     </div>

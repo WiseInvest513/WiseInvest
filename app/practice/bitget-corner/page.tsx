@@ -1,7 +1,9 @@
 "use client";
 
+import styles from "../practice.module.css";
+
 import Link from "next/link";
-import { ExternalLink, Calendar, Info } from "lucide-react";
+import { ArrowLeft, ExternalLink, Calendar, Info } from "lucide-react";
 import { IconService } from "@/lib/icon-service";
 import { useState, useEffect } from "react";
 import { getSafeExternalUrl } from "@/lib/security/external-links";
@@ -114,45 +116,31 @@ export default function BitgetCornerPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-950">
-      <div className="max-w-7xl mx-auto px-4 py-2 md:py-3">
-        {/* Header */}
-        <div className="mb-2">
-          <Link 
-            href="/practice"
-            className="inline-flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 mb-2"
-          >
-            ← 返回实践主页
-          </Link>
-          <div className="text-center">
-            <div className="flex items-center justify-center gap-3 mb-1">
-              <div className="flex-shrink-0 flex items-center justify-center w-8 h-8">
-                {iconUrl && !iconError ? (
-                  <img
-                    src={iconUrl}
-                    alt="Bitget"
-                    className="w-8 h-8 object-contain"
-                    onError={() => setIconError(true)}
-                  />
-                ) : (
-                  <span className="text-slate-600 dark:text-slate-400 font-bold text-xl">B</span>
-                )}
-              </div>
-              <h1 className="font-serif text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white">
-                Bitget 一期一会
-              </h1>
-            </div>
-            <p className="text-slate-600 dark:text-slate-400 text-sm md:text-base">
-              Bitget 新用户活动记录与平台介绍
-            </p>
+    <div className={styles.page}>
+      <div className="max-w-7xl mx-auto px-4 py-5 md:px-6 md:py-7">
+        <Link href="/practice" className={styles.back}>
+          <ArrowLeft size={15} aria-hidden="true" />
+          返回实盘
+        </Link>
+        <header className={styles.hero}>
+          <span className={styles.tile}>
+            {iconUrl && !iconError ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={iconUrl} alt="" className="h-6 w-6 object-contain" onError={() => setIconError(true)} />
+            ) : (
+              <span aria-hidden="true" className="font-bold">B</span>
+            )}
+          </span>
+          <div>
+            <h1>Bitget 一期一会</h1>
+            <p>Bitget 新用户活动记录与平台介绍</p>
           </div>
-        </div>
+        </header>
 
-        {/* Part 1: Bitget 介绍 */}
         <section className="mb-12">
-          <div className="bg-gradient-to-br from-amber-50 to-orange-50 dark:from-amber-950/20 dark:to-orange-950/20 rounded-xl border border-amber-200 dark:border-amber-800 p-6 md:p-8">
+          <div className={`${styles.panel} p-5 md:p-6`}>
             <div className="flex items-start gap-4 mb-4">
-              <Info className="w-6 h-6 text-amber-600 dark:text-amber-400 shrink-0 mt-1" />
+              <Info className="w-6 h-6 text-blue-600 dark:text-blue-400 shrink-0 mt-1" />
               <div className="flex-1">
                 <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
                   {bitgetInfo.name} 平台介绍
@@ -163,7 +151,7 @@ export default function BitgetCornerPage() {
                 <ul className="space-y-2 mb-4">
                   {bitgetInfo.features.map((feature, index) => (
                     <li key={index} className="flex items-start gap-2 text-sm text-slate-700 dark:text-slate-300">
-                      <span className="text-amber-600 dark:text-amber-400 mt-1">•</span>
+                      <span className="text-blue-600 dark:text-blue-400 mt-1">•</span>
                       <span>{feature}</span>
                     </li>
                   ))}
@@ -172,7 +160,7 @@ export default function BitgetCornerPage() {
                   href={getSafeExternalUrl(bitgetInfo.officialLink)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300 font-medium"
+                  className="inline-flex items-center gap-2 text-sm text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium"
                 >
                   访问官网
                   <ExternalLink className="w-4 h-4" />
@@ -187,7 +175,7 @@ export default function BitgetCornerPage() {
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">
             活动记录
           </h2>
-          <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+          <div className={`${styles.panel} overflow-hidden`}>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
@@ -231,7 +219,7 @@ export default function BitgetCornerPage() {
                           {item.keywords.map((keyword, idx) => (
                             <span
                               key={idx}
-                              className="text-xs px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300"
+                              className="text-xs px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300"
                             >
                               {keyword}
                             </span>
@@ -275,7 +263,7 @@ export default function BitgetCornerPage() {
                           href={getSafeExternalUrl(item.link)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-xs text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300"
+                          className="inline-flex items-center gap-1 text-xs text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300"
                         >
                           查看
                           <ExternalLink className="w-3 h-3" />

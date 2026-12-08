@@ -1,6 +1,6 @@
 ---
 id: binance-referral
-slug: add-binance-referral-code-after-registration
+slug: binance-missing-referral-code
 seoTitle: 币安邀请码忘记填怎么补？邀请关系查询与老用户补绑条件
 guideAudience: 已注册币安但忘填邀请码，想先确认能否补绑的老用户 | 不清楚已有邀请关系与个人邀请码区别，担心申请错入口的人
 guideOutcomes: 按图查询上级邀请关系，分清受邀用户列表与本人绑定状态 | 区分注册三十天内、Rebind 和 Recall 三种资格判断 | 找到对应办理入口，按步骤提交并检查邀请关系是否生效

@@ -1,0 +1,71 @@
+.page {
+  min-height: min(620px, 78dvh);
+  display: grid;
+  place-items: center;
+  padding: 24px 14px;
+  background: var(--sample-canvas, #f2f5fb);
+  color: var(--sample-ink, #20242c);
+  font-family: var(--font-inter, system-ui), sans-serif;
+}
+
+.card {
+  width: min(100%, 440px);
+  padding: clamp(24px, 4vw, 34px);
+  border: 1px solid var(--sample-line, #e2e5ea);
+  border-radius: 16px;
+  background: var(--sample-paper, #fff);
+  box-shadow: var(--sample-shadow, 0 4px 14px rgb(31 42 62 / 7%));
+}
+
+.tile {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 16px;
+  border: 1px solid var(--sample-blue-line, #d2ddf6);
+  border-radius: 10px;
+  color: var(--sample-blue-ink, #3654a7);
+  background: linear-gradient(145deg, var(--sample-paper, #fff), var(--sample-blue-tint, #e9efff));
+}
+
+.card h1 { margin: 0; font-size: 25px; font-weight: 740; line-height: 1.3; letter-spacing: -.035em; }
+.card p { margin: 8px 0 0; color: var(--sample-muted, #58616f); font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; }
+.card code { display: block; margin-top: 10px; color: var(--sample-muted, #58616f); font-size: 12px; overflow-wrap: anywhere; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.action {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  border: 1px solid var(--sample-line, #e2e5ea);
+  border-radius: 8px;
+  color: var(--sample-link, #3c57a0);
+  background: var(--sample-paper, #fff);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 640;
+  text-decoration: none;
+  cursor: pointer;
+}
+.action:hover { background: var(--sample-blue-tint, #e9efff); }
+.primary { border-color: var(--site-action, #3654a7); color: white; background: var(--site-action, #3654a7); }
+.primary:hover { background: var(--site-action-hover, #29438e); }
+
+.rootError { margin: 0; }
+.rootError .page { min-height: 100vh; }
+@media (prefers-color-scheme: dark) {
+  .rootError {
+    --sample-canvas: #14171d;
+    --sample-paper: #1b2028;
+    --sample-ink: #e7e9ed;
+    --sample-muted: #aeb8c6;
+    --sample-line: #353d4a;
+    --sample-blue-line: #3d527d;
+    --sample-blue-ink: #b9c9ff;
+    --sample-blue-tint: #263454;
+    --site-action: #4666bd;
+    --site-action-hover: #3859b6;
+  }
+}

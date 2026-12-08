@@ -1,6 +1,6 @@
 ---
 id: crypto-spot-futures
-slug: crypto-spot-vs-futures-trading
+slug: spot-vs-futures
 title: 买币和开合约有什么区别？现货、杠杆与强平入门
 categoryId: crypto
 articleType: concept

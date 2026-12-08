@@ -1,5 +1,7 @@
 "use client";
 
+import styles from "../practice.module.css";
+
 import { useState, useMemo, useEffect } from "react";
 import { ChevronDown, ChevronRight, Search, Play, Calendar, Youtube } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -113,20 +115,21 @@ export default function VideoContentPage() {
   const videoId = selectedVideo ? getYoutubeId(selectedVideo.youtubeLink) : "";
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
-      <div className="w-full flex h-[calc(100vh-64px)]">
+    <div className={styles.library}>
+      <div className={styles.libraryLayout}>
 
         {/* ══ LEFT SIDEBAR ═══════════════════════════════ */}
-        <aside className="w-72 shrink-0 flex flex-col border-r border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900">
+        <aside className={`${styles.libraryPane} flex flex-col`}>
           <div className="px-5 pt-6 pb-4">
-            <h1 className="text-base font-bold text-slate-900 dark:text-white tracking-tight mb-4">视频内容</h1>
+            <h1 className={styles.libraryTitle}><span className={styles.tile} data-sample-tone="red"><Youtube size={18} aria-hidden="true" /></span>视频内容</h1>
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
               <input
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
-                placeholder="搜索视频..."
-                className="w-full h-9 pl-9 pr-3 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400/60 focus:border-transparent transition-all"
+                placeholder="搜索视频…"
+                aria-label="搜索视频"
+                className="w-full h-9 pl-9 pr-3 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-400/60 focus:border-transparent transition-all"
               />
             </div>
           </div>
@@ -144,7 +147,7 @@ export default function VideoContentPage() {
                     className={cn(
                       "w-full flex items-center gap-3 px-5 py-2.5 text-sm font-medium transition-colors",
                       hasSelected
-                        ? "text-amber-700 dark:text-amber-400"
+                        ? "text-blue-700 dark:text-blue-400"
                         : "text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800/50"
                     )}
                   >
@@ -153,7 +156,7 @@ export default function VideoContentPage() {
                     <span className={cn(
                       "text-[11px] font-medium tabular-nums px-1.5 py-0.5 rounded-full",
                       hasSelected
-                        ? "bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400"
+                        ? "bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400"
                         : "bg-slate-100 dark:bg-slate-800 text-slate-400"
                     )}>{videos.length}</span>
                     <span className="text-slate-400 dark:text-slate-600">
@@ -171,11 +174,11 @@ export default function VideoContentPage() {
                             className={cn(
                               "w-full text-left px-5 pl-[3.25rem] py-2.5 text-sm transition-all duration-150 relative",
                               isActive
-                                ? "text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-900/15 font-medium"
+                                ? "text-blue-800 dark:text-blue-300 bg-blue-50 dark:bg-blue-900/15 font-medium"
                                 : "text-slate-500 dark:text-slate-500 hover:text-slate-800 dark:hover:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/40"
                             )}
                           >
-                            {isActive && <span className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-6 bg-amber-400 rounded-r-full" />}
+                            {isActive && <span className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-6 bg-blue-400 rounded-r-full" />}
                             <span className="line-clamp-2 leading-snug">{video.title}</span>
                             <span className="flex items-center gap-1 mt-1 text-[11px] text-slate-400 dark:text-slate-600">
                               <Calendar className="w-2.5 h-2.5" />{video.date}
@@ -192,7 +195,7 @@ export default function VideoContentPage() {
         </aside>
 
         {/* ══ CENTER: VIDEO PLAYER ════════════════════════ */}
-        <main className="flex-1 min-w-0 overflow-y-auto" style={{ backgroundImage: "radial-gradient(circle, rgba(148,163,184,0.25) 1.5px, transparent 1.5px)", backgroundSize: "22px 22px" }}>
+        <section className={styles.player} aria-label="播放区">
           {selectedVideo ? (
             <div className="h-full flex flex-col p-6">
               {/* Player */}
@@ -211,7 +214,7 @@ export default function VideoContentPage() {
               <div className="mt-5 px-1">
                 <div className="flex items-center gap-2 mb-3 flex-wrap">
                   {selectedVideo.category.split(",").map((cat, i) => (
-                    <span key={i} className="text-xs px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400 font-medium">
+                    <span key={i} className="text-xs px-2.5 py-1 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 font-medium">
                       {categoryEmoji[cat.trim()]} {cat.trim()}
                     </span>
                   ))}
@@ -226,26 +229,26 @@ export default function VideoContentPage() {
             </div>
           ) : (
             // 空屏
-            <div className="h-full flex flex-col items-center justify-center px-8 py-16">
-              <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-red-500 to-red-600 flex items-center justify-center mb-6 shadow-lg shadow-red-200 dark:shadow-red-900/30">
-                <Youtube className="w-10 h-10 text-white" />
+            <div className={styles.playerEmpty}>
+              <div className={styles.tile} data-sample-tone="red">
+                <Youtube size={22} aria-hidden="true" />
               </div>
               <h2 className="text-2xl font-bold text-slate-800 dark:text-slate-100 mb-2 tracking-tight">选择一个视频开始观看</h2>
               <p className="text-sm text-slate-400 dark:text-slate-500 max-w-sm text-center leading-relaxed mb-10">
-                从左侧按分类浏览所有视频，点击后在此处直接播放，无需跳转外部链接。
+                按分类浏览或搜索视频，选择后可在此播放。
               </p>
               {/* 最新视频预览 */}
-              <div className="grid grid-cols-2 gap-4 w-full max-w-2xl">
+              <div className="grid w-full max-w-2xl gap-2 sm:grid-cols-2">
                 {videoData.slice(0, 4).map(video => (
                   <button
                     key={video.id}
                     onClick={() => selectVideo(video)}
-                    className="text-left p-4 rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 hover:border-amber-300 dark:hover:border-amber-700 hover:shadow-md hover:shadow-amber-100/50 dark:hover:shadow-amber-900/20 transition-all duration-200 group"
+                    className={`${styles.videoCard} group`}
                   >
                     <div className="w-8 h-8 rounded-lg bg-red-100 dark:bg-red-900/30 flex items-center justify-center mb-3">
                       <Play className="w-4 h-4 text-red-500" fill="currentColor" />
                     </div>
-                    <div className="text-sm font-semibold text-slate-800 dark:text-slate-200 line-clamp-2 group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors leading-snug mb-2">
+                    <div className="text-sm font-semibold text-slate-800 dark:text-slate-200 line-clamp-2 group-hover:text-blue-700 dark:group-hover:text-blue-400 transition-colors leading-snug mb-2">
                       {video.title}
                     </div>
                     <div className="text-[11px] text-slate-400 flex items-center gap-1">
@@ -256,10 +259,10 @@ export default function VideoContentPage() {
               </div>
             </div>
           )}
-        </main>
+        </section>
 
         {/* ══ RIGHT SIDEBAR ══════════════════════════════ */}
-        <aside className="w-64 shrink-0 border-l border-slate-200/80 dark:border-slate-800 hidden lg:flex flex-col bg-white dark:bg-slate-900">
+        <aside className={`${styles.libraryPane} hidden min-[1101px]:flex flex-col`}>
           <div className="px-5 pt-6 pb-3">
             <p className="text-xs font-semibold uppercase tracking-widest text-slate-900 dark:text-slate-100">相关信息</p>
           </div>
@@ -271,7 +274,7 @@ export default function VideoContentPage() {
                   <p className="text-xs text-slate-400 mb-2">分类</p>
                   <div className="flex flex-wrap gap-1.5">
                     {selectedVideo.category.split(",").map((cat, i) => (
-                      <span key={i} className="text-xs px-2 py-1 rounded-lg bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800/50">
+                      <span key={i} className="text-xs px-2 py-1 rounded-lg bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-400 border border-blue-200 dark:border-blue-800/50">
                         {categoryEmoji[cat.trim()]} {cat.trim()}
                       </span>
                     ))}
@@ -301,7 +304,7 @@ export default function VideoContentPage() {
                             <div className="w-5 h-5 rounded bg-red-100 dark:bg-red-900/30 flex items-center justify-center shrink-0 mt-0.5">
                               <Play className="w-2.5 h-2.5 text-red-500" fill="currentColor" />
                             </div>
-                            <p className="text-xs text-slate-600 dark:text-slate-400 group-hover:text-amber-600 dark:group-hover:text-amber-400 line-clamp-2 leading-snug transition-colors">
+                            <p className="text-xs text-slate-600 dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 line-clamp-2 leading-snug transition-colors">
                               {v.title}
                             </p>
                           </div>

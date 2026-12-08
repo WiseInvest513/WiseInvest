@@ -17,13 +17,19 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
+import styles from "./compound-appearance.module.css";
+
 interface ChartData {
   year: number;
   principal: number;
   interest: number;
 }
 
-export function CompoundInterestCalc() {
+export function CompoundInterestCalc({ editorial = false }: { editorial?: boolean }) {
+  const chartAccent = editorial ? "#4a65b8" : "#FF9F0A";
+  const chartGrid = editorial ? "var(--sample-line)" : "#1e293b";
+  const chartLabel = editorial ? "var(--sample-muted)" : "#cbd5e1";
+  const sliderRail = editorial ? "var(--sample-line)" : "#334155";
   const [principal, setPrincipal] = useState(10000);
   const [monthlyContribution, setMonthlyContribution] = useState(1000);
   const [annualRate, setAnnualRate] = useState(8);
@@ -201,12 +207,12 @@ export function CompoundInterestCalc() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-slate-100">
+    <div className={editorial ? styles.editorial : "min-h-screen bg-[#0a0a0a] text-slate-100"}>
       <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Main Layout: Split Screen */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* LEFT COLUMN: Visualization (7 cols) - 数据展示 */}
-          <div ref={shareRef} className="lg:col-span-7 space-y-6">
+          <div ref={shareRef} data-compound-results className="lg:col-span-7 space-y-6">
             {/* Investment Parameters Summary - 在分享图片中显示 */}
             <div className="bg-slate-900/40 backdrop-blur-xl border border-slate-800/50 rounded-xl p-4 shadow-xl">
               <h3 className="text-slate-300 font-semibold text-base mb-3 flex items-center gap-2">
@@ -299,31 +305,31 @@ export function CompoundInterestCalc() {
                     <AreaChart data={calculations.chartData}>
                       <defs>
                         <linearGradient id="interestGradient" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor="#FF9F0A" stopOpacity={0.8} />
-                          <stop offset="95%" stopColor="#FF9F0A" stopOpacity={0.1} />
+                          <stop offset="5%" stopColor={chartAccent} stopOpacity={0.8} />
+                          <stop offset="95%" stopColor={chartAccent} stopOpacity={0.1} />
                         </linearGradient>
                         <linearGradient id="principalGradient" x1="0" y1="0" x2="0" y2="1">
                           <stop offset="5%" stopColor="#64748B" stopOpacity={0.6} />
                           <stop offset="95%" stopColor="#64748B" stopOpacity={0.1} />
                         </linearGradient>
                       </defs>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+                      <CartesianGrid strokeDasharray="3 3" stroke={chartGrid} />
                       <XAxis
                         dataKey="year"
                         stroke="#64748b"
                         fontSize={14}
                         tickFormatter={(value) => `${value}年`}
-                        tick={{ fill: "#cbd5e1", fontSize: 14 }}
+                        tick={{ fill: chartLabel, fontSize: 14 }}
                       />
                       <YAxis
                         stroke="#64748b"
                         fontSize={14}
                         tickFormatter={(value) => `${(value / 10000).toFixed(0)}万`}
-                        tick={{ fill: "#cbd5e1", fontSize: 14 }}
+                        tick={{ fill: chartLabel, fontSize: 14 }}
                       />
                       <Tooltip content={<CustomTooltip />} />
                       <Legend
-                        wrapperStyle={{ color: "#cbd5e1", fontSize: "14px" }}
+                        wrapperStyle={{ color: chartLabel, fontSize: "14px" }}
                         iconType="circle"
                       />
                       <Area
@@ -338,7 +344,7 @@ export function CompoundInterestCalc() {
                         type="monotone"
                         dataKey="interest"
                         stackId="1"
-                        stroke="#FF9F0A"
+                        stroke={chartAccent}
                         fill="url(#interestGradient)"
                         name="复利收益"
                       />
@@ -391,7 +397,7 @@ export function CompoundInterestCalc() {
             </div>
 
             {/* Glassmorphism Card - 投资参数输入 */}
-            <div className="bg-slate-900/50 backdrop-blur-xl border border-slate-800/50 rounded-2xl p-5 shadow-2xl flex-1 flex flex-col">
+            <div className="bg-slate-900/50 backdrop-blur-xl border border-slate-800/50 rounded-2xl p-5 shadow-2xl flex-1 flex flex-col" data-compound-parameters>
               <h2 className="text-lg md:text-xl font-bold text-amber-400 mb-3 flex items-center gap-2">
                 <TrendingUp className="w-5 h-5" />
                 投资参数
@@ -445,7 +451,7 @@ export function CompoundInterestCalc() {
                     onValueChange={setAnnualRate}
                     className="slider-amber"
                     style={{
-                      background: `linear-gradient(to right, #FF9F0A 0%, #FF9F0A ${((annualRate || 0) - 0) / (30 - 0) * 100}%, #334155 ${((annualRate || 0) - 0) / (30 - 0) * 100}%, #334155 100%)`,
+                      background: `linear-gradient(to right, ${chartAccent} 0%, ${chartAccent} ${((annualRate || 0) - 0) / (30 - 0) * 100}%, ${sliderRail} ${((annualRate || 0) - 0) / (30 - 0) * 100}%, ${sliderRail} 100%)`,
                     }}
                   />
                   <div className="flex justify-between text-xs text-slate-500">
@@ -471,7 +477,7 @@ export function CompoundInterestCalc() {
                     onValueChange={setYears}
                     className="slider-amber"
                     style={{
-                      background: `linear-gradient(to right, #FF9F0A 0%, #FF9F0A ${((years || 1) - 1) / (50 - 1) * 100}%, #334155 ${((years || 1) - 1) / (50 - 1) * 100}%, #334155 100%)`,
+                      background: `linear-gradient(to right, ${chartAccent} 0%, ${chartAccent} ${((years || 1) - 1) / (50 - 1) * 100}%, ${sliderRail} ${((years || 1) - 1) / (50 - 1) * 100}%, ${sliderRail} 100%)`,
                     }}
                   />
                   <div className="flex justify-between text-xs text-slate-500">
@@ -496,7 +502,7 @@ export function CompoundInterestCalc() {
 
       {/* Share Dialog */}
       <Dialog open={showShareDialog} onOpenChange={setShowShareDialog}>
-        <DialogContent className="sm:max-w-xl bg-slate-900 border-slate-800 max-h-[90vh] overflow-y-auto [&>button]:text-slate-300 [&>button]:hover:text-white [&>button]:hover:bg-slate-800/80 [&>button]:rounded-md [&>button]:p-1">
+        <DialogContent className={`sm:max-w-xl max-h-[90vh] overflow-y-auto ${editorial ? `${styles.editorial} ${styles.dialog}` : "bg-slate-900 border-slate-800 [&>button]:text-slate-300 [&>button]:hover:text-white [&>button]:hover:bg-slate-800/80 [&>button]:rounded-md [&>button]:p-1"}`}>
           <DialogHeader>
             <DialogTitle className="text-amber-400">分享我的暴富计划</DialogTitle>
             <DialogDescription className="text-slate-400">

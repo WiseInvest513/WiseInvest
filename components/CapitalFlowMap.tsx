@@ -8,6 +8,7 @@ import {
   ChevronDown,
   CreditCard,
   Landmark,
+  Loader2,
   LockKeyhole,
   Maximize,
   Minus,
@@ -95,7 +96,7 @@ type RoutePreset = {
 const iconBase = "/images/capital-flow";
 const graphWidth = 1200;
 const graphHeight = 760;
-const overviewSize = 900;
+const overviewSize = 1290;
 
 const articleHref = {
   wise: "/articles/wise-account-opening-guide",
@@ -176,8 +177,8 @@ const nodeKinds: Record<
   },
   "onchain-broker": {
     label: "链上美股平台",
-    color: "text-amber-700",
-    bg: "bg-amber-50 border-amber-200",
+    color: "text-blue-700",
+    bg: "bg-blue-50 border-blue-200",
     dot: "#f59e0b",
     icon: Network,
   },
@@ -190,8 +191,8 @@ const nodeKinds: Record<
   },
   "u-card": {
     label: "虚拟 U 卡 / 钱包",
-    color: "text-amber-700",
-    bg: "bg-amber-50 border-amber-200",
+    color: "text-blue-700",
+    bg: "bg-blue-50 border-blue-200",
     dot: "#f59e0b",
     icon: WalletCards,
   },
@@ -204,15 +205,15 @@ const nodeKinds: Record<
   },
   process: {
     label: "流程节点",
-    color: "text-amber-700",
-    bg: "bg-amber-50 border-amber-200",
+    color: "text-blue-700",
+    bg: "bg-blue-50 border-blue-200",
     dot: "#f59e0b",
     icon: Route,
   },
 };
 
 const routeTones = {
-  overview: { stroke: "#f59e0b", label: "总览" },
+  overview: { stroke: "#5672b4", label: "总览" },
   bank: { stroke: "#f97316", label: "跨境通道" },
   broker: { stroke: "#10b981", label: "入券商" },
   return: { stroke: "#64748b", label: "资金回流" },
@@ -299,35 +300,41 @@ const nodes: FlowNode[] = [
 
 const overviewRings = [
   {
-    radius: 160,
-    startDeg: -92,
-    ids: ["wise", "starryblu", "hsbc-hk", "bochk", "za-bank", "airstar", "tiger", "futu", "bitget-wallet", "safepal"],
+    // Crypto exchanges first, followed by wallets and U cards clockwise.
+    radius: 250,
+    startDeg: -90,
+    ids: ["binance", "okx", "bitget-exchange", "bybit", "kraken", "gate", "bitget-wallet", "safepal", "starryblu"],
   },
   {
-    radius: 270,
-    startDeg: -105,
+    // Core banking and brokerage accounts stay together by product type.
+    radius: 410,
+    startDeg: -86,
     ids: [
       "domestic-hub",
-      "cib",
-      "ccb",
-      "cmb",
+      "wise",
       "ifast",
-      "east-west",
-      "hsbc-us",
+      "hsbc-hk",
+      "bochk",
+      "za-bank",
+      "airstar",
       "ibkr",
+      "bbae",
       "schwab",
       "firstrade",
-      "bbae",
+      "chief",
+      "fosun",
+      "tengda",
+      "futu",
+      "tiger",
       "longbridge",
       "usmart",
-      "binance",
-      "okx",
     ],
   },
   {
-    radius: 380,
-    startDeg: -98,
-    ids: ["bitget-exchange", "bybit", "kraken", "gate", "bit", "biyapay", "stockcoin", "galaxy", "fosun", "chief", "tengda", "neverless", "wechat", "alipay", "taobao", "meituan"],
+    // Supplementary accounts and payment / return tools, not measured usage rankings.
+    radius: 565,
+    startDeg: -94,
+    ids: ["cib", "ccb", "cmb", "east-west", "hsbc-us", "bit", "biyapay", "stockcoin", "galaxy", "neverless", "wechat", "alipay", "taobao", "meituan"],
   },
 ];
 
@@ -344,15 +351,43 @@ const overviewPointById = new Map<string, Point>(
   overviewRings.flatMap((ring) => ring.ids.map((id, index) => [id, pointOnCircle(index, ring.ids.length, ring.radius, ring.startDeg)] as const))
 );
 
+function createOverviewPositions() {
+  // All three rings stay circular. Vary angular spacing to accommodate the
+  // upright labels without stretching either axis or shrinking the cards.
+  return new Map(overviewRings.flatMap((ring, ringIndex) => {
+    const cardWidth = ringIndex === 0 ? 148 : ringIndex === 1 ? 108 : 132;
+    const cardHeight = 144;
+    const samples = [{ angle: ring.startDeg, distance: 0 }];
+    let previous = pointOnCircle(0, 1, ring.radius, ring.startDeg);
+    for (let step = 1; step <= 720; step++) {
+      const angle = ring.startDeg + step / 2;
+      const point = pointOnCircle(0, 1, ring.radius, angle);
+      samples.push({ angle, distance: samples[step - 1].distance + Math.max(
+        Math.abs(point.x - previous.x) / cardWidth,
+        Math.abs(point.y - previous.y) / cardHeight,
+      ) });
+      previous = point;
+    }
+    return ring.ids.map((id, index) => {
+      const distance = samples[720].distance * index / ring.ids.length;
+      const sample = samples.find(sample => sample.distance >= distance)!;
+      const point = pointOnCircle(0, 1, ring.radius, sample.angle);
+      return [id, point] as const;
+    });
+  }));
+}
+
+const overviewPositions = createOverviewPositions();
+
 const routes: RoutePreset[] = [
   {
     id: "overview",
     label: "完整资金环形总览",
-    description: "默认只展示产品在资金地图中的位置。节点会在圆环上轻微浮动，方便先建立整体印象；选择具体路线后，产品会重组为从左到右的资金链路。",
+    description: "从内到外依次查看加密交易所与 U 卡、常用银行与券商、补充账户与支付回流工具。选择具体路线后，产品会重组为从左到右的资金链路。",
     category: "overview",
     tone: "overview",
     paths: [],
-    steps: ["左侧是国内资金起点", "上方是中转卡、港卡和美卡", "右侧是券商与国内消费", "下方是交易所、虚拟 U 卡和回流工具"],
+    steps: ["内圈：加密交易所、钱包与 U 卡", "中圈：常用银行、中转账户与券商", "外圈：补充账户、消费支付与回流工具", "点击产品可阅读教程，选择路线可查看资金链路"],
   },
   {
     id: "onchain-us-stocks",
@@ -869,7 +904,7 @@ function getNodePoint(node: FlowNode, route: RoutePreset): Point {
 }
 
 function percent(value: number, base: number) {
-  return `${(value / base) * 100}%`;
+  return `${Number(((value / base) * 100).toFixed(4))}%`;
 }
 
 function pathFor(fromId: string, toId: string, route: RoutePreset) {
@@ -923,6 +958,7 @@ function FlowNodeCard({
   active,
   dimmed,
   overview,
+  largeOverview,
   index,
   canvasWidth,
   canvasHeight,
@@ -932,17 +968,18 @@ function FlowNodeCard({
   active: boolean;
   dimmed: boolean;
   overview: boolean;
+  largeOverview: boolean;
   index: number;
   canvasWidth: number;
   canvasHeight: number;
 }) {
   const kind = nodeKinds[node.kind];
   const content = node.kind === "process" ? (
-    <div className="flex min-w-[150px] items-center justify-center gap-2 rounded-2xl border border-amber-300 bg-amber-50/95 px-4 py-3 text-center shadow-[0_16px_36px_rgba(245,158,11,0.16)] ring-1 ring-white/80 backdrop-blur dark:border-amber-700 dark:bg-amber-900/30">
-      <Route className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-300" />
+    <div className="flex min-w-[150px] items-center justify-center gap-2 rounded-2xl border border-blue-300 bg-blue-50/95 px-4 py-3 text-center shadow-[0_10px_24px_rgba(54,84,167,0.13)] ring-1 ring-white/80 backdrop-blur dark:border-blue-700 dark:bg-blue-900/30">
+      <Route className="h-4 w-4 shrink-0 text-blue-600 dark:text-blue-300" />
       <div>
-        <div className="text-sm font-black leading-5 text-amber-800 dark:text-amber-200">{node.label}</div>
-        <div className="text-[10px] font-bold text-amber-600 dark:text-amber-300">{node.subtitle}</div>
+        <div className="text-sm font-black leading-5 text-blue-800 dark:text-blue-200">{node.label}</div>
+        <div className="text-[10px] font-bold text-blue-600 dark:text-blue-300">{node.subtitle}</div>
       </div>
     </div>
   ) : (
@@ -951,15 +988,15 @@ function FlowNodeCard({
         className={cn(
           "relative overflow-hidden rounded-2xl border-2 bg-white shadow-[0_14px_30px_rgba(15,23,42,0.14)] ring-4 ring-white/85 dark:ring-slate-950/75",
           kind.bg,
-          overview ? "h-[58px] w-[58px]" : "h-[64px] w-[64px]",
-          active && !overview && "shadow-[0_22px_46px_rgba(245,158,11,0.24)] ring-amber-200"
+          largeOverview ? "h-[84px] w-[84px]" : overview ? "h-[58px] w-[58px]" : "h-[64px] w-[64px]",
+          active && !overview && "shadow-[0_14px_30px_rgba(54,84,167,0.19)] ring-blue-200"
         )}
       >
-        {node.icon ? <Image src={node.icon} alt={node.label} fill sizes="64px" className="object-cover" /> : null}
+        {node.icon ? <Image src={node.icon} alt={node.label} fill sizes={largeOverview ? "84px" : "64px"} className="object-cover" /> : null}
       </div>
-      <div className="mt-1 max-w-[112px] rounded-xl bg-white px-1.5 py-0.5 text-center shadow-sm ring-1 ring-slate-100 dark:bg-slate-950 dark:ring-slate-800">
-        <div className="truncate text-[11px] font-black leading-4 text-slate-950 dark:text-white">{node.label}</div>
-        <div className={cn("truncate text-[9px] font-black leading-3", kind.color)}>{node.subtitle}</div>
+      <div className={cn("mt-1 rounded-xl bg-white px-1.5 py-0.5 text-center shadow-sm ring-1 ring-slate-100 dark:bg-slate-950 dark:ring-slate-800", largeOverview ? "max-w-[170px]" : "max-w-[112px]")}>
+        <div className={cn("whitespace-nowrap font-black text-slate-950 dark:text-white", largeOverview ? "text-[20px] leading-6" : "truncate text-[11px] leading-4")}>{node.label}</div>
+        <div className={cn("whitespace-nowrap font-bold", largeOverview ? "text-[16px] leading-5" : "truncate text-[9px] leading-3", kind.color)}>{node.subtitle}</div>
       </div>
     </div>
   );
@@ -985,7 +1022,7 @@ function FlowNodeCard({
           tabIndex={dimmed ? -1 : undefined}
           aria-label={`打开${node.label}教程`}
           title={`打开${node.label}教程`}
-          className="block cursor-pointer rounded-2xl transition-transform duration-200 hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+          className="block cursor-pointer rounded-2xl transition-transform duration-200 hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
         >
           {content}
         </ProtectedContentLink>
@@ -1045,7 +1082,7 @@ function RouteLines({ route }: { route: RoutePreset }) {
       <>
         {overviewRings.map((ring, index) => (
           <circle key={ring.radius} cx={center} cy={center} r={ring.radius} fill="none"
-            stroke={index === 1 ? "#94a3b8" : "#f59e0b"}
+            stroke={index === 1 ? "#94a3b8" : "#7c98cd"}
             strokeWidth={index === 2 ? 2.5 : 1.5} strokeDasharray="5 10" opacity="0.25"
             className={index === 1 ? "orbit-line orbit-line-slow" : index === 2 ? "orbit-line" : undefined} />
         ))}
@@ -1105,13 +1142,14 @@ export default function CapitalFlowMap({ mode = "full", articles = noArticles }:
   const viewportRef = useRef<HTMLDivElement>(null);
   const [viewportSize, setViewportSize] = useState({ width: 0, height: 0 });
   const [zoom, setZoom] = useState(1);
-  const { guardHref, dialog: contentGateDialog } = useContentAccessGate();
+  const { guardHref, checkingHref, dialog: contentGateDialog } = useContentAccessGate();
   const selectedRoute = routes.find((route) => route.id === selectedRouteId) ?? routes[0];
   const overview = selectedRoute.id === "overview";
   const activeNodeIds = useMemo(() => getRouteNodeIds(selectedRoute), [selectedRoute]);
   const visibleNodes = useMemo(() => {
     return nodes.filter((node) => overview ? node.showInOverview !== false : node.showInOverview !== false || activeNodeIds.has(node.id));
   }, [activeNodeIds, overview]);
+  const largeOverview = overview && viewportSize.width >= 800;
   const canvasWidth = overview ? overviewSize : graphWidth;
   const canvasHeight = overview ? overviewSize : graphHeight;
   const fitScale = viewportSize.width && viewportSize.height
@@ -1155,6 +1193,9 @@ export default function CapitalFlowMap({ mode = "full", articles = noArticles }:
   }, [requestedRouteId]);
 
   const selectRoute = async (routeId: string) => {
+    if (checkingHref) return;
+    setRouteMenuOpen(false);
+    if (routeId === selectedRouteId) return;
     const targetHref = routeId === "overview" ? "/roadmap" : `/roadmap?route=${routeId}`;
     const allowed = await guardHref(targetHref);
     if (!allowed) {
@@ -1219,7 +1260,7 @@ export default function CapitalFlowMap({ mode = "full", articles = noArticles }:
           visualOnly ? styles.visualLayout : styles.layout
         )}
       >
-        <section aria-label="资金路径地图" className={cn("relative flex min-w-0 flex-col overflow-hidden rounded-[28px] border border-slate-200/90 bg-white/86 shadow-[0_24px_72px_rgba(15,23,42,0.09)] ring-1 ring-white/80 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/86 dark:ring-white/5", styles.map)}>
+        <section aria-label="资金路径地图" className={cn("relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[var(--sample-line)] bg-[var(--sample-paper)] shadow-[var(--sample-shadow)]", styles.map)}>
           {!visualOnly ? (
             <div className={styles.vipOrb} data-map-overlay>
               <VipDiscoveryCard variant="orb" className="pointer-events-auto" />
@@ -1261,8 +1302,8 @@ export default function CapitalFlowMap({ mode = "full", articles = noArticles }:
             {selectedRoute.stageLabels?.map((label) => <StageLabelChip key={label.label} label={label} />)}
 
             {overview ? (
-              <div className="absolute left-1/2 top-1/2 z-[4] flex h-40 w-40 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border border-amber-200 bg-white/88 text-center shadow-[0_20px_58px_rgba(15,23,42,0.10)] ring-1 ring-white/90 backdrop-blur-xl dark:border-amber-800/60 dark:bg-slate-950/88">
-                <div className="text-xs font-black uppercase tracking-[0.18em] text-amber-600">WiseInvest</div>
+              <div className="absolute left-1/2 top-1/2 z-[4] flex h-40 w-40 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border border-blue-200 bg-white/88 text-center shadow-[0_20px_58px_rgba(15,23,42,0.10)] ring-1 ring-white/90 backdrop-blur-xl dark:border-blue-800/60 dark:bg-slate-950/88">
+                <div className="text-xs font-black uppercase tracking-[0.18em] text-blue-600">WiseInvest</div>
                 <div className="mt-1 px-5 text-lg font-black leading-6 text-slate-950 dark:text-white">资金路径地图</div>
                 <div className="mt-2 text-[11px] font-bold text-slate-400">选择资金路线</div>
               </div>
@@ -1274,10 +1315,11 @@ export default function CapitalFlowMap({ mode = "full", articles = noArticles }:
                 <FlowNodeCard
                   key={node.id}
                   node={node.href && seriesArticleLinks.has(node.href) ? { ...node, href: seriesArticleLinks.get(node.href) } : node}
-                  point={getNodePoint(node, selectedRoute)}
+                  point={overview ? overviewPositions.get(node.id) ?? getNodePoint(node, selectedRoute) : getNodePoint(node, selectedRoute)}
                   active={!overview && active}
                   dimmed={!overview && !active}
                   overview={overview}
+                  largeOverview={largeOverview}
                   index={index}
                   canvasWidth={canvasWidth}
                   canvasHeight={canvasHeight}
@@ -1292,18 +1334,20 @@ export default function CapitalFlowMap({ mode = "full", articles = noArticles }:
 
         {!visualOnly && (
         <aside className={styles.sidebar}>
-          <div className={cn(styles.routePicker, "rounded-[26px] border border-slate-200/90 bg-white/92 p-3 shadow-sm dark:border-slate-800 dark:bg-slate-900/92")}>
-            <label className="mb-1.5 block text-[11px] font-black text-slate-400">选择资金路线</label>
+          <div className={cn(styles.routePicker, "rounded-xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-3 shadow-[var(--sample-shadow)]")}>
+            <label className="mb-1.5 block text-xs font-semibold text-slate-600 dark:text-slate-300">选择资金路线</label>
             <div ref={routeMenuRef} className="relative z-50">
               <button
                 type="button"
                 aria-haspopup="listbox"
                 aria-expanded={routeMenuOpen}
+                aria-busy={Boolean(checkingHref)}
+                disabled={Boolean(checkingHref)}
                 onClick={() => setRouteMenuOpen((open) => !open)}
-                className="flex h-10 w-full items-center justify-between rounded-xl border border-amber-200 bg-amber-50 px-3 text-left text-xs font-black text-amber-800 outline-none transition-colors hover:border-amber-300 focus:border-amber-400 focus-visible:ring-2 focus-visible:ring-amber-300 dark:border-amber-800/60 dark:bg-amber-900/20 dark:text-amber-300"
+                className="flex h-10 w-full items-center justify-between rounded-xl border border-blue-200 bg-blue-50 px-3 text-left text-xs font-black text-blue-800 outline-none transition-colors hover:border-blue-300 focus:border-blue-400 focus-visible:ring-2 focus-visible:ring-blue-300 dark:border-blue-800/60 dark:bg-blue-900/20 dark:text-blue-300"
               >
-                <span className="truncate">{selectedRoute.label}</span>
-                <ChevronDown className={cn("ml-2 h-4 w-4 shrink-0 text-amber-700 transition-transform dark:text-amber-300", routeMenuOpen && "rotate-180")} />
+                <span className="truncate">{checkingHref ? "正在加载路线…" : selectedRoute.label}</span>
+                {checkingHref ? <Loader2 className="ml-2 h-4 w-4 shrink-0 animate-spin motion-reduce:animate-none" aria-hidden="true" /> : <ChevronDown className={cn("ml-2 h-4 w-4 shrink-0 text-blue-700 transition-transform dark:text-blue-300", routeMenuOpen && "rotate-180")} />}
               </button>
 
               {routeMenuOpen ? (
@@ -1333,14 +1377,14 @@ export default function CapitalFlowMap({ mode = "full", articles = noArticles }:
                                 className={cn(
                                   "flex w-full items-center gap-2 rounded-xl px-2.5 py-2 text-left text-[11px] font-black transition-colors",
                                   selected
-                                    ? "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200"
+                                    ? "bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-200"
                                     : "text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-900"
                                 )}
                               >
                                 <span
                                   className={cn(
                                     "h-2 w-2 shrink-0 rounded-full",
-                                    selected ? "bg-amber-500" : "bg-slate-300 dark:bg-slate-700"
+                                    selected ? "bg-blue-500" : "bg-slate-300 dark:bg-slate-700"
                                   )}
                                 />
                                 <span className="truncate">{route.label}</span>
@@ -1362,9 +1406,9 @@ export default function CapitalFlowMap({ mode = "full", articles = noArticles }:
             </div>
           </div>
 
-          <div className={cn(styles.learningPanel, "rounded-[26px] border border-slate-200/90 bg-white/92 p-3 shadow-sm dark:border-slate-800 dark:bg-slate-900/92")}>
+          <div className={cn(styles.learningPanel, "rounded-xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-3 shadow-[var(--sample-shadow)]")}>
           {!overview && <div className="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-3 dark:border-slate-800 dark:bg-slate-950/70">
-            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-amber-200 bg-white px-2.5 py-1 text-[10px] font-black text-amber-700 dark:border-amber-800/60 dark:bg-slate-950 dark:text-amber-300">
+            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-2.5 py-1 text-[10px] font-black text-blue-700 dark:border-blue-800/60 dark:bg-slate-950 dark:text-blue-300">
               <span className="h-2 w-2 rounded-full" style={{ backgroundColor: routeTones[selectedRoute.tone].stroke }} />
               {routeTones[selectedRoute.tone].label}
             </div>
@@ -1379,7 +1423,7 @@ export default function CapitalFlowMap({ mode = "full", articles = noArticles }:
           <div className="mt-2 space-y-2">
             {selectedRoute.steps.map((step, index) => (
               <div key={step} className="flex gap-2 rounded-2xl border border-slate-200/80 bg-white/70 p-2.5 dark:border-slate-800 dark:bg-slate-950/60">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-slate-950 font-mono text-[10px] font-black text-amber-300 dark:bg-amber-400 dark:text-slate-950">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-100 font-mono text-[10px] font-black text-blue-800 dark:bg-blue-900/50 dark:text-blue-200">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <p className="text-[11px] font-semibold leading-5 text-slate-600 dark:text-slate-300">{step}</p>

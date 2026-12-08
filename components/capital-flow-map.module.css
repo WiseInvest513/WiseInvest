@@ -1,4 +1,4 @@
-.root { min-height: calc(100svh - 64px); }
+.root { min-height: calc(100svh - 64px - var(--map-header-offset, 0px)); background: var(--sample-canvas); }
 .layout {
   grid-template-areas: "picker" "map" "learning";
   grid-template-columns: minmax(0, 1fr);
@@ -13,9 +13,9 @@
 .toolbar { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 8px; min-height: 52px; padding: 4px 12px; }
 .zoomControls { display: flex; align-items: center; flex: none; gap: 2px; color: #64748b; }
 .zoomControls button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 44px; min-height: 44px; padding: 0 7px; border-radius: 10px; font-size: 12px; font-weight: 600; }
-.zoomControls button:hover:not(:disabled) { background: #f59e0b16; color: #b45309; }
+.zoomControls button:hover:not(:disabled) { background: var(--sample-blue-tint); color: var(--sample-blue-ink); }
 .zoomControls button:disabled { opacity: .3; cursor: default; }
-.zoomControls button:focus-visible, .viewport:focus-visible { outline: 2px solid #d99b32; outline-offset: -3px; }
+.zoomControls button:focus-visible, .viewport:focus-visible { outline: 2px solid var(--sample-blue-signal); outline-offset: -3px; }
 .viewport { flex: 1; min-height: 0; min-width: 0; overflow: auto; background-image: radial-gradient(circle at 1px 1px, #94a3b847 1px, transparent 0); background-size: 22px 22px; }
 .stage { display: grid; place-items: center; min-width: 100%; min-height: 100%; padding: 16px; }
 .scaledBounds { position: relative; flex: none; overflow: hidden; }
@@ -28,7 +28,7 @@
 :global(.dark) .zoomControls { color: #cbd5e1; }
 
 @media (min-width: 1024px) {
-  .root { height: calc(100dvh - 64px); min-height: 500px; }
+  .root { height: calc(100dvh - 64px - var(--map-header-offset, 0px)); min-height: 500px; }
   .layout { height: 100%; grid-template-areas: "picker map" "learning map"; grid-template-columns: clamp(250px, 19vw, 340px) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
   .map { height: auto; min-height: 0; }
   .learningPanel { min-height: 0; overflow-y: auto; }

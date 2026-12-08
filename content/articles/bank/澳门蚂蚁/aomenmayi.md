@@ -1,7 +1,7 @@
 ---
 id: aomenmayi-register
 seoTitle: 蚂蚁银行澳门开户教程：材料、App 申请与证券账户核对
-slug: ant-bank-macao-account-opening
+slug: ant-bank-macao-account
 guideAudience: 计划前往澳门，希望了解蚂蚁银行澳门账户用途的读者 | 想比较历史入资奖励示例，但还没分清银行与证券开户要求的用户
 guideOutcomes: 找到澳门版 App，按身份核验与入境证明完成申请 | 分清入资、留存和交易任务在历史活动中的达标条件，并知道要以 App 现行规则为准
 guidePrepare: 按澳门行程准备入境证明，并确认下载的是澳门版 App；若对照旧奖励图，先核算真实可用资金、留存时间和是否确有证券交易需求，再决定是否参与。

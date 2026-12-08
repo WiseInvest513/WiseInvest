@@ -74,8 +74,8 @@ const COMPARISON_ITEMS = [
     name: "深圳湾一号首付",
     price: 5000000,
     icon: Home,
-    color: "text-yellow-600",
-    bg: "bg-yellow-50 dark:bg-yellow-900/20",
+    color: "text-blue-600",
+    bg: "bg-blue-50 dark:bg-blue-900/20",
   },
 ];
 
@@ -218,7 +218,7 @@ export function ValuesCorrector() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <Card className="bg-gradient-to-r from-yellow-50 to-orange-50 dark:from-yellow-900/20 dark:to-orange-900/20 border-yellow-200 dark:border-yellow-800">
+      <Card className="bg-gradient-to-r from-blue-50 to-orange-50 dark:from-blue-900/20 dark:to-orange-900/20 border-blue-200 dark:border-blue-800">
         <CardContent className="p-6">
           <div className="flex items-center justify-between">
             <div>
@@ -296,7 +296,7 @@ export function ValuesCorrector() {
                   variant="outline"
                   size="sm"
                   onClick={() => setHoldings(val)}
-                  className={holdings === val ? "bg-yellow-400 border-yellow-500" : ""}
+                  className={holdings === val ? "bg-blue-400 border-blue-500" : ""}
                 >
                   {val} {selectedCrypto.symbol}
                 </Button>
@@ -306,11 +306,11 @@ export function ValuesCorrector() {
 
           {/* Total Value Display */}
           {totalCnyValue > 0 && (
-            <div className="p-4 bg-yellow-100 dark:bg-yellow-900/30 rounded-lg border-2 border-yellow-300 dark:border-yellow-700">
-              <p className="text-xs text-yellow-800 dark:text-yellow-200 mb-1 font-semibold uppercase">
+            <div className="p-4 bg-blue-100 dark:bg-blue-900/30 rounded-lg border-2 border-blue-300 dark:border-blue-700">
+              <p className="text-xs text-blue-800 dark:text-blue-200 mb-1 font-semibold uppercase">
                 总价值
               </p>
-              <p className="text-3xl font-black text-yellow-900 dark:text-yellow-100">
+              <p className="text-3xl font-black text-blue-900 dark:text-blue-100">
                 {formatCurrency(totalCnyValue)}
               </p>
             </div>
@@ -330,7 +330,7 @@ export function ValuesCorrector() {
               <Button
                 onClick={handleShareImage}
                 disabled={isGeneratingImage}
-                className="bg-yellow-400 hover:bg-yellow-500 text-black"
+                className="bg-blue-400 hover:bg-blue-500 text-black"
               >
                 {isGeneratingImage ? (
                   <>
@@ -400,7 +400,7 @@ export function ValuesCorrector() {
       {isLoadingPrices && (
         <Card>
           <CardContent className="p-12 text-center">
-            <RefreshCw className="h-12 w-12 text-yellow-500 mx-auto mb-4 animate-spin" />
+            <RefreshCw className="h-12 w-12 text-blue-500 mx-auto mb-4 animate-spin" />
             <p className="text-lg text-slate-600 dark:text-slate-400">
               正在获取实时价格...
             </p>

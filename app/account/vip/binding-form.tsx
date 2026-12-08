@@ -86,7 +86,7 @@ export function BindingForm({ partners, signedIn, initialPartnerSlug = "" }: Bin
 
   if (partners.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-5 text-sm leading-7 text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400">
+      <div className="rounded-2xl border border-dashed border-slate-300 bg-[var(--sample-paper)] p-5 text-sm leading-7 text-slate-500 dark:border-slate-700 dark:text-slate-400">
         暂时没有开放核验的平台，请稍后再试或联系 Wise。
       </div>
     );
@@ -108,7 +108,7 @@ export function BindingForm({ partners, signedIn, initialPartnerSlug = "" }: Bin
             <Button
               type="button"
               onClick={() => router.push("/account/vip")}
-              className="mt-5 h-11 w-full rounded-xl bg-slate-950 text-amber-300 hover:bg-slate-900 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100"
+              className="mt-5 h-11 w-full rounded-xl bg-[var(--site-action)] text-white hover:bg-[var(--site-action-hover)]"
             >
               查看申请进度
             </Button>
@@ -126,13 +126,13 @@ export function BindingForm({ partners, signedIn, initialPartnerSlug = "" }: Bin
           {!signedIn && <p className="text-sm text-slate-600 dark:text-slate-300">登录后即可填写资料，已选平台会保留。</p>}
           <fieldset disabled={!signedIn || isPending} className="min-w-0 space-y-5">
             {isOther && <label className="block text-sm font-bold text-slate-700 dark:text-slate-200">
-              平台 / 产品名称 <span className="font-medium text-amber-700 dark:text-amber-300">（必填）</span>
-              <Input required maxLength={60} disabled={isPending} value={platformName} onChange={(event) => setPlatformName(event.target.value)} placeholder="填写完整名称，便于人工核验" className="mt-2 h-12 rounded-xl border-slate-200 dark:border-slate-700 dark:bg-slate-900" />
+              平台 / 产品名称 <span className="font-medium text-[var(--sample-blue-ink)]">（必填）</span>
+              <Input required maxLength={60} disabled={isPending} value={platformName} onChange={(event) => setPlatformName(event.target.value)} placeholder="填写完整名称，便于人工核验" className="mt-2 h-12 rounded-xl border-[var(--sample-line)] dark:bg-slate-900" />
             </label>}
 
             {selectedPartner && <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs leading-6 text-slate-600 dark:text-slate-300">
               {selectedPartner.referralCode && <span>Wise 邀请码 <strong>{selectedPartner.referralCode}</strong></span>}
-              {selectedPartner.tutorialHref && <a href={selectedPartner.tutorialHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-semibold text-amber-800 dark:text-amber-300">
+              {selectedPartner.tutorialHref && <a href={selectedPartner.tutorialHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-semibold text-[var(--sample-blue-ink)]">
                 <BookOpen size={14} />查看{selectedPartner.type === "BROKERAGE" ? "开户" : "注册"}教程
               </a>}
             </div>}
@@ -153,7 +153,7 @@ export function BindingForm({ partners, signedIn, initialPartnerSlug = "" }: Bin
                   onChange={(event) => setExternalIdentifier(event.target.value)}
                   placeholder={uidRule ? `请输入 ${uidRule.digits} 位数字 UID` : selectedPartner?.identifierPlaceholder ?? "填写合作方后台显示的账户标识"}
                   className={cn(
-                    "mt-2 h-12 rounded-xl border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900",
+                    "mt-2 h-12 rounded-xl border-[var(--sample-line)] bg-[var(--sample-paper)]",
                     showIdentifierError && "border-rose-400 focus-visible:ring-rose-400 dark:border-rose-500"
                   )}
                 />
@@ -184,7 +184,7 @@ export function BindingForm({ partners, signedIn, initialPartnerSlug = "" }: Bin
                   ? "请填写开户时间、券商名称和开户渠道。例如：2026 年 9 月开户，通过 Wise 渠道。"
                   : "请填写账户注册时间和使用的 Wise 邀请码。例如：2026 年 9 月注册，通过 Wise 邀请码注册。"}
                 rows={2}
-                className="mt-2 w-full resize-none rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-amber-400 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                className="mt-2 w-full resize-none rounded-xl border border-[var(--sample-line)] bg-[var(--sample-paper)] px-3 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[var(--sample-blue-line)] dark:text-white"
               />
 
             </label>
@@ -197,17 +197,17 @@ export function BindingForm({ partners, signedIn, initialPartnerSlug = "" }: Bin
         )}
 
         {!submitted && (
-        <div className="flex shrink-0 items-center justify-end gap-3 border-t border-slate-200 bg-white px-5 py-4 dark:border-slate-800 dark:bg-slate-950 sm:px-6">
+        <div className="flex shrink-0 items-center justify-end gap-3 border-t border-[var(--sample-line)] bg-[var(--sample-paper)] px-5 py-4 sm:px-6">
           {signedIn ? (
           <Button
             type="submit"
             disabled={!ready || isPending}
-            className="h-11 rounded-xl bg-slate-950 px-5 text-amber-300 hover:bg-slate-900 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100"
+            className="h-11 rounded-xl bg-[var(--site-action)] text-white px-5 hover:bg-[var(--site-action-hover)]"
           >
             {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Send className="mr-2 h-4 w-4" />}
             提交审核
           </Button>
-          ) : <Link className="inline-flex min-h-11 items-center rounded-xl bg-slate-950 px-5 text-sm font-bold text-amber-200 dark:bg-amber-300 dark:text-slate-950"
+          ) : <Link className="inline-flex min-h-11 items-center rounded-xl bg-[var(--site-action)] text-white px-5 text-sm font-bold"
             href={`/login?callbackUrl=${encodeURIComponent(vipApplyPath(partnerSlug))}`}>登录 Wise ID，继续申请</Link>}
         </div>
         )}

@@ -77,7 +77,7 @@ function getStatusTone(status: string) {
   if (status === "VERIFIED") return "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-300";
   if (status === "REJECTED") return "bg-rose-50 text-rose-700 dark:bg-rose-950/30 dark:text-rose-300";
   if (status === "NEEDS_REVIEW") return "bg-blue-50 text-blue-700 dark:bg-blue-950/30 dark:text-blue-200";
-  return "bg-amber-50 text-amber-800 dark:bg-amber-950/30 dark:text-amber-200";
+  return "bg-[var(--sample-orange-tint)] text-[var(--sample-orange-ink)]";
 }
 
 function getFilterHref(status: StatusFilterKey) {
@@ -175,8 +175,8 @@ export default async function AdminVipPage({ searchParams }: AdminVipPageProps) 
 
   return (
     <AdminShell role={adminUser.role}>
-        <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 md:p-8">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800 dark:border-amber-900/40 dark:bg-amber-950/30 dark:text-amber-200">
+        <section className="rounded-3xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-6 shadow-sm md:p-8">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--sample-blue-line)] bg-[var(--sample-blue-tint)] px-3 py-1 text-xs font-bold text-[var(--sample-blue-ink)]">
             <ShieldCheck className="h-3.5 w-3.5" />
             {isAssistant ? "Admin Assistant" : "Admin"}
           </div>
@@ -186,11 +186,11 @@ export default async function AdminVipPage({ searchParams }: AdminVipPageProps) 
               ? "处理新的 VIP 绑定审核。助理角色不会看到已审核通过列表和审核总量。"
               : "审核通过后系统会服务端刷新用户会员状态；驳回或要求补充时，审核说明会直接展示给用户。"}
           </p>
-          <p className="mt-2 text-sm font-semibold text-amber-800 dark:text-amber-200">
+          <p className="mt-2 text-sm font-semibold text-[var(--sample-blue-ink)]">
             海妖按对应渠道邀请任务核验。其他交易所需确认 Wise 邀请关系、入金 1000U，并完成 10000U 合约交易。
           </p>
           {isMockAdmin && !isDatabaseConfigured() && (
-            <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-bold text-amber-800 dark:border-amber-900/40 dark:bg-amber-950/30 dark:text-amber-200">
+            <p className="mt-4 rounded-xl border border-[var(--sample-blue-line)] bg-[var(--sample-blue-tint)] px-4 py-3 text-sm font-bold text-[var(--sample-blue-ink)]">
               本地预览数据：审核操作会返回成功，但不会写入数据库。
             </p>
           )}
@@ -207,8 +207,8 @@ export default async function AdminVipPage({ searchParams }: AdminVipPageProps) 
                 href={getFilterHref(filter.key)}
                 className={`inline-flex h-11 items-center gap-2 rounded-xl border px-4 text-sm font-black transition ${
                   active
-                    ? "border-slate-950 bg-slate-950 text-amber-300 dark:border-white dark:bg-white dark:text-slate-950"
-                    : "border-slate-200 bg-white text-slate-600 hover:border-amber-300 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
+                    ? "border-[var(--site-action)] bg-[var(--site-action)] text-white "
+                    : "border-[var(--sample-line)] bg-[var(--sample-paper)] text-slate-600 hover:border-[var(--sample-blue-line)] dark:text-slate-300"
                 }`}
               >
                 <Icon className="h-4 w-4" />
@@ -230,12 +230,12 @@ export default async function AdminVipPage({ searchParams }: AdminVipPageProps) 
                 href={getFilterHref(filter.key)}
                 className={`rounded-2xl border p-4 transition ${
                   active
-                    ? "border-amber-300 bg-amber-50 shadow-sm dark:border-amber-800/60 dark:bg-amber-950/25"
-                    : "border-slate-200 bg-white hover:border-amber-200 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-amber-900/60"
+                    ? "border-[var(--sample-blue-line)] bg-[var(--sample-blue-tint)] shadow-sm"
+                    : "border-[var(--sample-line)] bg-[var(--sample-paper)] hover:border-[var(--sample-blue-line)]"
                 }`}
               >
                 <div className="flex items-center justify-between gap-3">
-                  <Icon className={`h-5 w-5 ${active ? "text-amber-600 dark:text-amber-300" : "text-slate-400"}`} />
+                  <Icon className={`h-5 w-5 ${active ? "text-[var(--sample-blue-ink)]" : "text-slate-400"}`} />
                   <span className={`rounded-full px-2 py-1 text-xs font-black ${getStatusTone(filter.key)}`}>
                     {filter.label}
                   </span>
@@ -256,7 +256,7 @@ export default async function AdminVipPage({ searchParams }: AdminVipPageProps) 
         </section>}
 
         {reviewAccounts.length === 0 ? (
-          <section className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-sm leading-7 text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400">
+          <section className="rounded-2xl border border-dashed border-slate-300 bg-[var(--sample-paper)] p-8 text-sm leading-7 text-slate-500 dark:border-slate-700 dark:text-slate-400">
             当前筛选条件下没有绑定记录。
           </section>
         ) : (
@@ -274,7 +274,7 @@ export default async function AdminVipPage({ searchParams }: AdminVipPageProps) 
                 account.reviewNote ? `上次审核说明：${account.reviewNote}` : null,
               ].filter(Boolean).join("\n");
               return (
-                <article key={account.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                <article key={account.id} className="rounded-2xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-5 shadow-sm">
                   <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                     <div className="space-y-3">
                       <div>
@@ -298,7 +298,7 @@ export default async function AdminVipPage({ searchParams }: AdminVipPageProps) 
                         </div>
                       </div>
                       <div className="grid gap-3 text-sm sm:grid-cols-2">
-                        <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-950">
+                        <div className="rounded-xl bg-[var(--sample-canvas)] p-3">
                           <div className="flex items-center justify-between gap-3">
                             <p className="font-bold text-slate-400">用户</p>
                             <CopyButton value={`${getReviewUserName(account.user)}\n${account.user.email ?? ""}\n${account.user.wiseUserId}`} />
@@ -307,7 +307,7 @@ export default async function AdminVipPage({ searchParams }: AdminVipPageProps) 
                           <p className="mt-1 break-all font-mono text-xs text-slate-500 dark:text-slate-400">{account.user.email ?? "未绑定邮箱"}</p>
                           <p className="mt-1 break-all font-mono text-xs text-slate-400">{account.user.wiseUserId}</p>
                         </div>
-                        <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-950">
+                        <div className="rounded-xl bg-[var(--sample-canvas)] p-3">
                           <div className="flex items-center justify-between gap-3">
                             <p className="font-bold text-slate-400">UID / 账户标识</p>
                             <CopyButton value={account.externalIdentifier} />
@@ -316,7 +316,7 @@ export default async function AdminVipPage({ searchParams }: AdminVipPageProps) 
                         </div>
                       </div>
                       {account.userNote && (
-                        <p className="rounded-xl bg-slate-50 px-3 py-2 text-sm text-slate-500 dark:bg-slate-950 dark:text-slate-400">
+                        <p className="rounded-xl bg-[var(--sample-canvas)] px-3 py-2 text-sm text-slate-500 dark:text-slate-400">
                           <span className="font-black text-slate-700 dark:text-slate-200">用户备注：</span>
                           {account.userNote}
                           <span className="ml-2 inline-flex align-middle">
@@ -325,13 +325,13 @@ export default async function AdminVipPage({ searchParams }: AdminVipPageProps) 
                         </p>
                       )}
                       {account.reviewNote && (
-                        <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm leading-6 text-amber-800 dark:bg-amber-950/30 dark:text-amber-200">
+                        <p className="rounded-xl bg-[var(--sample-blue-tint)] px-3 py-2 text-sm leading-6 text-[var(--sample-blue-ink)]">
                           <span className="font-black">{isResubmission ? "上次驳回 / 补充原因：" : "给用户的审核说明："}</span>
                           {account.reviewNote}
                         </p>
                       )}
                     </div>
-                    <div className="w-full rounded-2xl border border-slate-200 p-4 dark:border-slate-800 lg:w-[360px]">
+                    <div className="w-full rounded-2xl border border-[var(--sample-line)] p-4 lg:w-[360px]">
                       <div className="mb-3 flex items-center justify-between gap-3">
                         <span className="text-sm font-bold text-slate-500 dark:text-slate-400">当前状态</span>
                         <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-black text-slate-700 dark:bg-slate-800 dark:text-slate-200">

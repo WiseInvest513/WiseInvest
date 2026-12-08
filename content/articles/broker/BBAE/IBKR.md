@@ -1,7 +1,7 @@
 ---
 id: BBAE
 seoTitle: BBAE 必贝开户入金教程：电汇、转仓与账户费用
-slug: bbae-account-opening-and-funding
+slug: bbae-account
 guideAudience: 想了解 BBAE 美股账户，但分不清平台与清算机构的人 | 准备用银行电汇或从其他券商转仓，并比较开户奖励的人
 guideOutcomes: 理清 BBAE、Redbridge 与 Apex 在账户服务中的分工 | 比较电汇和转仓的准备事项，区分 Wise 渠道与平台活动条件
 guidePrepare: 先确定资金来自本人银行还是已有证券持仓，整理真实身份、住址与资金来源资料；转仓用户还需查看原券商费用和标的是否可转。

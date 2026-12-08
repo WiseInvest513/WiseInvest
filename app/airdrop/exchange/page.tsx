@@ -1,25 +1,20 @@
-"use client";
-
+import { Gift } from "lucide-react";
 import { ExchangeAirdrop } from "@/components/tools/ExchangeAirdrop";
+import { MarketPageHeader } from "@/components/market-page-header";
+import styles from "@/components/market-page-header.module.css";
 
 export default function ExchangeAirdropPage() {
   return (
-    <div className="min-h-screen bg-white">
-      <div className="max-w-[1600px] mx-auto px-6 py-12">
-        {/* Page Header */}
-        <div className="mb-8">
-          <h1 className="font-heading text-4xl font-bold text-slate-900 mb-2">
-            交易所空投追踪
-          </h1>
-          <p className="text-lg text-slate-600">
-            实时监控 Binance Launchpool/Megadrop 和 OKX Jumpstart 最新公告
-          </p>
-        </div>
-
-        {/* Exchange Airdrop Component */}
+    <div className={styles.page}>
+      <div className="mx-auto max-w-[1600px] space-y-6 px-4 py-5 md:px-6 md:py-7">
+        <MarketPageHeader
+          icon={<Gift />}
+          tone="orange"
+          title="交易所空投追踪"
+          description="实时监控 Binance Launchpool/Megadrop 和 OKX Jumpstart 最新公告"
+        />
         <ExchangeAirdrop />
       </div>
     </div>
   );
 }
-

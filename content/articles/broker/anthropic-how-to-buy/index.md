@@ -1,6 +1,6 @@
 ---
 id: anthropic-how-to-buy
-slug: how-to-buy-anthropic-stock
+slug: buy-anthropic-stock
 guideAudience: 搜 Anthropic 股票怎么买、ANT 怎么买，或想确认股票代码和上市时间的人 | 已经看到 xANT 或 rANT，想分清和券商里真股票差别的人
 guideOutcomes: 分清券商真股 ANT、OKX 上的 xANT、Bitget 打新拿到的 rANT 分别是什么、是不是股东 | 知道公开轮认购已经结束，上市后按自己已有账户选择路径
 guidePrepare: 先确认自己要的是股东名册上的股票，还是价格敞口；再打开已有券商或交易所账户，看能否搜索到 ANT、xANT 或 rANT，不必先新开户。

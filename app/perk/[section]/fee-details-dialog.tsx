@@ -19,11 +19,7 @@ export function FeeDetailsDialog({
       <Dialog.Trigger asChild>
         <button
           type="button"
-          className={
-            variant === "panel"
-              ? "flex min-h-[92px] w-full items-center justify-center gap-2 rounded-xl border border-amber-300 bg-gradient-to-br from-amber-50 via-white to-orange-50 px-4 py-4 text-base font-black text-amber-700 shadow-inner shadow-white/70 transition-all hover:border-amber-400 hover:from-amber-100 hover:to-orange-100 dark:border-amber-800/60 dark:from-amber-950/20 dark:via-slate-950 dark:to-orange-950/20 dark:text-amber-300 dark:hover:bg-amber-900/20"
-              : "inline-flex items-center justify-center gap-1 rounded-full border border-amber-200 bg-white px-2 py-0.5 text-[10px] font-black text-amber-700 transition-colors hover:border-amber-300 hover:bg-amber-50 dark:border-amber-800/60 dark:bg-slate-950 dark:text-amber-300 dark:hover:bg-amber-900/20"
-          }
+          className={variant === "panel" ? styles.panelTrigger : styles.inlineTrigger}
         >
           <ReceiptText className={variant === "panel" ? "h-5 w-5" : "h-3 w-3"} aria-hidden="true" />
           费率详情

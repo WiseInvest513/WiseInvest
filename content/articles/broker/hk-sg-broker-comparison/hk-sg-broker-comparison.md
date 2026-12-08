@@ -1,7 +1,7 @@
 ---
 id: hk-sg-broker-comparison
 seoTitle: 复星、致富、盈立新加坡、腾达怎么选？费用与入出金对比
-slug: hong-kong-singapore-broker-fees-comparison
+slug: hk-sg-broker-comparison
 title: 复星、致富、盈立、腾达怎么选？背景、费用与入出金完整对比
 categoryId: broker
 subcategoryId: hk-broker

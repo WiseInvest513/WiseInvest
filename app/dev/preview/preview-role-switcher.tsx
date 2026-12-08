@@ -20,7 +20,7 @@ const previewRoles = [
     description: "查看 Wise VIP 权益、内容中心、群聊入口与合作账户。",
     href: "/account/vip",
     icon: Crown,
-    className: "border-amber-300 bg-amber-50/80 dark:border-amber-800 dark:bg-amber-950/25",
+    className: "border-blue-300 bg-blue-50/80 dark:border-blue-800 dark:bg-blue-950/25",
   },
   {
     key: "admin",
@@ -70,7 +70,7 @@ export function PreviewRoleSwitcher() {
 
           return (
             <article key={role.key} className={`flex min-h-[260px] flex-col rounded-3xl border p-6 shadow-sm ${role.className}`}>
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-current/10 bg-white/80 text-amber-600 shadow-sm dark:bg-white/10 dark:text-amber-300">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-current/10 bg-white/80 text-blue-600 shadow-sm dark:bg-white/10 dark:text-blue-300">
                 <Icon className="h-5 w-5" />
               </div>
               <h2 className="mt-6 text-2xl font-black">{role.title}</h2>
@@ -83,7 +83,7 @@ export function PreviewRoleSwitcher() {
                 className={`mt-auto h-12 w-full rounded-xl ${
                   role.key === "admin"
                     ? "bg-white text-slate-950 hover:bg-slate-100"
-                    : "bg-slate-950 text-amber-300 hover:bg-slate-900 dark:bg-white dark:text-slate-950"
+                    : "bg-primary text-primary-foreground hover:bg-primary/90"
                 }`}
                 disabled={isPending}
                 onClick={() => enterPreview(role)}

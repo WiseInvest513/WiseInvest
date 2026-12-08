@@ -1,7 +1,7 @@
 ---
 id: earnings-expectations-guide
 seoTitle: 财报超预期是什么意思？为何业绩好，股价还会跌
-slug: earnings-beats-expectations-and-guidance
+slug: earnings-expectations
 title: 财报“超预期”是什么意思？实际业绩、市场预期与公司指引怎么比较
 categoryId: earnings
 articleType: concept

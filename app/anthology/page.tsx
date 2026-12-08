@@ -1,5 +1,7 @@
 "use client";
 
+import styles from "./anthology.module.css";
+
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
@@ -26,7 +28,7 @@ const PdfViewer = dynamic(() => import("@/components/anthology/PdfViewer").then(
   loading: () => (
     <div className="flex items-center justify-center py-12">
       <div className="text-center">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-yellow-500 mx-auto mb-2"></div>
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 mx-auto mb-2"></div>
         <p className="text-sm text-slate-500 dark:text-slate-400">正在加载 PDF 查看器...</p>
       </div>
     </div>
@@ -100,20 +102,22 @@ function useActiveHeading(headers: Array<{ id: string }>) {
 }
 
 // Component to extract headers and render article content with markdown support
-function ArticleContent({
-  content,
-  onHeadersExtracted,
-  title,
-}: {
+type ArticleContentProps = {
   content: string;
   onHeadersExtracted?: (headers: Array<{ id: string; text: string; level: number }>) => void;
   title?: string;
-}) {
+};
+
+function ArticleContent({ content, onHeadersExtracted, title }: ArticleContentProps) {
   // 检查是否是 PDF 文件标记
   if (content.startsWith("__PDF__:")) {
     const pdfPath = content.replace("__PDF__:", "");
     return <PdfViewer pdfPath={pdfPath} title={title} />;
   }
+  return <MarkdownArticleContent content={content} onHeadersExtracted={onHeadersExtracted} />;
+}
+
+function MarkdownArticleContent({ content, onHeadersExtracted }: ArticleContentProps) {
   const headers = useMemo(() => {
     const extractedHeaders: Array<{ id: string; text: string; level: number }> = [];
     let headerIndex = 0;
@@ -315,7 +319,7 @@ function ArticleContent({
     }
     if (trimmed.startsWith("> ")) {
       flushList();
-      elements.push(<blockquote key={index} className="border-l-4 border-yellow-400 dark:border-yellow-500 bg-bg-secondary py-3 px-5 rounded-r-md my-4 text-text-primary italic">{renderInlineMarkdown(trimmed.substring(2))}</blockquote>);
+      elements.push(<blockquote key={index} className="border-l-4 border-blue-400 dark:border-blue-500 bg-bg-secondary py-3 px-5 rounded-r-md my-4 text-text-primary italic">{renderInlineMarkdown(trimmed.substring(2))}</blockquote>);
       return;
     }
     // 处理有序列表（数字开头，如 "1. "、"2. "）
@@ -686,7 +690,7 @@ export default function AnthologyPage() {
       <div className="min-h-screen flex items-center justify-center">
         {isLoadingArticle ? (
           <div className="flex flex-col items-center gap-4">
-            <Loader2 className="h-8 w-8 animate-spin text-yellow-600" />
+            <Loader2 className="h-8 w-8 animate-spin text-blue-600" />
             <p className="text-text-secondary">加载文章中...</p>
           </div>
         ) : (
@@ -697,15 +701,16 @@ export default function AnthologyPage() {
   }
 
   return (
-    <div className={cn("min-h-screen bg-white dark:bg-slate-950", isFullscreen && "fixed inset-0 z-50")}>
-      <div className={cn("mx-auto flex items-start relative", isFullscreen ? "h-full w-full" : "max-w-[1600px] pt-0")}>
+    <div className={cn(styles.reader, "min-h-screen bg-background", isFullscreen && "fixed inset-0 z-50")}>
+      <div className={cn("mx-auto flex items-start relative", isFullscreen ? "h-full w-full" : "max-w-[1600px] pt-0")} data-anthology-layout data-fullscreen={isFullscreen}>
         
         {/* --- LEFT SIDEBAR (隐藏于全屏模式) --- */}
         {!isFullscreen && (
-        <div ref={leftSidebarRef} className="w-72 shrink-0 sticky top-16 self-start h-[calc(100vh-64px)] flex flex-col overflow-hidden border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 z-10">
+        <div ref={leftSidebarRef} data-anthology-sidebar className="w-72 shrink-0 sticky top-16 self-start h-[calc(100vh-64px)] flex flex-col overflow-hidden border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 z-10">
           
           {/* 1. FIXED SEARCH HEADER - Fixed at viewport top, absolutely positioned */}
           <div 
+            data-anthology-search
             className="fixed p-6 border-b border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 z-30"
             style={{ 
               top: '64px', 
@@ -725,14 +730,14 @@ export default function AnthologyPage() {
           </div>
           
           {/* Spacer for fixed search box */}
-          <div className="h-[81px] shrink-0"></div>
+          <div className="h-[81px] shrink-0" data-anthology-spacer></div>
           
           {/* 2. SCROLLABLE LIST BODY - Takes remaining space and scrolls independently */}
           <div className="flex-1 min-h-0 overflow-y-auto scrollbar-hide overflow-x-hidden">
             <div className="p-6">
               <Link 
                 href="/anthology"
-                className="font-heading text-xl font-bold text-slate-900 dark:text-white mb-8 block hover:text-yellow-600 dark:hover:text-yellow-500 transition-colors"
+                className="font-heading text-xl font-bold text-slate-900 dark:text-white mb-8 block hover:text-blue-600 dark:hover:text-blue-500 transition-colors"
               >
                 知识库
               </Link>
@@ -760,14 +765,14 @@ export default function AnthologyPage() {
                           }}
                         >
                           {isSectionExpanded ? (
-                            <ChevronDown className="h-4 w-4 text-slate-500 dark:text-slate-400 group-hover:text-yellow-600 dark:group-hover:text-yellow-500 transition-colors" />
+                            <ChevronDown className="h-4 w-4 text-slate-500 dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-500 transition-colors" />
                           ) : (
-                            <ChevronRight className="h-4 w-4 text-slate-500 dark:text-slate-400 group-hover:text-yellow-600 dark:group-hover:text-yellow-500 transition-colors" />
+                            <ChevronRight className="h-4 w-4 text-slate-500 dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-500 transition-colors" />
                           )}
                           {sectionEmojis[section.name] && (
                             <span className="text-xl flex-shrink-0">{sectionEmojis[section.name]}</span>
                           )}
-                          <h2 className="text-lg font-bold text-slate-900 dark:text-white group-hover:text-yellow-600 dark:group-hover:text-yellow-500 transition-colors">
+                          <h2 className="text-lg font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-500 transition-colors">
                             {section.name}
                           </h2>
                         </div>
@@ -794,16 +799,16 @@ export default function AnthologyPage() {
                                     }}
                                   >
                                     {isAuthorExpanded ? (
-                                      <ChevronDown className="h-3 w-3 text-slate-500 dark:text-slate-400 group-hover:text-yellow-600 dark:group-hover:text-yellow-500 transition-colors" />
+                                      <ChevronDown className="h-3 w-3 text-slate-500 dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-500 transition-colors" />
                                     ) : (
-                                      <ChevronRight className="h-3 w-3 text-slate-500 dark:text-slate-400 group-hover:text-yellow-600 dark:group-hover:text-yellow-500 transition-colors" />
+                                      <ChevronRight className="h-3 w-3 text-slate-500 dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-500 transition-colors" />
                                     )}
                                     <h3
                                       className={cn(
                                         "text-base font-bold uppercase tracking-wider transition-colors",
                                         filteredAuthor === author.name
-                                          ? "text-yellow-600 dark:text-yellow-500"
-                                          : "text-slate-900 dark:text-white group-hover:text-yellow-600 dark:group-hover:text-yellow-500"
+                                          ? "text-blue-600 dark:text-blue-500"
+                                          : "text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-500"
                                       )}
                                     >
                                       {author.name}
@@ -841,7 +846,7 @@ export default function AnthologyPage() {
                                                         }}
                                                         className={`w-full text-left px-3 py-1.5 rounded-lg text-sm transition-all duration-200 border-x-2 whitespace-nowrap overflow-hidden text-ellipsis ${
                                                           isActive
-                                                            ? "bg-yellow-50 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-400 font-bold border-yellow-400 dark:border-yellow-500"
+                                                            ? "bg-blue-50 dark:bg-blue-900/30 text-blue-800 dark:text-blue-400 font-bold border-blue-400 dark:border-blue-500"
                                                             : "border-transparent text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100"
                                                         }`}
                                                         title={article.title}
@@ -873,16 +878,16 @@ export default function AnthologyPage() {
                                               }}
                                             >
                                               {isCategoryExpanded ? (
-                                                <ChevronDown className="h-3 w-3 text-slate-500 dark:text-slate-400 group-hover:text-yellow-600 dark:group-hover:text-yellow-500 transition-colors" />
+                                                <ChevronDown className="h-3 w-3 text-slate-500 dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-500 transition-colors" />
                                               ) : (
-                                                <ChevronRight className="h-3 w-3 text-slate-500 dark:text-slate-400 group-hover:text-yellow-600 dark:group-hover:text-yellow-500 transition-colors" />
+                                                <ChevronRight className="h-3 w-3 text-slate-500 dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-500 transition-colors" />
                                               )}
                                               <h4
                                                 className={cn(
                                                   "text-sm font-semibold uppercase tracking-wider transition-colors flex-1",
                                                   filteredAuthor === author.name && filteredCategory === category.name
-                                                    ? "text-yellow-600 dark:text-yellow-500"
-                                                    : "text-slate-500 dark:text-slate-400 group-hover:text-yellow-600 dark:group-hover:text-yellow-500"
+                                                    ? "text-blue-600 dark:text-blue-500"
+                                                    : "text-slate-500 dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-500"
                                                 )}
                                               >
                                                 {category.name}
@@ -910,7 +915,7 @@ export default function AnthologyPage() {
                                                         }}
                                                         className={`w-full text-left px-3 py-1.5 rounded-lg text-sm transition-all duration-200 border-x-2 whitespace-nowrap overflow-hidden text-ellipsis ${
                                                           isActive
-                                                            ? "bg-yellow-50 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-400 font-bold border-yellow-400 dark:border-yellow-500"
+                                                            ? "bg-blue-50 dark:bg-blue-900/30 text-blue-800 dark:text-blue-400 font-bold border-blue-400 dark:border-blue-500"
                                                             : "border-transparent text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100"
                                                         }`}
                                                         title={article.title}
@@ -949,14 +954,14 @@ export default function AnthologyPage() {
           <div className="sticky top-16 z-20 bg-white/95 dark:bg-slate-950/95 backdrop-blur pt-6 pb-4 border-b border-slate-100 dark:border-slate-800 transition-all">
             <div className="px-6 md:px-8 max-w-4xl mx-auto">
             <nav className="mb-4 flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
-              <Link href="/" className="hover:text-yellow-600 transition-colors">首页</Link>
+              <Link href="/" className="hover:text-blue-600 transition-colors">首页</Link>
               <ChevronRight className="h-4 w-4 text-slate-400" />
-              <Link href="/anthology" className="hover:text-yellow-600 transition-colors">文集</Link>
+              <Link href="/anthology" className="hover:text-blue-600 transition-colors">文集</Link>
               <ChevronRight className="h-4 w-4 text-slate-400" />
               <span className="text-slate-500">{selectedArticle.title}</span>
             </nav>
-            <div className="flex items-center justify-between">
-              <div className="flex-1">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="min-w-0 flex-1">
                 <h1 className="text-xl md:text-2xl font-bold text-slate-900 dark:text-white mb-1.5">{selectedArticle.title}</h1>
                 <p className="text-xs md:text-sm text-slate-500 dark:text-slate-400">{selectedArticle.author} · {selectedArticle.category}</p>
               </div>
@@ -972,7 +977,7 @@ export default function AnthologyPage() {
 
           {/* 全屏模式下的简洁标题栏 */}
           {isFullscreen && (
-          <div className="sticky top-0 z-30 bg-white/95 dark:bg-slate-950/95 backdrop-blur border-b border-slate-100 dark:border-slate-800 px-6 py-4 flex items-center justify-between">
+          <div data-anthology-heading className="sticky top-0 z-30 bg-white/95 dark:bg-slate-950/95 backdrop-blur border-b border-slate-100 dark:border-slate-800 px-6 py-4 flex items-center justify-between">
             <div>
               <h1 className="text-xl font-bold text-slate-900 dark:text-white">{selectedArticle.title}</h1>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{selectedArticle.author} · {selectedArticle.category}</p>
@@ -987,21 +992,21 @@ export default function AnthologyPage() {
 
           {/* SCROLLABLE ARTICLE BODY */}
           <div className={cn("pb-20", isFullscreen ? "flex-1 min-h-0 overflow-y-auto px-6 md:px-12 pt-6" : "px-6 md:px-12 pt-6")}>
-            <article className="prose prose-slate max-w-none w-full pt-6" style={{ maxWidth: '100%' }}>
+            <article className="prose prose-slate max-w-none w-full pt-6 dark:prose-invert" style={{ maxWidth: '100%' }}>
               <ArticleContent content={selectedArticle.content} onHeadersExtracted={setArticleHeaders} title={selectedArticle.title} />
             </article>
             {(previousArticle || nextArticle) && (
               <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl mx-auto">
                 {previousArticle && (
-                  <button onClick={() => setSelectedArticleId(previousArticle.id)} className="group text-left p-6 bg-white dark:bg-slate-900 border border-slate-200 rounded-lg hover:border-yellow-400 hover:shadow-md transition-all">
+                  <button onClick={() => setSelectedArticleId(previousArticle.id)} className="group text-left p-6 bg-white dark:bg-slate-900 border border-slate-200 rounded-lg hover:border-blue-400 hover:shadow-md transition-all">
                     <div className="flex items-center gap-2 text-sm text-slate-500 mb-2"><ChevronLeft className="h-4 w-4" /><span>上一篇</span></div>
-                    <h3 className="text-lg font-semibold group-hover:text-yellow-600 transition-colors">{previousArticle.title}</h3>
+                    <h3 className="text-lg font-semibold group-hover:text-blue-600 transition-colors">{previousArticle.title}</h3>
                   </button>
                 )}
                 {nextArticle && (
-                  <button onClick={() => setSelectedArticleId(nextArticle.id)} className="group text-left p-6 bg-white dark:bg-slate-900 border border-slate-200 rounded-lg hover:border-yellow-400 hover:shadow-md md:ml-auto transition-all">
+                  <button onClick={() => setSelectedArticleId(nextArticle.id)} className="group text-left p-6 bg-white dark:bg-slate-900 border border-slate-200 rounded-lg hover:border-blue-400 hover:shadow-md md:ml-auto transition-all">
                     <div className="flex items-center gap-2 text-sm text-slate-500 mb-2 justify-end"><span className="text-right">下一篇</span><ChevronRight className="h-4 w-4" /></div>
-                    <h3 className="text-lg font-semibold group-hover:text-yellow-600 transition-colors text-right">{nextArticle.title}</h3>
+                    <h3 className="text-lg font-semibold group-hover:text-blue-600 transition-colors text-right">{nextArticle.title}</h3>
                   </button>
                 )}
               </div>
@@ -1042,7 +1047,7 @@ export default function AnthologyPage() {
                     const isActive = activeHeaderId === header.id;
                     // 根据标题级别设置不同的缩进和样式
                     const getHeaderStyle = () => {
-                      const baseClasses = "w-full text-left px-3 py-2 rounded-md text-sm transition-colors border-l-2 border-transparent hover:border-yellow-400 dark:hover:border-yellow-500 hover:bg-slate-50 dark:hover:bg-slate-800";
+                      const baseClasses = "w-full text-left px-3 py-2 rounded-md text-sm transition-colors border-l-2 border-transparent hover:border-blue-400 dark:hover:border-blue-500 hover:bg-slate-50 dark:hover:bg-slate-800";
                       
                       switch (header.level) {
                         case 1:
@@ -1069,7 +1074,7 @@ export default function AnthologyPage() {
                         className={cn(
                           getHeaderStyle(),
                           // Smart highlight: Active heading turns yellow
-                          isActive && "text-yellow-500 dark:text-yellow-400 border-yellow-400 dark:border-yellow-500 bg-yellow-50 dark:bg-yellow-900/20 font-semibold"
+                          isActive && "text-blue-500 dark:text-blue-400 border-blue-400 dark:border-blue-500 bg-blue-50 dark:bg-blue-900/20 font-semibold"
                         )}
                       >
                         {header.text}

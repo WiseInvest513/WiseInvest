@@ -1,6 +1,6 @@
 ---
 id: UUWallet-vcard
-slug: uu-wallet-card-application
+slug: uuwallet-card
 guideAudience: 想把稳定币用于订阅和日常消费，准备了解 UU Wallet 的人 | 正在比较虚拟卡与实体卡，希望先弄清申请和使用差别的用户
 guideOutcomes: 按护照认证、卡种选择与卡片申请理解钱包到支付的步骤 | 结合绑定和消费示例检查开卡费用、返现条件与商户支持
 guidePrepare: 准备本人有效护照及可用联系方式，先确定是否真正需要实体卡；核对所选卡种的开卡成本、配送安排和充值要求后再申请。

@@ -46,6 +46,8 @@ export interface ArticleSeriesChapter {
   /** Editorial navigation label; keep short and consistent within each stage, independent of the article headline. */
   title: string;
   articleId?: string;
+  /** Planning identity only; never used as an article or progress key. */
+  todoId?: string;
   stageId?: string;
   summary?: string;
 }
@@ -82,8 +84,13 @@ export const articleSeries: ArticleSeries[] = [
     cover: "/images/articles/covers/series-crypto-basics-title-v2.webp",
     status: "updating",
     stages: [
-      { id: "start", title: "认识资产与账户准备", description: "分清币、价格与稳定币规则，确认购买入口，在入金前做好登录保护和恢复准备。" },
-      { id: "trade", title: "入金、现货与算账", description: "从 C2C 收币到现货买卖，用连续例子核对挂单、撤单、成交成本和实际盈亏。" },
+      { id: "start", title: "认识资产与账户准备", description: "分清币、价格与稳定币规则，确认购买入口，在入金前做好登录保护和恢复准备。", resources: [
+        { title: "第一次注册币安：开户与实名实拍", href: "/articles/how-to-buy-crypto-on-binance#h-1" },
+        { title: "已经注册，想查询或补填邀请关系", href: "/articles/add-binance-referral-code-after-registration" },
+      ] },
+      { id: "trade", title: "入金、现货与算账", description: "从 C2C 收币到现货买卖，用连续例子核对挂单、撤单、成交成本和实际盈亏。", resources: [
+        { title: "怎么买比特币：银行卡直购或使用已有 USDT", href: "/articles/how-to-buy-bitcoin" },
+      ] },
       { id: "exit", title: "卖出与法币回款", description: "区别稳定币余额、平台法币与银行收款，在投入前了解本人可用的退出路径。" },
       { id: "transfer", title: "转账与钱包保管", description: "读懂链上交易记录，核对实际收款，再学习钱包备份与恢复、Gas 和授权判断。" },
       { id: "practice", title: "综合练习与复盘", description: "用假设案例检查资金安排、部分卖出、净到账和权限判断，按错题回看具体课程。" },
@@ -111,8 +118,8 @@ export const articleSeries: ArticleSeries[] = [
   {
     id: "binance",
     title: "币安从入门到使用",
-    description: "综合开户教程已可读；产品介绍、注册认证、入金买币等分篇仍在规划。",
-    introduction: "先阅读现有的币安注册与使用综合教程，了解账户认证、入金买币和钱包区别。下列分篇是后续拆章规划，尚未单独成文，目录中折叠显示，不代表已有六篇可读章节。",
+    description: "综合开户教程已可读，先了解注册认证、入金买币与钱包区别。",
+    introduction: "先阅读现有的币安注册与使用综合教程，了解账户认证、入金买币和钱包区别。币安赚币的申购、计息与赎回另列为待补内容，完成材料核验后再发布。",
     artwork: "/images/articles/series/binance-wise-cover-v3.webp",
     cardArtwork: "/images/articles/series/binance-wise-cover-v3.webp",
     cover: "/images/articles/series/binance-wise-cover-v3.webp",
@@ -120,33 +127,27 @@ export const articleSeries: ArticleSeries[] = [
     existingArticleId: "biance-guide",
     existingArticleTitle: "币安注册与使用",
     chapters: [
-      { title: "币安产品介绍", summary: "规划中：产品结构与适用读者，待拆章。" },
-      { title: "注册、认证与安全", summary: "规划中：注册与安全设置专章；现可先读综合教程。" },
-      { title: "入金与买币", summary: "规划中：入金与现货买币专章；现可先读综合教程。" },
-      { title: "福利政策", summary: "规划中：渠道返佣与活动核对专章。" },
-      { title: "常用产品", summary: "规划中：常用交易与理财入口说明。" },
-      { title: "钱包与生态", summary: "规划中：Web3 钱包与生态入口；现可先读综合教程中的钱包区分。" },
+      { title: "币安赚币", todoId: "seo-exchange-yield-mechanics", summary: "待补充：核对申购、计息与赎回，需要完成材料核验后发布。" },
     ],
   },
   {
     id: "overseas",
     title: "出海教程",
     description: "先理清邮箱、应用下载与手机号码，再分步准备 Google、Apple ID、境外手机号和旅行 eSIM。",
-    introduction: "第一次接触海外服务，可以先从准备总览开始：Google 账号和 Gmail 用来做什么，Apple 账号怎样影响应用下载，什么时候才需要境外手机号。接着按需进入账号注册、收短信与保号、旅行上网的教程。已有的账号不用重开，手机卡也不用一次买齐；Telegram 注册先列入后续章节。",
+    introduction: "第一次接触海外服务，可以先从准备总览开始：Google 账号和 Gmail 用来做什么，Apple 账号怎样影响应用下载，什么时候才需要境外手机号。接着按需进入账号注册、收短信与保号、旅行上网的教程。已有的账号不用重开，手机卡也不用一次买齐。",
     kind: "tutorial",
     artwork: "/images/articles/covers/series-overseas-title-v2.webp",
     cardArtwork: "/images/articles/covers/series-overseas-title-v2.webp",
     status: "updating",
     stages: [
       { id: "start", title: "出海准备总览", description: "先认识账号、邮箱、应用商店与手机号码的分工，盘点自己已经具备的条件。" },
-      { id: "accounts", title: "常用账号注册", description: "按需要准备自己掌握的 Google 与 Apple 账号，了解应用下载与账号恢复；Telegram 注册教程后续补充。" },
+      { id: "accounts", title: "常用账号注册", description: "按需要准备自己掌握的 Google 与 Apple 账号，了解应用下载与账号恢复。" },
       { id: "mobile", title: "手机号与旅行上网", description: "先分清长期收短信和短期用流量，再选择 giffgaff、XeSIM 或 BeeSIM；工具卡和流量套餐分别购买、分别核对。" },
     ],
     chapters: [
       { title: "出海准备总览", articleId: "overseas-start", stageId: "start" },
       { title: "Google 注册", articleId: "google-id", stageId: "accounts" },
       { title: "Apple ID 注册", articleId: "AppleID", stageId: "accounts" },
-      { title: "Telegram 注册", stageId: "accounts", summary: "筹备中：将补充 TG 注册、验证与安全设置；目前没有独立教程。" },
       { title: "手机号与 eSIM 入门", articleId: "overseas-mobile-basics", stageId: "mobile" },
       { title: "giffgaff 激活与保号", articleId: "giffgaff-guide", stageId: "mobile" },
       { title: "XeSIM 工具卡", articleId: "xesim-guide", stageId: "mobile" },
@@ -157,17 +158,14 @@ export const articleSeries: ArticleSeries[] = [
     id: "exchange-referral",
     title: "交易所邀请码补填指南",
     description: "按平台核对邀请关系与补填条件，找到适合自己账户的处理方式。",
-    introduction: "这个系列分别梳理币安、OKX、Bitget、Bybit 和 Gate 的邀请码漏填问题：先检查是否已有邀请关系，再核对账户资格、官方办理入口和生效结果。各平台规则独立核实，不能把一家平台的条件直接套用到另一家。目前可读的是币安与 Bitget 补填专文；OKX、Bybit、Gate 仍待补写专用补填章，不能拿注册教程冒充补填流程。",
+    introduction: "这个系列通过币安与 Bitget 的可读专文梳理邀请码漏填问题：先检查是否已有邀请关系，再核对账户资格、官方办理入口和生效结果。各平台规则独立核实，不能把一家平台的条件直接套用到另一家。OKX、Bybit、Gate 的注册教程不代表已有补填流程，处理这些账户时应核对对应平台官方规则。",
     kind: "topic",
     artwork: "/images/articles/covers/series-exchange-referral-title-v2.webp",
     cardArtwork: "/images/articles/covers/series-exchange-referral-title-v2.webp",
     status: "updating",
     chapters: [
       { title: "币安邀请码补填", articleId: "binance-referral" },
-      { title: "OKX 邀请码补填", summary: "待补写：OKX 漏填／换绑专文；勿用注册教程代替。" },
       { title: "Bitget 补填与换绑", articleId: "bitget-referral" },
-      { title: "Bybit 邀请码补填", summary: "待补写：Bybit 漏填／换绑专文；勿用注册教程代替。" },
-      { title: "Gate 邀请码补填", summary: "待补写：Gate 漏填／换绑专文；勿用开卡或注册教程代替。" },
     ],
   },
   {
@@ -371,7 +369,7 @@ export const articleSeries: ArticleSeries[] = [
     stages: [
       { id: "start", title: "先理解投资流程", description: "从资金、账户和产品的关系入门，先看懂传统证券与数字资产两条路线。" },
       { id: "accounts", title: "没有港卡时的准备", description: "比较可选的银行与支付服务；开户资格、可用收付款方式及初始充值来源需分别确认。已有港卡也可按需了解中转用途，不能默认每个账户都能衔接券商。" },
-      { id: "banks", title: "港卡与美国银行", description: "先用港卡对比枢纽筛选，再按材料进入各行教程。华美银行先保留待写章节，教程补齐后再开放阅读。" },
+      { id: "banks", title: "港卡与美国银行", description: "先用港卡对比枢纽筛选，再按材料进入已经发表的各行教程。" },
       { id: "brokers", title: "选择证券账户", description: "分别了解港资、美资券商与 BIT 数字证券账户，核对签约实体、开户资格及可交易产品。" },
       { id: "exchanges", title: "了解交易所注册", description: "选择适合自己的交易所教程；C2C 是购买数字资产的方式，不等于证券入金，也不代表取得股票或相关产品的交易资格。" },
       { id: "practice", title: "交易基础与全流程", description: "先读懂账户购买力、订单与资金状态，再结合已有入金图解和完整指南，把买入与退出连起来。" },
@@ -387,7 +385,6 @@ export const articleSeries: ArticleSeries[] = [
       { title: "中银香港开户", articleId: "zhongying-register", stageId: "banks" },
       { title: "众安开户", articleId: "zhongan-register", stageId: "banks" },
       { title: "大象（原天星）开户", articleId: "tianxing-register", stageId: "banks" },
-      { title: "华美银行开户", stageId: "banks", summary: "规划中（不可点开）：华美／East West 开户文尚未发表，仅占位；勿当作已有教程。" },
       { title: "美资券商对比", articleId: "bbae-schwab-ibkr-comparison", stageId: "brokers", summary: "先比较 BBAE、嘉信与盈透的账户条件和费用，再选择下面的开户教程。" },
       { title: "复星开户", articleId: "futu-broker", stageId: "brokers" },
       { title: "致富开户", articleId: "zhifu", stageId: "brokers" },

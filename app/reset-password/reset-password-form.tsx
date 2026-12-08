@@ -6,6 +6,7 @@ import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { CheckCircle2, Loader2, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import identityStyles from "@/components/wise-identity-shell.module.css";
 import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/ui/password-input";
 import { notifyNavSessionChanged } from "@/lib/auth/nav-session-client";
@@ -105,20 +106,22 @@ export function ResetPasswordForm({ callbackUrl, databaseConfigured }: ResetPass
 
   return (
     <div className="space-y-5">
-      <div className="space-y-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900/70">
+      <div className={identityStyles.formBlock + " space-y-3"}>
         <Input
           type="email"
+          autoComplete="email"
           value={email}
           disabled={!databaseConfigured || step === "reset" || isPending}
           onChange={(event) => setEmail(event.target.value)}
           placeholder="输入注册邮箱"
-          className="h-12 rounded-xl border-slate-200 bg-white text-base dark:border-slate-700 dark:bg-slate-950"
+          aria-label="输入注册邮箱"
+          className={identityStyles.control}
         />
 
         {step === "email" ? (
           <Button
             type="button"
-            className="h-12 w-full rounded-xl bg-slate-950 text-amber-300 hover:bg-slate-900 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100"
+            className={identityStyles.action}
             disabled={!emailReady || !databaseConfigured || isPending}
             onClick={requestOtp}
           >
@@ -133,14 +136,18 @@ export function ResetPasswordForm({ callbackUrl, databaseConfigured }: ResetPass
               disabled={isPending}
               onChange={(event) => setCode(event.target.value)}
               placeholder="输入 6 位验证码"
-              className="h-12 rounded-xl border-slate-200 bg-white text-base tracking-[0.3em] dark:border-slate-700 dark:bg-slate-950"
+              aria-label="输入 6 位验证码"
+              autoComplete="one-time-code"
+              className={identityStyles.control + " tracking-[0.3em]"}
             />
             <PasswordInput
+              autoComplete="new-password"
               value={password}
               disabled={isPending}
               onChange={(event) => setPassword(event.target.value)}
               placeholder="设置新密码"
-              className="h-12 rounded-xl border-slate-200 bg-white text-base dark:border-slate-700 dark:bg-slate-950"
+              aria-label="设置新密码"
+              className={identityStyles.control}
             />
             <div className="grid gap-2 text-xs text-slate-500 dark:text-slate-400 sm:grid-cols-2">
               {passwordRules.map((rule) => (
@@ -151,7 +158,7 @@ export function ResetPasswordForm({ callbackUrl, databaseConfigured }: ResetPass
             </div>
             <Button
               type="button"
-              className="h-12 w-full rounded-xl bg-slate-950 text-amber-300 hover:bg-slate-900 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100"
+              className={identityStyles.action}
               disabled={!codeReady || !passwordReady || isPending}
               onClick={resetPassword}
             >
@@ -163,20 +170,20 @@ export function ResetPasswordForm({ callbackUrl, databaseConfigured }: ResetPass
       </div>
 
       {!databaseConfigured && (
-        <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-900/40 dark:bg-amber-950/30 dark:text-amber-200">
+        <p className={identityStyles.note}>
           当前环境还没有配置数据库，无法重设真实账户密码。
         </p>
       )}
-      {message && <p className="text-sm text-slate-600 dark:text-slate-300">{message}</p>}
+      {message && <p className="text-sm text-[var(--sample-ink)]" role="status">{message}</p>}
       {devCode && (
         <p className="rounded-xl bg-slate-100 px-4 py-3 font-mono text-sm text-slate-700 dark:bg-slate-900 dark:text-slate-200">
           本地开发验证码：{devCode}
         </p>
       )}
 
-      <div className="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-center text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
+      <div className="border-t border-[var(--sample-line)] pt-4 text-center text-sm text-[var(--sample-muted)]">
         想起密码了？
-        <Link href={`/login?callbackUrl=${encodeURIComponent(callbackUrl)}`} className="ml-1 font-black text-amber-700 hover:text-amber-600 dark:text-amber-300">
+        <Link href={`/login?callbackUrl=${encodeURIComponent(callbackUrl)}`} className="ml-1 font-black text-[var(--sample-link)] hover:underline">
           返回登录
         </Link>
       </div>

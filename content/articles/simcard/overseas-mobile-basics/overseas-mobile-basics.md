@@ -1,6 +1,6 @@
 ---
 id: overseas-mobile-basics
-slug: overseas-phone-numbers-and-esim
+slug: travel-sim-and-esim
 title: 境外手机号与 eSIM 怎么选：实体卡、工具卡与旅行流量
 categoryId: simcard
 articleType: concept

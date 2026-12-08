@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Check, Share2 } from "lucide-react";
+import { siteConfig } from "@/lib/config";
 import { cn } from "@/lib/utils";
 
 type ArticleShareButtonProps = {
@@ -14,7 +15,7 @@ export function ArticleShareButton({ href, className }: ArticleShareButtonProps)
   const [copied, setCopied] = useState(false);
 
   const copyArticleLink = async () => {
-    const articleUrl = `${window.location.origin}${href}`;
+    const articleUrl = siteConfig.url(href);
 
     try {
       await navigator.clipboard.writeText(articleUrl);

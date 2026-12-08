@@ -1,7 +1,7 @@
 ---
 id: gamsgo-guide
 seoTitle: GamsGo 是什么？订阅购买、共享账号与交付检查
-slug: gamsgo-subscription-guide
+slug: gamsgo-subscriptions
 guideAudience: 准备通过 GamsGo 购买工具订阅的人 | 想比较共享方案与独立订阅真实差别的人
 guideOutcomes: 看懂交付方式、账号权限、期限和售后条件 | 按订单核对服务，并检查续费与数据控制权
 guidePrepare: 先确定要用的工具和是否涉及敏感资料；购买前逐项核对商品的账号形式、功能额度及取消方式。

@@ -1,7 +1,7 @@
 ---
 id: crypto-market-basics
 seoTitle: 加密货币市值和 FDV 怎么看？流通量、解锁与成交深度
-slug: crypto-market-cap-and-liquidity
+slug: market-cap-fdv
 title: 币价低就是便宜吗？市值、流通量与成交深度怎么看
 categoryId: crypto
 articleType: concept

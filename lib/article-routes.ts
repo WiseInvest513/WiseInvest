@@ -1,19 +1,28 @@
 import registry from "./article-url-registry.json";
 import { genUid } from "./article-uid";
 
-export type ArticleUrlEntry = { slug: string; legacyPaths: string[]; storageKey: string };
+export type ArticleUrlEntry = { slug: string; routeCategory: string; legacyPaths: string[]; storageKey: string };
 export const articleUrlRegistry: Readonly<Record<string, ArticleUrlEntry>> = registry;
 const entryFor = (id: string) => Object.hasOwn(articleUrlRegistry, id) ? articleUrlRegistry[id] : undefined;
-const entries = Object.entries(articleUrlRegistry);
-const byPath = new Map(entries.flatMap(([id, entry]) =>
-  [`/articles/${entry.slug}`, ...entry.legacyPaths].map(path => [path, id] as const)));
+
+export function getCanonicalArticlePath(entry: Pick<ArticleUrlEntry, "routeCategory" | "slug">): string {
+  return `/articles/${entry.routeCategory}/${entry.slug}`;
+}
+
+function registeredPaths(id: string, entry: ArticleUrlEntry): string[] {
+  return [getCanonicalArticlePath(entry), ...entry.legacyPaths, `/s/${genUid(id)}`];
+}
+
+const byPath = new Map(Object.entries(articleUrlRegistry).flatMap(([id, entry]) =>
+  registeredPaths(id, entry).map(path => [path, id] as const)));
 
 /** Browser-safe; IDs, bookmarks and reading progress stay independent of public URLs. */
 export function getArticleRoute(article: { id: string; categoryId?: string; slug?: string }): string {
-  const slug = entryFor(article.id)?.slug ?? article.slug;
-  if (slug) return `/articles/${slug}`;
-  // Unpublished fixtures/metadata may still reference a legacy article. The
-  // repository gate requires an explicit slug for every published article.
+  const entry = entryFor(article.id);
+  if (entry) return getCanonicalArticlePath(entry);
+  // Older callers may still hold unpublished metadata. This fallback does not
+  // make an article public: detail dispatch requires a registry match.
+  if (article.slug) return `/articles/${article.slug}`;
   return `/articles/${article.categoryId}/${genUid(article.id)}`;
 }
 
@@ -26,8 +35,8 @@ export function getArticleStorageKey(article: { id: string; categoryId?: string;
 }
 
 export function getArticlePaths(article: { id: string; categoryId?: string; slug?: string }): string[] {
-  return [...new Set([getArticleRoute(article), ...(entryFor(article.id)?.legacyPaths ?? []),
-    ...(article.categoryId ? [`/articles/${article.categoryId}/${genUid(article.id)}`] : [])])];
+  const entry = entryFor(article.id);
+  return entry ? registeredPaths(article.id, entry) : [getArticleRoute(article)];
 }
 
 /** Normalize only owned article links; preserve series context and heading anchors. */

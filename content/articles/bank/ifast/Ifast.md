@@ -1,7 +1,7 @@
 ---
 id: ifast-guide
 seoTitle: iFAST Global Bank 开户入金教程：地址证明与首次汇款
-slug: ifast-global-bank-account-opening
+slug: ifast-account
 guideAudience: 想申请 iFAST 多币种账户，并安排首笔本人账户汇款的读者 | 看过兴业旧案例，需要重新核对费用、用途和到账状态的用户
 guideOutcomes: 准备身份与地址证明，按申请、补件和结果确认推进开户 | 分清历史优惠与当前报价，核对汇款字段、首笔来源和实际到账金额
 guidePrepare: 准备近期真实地址资料和本人汇出银行账户，明确币种、资金来源与用途；开户后从自己的 iFAST 账户获取收款资料。

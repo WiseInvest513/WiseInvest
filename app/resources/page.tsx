@@ -82,7 +82,7 @@ const eventLabels: Record<EventType, string> = {
 };
 const milestoneColors = {
   genesis: "bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300",
-  first:   "bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300",
+  first:   "bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-300",
   bull:    "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300",
   bear:    "bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300",
   ath:     "bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300",
@@ -148,7 +148,7 @@ function BTCCycleTab() {
     phaseColor = "text-orange-500 dark:text-orange-400";
   } else if (daysSinceHalving > 180) {
     phaseLabel = "牛市中期";
-    phaseColor = "text-amber-500 dark:text-amber-400";
+    phaseColor = "text-orange-500 dark:text-orange-400";
   }
 
   const Stat = ({ label, value, sub }: { label: string; value: React.ReactNode; sub?: string }) => (
@@ -193,7 +193,7 @@ function BTCCycleTab() {
           <div className="relative mb-5">
             <div className="h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
               <div
-                className={`h-full rounded-full transition-all duration-700 ${inBear ? "bg-gradient-to-r from-red-400 to-red-500" : "bg-gradient-to-r from-amber-400 to-amber-500"}`}
+                className={`h-full rounded-full transition-all duration-700 ${inBear ? "bg-gradient-to-r from-red-400 to-red-500" : "bg-gradient-to-r from-orange-400 to-orange-500"}`}
                 style={{ width: `${inBear ? bearProgress : bullProgress}%` }}
               />
             </div>
@@ -235,7 +235,7 @@ function BTCCycleTab() {
             <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-300">实时概况</h3>
             <div className="flex items-center gap-2">
               {data && <span className="text-xs text-slate-400">{timeAgo(data.updatedAt)}</span>}
-              {data?.stale && <span className="text-xs text-amber-500 flex items-center gap-1"><AlertCircle className="w-3 h-3" />延迟</span>}
+              {data?.stale && <span className="text-xs text-orange-500 flex items-center gap-1"><AlertCircle className="w-3 h-3" />延迟</span>}
               <button onClick={load} disabled={loading} className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors disabled:opacity-50">
                 <RefreshCw className={`w-3.5 h-3.5 text-slate-400 ${loading ? "animate-spin" : ""}`} />
               </button>
@@ -314,14 +314,14 @@ function BTCCycleTab() {
           <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3">历次减半周期</h3>
           <div className="space-y-2">
             {btcCycles.map((c) => (
-              <div key={c.cycleNum} className={`rounded-lg p-3 ${c.cycleNum === 4 ? "bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800/50" : "bg-slate-50 dark:bg-slate-800/60"}`}>
+              <div key={c.cycleNum} className={`rounded-lg p-3 ${c.cycleNum === 4 ? "bg-orange-50 dark:bg-orange-950/20 border border-orange-200 dark:border-orange-800/50" : "bg-slate-50 dark:bg-slate-800/60"}`}>
                 <div className="flex items-center justify-between mb-1.5">
                   <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">第 {c.cycleNum} 次减半</span>
                   <span className="text-xs font-mono text-slate-400">{c.halvingDate}</span>
                 </div>
                 <div className="grid grid-cols-2 gap-x-4 gap-y-1">
                   <div className="text-xs text-slate-400">减半价 <span className="text-slate-700 dark:text-slate-200 font-medium">${c.halvingPrice.toLocaleString()}</span></div>
-                  <div className="text-xs text-slate-400">高点价 <span className={`font-medium ${c.cycleNum === 4 ? "text-amber-600 dark:text-amber-400" : "text-emerald-600 dark:text-emerald-400"}`}>${c.bullTopPrice.toLocaleString()}</span></div>
+                  <div className="text-xs text-slate-400">高点价 <span className={`font-medium ${c.cycleNum === 4 ? "text-orange-600 dark:text-orange-400" : "text-emerald-600 dark:text-emerald-400"}`}>${c.bullTopPrice.toLocaleString()}</span></div>
                   <div className="text-xs text-slate-400">高点日 <span className="text-slate-600 dark:text-slate-300 font-mono text-xs">{c.bullTopDate || "进行中"}</span></div>
                   <div className="text-xs text-slate-400">天数 <span className="text-slate-700 dark:text-slate-200 font-medium">{c.bullDays > 0 ? `${c.bullDays}天` : "—"}</span></div>
                   <div className="text-xs text-slate-400">奖励 <span className="text-slate-600 dark:text-slate-300">{c.rewardBefore}→{c.rewardAfter} BTC</span></div>
@@ -572,7 +572,7 @@ function ETFTab() {
             <p className="text-sm text-slate-400">核心 ETF 的费率、特点与适用场景</p>
           </div>
           <a href="https://www.wise-etf.com" target="_blank" rel="noopener noreferrer"
-            className="flex items-center gap-1 text-xs text-amber-600 dark:text-amber-400 hover:underline">
+            className="flex items-center gap-1 text-xs text-[var(--sample-link)] hover:underline">
             Wise ETF <ArrowUpRight className="w-3 h-3" />
           </a>
         </div>
@@ -617,7 +617,7 @@ function ETFTab() {
 function ValuationTab() {
   const signalColors = {
     green:  { bg: "bg-emerald-50 dark:bg-emerald-950/30", border: "border-emerald-200 dark:border-emerald-800/50", badge: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300", dot: "bg-emerald-500" },
-    yellow: { bg: "bg-amber-50 dark:bg-amber-950/30",    border: "border-amber-200 dark:border-amber-800/50",    badge: "bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300",    dot: "bg-amber-500" },
+    yellow: { bg: "bg-orange-50 dark:bg-orange-950/30",    border: "border-orange-200 dark:border-orange-800/50",    badge: "bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-300",    dot: "bg-orange-500" },
     red:    { bg: "bg-red-50 dark:bg-red-950/30",        border: "border-red-200 dark:border-red-800/50",        badge: "bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300",            dot: "bg-red-500" },
   };
   return (
@@ -725,13 +725,13 @@ export default function InfoCenterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 relative dot-grid dot-grid-light">
-      <div className="flex h-[calc(100vh-65px)]">
+    <div className="min-h-screen" data-site-canvas>
+      <div className="mx-auto flex min-h-[calc(100dvh-65px)] max-w-[1440px] gap-3 px-3 py-3 lg:px-6 lg:py-5">
         {/* 左侧固定边栏 */}
-        <aside className="w-64 flex-shrink-0 hidden md:flex flex-col border-r border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 backdrop-blur-sm">
+        <aside className="sticky top-20 hidden h-fit max-h-[calc(100dvh-100px)] w-60 shrink-0 flex-col overflow-hidden md:flex" data-site-panel>
           {/* 侧边栏标题 */}
           <div className="px-5 pt-6 pb-4 border-b border-slate-100 dark:border-slate-800">
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-white">资料库</h1>
+            <h1 className="flex items-center gap-2 text-xl font-bold"><span aria-hidden data-site-tile>{currentModule.icon}</span>资料库</h1>
             <p className="text-xs text-slate-400 mt-0.5">精选资料 · 深度内容</p>
           </div>
           <div className="flex-1 overflow-y-auto py-4 px-3 space-y-1">
@@ -741,7 +741,7 @@ export default function InfoCenterPage() {
                   onClick={() => handleModuleChange(mod.id)}
                   className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-colors ${
                     activeModule === mod.id
-                      ? "bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300"
+                      ? "bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300"
                       : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
                   }`}
                 >
@@ -749,14 +749,14 @@ export default function InfoCenterPage() {
                   <span>{mod.label}</span>
                 </button>
                 {activeModule === mod.id && (
-                  <div className="ml-4 mt-1 border-l-2 border-amber-200 dark:border-amber-800/60 pl-3 space-y-0.5">
+                  <div className="ml-4 mt-1 border-l-2 border-blue-200 dark:border-blue-800/60 pl-3 space-y-0.5">
                     {mod.sections.map((sec) => (
                       <button
                         key={sec.id}
                         onClick={() => setActiveSection(sec.id)}
                         className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${
                           activeSection === sec.id
-                            ? "text-amber-600 dark:text-amber-400 font-semibold bg-amber-50/60 dark:bg-amber-900/20"
+                            ? "text-blue-600 dark:text-blue-400 font-semibold bg-blue-50/60 dark:bg-blue-900/20"
                             : "text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
                         }`}
                       >
@@ -771,15 +771,16 @@ export default function InfoCenterPage() {
         </aside>
 
         {/* 主内容区（可滚动） */}
-        <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+        <div className="flex min-w-0 flex-1 flex-col overflow-hidden" data-site-panel>
           {/* 移动端顶部 Tab 导航 */}
           <div className="md:hidden flex-shrink-0 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 py-2 space-y-2">
+            <h1 className="mb-2 flex items-center gap-2 text-lg font-bold"><span aria-hidden data-site-tile>{currentModule.icon}</span>资料库</h1>
             <div className="flex gap-2 overflow-x-auto pb-1">
               {modules.map((mod) => (
                 <button key={mod.id} onClick={() => handleModuleChange(mod.id)}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap flex-shrink-0 transition-colors ${
                     activeModule === mod.id
-                      ? "bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300"
+                      ? "bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300"
                       : "bg-slate-100 dark:bg-slate-800 text-slate-500"
                   }`}
                 >
@@ -792,7 +793,7 @@ export default function InfoCenterPage() {
                 <button key={sec.id} onClick={() => setActiveSection(sec.id)}
                   className={`px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap flex-shrink-0 transition-colors ${
                     activeSection === sec.id
-                      ? "bg-slate-900 dark:bg-white text-white dark:text-slate-900"
+                      ? "bg-[var(--sample-blue-tint)] text-[var(--sample-blue-ink)]"
                       : "bg-slate-100 dark:bg-slate-800 text-slate-400"
                   }`}
                 >
@@ -803,7 +804,7 @@ export default function InfoCenterPage() {
           </div>
 
           {/* 内容滚动区 */}
-          <main className="flex-1 overflow-y-auto px-6 sm:px-8 py-6">
+          <main className="min-w-0 flex-1 overflow-x-auto p-4 sm:px-7 sm:py-6">
             {renderContent()}
           </main>
         </div>

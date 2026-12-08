@@ -1,7 +1,7 @@
 ---
 id: nasdaq-sp500-bluebook-guide
 seoTitle: Wise 纳指／标普投资蓝皮书：全书导读、在线阅读与 PDF
-slug: nasdaq-sp500-investing-bluebook
+slug: nasdaq-sp500-bluebook
 title: 纳指/标普蓝皮书是什么？创作说明与全书导读
 categoryId: index
 date: 2026-08-26

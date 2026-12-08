@@ -1,6 +1,6 @@
 ---
 id: crypto-transfer-basics
-slug: how-to-transfer-crypto
+slug: transfer-networks
 title: 第一次转币：网络、地址怎么选，怎样确认真正到账？
 seoTitle: USDT 怎么转账？提币网络、地址、Memo 与到账核对
 categoryId: crypto

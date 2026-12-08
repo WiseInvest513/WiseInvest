@@ -130,7 +130,7 @@ export default function FOMCCalendarPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div data-site-canvas className="min-h-screen bg-background text-foreground">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         {/* Back Button */}
         <div className="mb-6">
@@ -144,12 +144,12 @@ export default function FOMCCalendarPage() {
         </div>
 
         {/* Header */}
-        <Card className="mb-6">
+        <Card data-site-hero className="mb-6">
           <CardHeader>
             <div className="flex items-center gap-3">
-              <Calendar className="w-8 h-8 text-amber-600 dark:text-amber-400" />
+              <Calendar className="w-7 h-7 text-[var(--sample-blue-ink)]" />
               <div>
-                <CardTitle className="text-3xl font-serif font-bold">
+                <CardTitle className="text-3xl font-bold tracking-tight">
                   2026 年美联储会议日程
                 </CardTitle>
                 <p className="text-sm text-muted-foreground mt-2">

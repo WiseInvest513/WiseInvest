@@ -1,6 +1,6 @@
 ---
 id: starryblu-passport-kyc
-slug: starryblu-passport-and-kyc-requirements
+slug: starryblu-passport-kyc
 title: StarryBlu 开卡需要护照吗？身份证能不能做 KYC
 categoryId: vcard
 articleType: concept

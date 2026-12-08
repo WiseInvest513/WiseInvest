@@ -1,7 +1,7 @@
 ---
 id: predict
 seoTitle: Predict.fun 怎么用？注册、充值与预测市场结算入门
-slug: predict-fun-beginners-guide
+slug: predict-fun-guide
 guideAudience: 第一次接触 Predict，想先看懂预测市场的人 | 准备了解注册充值和 BTC 短周期市场规则的人
 guideOutcomes: 核对邀请关系、充值币种网络及本人地址 | 认识市场结算规则，并区分图表指标与结果判定
 guidePrepare: 先核对平台地区与年龄条件；充值时只使用本人账户当前生成的地址，不向教程截图里的地址转账。

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { getPrisma, isDatabaseConfigured } from "@/lib/prisma";
-import { isWiseInvestHref, resolveContentItem } from "@/lib/content-access";
+import { resolveSavedContentItem } from "@/lib/content-access";
 import { FAVORITES_PAGE_SIZE } from "@/lib/account-reading";
 
 export const runtime = "nodejs";
@@ -14,10 +14,10 @@ export async function GET(request: Request) {
 
   const href = new URL(request.url).searchParams.get("href");
   if (href !== null) {
-    if (!href.trim() || href.startsWith("//") || !isWiseInvestHref(href)) {
+    const item = resolveSavedContentItem(href);
+    if (!item) {
       return NextResponse.json({ ok: false, message: "Invalid content link" }, { status: 400 });
     }
-    const item = resolveContentItem(href);
     if (!isDatabaseConfigured()) {
       return NextResponse.json({ ok: true, href: item.href, favorited: false, preview: true });
     }

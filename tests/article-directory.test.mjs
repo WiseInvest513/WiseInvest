@@ -4,6 +4,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import ts from 'typescript';
+import { loadTsModule } from './helpers/load-ts-module.mjs';
+const { articleDomains, articleTopics, getCategoryHref } = loadTsModule('lib/article-taxonomy.ts');
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const jsx = (type, props) => ({ type, props });
@@ -25,8 +27,11 @@ function createHarness() {
   const otherRefs = [];
   const module = { exports: {} };
   const requireMock = name => {
+    if (name.endsWith('content-plans.json')) return JSON.parse(fs.readFileSync(path.join(root, 'lib/content-plans.json'), 'utf8'));
     if (name.endsWith('article-url-registry.json')) return { __esModule: true, default: JSON.parse(fs.readFileSync(new URL('../lib/article-url-registry.json', import.meta.url), 'utf8')) };
 
+    if (name === '@/lib/article-taxonomy') return loadTsModule('lib/article-taxonomy.ts');
+    if (name === '@/lib/content-plans') return loadTsModule('lib/content-plans.ts');
     if (name === 'react/jsx-runtime') return { jsx, jsxs: jsx, Fragment: 'fragment' };
     if (name === 'react') return {
       useState: initial => {
@@ -52,12 +57,14 @@ function createHarness() {
     if (name === 'lucide-react') return new Proxy({}, { get: (_, key) => `Icon.${String(key)}` });
     if (name === '@/lib/articles-data') return { categories };
     const seriesModules = {
+      './article-preview-palette': 'app/articles/article-preview-palette.ts',
       './article-routes': 'lib/article-routes.ts', '@/lib/article-routes': 'lib/article-routes.ts',
       '@/lib/article-icons': 'lib/article-icons.ts',
       '@/lib/article-series': 'lib/article-series.ts', './article-series': 'lib/article-series.ts',
       './article-library': 'lib/article-library.ts', './article-uid': 'lib/article-uid.ts',
       '@/lib/article-covers': 'lib/article-covers.ts', '@/lib/series-recommendations': 'lib/series-recommendations.ts',
       './series-article-entry': 'app/articles/series-article-entry.tsx', './series-recommendations': 'app/articles/series-recommendations.tsx',
+      '@/app/articles/content-plans': 'app/articles/content-plans.tsx', './content-plans': 'lib/content-plans.ts',
       './series-favorite-button': 'app/articles/series-favorite-button.tsx',
     };
     if (seriesModules[name]) {
@@ -102,7 +109,7 @@ function nodes(tree, predicate) {
 const first = (tree, type) => nodes(tree, node => node.type === type)[0];
 const desktop = tree => first(tree, 'aside');
 const groupButtons = tree => nodes(desktop(tree), node => node.type === 'button');
-const buttonText = button => button.props.children[1].props.children;
+const buttonText = button => button.props['aria-label']?.replace(/^(展开|收起)/, '').replace(/分类$/, '');
 
 function mockGlobal(context, name, value) {
   const original = Object.getOwnPropertyDescriptor(globalThis, name);
@@ -113,38 +120,26 @@ function mockGlobal(context, name, value) {
   });
 }
 
-test('topic groups include limited offers and every category exactly once, with transfers under accounts', () => {
-  const { articleTopicGroups } = createHarness();
-  assert.deepEqual(articleTopicGroups.map(group => group.name), ['活动与福利', '投资与市场', '投研', '加密与 Web3', '开户与资金', '工具与出海', 'Wise 指南']);
-  assert.deepEqual([...articleTopicGroups.find(group => group.id === 'research').categoryIds], ['earnings', 'industry', 'companies']);
-  const mapped = articleTopicGroups.flatMap(group => group.categoryIds);
-  assert.equal(mapped.length, categories.length);
-  assert.equal(new Set(mapped).size, categories.length);
-  assert.ok(articleTopicGroups.find(group => group.id === 'accounts').categoryIds.includes('transfers'));
-  assert.deepEqual([...mapped].sort(), categories.map(category => category.id).sort());
+test('domains and topics use separate navigation levels without introducing empty categories', () => {
+  const {articleTopicGroups}=createHarness();
+  assert.deepEqual(articleTopicGroups.map(group=>group.id),['etf','us-stocks','crypto','cross-border','ai']);
+  const mapped=articleTopicGroups.flatMap(group=>group.categoryIds);
+  assert.equal(new Set(mapped).size,mapped.length);
+  assert.deepEqual(mapped.slice().sort(),articleTopics.filter(t=>t.navigationVisible).map(t=>t.id).sort());
 });
 
-test('desktop and mobile directories use the existing custom artwork for every category and entry', () => {
-  const tree = createHarness().render({ activeCategoryId: 'domestic', mobileOpen: true });
-  for (const category of categories) {
-    const links = nodes(tree, node => node.type === 'a' && node.props.href === `/articles/${category.id}`);
-    assert.equal(links.length, 2, `${category.id}: desktop and mobile`);
-    for (const link of links) {
-      const icons = nodes(link, node => node.type === 'img');
-      assert.equal(icons.length, 1);
-      assert.equal(icons[0].props.src, `/images/articles/category-icons/${category.id}-ivory.webp`);
-      assert.equal(icons[0].props.alt, '');
-      assert.equal(icons[0].props.width, icons[0].props.height);
-      assert.ok(fs.existsSync(path.join(root, 'public', icons[0].props.src)));
-    }
+test('domain entries navigate independently of accessible topic toggles, with existing artwork', () => {
+  const tree=createHarness().render({activeCategoryId:'banking',mobileOpen:true});
+  for(const domain of articleDomains) {
+    const links=nodes(tree,n=>n.type==='a' && n.props.href===domain.entryPath);
+    assert.equal(links.length,2,domain.id);
+    const icon=nodes(links[0],n=>n.type==='img')[0];
+    assert.ok(icon && fs.existsSync(path.join(root,'public',icon.props.src)));
   }
-  for (const [href, icon] of [['/articles', 'reading'], ['/articles?view=series', 'series'], ['/articles?view=all', 'all']]) {
-    const link = nodes(desktop(tree), node => node.type === 'a' && node.props.href === href)[0];
-    assert.equal(nodes(link, node => node.type === 'img')[0].props.src, `/images/articles/category-icons/${icon}-ivory.webp`);
-  }
-  for (const button of groupButtons(tree)) {
-    assert.equal(nodes(button, node => node.type === 'img').length, 1);
-    assert.equal(nodes(button, node => node.type === 'Icon.ChevronRight').length, 1);
+  for(const button of groupButtons(tree)) {
+    assert.ok(button.props['aria-label']);
+    assert.ok(button.props['aria-controls']);
+    assert.equal(nodes(button,n=>n.type==='a').length,0);
   }
 });
 
@@ -167,40 +162,35 @@ test('series context replaces category navigation with persistent chapters on de
   assert.equal(current.length, 1);
   assert.equal(current[0].props.href, '/articles/outside/12345678?series=sample');
   const planning = nodes(desktopNav, node => node.type === 'details');
-  assert.equal(planning.length, 1);
-  assert.ok(!planning[0].props.open, 'unpublished chapters are collapsed initially');
-  assert.equal(nodes(planning[0], node => node.type === 'a').length, 0, 'unpublished chapters cannot be opened as articles');
+  assert.equal(planning.length, 0, 'arbitrary unlinked objects do not become public To Dos without a planning record');
   const mobileLink = nodes(first(tree, 'Dialog.Content'), node => node.type === 'a' && node.props.href.includes('?series='))[0];
   mobileLink.props.onClick();
   assert.equal(closes, 1);
 });
 
-test('navigation preserves the three entry routes and every category URL without nesting articles', () => {
-  const harness = createHarness();
-  const links = nodes(desktop(harness.render()), node => node.type === 'a');
-  assert.deepEqual(links.slice(0, 3).map(link => link.props.href), ['/articles', '/articles?view=series', '/articles?view=all']);
-  assert.deepEqual(links.filter(link => link.props.className === 'categoryLink').map(link => link.props.href).sort(), categories.map(category => `/articles/${category.id}`).sort());
-  assert.equal(links.length, 3 + categories.length + 1);
-  assert.equal(links.at(-1).props.href, 'https://www.wise-hold.com/');
-  assert.equal(links.at(-1).props.rel, 'noopener noreferrer');
+test('navigation preserves the three library routes and exposes canonical category links', () => {
+  const links=nodes(desktop(createHarness().render()),n=>n.type==='a');
+  assert.deepEqual(links.slice(0,3).map(n=>n.props.href),['/articles','/articles?view=series','/articles?view=all']);
+  assert.deepEqual(links.filter(n=>n.props.className==='categoryLink').map(n=>n.props.href).sort(),articleTopics.filter(t=>t.navigationVisible).map(t=>t.entryPath).sort());
+  assert.equal(links.at(-1).props.href,'https://www.wise-hold.com/');
 });
 
-test('crypto is initially expanded and an active category opens its containing group', () => {
-  const harness = createHarness();
-  const buttons = groupButtons(harness.render({ activeView: null, activeCategoryId: 'bank' }));
-  assert.deepEqual(buttons.filter(button => button.props['aria-expanded']).map(buttonText), ['加密与 Web3', '开户与资金']);
-  assert.deepEqual(buttons.filter(button => button.props['data-active']).map(buttonText), ['开户与资金']);
-  const activeLinks = nodes(desktop(harness.render({ activeCategoryId: 'bank' })), node => node.props['aria-current'] === 'page');
-  assert.deepEqual(activeLinks.map(link => link.props.href), ['/articles/bank']);
+test('only the active domain expands initially; the home page does not favor crypto', () => {
+  assert.equal(groupButtons(createHarness().render()).filter(b=>b.props['aria-expanded']).length,0);
+  const tree=createHarness().render({activeView:null,activeCategoryId:'cross-border-banks'});
+  assert.deepEqual(groupButtons(tree).filter(b=>b.props['aria-expanded']).map(buttonText),['跨境投资']);
+  const active=nodes(desktop(tree),n=>n.props['aria-current']==='page');
+  assert.deepEqual(active.map(n=>n.props.href),['/articles/categories/cross-border/banks']);
 });
 
-test('group controls toggle and reopen the newly active category group after navigation', () => {
-  const harness = createHarness();
-  groupButtons(harness.render()).find(button => buttonText(button) === '加密与 Web3').props.onClick();
-  assert.equal(groupButtons(harness.render()).find(button => buttonText(button) === '加密与 Web3').props['aria-expanded'], false);
-  harness.render({ activeCategoryId: 'VIP' });
-  harness.runEffects();
-  assert.equal(groupButtons(harness.render({ activeCategoryId: 'VIP' })).find(button => buttonText(button) === 'Wise 指南').props['aria-expanded'], true);
+test('group buttons toggle independently and navigation opens the active domain', () => {
+  const harness=createHarness();
+  groupButtons(harness.render()).find(b=>buttonText(b)==='加密资产').props.onClick();
+  assert.equal(groupButtons(harness.render()).find(b=>buttonText(b)==='加密资产').props['aria-expanded'],true);
+  groupButtons(harness.render()).find(b=>buttonText(b)==='加密资产').props.onClick();
+  assert.equal(groupButtons(harness.render()).find(b=>buttonText(b)==='加密资产').props['aria-expanded'],false);
+  harness.render({activeCategoryId:'us-stocks-companies'});harness.runEffects();
+  assert.equal(groupButtons(harness.render({activeCategoryId:'us-stocks-companies'})).find(b=>buttonText(b)==='美股投资').props['aria-expanded'],true);
 });
 
 test('each accordion controls its own panel and desktop/mobile IDs stay unique', () => {
@@ -208,7 +198,7 @@ test('each accordion controls its own panel and desktop/mobile IDs stay unique',
   const tree = harness.render({ mobileOpen: true });
   const buttons = nodes(tree, node => node.type === 'button');
   const panels = nodes(tree, node => node.type === 'ul');
-  assert.equal(new Set(buttons.map(button => button.props['aria-controls'])).size, harness.articleTopicGroups.length * 2);
+  assert.equal(new Set(buttons.map(button => button.props['aria-controls'])).size, harness.articleTopicGroups.filter(group=>group.categoryIds.length).length * 2);
   // Capture each navigation render together because useId is scoped per instance.
   const nav = tree.props.children[0].props.children[1];
   const rendered = nav.type(nav.props);

@@ -1,0 +1,298 @@
+/* Editorial sections and their portaled controls use the same palette. */
+:global(body):has(:is(.surface, .interior)) {
+  --sample-ink: #20242c;
+  --sample-muted: #58616f;
+  --sample-canvas: #f2f5fb;
+  --sample-paper: #fff;
+  --sample-soft: #edf1f7;
+  --sample-line: #e2e5ea;
+  --sample-link: #3c57a0;
+  --site-action: #3654a7;
+  --site-action-hover: #29438e;
+  --site-overlay: rgb(20 30 53 / 52%);
+  --site-radius: 14px;
+  --sample-blue: #4a65b8;
+  --sample-shadow: 0 1px 2px rgb(31 42 62 / 4%), 0 5px 14px rgb(31 42 62 / 5%);
+  --sample-red-ink: #a32c49;
+  --sample-red-tint: #ffe7ee;
+  --sample-red-line: #efc0cf;
+  --sample-red-signal: #c93a5e;
+  --sample-yellow-ink: #795313;
+  --sample-yellow-tint: #fbf2d9;
+  --sample-yellow-line: #edddb4;
+  --sample-yellow-signal: #a96816;
+  --sample-blue-ink: #3654a7;
+  --sample-blue-tint: #e9efff;
+  --sample-blue-line: #d2ddf6;
+  --sample-blue-signal: #435fcc;
+  --sample-green-ink: #276a54;
+  --sample-green-tint: #e8f4ed;
+  --sample-green-line: #cfe6da;
+  --sample-green-signal: #30866a;
+  --sample-orange-ink: #984013;
+  --sample-orange-tint: #ffe8d5;
+  --sample-orange-line: #efc19d;
+  --sample-orange-signal: #c25a20;
+}
+
+:global(.dark) :global(body):has(:is(.surface, .interior)) {
+  --sample-ink: #e7e9ed;
+  --sample-muted: #aeb8c6;
+  --sample-canvas: #14171d;
+  --sample-paper: #1b2028;
+  --sample-soft: #252c37;
+  --sample-line: #353d4a;
+  --sample-link: #a7bde5;
+  --site-action: #4666bd;
+  --site-action-hover: #3859b6;
+  --site-overlay: rgb(0 0 0 / 64%);
+  --sample-blue: #91a9d6;
+  --sample-shadow: 0 2px 8px rgb(0 0 0 / 12%);
+  --sample-red-ink: #f5b9b5;
+  --sample-red-tint: #3b252a;
+  --sample-red-line: #654046;
+  --sample-red-signal: #f18a9d;
+  --sample-yellow-ink: #efcf90;
+  --sample-yellow-tint: #382f20;
+  --sample-yellow-line: #635236;
+  --sample-yellow-signal: #e2b960;
+  --sample-blue-ink: #b9c9ff;
+  --sample-blue-tint: #263454;
+  --sample-blue-line: #3d527d;
+  --sample-blue-signal: #a6b9ff;
+  --sample-green-ink: #a9dbc4;
+  --sample-green-tint: #20372e;
+  --sample-green-line: #385d4f;
+  --sample-green-signal: #82c7a9;
+  --sample-orange-ink: #ffc69b;
+  --sample-orange-tint: #39291f;
+  --sample-orange-line: #62412e;
+  --sample-orange-signal: #f0a36b;
+}
+
+:global(body):has(:is(.surface, .interior)) :global([data-sample-tone="red"]) {
+  --sample-tone-ink: var(--sample-red-ink);
+  --sample-tone-tint: var(--sample-red-tint);
+  --sample-tone-line: var(--sample-red-line);
+  --sample-tone-signal: var(--sample-red-signal);
+}
+
+:global(body):has(:is(.surface, .interior)) :global([data-sample-tone="yellow"]) {
+  --sample-tone-ink: var(--sample-orange-ink);
+  --sample-tone-tint: var(--sample-yellow-tint);
+  --sample-tone-line: var(--sample-yellow-line);
+  --sample-tone-signal: var(--sample-yellow-signal);
+}
+
+:global(body):has(:is(.surface, .interior)) :global([data-sample-tone="blue"]) {
+  --sample-tone-ink: var(--sample-blue-ink);
+  --sample-tone-tint: var(--sample-blue-tint);
+  --sample-tone-line: var(--sample-blue-line);
+  --sample-tone-signal: var(--sample-blue-signal);
+}
+
+:global(body):has(:is(.surface, .interior)) :global([data-sample-tone="green"]) {
+  --sample-tone-ink: var(--sample-green-ink);
+  --sample-tone-tint: var(--sample-green-tint);
+  --sample-tone-line: var(--sample-green-line);
+  --sample-tone-signal: var(--sample-green-signal);
+}
+
+:global(body):has(:is(.surface, .interior)) :global([data-sample-tone="orange"]) {
+  --sample-tone-ink: var(--sample-orange-ink);
+  --sample-tone-tint: var(--sample-orange-tint);
+  --sample-tone-line: var(--sample-orange-line);
+  --sample-tone-signal: var(--sample-orange-signal);
+}
+
+.surface, .interior {
+  background: var(--sample-canvas);
+  color: var(--sample-ink);
+  font-family: var(--font-inter), "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.surface :is(a, button, input, select):focus-visible,
+:global(body):has(.interior) :is(a, button, input, select, textarea):focus-visible {
+  outline-color: var(--sample-link);
+  outline-offset: 3px;
+}
+
+/* Shared navigation for editorial sections. */
+:global(body):has(:is(.surface, .interior)) > :global(nav) {
+  min-height: 64px;
+  padding: 0 28px;
+  border-bottom: 1px solid var(--sample-line);
+  background: var(--sample-paper);
+}
+
+:global(body):has(:is(.surface, .interior)) > :global(nav) > div:first-child {
+  height: 64px;
+  max-width: 1600px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--sample-paper);
+  box-shadow: none;
+}
+
+:global(body):has(.interior) > :global(nav) :global(a[aria-current="page"]),
+:global(body):has(.surface[data-editorial-section="articles"]) > :global(nav) :global(a[href="/articles"]),
+:global(body):has(.surface[data-editorial-section="perks"]) > :global(nav) :global(a[href="/perk"]) {
+  color: var(--sample-link);
+  background: var(--sample-blue-tint);
+  border-radius: 7px;
+}
+
+:global(body):has(:is(.surface, .interior)) > :global(nav) :global(a[href="/vip/apply"]),
+:global(body):has(:is(.surface, .interior)) > :global(nav) :global([data-wise-community]) {
+  color: var(--sample-muted);
+  border: 1px solid var(--sample-line);
+  border-radius: 7px;
+  background: var(--sample-paper);
+  box-shadow: none;
+  font-weight: 550;
+}
+
+:global(body):has(:is(.surface, .interior)) > :global(nav) :global(a[href="/vip/apply"]):hover,
+:global(body):has(:is(.surface, .interior)) > :global(nav) :global([data-wise-community]):hover {
+  color: var(--sample-link);
+  background: var(--sample-canvas);
+}
+
+:global(body):has(:is(.surface, .interior)) > :global(nav) :global(a[href="/vip/apply"]) svg {
+  color: var(--sample-orange-ink);
+}
+
+:global(body):has(:is(.surface, .interior)) > :global(nav) svg,
+:global(body):has(:is(.surface, .interior)) :global(#mobile-navigation) svg {
+  color: inherit;
+}
+
+:global(body):has(:is(.surface, .interior)) > :global(nav) :is(
+  button[title="搜索全站"], button[title="重要事件日历"]
+) {
+  color: var(--sample-muted);
+}
+
+:global(body):has(:is(.surface, .interior)) > :global(nav) :global(a[href="/perk"]) svg,
+:global(body):has(:is(.surface, .interior)) :global(#mobile-navigation) :global(a[href="/perk"]) svg {
+  color: var(--sample-orange-ink);
+}
+
+:global(body):has(:is(.surface, .interior)) > :global(nav) :global(a[href="/perk"]) > span:last-child {
+  display: none;
+}
+
+:global(body):has(:is(.surface, .interior)) :global(#mobile-navigation) {
+  border-color: var(--sample-line);
+  background: var(--sample-paper);
+}
+
+:global(body):has(.interior) :global(#mobile-navigation) :global(a[aria-current="page"]),
+:global(body):has(.surface[data-editorial-section="articles"]) :global(#mobile-navigation) :global(a[href="/articles"]),
+:global(body):has(.surface[data-editorial-section="perks"]) :global(#mobile-navigation) :global(a[href="/perk"]) {
+  color: var(--sample-link);
+  background: var(--sample-canvas);
+}
+
+@media (max-width: 767px) {
+  :global(body):has(:is(.surface, .interior)) > :global(nav) { padding-inline: 12px; }
+}
+
+/* The application shell also supplies tokens to dialogs rendered into body. */
+:global(body):has(.interior) {
+  --wise-primary: 54 84 167;
+  --wise-primary-foreground: 255 255 255;
+  --background: 0 0% 100%;
+  --foreground: 220 16% 15%;
+  --muted: 216 38% 95%;
+  --muted-foreground: 217 12% 39%;
+  --border: 218 16% 90%;
+  --input: 218 16% 85%;
+  --ring: 224 46% 50%;
+  --popover: var(--background);
+  --popover-foreground: var(--foreground);
+  --text-primary: var(--foreground);
+  --text-secondary: var(--muted-foreground);
+  --bg-primary: var(--background);
+  --bg-secondary: 220 53% 97%;
+  --bg-tertiary: var(--muted);
+  --border-color: var(--border);
+  accent-color: var(--site-action);
+}
+
+:global(.dark) :global(body):has(.interior) {
+  --wise-primary: 70 102 189;
+  --background: 217 19% 13%;
+  --foreground: 220 14% 92%;
+  --muted: 217 19% 18%;
+  --muted-foreground: 215 17% 73%;
+  --border: 217 16% 25%;
+  --input: 217 16% 31%;
+  --ring: 223 64% 74%;
+  --bg-secondary: 220 18% 10%;
+}
+
+.interior :global([data-site-canvas]) {
+  background: var(--sample-canvas);
+  color: var(--sample-ink);
+}
+
+.interior :global(:is([data-site-panel], [data-site-hero])) {
+  min-width: 0;
+  border: 1px solid var(--sample-line);
+  border-radius: var(--site-radius);
+  background: var(--sample-paper);
+  box-shadow: var(--sample-shadow);
+}
+
+.interior :global([data-site-hero]) {
+  background: linear-gradient(125deg, var(--sample-paper) 48%, color-mix(in srgb, var(--sample-paper), var(--sample-blue-tint) 70%));
+}
+
+:global(body):has(.interior) :global([data-site-tile]) {
+  display: inline-grid;
+  width: 35px;
+  height: 35px;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--sample-tone-line, var(--sample-blue-line));
+  border-radius: 9px;
+  background: linear-gradient(145deg, var(--sample-paper), var(--sample-tone-tint, var(--sample-blue-tint)));
+  color: var(--sample-tone-ink, var(--sample-blue-ink));
+  box-shadow: 0 1px 2px rgb(31 42 62 / 8%);
+}
+
+:global(body):has(.interior) :global([data-site-tile]) svg {
+  width: 18px;
+  height: 18px;
+}
+
+:global(body):has(.interior) :global([data-site-action]) {
+  color: white;
+  border-color: var(--site-action);
+  background: var(--site-action);
+}
+
+:global(body):has(.interior) :global([data-site-action]:not(:disabled):hover) {
+  border-color: var(--site-action-hover);
+  background: var(--site-action-hover);
+}
+
+:global(body):has(.interior) :global([data-wise-dialog-overlay]) {
+  background: var(--site-overlay);
+  backdrop-filter: blur(3px);
+}
+
+:global(body):has(.interior) :global([data-wise-dialog]) {
+  border-radius: var(--site-radius);
+}
+
+:global(body):has(.interior) :global(footer#site-footer) {
+  --ink: var(--sample-ink);
+  --secondary: var(--sample-muted);
+  --muted: var(--sample-muted);
+  --line: var(--sample-line);
+  --accent: var(--sample-link);
+  background: var(--sample-paper);
+}

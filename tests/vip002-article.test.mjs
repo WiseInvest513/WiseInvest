@@ -3,20 +3,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
-import ts from 'typescript';
+import { loadTsModule } from './helpers/load-ts-module.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const raw = fs.readFileSync(path.join(root, 'content/articles/VIP/002.md'), 'utf8');
-const module = { exports: {} };
-const compiled = ts.transpileModule(fs.readFileSync(path.join(root, 'lib/articles-fs.ts'), 'utf8'), {
-  compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS, esModuleInterop: true },
-}).outputText;
-new Function('require', 'module', 'exports', 'process', compiled)(name => {
-  if (name === 'fs') return fs;
-  if (name === 'path') return path;
-  throw new Error(`Unexpected dependency: ${name}`);
-}, module, module.exports, { cwd: () => root });
-const articles = module.exports.loadFsArticles();
+const { loadFsArticles } = loadTsModule('lib/articles-fs.ts');
+const articles = loadFsArticles();
 const article = articles.find(item => item.id === 'VIP002');
 
 test('the new journal loads once under VIP with the supplied title and date', () => {

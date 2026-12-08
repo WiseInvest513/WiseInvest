@@ -1,6 +1,6 @@
 ---
 id: costco-business-earnings
-slug: costco-membership-fees-and-renewal-rates
+slug: costco-membership-renewal
 seoTitle: Costco 靠什么赚钱？会员费、续费率与同店销售分析
 title: Costco 会员费涨了，顾客为什么还愿意回来？
 categoryId: companies

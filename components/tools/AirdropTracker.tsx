@@ -114,7 +114,7 @@ const getStatusColor = (status: AirdropProject["status"]) => {
     case "Claimable":
       return "bg-green-100 text-green-700 border-green-200";
     case "Live":
-      return "bg-yellow-100 text-yellow-700 border-yellow-200";
+      return "bg-blue-100 text-blue-700 border-blue-200";
     case "Snapshot Taken":
       return "bg-blue-100 text-blue-700 border-blue-200";
     default:
@@ -140,7 +140,7 @@ const getProbabilityColor = (probability: AirdropProject["probability"]) => {
     case "High":
       return "bg-green-500";
     case "Medium":
-      return "bg-yellow-500";
+      return "bg-blue-500";
     case "Low":
       return "bg-red-500";
     default:
@@ -264,7 +264,7 @@ export function AirdropTracker() {
             <Button
               onClick={handleScan}
               disabled={isScanning || !walletAddress}
-              className="bg-yellow-400 hover:bg-yellow-500 text-black"
+              className="bg-blue-400 hover:bg-blue-500 text-black"
             >
               {isScanning ? (
                 <>
@@ -312,7 +312,7 @@ export function AirdropTracker() {
                   onClick={() => setSelectedProject(project)}
                   className={`w-full text-left p-4 rounded-lg border-2 transition-all ${
                     isSelected
-                      ? "border-yellow-400 bg-yellow-50 shadow-md"
+                      ? "border-blue-400 bg-blue-50 shadow-md"
                       : "border-slate-200 bg-white hover:border-slate-300 hover:shadow-sm"
                   }`}
                 >
@@ -419,7 +419,7 @@ export function AirdropTracker() {
                           type="checkbox"
                           checked={completed}
                           onChange={() => toggleTask(selectedProject.id, index)}
-                          className="mt-1 w-5 h-5 rounded border-slate-300 text-yellow-400 focus:ring-yellow-400 focus:ring-offset-0"
+                          className="mt-1 w-5 h-5 rounded border-slate-300 text-blue-400 focus:ring-blue-400 focus:ring-offset-0"
                         />
                         <div className="flex-1">
                           <div className="flex items-center gap-2">
@@ -450,7 +450,7 @@ export function AirdropTracker() {
                 {selectedProject.status === "Claimable" ? (
                   <Button
                     onClick={() => openSafeExternalUrl(selectedProject.officialCheckLink)}
-                    className="w-full bg-yellow-400 hover:bg-yellow-500 text-black font-bold py-6 text-lg"
+                    className="w-full bg-blue-400 hover:bg-blue-500 text-black font-bold py-6 text-lg"
                   >
                     <ExternalLink className="h-5 w-5 mr-2" />
                     前往领取页面
@@ -466,7 +466,7 @@ export function AirdropTracker() {
                     </Button>
                     <Button
                       variant="outline"
-                      className="w-full border-yellow-400 text-yellow-600 hover:bg-yellow-50"
+                      className="w-full border-blue-400 text-blue-600 hover:bg-blue-50"
                     >
                       <Zap className="h-4 w-4 mr-2" />
                       查看策略教程

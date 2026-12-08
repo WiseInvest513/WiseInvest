@@ -1,4 +1,5 @@
 "use client";
+import { ContentPlans } from "@/app/articles/content-plans";
 
 import Link from "next/link";
 import Image from "next/image";
@@ -157,10 +158,11 @@ function PathNavigation({ series, reading, articleId, onNavigate }: SeriesReader
           <div id={panelId} hidden={!expanded} aria-labelledby={`${panelId}-toggle`}>
             {stage.resources?.map(resource => <SeriesResource key={resource.href} resource={resource} compact onNavigate={onNavigate} />)}
             <ul className={styles.chapterList}>{stage.chapters.filter(chapter => chapter.href).map(chapter => <li key={chapter.articleId}><Link href={chapter.href!} className={styles.chapter} data-read={progress.isRead(chapter.articleId) || undefined} aria-current={chapter.articleId === articleId ? "page" : undefined} onClick={onNavigate}><BookOpen size={15} aria-hidden="true" /><span>{chapter.title}</span><SeriesTypeBadge /></Link></li>)}</ul>
-            {stage.chapters.some(chapter => !chapter.href) && <details className={styles.plannedNavigation}><summary><span>后续章节<small>筹备中</small></span><ChevronDown size={15} aria-hidden="true" /></summary><ul className={styles.chapterList}>{stage.chapters.filter(chapter => !chapter.href).map(chapter => <li key={chapter.title}><span className={styles.chapter} aria-disabled="true">{chapter.title}<small>待更新</small></span></li>)}</ul></details>}
+            <ContentPlans scope={{ seriesId: series.id, stageId: stage.id }} compact />
           </div>
         </section>;
       })}
+      <ContentPlans scope={{ seriesId: series.id, stageId: null }} compact />
     </nav>
   );
 }
@@ -201,11 +203,9 @@ function SeriesStageOutline({ series, reading, articles = [], isRead }: SeriesRe
         <div className={styles.stageHeading}><span>{String(index + 1).padStart(2, "0")}</span><div><div className={styles.stageTitleRow}><h2 id={`heading-${stage.id}`}>{stage.title}</h2>{reading.returnTo && <Link className={styles.stageReturn} href={reading.returnTo.href}><ArrowLeft size={13} aria-hidden="true" />返回原阶段</Link>}</div><p>{stage.description}</p></div><small>{stage.chapters.filter(chapter => chapter.href).length} 篇文章{stage.resources?.length ? ` · ${stageResourceSummary(stage.resources)}` : ""}</small></div>
         {stage.resources?.map(resource => <SeriesResource key={resource.href} resource={resource} />)}
         <ul className={styles.pathArticles}>{stage.chapters.filter(chapter => chapter.href).map(chapter => <SeriesArticleEntry key={chapter.articleId} chapter={chapter} article={chapter.articleId ? byId.get(chapter.articleId) : undefined} read={isRead(chapter.articleId)} />)}</ul>
-        {stage.chapters.some(chapter => !chapter.href) && <details className={styles.plannedOutline}>
-          <summary><span>后续章节规划<small>{stage.chapters.filter(chapter => !chapter.href).length} 章筹备中</small></span><ChevronDown size={17} aria-hidden="true" /></summary>
-          <ul className={styles.pathArticles}>{stage.chapters.filter(chapter => !chapter.href).map(chapter => <SeriesArticleEntry key={chapter.title} chapter={chapter} />)}</ul>
-        </details>}
+        <ContentPlans scope={{ seriesId: series.id, stageId: stage.id }} articles={articles} />
       </section>)}
+      <ContentPlans scope={{ seriesId: series.id, stageId: null }} articles={articles} />
   </div>;
 }
 
@@ -233,7 +233,6 @@ function StandardSeriesNavigation({ series, reading, articleId, onNavigate }: Se
   const presentation = getPresentation(series);
   const isTopic = series.kind === "topic";
   const published = reading.chapters.filter(chapter => chapter.href);
-  const planned = reading.chapters.filter(chapter => !chapter.href);
   const progress = useReadableSeriesProgress(series, reading, articleId);
   return (
     <nav aria-label={isTopic ? "系列内容" : "系列章节"} className={styles.navigation}>
@@ -259,10 +258,7 @@ function StandardSeriesNavigation({ series, reading, articleId, onNavigate }: Se
           </li>
         ); })}
       </ol>}
-      {planned.length > 0 && <details className={styles.plannedNavigation}>
-        <summary><span>{isTopic ? "后续内容规划" : "独立章节规划"}<small>{planned.length}</small></span><ChevronDown size={15} aria-hidden="true" /></summary>
-        <ol className={styles.chapterList}>{planned.map(chapter => <li key={chapter.title}><span className={styles.plannedChapter}><span>{String(chapter.index + 1).padStart(2, "0")}</span>{chapter.title}</span></li>)}</ol>
-      </details>}
+      <ContentPlans scope={{ seriesId: series.id }} compact />
     </nav>
   );
 }
@@ -276,7 +272,7 @@ function StandardSeriesPagination({ series, reading, articleId, compact = false 
   const { previous, next, currentIndex } = reading;
   const isTopic = series.kind === "topic";
   const published = reading.chapters.filter(chapter => chapter.href);
-  const position = reading.stages.length ? `第 ${published.findIndex(chapter => chapter.articleId === articleId) + 1} / ${published.length} 篇` : `第 ${currentIndex + 1} / ${series.chapters.length} ${isTopic ? "篇" : "章"}`;
+  const position = reading.stages.length ? `第 ${published.findIndex(chapter => chapter.articleId === articleId) + 1} / ${published.length} 篇` : `第 ${published.findIndex(chapter => chapter.articleId === articleId) + 1} / ${published.length} ${isTopic ? "篇" : "章"}`;
   const progress = useReadableSeriesProgress(series, reading, articleId);
   return (
     <>{compact && <SeriesReturnNotice reading={reading} />}{compact && <SeriesProgressPanel snapshot={progress.snapshot} ready={progress.ready} disabled={progress.disabled} compact />}
@@ -312,7 +308,6 @@ function StandardOverview({ series, reading, articles = [] }: SeriesReaderContex
   const startHref = reading.existingHref ?? reading.first?.href;
   const isTopic = series.kind === "topic";
   const published = reading.chapters.filter(chapter => chapter.href);
-  const planned = reading.chapters.filter(chapter => !chapter.href);
   const progress = useReadableSeriesProgress(series, reading, undefined, false);
   return (
     <div className={styles.overview}>
@@ -344,17 +339,7 @@ function StandardOverview({ series, reading, articles = [] }: SeriesReaderContex
           {published.map(chapter => <SeriesArticleEntry key={chapter.articleId ?? chapter.title} chapter={chapter} article={chapter.articleId ? byId.get(chapter.articleId) : undefined} read={progress.isRead(chapter.articleId)} />)}
         </ol>}
       </section>}
-      {planned.length > 0 && !reading.stages.length && <details className={styles.plannedOutline}>
-        <summary><span>{isTopic ? "后续内容规划" : "独立章节规划"}<small>{planned.length} {isTopic ? "篇" : "章"}筹备中</small></span><ChevronDown size={17} aria-hidden="true" /></summary>
-        <p>{reading.existingHref ? "可先阅读上方综合教程。以下为待发布的独立章节，发布后会在目录中开放。" : "以下内容正在整理，发布后会在目录中开放。"}</p>
-        <ol className={styles.outline}>
-          {planned.map(chapter => {
-            const detail = presentation.chapters[chapter.index];
-            const Icon = detail?.icon ?? BookOpen;
-            return <li key={chapter.title}><div className={styles.outlineRow} aria-disabled="true"><span className={styles.outlineIcon} data-tone={chapter.index % 3}><Icon size={22} strokeWidth={1.5} aria-hidden="true" /></span><span className={styles.outlineCopy}><span className={styles.outlineTitle}><span className={styles.number}>{String(chapter.index + 1).padStart(2, "0")}</span>{chapter.title}</span>{detail?.summary && <span className={styles.chapterSummary}>{detail.summary}</span>}</span><span className={styles.chapterStatus}>筹备中</span></div></li>;
-          })}
-        </ol>
-      </details>}
+      {!reading.stages.length && <ContentPlans scope={{ seriesId: series.id }} articles={articles} />}
     </div>
   );
 }

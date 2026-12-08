@@ -71,10 +71,10 @@ export function WechatIdForm({ initialWechatId, initialWechatCity = null, autoPr
   return (
     <>
       <Dialog open={open && !saved} onOpenChange={setOpen}>
-        <DialogContent className="max-w-md rounded-3xl border-amber-200 bg-white p-0 dark:border-amber-900/50 dark:bg-slate-950">
-          <div className="border-b border-amber-100 bg-amber-50/80 px-6 py-5 dark:border-amber-900/40 dark:bg-amber-950/30">
+        <DialogContent className="max-w-md rounded-3xl border-[var(--sample-blue-line)] bg-[var(--sample-paper)] p-0">
+          <div className="border-b border-[var(--sample-blue-line)] bg-[var(--sample-blue-tint)] px-6 py-5">
             <DialogHeader>
-              <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-amber-700 shadow-sm dark:bg-slate-900 dark:text-amber-200">
+              <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--sample-paper)] text-[var(--sample-blue-ink)] shadow-sm">
                 <Gift className="h-5 w-5" />
               </div>
               <DialogTitle className="text-xl font-black text-slate-950 dark:text-white">完善 VIP 联系信息</DialogTitle>
@@ -92,7 +92,7 @@ export function WechatIdForm({ initialWechatId, initialWechatCity = null, autoPr
                 maxLength={64}
                 autoComplete="off"
                 autoFocus
-                className="h-12 rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-950 outline-none transition focus:border-amber-400 focus:ring-4 focus:ring-amber-100 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:focus:ring-amber-950/40"
+                className="h-12 rounded-xl border border-[var(--sample-line)] bg-[var(--sample-paper)] px-3 text-sm font-semibold text-slate-950 outline-none transition focus:border-[var(--sample-blue-line)] focus:ring-4 focus:ring-[var(--sample-blue-signal)] dark:text-white"
                 placeholder="请输入可添加的个人微信号"
               />
             </label>
@@ -103,7 +103,7 @@ export function WechatIdForm({ initialWechatId, initialWechatCity = null, autoPr
                 onChange={(event) => setWechatCity(event.target.value)}
                 maxLength={32}
                 autoComplete="address-level2"
-                className="h-12 rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-950 outline-none transition focus:border-amber-400 focus:ring-4 focus:ring-amber-100 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:focus:ring-amber-950/40"
+                className="h-12 rounded-xl border border-[var(--sample-line)] bg-[var(--sample-paper)] px-3 text-sm font-semibold text-slate-950 outline-none transition focus:border-[var(--sample-blue-line)] focus:ring-4 focus:ring-[var(--sample-blue-signal)] dark:text-white"
                 placeholder="例如：上海、深圳、纽约"
               />
             </label>
@@ -114,7 +114,7 @@ export function WechatIdForm({ initialWechatId, initialWechatCity = null, autoPr
               type="button"
               onClick={() => submit({ requireValue: true, closeOnSuccess: true })}
               disabled={isPending}
-              className="h-11 w-full rounded-xl bg-slate-950 text-amber-300 hover:bg-slate-900 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100"
+              className="h-11 w-full rounded-xl bg-[var(--site-action)] text-white hover:bg-[var(--site-action-hover)]"
             >
               <Save className="mr-2 h-4 w-4" />
               {isPending ? "保存中..." : "保存联系信息"}
@@ -124,10 +124,10 @@ export function WechatIdForm({ initialWechatId, initialWechatCity = null, autoPr
         </DialogContent>
       </Dialog>
 
-      <section className="rounded-3xl border border-amber-200 bg-[linear-gradient(135deg,#fffbeb_0%,#ffffff_58%,#fff7ed_100%)] p-6 shadow-sm dark:border-amber-900/50 dark:bg-[linear-gradient(135deg,#1c1405_0%,#0f172a_58%,#111827_100%)] md:p-8">
+      <section className="rounded-3xl border border-[var(--sample-blue-line)] bg-[linear-gradient(135deg,var(--sample-paper),var(--sample-blue-tint))] p-6 shadow-sm md:p-8">
         <div className="grid gap-6 lg:grid-cols-[1fr_420px] lg:items-end">
           <div>
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-200">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--sample-blue-tint)] text-[var(--sample-blue-ink)]">
               <Gift className="h-5 w-5" />
             </div>
             <h2 className="mt-4 text-2xl font-black">完善 VIP 联系方式</h2>
@@ -139,7 +139,7 @@ export function WechatIdForm({ initialWechatId, initialWechatCity = null, autoPr
             </p>
           </div>
 
-          <div className="rounded-2xl border border-white/80 bg-white/90 p-4 shadow-sm dark:border-white/10 dark:bg-slate-950/80">
+          <div className="rounded-2xl border border-white/80 bg-[var(--sample-paper)] p-4 shadow-sm dark:border-white/10">
             <label className="grid gap-2 text-sm font-black text-slate-700 dark:text-slate-200">
               个人微信号
               <input
@@ -147,7 +147,7 @@ export function WechatIdForm({ initialWechatId, initialWechatCity = null, autoPr
                 onChange={(event) => setWechatId(event.target.value)}
                 maxLength={64}
                 autoComplete="off"
-                className="h-12 rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-950 outline-none transition focus:border-amber-400 focus:ring-4 focus:ring-amber-100 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:focus:ring-amber-950/40"
+                className="h-12 rounded-xl border border-[var(--sample-line)] bg-[var(--sample-paper)] px-3 text-sm font-semibold text-slate-950 outline-none transition focus:border-[var(--sample-blue-line)] focus:ring-4 focus:ring-[var(--sample-blue-signal)] dark:text-white"
                 placeholder="请输入可添加的个人微信号"
               />
             </label>
@@ -158,7 +158,7 @@ export function WechatIdForm({ initialWechatId, initialWechatCity = null, autoPr
                 onChange={(event) => setWechatCity(event.target.value)}
                 maxLength={32}
                 autoComplete="address-level2"
-                className="h-12 rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-950 outline-none transition focus:border-amber-400 focus:ring-4 focus:ring-amber-100 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:focus:ring-amber-950/40"
+                className="h-12 rounded-xl border border-[var(--sample-line)] bg-[var(--sample-paper)] px-3 text-sm font-semibold text-slate-950 outline-none transition focus:border-[var(--sample-blue-line)] focus:ring-4 focus:ring-[var(--sample-blue-signal)] dark:text-white"
                 placeholder="例如：上海、深圳、纽约"
               />
             </label>
@@ -166,7 +166,7 @@ export function WechatIdForm({ initialWechatId, initialWechatCity = null, autoPr
               type="button"
               onClick={() => submit({ requireValue: true })}
               disabled={isPending}
-              className="mt-3 h-11 w-full rounded-xl bg-slate-950 text-amber-300 hover:bg-slate-900 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100"
+              className="mt-3 h-11 w-full rounded-xl bg-[var(--site-action)] text-white hover:bg-[var(--site-action-hover)]"
             >
               <Save className="mr-2 h-4 w-4" />
               {isPending ? "保存中..." : saved ? "更新联系信息" : "保存联系信息"}

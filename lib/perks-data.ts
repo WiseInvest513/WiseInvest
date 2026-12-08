@@ -1,3 +1,4 @@
+import { getArticleRoute } from "./article-routes";
 import { legacyChannelProduct } from "@/lib/channel-products";
 
 // ========== Perks Data ==========
@@ -62,7 +63,7 @@ export const perks: Perk[] = [
     code: "WISE6666",
     link: "https://partner.bybit.com/b/WISE6666",
     iconUrl: "https://www.bybit.com",
-    tutorialLink: "/articles/bybit-registration-and-eligibility",
+    tutorialLink: getArticleRoute({ id: "bybit-guide" }),
     color: "#F8A33C",
   },
   legacyChannelProduct("gate", {
@@ -88,7 +89,7 @@ export const perks: Perk[] = [
     code: "ewke85g",
     link: "https://wise.com/invite/ihpc/ewke85g",
     iconUrl: "https://wise.com",
-    tutorialLink: "/articles/wise-account-opening-guide",
+    tutorialLink: getArticleRoute({ id: "wise-register" }),
     color: "#00B9FF",
   },
   {
@@ -102,7 +103,7 @@ export const perks: Perk[] = [
     code: "T659B7",
     link: "https://l.za.group/Dsh3x",
     iconUrl: "https://www.za.group",
-    tutorialLink: "/articles/za-bank-account-opening",
+    tutorialLink: getArticleRoute({ id: "zhongan-register" }),
     color: "#00A0E9",
   },
   {
@@ -158,7 +159,7 @@ export const perks: Perk[] = [
     code: null,
     link: "#",
     iconUrl: "https://www.interactivebrokers.com",
-    tutorialLink: "/articles/interactive-brokers-account-opening",
+    tutorialLink: getArticleRoute({ id: "IBKR" }),
     color: "#003366",
     contactWeChat: true,
     notice: "现已放开注册，可联系博主协助开户",
@@ -174,7 +175,7 @@ export const perks: Perk[] = [
     code: "ckxq",
     link: "https://www.usmart.com/",
     iconUrl: "https://hk.usmartglobal.com/zh-hk",
-    tutorialLink: "/articles/usmart-singapore-account-opening",
+    tutorialLink: getArticleRoute({ id: "usmart-sg" }),
     color: "#FF6B35",
   },
   legacyChannelProduct("fosun", {
@@ -206,7 +207,7 @@ export const perks: Perk[] = [
     code: null,
     link: "https://international.schwab.com/open-account-intro/open-account?country=CH&branchCode=EO",
     iconUrl: "https://international.schwab.com",
-    tutorialLink: "/articles/charles-schwab-account-opening",
+    tutorialLink: getArticleRoute({ id: "jiaxin" }),
     color: "#0073CF",
   },
   {
@@ -220,7 +221,7 @@ export const perks: Perk[] = [
     code: null,
     link: "https://www.firstrade.com/content/zh-tw/accounttypes",
     iconUrl: "https://www.firstrade.com",
-    tutorialLink: "/articles/firstrade-account-opening",
+    tutorialLink: getArticleRoute({ id: "diyi" }),
     color: "#E53935",
   },
   // 虚拟 U 卡
@@ -237,7 +238,7 @@ export const perks: Perk[] = [
     code: "Wise6666",
     link: "https://web3.bitget.com/invite/card/Wise6666?channel=Copylink&utm_source=newInviteRebate&inviteCode=Wise6666",
     iconUrl: "https://www.bitget.com",
-    tutorialLink: "/articles/bitget-wallet-card-eligibility-and-application",
+    tutorialLink: getArticleRoute({ id: "bitget-vcard" }),
     color: "#03C87C",
   },
   {
@@ -251,7 +252,7 @@ export const perks: Perk[] = [
     code: "884823",
     link: "https://www.safepal.com/bank/register?referral=884823",
     iconUrl: "https://www.safepal.com",
-    tutorialLink: "/articles/safepal-fiat24-card-guide",
+    tutorialLink: getArticleRoute({ id: "safepal-vcard" }),
     color: "#4F46E5",
   },
   {
@@ -266,7 +267,7 @@ export const perks: Perk[] = [
     code: "d1wvsq",
     link: "#",
     iconUrl: "https://app.uuwallet.com",
-    tutorialLink: "/articles/uu-wallet-card-application",
+    tutorialLink: getArticleRoute({ id: "UUWallet-vcard" }),
     color: "#7C3AED",
   },
   {
@@ -281,7 +282,7 @@ export const perks: Perk[] = [
     code: "9WJVG9",
     link: "https://benpay.com/card?invite_code=9WJVG9",
     iconUrl: "https://benpay.com",
-    tutorialLink: "/articles/benpay-delta-card-guide",
+    tutorialLink: getArticleRoute({ id: "Benpay-vcard" }),
     color: "#0EA5E9",
   },
   {
@@ -296,7 +297,7 @@ export const perks: Perk[] = [
     code: "JJKZWA4",
     link: "https://www.bybit.com/en/card/",
     iconUrl: "https://www.bybit.com",
-    tutorialLink: "/articles/bybit-card-eligibility-and-application",
+    tutorialLink: getArticleRoute({ id: "bybit-vcard" }),
     color: "#F8A33C",
   },
   {
@@ -309,9 +310,9 @@ export const perks: Perk[] = [
     badge: "新上线",
     claimedCount: 560,
     code: "WISEGGGG",
-    link: "https://www.wise-invest.org/articles/gate-card-application-and-payments",
+    link: `https://www.wise-invest.org${getArticleRoute({ id: "Gate-vcard" })}`,
     iconUrl: "https://www.gate.com",
-    tutorialLink: "https://www.wise-invest.org/articles/gate-card-application-and-payments",
+    tutorialLink: `https://www.wise-invest.org${getArticleRoute({ id: "Gate-vcard" })}`,
     color: "#2354E6",
   },
   // A 股券商
@@ -393,7 +394,7 @@ export const perks: Perk[] = [
     code: "WISE666",
     link: "https://app.stablestock.finance/?join=WISE666",
     iconUrl: "https://app.stablestock.finance",
-    tutorialLink: "/articles/onchain/stablestock",
+    tutorialLink: getArticleRoute({ id: "stablestock" }),
     color: "#0D9488",
     details: [
       "##核心优势",

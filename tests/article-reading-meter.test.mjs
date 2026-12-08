@@ -13,7 +13,7 @@ function load(relative){
  const module={exports:{}};modules.set(file,module);
  const code=ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true}}).outputText;
  new Function('require','module','exports',code)(name=>{
-    if (name.endsWith('article-url-registry.json')) return { __esModule: true, default: JSON.parse(fs.readFileSync(new URL('../lib/article-url-registry.json', import.meta.url), 'utf8')) };
+  if (name.startsWith('./') && name.endsWith('.json')) return JSON.parse(fs.readFileSync(path.resolve(path.dirname(file), name), 'utf8'));
 
   if(name==='fs'||name==='path'||name.startsWith('node:'))return nativeRequire(name);
   if(name==='next/headers')return {cookies:async()=>({get:key=>jar.has(key)?{value:jar.get(key)}:undefined})};
@@ -28,9 +28,14 @@ function load(relative){
  },module,module.exports);return module.exports;
 }
 const meter=load('lib/article-reading-meter.ts'), cookie=load('lib/article-reading-meter-cookie.ts'), server=load('lib/article-reading-meter-server.ts');
-const api=load('app/api/articles/reading/route.ts'), list=load('app/api/articles-fs/route.ts'), page={ default: async ({ params, searchParams }) => { const { categoryId, uid } = await params; const a = load('lib/articles.ts').getAllArticles().find(a => a.categoryId === categoryId && (a.slug === uid || load('lib/article-uid.ts').genUid(a.id) === uid)); if (!a) throw Error('not found'); return load('app/articles/article-page.tsx').renderArticlePage(a, await searchParams); } };
+const api=load('app/api/articles/reading/route.ts'), list=load('app/api/articles-fs/route.ts'), page=load('app/articles/[categoryId]/[uid]/page.tsx');
+const articleListRequest = { nextUrl: new URL('http://localhost/api/articles-fs'), headers: new Headers() };
 const {getAllArticles,getArticleRoute}=load('lib/articles.ts');
 const articles=getAllArticles();const now=Date.now(), key=i=>cookie.readingKey('test-'+i);
+function pageParams(article) {
+ const [, , categoryId, uid] = getArticleRoute(article).split('/');
+ return Promise.resolve({categoryId, uid});
+}
 const req=(id,origin='http://localhost')=>({nextUrl:new URL('http://localhost/api/articles/reading'),headers:new Headers({origin}),json:async()=>({articleId:id})});
 function reset(){jar.clear();tier=null;}
 
@@ -64,9 +69,9 @@ test('real reading endpoint counts 5 and 15 distinct articles, caps at 15, never
 });
 test('locked SSR sends only a prefix and no hidden FAQ/body; canonical and series routes agree',async()=>{
  reset();jar.set(meter.READING_COOKIE,cookie.encodeReadingCookie(Array.from({length:15},(_,i)=>[key(i),Date.now()]),server.readingMeterSecret()));
- const article=articles.find(a=>a.id==='bank-fx-transfer-cost');const uid=getArticleRoute(article).split('/').at(-1);
+ const article=articles.find(a=>a.id==='bank-fx-transfer-cost');
  for(const query of [{},{series:'hk-stock-funding',route:'hk-card-to-hk-broker',fromSeries:'overseas',fromStage:'banks'}]){
-  const tree=await page.default({params:Promise.resolve({categoryId:article.categoryId,uid}),searchParams:Promise.resolve(query)});
+  const tree=await page.default({params:pageParams(article),searchParams:Promise.resolve(query)});
   const props=tree.props.children.find(c=>c.type===ArticlesContent).props;
   assert.equal(props.lockedContent.readingTrial,true);assert.ok(props.initialArticle.content.length<article.content.length*.31);
   assert.ok(article.content.startsWith(props.initialArticle.content));assert.deepEqual(props.initialFaqs,[]);
@@ -81,10 +86,10 @@ test('ordinary members unlock without VIP and registration endpoint stops counti
  const before=jar.get(meter.READING_COOKIE);const result=await api.POST(req(articles[16].id));
  assert.equal(result.body.authenticated,true);assert.equal(result.body.locked,false);assert.equal(jar.get(meter.READING_COOKIE),before);
  const article=articles.find(a=>a.id==='bank-fx-transfer-cost');
- const tree=await page.default({params:Promise.resolve({categoryId:article.categoryId,uid:getArticleRoute(article).split('/').at(-1)}),searchParams:Promise.resolve({})});
+ const tree=await page.default({params:pageParams(article),searchParams:Promise.resolve({})});
  assert.equal(tree.props.children.find(c=>c.type===ArticlesContent).props.initialArticle.content,article.content);
 });
 test('search API never distributes bodies, regardless of guest/member status',async()=>{
- for(const value of [null,'MEMBER']){tier=value;const response=await list.GET();assert.equal(response.body.length,articles.length);assert.ok(response.body.every(a=>!Object.hasOwn(a,'content')&&!Object.hasOwn(a,'guideProfile')));}
+ for(const value of [null,'MEMBER']){tier=value;const response=await list.GET(articleListRequest);assert.equal(response.body.length,articles.length);assert.ok(response.body.every(a=>!Object.hasOwn(a,'content')&&!Object.hasOwn(a,'guideProfile')));}
  reset();assert.equal(await server.requiresReadingRegistration(),false);
 });

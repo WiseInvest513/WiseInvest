@@ -1,7 +1,7 @@
 ---
 id: huili
 seoTitle: 汇立银行 WeLab 开户教程：材料、申请与 FPS 转账
-slug: welab-bank-account-opening
+slug: welab-bank-account
 guideAudience: 准备访港申请汇立账户，想先弄清材料上传细节的读者 | 已开户但不熟悉 FPS 收款登记与跨行转入操作的用户
 guideOutcomes: 处理证明文件保存和上传，区分银行与投资账户申请 | 跟随天星转入汇立的示例，核对手机号关联的实际收款银行
 guidePrepare: 将需要上传的证明保存到手机文件目录，先测试邮箱与漫游短信是否可用；若用 FPS 转入，备好本人转出账户并核对手机号对应的收款银行。

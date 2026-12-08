@@ -1,7 +1,9 @@
 "use client";
 
+import styles from "../practice.module.css";
+
 import { useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Bitcoin, ChevronLeft, ChevronRight } from "lucide-react";
 import { getSafeExternalUrl } from "@/lib/security/external-links";
 import {
   ComposedChart,
@@ -584,31 +586,20 @@ export default function DCAInvestmentPage() {
   const yAxisDomain: [number, number] = [yAxisMin, yAxisMax];
 
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-950">
-      <div className="max-w-7xl mx-auto px-4 py-2 md:py-3">
-        {/* Header - Centered */}
-        <div className="mb-2">
-          <div className="text-center">
-            <div className="flex items-center justify-center gap-3 mb-1">
-            <img
-              src="https://cdn.simpleicons.org/bitcoin/F7931A"
-              alt="BTC"
-              className="w-8 h-8"
-            />
-            <h1 className="font-serif text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white">
-              BTC/ETH 定投
-            </h1>
+    <div className={styles.page}>
+      <div className="max-w-7xl mx-auto px-4 py-5 md:px-6 md:py-7">
+        <header className={styles.hero}>
+          <span className={styles.tile} data-sample-tone="orange"><Bitcoin size={23} aria-hidden="true" /></span>
+          <div>
+            <h1>BTC / ETH 定投实盘</h1>
+            <p>BTC / ETH 收益曲线与每周定投明细</p>
           </div>
-            <p className="text-slate-600 dark:text-slate-400 text-sm md:text-base">
-            BTC / ETH 收益曲线与每周定投明细
-          </p>
-          </div>
-        </div>
+        </header>
 
-        <section className="mb-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900 md:p-5">
+        <section className={`${styles.panel} mb-4 p-4 md:p-5`}>
           <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-amber-600 dark:text-amber-400">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--sample-blue-ink)]">
                 持续定投
               </p>
               <h2 className="mt-1 text-lg font-black text-slate-900 dark:text-white">
@@ -859,7 +850,7 @@ export default function DCAInvestmentPage() {
             <div>
               <header className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                 <div>
-                  <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-amber-600 dark:text-amber-400">
+                  <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--sample-blue-ink)]">
                     <span className="h-px w-6 bg-amber-500" />
                     DCA · {totalInvestments} 周
                   </div>

@@ -96,7 +96,7 @@ export default function TweetsPage() {
   const getFormatBadgeStyle = (type: string) => {
     const firstType = type.split(",")[0].trim();
     if (firstType === "干货") {
-      return "bg-amber-100 text-amber-800 dark:bg-amber-400/20 dark:text-amber-300 ring-1 ring-amber-200 dark:ring-amber-400/30";
+      return "bg-orange-100 text-orange-800 dark:bg-orange-400/20 dark:text-orange-300 ring-1 ring-orange-200 dark:ring-orange-400/30";
     }
     if (firstType === "教程") {
       return "bg-yellow-100 text-yellow-800 dark:bg-yellow-400/20 dark:text-yellow-300 ring-1 ring-yellow-200 dark:ring-yellow-400/30";
@@ -172,12 +172,12 @@ export default function TweetsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 relative dot-grid">
+    <div className="min-h-screen" data-site-canvas>
       
       <div className="max-w-[1520px] mx-auto flex items-start gap-4 relative px-4 md:px-6 pt-2">
 
         {/* --- LEFT SIDEBAR --- */}
-        <aside className="w-52 shrink-0 sticky top-20 pt-6 self-start max-h-[calc(100vh-80px)] overflow-y-auto hidden md:block scrollbar-hide">
+        <aside className="sticky top-20 hidden max-h-[calc(100dvh-90px)] w-52 shrink-0 self-start overflow-y-auto px-3 py-4 md:block" data-site-panel>
           <div className="px-3 py-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
 
             {/* 推文分类 */}
@@ -194,8 +194,8 @@ export default function TweetsPage() {
                       onClick={() => toggleTopic(topic)}
                       className={`w-full text-center py-1.5 text-xs rounded-full transition-all duration-200 font-medium ${
                         isSelected
-                          ? "bg-amber-400 dark:bg-amber-500 text-slate-900 shadow-sm ring-1 ring-amber-300 dark:ring-amber-400"
-                          : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-amber-50 dark:hover:bg-slate-700 hover:text-slate-800 dark:hover:text-slate-200"
+                          ? "bg-[var(--sample-blue-tint)] text-[var(--sample-blue-ink)] shadow-sm ring-1 ring-blue-300 dark:ring-blue-400"
+                          : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-blue-50 dark:hover:bg-slate-700 hover:text-slate-800 dark:hover:text-slate-200"
                       }`}
                     >
                       {topic}
@@ -222,8 +222,8 @@ export default function TweetsPage() {
                       onClick={() => toggleFormat(format)}
                       className={`w-full text-center py-1.5 text-xs rounded-full transition-all duration-200 font-medium ${
                         isSelected
-                          ? "bg-amber-400 dark:bg-amber-500 text-slate-900 shadow-sm ring-1 ring-amber-300 dark:ring-amber-400"
-                          : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-amber-50 dark:hover:bg-slate-700 hover:text-slate-800 dark:hover:text-slate-200"
+                          ? "bg-[var(--sample-blue-tint)] text-[var(--sample-blue-ink)] shadow-sm ring-1 ring-blue-300 dark:ring-blue-400"
+                          : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-blue-50 dark:hover:bg-slate-700 hover:text-slate-800 dark:hover:text-slate-200"
                       }`}
                     >
                       {format}
@@ -271,7 +271,7 @@ export default function TweetsPage() {
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="检索文章标题..."
-                      className="h-8 w-52 rounded-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 pl-8 pr-3 text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition-all"
+                      className="h-8 w-52 rounded-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 pl-8 pr-3 text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all"
                     />
                   </div>
 
@@ -297,7 +297,7 @@ export default function TweetsPage() {
                   <button
                     type="button"
                     onClick={handleKnowledgeGraphClick}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400 hover:border-amber-300 dark:hover:border-amber-600 hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400 hover:border-blue-300 dark:hover:border-blue-600 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                   >
                     <Network className="w-3.5 h-3.5" />
                     知识图谱
@@ -310,7 +310,7 @@ export default function TweetsPage() {
                       <button
                         key={n}
                         onClick={() => { setPageSize(n); setCurrentPage(1); }}
-                        className={`px-2.5 py-1 rounded-full text-xs font-medium border transition-all ${pageSize === n ? "bg-amber-400 border-amber-400 text-slate-900" : "border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:border-amber-300 dark:hover:border-amber-600"}`}
+                        className={`px-2.5 py-1 rounded-full text-xs font-medium border transition-all ${pageSize === n ? "bg-[var(--sample-blue-tint)] border-[var(--sample-blue-line)] text-[var(--sample-blue-ink)]" : "border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:border-blue-300 dark:hover:border-blue-600"}`}
                       >
                         {n}
                       </button>
@@ -337,8 +337,8 @@ export default function TweetsPage() {
                       onClick={() => toggleTopic(topic)}
                       className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium transition-all ${
                         selectedTopics.includes(topic)
-                          ? "bg-amber-400 text-slate-900"
-                          : "bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:border-amber-300 dark:hover:border-amber-600"
+                          ? "bg-[var(--sample-blue-tint)] text-[var(--sample-blue-ink)]"
+                          : "bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:border-blue-300 dark:hover:border-blue-600"
                       }`}
                     >
                       {topic}<span className="opacity-60">{count}</span>
@@ -401,13 +401,13 @@ export default function TweetsPage() {
                                 : "bg-slate-50/60 dark:bg-slate-900/50"
                             } ${
                               isActiveRow
-                                ? "bg-amber-50 dark:bg-amber-900/10"
-                                : "hover:bg-amber-50/50 dark:hover:bg-slate-800/60"
+                                ? "bg-blue-50 dark:bg-blue-900/10"
+                                : "hover:bg-blue-50/50 dark:hover:bg-slate-800/60"
                             } ${
                               index !== paginatedTweets.length - 1
                                 ? "border-b border-slate-100 dark:border-slate-800/80"
                                 : ""
-                            } ${isHot ? "border-l-2 border-l-amber-400" : "border-l-2 border-l-transparent"}`}
+                            } ${isHot ? "border-l-2 border-l-orange-400" : "border-l-2 border-l-transparent"}`}
                           >
                             {/* 日期 */}
                             <TableCell className="w-36 py-5 pl-4">
@@ -418,7 +418,7 @@ export default function TweetsPage() {
 
                             {/* 标题 */}
                             <TableCell className="py-5 max-w-0">
-                              <span className="block truncate font-semibold text-[16px] leading-snug text-slate-800 dark:text-slate-100 group-hover:text-amber-700 dark:group-hover:text-amber-300 transition-colors">
+                              <span className="block truncate font-semibold text-[16px] leading-snug text-slate-800 dark:text-slate-100 group-hover:text-blue-700 dark:group-hover:text-blue-300 transition-colors">
                                 {renderHighlightedTitle(tweet.title)}
                               </span>
                             </TableCell>
@@ -463,7 +463,7 @@ export default function TweetsPage() {
                                 {/* 进度条 — 加宽 */}
                                 <div className="w-24 h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
                                   <div
-                                    className={`h-full rounded-full transition-all ${isHot ? "bg-gradient-to-r from-amber-400 to-orange-400" : "bg-slate-300 dark:bg-slate-600"}`}
+                                    className={`h-full rounded-full transition-all ${isHot ? "bg-gradient-to-r from-orange-400 to-red-400" : "bg-slate-300 dark:bg-slate-600"}`}
                                     style={{ width: `${viewPercent}%` }}
                                   />
                                 </div>
@@ -500,8 +500,8 @@ export default function TweetsPage() {
                           onClick={() => setCurrentPage(p as number)}
                           className={`min-w-[32px] h-8 px-2 rounded-lg text-xs font-medium transition-all ${
                             currentPage === p
-                              ? "bg-amber-400 text-slate-900 shadow-sm"
-                              : "border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:border-amber-300 dark:hover:border-amber-600"
+                              ? "bg-[var(--sample-blue-tint)] text-[var(--sample-blue-ink)] shadow-sm"
+                              : "border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:border-blue-300 dark:hover:border-blue-600"
                           }`}
                         >
                           {p}

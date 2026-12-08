@@ -1,6 +1,6 @@
 ---
 id: bybit-vcard
-slug: bybit-card-eligibility-and-application
+slug: bybit-card
 guideAudience: 人在大陆、想确认 Bybit Card 现在还能不能办的读者 | 已有 Bybit 账户、准备按真实居住国核对开卡与返现的用户
 guideOutcomes: 先按官方「仅限支持居住国」口径判断大陆用户能不能直接办 | 分清交易所注册、卡片资格与返现活动三件事，并知道不合规时改走哪条对比枢纽
 guidePrepare: 先打开本人 Bybit App 的卡片申请页与官方帮助中心，核对居住国是否在支持列表；不要准备虚假地址或改居住地材料。

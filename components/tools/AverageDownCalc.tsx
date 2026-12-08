@@ -101,13 +101,13 @@ export function AverageDownCalc() {
   const isVictory = calculations.breakEvenMove < 5 && calculations.breakEvenMove > 0;
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-900 py-8 px-4">
+    <div className="pb-8">
       <div className="max-w-6xl mx-auto">
         {/* Back Button */}
         <div className="mb-6">
           <Link
             href="/tools"
-            className="inline-flex items-center text-sm text-slate-600 dark:text-slate-400 hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
+            className="inline-flex items-center text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
           >
             <ArrowLeft className="w-4 h-4 mr-1" />
             返回工具列表
@@ -115,10 +115,10 @@ export function AverageDownCalc() {
         </div>
 
         {/* Main Content Container with Background */}
-        <div className="bg-white dark:bg-[#0a0a0a] rounded-2xl shadow-xl p-6 md:p-8 lg:p-10">
+        <div data-site-panel className="p-4 md:p-6">
           {/* Header */}
           <div className="mb-8">
-            <h1 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-2">
+            <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-2">
               {calculations.isAveragingUp ? "加仓计算器" : "补仓计算器"}
             </h1>
             <p className="text-slate-600 dark:text-slate-400 text-lg">
@@ -192,7 +192,7 @@ export function AverageDownCalc() {
                     <Label className="text-slate-700 dark:text-slate-300 text-lg font-semibold">
                       如果我增加...
                     </Label>
-                    <span className="text-amber-400 font-bold text-xl">
+                    <span className="text-blue-400 font-bold text-xl">
                       {formatCurrency(newInvestment)}
                     </span>
                   </div>
@@ -241,13 +241,13 @@ export function AverageDownCalc() {
             {/* Big Metric Cards */}
             <div className="grid grid-cols-1 gap-4">
               {/* New Average Price - Large Gold Card */}
-              <Card className="bg-gradient-to-br from-amber-50 to-amber-100/50 dark:from-amber-500/20 dark:to-amber-600/20 border-amber-300 dark:border-amber-500/30 shadow-sm">
+              <Card className="bg-gradient-to-br from-blue-50 to-blue-100/50 dark:from-blue-500/20 dark:to-blue-600/20 border-blue-300 dark:border-blue-500/30 shadow-sm">
                 <CardContent className="p-6">
                   <div className="flex items-center gap-3 mb-2">
-                    <DollarSign className="w-6 h-6 text-amber-600 dark:text-amber-400" />
+                    <DollarSign className="w-6 h-6 text-blue-600 dark:text-blue-400" />
                     <p className="text-slate-700 dark:text-slate-300 text-lg font-medium">新平均价格</p>
                   </div>
-                  <p className="text-amber-600 dark:text-amber-400 font-bold text-5xl md:text-6xl mb-2 drop-shadow-[0_0_8px_rgba(255,159,10,0.5)]">
+                  <p className="text-blue-600 dark:text-blue-400 font-bold text-5xl md:text-6xl mb-2 drop-shadow-[0_0_8px_rgba(255,159,10,0.5)]">
                     {formatCurrency(calculations.newAvgPrice)}
                   </p>
                   <p className="text-slate-600 dark:text-slate-400 text-sm">您的新成本基础</p>
@@ -358,7 +358,7 @@ export function AverageDownCalc() {
                 </ResponsiveContainer>
                 <div className="mt-4 flex items-center gap-4 text-sm">
                   <div className="flex items-center gap-2">
-                    <div className="w-4 h-0.5 bg-amber-500 dark:bg-amber-400"></div>
+                    <div className="w-4 h-0.5 bg-blue-500 dark:bg-blue-400"></div>
                     <span className="text-slate-600 dark:text-slate-400">您的平均价格</span>
                   </div>
                   <div className="flex items-center gap-2">

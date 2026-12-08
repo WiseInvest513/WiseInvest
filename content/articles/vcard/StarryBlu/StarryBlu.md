@@ -1,6 +1,6 @@
 ---
 id: StarryBlu-vcard
-slug: starryblu-account-and-card-guide
+slug: starryblu-account
 guideAudience: 有多币种收付款需求，想了解 StarryBlu 支付账户的读者 | 已有香港资金通道，想查看充值、转账和卡片消费衔接的人
 guideOutcomes: 区分支付平台收款资料与直接开立的个人银行存款账户 | 顺着认证、FPS 充值、转出与卡片申请检查资金如何流动
 guidePrepare: 准备本人身份证明及页面要求的地址资料，确认转出账户、收款币种和用途；涉及券商入金时另核对收款信息及附言要求。

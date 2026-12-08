@@ -131,7 +131,8 @@ export default function ShortUrlAdminPage() {
   return (
     <div className="min-h-[70vh] px-4 py-8">
       <div className="max-w-6xl mx-auto">
-        <div className="mb-6">
+        <div className="mb-5 p-5" data-site-hero>
+          <span className="mb-3" data-site-tile><Link2 aria-hidden /></span>
           <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-50">
             短链管理
           </h1>
@@ -143,7 +144,7 @@ export default function ShortUrlAdminPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* 左侧：历史列表 */}
           <div className="lg:col-span-1 order-2 lg:order-1">
-            <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/50 shadow-sm overflow-hidden">
+            <div className="overflow-hidden" data-site-panel>
               <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-700 flex items-center gap-2 text-slate-700 dark:text-slate-300">
                 <History className="w-4 h-4" />
                 <span className="font-medium">历史记录</span>
@@ -168,7 +169,7 @@ export default function ShortUrlAdminPage() {
                         >
                           <div className="flex items-start gap-2">
                             <div className="flex-1 min-w-0">
-                              <p className="font-mono text-xs text-amber-600 dark:text-amber-400 truncate" title={fullShort}>
+                              <p className="font-mono text-xs text-blue-600 dark:text-blue-400 truncate" title={fullShort}>
                                 /s/{item.shortId}
                               </p>
                               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate" title={item.originalUrl}>
@@ -239,7 +240,7 @@ export default function ShortUrlAdminPage() {
                 <Button
                   type="submit"
                   disabled={loading}
-                  className="w-full h-11 bg-amber-500 hover:bg-amber-600 text-slate-900 font-medium"
+                  className="w-full h-11 bg-primary hover:bg-primary/90 text-slate-900 font-medium"
                 >
                   {loading ? (
                     <>
@@ -263,20 +264,20 @@ export default function ShortUrlAdminPage() {
               )}
 
               {shortUrl && (
-                <div className="mt-5 p-4 rounded-lg bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800">
-                  <p className="text-xs text-amber-800 dark:text-amber-200 mb-2">
+                <div className="mt-5 p-4 rounded-lg bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800">
+                  <p className="text-xs text-blue-800 dark:text-blue-200 mb-2">
                     已生成，可随时访问跳转
                   </p>
                   <div className="flex items-center gap-2">
                     <Input
                       readOnly
                       value={shortUrl}
-                      className="font-mono text-sm bg-white dark:bg-slate-900 border-amber-200 dark:border-amber-800"
+                      className="font-mono text-sm bg-white dark:bg-slate-900 border-blue-200 dark:border-blue-800"
                     />
                     <Button
                       variant="outline"
                       size="icon"
-                      className="flex-shrink-0 border-amber-300 dark:border-amber-700"
+                      className="flex-shrink-0 border-blue-300 dark:border-blue-700"
                       onClick={() => {
                         navigator.clipboard.writeText(shortUrl);
                         setCopiedId("__new");

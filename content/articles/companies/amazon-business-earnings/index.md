@@ -1,6 +1,6 @@
 ---
 id: amazon-business-earnings
-slug: amazon-aws-profits-and-free-cash-flow
+slug: aws-profit-amazon-cash-flow
 seoTitle: 亚马逊财报怎么看？AWS 利润与自由现金流为什么不同步
 title: AWS 贡献了亚马逊过半经营利润，自由现金流为什么还在降？
 categoryId: companies

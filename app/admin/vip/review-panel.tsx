@@ -65,7 +65,7 @@ export function ReviewPanel({ id, defaultNote }: ReviewPanelProps) {
         onChange={(event) => setReviewNote(event.target.value)}
         placeholder="例如：未查到该 UID 的 Wise 邀请关系，请确认是否使用 Wise 链接注册；或补充开户时间 / 注册邮箱后重新提交。"
         rows={3}
-        className="w-full resize-none rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-amber-400 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+        className="w-full resize-none rounded-xl border border-[var(--sample-line)] bg-[var(--sample-paper)] px-3 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[var(--sample-blue-line)] dark:text-white"
       />
       <div className="flex flex-wrap gap-2">
         {quickNotes.map((note) => (
@@ -74,7 +74,7 @@ export function ReviewPanel({ id, defaultNote }: ReviewPanelProps) {
             type="button"
             onClick={() => setReviewNote(note)}
             title={note}
-            className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-500 transition hover:border-amber-300 hover:bg-amber-50 hover:text-amber-700 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400 dark:hover:border-amber-800 dark:hover:bg-amber-950/30 dark:hover:text-amber-200"
+            className="rounded-full border border-[var(--sample-line)] bg-[var(--sample-paper)] px-3 py-1.5 text-xs font-bold text-slate-500 transition hover:border-[var(--sample-blue-line)] hover:bg-[var(--site-action-hover)] hover:text-[var(--sample-blue-ink)] dark:text-slate-400 dark:hover:bg-[var(--site-action-hover)]/30"
           >
             {note.slice(0, 12)}...
           </button>
@@ -95,7 +95,7 @@ export function ReviewPanel({ id, defaultNote }: ReviewPanelProps) {
           disabled={isPending}
           onClick={() => review("needs_review")}
           variant="outline"
-          className="rounded-xl border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100 dark:border-amber-900/40 dark:bg-amber-950/30 dark:text-amber-200"
+          className="rounded-xl border-[var(--sample-blue-line)] bg-[var(--sample-blue-tint)] text-[var(--sample-blue-ink)] hover:bg-[var(--sample-blue-tint)]"
         >
           <RotateCcw className="mr-2 h-4 w-4" />
           要求补充

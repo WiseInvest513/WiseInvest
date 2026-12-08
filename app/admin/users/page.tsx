@@ -122,9 +122,9 @@ function userMatchesSourceFilter(
 }
 
 function getTierBadgeClass(tier: string) {
-  if (tier === "VIP_PLUS") return "border-slate-950 bg-slate-950 text-amber-300 dark:border-white dark:bg-white dark:text-slate-950";
-  if (tier === "VIP") return "border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-200";
-  return "border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300";
+  if (tier === "VIP_PLUS") return "border-[var(--site-action)] bg-[var(--site-action)] text-white ";
+  if (tier === "VIP") return "border-[var(--sample-blue-line)] bg-[var(--sample-blue-tint)] text-[var(--sample-blue-ink)]";
+  return "border-[var(--sample-line)] bg-[var(--sample-canvas)] text-slate-600 dark:text-slate-300";
 }
 
 export default async function AdminUsersPage({ searchParams }: AdminUsersPageProps) {
@@ -252,7 +252,7 @@ export default async function AdminUsersPage({ searchParams }: AdminUsersPagePro
 
   return (
     <AdminShell role={adminUser.role}>
-        <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 md:p-8">
+        <section className="rounded-3xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-6 shadow-sm md:p-8">
           <h1 className="font-heading text-3xl font-black md:text-4xl">{isAssistant ? "用户查询" : "用户管理"}</h1>
           {isAssistant ? (
             <p className="mt-2 text-sm leading-7 text-slate-500 dark:text-slate-400">
@@ -266,7 +266,7 @@ export default async function AdminUsersPage({ searchParams }: AdminUsersPagePro
                   { label: "本月注册", count: monthRegistrations, period: `${formatRegistrationTimestamp(registrationWindows.monthStart).date} 至今` },
                   { label: "昨日注册", count: yesterdayRegistrations, period: formatRegistrationTimestamp(registrationWindows.yesterdayStart).date },
                 ].map((stat) => (
-                  <div key={stat.label} className="rounded-2xl border border-slate-200 bg-slate-50/70 px-4 py-4 dark:border-slate-800 dark:bg-slate-950/50">
+                  <div key={stat.label} className="rounded-2xl border border-[var(--sample-line)] bg-[var(--sample-canvas)] px-4 py-4">
                     <dt className="text-sm font-bold text-slate-500 dark:text-slate-400">{stat.label}</dt>
                     <dd className="mt-2">
                       <span className="flex items-baseline gap-1.5">
@@ -288,12 +288,12 @@ export default async function AdminUsersPage({ searchParams }: AdminUsersPagePro
                 name="q"
                 defaultValue={query}
                 placeholder={isAssistant ? "输入用户邮箱查询" : "搜索邮箱、昵称、Wise User ID 或微信号"}
-                className="h-12 w-full rounded-xl border border-slate-200 bg-white pl-10 pr-3 text-sm outline-none focus:border-amber-400 dark:border-slate-700 dark:bg-slate-950"
+                className="h-12 w-full rounded-xl border border-[var(--sample-line)] bg-[var(--sample-paper)] pl-10 pr-3 text-sm outline-none focus:border-[var(--sample-blue-line)]"
               />
             </label>
             {selectedTier !== "ALL" ? <input type="hidden" name="tier" value={selectedTier} /> : null}
             {selectedSource !== "ALL" ? <input type="hidden" name="source" value={selectedSource} /> : null}
-            <button className="h-12 rounded-xl bg-slate-950 px-5 text-sm font-black text-amber-300 dark:bg-white dark:text-slate-950">
+            <button className="h-12 rounded-xl bg-[var(--site-action)] text-white px-5 text-sm font-black">
               搜索
             </button>
           </form>
@@ -307,8 +307,8 @@ export default async function AdminUsersPage({ searchParams }: AdminUsersPagePro
                   href={getUsersFilterHref(query, filter.key, selectedSource)}
                   className={`inline-flex h-10 items-center gap-2 rounded-xl border px-3 text-sm font-black transition ${
                     active
-                      ? "border-slate-950 bg-slate-950 text-amber-300 dark:border-white dark:bg-white dark:text-slate-950"
-                      : "border-slate-200 bg-white text-slate-600 hover:border-amber-300 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300"
+                      ? "border-[var(--site-action)] bg-[var(--site-action)] text-white "
+                      : "border-[var(--sample-line)] bg-[var(--sample-paper)] text-slate-600 hover:border-[var(--sample-blue-line)] dark:text-slate-300"
                   }`}
                 >
                   {filter.label}
@@ -326,8 +326,8 @@ export default async function AdminUsersPage({ searchParams }: AdminUsersPagePro
                   href={getUsersFilterHref(query, selectedTier, filter.key)}
                   className={`inline-flex h-10 items-center rounded-xl border px-3 text-sm font-black transition ${
                     active
-                      ? "border-slate-950 bg-slate-950 text-amber-300 dark:border-white dark:bg-white dark:text-slate-950"
-                      : "border-slate-200 bg-white text-slate-600 hover:border-amber-300 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300"
+                      ? "border-[var(--site-action)] bg-[var(--site-action)] text-white "
+                      : "border-[var(--sample-line)] bg-[var(--sample-paper)] text-slate-600 hover:border-[var(--sample-blue-line)] dark:text-slate-300"
                   }`}
                 >
                   {filter.label}
@@ -337,7 +337,7 @@ export default async function AdminUsersPage({ searchParams }: AdminUsersPagePro
           </div>}
         </section>
 
-        <section className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <section className="overflow-x-auto rounded-2xl border border-[var(--sample-line)] bg-[var(--sample-paper)] shadow-sm">
           <div className={isAssistant ? "min-w-[1040px]" : "min-w-[1320px]"}>
           <div className={`grid ${gridClass} gap-4 border-b border-slate-200 px-5 py-3 text-xs font-black uppercase text-slate-400 dark:border-slate-800`}>
             <span>用户名 / 微信</span>
@@ -384,7 +384,7 @@ export default async function AdminUsersPage({ searchParams }: AdminUsersPagePro
               {!isAssistant && <div className="flex flex-wrap gap-1.5">
                 {providers.length > 0 ? (
                   providers.map((provider) => (
-                    <span key={provider} className="rounded-md border border-slate-200 bg-white px-2 py-1 text-xs font-black leading-none text-slate-600 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200">
+                    <span key={provider} className="rounded-md border border-[var(--sample-line)] bg-[var(--sample-paper)] px-2 py-1 text-xs font-black leading-none text-slate-600 dark:text-slate-200">
                       {provider}
                     </span>
                   ))
@@ -393,7 +393,7 @@ export default async function AdminUsersPage({ searchParams }: AdminUsersPagePro
                 )}
               </div>}
               {!isAssistant && <div className="font-bold">{user._count.partnerAccounts}</div>}
-              <Link href={`/admin/users/${user.id}`} className="font-black text-amber-700 dark:text-amber-300">
+              <Link href={`/admin/users/${user.id}`} className="font-black text-[var(--sample-blue-ink)]">
                 查看
               </Link>
             </div>

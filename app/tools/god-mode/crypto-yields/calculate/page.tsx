@@ -71,7 +71,7 @@ export default function CalculateCryptoYieldsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground p-4 md:p-6">
+    <div data-site-canvas className="min-h-screen bg-background text-foreground p-4 md:p-6">
       <div className="max-w-4xl mx-auto space-y-6">
         {/* Back Button */}
         <div className="mb-4">
@@ -150,7 +150,7 @@ export default function CalculateCryptoYieldsPage() {
 
         {/* Error Display */}
         {error && (
-          <Card className="border-red-500">
+          <Card data-site-hero className="border-red-500">
             <CardContent className="pt-6">
               <p className="text-red-600 dark:text-red-400">❌ {error}</p>
             </CardContent>

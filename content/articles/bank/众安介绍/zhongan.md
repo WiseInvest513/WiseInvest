@@ -1,7 +1,7 @@
 ---
 id: zhongan-intro
 seoTitle: 众安银行怎么用？FPS 转账、ZA Card 与美股交易费用
-slug: za-bank-transfers-cards-and-investing
+slug: za-bank-features
 guideAudience: 已有或准备开立众安账户，想系统了解日常功能的读者 | 想比较转账、ZA Card 消费和银行内投资成本的用户
 guideOutcomes: 按开户、FPS 转账、卡片消费和投资的顺序认识服务 | 将外币消费费用、股票回赠与交易平台费放在一起核算
 guidePrepare: 先选定本次要用的功能，再检查对应权限；转账核对收款银行与限额，刷卡区分港币和外币，投资则准备核对交易单位及税务资料。

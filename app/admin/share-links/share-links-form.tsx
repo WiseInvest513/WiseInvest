@@ -38,7 +38,7 @@ export function ShareLinksForm({ articles }: { articles: ShareArticleOption[] })
   }, [articleQuery, articles]);
 
   return (
-    <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 md:p-8">
+    <section className="rounded-3xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-6 shadow-sm md:p-8">
       <div className="flex flex-wrap gap-2">
         {shortcuts.map((item) => {
           const active = pathInput.trim() === item.path || (item.path === "/" && pathInput.trim() === "");
@@ -50,8 +50,8 @@ export function ShareLinksForm({ articles }: { articles: ShareArticleOption[] })
               className={cn(
                 "inline-flex h-10 items-center rounded-xl border px-3 text-sm font-black transition",
                 active
-                  ? "border-slate-950 bg-slate-950 text-amber-300 dark:border-white dark:bg-white dark:text-slate-950"
-                  : "border-slate-200 bg-white text-slate-600 hover:border-amber-300 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300",
+                  ? "border-[var(--site-action)] bg-[var(--site-action)] text-white "
+                  : "border-[var(--sample-line)] bg-[var(--sample-paper)] text-slate-600 hover:border-[var(--sample-blue-line)] dark:text-slate-300",
               )}
             >
               {item.label}
@@ -66,7 +66,7 @@ export function ShareLinksForm({ articles }: { articles: ShareArticleOption[] })
           value={pathInput}
           onChange={(event) => setPathInput(event.target.value)}
           placeholder="粘贴站内路径或完整 URL，例如 /articles/anthropic-ipo-valuation-analysis"
-          className="mt-2 h-12 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm outline-none focus:border-amber-400 dark:border-slate-700 dark:bg-slate-950"
+          className="mt-2 h-12 w-full rounded-xl border border-[var(--sample-line)] bg-[var(--sample-paper)] px-3 text-sm outline-none focus:border-[var(--sample-blue-line)]"
         />
       </label>
 
@@ -76,11 +76,11 @@ export function ShareLinksForm({ articles }: { articles: ShareArticleOption[] })
           value={articleQuery}
           onChange={(event) => setArticleQuery(event.target.value)}
           placeholder="输入标题或路径，点选后自动填入目标地址"
-          className="mt-2 h-12 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm outline-none focus:border-amber-400 dark:border-slate-700 dark:bg-slate-950"
+          className="mt-2 h-12 w-full rounded-xl border border-[var(--sample-line)] bg-[var(--sample-paper)] px-3 text-sm outline-none focus:border-[var(--sample-blue-line)]"
         />
       </label>
       {articleQuery.trim() ? (
-        <div className="mt-2 divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200 dark:divide-slate-800 dark:border-slate-800">
+        <div className="mt-2 divide-y divide-slate-100 overflow-hidden rounded-2xl border border-[var(--sample-line)] dark:divide-slate-800">
           {matches.length > 0 ? matches.map((article) => (
             <button
               key={article.path}
@@ -89,7 +89,7 @@ export function ShareLinksForm({ articles }: { articles: ShareArticleOption[] })
                 setPathInput(article.path);
                 setArticleQuery("");
               }}
-              className="flex w-full flex-col items-start gap-1 px-4 py-3 text-left transition hover:bg-amber-50 dark:hover:bg-amber-950/20"
+              className="flex w-full flex-col items-start gap-1 px-4 py-3 text-left transition hover:bg-[var(--sample-blue-tint)]"
             >
               <span className="text-sm font-black text-slate-950 dark:text-white">{article.title}</span>
               <span className="font-mono text-xs text-slate-400">{article.path}</span>
@@ -113,8 +113,8 @@ export function ShareLinksForm({ articles }: { articles: ShareArticleOption[] })
                 className={cn(
                   "inline-flex h-10 items-center rounded-xl border px-3 text-sm font-black transition",
                   active
-                    ? "border-slate-950 bg-slate-950 text-amber-300 dark:border-white dark:bg-white dark:text-slate-950"
-                    : "border-slate-200 bg-white text-slate-600 hover:border-amber-300 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300",
+                    ? "border-[var(--site-action)] bg-[var(--site-action)] text-white "
+                    : "border-[var(--sample-line)] bg-[var(--sample-paper)] text-slate-600 hover:border-[var(--sample-blue-line)] dark:text-slate-300",
                 )}
               >
                 {item.label}
@@ -124,13 +124,13 @@ export function ShareLinksForm({ articles }: { articles: ShareArticleOption[] })
         </div>
       </div>
 
-      <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50/80 p-4 dark:border-amber-900/50 dark:bg-amber-950/20">
+      <div className="mt-6 rounded-2xl border border-[var(--sample-blue-line)] bg-[var(--sample-blue-tint)] p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm font-black text-slate-950 dark:text-white">完整链接</p>
           {result.ok ? <CopyButton value={result.url} label="复制链接" /> : null}
         </div>
         {result.ok ? (
-          <p className="mt-3 break-all font-mono text-sm font-bold text-slate-700 dark:text-amber-100">{result.url}</p>
+          <p className="mt-3 break-all font-mono text-sm font-bold text-slate-700">{result.url}</p>
         ) : (
           <p className="mt-3 text-sm text-rose-600 dark:text-rose-300">{result.message}</p>
         )}

@@ -1,7 +1,7 @@
 ---
 id: ucard-comparison
 seoTitle: U 卡怎么选？七款卡的开卡费、消费手续费、返现与支付绑定
-slug: crypto-payment-card-comparison
+slug: payment-card-comparison
 title: 虚拟 U 卡深度对比：Bitget、Bybit、Gate 等七款卡，开卡费、消费成本、返现与支付绑定
 categoryId: vcard
 date: 2026-11-08

@@ -1,7 +1,7 @@
 ---
 id: etf-major-products
 seoTitle: 美股 ETF 怎么选？SPY、VOO、QQQ、VTI 与十只产品对比
-slug: spy-voo-qqq-vti-etf-comparison
+slug: us-etf-comparison
 title: 美股 ETF 怎么选？SPY、QQQ、VTI 等十只产品有什么区别
 categoryId: index
 date: 2026-11-06

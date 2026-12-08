@@ -1,7 +1,7 @@
 ---
 id: jianhang
 seoTitle: 建行亚洲 e 账户开户教程：启用检查与无法入金排查
-slug: ccb-asia-account-opening
+slug: ccb-asia-e-account
 guideAudience: 准备通过手机申请建行亚洲 e 账户的访港读者 | 已取得账号却无法正常入金，想排查账户启用状态的用户
 guideOutcomes: 跟随证件读取与资料提交步骤，分清开户和最终启用状态 | 区分同集团转账、跨境支付通与电汇，核对各自使用条件
 guidePrepare: 除 NFC 读证和入境记录外，先确认 App 中的账户状态与银行启用通知；若已有退汇，保存提示和凭证，不要反复尝试转入。

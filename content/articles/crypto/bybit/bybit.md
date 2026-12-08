@@ -1,14 +1,15 @@
 ---
 id: bybit-guide
 seoTitle: Bybit 大陆还能注册吗？居住地资格、认证与入金
-slug: bybit-registration-and-eligibility
+slug: bybit-signup-requirements
 guideAudience: 想了解 Bybit 账户与链上转入流程，先核对服务资格的读者 | 已有符合条件的账户，需要分清现货订单与活动奖励的人
-guideOutcomes: 从认证和充值记录确认本人可用权限与实际入账 | 依余额所在位置完成资金账户至 UTA 的划转，再查第一笔现货成交 | 分辨邀请返佣、任务奖励与赚币产品的实际成本
+guideOutcomes: 从认证和充值记录确认本人可用权限与实际入账 | 依余额所在位置完成资金账户至 UTA 的划转，再查第一笔现货成交 | 分辨邀请返佣、任务奖励与赚币产品的实际成本，核对普通邀请与 Affiliate 补码边界
 guidePrepare: 先核对 Bybit 对本人地区和身份的服务限制；符合资格后准备真实资料、本人转出账户与安全验证方式，读取实时充值地址和网络。
-guideStatus: 本篇按 2026 年 11 月 7 日读取的官方说明整理文字流程；中国大陆和香港在官方限制名单中，旧图不代表可申请资格，活动数字保留为历史记录。
+guideStatus: 账户资格与原操作流程按 2026 年 11 月 7 日官方说明整理，补码 FAQ 于 2026 年 12 月 8 日另核官方规则；旧图不代表当前可申请资格，活动数字保留为历史记录。
 title: Bybit 还能注册吗？资格、入金与活动规则怎么核对
 categoryId: crypto
 date: 2026-05-02
+updated: 2026-12-08
 readTime: 25
 summary: 先确认服务地区与资格，再看 Bybit 注册、安全验证、链上转入和现货订单；邀请返佣、新手任务与赚币产品分开核对，不把活动数字当成稳定收益。
 ---
@@ -152,7 +153,11 @@ Bybit 的交易、赚币与活动入口需要分别理解：现货是两种资�
 
 ### 邀请码忘了填，能补吗？
 
-以 Bybit 当时的官方规则和客服答复为准。站内目前没有 Bybit 邀请码补填专文，不要套用币安或 Bitget 的补绑时限和入口。不要为了补码注销账户或借用证件。
+**先查原绑定，再分普通邀请与联盟邀请。** 2026-12-08 核对时，[Bybit 账户 FAQ](https://www.bybit.com/en/help-center/article/FAQ-Account-Settings)不支持普通推荐码注册后补加或更换；另有专门的 [Affiliate 码补填说明](https://www.bybit.com/en/help-center/article/How-to-Add-and-Check-Registered-Affiliate-Code)，限定注册 **14 天内**、尚未绑定任何 Affiliate 或推荐人的**主账户**。它只接受 Affiliate 码，不接受普通用户的 Referral 码，也不适用于做市或机构账户。
+
+在网页头像菜单进入 **Account → Account Info**，先查看已登记的 Affiliate 信息。部分联盟会隐藏 ID，页面看不到具体编号不等于没有绑定，可回查最初注册来源。满足上述条件时，官方页面才提供 **Join an Affiliate’s Community**：填联盟码与原因，阅读说明后申请，再回 Account Info 核对结果。没有入口或提示不符合资格时，停止按新注册流程重试。
+
+地区监管仍可能限制加入，成功补入后不能随意取消或更换。这不是所有老账户都能换绑的通道，也不证明本文 WISE6666 对你的账户一定可补。不要为补码注销重注册、借用证件，或把 Bybit Card 的邀请规则套到交易所账户。
 
 如果想继续理解跨交易所转账和活动的区别，可以阅读：
 

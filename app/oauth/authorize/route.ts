@@ -120,96 +120,105 @@ function renderConsentPage({
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>授权 ${escapeHtml(clientName)} 使用 Wise ID</title>
   <style>
-    :root { color-scheme: light; }
+    :root {
+      color-scheme: light;
+      --canvas: #f2f5fb;
+      --paper: #fff;
+      --ink: #20242c;
+      --muted: #58616f;
+      --line: #e2e5ea;
+      --blue-tint: #e9efff;
+      --blue-line: #d2ddf6;
+      --blue-ink: #3654a7;
+      --shadow: 0 1px 2px rgb(31 42 62 / 4%), 0 5px 14px rgb(31 42 62 / 5%);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --canvas: #14171d;
+        --paper: #1b2028;
+        --ink: #e7e9ed;
+        --muted: #aeb8c6;
+        --line: #353d4a;
+        --blue-tint: #263454;
+        --blue-line: #3d527d;
+        --blue-ink: #b9c9ff;
+        --shadow: 0 2px 8px rgb(0 0 0 / 12%);
+      }
+    }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      min-height: 100vh;
+      min-height: 100svh;
       font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: #020617;
-      background:
-        radial-gradient(circle at 20% 16%, rgba(251, 191, 36, 0.2), transparent 32%),
-        linear-gradient(135deg, #f8fafc 0%, #ffffff 48%, #fff7ed 100%);
+      color: var(--ink);
+      background: radial-gradient(ellipse at 24% 14%, var(--blue-tint), transparent 56%), var(--canvas);
       display: grid;
       place-items: center;
-      padding: 24px;
+      padding: 18px;
     }
     .card {
-      width: min(100%, 520px);
-      border: 1px solid #e2e8f0;
-      border-radius: 28px;
-      background: rgba(255, 255, 255, 0.94);
-      box-shadow: 0 28px 80px rgba(15, 23, 42, 0.12);
+      width: min(100%, 510px);
+      border: 1px solid var(--blue-line);
+      border-radius: 16px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
       overflow: hidden;
     }
-    .head { padding: 28px 28px 18px; border-bottom: 1px solid #e2e8f0; }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      border: 1px solid #fde68a;
-      border-radius: 999px;
-      background: #fffbeb;
-      color: #92400e;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 6px 10px;
-      margin-bottom: 14px;
+    .head {
+      padding: 23px 24px 17px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(125deg, var(--paper), var(--blue-tint));
     }
-    h1 { margin: 0; font-size: 28px; line-height: 1.15; }
-    p { margin: 12px 0 0; color: #64748b; line-height: 1.7; font-size: 14px; }
-    .body { padding: 22px 28px 28px; }
+    .badge { color: var(--blue-ink); font-size: 13px; font-weight: 730; margin-bottom: 10px; }
+    h1 { margin: 0; font-size: 25px; line-height: 1.3; overflow-wrap: anywhere; }
+    p { margin: 10px 0 0; color: var(--muted); line-height: 1.72; font-size: 13px; }
+    .body { padding: 15px 24px 24px; }
     .scope {
       display: flex;
       align-items: center;
-      gap: 10px;
-      min-height: 44px;
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 10px 12px;
-      margin-top: 10px;
-      background: #f8fafc;
-      color: #334155;
-      font-weight: 700;
-      font-size: 14px;
+      gap: 9px;
+      min-height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 7px 11px;
+      margin-top: 7px;
+      background: var(--canvas);
+      color: var(--ink);
+      font-weight: 650;
+      font-size: 13px;
+      overflow-wrap: anywhere;
     }
     .dot {
-      width: 18px;
-      height: 18px;
-      border-radius: 999px;
       display: inline-grid;
       place-items: center;
-      background: #fbbf24;
-      color: #020617;
+      flex: none;
+      width: 22px;
+      height: 22px;
+      border: 1px solid var(--blue-line);
+      border-radius: 6px;
+      background: var(--blue-tint);
+      color: var(--blue-ink);
       font-size: 12px;
-      font-weight: 900;
-      flex: 0 0 auto;
+      font-weight: 800;
     }
-    .actions { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; margin-top: 24px; }
+    .actions { display: grid; gap: 8px; grid-template-columns: 1fr 1fr; margin-top: 18px; }
     button {
-      height: 48px;
-      border-radius: 14px;
-      font-weight: 900;
-      font-size: 14px;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      min-height: 43px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
       cursor: pointer;
     }
-    .approve {
-      border: 0;
-      background: #020617;
-      color: #fbbf24;
-    }
-    .deny {
-      border: 1px solid #e2e8f0;
-      background: #ffffff;
-      color: #475569;
-    }
-    .fine { margin-top: 18px; font-size: 12px; color: #94a3b8; }
-    @media (max-width: 520px) {
-      .actions { grid-template-columns: 1fr; }
-      h1 { font-size: 24px; }
+    button:focus-visible { outline: 2px solid var(--blue-ink); outline-offset: 2px; }
+    .approve { border: 1px solid #3654a7; background: #3654a7; color: #fff; }
+    .approve:hover { background: #29438e; }
+    .deny { border: 1px solid var(--line); background: var(--paper); color: var(--ink); }
+    .deny:hover { background: var(--canvas); }
+    .fine { margin-top: 13px; font-size: 11px; }
+    @media (max-width: 440px) {
+      .head, .body { padding-inline: 15px; }
+      h1 { font-size: 22px; }
     }
   </style>
 </head>

@@ -959,7 +959,7 @@ export default function GasTrackerPage() {
 
   if (loading && !currentGasData) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
+      <div data-site-canvas className="min-h-screen">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
           <div className="flex flex-col items-center justify-center py-32">
             <div className="w-16 h-16 border-4 border-amber-400 border-t-transparent rounded-full animate-spin mb-4"></div>
@@ -973,7 +973,7 @@ export default function GasTrackerPage() {
   const rgb = getRGBValues();
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 relative">
+    <div data-site-canvas className="min-h-screen relative">
       {/* Dynamic Mesh Gradient based on active chain */}
       <div 
         className="absolute inset-0 opacity-30 dark:opacity-15 transition-all duration-1000"
@@ -1005,7 +1005,7 @@ export default function GasTrackerPage() {
               <ArrowLeft className="w-4 h-4 mr-1" />
               返回工具列表
             </Link>
-            <h1 className={`font-serif text-4xl md:text-5xl font-bold bg-gradient-to-r ${config.color.gradient} bg-clip-text text-transparent tracking-tight mb-2`}>
+            <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-[var(--sample-ink)] mb-2">
               Network Gas Intelligence
             </h1>
             <p className="text-slate-600 dark:text-slate-400 font-sans">

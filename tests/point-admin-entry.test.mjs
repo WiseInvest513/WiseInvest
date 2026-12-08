@@ -110,7 +110,7 @@ test("admin overview stops before reading data when admin authorization fails", 
 function renderNav(pathname) {
   const { AdminNav } = loadComponent("admin-nav.tsx", {
     "next/navigation": { usePathname: () => pathname },
-    "@/lib/utils": { cn: (...classes) => classes.filter(Boolean).join(" ") },
+    "./admin.module.css": { default: new Proxy({}, { get: (_, key) => key }) },
   });
   return renderToStaticMarkup(createElement(AdminNav));
 }
@@ -131,7 +131,7 @@ test("point sidebar entry stays active for its route and nested edit pages", () 
     const html = renderNav(pathname);
     const pointLink = html.match(/<a\b[^>]*href="\/admin\/point"[^>]*>/)?.[0];
     const overviewLink = html.match(/<a\b[^>]*href="\/admin"[^>]*>/)?.[0];
-    assert.match(pointLink, /bg-slate-950 text-amber-300/);
-    assert.doesNotMatch(overviewLink, /bg-slate-950 text-amber-300/);
+    assert.match(pointLink, /aria-current="page"/);
+    assert.doesNotMatch(overviewLink, /aria-current="page"/);
   }
 });

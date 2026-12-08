@@ -7,6 +7,7 @@ import { ProtectedContentLink } from "@/components/content-access-gate";
 import { ARTICLE_COVER_HEIGHT, ARTICLE_COVER_WIDTH, articleCovers } from "@/lib/article-covers";
 import { getArticleRoute } from "@/lib/article-routes";
 import { categories, subcategories } from "@/lib/articles-data";
+import { getArticleTopicAppearance } from "@/lib/article-topic-appearance";
 import type { ArticleListItem } from "@/lib/articles";
 import styles from "./article-card.module.css";
 
@@ -73,7 +74,10 @@ export function ArticleCard({ article, priority = false, variant = "default" }: 
           <p className={styles.compactSummary}>{article.summary}</p>
           <div className={styles.compactFooter}>
             <div className={styles.compactTopics}>
-              {(cover?.topics ?? [subcategory?.name ?? category?.name ?? "文章"]).map((topic) => <span key={topic}>{topic}</span>)}
+              {(cover?.topics ?? [subcategory?.name ?? category?.name ?? "文章"]).map((topic) => {
+                const appearance = getArticleTopicAppearance(topic);
+                return <span key={topic} className={styles.topicTag} data-topic-tone={appearance.tone} title={appearance.label}>{topic}</span>;
+              })}
             </div>
             <span className={styles.compactAction}>阅读教程<ArrowRight size={15} strokeWidth={1.5} aria-hidden="true" /></span>
           </div>
@@ -100,9 +104,10 @@ export function ArticleCard({ article, priority = false, variant = "default" }: 
         <h2 className="mt-3 line-clamp-3 break-words text-base font-bold leading-6 text-slate-900 [text-wrap:balance] transition-colors group-hover:text-amber-800 dark:text-slate-100 dark:group-hover:text-amber-300">{article.title}</h2>
         <p className="mt-2 line-clamp-3 text-sm leading-6 text-slate-500 dark:text-slate-400">{article.summary}</p>
         <div className="mt-4 flex flex-wrap gap-2">
-          {(cover?.topics ?? [subcategory?.name ?? category?.name ?? "文章"]).map((topic) => (
-            <span key={topic} className="rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] text-slate-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400">{topic}</span>
-          ))}
+          {(cover?.topics ?? [subcategory?.name ?? category?.name ?? "文章"]).map((topic) => {
+            const appearance = getArticleTopicAppearance(topic);
+            return <span key={topic} className={styles.topicTag} data-topic-tone={appearance.tone} title={appearance.label}>{topic}</span>;
+          })}
         </div>
         <div className="mt-auto pt-4">
           <div className="flex items-center justify-between border-t border-slate-100 pt-3 text-sm font-medium text-amber-800 dark:border-slate-800 dark:text-amber-300">

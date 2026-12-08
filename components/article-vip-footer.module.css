@@ -65,3 +65,33 @@
 @media (prefers-reduced-motion: reduce) { .partnerLinks a { transition: none; } }
 
 .policyLink { display: inline-flex; align-items: center; gap: 3px; min-height: 28px; font-size: 11px; color: var(--vip-gold); }
+
+:global([data-article-appearance="silver"]) .root {
+  --vip-ink: var(--sample-ink);
+  --vip-muted: var(--sample-muted);
+  --vip-gold: var(--sample-link);
+  --vip-line: var(--sample-line);
+  --vip-surface: var(--sample-paper);
+}
+
+:global([data-article-appearance="silver"]) .panel {
+  border-color: var(--sample-line);
+}
+
+:global([data-article-appearance="silver"]) .panel .partnerBenefit {
+  color: var(--sample-muted);
+}
+
+:global([data-article-appearance="silver"]) .partnerLinks a {
+  border-color: var(--sample-line);
+  background: var(--sample-canvas);
+}
+
+:global([data-article-appearance="silver"]) .partnerLinks .register {
+  color: var(--sample-link);
+}
+
+:global([data-article-appearance="silver"]) .partnerLinks a:hover {
+  color: var(--sample-link);
+  border-color: var(--sample-link);
+}

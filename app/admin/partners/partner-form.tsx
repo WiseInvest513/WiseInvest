@@ -68,7 +68,7 @@ export function PartnerForm({ partner }: PartnerFormProps) {
   };
 
   return (
-    <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+    <div className="space-y-4 rounded-2xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-5 shadow-sm">
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-lg font-black">{isEdit ? values.name : "新增合作方"}</h2>
         <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-500 dark:bg-slate-800 dark:text-slate-300">
@@ -84,7 +84,7 @@ export function PartnerForm({ partner }: PartnerFormProps) {
             disabled={isEdit}
             onChange={(event) => setValue("slug", event.target.value)}
             placeholder="binance"
-            className="mt-2 rounded-xl border-slate-200 dark:border-slate-700"
+            className="mt-2 rounded-xl border-[var(--sample-line)]"
           />
         </label>
         <label className="text-sm font-bold text-slate-700 dark:text-slate-200">
@@ -93,7 +93,7 @@ export function PartnerForm({ partner }: PartnerFormProps) {
             value={values.name}
             onChange={(event) => setValue("name", event.target.value)}
             placeholder="Binance 币安"
-            className="mt-2 rounded-xl border-slate-200 dark:border-slate-700"
+            className="mt-2 rounded-xl border-[var(--sample-line)]"
           />
         </label>
         <label className="text-sm font-bold text-slate-700 dark:text-slate-200">
@@ -101,7 +101,7 @@ export function PartnerForm({ partner }: PartnerFormProps) {
           <select
             value={values.type}
             onChange={(event) => setValue("type", event.target.value as PartnerFormValues["type"])}
-            className="mt-2 h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none focus:border-amber-400 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+            className="mt-2 h-10 w-full rounded-xl border border-[var(--sample-line)] bg-[var(--sample-paper)] px-3 text-sm text-slate-900 outline-none focus:border-[var(--sample-blue-line)] dark:text-white"
           >
             {Object.entries(partnerTypeLabels).map(([value, label]) => (
               <option key={value} value={value}>
@@ -116,7 +116,7 @@ export function PartnerForm({ partner }: PartnerFormProps) {
             value={values.referralCode}
             onChange={(event) => setValue("referralCode", event.target.value)}
             placeholder="可选"
-            className="mt-2 rounded-xl border-slate-200 dark:border-slate-700"
+            className="mt-2 rounded-xl border-[var(--sample-line)]"
           />
         </label>
         <label className="sm:col-span-2 text-sm font-bold text-slate-700 dark:text-slate-200">
@@ -125,7 +125,7 @@ export function PartnerForm({ partner }: PartnerFormProps) {
             value={values.referralUrl}
             onChange={(event) => setValue("referralUrl", event.target.value)}
             placeholder="https://..."
-            className="mt-2 rounded-xl border-slate-200 dark:border-slate-700"
+            className="mt-2 rounded-xl border-[var(--sample-line)]"
           />
         </label>
         <label className="text-sm font-bold text-slate-700 dark:text-slate-200">
@@ -134,7 +134,7 @@ export function PartnerForm({ partner }: PartnerFormProps) {
             value={values.vipPlusVolumeThreshold}
             onChange={(event) => setValue("vipPlusVolumeThreshold", event.target.value)}
             placeholder="50000"
-            className="mt-2 rounded-xl border-slate-200 dark:border-slate-700"
+            className="mt-2 rounded-xl border-[var(--sample-line)]"
           />
         </label>
       </div>
@@ -145,12 +145,12 @@ export function PartnerForm({ partner }: PartnerFormProps) {
           ["vipPlusEligible", "可授予 SVIP"],
           ["enabled", "启用合作方"],
         ].map(([key, label]) => (
-          <label key={key} className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-sm font-bold dark:border-slate-800">
+          <label key={key} className="flex items-center gap-2 rounded-xl border border-[var(--sample-line)] px-3 py-2 text-sm font-bold">
             <input
               type="checkbox"
               checked={Boolean(values[key as keyof PartnerFormValues])}
               onChange={(event) => setValue(key as keyof PartnerFormValues, event.target.checked as never)}
-              className="h-4 w-4 rounded border-slate-300 text-amber-600"
+              className="h-4 w-4 rounded border-slate-300 text-[var(--sample-blue-ink)]"
             />
             {label}
           </label>
@@ -161,7 +161,7 @@ export function PartnerForm({ partner }: PartnerFormProps) {
         type="button"
         disabled={isPending || !values.slug || !values.name}
         onClick={submit}
-        className="h-11 w-full rounded-xl bg-slate-950 text-amber-300 hover:bg-slate-900 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100"
+        className="h-11 w-full rounded-xl bg-[var(--site-action)] text-white hover:bg-[var(--site-action-hover)]"
       >
         {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : isEdit ? <Save className="mr-2 h-4 w-4" /> : <Plus className="mr-2 h-4 w-4" />}
         {isEdit ? "保存合作方" : "新增合作方"}

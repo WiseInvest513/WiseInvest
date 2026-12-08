@@ -1,7 +1,7 @@
 ---
 id: chatgpt-which-card
 seoTitle: ChatGPT 订阅用什么卡？Bybit、Gate、MP 选卡与付款条件
-slug: cards-for-chatgpt-subscription
+slug: chatgpt-payment-cards
 guideAudience: 准备为 ChatGPT 或 Claude 选择付款卡的大陆读者 | 已有 Bybit Card、Gate Card 或 MPCard，想直接找到订阅步骤的人
 guideOutcomes: 按已有卡、新开卡和材料受限三种情况选择付款路径 | 区分 Wise 实付反馈、卡方产品说明与新用户申请资格，并算清开卡和订阅分别需要的余额
 guidePrepare: 先确认本人实际居住地、现有卡种和资金来源；没有卡时先查申请条件，再决定是否充值。

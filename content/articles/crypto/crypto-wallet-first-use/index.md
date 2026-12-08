@@ -1,7 +1,7 @@
 ---
 id: crypto-wallet-first-use
 seoTitle: MetaMask 钱包怎么用？创建、助记词备份、恢复与收发币
-slug: metamask-wallet-setup-and-recovery
+slug: metamask-setup
 title: 第一次使用自管钱包：创建、备份、恢复与收发币
 categoryId: crypto
 articleType: tutorial
@@ -91,6 +91,8 @@ MetaMask 当前也提供社交账户等创建方式。它们的恢复依赖不�
 发出以后查看交易哈希和状态。等待中不等于失败，链上执行失败也可能消耗已经使用的 Gas；不要因为结果没立刻变化就连续重复发送。普通已确认的链上转账不能像未成交的现货挂单那样撤销。
 
 如果接收方是交易所，链上成功后还要等待平台自己的充值记账；这时沿着上一课的发送记录、链上记录、接收记录三段排查。
+
+[拿到交易哈希后，怎样核对接收地址与平台到账](/articles/crypto/crypto-transaction-confirmed-but-not-received?series=crypto-basics){card}
 
 ## 七、恢复后看不到余额，怎样排查
 

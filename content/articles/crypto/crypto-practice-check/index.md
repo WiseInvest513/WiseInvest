@@ -1,7 +1,7 @@
 ---
 id: crypto-practice-check
 seoTitle: 加密货币入门练习题：现货盈亏、转账到账与钱包授权
-slug: crypto-trading-practice-exercises
+slug: trading-exercises
 title: 学完以后会了吗？买卖、转账与钱包权限综合练习
 categoryId: crypto
 articleType: tutorial

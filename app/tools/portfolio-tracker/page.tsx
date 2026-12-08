@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ChartPie } from "lucide-react";
+import { ToolFrame, ToolHeading } from "../tool-frame";
 import { PortfolioProvider, usePortfolioStore } from "@/lib/portfolio/store";
 import { useAssetPrices, usePortfolioStats, useChartData } from "@/lib/portfolio/hooks";
 import { AssetCommandCenter } from "@/lib/portfolio/components/AssetCommandCenter";
@@ -40,19 +40,13 @@ function PortfolioTrackerContent() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white p-6">
-      <div className="max-w-7xl mx-auto space-y-6">
-        {/* Back Button */}
-        <div className="mb-4">
-          <Link
-            href="/tools"
-            className="inline-flex items-center text-sm text-gray-400 hover:text-white transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4 mr-1" />
-            返回工具列表
-          </Link>
-        </div>
-
+    <ToolFrame wide>
+      <ToolHeading
+        title="投资组合追踪"
+        description="查看资产、持仓和市值变化。"
+        icon={ChartPie}
+      />
+      <div className="space-y-4">
         {/* Component A: Asset Command Center */}
         <AssetCommandCenter
           stats={stats}
@@ -60,7 +54,7 @@ function PortfolioTrackerContent() {
         />
 
         {/* Component B & C: Charts and Holdings */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
           {/* Asset Growth Chart */}
           <AssetGrowthChart data={chartData} />
 
@@ -87,7 +81,7 @@ function PortfolioTrackerContent() {
         onClose={() => setShowAddModal(false)}
         onAdd={handleAddAsset}
       />
-    </div>
+    </ToolFrame>
   );
 }
 

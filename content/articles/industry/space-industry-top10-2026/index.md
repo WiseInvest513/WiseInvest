@@ -1,7 +1,7 @@
 ---
 id: space-industry-top10-2026
 seoTitle: 美股商业航天公司有哪些？SpaceX、Rocket Lab 与 ASTS 对比
-slug: space-industry-stocks-2026
+slug: space-stocks-2026
 title: 2026 商业航天上市公司怎么看？从 SpaceX 到 Rocket Lab
 categoryId: industry
 date: 2026-06-30

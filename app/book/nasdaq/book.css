@@ -1,12 +1,12 @@
 .book-page {
   --book-navy-950: #0d2743;
   --book-navy-900: #12304a;
-  --book-blue-700: #1e5a91;
-  --book-blue-100: #e8f1f7;
-  --book-gold-600: #d99a21;
+  --book-blue-700: var(--sample-blue-ink);
+  --book-blue-100: var(--sample-blue-tint);
+  --book-gold-600: var(--sample-orange-signal);
   --book-ink-900: #182230;
-  --book-text-700: #344054;
-  --book-muted-500: #667085;
+  --book-text-700: var(--sample-ink);
+  --book-muted-500: var(--sample-muted);
   --book-rule-300: #d0d9e2;
   --book-paper: #ffffff;
   --book-paper-soft: #f7f9fc;
@@ -39,8 +39,8 @@
 }
 
 .book-toc-link:hover {
-  background: #fff7ed;
-  color: #b45309;
+  background: var(--sample-blue-tint);
+  color: var(--sample-blue-ink);
 }
 
 .dark .book-toc-link {
@@ -48,8 +48,8 @@
 }
 
 .dark .book-toc-link:hover {
-  background: rgba(120, 53, 15, 0.28);
-  color: #fbbf24;
+  background: var(--sample-blue-tint);
+  color: var(--sample-blue-ink);
 }
 
 .book-reading-shell {
@@ -169,7 +169,7 @@
 
 .dark .book-document code {
   background: #0f172a;
-  color: #fbbf24;
+  color: var(--sample-blue-ink);
 }
 
 .book-pagebreak {

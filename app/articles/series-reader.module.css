@@ -399,3 +399,248 @@ a.articleEntry:hover h3 { color: var(--library-gold); }
   background: #1a2333;
   border-color: #544733;
 }
+
+/* Reading progress appears in the desktop directory and inline on mobile. */
+:global(body:has([data-article-appearance="silver"])) .heading {
+  margin-block: 10px 14px;
+  padding: 11px 11px 13px;
+  border: 1px solid var(--sample-blue-line);
+  border-radius: 10px;
+  background: linear-gradient(142deg, var(--sample-blue-tint), var(--sample-paper) 86%);
+  box-shadow: var(--sample-shadow);
+}
+
+:global(body:has([data-article-appearance="silver"])) .heading .brandMark {
+  margin-bottom: 6px;
+  border: 1px solid var(--sample-blue-line);
+  border-radius: 8px;
+  background: var(--sample-paper);
+}
+
+:global(body:has([data-article-appearance="silver"])) .heading h2 {
+  font-size: 16px;
+  font-weight: 650;
+  text-wrap: pretty;
+}
+
+:global(body:has([data-article-appearance="silver"])) .heading p { margin-top: 3px; }
+
+:global(body:has([data-article-appearance="silver"])) .overviewLink {
+  min-height: 35px;
+  margin: 0 0 4px;
+  padding: 7px 8px;
+}
+
+:global(body:has([data-article-appearance="silver"])) .navStage > div {
+  margin-inline-start: 5px;
+  padding-inline-start: 5px;
+}
+
+:global(body:has([data-article-appearance="silver"])) .navStage .chapter {
+  gap: 5px;
+  padding-inline: 7px;
+}
+
+:global(body:has([data-article-appearance="silver"])) .navStage .typeBadge {
+  padding-inline: 3px;
+  font-size: 9px;
+}
+
+:global(body:has([data-article-appearance="silver"])) :is(.progressPanel, .progressCompact) {
+  padding: 10px 0 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+:global(body:has([data-article-appearance="silver"])) .progressTrack {
+  height: 4px;
+  background: var(--sample-line);
+}
+
+:global(body:has([data-article-appearance="silver"])) .progressTrack > span {
+  background: var(--sample-blue);
+}
+
+:global(body:has([data-article-appearance="silver"])) .progressPercent {
+  color: var(--sample-link);
+  font-weight: 600;
+}
+
+:global(body:has([data-article-appearance="silver"])) .progressActions {
+  margin-top: 4px;
+}
+
+:global(body:has([data-article-appearance="silver"])) .navigation .chapter[aria-current="page"] {
+  background: var(--sample-soft);
+  color: var(--sample-link);
+  box-shadow: inset 2px 0 var(--sample-blue);
+}
+
+:global(body:has([data-article-appearance="silver"])) .navigation :is(.stageToggle > span:first-child, .navStage[data-current="true"] .stageToggle) {
+  color: var(--sample-muted);
+}
+
+:global([data-article-appearance="silver"]) .toolbar {
+  min-height: 32px;
+  gap: 8px;
+  margin-bottom: 6px;
+  padding: 0 0 5px;
+  border-bottom: 1px solid var(--sample-line);
+}
+
+:global([data-article-appearance="silver"]) .position {
+  gap: 7px;
+  color: var(--sample-muted);
+  font-size: 12px;
+}
+
+:global([data-article-appearance="silver"]) .position > svg {
+  color: inherit;
+}
+
+:global([data-article-appearance="silver"]) .position a:hover {
+  color: var(--sample-link);
+}
+
+:global([data-article-appearance="silver"]) .position small {
+  padding-left: 7px;
+  border-left: 1px solid var(--sample-line);
+}
+
+:global([data-article-appearance="silver"]) .arrows > :is(a, button) {
+  border-color: transparent;
+  color: var(--sample-muted);
+}
+
+:global([data-article-appearance="silver"]) .arrows > a:hover {
+  color: var(--sample-link);
+}
+
+:global([data-article-appearance="silver"]) .relatedPaths {
+  margin: 0 0 4px;
+  padding-block: 4px;
+  border-top: 0;
+}
+
+@media (min-width: 768px) {
+  :global([data-article-appearance="silver"]) .progressCompact {
+    display: none;
+  }
+}
+
+:global([data-article-appearance="silver"]) .pageLayout {
+  --series-surface: var(--sample-soft);
+  --series-card: var(--sample-paper);
+  --series-step: var(--sample-canvas);
+  --series-step-line: var(--sample-line);
+}
+
+:global([data-article-appearance="silver"]) .pageLayout .intro {
+  padding: clamp(14px, 2.15vw, 22px);
+  border: 1px solid var(--sample-blue-line);
+  border-radius: 14px;
+  background: linear-gradient(116deg, color-mix(in srgb, var(--sample-blue-tint) 65%, var(--sample-paper)), var(--sample-paper) 70%);
+  box-shadow: var(--sample-shadow);
+}
+
+:global([data-article-appearance="silver"]) .productTitle .brandMark {
+  border: 1px solid var(--sample-blue-line);
+  border-radius: 12px;
+  color: var(--sample-blue-ink);
+  background: var(--sample-paper);
+  box-shadow: 2px 3px 0 var(--sample-blue-line), var(--sample-shadow);
+}
+
+:global([data-article-appearance="silver"]) .productTitle .brandMark img {
+  width: 88%;
+  height: 88%;
+}
+
+:global([data-article-appearance="silver"]) .pageLayout h1 {
+  font-weight: 650;
+  letter-spacing: -.018em;
+  overflow-wrap: anywhere;
+}
+
+:global([data-article-appearance="silver"]) .pageLayout .introduction {
+  padding: 11px 13px;
+  background: var(--sample-paper);
+}
+
+:global([data-article-appearance="silver"]) .start {
+  border-color: var(--sample-blue-line);
+  border-radius: 8px;
+  background: var(--sample-blue-tint);
+  color: var(--sample-blue-ink);
+  font-weight: 650;
+}
+
+:global([data-article-appearance="silver"]) .start:hover {
+  border-color: var(--sample-blue);
+  background: var(--sample-soft);
+}
+
+:global([data-article-appearance="silver"]) .intro .progressPanel {
+  padding-top: 10px;
+  border-top: 1px solid var(--sample-line);
+}
+
+:global([data-article-appearance="silver"]) .pathOverview .stageTabs {
+  border-bottom-color: var(--sample-line);
+}
+
+:global([data-article-appearance="silver"]) .pathOverview .stageTabs a {
+  padding-inline: 9px;
+  border: 1px solid var(--sample-line);
+  background: var(--sample-paper);
+}
+
+:global([data-article-appearance="silver"]) .pathOverview .stageTabs a:hover {
+  border-color: var(--sample-blue-line);
+  color: var(--sample-link);
+  background: var(--sample-blue-tint);
+}
+
+:global([data-article-appearance="silver"]) .pathOverview .stageHeading > span {
+  border-color: var(--sample-blue-line);
+  color: var(--sample-blue-ink);
+  background: var(--sample-blue-tint);
+}
+
+:global([data-article-appearance="silver"]) :is(.chapterIcon, .outlineIcon, .outcomeIcon)[data-tone="0"] {
+  border: 1px solid var(--sample-orange-line);
+  color: var(--sample-orange-ink);
+  background: var(--sample-orange-tint);
+}
+
+:global([data-article-appearance="silver"]) :is(.chapterIcon, .outlineIcon, .outcomeIcon)[data-tone="1"] {
+  border: 1px solid var(--sample-green-line);
+  color: var(--sample-green-ink);
+  background: var(--sample-green-tint);
+}
+
+:global([data-article-appearance="silver"]) :is(.chapterIcon, .outlineIcon, .outcomeIcon)[data-tone="2"] {
+  border: 1px solid var(--sample-blue-line);
+  color: var(--sample-blue-ink);
+  background: var(--sample-blue-tint);
+}
+
+:global([data-article-appearance="silver"]) .pageLayout :is(.articleEntry, .bookResource, .relatedSeriesLink) {
+  border-radius: 11px;
+  background: var(--sample-paper);
+  box-shadow: var(--sample-shadow);
+}
+
+:global([data-article-appearance="silver"]) .pageLayout :is(a.articleEntry, .bookResource, .relatedSeriesLink):hover {
+  border-color: var(--sample-blue);
+}
+
+:global([data-article-appearance="silver"]) .pageLayout .recommendationHeading h2 > svg {
+  box-sizing: content-box;
+  padding: 5px;
+  border: 1px solid var(--sample-green-line);
+  border-radius: 7px;
+  background: var(--sample-green-tint);
+  color: var(--sample-green-ink);
+}

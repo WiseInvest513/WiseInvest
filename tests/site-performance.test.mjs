@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
+import nextTesting from 'next/experimental/testing/server.js';
 import ts from 'typescript';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -41,6 +42,7 @@ function cardHarness() {
     '@/lib/article-covers': { ARTICLE_COVER_WIDTH: 640, ARTICLE_COVER_HEIGHT: 360, articleCovers: { covered: { src: '/images/articles/covers/biance-guide.webp', alt: 'Binance guide', topics: ['Crypto'] } } },
     '@/lib/article-routes': { getArticleRoute: () => '/articles/example-guide' },
     '@/lib/articles-data': { categories: [{ id: 'crypto', name: 'Crypto' }], subcategories: [] },
+    '@/lib/article-topic-appearance': load('lib/article-topic-appearance.ts'),
   });
   const article = { id: 'covered', categoryId: 'crypto', title: 'Guide', summary: 'Summary', readTime: 10, date: '2026-10-10' };
   return { render: (overrides = {}, priority = false) => ArticleCard({ article: { ...article, ...overrides }, priority }) };
@@ -115,6 +117,25 @@ test('development keeps public illustrations immediately revalidatable', async (
   assert.equal(headers.some(rule => rule.headers.some(header => header.key === 'Cache-Control')), false);
 });
 
+test('production serves VIP on the canonical site and preserves URL normalization', async () => {
+  const nextConfig = load('next.config.ts', {
+    './lib/security/content-security-policy': { buildContentSecurityPolicy: () => 'test-csp' },
+  }, { process: { env: { NODE_ENV: 'production' } } }).default;
+  const getResponse = (url) => nextTesting.unstable_getResponseFromNextConfig({
+    url, nextConfig, headers: { host: new URL(url).host },
+  });
+  const canonical = 'https://www.wise-invest.org/vip';
+  const response = await getResponse(canonical);
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('location'), null);
+
+  for (const alias of [canonical + '/', 'https://wise-invest.org/vip']) {
+    const redirect = await getResponse(alias);
+    assert.equal(redirect.status, 308);
+    assert.equal(redirect.headers.get('location'), canonical);
+  }
+});
+
 test('navbar panels are deferred until requested and retain state after closing', () => {
   const slots = [];
   const panels = new Map();
@@ -160,7 +181,9 @@ test('navbar panels are deferred until requested and retain state after closing'
   let tree = render();
   const deferred = [...panels.values()].map(panel => panel.component);
   assert.equal(nodes(tree).some(node => deferred.includes(node.type)), false);
-  for (const [name, title] of [['SearchCommand', '搜索全站'], ['EventCalendar', '重要事件日历'], ['DailyRecommendation', '今日精选']]) {
+  assert.equal(panels.has('DailyRecommendation'), false, 'the navbar does not load a duplicate recommendation panel');
+  assert.equal(nodes(tree).some(node => node.props?.title === '今日精选'), false);
+  for (const [name, title] of [['SearchCommand', '搜索全站'], ['EventCalendar', '重要事件日历']]) {
     const deferredPanel = panels.get(name);
     assert.ok(deferredPanel, `${name} must remain a deferred module`);
     assert.equal(typeof deferredPanel.options.loading, 'function', `${name} retains its loading feedback`);

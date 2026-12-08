@@ -1,0 +1,120 @@
+.section { min-width: 0; }
+.heading, .subheading, .groupHeading, .campaignBrand, .productHeading, .campaignActions { display: flex; align-items: center; }
+.heading { justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.heading h2 { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--sample-ink); font-size: clamp(20px, 2vw, 24px); font-weight: 750; }
+.more, .subheading a, .campaignActions a, .groupFooter { display: inline-flex; align-items: center; gap: 5px; color: var(--sample-link); font-size: 12px; font-weight: 650; }
+.more { min-height: 36px; flex: none; }
+.section a { text-decoration: none; }
+.section a:hover { color: var(--sample-link); }
+.section a:focus-visible { outline: 2px solid var(--sample-link); outline-offset: 4px; border-radius: 5px; }
+.limited { margin-bottom: 20px; }
+.subheading { justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.subheading h3, .standingHeading { display: flex; align-items: center; gap: 7px; margin: 0; color: var(--sample-ink); font-size: 15px; font-weight: 700; }
+.standingHeading { margin-bottom: 10px; }
+.subheading h3 svg { color: var(--sample-link); }
+.campaignGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.campaign { display: flex; flex-direction: column; min-width: 0; padding: 15px; border: 1px solid color-mix(in srgb, var(--sample-line), var(--sample-orange-line) 48%); border-radius: 13px; background: linear-gradient(145deg, color-mix(in srgb, var(--sample-paper), var(--sample-orange-tint) 25%), var(--sample-paper) 65%); }
+.campaignBrand { gap: 9px; }
+.campaignBrand img { flex: none; border-radius: 8px; object-fit: contain; background: white; }
+.campaignBrand h4 { margin: 0; color: var(--sample-ink); font-size: 14px; font-weight: 700; }
+.campaignBrand span { color: var(--sample-muted); font-size: 11px; }
+.window { display: flex; flex-wrap: wrap; gap: 4px; width: fit-content; margin-top: 11px; color: var(--sample-muted); font-size: 10px; font-variant-numeric: tabular-nums; }
+.terms { display: grid; gap: 12px; list-style: none; padding: 0; margin: 12px 0 0; }
+.rewardLine { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 7px; }
+.rewardLine strong { color: var(--sample-ink); font-size: 17px; font-weight: 750; letter-spacing: -.02em; }
+.rewardLine span { color: var(--sample-muted); font-size: 11px; }
+.terms p { color: var(--sample-muted); font-size: 12px; line-height: 1.75; margin: 6px 0 0; overflow-wrap: anywhere; }
+.campaign .rewardLine {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 3px;
+}
+.rewardGift {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  align-self: start;
+  width: 27px;
+  height: 27px;
+  margin-top: 2px;
+  color: var(--sample-red-ink);
+  stroke-width: 1.8;
+}
+.campaign .rewardLine strong {
+  grid-column: 2;
+  color: var(--sample-red-ink);
+  font-size: clamp(22px, 1.8vw, 27px);
+  font-weight: 800;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.campaign .rewardLine span {
+  grid-column: 2;
+  color: var(--sample-red-ink);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.campaignActions { justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 13px; }
+.campaignActions a:last-child { font-size: 10px; color: var(--sample-muted); font-weight: 500; }
+.windowNote { margin: 8px 0 0; color: var(--sample-muted); font-size: 11px; }
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+.group { display: flex; flex-direction: column; min-width: 0; overflow: hidden; padding: 17px; border: 1px solid var(--sample-line); border-radius: 14px; background: var(--sample-paper); }
+.groupHeading { justify-content: space-between; gap: 8px; padding-bottom: 13px; border-bottom: 1px solid var(--sample-line); }
+.groupHeading h3 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 15px; font-weight: 700; color: var(--sample-ink); }
+.groupHeading h3 svg { color: var(--sample-tone-ink); }
+.groupHeading > a { display: grid; place-items: center; width: 27px; height: 27px; color: var(--sample-link); background: var(--sample-tone-tint); border-radius: 7px; }
+.exchangeHighlight { display: flex; align-items: center; gap: 13px; padding-block: 17px 13px; }
+.exchangeHighlight > strong { color: var(--sample-tone-ink); font-size: clamp(35px, 4vw, 44px); font-weight: 800; letter-spacing: -.06em; line-height: 1; }
+.exchangeHighlight b, .exchangeHighlight span { display: block; }
+.exchangeHighlight b { color: var(--sample-ink); font-size: 13px; font-weight: 700; }
+.exchangeHighlight span { color: var(--sample-muted); font-size: 11px; margin-top: 4px; }
+.exchangeList { list-style: none; padding: 0; margin: 0; }
+.exchangeList li + li { border-top: 1px solid var(--sample-line); }
+.exchangeList a { display: flex; align-items: center; gap: 10px; min-height: 63px; padding-block: 9px; color: var(--sample-ink); }
+.exchangeList img, .brokerLogo { flex: none; border-radius: 9px; object-fit: contain; background: white; }
+.exchangeList b, .exchangeList small { display: block; }
+.exchangeList b { font-size: 13px; font-weight: 700; }
+.exchangeList small { color: var(--sample-muted); font-size: 10px; margin-top: 3px; }
+.exchangeList svg, .productHeading > svg { margin-left: auto; flex: none; color: var(--sample-link); }
+.sharedCondition { margin: 12px 0 0; padding-top: 11px; border-top: 1px solid var(--sample-line); color: var(--sample-muted); font-size: 11px; line-height: 1.75; }
+.note { color: var(--sample-muted); font-size: 10px; line-height: 1.7; margin: 7px 0 0; }
+.productList { display: grid; }
+.product { padding-top: 15px; padding-bottom: 16px; min-width: 0; }
+.product + .product { border-top: 1px solid var(--sample-line); }
+.product:last-child { padding-bottom: 0; }
+.productHeading { gap: 10px; color: var(--sample-ink); }
+.productHeading h4 { margin: 0; font-size: 14px; font-weight: 750; line-height: 1.4; }
+.productHeading small { display: block; margin-top: 3px; color: var(--sample-muted); font-size: 11px; }
+.productPhoto { display: block; flex: none; width: 120px; max-width: 42%; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--sample-line); border-radius: 9px; background: var(--sample-canvas); }
+.productPhoto img { width: 100%; height: 100%; object-fit: contain; }
+.product .terms { gap: 9px; margin-top: 11px; }
+.groupFooter { justify-content: space-between; margin-top: auto; padding-top: 18px; }
+@media (max-width: 1050px) {
+  .campaignGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .exchangeGroup { grid-row: span 2; }
+  .group { padding: 15px; }
+}
+@media (max-width: 760px) {
+  .heading { gap: 8px; }
+  .heading h2 { font-size: 20px; gap: 8px; }
+  .heading h2 > span { width: 30px; height: 30px; }
+  .more { font-size: 11px; }
+  .campaignGrid, .gallery { grid-template-columns: minmax(0, 1fr); gap: 11px; }
+  .exchangeGroup { grid-row: auto; }
+  .campaign { padding: 14px; }
+  .campaign .terms { margin-top: 10px; }
+  .campaign .rewardLine strong { font-size: 26px; }
+  .campaign .terms p { font-size: 12px; }
+  .subheading h3 { font-size: 14px; }
+  .subheading a { font-size: 11px; }
+  .windowNote { line-height: 1.6; }
+  .exchangeList { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; }
+  .exchangeList li:nth-child(2) { border-top: 0; }
+  .exchangeList a { gap: 7px; }
+  .exchangeList img { width: 29px; height: 29px; }
+  .exchangeList b { font-size: 12px; }
+  .exchangeList svg { display: none; }
+}

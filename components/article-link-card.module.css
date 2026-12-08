@@ -65,3 +65,33 @@
   .card, .title, .arrow { transition: none; }
   .card:hover .arrow { transform: none; }
 }
+
+:global([data-article-appearance="silver"]) .card {
+  border-color: var(--sample-line);
+  border-radius: 10px;
+  background: var(--sample-paper);
+  color: var(--sample-ink);
+  box-shadow: var(--sample-shadow);
+}
+
+:global([data-article-appearance="silver"]) .card:hover {
+  border-color: var(--sample-link);
+}
+
+:global([data-article-appearance="silver"]) .media {
+  border-color: var(--sample-line);
+  background: var(--sample-canvas);
+  color: var(--sample-muted);
+}
+
+:global([data-article-appearance="silver"]) :is(.meta, .summary) {
+  color: var(--sample-muted);
+}
+
+:global([data-article-appearance="silver"]) .title {
+  color: var(--sample-ink);
+}
+
+:global([data-article-appearance="silver"]) :is(.action, .arrow, .card:hover .title) {
+  color: var(--sample-link);
+}

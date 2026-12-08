@@ -136,23 +136,23 @@ export default function TestDataPage() {
   const getLogColor = (type: LogEntry['type']): string => {
     switch (type) {
       case 'success':
-        return 'text-green-400';
+        return 'text-[var(--sample-green-ink)]';
       case 'error':
-        return 'text-red-400';
+        return 'text-[var(--sample-red-ink)]';
       case 'warning':
-        return 'text-yellow-400';
+        return 'text-[var(--sample-orange-ink)]';
       default:
-        return 'text-gray-300';
+        return 'text-[var(--sample-muted)]';
     }
   };
 
   return (
-    <div className="min-h-screen bg-black text-green-400 font-mono p-8">
+    <div className="min-h-screen text-[var(--sample-ink)] p-4 sm:p-8">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
-        <div className="mb-8 border-b border-green-500/30 pb-4">
+        <div className="mb-6 p-5" data-site-hero>
           <h1 className="text-3xl font-bold mb-2">🔍 网络诊断工具</h1>
-          <p className="text-green-400/60 text-sm">
+          <p className="text-[var(--sample-muted)] text-sm">
             测试本地 Node.js 环境对各数据源的网络连通性
           </p>
         </div>
@@ -163,7 +163,7 @@ export default function TestDataPage() {
             <button
               onClick={() => testSymbol('BTC')}
               disabled={isLoading}
-              className="px-6 py-3 bg-green-500/20 hover:bg-green-500/30 border border-green-500/50 rounded 
+              className="px-4 py-2.5 bg-primary text-primary-foreground hover:bg-primary/90 border border-transparent rounded-lg
                        disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-mono"
             >
               [测试 BTC]
@@ -171,7 +171,7 @@ export default function TestDataPage() {
             <button
               onClick={() => testSymbol('OKB')}
               disabled={isLoading}
-              className="px-6 py-3 bg-green-500/20 hover:bg-green-500/30 border border-green-500/50 rounded 
+              className="px-4 py-2.5 bg-primary text-primary-foreground hover:bg-primary/90 border border-transparent rounded-lg
                        disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-mono"
             >
               [测试 OKB]
@@ -179,7 +179,7 @@ export default function TestDataPage() {
             <button
               onClick={() => testSymbol('QQQ')}
               disabled={isLoading}
-              className="px-6 py-3 bg-green-500/20 hover:bg-green-500/30 border border-green-500/50 rounded 
+              className="px-4 py-2.5 bg-primary text-primary-foreground hover:bg-primary/90 border border-transparent rounded-lg
                        disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-mono"
             >
               [测试 QQQ]
@@ -195,21 +195,21 @@ export default function TestDataPage() {
           </div>
 
           {/* Status Panel */}
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid gap-3 sm:grid-cols-3">
             {['coinpaprika', 'binance', 'okx'].map((source) => (
               <div
                 key={source}
-                className="flex items-center gap-3 p-4 bg-gray-900/50 border border-gray-700 rounded"
+                className="flex items-center gap-3 p-4 bg-background border border-border rounded-xl"
               >
                 <div
                   className={`w-3 h-3 rounded-full ${getStatusColor(source)} transition-colors`}
                 />
                 <span className="text-sm uppercase">{source}</span>
                 {statusMap[source] === 'success' && (
-                  <span className="text-xs text-green-400 ml-auto">✓</span>
+                  <span className="text-xs text-[var(--sample-green-ink)] ml-auto">✓</span>
                 )}
                 {statusMap[source] === 'error' && (
-                  <span className="text-xs text-red-400 ml-auto">✗</span>
+                  <span className="text-xs text-[var(--sample-red-ink)] ml-auto">✗</span>
                 )}
               </div>
             ))}
@@ -218,10 +218,10 @@ export default function TestDataPage() {
 
         {/* Log Display */}
         <div className="mb-8">
-          <h2 className="text-xl font-bold mb-4 border-b border-green-500/30 pb-2">
+          <h2 className="text-xl font-bold mb-4 border-b border-border pb-2">
             📋 实时日志
           </h2>
-          <div className="bg-gray-900/50 border border-gray-700 rounded p-4 h-96 overflow-y-auto font-mono text-sm">
+          <div className="bg-background border border-border rounded-xl p-4 h-96 overflow-y-auto font-mono text-sm">
             {logs.length === 0 ? (
               <div className="text-gray-500 text-center py-8">
                 等待测试开始...
@@ -240,7 +240,7 @@ export default function TestDataPage() {
                   </div>
                 ))}
                 {isLoading && (
-                  <div className="text-green-400 animate-pulse">
+                  <div className="text-[var(--sample-green-ink)] animate-pulse">
                     <span className="text-gray-500 text-xs">
                       {new Date().toLocaleTimeString()}
                     </span>
@@ -254,32 +254,32 @@ export default function TestDataPage() {
 
         {/* Results Summary */}
         {results && (
-          <div className="bg-gray-900/50 border border-gray-700 rounded p-4">
-            <h2 className="text-xl font-bold mb-4 border-b border-green-500/30 pb-2">
+          <div className="bg-background border border-border rounded-xl p-4">
+            <h2 className="text-xl font-bold mb-4 border-b border-border pb-2">
               📊 测试结果摘要
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
               <div>
                 <div className="text-gray-400">总数据源</div>
-                <div className="text-2xl font-bold text-green-400">
+                <div className="text-2xl font-bold text-[var(--sample-green-ink)]">
                   {results.summary.total}
                 </div>
               </div>
               <div>
                 <div className="text-gray-400">成功</div>
-                <div className="text-2xl font-bold text-green-400">
+                <div className="text-2xl font-bold text-[var(--sample-green-ink)]">
                   {results.summary.success}
                 </div>
               </div>
               <div>
                 <div className="text-gray-400">超时</div>
-                <div className="text-2xl font-bold text-yellow-400">
+                <div className="text-2xl font-bold text-[var(--sample-orange-ink)]">
                   {results.summary.timeout}
                 </div>
               </div>
               <div>
                 <div className="text-gray-400">错误</div>
-                <div className="text-2xl font-bold text-red-400">
+                <div className="text-2xl font-bold text-[var(--sample-red-ink)]">
                   {results.summary.error + results.summary.cors}
                 </div>
               </div>
@@ -289,11 +289,11 @@ export default function TestDataPage() {
                 <div className="text-gray-400 mb-2">价格比对</div>
                 <div className="space-y-1">
                   <div>
-                    平均价格: <span className="text-green-400 font-bold">${results.summary.avgPrice.toFixed(2)}</span>
+                    平均价格: <span className="text-[var(--sample-green-ink)] font-bold">${results.summary.avgPrice.toFixed(2)}</span>
                   </div>
                   {results.summary.medianPrice && (
                     <div>
-                      中位数价格: <span className="text-green-400 font-bold">${results.summary.medianPrice.toFixed(2)}</span>
+                      中位数价格: <span className="text-[var(--sample-green-ink)] font-bold">${results.summary.medianPrice.toFixed(2)}</span>
                     </div>
                   )}
                   <div className="text-xs text-gray-500 mt-2">

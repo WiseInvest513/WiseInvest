@@ -240,17 +240,16 @@ export function DcaBattingZone() {
 
   return (
     <div className="space-y-6">
-      <section className="overflow-hidden rounded-3xl border border-slate-300 bg-white shadow-lg shadow-slate-200/60 dark:border-slate-700 dark:bg-slate-900 dark:shadow-black/20">
-        <div className="border-b border-slate-100 px-5 py-5 dark:border-slate-800 md:px-7">
+      <section data-site-panel className="overflow-hidden">
+        <div className="border-b border-[var(--sample-line)] bg-gradient-to-r from-[var(--sample-paper)] to-[var(--sample-blue-tint)] px-5 py-5 md:px-7">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-amber-600 dark:text-amber-400">
-                <Target className="h-4 w-4" />
-                Long-term Investing
+              <div className="flex items-center gap-3">
+                <span data-site-tile><Target aria-hidden="true" /></span>
+                <h1 className="text-3xl font-bold tracking-tight text-[var(--sample-ink)] md:text-4xl">
+                  DCA 定投观察
+                </h1>
               </div>
-              <h1 className="mt-2 font-serif text-3xl font-black text-slate-950 dark:text-white md:text-4xl">
-                DCA
-              </h1>
               <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500 dark:text-slate-400 md:text-base">
                 BTC、ETH、QQQ 三个产品，一个规则：基础定投不停，回撤到线后再判断是否启用备用资金。
               </p>
@@ -277,9 +276,9 @@ export function DcaBattingZone() {
                   role="tab"
                   aria-selected={selected}
                   onClick={() => handleSelect(product.symbol)}
-                  className={`min-h-11 rounded-xl px-3 py-2.5 text-sm font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 ${
+                  className={`min-h-11 rounded-xl px-3 py-2.5 text-sm font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 ${
                     selected
-                      ? "bg-slate-950 text-white shadow-md ring-1 ring-slate-950 dark:bg-white dark:text-slate-950 dark:ring-white"
+                      ? "bg-[var(--sample-blue-tint)] text-[var(--sample-blue-ink)] ring-1 ring-[var(--sample-blue-line)]"
                       : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
                   }`}
                 >
@@ -307,7 +306,7 @@ export function DcaBattingZone() {
                 <button
                   type="button"
                   onClick={() => void loadData(selectedSymbol, true)}
-                  className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-slate-900 px-5 py-2.5 text-sm font-bold text-white hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200"
+                  className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-slate-900 px-5 py-2.5 text-sm font-bold text-white hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200"
                 >
                   <RefreshCw className="h-4 w-4" />
                   重新获取
@@ -533,7 +532,7 @@ export function DcaBattingZone() {
                   </h3>
                 </div>
                 {active && (
-                  <span className="rounded-full bg-amber-500 px-2.5 py-1 text-[10px] font-black text-white">
+                  <span className="rounded-full bg-[var(--sample-blue-tint)] px-2.5 py-1 text-[10px] font-bold text-[var(--sample-blue-ink)]">
                     当前
                   </span>
                 )}
@@ -547,7 +546,7 @@ export function DcaBattingZone() {
       </section>
 
       <details className="group rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-        <summary className="cursor-pointer list-none font-bold text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 dark:text-white">
+        <summary className="cursor-pointer list-none font-bold text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-white">
           <span className="flex items-center justify-between gap-4">
             这个规则怎么算？
             <span className="text-xl text-slate-400 transition-transform group-open:rotate-45">＋</span>
@@ -566,7 +565,7 @@ export function DcaBattingZone() {
                 href={data.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-amber-700 hover:text-amber-600 dark:text-amber-400"
+                className="inline-flex items-center gap-1 font-semibold text-[var(--sample-link)] hover:underline"
               >
                 行情来源：{data.source}
                 <ExternalLink className="h-3.5 w-3.5" />
@@ -576,7 +575,7 @@ export function DcaBattingZone() {
               href="https://www.investor.gov/introduction-investing/investing-basics/glossary/dollar-cost-averaging"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-semibold text-amber-700 hover:text-amber-600 dark:text-amber-400"
+              className="inline-flex items-center gap-1 font-semibold text-[var(--sample-link)] hover:underline"
             >
               Investor.gov：定投说明
               <ExternalLink className="h-3.5 w-3.5" />
@@ -585,7 +584,7 @@ export function DcaBattingZone() {
               href="https://www.finra.org/investors/insights/key-terms-tough-times-vocabulary-stressed-markets"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-semibold text-amber-700 hover:text-amber-600 dark:text-amber-400"
+              className="inline-flex items-center gap-1 font-semibold text-[var(--sample-link)] hover:underline"
             >
               FINRA：10% / 20% 区间
               <ExternalLink className="h-3.5 w-3.5" />

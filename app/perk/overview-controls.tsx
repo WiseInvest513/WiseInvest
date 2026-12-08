@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Search, X, Coins, ChartNoAxesColumnIncreasing, CreditCard, Wallet, Sparkles, BriefcaseBusiness } from "lucide-react";
+import { ArrowRight, Search, X, Coins, ChartNoAxesColumnIncreasing, CreditCard, Globe2, Landmark, ChartNoAxesCombined } from "lucide-react";
 import type { PerkSearchEntry } from "./overview-content";
 import styles from "./overview.module.css";
 
@@ -56,8 +56,8 @@ export function PerkSearch({ entries }: { entries: PerkSearchEntry[] }) {
 }
 
 const topicIcons: Record<string, typeof Coins> = {
-  exchanges: Coins, brokers: ChartNoAxesColumnIncreasing, banking: CreditCard,
-  cards: Wallet, ipo: Sparkles, tools: BriefcaseBusiness,
+  exchanges: Coins, brokers: ChartNoAxesColumnIncreasing, banking: Landmark,
+  cards: CreditCard, ipo: ChartNoAxesCombined, tools: Globe2,
 };
 
 export function PerkTopicNav({ items }: { items: { id: string; label: string }[] }) {
@@ -111,7 +111,7 @@ export function PerkTopicNav({ items }: { items: { id: string; label: string }[]
         window.history.replaceState(null, "", `#${id}`);
         section.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
       }}
-    >{Icon && <Icon size={23} strokeWidth={1.5} aria-hidden="true" />}{label}</a>;
+    >{Icon && <Icon size={16} strokeWidth={1.7} aria-hidden="true" />}{label}</a>;
     })}
   </nav>;
 }

@@ -1,0 +1,3661 @@
+{
+  "schemaVersion": 2,
+  "status": "implemented-locally",
+  "canonicalPattern": "/articles/<frozen-domain>/<slug>",
+  "sourceFiles": {
+    "taxonomy": {
+      "path": "lib/article-taxonomy-data.json",
+      "sha256": "6585906f4aafa6d3fc20d978fc844c544f5c93389560b4b1884f012ab01a3ae3"
+    },
+    "registry": {
+      "path": "lib/article-url-registry.json",
+      "sha256": "2a115639c3bbf84ee8fd180208ab61824638dc32f21847774d3b52b0fecf58cd"
+    },
+    "seo": {
+      "path": "docs/content-upgrade/seo-plan.json",
+      "sha256": "fe3fc5a1f831fc6d98d9af329f7d968f9da0ec09730855178ee62dcf6648e56f"
+    },
+    "v1": {
+      "path": "docs/content-upgrade/url-plan.json",
+      "sha256": "ce7bbae6e415f9910d6406e2734495572a0f11471a039d1ae2a2236a37cfbf26"
+    }
+  },
+  "counts": {
+    "articles": 148,
+    "byDomain": {
+      "etf": 19,
+      "us-stocks": 31,
+      "crypto": 38,
+      "cross-border": 49,
+      "ai": 6,
+      "offers": 1,
+      "site-guides": 2,
+      "extended-reading": 2
+    },
+    "pathsChanged": 139,
+    "pathsKept": 9,
+    "slugsChanged": 109,
+    "slugsKept": 39,
+    "routeCategoriesChanged": 107,
+    "historicalSourcesAfterMigration": 645,
+    "medianSlugCharactersBefore": 31.0,
+    "medianSlugCharactersAfter": 20.0
+  },
+  "rules": [
+    "五大主领域与三个辅助领域仅在本次显式迁移时对齐；实施后独立冻结。",
+    "一篇正式文章对应一个稳定 ID、一个规范地址。正文文件、存储身份、短链令牌不因改名重建。",
+    "historicalPaths 列出每篇迁移后需要直接跳转的完整已知路径，含旧平铺、分类/UID、上一版规范页以及确定性短链；另行创建的短链通过已存目标解析。",
+    "目录、标签、产品专题、系列入口维持各自命名空间。未来选题只保留规划身份。",
+    "primaryIntent 和 existingSearchCoverage 来自现有 SEO 审阅，未对这些新英文短名另作搜索量或排名判断。"
+  ],
+  "articles": [
+    {
+      "articleId": "adobe-business-earnings",
+      "domainId": "us-stocks",
+      "before": "/articles/research/adobe-ai-revenue-and-arr",
+      "after": "/articles/us-stocks/adobe-ai-revenue",
+      "beforeSlug": "adobe-ai-revenue-and-arr",
+      "afterSlug": "adobe-ai-revenue",
+      "why": "产品使用增长能否转化为收入是主问题，Firefly 与 ARR 在标题和正文解释。",
+      "contentScope": "用订阅席位、续约单价、递延收入和 ARR 拆解 Adobe 的 AI 付费披露。",
+      "primaryIntent": "Adobe AI 怎么赚钱 ARR 怎么看",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "adobe-business-earnings",
+        "shortPath": "/s/AGmY8oVD"
+      },
+      "storageKey": "/articles/companies/AGmY8oVD",
+      "contentFile": "content/articles/companies/adobe-business-earnings/index.md",
+      "historicalPaths": [
+        "/articles/adobe-ai-revenue-and-arr",
+        "/articles/adobe-subscriptions-arr-and-ai-revenue",
+        "/articles/companies/AGmY8oVD",
+        "/articles/research/adobe-ai-revenue-and-arr",
+        "/articles/strategy/AGmY8oVD",
+        "/s/AGmY8oVD"
+      ]
+    },
+    {
+      "articleId": "ai-bubble-45-days",
+      "domainId": "us-stocks",
+      "before": "/articles/research/ai-stock-selloff-november-2026",
+      "after": "/articles/us-stocks/ai-selloff-november-2026",
+      "beforeSlug": "ai-stock-selloff-november-2026",
+      "afterSlug": "ai-selloff-november-2026",
+      "why": "年月能将这次跌势与其他 AI 回调区分，领域已标出股票。",
+      "contentScope": "翻译并回顾 2026 年 11 月前后的科技股下跌，讨论资本支出、现金流、利率和情绪。",
+      "primaryIntent": "2026 年 11 月 AI 科技股大跌原因",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "ai-bubble-45-days",
+        "shortPath": "/s/ciGoAHZf"
+      },
+      "storageKey": "/articles/strategy/ciGoAHZf",
+      "contentFile": "content/articles/strategy/ai-bubble-45-days/index.md",
+      "historicalPaths": [
+        "/articles/ai-stock-selloff-45-day-review",
+        "/articles/ai-stock-selloff-november-2026",
+        "/articles/research/ai-stock-selloff-november-2026",
+        "/articles/strategy/ciGoAHZf",
+        "/s/ciGoAHZf"
+      ]
+    },
+    {
+      "articleId": "ai-capex-chain-map",
+      "domainId": "us-stocks",
+      "before": "/articles/research/ai-infrastructure-supply-chain",
+      "after": "/articles/us-stocks/ai-infrastructure-supply-chain",
+      "beforeSlug": "ai-infrastructure-supply-chain",
+      "afterSlug": "ai-infrastructure-supply-chain",
+      "why": "四个词已明确 AI 基础设施和整条供应链，建议保留原短名。",
+      "contentScope": "从云厂商支出追踪算力、存储、代工、网络、服务器、散热和电力等环节。",
+      "primaryIntent": "AI 产业链有哪些环节和公司",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "ai-capex-chain-map",
+        "shortPath": "/s/k6MsLLgB"
+      },
+      "storageKey": "/articles/industry/k6MsLLgB",
+      "contentFile": "content/articles/industry/ai-capex-chain-map/index.md",
+      "historicalPaths": [
+        "/articles/ai-capital-spending-supply-chain",
+        "/articles/ai-infrastructure-supply-chain",
+        "/articles/industry/k6MsLLgB",
+        "/articles/research/ai-infrastructure-supply-chain",
+        "/s/k6MsLLgB"
+      ]
+    },
+    {
+      "articleId": "alphabet-business-earnings",
+      "domainId": "us-stocks",
+      "before": "/articles/research/google-ai-search-advertising-revenue",
+      "after": "/articles/us-stocks/google-ai-search-ads",
+      "beforeSlug": "google-ai-search-advertising-revenue",
+      "afterSlug": "google-ai-search-ads",
+      "why": "Google 是读者识别的产品名，AI 搜索广告是本篇研究的问题。",
+      "contentScope": "拆分搜索广告量价和流量获取成本，用云业务作对照，说明公开财报能验证哪些变现迹象。",
+      "primaryIntent": "谷歌 AI 搜索怎么赚钱",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "alphabet-business-earnings",
+        "shortPath": "/s/oSGTX98g"
+      },
+      "storageKey": "/articles/companies/oSGTX98g",
+      "contentFile": "content/articles/companies/alphabet-business-earnings/index.md",
+      "historicalPaths": [
+        "/articles/alphabet-search-cloud-and-ai-earnings",
+        "/articles/companies/oSGTX98g",
+        "/articles/google-ai-search-advertising-revenue",
+        "/articles/research/google-ai-search-advertising-revenue",
+        "/articles/strategy/oSGTX98g",
+        "/s/oSGTX98g"
+      ]
+    },
+    {
+      "articleId": "amazon-business-earnings",
+      "domainId": "us-stocks",
+      "before": "/articles/research/amazon-aws-profits-and-free-cash-flow",
+      "after": "/articles/us-stocks/aws-profit-amazon-cash-flow",
+      "beforeSlug": "amazon-aws-profits-and-free-cash-flow",
+      "afterSlug": "aws-profit-amazon-cash-flow",
+      "why": "保留 AWS 利润与亚马逊整体现金流两个不同口径，以免读者把合并现金流理解为 AWS 分部数据。",
+      "contentScope": "对照 AWS 分部经营利润与亚马逊合并自由现金流，用资本开支解释两者走势差异。",
+      "primaryIntent": "亚马逊 AWS 利润增长现金流为什么下降",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "amazon-business-earnings",
+        "shortPath": "/s/AcFf90Ak"
+      },
+      "storageKey": "/articles/companies/AcFf90Ak",
+      "contentFile": "content/articles/companies/amazon-business-earnings/index.md",
+      "historicalPaths": [
+        "/articles/amazon-aws-profits-and-cash-flow",
+        "/articles/amazon-aws-profits-and-free-cash-flow",
+        "/articles/companies/AcFf90Ak",
+        "/articles/research/amazon-aws-profits-and-free-cash-flow",
+        "/articles/strategy/AcFf90Ak",
+        "/s/AcFf90Ak"
+      ]
+    },
+    {
+      "articleId": "anthropic-how-to-buy",
+      "domainId": "us-stocks",
+      "before": "/articles/investing/how-to-buy-anthropic-stock",
+      "after": "/articles/us-stocks/buy-anthropic-stock",
+      "beforeSlug": "how-to-buy-anthropic-stock",
+      "afterSlug": "buy-anthropic-stock",
+      "why": "保留 stock 能锁定普通股购买需求，也方便读者与 IPO 估值专题区分。",
+      "contentScope": "梳理券商买股条件，并比较股票、代币化产品及已结束活动所代表的权利。",
+      "primaryIntent": "Anthropic 股票怎么买 ANT",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "anthropic-how-to-buy",
+        "shortPath": "/s/gmoScHqH"
+      },
+      "storageKey": "/articles/broker/gmoScHqH",
+      "contentFile": "content/articles/broker/anthropic-how-to-buy/index.md",
+      "historicalPaths": [
+        "/articles/broker/gmoScHqH",
+        "/articles/how-to-buy-anthropic-stock",
+        "/articles/investing/how-to-buy-anthropic-stock",
+        "/s/gmoScHqH"
+      ]
+    },
+    {
+      "articleId": "anthropic-ipo",
+      "domainId": "us-stocks",
+      "before": "/articles/research/anthropic-ipo-valuation-analysis",
+      "after": "/articles/us-stocks/anthropic-ipo-valuation",
+      "beforeSlug": "anthropic-ipo-valuation-analysis",
+      "afterSlug": "anthropic-ipo-valuation",
+      "why": "IPO 估值是文章核心，analysis 可省，避免与上市后买股混同。",
+      "contentScope": "按路演阶段的披露讨论定价、商业规模与估值，另解释当时的代币认购。",
+      "primaryIntent": "Anthropic IPO 估值 Bitget rANT",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "anthropic-ipo",
+        "shortPath": "/s/u8bcPdDs"
+      },
+      "storageKey": "/articles/crypto/u8bcPdDs",
+      "contentFile": "content/articles/crypto/anthropic-ipo/index.md",
+      "historicalPaths": [
+        "/articles/anthropic-ipo-valuation-analysis",
+        "/articles/anthropic-ipo-valuation-and-subscription",
+        "/articles/crypto/u8bcPdDs",
+        "/articles/research/anthropic-ipo-valuation-analysis",
+        "/s/u8bcPdDs"
+      ]
+    },
+    {
+      "articleId": "aomenmayi-register",
+      "domainId": "cross-border",
+      "before": "/articles/banking/ant-bank-macao-account",
+      "after": "/articles/cross-border/ant-bank-macao-account",
+      "beforeSlug": "ant-bank-macao-account",
+      "afterSlug": "ant-bank-macao-account",
+      "why": "保留银行英文名与澳门地区，同品牌香港账户另有文章。",
+      "contentScope": "澳门个人账户申请、银行和证券服务区别，以及历史入资奖励。",
+      "primaryIntent": "澳门蚂蚁银行怎么开户",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "aomenmayi-register",
+        "shortPath": "/s/oYC1uLNW"
+      },
+      "storageKey": "/articles/bank/oYC1uLNW",
+      "contentFile": "content/articles/bank/澳门蚂蚁/aomenmayi.md",
+      "historicalPaths": [
+        "/articles/ant-bank-macao-account-opening",
+        "/articles/bank/oYC1uLNW",
+        "/articles/banking/ant-bank-macao-account",
+        "/s/oYC1uLNW"
+      ]
+    },
+    {
+      "articleId": "apple-business-earnings",
+      "domainId": "us-stocks",
+      "before": "/articles/research/apple-stock-buybacks-and-eps",
+      "after": "/articles/us-stocks/apple-buybacks-eps",
+      "beforeSlug": "apple-stock-buybacks-and-eps",
+      "afterSlug": "apple-buybacks-eps",
+      "why": "回购与每股收益是两个需要同时出现的核心指标。",
+      "contentScope": "用固定股数算例从 EPS 增长中拆出回购、利润及税费的影响。",
+      "primaryIntent": "苹果回购对 EPS 有多大影响",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "apple-business-earnings",
+        "shortPath": "/s/S4nEpqMo"
+      },
+      "storageKey": "/articles/companies/S4nEpqMo",
+      "contentFile": "content/articles/companies/apple-business-earnings/index.md",
+      "historicalPaths": [
+        "/articles/apple-services-buybacks-and-earnings",
+        "/articles/apple-stock-buybacks-and-eps",
+        "/articles/companies/S4nEpqMo",
+        "/articles/research/apple-stock-buybacks-and-eps",
+        "/articles/strategy/S4nEpqMo",
+        "/s/S4nEpqMo"
+      ]
+    },
+    {
+      "articleId": "AppleID",
+      "domainId": "cross-border",
+      "before": "/articles/tools/apple-account-registration-and-region-change",
+      "after": "/articles/cross-border/apple-account-region-setup",
+      "beforeSlug": "apple-account-registration-and-region-change",
+      "afterSlug": "apple-account-region-setup",
+      "why": "既含美区注册也含港区调整，用地区设置统摄两个任务。",
+      "contentScope": "注册美区 Apple 账号、更改港区，核对原有订阅与 iCloud 数据。",
+      "primaryIntent": "美区 Apple ID 怎么注册港区怎么改",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "AppleID",
+        "shortPath": "/s/W42fm0P2"
+      },
+      "storageKey": "/articles/outside/W42fm0P2",
+      "contentFile": "content/articles/outside/AppleID/AppleID.md",
+      "historicalPaths": [
+        "/articles/apple-account-registration-and-region-change",
+        "/articles/outside/W42fm0P2",
+        "/articles/tools/apple-account-registration-and-region-change",
+        "/s/W42fm0P2"
+      ]
+    },
+    {
+      "articleId": "bank-account-preparation",
+      "domainId": "cross-border",
+      "before": "/articles/banking/overseas-bank-account-opening-checklist",
+      "after": "/articles/cross-border/overseas-bank-account-checklist",
+      "beforeSlug": "overseas-bank-account-opening-checklist",
+      "afterSlug": "overseas-bank-account-checklist",
+      "why": "读者主要想查开户前需要哪些材料，checklist 比 guide 更具体。",
+      "contentScope": "对照开户主体、用途、个人材料、费用和启用条件。",
+      "primaryIntent": "境外银行开户需要什么材料 银行和支付账户区别",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "bank-account-preparation",
+        "shortPath": "/s/Gg32UQeX"
+      },
+      "storageKey": "/articles/bank/Gg32UQeX",
+      "contentFile": "content/articles/bank/bank-account-preparation/index.md",
+      "historicalPaths": [
+        "/articles/bank-account-opening-checklist",
+        "/articles/bank/Gg32UQeX",
+        "/articles/banking/overseas-bank-account-opening-checklist",
+        "/articles/overseas-bank-account-opening-checklist",
+        "/s/Gg32UQeX"
+      ]
+    },
+    {
+      "articleId": "bank-broker-funding-details",
+      "domainId": "cross-border",
+      "before": "/articles/brokers/brokerage-deposit-bank-details",
+      "after": "/articles/cross-border/broker-deposit-details",
+      "beforeSlug": "brokerage-deposit-bank-details",
+      "afterSlug": "broker-deposit-details",
+      "why": "读者要填写券商的收款资料，details 对应具体字段。",
+      "contentScope": "同名要求、收款人及汇款附言、入金通知、汇出与到账记录。",
+      "primaryIntent": "券商入金收款人和汇款附言怎么填",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "bank-broker-funding-details",
+        "shortPath": "/s/UGqsjayG"
+      },
+      "storageKey": "/articles/bank/UGqsjayG",
+      "contentFile": "content/articles/bank/bank-broker-funding-details/index.md",
+      "historicalPaths": [
+        "/articles/bank/UGqsjayG",
+        "/articles/brokerage-deposit-bank-details",
+        "/articles/brokers/brokerage-deposit-bank-details",
+        "/s/UGqsjayG"
+      ]
+    },
+    {
+      "articleId": "bank-fx-transfer-cost",
+      "domainId": "cross-border",
+      "before": "/articles/banking/currency-exchange-and-transfer-costs",
+      "after": "/articles/cross-border/fx-transfer-costs",
+      "beforeSlug": "currency-exchange-and-transfer-costs",
+      "afterSlug": "fx-transfer-costs",
+      "why": "换汇点差和汇款费共同决定到账成本，保留两个概念。",
+      "contentScope": "用示例比较汇率方向、点差、中转费、固定费和净到账金额。",
+      "primaryIntent": "跨境汇款换汇总费用怎么算",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "bank-fx-transfer-cost",
+        "shortPath": "/s/8492b3t5"
+      },
+      "storageKey": "/articles/bank/8492b3t5",
+      "contentFile": "content/articles/bank/bank-fx-transfer-cost/index.md",
+      "historicalPaths": [
+        "/articles/bank/8492b3t5",
+        "/articles/banking/currency-exchange-and-transfer-costs",
+        "/articles/currency-exchange-and-transfer-costs",
+        "/s/8492b3t5"
+      ]
+    },
+    {
+      "articleId": "BBAE",
+      "domainId": "cross-border",
+      "before": "/articles/brokers/bbae-account",
+      "after": "/articles/cross-border/bbae-account",
+      "beforeSlug": "bbae-account",
+      "afterSlug": "bbae-account",
+      "why": "品牌加 account 已能识别开户主教程，入金是首次使用衔接。",
+      "contentScope": "介绍 BBAE、Redbridge 和 Apex 的角色，说明申请、首次入金和转仓奖励的区别。",
+      "primaryIntent": "BBAE 必贝 开户 入金 转仓",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "BBAE",
+        "shortPath": "/s/I0AIBXus"
+      },
+      "storageKey": "/articles/broker/I0AIBXus",
+      "contentFile": "content/articles/broker/BBAE/IBKR.md",
+      "historicalPaths": [
+        "/articles/bbae-account-opening-and-funding",
+        "/articles/broker/I0AIBXus",
+        "/articles/brokers/bbae-account",
+        "/s/I0AIBXus"
+      ]
+    },
+    {
+      "articleId": "bbae-schwab-ibkr-comparison",
+      "domainId": "cross-border",
+      "before": "/articles/brokers/bbae-schwab-interactive-brokers-comparison",
+      "after": "/articles/cross-border/bbae-schwab-ibkr-comparison",
+      "beforeSlug": "bbae-schwab-interactive-brokers-comparison",
+      "afterSlug": "bbae-schwab-ibkr-comparison",
+      "why": "保留三个比较对象和比较意图，IBKR 代替品牌全称。",
+      "contentScope": "逐项比较三家指定账户的开户、产品、交易费、换汇和闲置现金。",
+      "primaryIntent": "BBAE 嘉信 盈透 费用 对比",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "bbae-schwab-ibkr-comparison",
+        "shortPath": "/s/MSUuI0Ln"
+      },
+      "storageKey": "/articles/broker/MSUuI0Ln",
+      "contentFile": "content/articles/broker/bbae-schwab-ibkr-comparison/bbae-schwab-ibkr-comparison.md",
+      "historicalPaths": [
+        "/articles/bbae-schwab-interactive-brokers-comparison",
+        "/articles/broker/MSUuI0Ln",
+        "/articles/brokers/bbae-schwab-interactive-brokers-comparison",
+        "/s/MSUuI0Ln"
+      ]
+    },
+    {
+      "articleId": "beesim-guide",
+      "domainId": "cross-border",
+      "before": "/articles/tools/beesim-travel-esim-guide",
+      "after": "/articles/cross-border/beesim-travel-esim",
+      "beforeSlug": "beesim-travel-esim-guide",
+      "afterSlug": "beesim-travel-esim",
+      "why": "保留 BeeSIM 和旅行 eSIM，覆盖工具卡搭配和流量购买场景。",
+      "contentScope": "检查设备兼容、工具卡、套餐是否提供号码，按步骤购买旅行流量。",
+      "primaryIntent": "BeeSIM 怎么用旅行 eSIM",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "beesim-guide",
+        "shortPath": "/s/OgtIzhMm"
+      },
+      "storageKey": "/articles/simcard/OgtIzhMm",
+      "contentFile": "content/articles/simcard/Beesim/beesim.mdx",
+      "historicalPaths": [
+        "/articles/beesim-travel-esim-guide",
+        "/articles/simcard/OgtIzhMm",
+        "/articles/tools/beesim-travel-esim-guide",
+        "/s/OgtIzhMm"
+      ]
+    },
+    {
+      "articleId": "Benpay-vcard",
+      "domainId": "crypto",
+      "before": "/articles/crypto/benpay-delta-card",
+      "after": "/articles/crypto/benpay-delta-card",
+      "beforeSlug": "benpay-delta-card",
+      "afterSlug": "benpay-delta-card",
+      "why": "Delta 是具体卡型，保留品牌和卡名。",
+      "contentScope": "核对地区限制、保证金、链上充值、订阅与续费，旧申请截图按历史记录阅读。",
+      "primaryIntent": "BenPay Delta Card 怎么开卡",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "Benpay-vcard",
+        "shortPath": "/s/oCyhotvX"
+      },
+      "storageKey": "/articles/vcard/oCyhotvX",
+      "contentFile": "content/articles/vcard/BenPay/BenPay.md",
+      "historicalPaths": [
+        "/articles/benpay-delta-card-guide",
+        "/articles/vcard/oCyhotvX",
+        "/s/oCyhotvX"
+      ]
+    },
+    {
+      "articleId": "biance-guide",
+      "domainId": "crypto",
+      "before": "/articles/crypto/how-to-buy-crypto-on-binance",
+      "after": "/articles/crypto/binance-beginners-guide",
+      "beforeSlug": "how-to-buy-crypto-on-binance",
+      "afterSlug": "binance-beginners-guide",
+      "why": "现稿从开户一直带到第一笔 BTC 成交，单用注册或买币都会漏掉另一半需求。",
+      "contentScope": "注册和身份认证、双重验证、C2C 或链上入金、现货成交、手续费与返现核对。",
+      "primaryIntent": "在币安完成注册、认证、首次入金并买到第一笔 BTC，核对手续费和返现",
+      "existingSearchCoverage": "partial",
+      "identity": {
+        "articleId": "biance-guide",
+        "shortPath": "/s/GaM38JYk"
+      },
+      "storageKey": "/articles/crypto/GaM38JYk",
+      "contentFile": "content/articles/crypto/biance/biance.md",
+      "historicalPaths": [
+        "/articles/crypto/GaM38JYk",
+        "/articles/crypto/how-to-buy-crypto-on-binance",
+        "/articles/how-to-buy-crypto-on-binance",
+        "/s/GaM38JYk"
+      ]
+    },
+    {
+      "articleId": "binance-referral",
+      "domainId": "crypto",
+      "before": "/articles/crypto/binance-missing-referral-code",
+      "after": "/articles/crypto/binance-missing-referral-code",
+      "beforeSlug": "binance-missing-referral-code",
+      "afterSlug": "binance-missing-referral-code",
+      "why": "主体是注册后漏填邀请码的旧账户，区别普通注册和新客邀请码。",
+      "contentScope": "查询原邀请关系，按账户状态分辨三类补填机会，最后核对结果。",
+      "primaryIntent": "币安忘填邀请码怎么补填",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "binance-referral",
+        "shortPath": "/s/2WaKMVIz"
+      },
+      "storageKey": "/articles/crypto/2WaKMVIz",
+      "contentFile": "content/articles/crypto/binance-referral/binance-referral.md",
+      "historicalPaths": [
+        "/articles/add-binance-referral-code-after-registration",
+        "/articles/binance-referral-code-after-registration",
+        "/articles/crypto/2WaKMVIz",
+        "/s/2WaKMVIz"
+      ]
+    },
+    {
+      "articleId": "bit-account-guide",
+      "domainId": "cross-border",
+      "before": "/articles/brokers/bit-stock-account",
+      "after": "/articles/cross-border/bit-stock-account",
+      "beforeSlug": "bit-stock-account",
+      "afterSlug": "bit-stock-account",
+      "why": "stock 点明 BIT 的证券账户，区分交易所账号和钱包。",
+      "contentScope": "开户与身份认证，银行电汇或稳定币转入证券账户，再核对到账。",
+      "primaryIntent": "BIT 美股开户 USDT 入金",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "bit-account-guide",
+        "shortPath": "/s/YgNQGO57"
+      },
+      "storageKey": "/articles/broker/YgNQGO57",
+      "contentFile": "content/articles/broker/BIT/bit-account-guide.md",
+      "historicalPaths": [
+        "/articles/bit-stock-account-opening-and-funding",
+        "/articles/broker/YgNQGO57",
+        "/articles/brokers/bit-stock-account",
+        "/s/YgNQGO57"
+      ]
+    },
+    {
+      "articleId": "bit-comparison",
+      "domainId": "cross-border",
+      "before": "/articles/brokers/bit-stock-trading-review-and-comparison",
+      "after": "/articles/cross-border/bit-stock-account-review",
+      "beforeSlug": "bit-stock-trading-review-and-comparison",
+      "afterSlug": "bit-stock-account-review",
+      "why": "评估 BIT 证券账户是否合用，区别同品牌开户教程。",
+      "contentScope": "与链上产品及港美券商比较持有权益、入金、定投费用和风险。",
+      "primaryIntent": "BIT 美股靠谱吗 和盈透 对比",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "bit-comparison",
+        "shortPath": "/s/AEXjQDo5"
+      },
+      "storageKey": "/articles/broker/AEXjQDo5",
+      "contentFile": "content/articles/broker/BIT/bit-comparison.md",
+      "historicalPaths": [
+        "/articles/bit-stock-trading-review-and-comparison",
+        "/articles/bit-vs-brokers-and-tokenized-stocks",
+        "/articles/broker/AEXjQDo5",
+        "/articles/brokers/bit-stock-trading-review-and-comparison",
+        "/s/AEXjQDo5"
+      ]
+    },
+    {
+      "articleId": "bitget-exchange",
+      "domainId": "crypto",
+      "before": "/articles/crypto/bitget-registration-and-funding",
+      "after": "/articles/crypto/bitget-signup-and-funding",
+      "beforeSlug": "bitget-registration-and-funding",
+      "afterSlug": "bitget-signup-and-funding",
+      "why": "写明注册和入金，与你已有的老账户补填和钱包卡教程区分。",
+      "contentScope": "创建 Bitget 交易所账户、KYC、转入 USDT 和确认到账，再查现货订单与转出记录。",
+      "primaryIntent": "Bitget 怎么注册和链上充值",
+      "existingSearchCoverage": "partial",
+      "identity": {
+        "articleId": "bitget-exchange",
+        "shortPath": "/s/k3RVVcw4"
+      },
+      "storageKey": "/articles/crypto/k3RVVcw4",
+      "contentFile": "content/articles/crypto/Bitget/bitget.md",
+      "historicalPaths": [
+        "/articles/bitget-registration-and-funding",
+        "/articles/crypto/bitget-registration-and-funding",
+        "/articles/crypto/k3RVVcw4",
+        "/s/k3RVVcw4"
+      ]
+    },
+    {
+      "articleId": "bitget-referral",
+      "domainId": "crypto",
+      "before": "/articles/crypto/bitget-referral-code-changes",
+      "after": "/articles/crypto/bitget-referral-code-changes",
+      "beforeSlug": "bitget-referral-code-changes",
+      "afterSlug": "bitget-referral-code-changes",
+      "why": "现有短地址已能覆盖旧邀请关系的变更，区别新客注册。",
+      "contentScope": "先查现有邀请关系，再区分漏填、短期换绑及老户注销重注册的代价。",
+      "primaryIntent": "Bitget 邀请码怎么补绑换绑",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "bitget-referral",
+        "shortPath": "/s/o85j85GH"
+      },
+      "storageKey": "/articles/crypto/o85j85GH",
+      "contentFile": "content/articles/crypto/bitget-referral/bitget-referral.md",
+      "historicalPaths": [
+        "/articles/bitget-referral-code-change-and-binding",
+        "/articles/crypto/o85j85GH",
+        "/s/o85j85GH"
+      ]
+    },
+    {
+      "articleId": "bitget-vcard",
+      "domainId": "crypto",
+      "before": "/articles/crypto/bitget-wallet-card",
+      "after": "/articles/crypto/bitget-wallet-card",
+      "beforeSlug": "bitget-wallet-card",
+      "afterSlug": "bitget-wallet-card",
+      "why": "保留 Wallet 以区分既有交易所卡和钱包产品。",
+      "contentScope": "钱包卡开户资格、地区限制、身份与地址证明、历史申请流程。",
+      "primaryIntent": "Bitget Wallet Card 大陆还能申请吗",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "bitget-vcard",
+        "shortPath": "/s/WK8p1cCV"
+      },
+      "storageKey": "/articles/vcard/WK8p1cCV",
+      "contentFile": "content/articles/vcard/Bitget/bitget.md",
+      "historicalPaths": [
+        "/articles/bitget-wallet-card-application",
+        "/articles/bitget-wallet-card-eligibility-and-application",
+        "/articles/vcard/WK8p1cCV",
+        "/s/WK8p1cCV"
+      ]
+    },
+    {
+      "articleId": "biyapay",
+      "domainId": "crypto",
+      "before": "/articles/crypto/biyapay-stock-trading-and-remittance",
+      "after": "/articles/crypto/biyapay-stocks-remittance",
+      "beforeSlug": "biyapay-stock-trading-and-remittance",
+      "afterSlug": "biyapay-stocks-remittance",
+      "why": "保留 BiyaPay 的股票与汇款两项主要使用目的，区别仅介绍平台的入口。",
+      "contentScope": "区分业务与资质，按开户、充值、虚拟卡、股票交易与资金转出核对账户记录。",
+      "primaryIntent": "BiyaPay 怎么买美股和汇款",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "biyapay",
+        "shortPath": "/s/KewUM4Og"
+      },
+      "storageKey": "/articles/onchain/KewUM4Og",
+      "contentFile": "content/articles/OnChain/Biyapay/stablestock.md",
+      "historicalPaths": [
+        "/articles/biyapay-account-card-and-stock-trading",
+        "/articles/biyapay-stock-trading-and-remittance",
+        "/articles/crypto/biyapay-stock-trading-and-remittance",
+        "/articles/onchain/KewUM4Og",
+        "/s/KewUM4Og"
+      ]
+    },
+    {
+      "articleId": "broadcom-business-earnings",
+      "domainId": "us-stocks",
+      "before": "/articles/research/broadcom-business-and-earnings",
+      "after": "/articles/us-stocks/broadcom-business-model",
+      "beforeSlug": "broadcom-business-and-earnings",
+      "afterSlug": "broadcom-business-model",
+      "why": "用户想知道博通如何赚钱，业务模式能覆盖三块业务。",
+      "contentScope": "分别研究定制芯片、网络与 VMware 软件的客户需求、收入和现金来源。",
+      "primaryIntent": "博通靠什么赚钱",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "broadcom-business-earnings",
+        "shortPath": "/s/wKrDdemb"
+      },
+      "storageKey": "/articles/strategy/wKrDdemb",
+      "contentFile": "content/articles/companies/broadcom-business-earnings/index.md",
+      "historicalPaths": [
+        "/articles/broadcom-business-and-earnings",
+        "/articles/companies/wKrDdemb",
+        "/articles/research/broadcom-business-and-earnings",
+        "/articles/strategy/wKrDdemb",
+        "/s/wKrDdemb"
+      ]
+    },
+    {
+      "articleId": "buffett-florida-1998-speech",
+      "domainId": "us-stocks",
+      "before": "/articles/investing/warren-buffett-florida-speech-1998-chinese",
+      "after": "/articles/us-stocks/buffett-florida-speech-1998",
+      "beforeSlug": "warren-buffett-florida-speech-1998-chinese",
+      "afterSlug": "buffett-florida-speech-1998",
+      "why": "人物、地点和年份能识别该场演讲，中文全文体现在中文标题。",
+      "contentScope": "整理佛罗里达大学商学院演讲中文问答，涵盖判断企业、估值、错误与分散投资。",
+      "primaryIntent": "巴菲特 1998 佛罗里达演讲中文全文",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "buffett-florida-1998-speech",
+        "shortPath": "/s/Wy48PP4d"
+      },
+      "storageKey": "/articles/strategy/Wy48PP4d",
+      "contentFile": "content/articles/strategy/buffett-florida-1998-speech/index.md",
+      "historicalPaths": [
+        "/articles/investing/warren-buffett-florida-speech-1998-chinese",
+        "/articles/strategy/Wy48PP4d",
+        "/articles/warren-buffett-florida-speech-1998",
+        "/articles/warren-buffett-florida-speech-1998-chinese",
+        "/s/Wy48PP4d"
+      ]
+    },
+    {
+      "articleId": "bybit-guide",
+      "domainId": "crypto",
+      "before": "/articles/crypto/bybit-registration-and-eligibility",
+      "after": "/articles/crypto/bybit-signup-requirements",
+      "beforeSlug": "bybit-registration-and-eligibility",
+      "afterSlug": "bybit-signup-requirements",
+      "why": "读者首先要核对注册和认证资格，再阅读可用账户的使用步骤。",
+      "contentScope": "核对真实居住地、KYC 和产品权限，再看适用账户的入金、现货、转出与活动。",
+      "primaryIntent": "Bybit 大陆还能注册吗",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "bybit-guide",
+        "shortPath": "/s/e6utod7B"
+      },
+      "storageKey": "/articles/crypto/e6utod7B",
+      "contentFile": "content/articles/crypto/bybit/bybit.md",
+      "historicalPaths": [
+        "/articles/bybit-registration-and-eligibility",
+        "/articles/crypto/bybit-registration-and-eligibility",
+        "/articles/crypto/e6utod7B",
+        "/s/e6utod7B"
+      ]
+    },
+    {
+      "articleId": "bybit-vcard",
+      "domainId": "crypto",
+      "before": "/articles/crypto/bybit-card",
+      "after": "/articles/crypto/bybit-card",
+      "beforeSlug": "bybit-card",
+      "afterSlug": "bybit-card",
+      "why": "特定产品名已能与 Bybit 交易所注册区分。",
+      "contentScope": "核对支持地区、居住国和地址证明，再看开卡、充值及返现条件。",
+      "primaryIntent": "Bybit Card 大陆还能开吗",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "bybit-vcard",
+        "shortPath": "/s/wYKRLDvK"
+      },
+      "storageKey": "/articles/vcard/wYKRLDvK",
+      "contentFile": "content/articles/vcard/Bybit/bybit.md",
+      "historicalPaths": [
+        "/articles/bybit-card-eligibility-and-application",
+        "/articles/vcard/wYKRLDvK",
+        "/s/wYKRLDvK"
+      ]
+    },
+    {
+      "articleId": "chatgpt-how-to-subscribe",
+      "domainId": "ai",
+      "before": "/articles/tools/how-to-subscribe-to-chatgpt-plus",
+      "after": "/articles/ai/chatgpt-subscription",
+      "beforeSlug": "how-to-subscribe-to-chatgpt-plus",
+      "afterSlug": "chatgpt-subscription",
+      "why": "正文现已覆盖 ChatGPT Plus 与 Pro 共用的订阅和结账流程，短名不再限定单一套餐。",
+      "contentScope": "比较 Plus 与 Pro，再核对账户与账期、准备卡和账单资料、完成官网订阅并确认开通。",
+      "primaryIntent": "ChatGPT Plus 怎么订阅账单地址怎么填",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "chatgpt-how-to-subscribe",
+        "shortPath": "/s/AvKolCFm"
+      },
+      "storageKey": "/articles/ai/AvKolCFm",
+      "contentFile": "content/articles/ai/chatgpt-how-to-subscribe/chatgpt-how-to-subscribe.md",
+      "historicalPaths": [
+        "/articles/ai/AvKolCFm",
+        "/articles/ai/chatgpt-plus-subscription",
+        "/articles/how-to-subscribe-to-chatgpt",
+        "/articles/how-to-subscribe-to-chatgpt-plus",
+        "/articles/tools/how-to-subscribe-to-chatgpt-plus",
+        "/s/AvKolCFm"
+      ],
+      "intermediatePaths": [
+        "/articles/ai/chatgpt-plus-subscription"
+      ]
+    },
+    {
+      "articleId": "chatgpt-which-card",
+      "domainId": "ai",
+      "before": "/articles/tools/cards-for-chatgpt-subscription",
+      "after": "/articles/ai/chatgpt-payment-cards",
+      "beforeSlug": "cards-for-chatgpt-subscription",
+      "afterSlug": "chatgpt-payment-cards",
+      "why": "问题是付款前选什么卡，用 payment-cards 与具体订阅操作区分。",
+      "contentScope": "比较开户资格、已有卡实付反馈，以及办卡、充值与月费。",
+      "primaryIntent": "ChatGPT 订阅用什么卡",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "chatgpt-which-card",
+        "shortPath": "/s/4yMMHKEa"
+      },
+      "storageKey": "/articles/ai/4yMMHKEa",
+      "contentFile": "content/articles/ai/chatgpt-which-card/chatgpt-which-card.md",
+      "historicalPaths": [
+        "/articles/ai/4yMMHKEa",
+        "/articles/cards-for-chatgpt-subscription",
+        "/articles/tools/cards-for-chatgpt-subscription",
+        "/s/4yMMHKEa"
+      ]
+    },
+    {
+      "articleId": "claude-how-to-subscribe",
+      "domainId": "ai",
+      "before": "/articles/tools/how-to-subscribe-to-claude",
+      "after": "/articles/ai/claude-subscription",
+      "beforeSlug": "how-to-subscribe-to-claude",
+      "afterSlug": "claude-subscription",
+      "why": "主任务是订阅 Claude，多种套餐都在本文范围内。",
+      "contentScope": "选 Claude 套餐和账期，准备卡与账单资料，核对付款结果。",
+      "primaryIntent": "Claude 怎么订阅账单地址怎么填",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "claude-how-to-subscribe",
+        "shortPath": "/s/YsTIeg2d"
+      },
+      "storageKey": "/articles/ai/YsTIeg2d",
+      "contentFile": "content/articles/ai/claude-how-to-subscribe/claude-how-to-subscribe.md",
+      "historicalPaths": [
+        "/articles/ai/YsTIeg2d",
+        "/articles/how-to-subscribe-to-claude",
+        "/articles/tools/how-to-subscribe-to-claude",
+        "/s/YsTIeg2d"
+      ]
+    },
+    {
+      "articleId": "cloud-capex-supplier-revenue",
+      "domainId": "us-stocks",
+      "before": "/articles/research/cloud-capex-and-supplier-revenue-recognition",
+      "after": "/articles/us-stocks/cloud-capex-supplier-revenue",
+      "beforeSlug": "cloud-capex-and-supplier-revenue-recognition",
+      "afterSlug": "cloud-capex-supplier-revenue",
+      "why": "买方开支和供应商收入需同时出现，才能看出这是收入确认专题。",
+      "contentScope": "用机房预算、设备订单两个算例区分资本开支、交付与供应商入账时点。",
+      "primaryIntent": "云厂商资本开支怎么变成芯片收入",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "cloud-capex-supplier-revenue",
+        "shortPath": "/s/Ggzte24M"
+      },
+      "storageKey": "/articles/industry/Ggzte24M",
+      "contentFile": "content/articles/industry/cloud-capex-supplier-revenue/index.md",
+      "historicalPaths": [
+        "/articles/cloud-capex-and-supplier-revenue-recognition",
+        "/articles/cloud-capex-to-supplier-revenue",
+        "/articles/industry/Ggzte24M",
+        "/articles/research/cloud-capex-and-supplier-revenue-recognition",
+        "/articles/strategy/Ggzte24M",
+        "/s/Ggzte24M"
+      ]
+    },
+    {
+      "articleId": "collective-ipo-guide",
+      "domainId": "extended-reading",
+      "before": "/articles/investing/a-share-pooled-ipo-subscription",
+      "after": "/articles/extended-reading/a-share-pooled-ipo",
+      "beforeSlug": "a-share-pooled-ipo-subscription",
+      "afterSlug": "a-share-pooled-ipo",
+      "why": "A 股和集合申购都是理解该合作安排的必要限定。",
+      "contentScope": "已有持仓的申购资格、配号汇总、收益分配、破发责任和退出。",
+      "primaryIntent": "A 股集合打新是什么",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "collective-ipo-guide",
+        "shortPath": "/s/mcfytGaB"
+      },
+      "storageKey": "/articles/domestic/mcfytGaB",
+      "contentFile": "content/articles/domestic/collective-ipo/collective-ipo-guide.md",
+      "historicalPaths": [
+        "/articles/a-share-pooled-ipo-subscription",
+        "/articles/domestic/mcfytGaB",
+        "/articles/investing/a-share-pooled-ipo-subscription",
+        "/s/mcfytGaB"
+      ]
+    },
+    {
+      "articleId": "costco-business-earnings",
+      "domainId": "us-stocks",
+      "before": "/articles/research/costco-membership-fees-and-renewal-rates",
+      "after": "/articles/us-stocks/costco-membership-renewal",
+      "beforeSlug": "costco-membership-fees-and-renewal-rates",
+      "afterSlug": "costco-membership-renewal",
+      "why": "会员续费体现这篇研究的主要问题，区别于面向消费者的会员价格查询。",
+      "contentScope": "比较会员费涨价、续费统计与客流、客单价变化，说明各数据的时间口径。",
+      "primaryIntent": "Costco 会员费与续费率怎么看",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "costco-business-earnings",
+        "shortPath": "/s/KSzSLbOd"
+      },
+      "storageKey": "/articles/companies/KSzSLbOd",
+      "contentFile": "content/articles/companies/costco-business-earnings/index.md",
+      "historicalPaths": [
+        "/articles/companies/KSzSLbOd",
+        "/articles/costco-membership-and-retail-earnings",
+        "/articles/costco-membership-fees-and-renewal-rates",
+        "/articles/research/costco-membership-fees-and-renewal-rates",
+        "/articles/strategy/KSzSLbOd",
+        "/s/KSzSLbOd"
+      ]
+    },
+    {
+      "articleId": "crypto-account-security",
+      "domainId": "crypto",
+      "before": "/articles/crypto/crypto-account-security-and-recovery",
+      "after": "/articles/crypto/exchange-account-security",
+      "beforeSlug": "crypto-account-security-and-recovery",
+      "afterSlug": "exchange-account-security",
+      "why": "正文保护的是交易所账户，范围比单纯认证器恢复更广。",
+      "contentScope": "邮箱、验证器、通行密钥、换手机恢复和异常登录处理。",
+      "primaryIntent": "交易所 谷歌验证器 换手机 恢复",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "crypto-account-security",
+        "shortPath": "/s/kYI0KszR"
+      },
+      "storageKey": "/articles/crypto/kYI0KszR",
+      "contentFile": "content/articles/crypto/crypto-account-security/index.md",
+      "historicalPaths": [
+        "/articles/crypto-account-security-and-recovery",
+        "/articles/crypto/crypto-account-security-and-recovery",
+        "/articles/crypto/kYI0KszR",
+        "/s/kYI0KszR"
+      ]
+    },
+    {
+      "articleId": "crypto-buying-platforms",
+      "domainId": "crypto",
+      "before": "/articles/crypto/how-to-choose-a-crypto-exchange",
+      "after": "/articles/crypto/choose-an-exchange",
+      "beforeSlug": "how-to-choose-a-crypto-exchange",
+      "afterSlug": "choose-an-exchange",
+      "why": "分类已说明加密资产，买币前如何选择交易所是本篇的直接任务。",
+      "contentScope": "按资金形态、地区资格、总费用与保管退出方式比较首次买币入口。",
+      "primaryIntent": "买币选择哪个交易所",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "crypto-buying-platforms",
+        "shortPath": "/s/gHntO7zV"
+      },
+      "storageKey": "/articles/crypto/gHntO7zV",
+      "contentFile": "content/articles/crypto/crypto-buying-platforms/index.md",
+      "historicalPaths": [
+        "/articles/crypto/gHntO7zV",
+        "/articles/crypto/how-to-choose-a-crypto-exchange",
+        "/articles/how-to-choose-a-crypto-exchange",
+        "/s/gHntO7zV"
+      ]
+    },
+    {
+      "articleId": "crypto-c2c-freeze",
+      "domainId": "crypto",
+      "before": "/articles/crypto/p2p-crypto-bank-account-freeze",
+      "after": "/articles/crypto/p2p-bank-account-freeze",
+      "beforeSlug": "p2p-crypto-bank-account-freeze",
+      "afterSlug": "p2p-bank-account-freeze",
+      "why": "保留银行卡冻结，避免和交易所账户限制混淆。",
+      "contentScope": "C2C 买 U 后，区分银行风控、司法冻结和平台限制，整理订单与付款凭证。",
+      "primaryIntent": "C2C 买 USDT 银行卡冻结怎么办",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "crypto-c2c-freeze",
+        "shortPath": "/s/eGSleJwI"
+      },
+      "storageKey": "/articles/crypto/eGSleJwI",
+      "contentFile": "content/articles/crypto/crypto-c2c-freeze/index.md",
+      "historicalPaths": [
+        "/articles/crypto/eGSleJwI",
+        "/articles/crypto/p2p-crypto-bank-account-freeze",
+        "/articles/p2p-crypto-bank-account-freeze",
+        "/s/eGSleJwI"
+      ]
+    },
+    {
+      "articleId": "crypto-c2c-funding",
+      "domainId": "crypto",
+      "before": "/articles/crypto/how-to-buy-usdt-with-p2p",
+      "after": "/articles/crypto/buy-usdt-p2p",
+      "beforeSlug": "how-to-buy-usdt-with-p2p",
+      "afterSlug": "buy-usdt-p2p",
+      "why": "任务、币种、渠道齐全，和一般 BTC 购买流程可区分。",
+      "contentScope": "以币安 C2C 为例选单、付款、核对放币、到账与异常订单。",
+      "primaryIntent": "C2C 怎么买 USDT",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "crypto-c2c-funding",
+        "shortPath": "/s/mk7xplfU"
+      },
+      "storageKey": "/articles/crypto/mk7xplfU",
+      "contentFile": "content/articles/crypto/crypto-c2c-funding/index.md",
+      "historicalPaths": [
+        "/articles/crypto/how-to-buy-usdt-with-p2p",
+        "/articles/crypto/mk7xplfU",
+        "/articles/how-to-buy-usdt-with-p2p",
+        "/s/mk7xplfU"
+      ]
+    },
+    {
+      "articleId": "crypto-cost-and-profit",
+      "domainId": "crypto",
+      "before": "/articles/crypto/crypto-trading-costs-and-profit-calculation",
+      "after": "/articles/crypto/trading-costs-and-profit",
+      "beforeSlug": "crypto-trading-costs-and-profit-calculation",
+      "afterSlug": "trading-costs-and-profit",
+      "why": "保留成本和盈亏两个被计算的量，领域已说明资产类别。",
+      "contentScope": "算加权成本、已实现和未实现盈亏，并计入交易费、汇率与法币回款。",
+      "primaryIntent": "加密货币 成本价 手续费 盈亏 怎么算",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "crypto-cost-and-profit",
+        "shortPath": "/s/IGa4mDO7"
+      },
+      "storageKey": "/articles/crypto/IGa4mDO7",
+      "contentFile": "content/articles/crypto/crypto-cost-and-profit/index.md",
+      "historicalPaths": [
+        "/articles/crypto-trading-costs-and-profit-calculation",
+        "/articles/crypto/IGa4mDO7",
+        "/articles/crypto/crypto-trading-costs-and-profit-calculation",
+        "/s/IGa4mDO7"
+      ]
+    },
+    {
+      "articleId": "crypto-explorer-reading",
+      "domainId": "crypto",
+      "before": "/articles/crypto/crypto-transaction-confirmed-but-not-received",
+      "after": "/articles/crypto/transfer-not-received",
+      "beforeSlug": "crypto-transaction-confirmed-but-not-received",
+      "afterSlug": "transfer-not-received",
+      "why": "保留交易已转出但未到账的问题，正文用区块浏览器检查原因。",
+      "contentScope": "按网络与 TxID 查状态、接收地址、代币转移和平台入账。",
+      "primaryIntent": "链上转账成功 但没到账 TxID 怎么查",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "crypto-explorer-reading",
+        "shortPath": "/s/mEdwAAcA"
+      },
+      "storageKey": "/articles/crypto/mEdwAAcA",
+      "contentFile": "content/articles/crypto/crypto-explorer-reading/index.md",
+      "historicalPaths": [
+        "/articles/crypto-transaction-confirmed-but-not-received",
+        "/articles/crypto/crypto-transaction-confirmed-but-not-received",
+        "/articles/crypto/mEdwAAcA",
+        "/articles/how-to-read-blockchain-transactions",
+        "/s/mEdwAAcA"
+      ]
+    },
+    {
+      "articleId": "crypto-first-spot-trade",
+      "domainId": "crypto",
+      "before": "/articles/crypto/bitcoin-spot-limit-and-market-orders",
+      "after": "/articles/crypto/bitcoin-spot-orders",
+      "beforeSlug": "bitcoin-spot-limit-and-market-orders",
+      "afterSlug": "bitcoin-spot-orders",
+      "why": "BTC 的现货订单是教学对象，区别跨平台购买 BTC 总教程。",
+      "contentScope": "用 100 USDT 案例练限价、市价、部分成交、撤单与卖出后对账。",
+      "primaryIntent": "BTC USDT 现货 限价 市价 买入 撤单",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "crypto-first-spot-trade",
+        "shortPath": "/s/ma48m64c"
+      },
+      "storageKey": "/articles/crypto/ma48m64c",
+      "contentFile": "content/articles/crypto/crypto-first-spot-trade/index.md",
+      "historicalPaths": [
+        "/articles/bitcoin-spot-limit-and-market-orders",
+        "/articles/crypto/bitcoin-spot-limit-and-market-orders",
+        "/articles/crypto/ma48m64c",
+        "/articles/first-bitcoin-spot-trade",
+        "/s/ma48m64c"
+      ]
+    },
+    {
+      "articleId": "crypto-first-steps",
+      "domainId": "crypto",
+      "before": "/articles/crypto/bitcoin-ethereum-and-usdt-explained",
+      "after": "/articles/crypto/btc-eth-usdt",
+      "beforeSlug": "bitcoin-ethereum-and-usdt-explained",
+      "afterSlug": "btc-eth-usdt",
+      "why": "短名称点明三个比较对象，避免与稳定币机制单篇重叠。",
+      "contentScope": "BTC、ETH 和 USDT 的用途、交易所与自管钱包和基本买卖流程。",
+      "primaryIntent": "BTC ETH USDT 有什么区别",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "crypto-first-steps",
+        "shortPath": "/s/UOMdQwU3"
+      },
+      "storageKey": "/articles/crypto/UOMdQwU3",
+      "contentFile": "content/articles/crypto/crypto-first-steps/index.md",
+      "historicalPaths": [
+        "/articles/bitcoin-ethereum-and-usdt-explained",
+        "/articles/crypto/UOMdQwU3",
+        "/articles/crypto/bitcoin-ethereum-and-usdt-explained",
+        "/s/UOMdQwU3"
+      ]
+    },
+    {
+      "articleId": "crypto-market-basics",
+      "domainId": "crypto",
+      "before": "/articles/crypto/crypto-market-cap-and-liquidity",
+      "after": "/articles/crypto/market-cap-fdv",
+      "beforeSlug": "crypto-market-cap-and-liquidity",
+      "afterSlug": "market-cap-fdv",
+      "why": "核心需求是看懂流通市值与 FDV，后接供应解锁和深度。",
+      "contentScope": "比较币价、流通市值、FDV、解锁与订单簿流动性。",
+      "primaryIntent": "加密货币 市值 FDV 流通量 怎么看",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "crypto-market-basics",
+        "shortPath": "/s/IKsi0yub"
+      },
+      "storageKey": "/articles/crypto/IKsi0yub",
+      "contentFile": "content/articles/crypto/crypto-market-basics/index.md",
+      "historicalPaths": [
+        "/articles/crypto-market-cap-and-liquidity",
+        "/articles/crypto/IKsi0yub",
+        "/articles/crypto/crypto-market-cap-and-liquidity",
+        "/s/IKsi0yub"
+      ]
+    },
+    {
+      "articleId": "crypto-practice-check",
+      "domainId": "crypto",
+      "before": "/articles/crypto/crypto-trading-practice-exercises",
+      "after": "/articles/crypto/trading-exercises",
+      "beforeSlug": "crypto-trading-practice-exercises",
+      "afterSlug": "trading-exercises",
+      "why": "明确这是练习题，区分有实盘订单截图的首次下单教程。",
+      "contentScope": "用五组习题复核盈亏、转账门槛、链上凭证和钱包授权。",
+      "primaryIntent": "加密货币 入门 交易 练习题",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "crypto-practice-check",
+        "shortPath": "/s/iIVX1Cpu"
+      },
+      "storageKey": "/articles/crypto/iIVX1Cpu",
+      "contentFile": "content/articles/crypto/crypto-practice-check/index.md",
+      "historicalPaths": [
+        "/articles/crypto-investing-practice-checklist",
+        "/articles/crypto-trading-practice-exercises",
+        "/articles/crypto/crypto-trading-practice-exercises",
+        "/articles/crypto/iIVX1Cpu",
+        "/s/iIVX1Cpu"
+      ]
+    },
+    {
+      "articleId": "crypto-selling-and-cashout",
+      "domainId": "crypto",
+      "before": "/articles/crypto/how-to-sell-crypto-and-cash-out",
+      "after": "/articles/crypto/sell-and-cash-out",
+      "beforeSlug": "how-to-sell-crypto-and-cash-out",
+      "afterSlug": "sell-and-cash-out",
+      "why": "先卖币再提款是正文的两阶段操作，所属分类已经说明币种语境。",
+      "contentScope": "现货卖出、平台法币提现或 P2P 卖币收款，并核对银行入账与净回款。",
+      "primaryIntent": "怎么卖币提现到银行",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "crypto-selling-and-cashout",
+        "shortPath": "/s/S0Ao7yaY"
+      },
+      "storageKey": "/articles/crypto/S0Ao7yaY",
+      "contentFile": "content/articles/crypto/crypto-selling-and-cashout/index.md",
+      "historicalPaths": [
+        "/articles/crypto/S0Ao7yaY",
+        "/articles/crypto/how-to-sell-crypto-and-cash-out",
+        "/articles/how-to-sell-crypto-and-cash-out",
+        "/s/S0Ao7yaY"
+      ]
+    },
+    {
+      "articleId": "crypto-spot-futures",
+      "domainId": "crypto",
+      "before": "/articles/crypto/crypto-spot-vs-futures-trading",
+      "after": "/articles/crypto/spot-vs-futures",
+      "beforeSlug": "crypto-spot-vs-futures-trading",
+      "afterSlug": "spot-vs-futures",
+      "why": "保留明确比较双方；领域前缀已说明是加密交易。",
+      "contentScope": "对照现货和永续合约的仓位、保证金、资金费与强平。",
+      "primaryIntent": "现货和合约有什么区别 杠杆 爆仓",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "crypto-spot-futures",
+        "shortPath": "/s/gQbW1WDG"
+      },
+      "storageKey": "/articles/crypto/gQbW1WDG",
+      "contentFile": "content/articles/crypto/crypto-spot-futures/index.md",
+      "historicalPaths": [
+        "/articles/crypto-spot-margin-and-futures",
+        "/articles/crypto-spot-vs-futures-trading",
+        "/articles/crypto/crypto-spot-vs-futures-trading",
+        "/articles/crypto/gQbW1WDG",
+        "/s/gQbW1WDG"
+      ]
+    },
+    {
+      "articleId": "crypto-stablecoin-basics",
+      "domainId": "crypto",
+      "before": "/articles/crypto/usdt-usdc-and-stablecoins-explained",
+      "after": "/articles/crypto/stablecoins-vs-dollars",
+      "beforeSlug": "usdt-usdc-and-stablecoins-explained",
+      "afterSlug": "stablecoins-vs-dollars",
+      "why": "读者主要想知道 USDT、USDC 和银行美元有何区别；不将案例误写成两种代币排名。",
+      "contentScope": "解释锚定、储备、发行方赎回、多链版本、平台余额及收益产品的差异。",
+      "primaryIntent": "USDT USDC 和美元 有什么区别",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "crypto-stablecoin-basics",
+        "shortPath": "/s/Iak9WJzd"
+      },
+      "storageKey": "/articles/crypto/Iak9WJzd",
+      "contentFile": "content/articles/crypto/crypto-stablecoin-basics/index.md",
+      "historicalPaths": [
+        "/articles/crypto/Iak9WJzd",
+        "/articles/crypto/usdt-usdc-and-stablecoins-explained",
+        "/articles/usdt-usdc-and-stablecoins-explained",
+        "/s/Iak9WJzd"
+      ]
+    },
+    {
+      "articleId": "crypto-transfer-basics",
+      "domainId": "crypto",
+      "before": "/articles/crypto/how-to-transfer-crypto",
+      "after": "/articles/crypto/transfer-networks",
+      "beforeSlug": "how-to-transfer-crypto",
+      "afterSlug": "transfer-networks",
+      "why": "币种、网络和收款要求是转账前的核对点，另篇处理未到账。",
+      "contentScope": "从收款方查网络、地址与 Memo，核对费用、链上确认和收款入账。",
+      "primaryIntent": "转币怎么选网络和地址",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "crypto-transfer-basics",
+        "shortPath": "/s/oWHIVCLt"
+      },
+      "storageKey": "/articles/crypto/oWHIVCLt",
+      "contentFile": "content/articles/crypto/crypto-transfer-basics/index.md",
+      "historicalPaths": [
+        "/articles/crypto/how-to-transfer-crypto",
+        "/articles/crypto/oWHIVCLt",
+        "/articles/how-to-transfer-crypto",
+        "/s/oWHIVCLt"
+      ]
+    },
+    {
+      "articleId": "crypto-wallet-first-use",
+      "domainId": "crypto",
+      "before": "/articles/crypto/metamask-wallet-setup-and-recovery",
+      "after": "/articles/crypto/metamask-setup",
+      "beforeSlug": "metamask-wallet-setup-and-recovery",
+      "afterSlug": "metamask-setup",
+      "why": "以 MetaMask 钱包为实操对象，setup 覆盖首次创建到使用前核对。",
+      "contentScope": "助记词模式与 Ethereum 示例，覆盖创建、备份、恢复和首次收发。",
+      "primaryIntent": "MetaMask 钱包 创建 备份 恢复 教程",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "crypto-wallet-first-use",
+        "shortPath": "/s/EglOot9G"
+      },
+      "storageKey": "/articles/crypto/EglOot9G",
+      "contentFile": "content/articles/crypto/crypto-wallet-first-use/index.md",
+      "historicalPaths": [
+        "/articles/crypto/EglOot9G",
+        "/articles/crypto/metamask-wallet-setup-and-recovery",
+        "/articles/how-to-set-up-a-crypto-wallet",
+        "/articles/metamask-wallet-setup-and-recovery",
+        "/s/EglOot9G"
+      ]
+    },
+    {
+      "articleId": "crypto-wallet-permissions",
+      "domainId": "crypto",
+      "before": "/articles/crypto/crypto-wallet-approvals-and-signatures",
+      "after": "/articles/crypto/wallet-approvals-and-signatures",
+      "beforeSlug": "crypto-wallet-approvals-and-signatures",
+      "afterSlug": "wallet-approvals-and-signatures",
+      "why": "保留授权和签名两个不同动作，方便区分钱包设置和转账。",
+      "contentScope": "解释 EVM 钱包连接、授权、签名、断开和撤销的效果，并核对异常权限。",
+      "primaryIntent": "钱包 授权 签名 区别 撤销授权",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "crypto-wallet-permissions",
+        "shortPath": "/s/gayJJIqO"
+      },
+      "storageKey": "/articles/crypto/gayJJIqO",
+      "contentFile": "content/articles/crypto/crypto-wallet-permissions/index.md",
+      "historicalPaths": [
+        "/articles/crypto-wallet-approvals-and-signatures",
+        "/articles/crypto/crypto-wallet-approvals-and-signatures",
+        "/articles/crypto/gayJJIqO",
+        "/s/gayJJIqO"
+      ]
+    },
+    {
+      "articleId": "december-2026-account-rewards",
+      "domainId": "offers",
+      "before": "/articles/offers/account-opening-rewards-december-2026",
+      "after": "/articles/offers/account-rewards-2026-12",
+      "beforeSlug": "account-opening-rewards-december-2026",
+      "afterSlug": "account-rewards-2026-12",
+      "why": "年月区分历史活动，保留 account-rewards 指明奖励对象。",
+      "contentScope": "六家渠道当期开户、入金或交易奖励各自的资格、领取方式与窗口。",
+      "primaryIntent": "2026 年 12 月券商开户奖励",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "december-2026-account-rewards",
+        "shortPath": "/s/Y6pzcpBm"
+      },
+      "storageKey": "/articles/offers/Y6pzcpBm",
+      "contentFile": "content/articles/offers/december-2026-account-rewards/december-2026-account-rewards.md",
+      "historicalPaths": [
+        "/articles/account-opening-rewards-december-2026",
+        "/articles/broker/Y6pzcpBm",
+        "/articles/offers/Y6pzcpBm",
+        "/articles/offers/account-opening-rewards-december-2026",
+        "/s/Y6pzcpBm"
+      ]
+    },
+    {
+      "articleId": "diyi",
+      "domainId": "cross-border",
+      "before": "/articles/brokers/firstrade-account",
+      "after": "/articles/cross-border/firstrade-account",
+      "beforeSlug": "firstrade-account",
+      "afterSlug": "firstrade-account",
+      "why": "Firstrade 已清晰指向具体券商，保留现有短名。",
+      "contentScope": "核对开户地区和材料、提交申请、填写税务信息并查看审核结果。",
+      "primaryIntent": "第一证券 Firstrade 怎么开户",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "diyi",
+        "shortPath": "/s/eKIyMXl8"
+      },
+      "storageKey": "/articles/broker/eKIyMXl8",
+      "contentFile": "content/articles/broker/第一证券/diyi.md",
+      "historicalPaths": [
+        "/articles/broker/eKIyMXl8",
+        "/articles/brokers/firstrade-account",
+        "/articles/firstrade-account-opening",
+        "/s/eKIyMXl8"
+      ]
+    },
+    {
+      "articleId": "domestic-hk-us-guide",
+      "domainId": "cross-border",
+      "before": "/articles/investing/hong-kong-us-stock-investing-preparation",
+      "after": "/articles/cross-border/hk-us-stock-preparation",
+      "beforeSlug": "hong-kong-us-stock-investing-preparation",
+      "afterSlug": "hk-us-stock-preparation",
+      "why": "保留港美两个市场，用 preparation 区别仅讲美股的交易教程。",
+      "contentScope": "国内新手准备银行和证券账户、判断资金用途、选择学习顺序。",
+      "primaryIntent": "新手投资港美股需要准备什么",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "domestic-hk-us-guide",
+        "shortPath": "/s/8y8UjTwP"
+      },
+      "storageKey": "/articles/domestic/8y8UjTwP",
+      "contentFile": "content/articles/domestic/hk-us-guide/index.md",
+      "historicalPaths": [
+        "/articles/domestic/8y8UjTwP",
+        "/articles/hong-kong-us-stock-investing-for-beginners",
+        "/articles/hong-kong-us-stock-investing-preparation",
+        "/articles/investing/hong-kong-us-stock-investing-preparation",
+        "/s/8y8UjTwP"
+      ]
+    },
+    {
+      "articleId": "earnings-expectations-guide",
+      "domainId": "us-stocks",
+      "before": "/articles/research/earnings-beats-expectations-and-guidance",
+      "after": "/articles/us-stocks/earnings-expectations",
+      "beforeSlug": "earnings-beats-expectations-and-guidance",
+      "afterSlug": "earnings-expectations",
+      "why": "读者要解释财报超预期及市场反应，两个词已能表达。",
+      "contentScope": "比较实际业绩、分析师预期、公司指引及估值，演算营收与每股收益差异。",
+      "primaryIntent": "财报超预期是什么意思为什么股价还跌",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "earnings-expectations-guide",
+        "shortPath": "/s/egpEsZ4s"
+      },
+      "storageKey": "/articles/strategy/egpEsZ4s",
+      "contentFile": "content/articles/earnings/earnings-expectations-guide/index.md",
+      "historicalPaths": [
+        "/articles/earnings-beats-expectations-and-guidance",
+        "/articles/earnings/egpEsZ4s",
+        "/articles/research/earnings-beats-expectations-and-guidance",
+        "/articles/strategy/egpEsZ4s",
+        "/s/egpEsZ4s"
+      ]
+    },
+    {
+      "articleId": "easyclaw-ai-research-system",
+      "domainId": "ai",
+      "before": "/articles/tools/easyclaw-ai-investment-research",
+      "after": "/articles/ai/easyclaw-stock-research",
+      "beforeSlug": "easyclaw-ai-investment-research",
+      "afterSlug": "easyclaw-stock-research",
+      "why": "以工具名和股票投研场景定位，一级分类已经说明 AI。",
+      "contentScope": "用 EasyClaw 建研究池、分析美光、设置定时任务并跟踪持仓判断。",
+      "primaryIntent": "EasyClaw 怎么做 AI 选股和盯盘",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "easyclaw-ai-research-system",
+        "shortPath": "/s/mGErJPTb"
+      },
+      "storageKey": "/articles/ai/mGErJPTb",
+      "contentFile": "content/articles/ai/easyclaw-ai-research-system/index.md",
+      "historicalPaths": [
+        "/articles/ai/mGErJPTb",
+        "/articles/easyclaw-ai-investment-research",
+        "/articles/tools/easyclaw-ai-investment-research",
+        "/s/mGErJPTb"
+      ]
+    },
+    {
+      "articleId": "etf-historical-drawdowns",
+      "domainId": "etf",
+      "before": "/articles/investing/nasdaq-sp500-historical-drawdowns",
+      "after": "/articles/etf/nasdaq-sp500-historical-drawdowns",
+      "beforeSlug": "nasdaq-sp500-historical-drawdowns",
+      "afterSlug": "nasdaq-sp500-historical-drawdowns",
+      "why": "现名已明确两个指数及历史回撤，适合区分选基与收益率文章。",
+      "contentScope": "比较两类指数的历史回撤深度、恢复时间及对账户金额的影响。",
+      "primaryIntent": "纳指和标普历史最大回撤和恢复时间",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "etf-historical-drawdowns",
+        "shortPath": "/s/Cor9u5oW"
+      },
+      "storageKey": "/articles/index/Cor9u5oW",
+      "contentFile": "content/articles/index/etf-learning/historical-drawdowns.md",
+      "historicalPaths": [
+        "/articles/index/Cor9u5oW",
+        "/articles/investing/nasdaq-sp500-historical-drawdowns",
+        "/articles/nasdaq-sp500-historical-drawdowns",
+        "/s/Cor9u5oW"
+      ]
+    },
+    {
+      "articleId": "etf-how-it-works",
+      "domainId": "etf",
+      "before": "/articles/investing/how-etfs-work",
+      "after": "/articles/etf/fund-mechanics",
+      "beforeSlug": "how-etfs-work",
+      "afterSlug": "fund-mechanics",
+      "why": "在 ETF 分类下，以基金运作机制概括交易和申赎两条线。",
+      "contentScope": "基金份额与底层资产、二级市场买卖、一级市场申赎的关系。",
+      "primaryIntent": "ETF 是什么怎么运作",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "etf-how-it-works",
+        "shortPath": "/s/OOy6MP9A"
+      },
+      "storageKey": "/articles/index/OOy6MP9A",
+      "contentFile": "content/articles/index/etf-learning/what-is-etf.md",
+      "historicalPaths": [
+        "/articles/how-etfs-work",
+        "/articles/index/OOy6MP9A",
+        "/articles/investing/how-etfs-work",
+        "/s/OOy6MP9A"
+      ]
+    },
+    {
+      "articleId": "etf-major-products",
+      "domainId": "etf",
+      "before": "/articles/investing/spy-voo-qqq-vti-etf-comparison",
+      "after": "/articles/etf/us-etf-comparison",
+      "beforeSlug": "spy-voo-qqq-vti-etf-comparison",
+      "afterSlug": "us-etf-comparison",
+      "why": "覆盖十只美国上市 ETF，标题中的四个代码只是代表产品。",
+      "contentScope": "比较美股、债券和黄金等 ETF 的资产范围、持仓重叠、费用及规模。",
+      "primaryIntent": "美股 ETF 怎么选 SPY VOO QQQ VTI",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "etf-major-products",
+        "shortPath": "/s/ekPFyBVH"
+      },
+      "storageKey": "/articles/index/ekPFyBVH",
+      "contentFile": "content/articles/index/etf-learning/major-us-etfs.md",
+      "historicalPaths": [
+        "/articles/index/ekPFyBVH",
+        "/articles/investing/spy-voo-qqq-vti-etf-comparison",
+        "/articles/spy-qqq-vti-etf-comparison",
+        "/articles/spy-voo-qqq-vti-etf-comparison",
+        "/s/ekPFyBVH"
+      ]
+    },
+    {
+      "articleId": "etf-nasdaq-vs-sp500",
+      "domainId": "etf",
+      "before": "/articles/investing/nasdaq-100-vs-sp500",
+      "after": "/articles/etf/nasdaq-100-vs-sp500",
+      "beforeSlug": "nasdaq-100-vs-sp500",
+      "afterSlug": "nasdaq-100-vs-sp500",
+      "why": "现名准确点出被比较的两个指数，保留 Nasdaq-100 的口径。",
+      "contentScope": "指数规则、集中度、QQQ 与 VOO 的持仓重叠和配置考虑。",
+      "primaryIntent": "纳指和标普 500 买哪个好",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "etf-nasdaq-vs-sp500",
+        "shortPath": "/s/OYI4svII"
+      },
+      "storageKey": "/articles/index/OYI4svII",
+      "contentFile": "content/articles/index/etf-learning/nasdaq-vs-sp500.md",
+      "historicalPaths": [
+        "/articles/index/OYI4svII",
+        "/articles/investing/nasdaq-100-vs-sp500",
+        "/articles/nasdaq-100-vs-sp500",
+        "/s/OYI4svII"
+      ]
+    },
+    {
+      "articleId": "etf-premium-nav",
+      "domainId": "etf",
+      "before": "/articles/investing/qdii-etf-premiums-and-net-asset-value",
+      "after": "/articles/etf/qdii-premiums",
+      "beforeSlug": "qdii-etf-premiums-and-net-asset-value",
+      "afterSlug": "qdii-premiums",
+      "why": "核心检索对象是 QDII 产品的溢价，篇内再解释净值与额度。",
+      "contentScope": "场外限购、场内报价与净值日期，以及溢价回落对持有者的影响。",
+      "primaryIntent": "QDII 限购 ETF 溢价高能买吗",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "etf-premium-nav",
+        "shortPath": "/s/ammF22zK"
+      },
+      "storageKey": "/articles/index/ammF22zK",
+      "contentFile": "content/articles/index/etf-learning/limits-premium-nav.md",
+      "historicalPaths": [
+        "/articles/index/ammF22zK",
+        "/articles/investing/qdii-etf-premiums-and-net-asset-value",
+        "/articles/qdii-etf-premiums-and-net-asset-value",
+        "/s/ammF22zK"
+      ]
+    },
+    {
+      "articleId": "etf-understand-returns",
+      "domainId": "etf",
+      "before": "/articles/investing/etf-index-and-portfolio-returns",
+      "after": "/articles/etf/index-vs-investor-returns",
+      "beforeSlug": "etf-index-and-portfolio-returns",
+      "afterSlug": "index-vs-investor-returns",
+      "why": "用两种回报口径点明读者遇到的数字不一致问题。",
+      "contentScope": "从指数到基金及个人账户，对照分红、汇率、年化和投入时间。",
+      "primaryIntent": "ETF 收益为什么和指数不一样",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "etf-understand-returns",
+        "shortPath": "/s/E4W4l3nh"
+      },
+      "storageKey": "/articles/index/E4W4l3nh",
+      "contentFile": "content/articles/index/etf-learning/understand-returns.md",
+      "historicalPaths": [
+        "/articles/etf-index-and-portfolio-returns",
+        "/articles/index/E4W4l3nh",
+        "/articles/investing/etf-index-and-portfolio-returns",
+        "/s/E4W4l3nh"
+      ]
+    },
+    {
+      "articleId": "futu-broker",
+      "domainId": "cross-border",
+      "before": "/articles/brokers/fosun-securities-account",
+      "after": "/articles/cross-border/fosun-securities-account",
+      "beforeSlug": "fosun-securities-account",
+      "afterSlug": "fosun-securities-account",
+      "why": "保留准确主体 Fosun Securities；内部 ID 中的 futu 易被误解为富途。",
+      "contentScope": "复星星财富账户的材料、申请步骤、权限选择和开户后衔接。",
+      "primaryIntent": "用真实资料开通复星证券（星财富）并选择合适权限",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "futu-broker",
+        "shortPath": "/s/sQSbLRe8"
+      },
+      "storageKey": "/articles/broker/sQSbLRe8",
+      "contentFile": "content/articles/broker/fuxing/fuxing.md",
+      "historicalPaths": [
+        "/articles/broker/sQSbLRe8",
+        "/articles/brokers/fosun-securities-account",
+        "/articles/fosun-securities-account-opening",
+        "/s/sQSbLRe8"
+      ]
+    },
+    {
+      "articleId": "galaxy-etf-guide",
+      "domainId": "etf",
+      "before": "/articles/brokers/china-galaxy-etf-minimum-commission",
+      "after": "/articles/etf/galaxy-etf-commission",
+      "beforeSlug": "china-galaxy-etf-minimum-commission",
+      "afterSlug": "galaxy-etf-commission",
+      "why": "保留券商品牌和 ETF 佣金，避免把特定渠道条件写成永久费率。",
+      "contentScope": "解释银河证券 ETF 单笔最低收费、渠道申请及不同成交额的费用。",
+      "primaryIntent": "银河证券 ETF 免五怎么申请",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "galaxy-etf-guide",
+        "shortPath": "/s/o0RA5e1p"
+      },
+      "storageKey": "/articles/domestic/o0RA5e1p",
+      "contentFile": "content/articles/domestic/galaxy-etf/galaxy-etf-guide.md",
+      "historicalPaths": [
+        "/articles/brokers/china-galaxy-etf-minimum-commission",
+        "/articles/china-galaxy-etf-commission-guide",
+        "/articles/china-galaxy-etf-minimum-commission",
+        "/articles/domestic/o0RA5e1p",
+        "/s/o0RA5e1p"
+      ]
+    },
+    {
+      "articleId": "gamsgo-guide",
+      "domainId": "cross-border",
+      "before": "/articles/tools/gamsgo-subscription-guide",
+      "after": "/articles/cross-border/gamsgo-subscriptions",
+      "beforeSlug": "gamsgo-subscription-guide",
+      "afterSlug": "gamsgo-subscriptions",
+      "why": "订阅产品是读者要购买的对象，购买说明不必另加 guide。",
+      "contentScope": "比较订阅套餐与交付方式、下单和验收，核对共享和独立账号的差别。",
+      "primaryIntent": "GamsGo 是什么怎么买订阅",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "gamsgo-guide",
+        "shortPath": "/s/AYoe5wH7"
+      },
+      "storageKey": "/articles/ai/AYoe5wH7",
+      "contentFile": "content/articles/ai/gamsgo/gamsgo.md",
+      "historicalPaths": [
+        "/articles/ai/AYoe5wH7",
+        "/articles/gamsgo-subscription-guide",
+        "/articles/tools/gamsgo-subscription-guide",
+        "/s/AYoe5wH7"
+      ]
+    },
+    {
+      "articleId": "gate-exchange-guide",
+      "domainId": "crypto",
+      "before": "/articles/crypto/gate-registration-deposit-and-spot-trading",
+      "after": "/articles/crypto/gate-exchange-guide",
+      "beforeSlug": "gate-registration-deposit-and-spot-trading",
+      "afterSlug": "gate-exchange-guide",
+      "why": "完整走过开户、充值、现货与提币，保留 exchange 区分 Gate 钱包和卡。",
+      "contentScope": "核对注册邀请关系、认证和地区权限，再从链上入金做到现货成交、卖出与提币。",
+      "primaryIntent": "Gate 注册 邀请码 返佣",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "gate-exchange-guide",
+        "shortPath": "/s/2uaTHW0z"
+      },
+      "storageKey": "/articles/gate-registration-deposit-and-spot-trading",
+      "contentFile": "content/articles/crypto/gate-exchange-guide/index.md",
+      "historicalPaths": [
+        "/articles/crypto/2uaTHW0z",
+        "/articles/crypto/gate-registration-deposit-and-spot-trading",
+        "/articles/gate-registration-deposit-and-spot-trading",
+        "/s/2uaTHW0z"
+      ]
+    },
+    {
+      "articleId": "Gate-vcard",
+      "domainId": "crypto",
+      "before": "/articles/crypto/gate-card",
+      "after": "/articles/crypto/gate-card",
+      "beforeSlug": "gate-card",
+      "afterSlug": "gate-card",
+      "why": "官方卡名已能说明对象，与交易所的主教程分别承接。",
+      "contentScope": "申请资格和链上充值，核对绑支付宝、微信或 Apple Pay 后的账单与费用。",
+      "primaryIntent": "Gate 卡怎么申请绑定支付宝 Apple Pay",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "Gate-vcard",
+        "shortPath": "/s/GUhygjYV"
+      },
+      "storageKey": "/articles/vcard/GUhygjYV",
+      "contentFile": "content/articles/vcard/Gate/Gate.md",
+      "historicalPaths": [
+        "/articles/gate-card-application-and-payments",
+        "/articles/vcard/GUhygjYV",
+        "/s/GUhygjYV"
+      ]
+    },
+    {
+      "articleId": "giffgaff-guide",
+      "domainId": "cross-border",
+      "before": "/articles/tools/giffgaff-activation-roaming-and-number-retention",
+      "after": "/articles/cross-border/giffgaff-sim-activation",
+      "beforeSlug": "giffgaff-activation-roaming-and-number-retention",
+      "afterSlug": "giffgaff-sim-activation",
+      "why": "注册与激活英国 SIM 是上手入口，漫游与保号是后续设置。",
+      "contentScope": "注册、激活 giffgaff 手机卡，检查漫游、保号与迁移条件。",
+      "primaryIntent": "giffgaff 怎么激活和保号",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "giffgaff-guide",
+        "shortPath": "/s/isBZdnTm"
+      },
+      "storageKey": "/articles/simcard/isBZdnTm",
+      "contentFile": "content/articles/simcard/giffgaff/giffgaff-complete-guide.mdx",
+      "historicalPaths": [
+        "/articles/giffgaff-activation-roaming-and-number-retention",
+        "/articles/simcard/isBZdnTm",
+        "/articles/tools/giffgaff-activation-roaming-and-number-retention",
+        "/s/isBZdnTm"
+      ]
+    },
+    {
+      "articleId": "google-id",
+      "domainId": "cross-border",
+      "before": "/articles/tools/google-account-registration-and-security",
+      "after": "/articles/cross-border/google-account-signup",
+      "beforeSlug": "google-account-registration-and-security",
+      "afterSlug": "google-account-signup",
+      "why": "Google account 明确产品，signup 明确创建新账号的任务。",
+      "contentScope": "创建 Google 账号，处理手机号验证，设置恢复方式与安全选项。",
+      "primaryIntent": "Google 账号怎么注册手机验证",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "google-id",
+        "shortPath": "/s/qGuejeoD"
+      },
+      "storageKey": "/articles/outside/qGuejeoD",
+      "contentFile": "content/articles/outside/GooleID/google.md",
+      "historicalPaths": [
+        "/articles/google-account-registration-and-security",
+        "/articles/outside/qGuejeoD",
+        "/articles/tools/google-account-registration-and-security",
+        "/s/qGuejeoD"
+      ]
+    },
+    {
+      "articleId": "gpu-asic-industry",
+      "domainId": "us-stocks",
+      "before": "/articles/research/gpu-vs-asic-cost-comparison",
+      "after": "/articles/us-stocks/gpu-vs-asic-cost",
+      "beforeSlug": "gpu-vs-asic-cost-comparison",
+      "afterSlug": "gpu-vs-asic-cost",
+      "why": "两种芯片与成本缺一不可，vs 可以替代 comparison。",
+      "contentScope": "比较延迟、吞吐、开发费用和使用规模，计算自研芯片的成本拐点。",
+      "primaryIntent": "GPU 和 ASIC 哪个更划算",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "gpu-asic-industry",
+        "shortPath": "/s/SKoSZq0x"
+      },
+      "storageKey": "/articles/industry/SKoSZq0x",
+      "contentFile": "content/articles/industry/gpu-asic-industry/index.md",
+      "historicalPaths": [
+        "/articles/gpu-vs-asic-cost-comparison",
+        "/articles/gpu-vs-asic-costs-and-economics",
+        "/articles/industry/SKoSZq0x",
+        "/articles/research/gpu-vs-asic-cost-comparison",
+        "/articles/strategy/SKoSZq0x",
+        "/s/SKoSZq0x"
+      ]
+    },
+    {
+      "articleId": "hk-bank-comparison",
+      "domainId": "cross-border",
+      "before": "/articles/banking/hong-kong-bank-account-comparison",
+      "after": "/articles/cross-border/hk-bank-comparison",
+      "beforeSlug": "hong-kong-bank-account-comparison",
+      "afterSlug": "hk-bank-comparison",
+      "why": "HK 和 comparison 表明香港银行横向选择，区别单家开户教程。",
+      "contentScope": "比较访港、见证办理及替代账户的用途、成本和先后顺序。",
+      "primaryIntent": "香港银行卡怎么选 众安 汇丰 中银",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "hk-bank-comparison",
+        "shortPath": "/s/OmOzlPII"
+      },
+      "storageKey": "/articles/bank/OmOzlPII",
+      "contentFile": "content/articles/bank/hk-bank-comparison/hk-bank-comparison.md",
+      "historicalPaths": [
+        "/articles/bank/OmOzlPII",
+        "/articles/banking/hong-kong-bank-account-comparison",
+        "/articles/hong-kong-bank-account-comparison",
+        "/s/OmOzlPII"
+      ]
+    },
+    {
+      "articleId": "hk-sg-broker-comparison",
+      "domainId": "cross-border",
+      "before": "/articles/brokers/hong-kong-singapore-broker-fees-comparison",
+      "after": "/articles/cross-border/hk-sg-broker-comparison",
+      "beforeSlug": "hong-kong-singapore-broker-fees-comparison",
+      "afterSlug": "hk-sg-broker-comparison",
+      "why": "保留香港与新加坡，费用只是比较维度之一。",
+      "contentScope": "比较复星、致富、盈立新加坡和腾达的主体、权限、交易成本与资金往来。",
+      "primaryIntent": "复星 致富 盈立 腾达 费用 对比",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "hk-sg-broker-comparison",
+        "shortPath": "/s/sc92EhAt"
+      },
+      "storageKey": "/articles/broker/sc92EhAt",
+      "contentFile": "content/articles/broker/hk-sg-broker-comparison/hk-sg-broker-comparison.md",
+      "historicalPaths": [
+        "/articles/broker/sc92EhAt",
+        "/articles/brokers/hong-kong-singapore-broker-fees-comparison",
+        "/articles/hong-kong-singapore-broker-comparison",
+        "/articles/hong-kong-singapore-broker-fees-comparison",
+        "/s/sc92EhAt"
+      ]
+    },
+    {
+      "articleId": "how-to-buy-bitcoin",
+      "domainId": "crypto",
+      "before": "/articles/crypto/how-to-buy-bitcoin",
+      "after": "/articles/crypto/buy-bitcoin",
+      "beforeSlug": "how-to-buy-bitcoin",
+      "afterSlug": "buy-bitcoin",
+      "why": "buy 加标的已完整表达购买需求，平台、卡渠道和成交示例留在正文。",
+      "contentScope": "比较银行卡直购与 USDT 现货路径，看币安及 Bitget 订单，算清 BTC 净到账。",
+      "primaryIntent": "比特币怎么买",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "how-to-buy-bitcoin",
+        "shortPath": "/s/6Wi6bgLU"
+      },
+      "storageKey": "/articles/crypto/6Wi6bgLU",
+      "contentFile": "content/articles/crypto/how-to-buy-bitcoin/index.md",
+      "historicalPaths": [
+        "/articles/crypto/6Wi6bgLU",
+        "/articles/crypto/how-to-buy-bitcoin",
+        "/articles/how-to-buy-bitcoin",
+        "/s/6Wi6bgLU"
+      ]
+    },
+    {
+      "articleId": "huifeng-register",
+      "domainId": "cross-border",
+      "before": "/articles/banking/hsbc-one-account",
+      "after": "/articles/cross-border/hsbc-one-account",
+      "beforeSlug": "hsbc-one-account",
+      "afterSlug": "hsbc-one-account",
+      "why": "HSBC One 是具体产品；年份与可能调整的费用放在正文。",
+      "contentScope": "汇丰香港 One 的访港申请、资料核验、费用和低结存条件。",
+      "primaryIntent": "汇丰 One 开户 月费 2026",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "huifeng-register",
+        "shortPath": "/s/WoxUXncV"
+      },
+      "storageKey": "/articles/bank/WoxUXncV",
+      "contentFile": "content/articles/bank/汇丰银行/huifeng.md",
+      "historicalPaths": [
+        "/articles/bank/WoxUXncV",
+        "/articles/banking/hsbc-one-account",
+        "/articles/hsbc-one-account-opening-and-fees",
+        "/s/WoxUXncV"
+      ]
+    },
+    {
+      "articleId": "huili",
+      "domainId": "cross-border",
+      "before": "/articles/banking/welab-bank-account",
+      "after": "/articles/cross-border/welab-bank-account",
+      "beforeSlug": "welab-bank-account",
+      "afterSlug": "welab-bank-account",
+      "why": "WeLab Bank 是银行品牌，保留开户主教程现名。",
+      "contentScope": "汇立开户、香港 FPS 转账和账户功能核对，区分不同产品的活动。",
+      "primaryIntent": "汇立银行开户 转数快",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "huili",
+        "shortPath": "/s/wMpXaoI5"
+      },
+      "storageKey": "/articles/bank/wMpXaoI5",
+      "contentFile": "content/articles/bank/汇立银行/huili.md",
+      "historicalPaths": [
+        "/articles/bank/wMpXaoI5",
+        "/articles/banking/welab-bank-account",
+        "/articles/welab-bank-account-opening",
+        "/s/wMpXaoI5"
+      ]
+    },
+    {
+      "articleId": "IBKR",
+      "domainId": "cross-border",
+      "before": "/articles/brokers/ibkr-account",
+      "after": "/articles/cross-border/ibkr-account",
+      "beforeSlug": "ibkr-account",
+      "afterSlug": "ibkr-account",
+      "why": "IBKR 与 account 指向开户，具体资金路线有独立文章。",
+      "contentScope": "申请盈透账户，核对存款通知、银行汇出和证券账户入账。",
+      "primaryIntent": "完成盈透开户注册，并分清建存款通知、从银行汇出和券商入账三个结果",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "IBKR",
+        "shortPath": "/s/2Uh6hvvZ"
+      },
+      "storageKey": "/articles/broker/2Uh6hvvZ",
+      "contentFile": "content/articles/broker/IBKR/IBKR.md",
+      "historicalPaths": [
+        "/articles/broker/2Uh6hvvZ",
+        "/articles/brokers/ibkr-account",
+        "/articles/interactive-brokers-account-opening",
+        "/s/2Uh6hvvZ"
+      ]
+    },
+    {
+      "articleId": "idifferentIndex",
+      "domainId": "etf",
+      "before": "/articles/investing/exchange-traded-vs-off-exchange-funds",
+      "after": "/articles/etf/on-vs-off-exchange-funds",
+      "beforeSlug": "exchange-traded-vs-off-exchange-funds",
+      "afterSlug": "on-vs-off-exchange-funds",
+      "why": "场内与场外是本篇的比较维度，两端均保留。",
+      "contentScope": "解释市价与净值成交、费用、到账速度、跟踪误差及渠道选择。",
+      "primaryIntent": "场内基金和场外基金哪个好",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "idifferentIndex",
+        "shortPath": "/s/26IkwBvR"
+      },
+      "storageKey": "/articles/index/26IkwBvR",
+      "contentFile": "content/articles/index/场内外基金区别/passive-millionaire.md",
+      "historicalPaths": [
+        "/articles/exchange-traded-vs-off-exchange-funds",
+        "/articles/index/26IkwBvR",
+        "/articles/investing/exchange-traded-vs-off-exchange-funds",
+        "/s/26IkwBvR"
+      ]
+    },
+    {
+      "articleId": "ifas-fuxing",
+      "domainId": "cross-border",
+      "before": "/articles/brokers/fosun-deposit-from-za-or-ifast",
+      "after": "/articles/cross-border/fosun-deposit-za-ifast",
+      "beforeSlug": "fosun-deposit-from-za-or-ifast",
+      "afterSlug": "fosun-deposit-za-ifast",
+      "why": "保留目的券商和两个资金来源，读者可区别通用入金和资金路线。",
+      "contentScope": "以众安 eDDA、iFAST 汇款为例，分别核对授权、扣款、汇出和到账。",
+      "primaryIntent": "复星证券入金 众安 iFAST",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "ifas-fuxing",
+        "shortPath": "/s/myu8sVmc"
+      },
+      "storageKey": "/articles/broker/myu8sVmc",
+      "contentFile": "content/articles/broker/复星入金/fuxing-deposit.md",
+      "historicalPaths": [
+        "/articles/broker/myu8sVmc",
+        "/articles/brokers/fosun-deposit-from-za-or-ifast",
+        "/articles/fund-fosun-securities-with-za-bank-and-ifast",
+        "/s/myu8sVmc"
+      ]
+    },
+    {
+      "articleId": "ifast-guide",
+      "domainId": "cross-border",
+      "before": "/articles/banking/ifast-account",
+      "after": "/articles/cross-border/ifast-account",
+      "beforeSlug": "ifast-account",
+      "afterSlug": "ifast-account",
+      "why": "保留现有短名；全文主体是 iFAST Global Bank 的银行账户。",
+      "contentScope": "账户申请、地址证明、身份核验及首次本人同名汇入。",
+      "primaryIntent": "开通 iFAST Global Bank 多币种账户并核对首次同名汇入",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "ifast-guide",
+        "shortPath": "/s/AARzryKJ"
+      },
+      "storageKey": "/articles/bank/AARzryKJ",
+      "contentFile": "content/articles/bank/ifast/Ifast.md",
+      "historicalPaths": [
+        "/articles/bank/AARzryKJ",
+        "/articles/banking/ifast-account",
+        "/articles/ifast-global-bank-account-opening",
+        "/s/AARzryKJ"
+      ]
+    },
+    {
+      "articleId": "immersive-translate-guide",
+      "domainId": "ai",
+      "before": "/articles/tools/immersive-translate-guide",
+      "after": "/articles/ai/immersive-translate-guide",
+      "beforeSlug": "immersive-translate-guide",
+      "afterSlug": "immersive-translate-guide",
+      "why": "现名已是品牌加教程，与产品专题独立。",
+      "contentScope": "演示网页、视频字幕、输入框翻译以及不同使用场景。",
+      "primaryIntent": "沉浸式翻译怎么用",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "immersive-translate-guide",
+        "shortPath": "/s/cAXKfeOo"
+      },
+      "storageKey": "/articles/ai/cAXKfeOo",
+      "contentFile": "content/articles/ai/translation/trans.md",
+      "historicalPaths": [
+        "/articles/ai/cAXKfeOo",
+        "/articles/immersive-translate-guide",
+        "/articles/tools/immersive-translate-guide",
+        "/s/cAXKfeOo"
+      ]
+    },
+    {
+      "articleId": "index-guide",
+      "domainId": "etf",
+      "before": "/articles/investing/how-to-choose-nasdaq-sp500-funds",
+      "after": "/articles/etf/nasdaq-sp500-fund-selection",
+      "beforeSlug": "how-to-choose-nasdaq-sp500-funds",
+      "afterSlug": "nasdaq-sp500-fund-selection",
+      "why": "与指数原理、逐笔下单教程区分，本篇解决的是选哪种基金。",
+      "contentScope": "在人民币场外、境内场内与美国 ETF 中筛选跟踪纳指或标普的产品。",
+      "primaryIntent": "纳指基金怎么选 费率 跟踪误差",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "index-guide",
+        "shortPath": "/s/KGs3Ns3k"
+      },
+      "storageKey": "/articles/index/KGs3Ns3k",
+      "contentFile": "content/articles/index/纳指投资最详细教程/passive-millionaire.md",
+      "historicalPaths": [
+        "/articles/how-to-choose-nasdaq-sp500-funds",
+        "/articles/index/KGs3Ns3k",
+        "/articles/investing/how-to-choose-nasdaq-sp500-funds",
+        "/s/KGs3Ns3k"
+      ]
+    },
+    {
+      "articleId": "index-practice",
+      "domainId": "etf",
+      "before": "/articles/investing/how-to-buy-index-funds-on-alipay",
+      "after": "/articles/etf/alipay-index-funds",
+      "beforeSlug": "how-to-buy-index-funds-on-alipay",
+      "afterSlug": "alipay-index-funds",
+      "why": "保留支付宝和指数基金，点明实际操作渠道。",
+      "contentScope": "在支付宝查找份额、比较 A/C 费用、提交申购并核对定投计划。",
+      "primaryIntent": "支付宝怎么买纳指和标普基金",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "index-practice",
+        "shortPath": "/s/mSIqvwVp"
+      },
+      "storageKey": "/articles/index/mSIqvwVp",
+      "contentFile": "content/articles/index/纳指:标普购买实操/passive-millionaire.md",
+      "historicalPaths": [
+        "/articles/how-to-buy-index-funds-on-alipay",
+        "/articles/index/mSIqvwVp",
+        "/articles/investing/how-to-buy-index-funds-on-alipay",
+        "/s/mSIqvwVp"
+      ]
+    },
+    {
+      "articleId": "index-qa-1",
+      "domainId": "etf",
+      "before": "/articles/investing/nasdaq-sp500-dca-vs-lump-sum",
+      "after": "/articles/etf/dca-vs-lump-sum",
+      "beforeSlug": "nasdaq-sp500-dca-vs-lump-sum",
+      "afterSlug": "dca-vs-lump-sum",
+      "why": "用两种建仓方法表达问题，去掉分类语境里可从标题获得的指数名。",
+      "contentScope": "区分已有本金与未来收入，讨论一次性买入、定投和建仓时机。",
+      "primaryIntent": "纳指定投还是一次性买入",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "index-qa-1",
+        "shortPath": "/s/iAj0LfIU"
+      },
+      "storageKey": "/articles/index/iAj0LfIU",
+      "contentFile": "content/articles/index/纳指:标普扫盲第一期/passive-millionaire.md",
+      "historicalPaths": [
+        "/articles/index/iAj0LfIU",
+        "/articles/investing/nasdaq-sp500-dca-vs-lump-sum",
+        "/articles/nasdaq-sp500-dca-vs-lump-sum",
+        "/articles/nasdaq-sp500-investing-beginner-questions",
+        "/s/iAj0LfIU"
+      ]
+    },
+    {
+      "articleId": "index-qa-2",
+      "domainId": "etf",
+      "before": "/articles/investing/nasdaq-sp500-portfolio-management-questions",
+      "after": "/articles/etf/index-portfolio-review",
+      "beforeSlug": "nasdaq-sp500-portfolio-management-questions",
+      "afterSlug": "index-portfolio-review",
+      "why": "与首次建仓分开，本篇聚焦持有后的资金安排与定期检查。",
+      "contentScope": "按资金用途分配、应对回撤、检查比例漂移、再平衡和退出安排。",
+      "primaryIntent": "纳指基金下跌怎么办怎么安排资金",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "index-qa-2",
+        "shortPath": "/s/eq4k5aIU"
+      },
+      "storageKey": "/articles/index/eq4k5aIU",
+      "contentFile": "content/articles/index/纳指:标普扫盲第二期/passive-millionaire.md",
+      "historicalPaths": [
+        "/articles/index/eq4k5aIU",
+        "/articles/investing/nasdaq-sp500-portfolio-management-questions",
+        "/articles/nasdaq-sp500-portfolio-management-questions",
+        "/s/eq4k5aIU"
+      ]
+    },
+    {
+      "articleId": "indexStock",
+      "domainId": "etf",
+      "before": "/articles/investing/stocks-bonds-funds-and-indexes-explained",
+      "after": "/articles/etf/stocks-bonds-funds-indexes",
+      "beforeSlug": "stocks-bonds-funds-and-indexes-explained",
+      "afterSlug": "stocks-bonds-funds-indexes",
+      "why": "用四个基本概念表达入门范围，去掉 explained。",
+      "contentScope": "区分股权、债权、基金份额和指数，理解它们怎样连接到指数投资。",
+      "primaryIntent": "股票债券基金指数有什么区别",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "indexStock",
+        "shortPath": "/s/UO8oZS5M"
+      },
+      "storageKey": "/articles/index/UO8oZS5M",
+      "contentFile": "content/articles/index/基金美股教程/passive-millionaire.md",
+      "historicalPaths": [
+        "/articles/index/UO8oZS5M",
+        "/articles/investing/stocks-bonds-funds-and-indexes-explained",
+        "/articles/stocks-bonds-funds-and-indexes-explained",
+        "/s/UO8oZS5M"
+      ]
+    },
+    {
+      "articleId": "jianhang",
+      "domainId": "cross-border",
+      "before": "/articles/banking/ccb-asia-e-account",
+      "after": "/articles/cross-border/ccb-asia-e-account",
+      "beforeSlug": "ccb-asia-e-account",
+      "afterSlug": "ccb-asia-e-account",
+      "why": "地区和 e 账户都是产品识别条件，保留现有短名。",
+      "contentScope": "建行亚洲 e 账户申请和启用，核对 FPS、跨境汇款与投资权限。",
+      "primaryIntent": "建行亚洲 e账户 开户后无法转账",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "jianhang",
+        "shortPath": "/s/0uzSFs7d"
+      },
+      "storageKey": "/articles/bank/0uzSFs7d",
+      "contentFile": "content/articles/bank/建行亚洲/jianhang.md",
+      "historicalPaths": [
+        "/articles/bank/0uzSFs7d",
+        "/articles/banking/ccb-asia-e-account",
+        "/articles/ccb-asia-account-opening",
+        "/s/0uzSFs7d"
+      ]
+    },
+    {
+      "articleId": "jianzheng",
+      "domainId": "cross-border",
+      "before": "/articles/banking/bank-account-opening-by-attestation",
+      "after": "/articles/cross-border/account-opening-by-attestation",
+      "beforeSlug": "bank-account-opening-by-attestation",
+      "afterSlug": "account-opening-by-attestation",
+      "why": "正文专讲银行的见证开户手续，attestation 能区分一般线上开户。",
+      "contentScope": "比较见证办理渠道、目标银行、资产条件、所需材料与流程。",
+      "primaryIntent": "境外银行见证开户 汇丰 渣打 条件",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "jianzheng",
+        "shortPath": "/s/QonLSJp0"
+      },
+      "storageKey": "/articles/bank/QonLSJp0",
+      "contentFile": "content/articles/bank/见证开户/jianzheng.md",
+      "historicalPaths": [
+        "/articles/bank/QonLSJp0",
+        "/articles/banking/bank-account-opening-by-attestation",
+        "/articles/overseas-bank-account-opening-without-travel",
+        "/articles/overseas-bank-witness-account-opening",
+        "/s/QonLSJp0"
+      ]
+    },
+    {
+      "articleId": "jiaxin",
+      "domainId": "cross-border",
+      "before": "/articles/brokers/schwab-international-account",
+      "after": "/articles/cross-border/schwab-international-account",
+      "beforeSlug": "schwab-international-account",
+      "afterSlug": "schwab-international-account",
+      "why": "保留 International，定位嘉信国际证券账户。",
+      "contentScope": "核对居住地、材料与税务表格，提交国际账户申请并跟进审核。",
+      "primaryIntent": "嘉信 Schwab 开户 材料 地址证明",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "jiaxin",
+        "shortPath": "/s/MWyWMwwN"
+      },
+      "storageKey": "/articles/broker/MWyWMwwN",
+      "contentFile": "content/articles/broker/嘉信/jiaxin.md",
+      "historicalPaths": [
+        "/articles/broker/MWyWMwwN",
+        "/articles/brokers/schwab-international-account",
+        "/articles/charles-schwab-account-opening",
+        "/s/MWyWMwwN"
+      ]
+    },
+    {
+      "articleId": "kraken-guide",
+      "domainId": "crypto",
+      "before": "/articles/crypto/kraken-registration-deposit-withdrawal-guide",
+      "after": "/articles/crypto/kraken-pro-guide",
+      "beforeSlug": "kraken-registration-deposit-withdrawal-guide",
+      "afterSlug": "kraken-pro-guide",
+      "why": "Kraken Pro 使用教程涵盖注册、银行出入金与交易，比仅写产品名更易区分专题入口。",
+      "contentScope": "注册认证、稳定币与银行入金、众安美元和 iFAST 欧元提现示例，以及交易、理财等功能。",
+      "primaryIntent": "Kraken 海妖怎么注册、入金和提现到银行",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "kraken-guide",
+        "shortPath": "/s/QWWO6E4L"
+      },
+      "storageKey": "/articles/crypto/QWWO6E4L",
+      "contentFile": "content/articles/crypto/Kraken/kraken.md",
+      "historicalPaths": [
+        "/articles/crypto/QWWO6E4L",
+        "/articles/crypto/kraken-registration-deposit-withdrawal-guide",
+        "/articles/kraken-bank-withdrawal-guide",
+        "/articles/kraken-pro-registration-and-trading",
+        "/articles/kraken-registration-deposit-withdrawal-guide",
+        "/s/QWWO6E4L"
+      ]
+    },
+    {
+      "articleId": "memory-hbm-dram-nand",
+      "domainId": "us-stocks",
+      "before": "/articles/research/hbm-production-impact-on-dram-supply",
+      "after": "/articles/us-stocks/hbm-dram-capacity",
+      "beforeSlug": "hbm-production-impact-on-dram-supply",
+      "afterSlug": "hbm-dram-capacity",
+      "why": "关键词是被占用的 DRAM 产能，保留两种产品与 capacity。",
+      "contentScope": "用固定硅预算推算 HBM 与普通 DRAM 产量的取舍，再对照美光披露。",
+      "primaryIntent": "HBM 为什么挤占 DRAM 产能",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "memory-hbm-dram-nand",
+        "shortPath": "/s/yS2J8QsH"
+      },
+      "storageKey": "/articles/industry/yS2J8QsH",
+      "contentFile": "content/articles/industry/memory-hbm-dram-nand/index.md",
+      "historicalPaths": [
+        "/articles/hbm-dram-nand-and-memory-capacity",
+        "/articles/hbm-production-impact-on-dram-supply",
+        "/articles/industry/yS2J8QsH",
+        "/articles/research/hbm-production-impact-on-dram-supply",
+        "/articles/strategy/yS2J8QsH",
+        "/s/yS2J8QsH"
+      ]
+    },
+    {
+      "articleId": "meta-business-earnings",
+      "domainId": "us-stocks",
+      "before": "/articles/research/meta-ad-revenue-and-ai-capex",
+      "after": "/articles/us-stocks/meta-ads-ai-capex",
+      "beforeSlug": "meta-ad-revenue-and-ai-capex",
+      "afterSlug": "meta-ads-ai-capex",
+      "why": "保留广告和资本开支，说明读者关注的是多赚的钱去了哪里。",
+      "contentScope": "拆解广告量价、应用家族利润、服务器折旧与资本开支的现金流影响。",
+      "primaryIntent": "Meta 广告收入增长 AI 开支怎么看",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "meta-business-earnings",
+        "shortPath": "/s/QesOoRI5"
+      },
+      "storageKey": "/articles/companies/QesOoRI5",
+      "contentFile": "content/articles/companies/meta-business-earnings/index.md",
+      "historicalPaths": [
+        "/articles/companies/QesOoRI5",
+        "/articles/meta-ad-revenue-and-ai-capex",
+        "/articles/meta-advertising-profits-and-ai-spending",
+        "/articles/research/meta-ad-revenue-and-ai-capex",
+        "/articles/strategy/QesOoRI5",
+        "/s/QesOoRI5"
+      ]
+    },
+    {
+      "articleId": "micron-business-earnings",
+      "domainId": "us-stocks",
+      "before": "/articles/research/micron-dram-nand-hbm-and-earnings",
+      "after": "/articles/us-stocks/micron-memory-business",
+      "beforeSlug": "micron-dram-nand-hbm-and-earnings",
+      "afterSlug": "micron-memory-business",
+      "why": "美光的存储业务覆盖 DRAM、NAND 和 HBM，便于另写某一产品。",
+      "contentScope": "解释存储周期、产品组合、客户利润与现金流，并检查 HBM 对业务的影响。",
+      "primaryIntent": "美光靠什么赚钱 HBM 如何影响财报",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "micron-business-earnings",
+        "shortPath": "/s/KcMPRAT8"
+      },
+      "storageKey": "/articles/strategy/KcMPRAT8",
+      "contentFile": "content/articles/companies/micron-business-earnings/index.md",
+      "historicalPaths": [
+        "/articles/companies/KcMPRAT8",
+        "/articles/micron-dram-nand-hbm-and-earnings",
+        "/articles/research/micron-dram-nand-hbm-and-earnings",
+        "/articles/strategy/KcMPRAT8",
+        "/s/KcMPRAT8"
+      ]
+    },
+    {
+      "articleId": "microsoft-ai-earnings",
+      "domainId": "us-stocks",
+      "before": "/articles/research/microsoft-ai-capex-and-azure-growth",
+      "after": "/articles/us-stocks/microsoft-ai-capex",
+      "beforeSlug": "microsoft-ai-capex-and-azure-growth",
+      "afterSlug": "microsoft-ai-capex",
+      "why": "微软 AI 资本支出是核心入口，Azure 增长是核对投入结果的证据。",
+      "contentScope": "对照 Azure 增长、企业软件订阅、资本支出、折旧与现金，区分披露口径。",
+      "primaryIntent": "微软 AI 资本开支 Azure 收入怎么分析",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "microsoft-ai-earnings",
+        "shortPath": "/s/6opDPqlZ"
+      },
+      "storageKey": "/articles/strategy/6opDPqlZ",
+      "contentFile": "content/articles/companies/microsoft-ai-earnings/index.md",
+      "historicalPaths": [
+        "/articles/companies/6opDPqlZ",
+        "/articles/microsoft-ai-azure-and-capital-spending",
+        "/articles/microsoft-ai-capex-and-azure-growth",
+        "/articles/research/microsoft-ai-capex-and-azure-growth",
+        "/articles/strategy/6opDPqlZ",
+        "/s/6opDPqlZ"
+      ]
+    },
+    {
+      "articleId": "MP-vcard",
+      "domainId": "crypto",
+      "before": "/articles/crypto/mpcard",
+      "after": "/articles/crypto/mpcard",
+      "beforeSlug": "mpcard",
+      "afterSlug": "mpcard",
+      "why": "品牌已含 Card，重复 card 会增加歧义。",
+      "contentScope": "比较历史与现行卡种、实名申请、钱包到卡的划转及消费绑定。",
+      "primaryIntent": "MPCard 怎么开通绑定微信支付宝",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "MP-vcard",
+        "shortPath": "/s/ou6gFWrn"
+      },
+      "storageKey": "/articles/vcard/ou6gFWrn",
+      "contentFile": "content/articles/vcard/MP/MP.md",
+      "historicalPaths": [
+        "/articles/mpcard-application-and-mobile-payments",
+        "/articles/vcard/ou6gFWrn",
+        "/s/ou6gFWrn"
+      ]
+    },
+    {
+      "articleId": "nasdaq-fund-company-earnings",
+      "domainId": "etf",
+      "before": "/articles/research/company-earnings-and-nasdaq-funds",
+      "after": "/articles/etf/nasdaq-holdings-earnings",
+      "beforeSlug": "company-earnings-and-nasdaq-funds",
+      "afterSlug": "nasdaq-holdings-earnings",
+      "why": "以指数持仓公司为对象，区别读单家公司财报的文章。",
+      "contentScope": "解读微软、英伟达等持仓的经营变化如何经过权重和汇率影响基金。",
+      "primaryIntent": "英伟达微软财报怎么影响纳指基金",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "nasdaq-fund-company-earnings",
+        "shortPath": "/s/4QEsNWtz"
+      },
+      "storageKey": "/articles/index/4QEsNWtz",
+      "contentFile": "content/articles/earnings/nasdaq-fund-company-earnings/index.md",
+      "historicalPaths": [
+        "/articles/company-earnings-and-nasdaq-funds",
+        "/articles/earnings/4QEsNWtz",
+        "/articles/index/4QEsNWtz",
+        "/articles/research/company-earnings-and-nasdaq-funds",
+        "/articles/why-company-earnings-matter-for-nasdaq-funds",
+        "/s/4QEsNWtz"
+      ]
+    },
+    {
+      "articleId": "nasdaq-investment-guide",
+      "domainId": "etf",
+      "before": "/articles/investing/nasdaq-100-investment-options",
+      "after": "/articles/etf/nasdaq-100-investment-options",
+      "beforeSlug": "nasdaq-100-investment-options",
+      "afterSlug": "nasdaq-100-investment-options",
+      "why": "现名已清楚表达纳斯达克 100 投资渠道的选择问题。",
+      "contentScope": "比较境内基金、境外券商、证券账户和代币化入口的权利与退出条件。",
+      "primaryIntent": "纳斯达克投资渠道怎么选",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "nasdaq-investment-guide",
+        "shortPath": "/s/gCSTzdEB"
+      },
+      "storageKey": "/articles/index/gCSTzdEB",
+      "contentFile": "content/articles/index/投资纳斯达克方式/nasdaq-investment-guide.md",
+      "historicalPaths": [
+        "/articles/how-to-invest-in-the-nasdaq-100",
+        "/articles/index/gCSTzdEB",
+        "/articles/investing/nasdaq-100-investment-options",
+        "/articles/nasdaq-100-investment-options",
+        "/s/gCSTzdEB"
+      ]
+    },
+    {
+      "articleId": "nasdaq-sp500-bluebook-guide",
+      "domainId": "etf",
+      "before": "/articles/investing/nasdaq-sp500-investing-bluebook",
+      "after": "/articles/etf/nasdaq-sp500-bluebook",
+      "beforeSlug": "nasdaq-sp500-investing-bluebook",
+      "afterSlug": "nasdaq-sp500-bluebook",
+      "why": "指明蓝皮书书名，两项指数都保留；电子书阅读页另有入口。",
+      "contentScope": "讲解创作缘由与全书结构，串联回撤、定投、境内基金及生活资金。",
+      "primaryIntent": "Wise 纳指标普蓝皮书是什么",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "nasdaq-sp500-bluebook-guide",
+        "shortPath": "/s/WsDgdUNc"
+      },
+      "storageKey": "/articles/index/WsDgdUNc",
+      "contentFile": "content/articles/index/nasdaq-sp500-bluebook-guide/index.md",
+      "historicalPaths": [
+        "/articles/index/WsDgdUNc",
+        "/articles/investing/nasdaq-sp500-investing-bluebook",
+        "/articles/nasdaq-sp500-investing-bluebook",
+        "/s/WsDgdUNc"
+      ]
+    },
+    {
+      "articleId": "naval-leverage",
+      "domainId": "extended-reading",
+      "before": "/articles/investing/naval-ravikant-types-of-leverage",
+      "after": "/articles/extended-reading/naval-ravikant-leverage",
+      "beforeSlug": "naval-ravikant-types-of-leverage",
+      "afterSlug": "naval-ravikant-leverage",
+      "why": "保留作者全名，明确这是纳瓦尔谈的杠杆。",
+      "contentScope": "通过个人经历理解劳动、资本、代码及媒体怎样放大投入。",
+      "primaryIntent": "纳瓦尔的杠杆是什么意思",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "naval-leverage",
+        "shortPath": "/s/a6yXomPT"
+      },
+      "storageKey": "/articles/strategy/a6yXomPT",
+      "contentFile": "content/articles/strategy/naval-leverage/index.md",
+      "historicalPaths": [
+        "/articles/investing/naval-ravikant-types-of-leverage",
+        "/articles/naval-ravikant-types-of-leverage",
+        "/articles/strategy/a6yXomPT",
+        "/s/a6yXomPT"
+      ]
+    },
+    {
+      "articleId": "nvidia-business-earnings",
+      "domainId": "us-stocks",
+      "before": "/articles/research/nvidia-earnings-analysis",
+      "after": "/articles/us-stocks/nvidia-earnings-analysis",
+      "beforeSlug": "nvidia-earnings-analysis",
+      "afterSlug": "nvidia-earnings-analysis",
+      "why": "现有短名可承接长期读财报的问题；某一财季的报道应另加财季。",
+      "contentScope": "从计算和网络业务读到毛利率和现金回款，用固定历史财季演示。",
+      "primaryIntent": "英伟达财报怎么看",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "nvidia-business-earnings",
+        "shortPath": "/s/A8DSBTUH"
+      },
+      "storageKey": "/articles/strategy/A8DSBTUH",
+      "contentFile": "content/articles/companies/nvidia-business-earnings/index.md",
+      "historicalPaths": [
+        "/articles/companies/A8DSBTUH",
+        "/articles/nvidia-business-and-earnings",
+        "/articles/nvidia-earnings-analysis",
+        "/articles/research/nvidia-earnings-analysis",
+        "/articles/strategy/A8DSBTUH",
+        "/s/A8DSBTUH"
+      ]
+    },
+    {
+      "articleId": "okx-guide",
+      "domainId": "crypto",
+      "before": "/articles/crypto/how-to-buy-crypto-on-okx",
+      "after": "/articles/crypto/buy-crypto-on-okx",
+      "beforeSlug": "how-to-buy-crypto-on-okx",
+      "afterSlug": "buy-crypto-on-okx",
+      "why": "保留买币这一主任务及交易所名，删除问句前缀。",
+      "contentScope": "注册认证、C2C 买 USDT、划转、现货买 BTC，再核对手续费和成交结果。",
+      "primaryIntent": "欧易 OKX 怎么买币",
+      "existingSearchCoverage": "partial",
+      "identity": {
+        "articleId": "okx-guide",
+        "shortPath": "/s/mAPQm7WZ"
+      },
+      "storageKey": "/articles/crypto/mAPQm7WZ",
+      "contentFile": "content/articles/crypto/okx/okx.md",
+      "historicalPaths": [
+        "/articles/crypto/how-to-buy-crypto-on-okx",
+        "/articles/crypto/mAPQm7WZ",
+        "/articles/how-to-buy-crypto-on-okx",
+        "/s/mAPQm7WZ"
+      ]
+    },
+    {
+      "articleId": "overseas-mobile-basics",
+      "domainId": "cross-border",
+      "before": "/articles/tools/overseas-phone-numbers-and-esim",
+      "after": "/articles/cross-border/travel-sim-and-esim",
+      "beforeSlug": "overseas-phone-numbers-and-esim",
+      "afterSlug": "travel-sim-and-esim",
+      "why": "SIM 和 eSIM 都是选择对象，适用于出行或跨境注册准备。",
+      "contentScope": "先区分要号码还是要流量，再比较实体卡、eSIM 工具卡和旅行套餐。",
+      "primaryIntent": "境外手机号和旅行 eSIM 怎么选",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "overseas-mobile-basics",
+        "shortPath": "/s/CodivdRd"
+      },
+      "storageKey": "/articles/simcard/CodivdRd",
+      "contentFile": "content/articles/simcard/overseas-mobile-basics/overseas-mobile-basics.md",
+      "historicalPaths": [
+        "/articles/overseas-phone-numbers-and-esim",
+        "/articles/simcard/CodivdRd",
+        "/articles/tools/overseas-phone-numbers-and-esim",
+        "/s/CodivdRd"
+      ]
+    },
+    {
+      "articleId": "overseas-start",
+      "domainId": "cross-border",
+      "before": "/articles/tools/overseas-accounts-apps-and-phone-setup",
+      "after": "/articles/cross-border/overseas-app-setup",
+      "beforeSlug": "overseas-accounts-apps-and-phone-setup",
+      "afterSlug": "overseas-app-setup",
+      "why": "从使用海外 App 的准备切入，概括账号、下载与手机号。",
+      "contentScope": "按需求安排 Google、Apple 与通信账号，准备下载应用和联网条件。",
+      "primaryIntent": "使用海外 App 要准备什么",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "overseas-start",
+        "shortPath": "/s/ysRBlPBJ"
+      },
+      "storageKey": "/articles/outside/ysRBlPBJ",
+      "contentFile": "content/articles/outside/overseas-start/overseas-start.md",
+      "historicalPaths": [
+        "/articles/outside/ysRBlPBJ",
+        "/articles/overseas-accounts-apps-and-phone-setup",
+        "/articles/tools/overseas-accounts-apps-and-phone-setup",
+        "/s/ysRBlPBJ"
+      ]
+    },
+    {
+      "articleId": "passive-millionaire",
+      "domainId": "etf",
+      "before": "/articles/investing/dollar-cost-averaging-and-compound-growth",
+      "after": "/articles/etf/dca-compounding",
+      "beforeSlug": "dollar-cost-averaging-and-compound-growth",
+      "afterSlug": "dca-compounding",
+      "why": "聚焦定投与复利两项实际测算内容。",
+      "contentScope": "按投入金额、时间和假设回报测算终值，并倒推达成目标所需本金。",
+      "primaryIntent": "长期定投复利怎么算",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "passive-millionaire",
+        "shortPath": "/s/uikdmSlX"
+      },
+      "storageKey": "/articles/index/uikdmSlX",
+      "contentFile": "content/articles/index/被动成为百万富翁/passive-millionaire.md",
+      "historicalPaths": [
+        "/articles/dollar-cost-averaging-and-compound-growth",
+        "/articles/index/uikdmSlX",
+        "/articles/investing/dollar-cost-averaging-and-compound-growth",
+        "/s/uikdmSlX"
+      ]
+    },
+    {
+      "articleId": "pingan",
+      "domainId": "cross-border",
+      "before": "/articles/banking/ping-an-digital-bank-account",
+      "after": "/articles/cross-border/ping-an-digital-bank-account",
+      "beforeSlug": "ping-an-digital-bank-account",
+      "afterSlug": "ping-an-digital-bank-account",
+      "why": "完整现名能区别内地平安银行，保留已有品牌拼写。",
+      "contentScope": "香港平安数字银行的个人开户、投资权限独立审核及迎新活动说明。",
+      "primaryIntent": "平安数字银行开户 投资账户",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "pingan",
+        "shortPath": "/s/wgBs7jp3"
+      },
+      "storageKey": "/articles/bank/wgBs7jp3",
+      "contentFile": "content/articles/bank/平安数字银行/pingan.md",
+      "historicalPaths": [
+        "/articles/bank/wgBs7jp3",
+        "/articles/banking/ping-an-digital-bank-account",
+        "/articles/ping-an-digital-bank-account-opening",
+        "/s/wgBs7jp3"
+      ]
+    },
+    {
+      "articleId": "predict",
+      "domainId": "crypto",
+      "before": "/articles/crypto/predict-fun-beginners-guide",
+      "after": "/articles/crypto/predict-fun-guide",
+      "beforeSlug": "predict-fun-beginners-guide",
+      "afterSlug": "predict-fun-guide",
+      "why": "保留完整品牌和上手教程的用途，与产品入口区分。",
+      "contentScope": "Predict 平台注册、充值、预测市场结算，再用 BTC 示例解释图表周期。",
+      "primaryIntent": "Predict 怎么注册充值",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "predict",
+        "shortPath": "/s/4mu5Ts1h"
+      },
+      "storageKey": "/articles/predict/4mu5Ts1h",
+      "contentFile": "content/articles/PREDICT/predict.md",
+      "historicalPaths": [
+        "/articles/crypto/predict-fun-beginners-guide",
+        "/articles/predict-fun-beginners-guide",
+        "/articles/predict/4mu5Ts1h",
+        "/s/4mu5Ts1h"
+      ]
+    },
+    {
+      "articleId": "qqq-buying-walkthrough",
+      "domainId": "etf",
+      "before": "/articles/investing/how-to-buy-nasdaq-funds-step-by-step",
+      "after": "/articles/etf/buy-nasdaq-funds",
+      "beforeSlug": "how-to-buy-nasdaq-funds-step-by-step",
+      "afterSlug": "buy-nasdaq-funds",
+      "why": "以 buy 区分渠道比较和产品筛选，范围包含境内基金及 QQQ。",
+      "contentScope": "通过现有截图和示意图串联不同渠道的开户、入金、下单和确认成本。",
+      "primaryIntent": "纳斯达克基金怎么买详细步骤",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "qqq-buying-walkthrough",
+        "shortPath": "/s/sobbWYSr"
+      },
+      "storageKey": "/articles/index/sobbWYSr",
+      "contentFile": "content/articles/index/qqq-buying-walkthrough/index.md",
+      "historicalPaths": [
+        "/articles/how-to-buy-nasdaq-funds-step-by-step",
+        "/articles/index/sobbWYSr",
+        "/articles/investing/how-to-buy-nasdaq-funds-step-by-step",
+        "/articles/nasdaq-fund-buying-walkthrough",
+        "/s/sobbWYSr"
+      ]
+    },
+    {
+      "articleId": "quarterly-company-checklist",
+      "domainId": "us-stocks",
+      "before": "/articles/research/quarterly-earnings-tracking-checklist",
+      "after": "/articles/us-stocks/quarterly-earnings-checklist",
+      "beforeSlug": "quarterly-earnings-tracking-checklist",
+      "afterSlug": "quarterly-earnings-checklist",
+      "why": "quarterly 和 checklist 同时说明复核频率与可复制的工具形式。",
+      "contentScope": "用美光前后两季的指引与实际结果建立跟踪清单，给出复核记录和公司间差异。",
+      "primaryIntent": "投资研究 财报季度跟踪清单 指引复盘",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "quarterly-company-checklist",
+        "shortPath": "/s/y6avwMe0"
+      },
+      "storageKey": "/articles/strategy/y6avwMe0",
+      "contentFile": "content/articles/earnings/quarterly-company-checklist/index.md",
+      "historicalPaths": [
+        "/articles/earnings/y6avwMe0",
+        "/articles/quarterly-company-research-checklist",
+        "/articles/quarterly-earnings-tracking-checklist",
+        "/articles/research/quarterly-earnings-tracking-checklist",
+        "/articles/strategy/y6avwMe0",
+        "/s/y6avwMe0"
+      ]
+    },
+    {
+      "articleId": "safepal-bank-remittance",
+      "domainId": "cross-border",
+      "before": "/articles/banking/safepal-fiat24-remittance-to-china",
+      "after": "/articles/cross-border/safepal-remittance-to-china",
+      "beforeSlug": "safepal-fiat24-remittance-to-china",
+      "afterSlug": "safepal-remittance-to-china",
+      "why": "保留品牌、汇款意图和目的地，Fiat24 与收款银行放在案例内。",
+      "contentScope": "回看 USDC 经 SafePal 和 Fiat24 换成欧元，汇入建行并结汇的实操。",
+      "primaryIntent": "SafePal USDC 汇款回国内 建行",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "safepal-bank-remittance",
+        "shortPath": "/s/64Tu8Za3"
+      },
+      "storageKey": "/articles/transfers/64Tu8Za3",
+      "contentFile": "content/articles/transfers/SafePal/safepal-bank-remittance.md",
+      "historicalPaths": [
+        "/articles/banking/safepal-fiat24-remittance-to-china",
+        "/articles/safepal-fiat24-remittance-to-china",
+        "/articles/transfers/64Tu8Za3",
+        "/s/64Tu8Za3"
+      ]
+    },
+    {
+      "articleId": "safepal-vcard",
+      "domainId": "crypto",
+      "before": "/articles/crypto/safepal-fiat24-card",
+      "after": "/articles/crypto/safepal-fiat24-card",
+      "beforeSlug": "safepal-fiat24-card",
+      "afterSlug": "safepal-fiat24-card",
+      "why": "SafePal 钱包和 Fiat24 卡各有角色，两者都应保留。",
+      "contentScope": "区分钱包备份、Fiat24 认证、卡片激活、网络费、充值及冷钱包赠品。",
+      "primaryIntent": "SafePal Fiat24 怎么开卡",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "safepal-vcard",
+        "shortPath": "/s/E4lD5AIn"
+      },
+      "storageKey": "/articles/vcard/E4lD5AIn",
+      "contentFile": "content/articles/vcard/SafePal/safepal.md",
+      "historicalPaths": [
+        "/articles/safepal-fiat24-card-guide",
+        "/articles/vcard/E4lD5AIn",
+        "/s/E4lD5AIn"
+      ]
+    },
+    {
+      "articleId": "safepal-za-ibkr-funding",
+      "domainId": "cross-border",
+      "before": "/articles/brokers/ibkr-deposit-from-safepal-or-za",
+      "after": "/articles/cross-border/ibkr-deposit-safepal-za",
+      "beforeSlug": "ibkr-deposit-from-safepal-or-za",
+      "afterSlug": "ibkr-deposit-safepal-za",
+      "why": "保留目的券商与两个来源；与 IBKR 开户及一般汇款说明区分。",
+      "contentScope": "分别跟随 SafePal 欧元、众安美元案例提交存款通知、转账和核对盈透到账。",
+      "primaryIntent": "SafePal 众安 入金盈透 教程",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "safepal-za-ibkr-funding",
+        "shortPath": "/s/oO9I9Hu6"
+      },
+      "storageKey": "/articles/transfers/oO9I9Hu6",
+      "contentFile": "content/articles/transfers/IBKR/safepal-za-ibkr-funding.md",
+      "historicalPaths": [
+        "/articles/brokers/ibkr-deposit-from-safepal-or-za",
+        "/articles/fund-interactive-brokers-with-safepal-and-za-bank",
+        "/articles/transfers/oO9I9Hu6",
+        "/s/oO9I9Hu6"
+      ]
+    },
+    {
+      "articleId": "SGB-register",
+      "domainId": "cross-border",
+      "before": "/articles/banking/singapore-gulf-bank-account",
+      "after": "/articles/cross-border/singapore-gulf-bank-account",
+      "beforeSlug": "singapore-gulf-bank-account",
+      "afterSlug": "singapore-gulf-bank-account",
+      "why": "沿用银行英文全名和 account，读者也能从地址识别 SGB 指哪家银行。",
+      "contentScope": "辨认新加坡海湾银行的主体、个人资格、申请步骤与转账权限。",
+      "primaryIntent": "SGB 新加坡海湾银行开户",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "SGB-register",
+        "shortPath": "/s/cu2u5jRN"
+      },
+      "storageKey": "/articles/bank/cu2u5jRN",
+      "contentFile": "content/articles/bank/SGB/SGB.md",
+      "historicalPaths": [
+        "/articles/bank/cu2u5jRN",
+        "/articles/banking/singapore-gulf-bank-account",
+        "/articles/singapore-gulf-bank-account-opening",
+        "/s/cu2u5jRN"
+      ]
+    },
+    {
+      "articleId": "sk-hynix-history",
+      "domainId": "us-stocks",
+      "before": "/articles/research/sk-hynix-history-and-hbm",
+      "after": "/articles/us-stocks/sk-hynix-hbm-history",
+      "beforeSlug": "sk-hynix-history-and-hbm",
+      "afterSlug": "sk-hynix-hbm-history",
+      "why": "保留 HBM 以对应搜索意图，history 标明解释其领先地位的方式。",
+      "contentScope": "从现代电子、行业周期、SK 入主与反周期投入梳理 HBM 领先的来路。",
+      "primaryIntent": "SK 海力士为什么 HBM 领先",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "sk-hynix-history",
+        "shortPath": "/s/Ug30DMX8"
+      },
+      "storageKey": "/articles/industry/Ug30DMX8",
+      "contentFile": "content/articles/industry/sk-hynix-history/index.md",
+      "historicalPaths": [
+        "/articles/industry/Ug30DMX8",
+        "/articles/research/sk-hynix-history-and-hbm",
+        "/articles/sk-hynix-history-and-hbm",
+        "/s/Ug30DMX8"
+      ]
+    },
+    {
+      "articleId": "sp500-midterm-strategy",
+      "domainId": "etf",
+      "before": "/articles/investing/sp500-midterm-election-strategy",
+      "after": "/articles/etf/sp500-midterm-election-strategy",
+      "beforeSlug": "sp500-midterm-election-strategy",
+      "afterSlug": "sp500-midterm-election-strategy",
+      "why": "保留现名，标普、美国中期选举与策略共同限定了研究题目。",
+      "contentScope": "核对历届选举样本、三种买入窗口，并考虑回撤、执行费用与该期时点。",
+      "primaryIntent": "标普 500 中期选举行情策略",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "sp500-midterm-strategy",
+        "shortPath": "/s/0MvN7QOf"
+      },
+      "storageKey": "/articles/strategy/0MvN7QOf",
+      "contentFile": "content/articles/strategy/sp500-midterm-strategy/index.md",
+      "historicalPaths": [
+        "/articles/investing/sp500-midterm-election-strategy",
+        "/articles/sp500-midterm-election-strategy",
+        "/articles/strategy/0MvN7QOf",
+        "/s/0MvN7QOf"
+      ]
+    },
+    {
+      "articleId": "space-industry-top10-2026",
+      "domainId": "us-stocks",
+      "before": "/articles/research/space-industry-stocks-2026",
+      "after": "/articles/us-stocks/space-stocks-2026",
+      "beforeSlug": "space-industry-stocks-2026",
+      "afterSlug": "space-stocks-2026",
+      "why": "space stocks 足以表达航天上市公司，年份限定本文名单与估值窗口。",
+      "contentScope": "介绍十家商业航天上市公司，按文中时点比较业务、规模和行业位置。",
+      "primaryIntent": "美股 商业航天公司 SpaceX Rocket Lab ASTS",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "space-industry-top10-2026",
+        "shortPath": "/s/28IHgPle"
+      },
+      "storageKey": "/articles/industry/28IHgPle",
+      "contentFile": "content/articles/industry/space-industry-top10-2026/index.md",
+      "historicalPaths": [
+        "/articles/industry/28IHgPle",
+        "/articles/research/space-industry-stocks-2026",
+        "/articles/space-industry-stocks-2026",
+        "/s/28IHgPle"
+      ]
+    },
+    {
+      "articleId": "spacex-how-to-buy",
+      "domainId": "us-stocks",
+      "before": "/articles/investing/how-to-buy-spacex-stock",
+      "after": "/articles/us-stocks/buy-spacex-stock",
+      "beforeSlug": "how-to-buy-spacex-stock",
+      "afterSlug": "buy-spacex-stock",
+      "why": "以 buy 和 stock 表达证券购买需求，与航天行业研究区分。",
+      "contentScope": "覆盖有无券商账户的读者，对照直接持股、基金敞口和代币化或合约产品。",
+      "primaryIntent": "SpaceX 股票怎么买 SPCX",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "spacex-how-to-buy",
+        "shortPath": "/s/Ya0o4rnr"
+      },
+      "storageKey": "/articles/broker/Ya0o4rnr",
+      "contentFile": "content/articles/broker/spacex-how-to-buy/index.md",
+      "historicalPaths": [
+        "/articles/broker/Ya0o4rnr",
+        "/articles/how-to-buy-spacex-stock",
+        "/articles/investing/how-to-buy-spacex-stock",
+        "/s/Ya0o4rnr"
+      ]
+    },
+    {
+      "articleId": "stablestock",
+      "domainId": "crypto",
+      "before": "/articles/crypto/stablestock-hong-kong-stock-investing",
+      "after": "/articles/crypto/stablestock-hong-kong-stocks",
+      "beforeSlug": "stablestock-hong-kong-stock-investing",
+      "afterSlug": "stablestock-hong-kong-stocks",
+      "why": "保留平台与港股，排除泛稳定币和美股代币；迁移前复核涉港监管记录。",
+      "contentScope": "从稳定币转入到港股申购、成交及资金退出，以历史费用样本说明检查步骤。",
+      "primaryIntent": "StableStock 怎么入金买港股",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "stablestock",
+        "shortPath": "/s/4OUbYina"
+      },
+      "storageKey": "/articles/onchain/4OUbYina",
+      "contentFile": "content/articles/OnChain/StableStock/stablestock.md",
+      "historicalPaths": [
+        "/articles/crypto/stablestock-hong-kong-stock-investing",
+        "/articles/onchain/4OUbYina",
+        "/articles/stablestock-hong-kong-stock-investing",
+        "/s/4OUbYina"
+      ]
+    },
+    {
+      "articleId": "starryblu-is-ucard",
+      "domainId": "cross-border",
+      "before": "/articles/banking/starryblu-vs-crypto-payment-cards",
+      "after": "/articles/cross-border/starryblu-vs-crypto-cards",
+      "beforeSlug": "starryblu-vs-crypto-payment-cards",
+      "afterSlug": "starryblu-vs-crypto-cards",
+      "why": "读者想分辨 StarryBlu 和稳定币支付卡的产品性质，用比较词明确范围。",
+      "contentScope": "对照 Gate 和 MPCard，区分账户服务、收款资料、银行卡和稳定币 U 卡。",
+      "primaryIntent": "StarryBlu 是 U 卡还是银行",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "starryblu-is-ucard",
+        "shortPath": "/s/G2qMg3lr"
+      },
+      "storageKey": "/articles/vcard/G2qMg3lr",
+      "contentFile": "content/articles/vcard/starryblu-is-ucard/starryblu-is-ucard.md",
+      "historicalPaths": [
+        "/articles/banking/starryblu-vs-crypto-payment-cards",
+        "/articles/starryblu-vs-crypto-payment-cards",
+        "/articles/vcard/G2qMg3lr",
+        "/s/G2qMg3lr"
+      ]
+    },
+    {
+      "articleId": "starryblu-passport-kyc",
+      "domainId": "cross-border",
+      "before": "/articles/banking/starryblu-passport-and-kyc-requirements",
+      "after": "/articles/cross-border/starryblu-passport-kyc",
+      "beforeSlug": "starryblu-passport-and-kyc-requirements",
+      "afterSlug": "starryblu-passport-kyc",
+      "why": "护照与 KYC 精确对应证件疑问，区别于开户主教程。",
+      "contentScope": "对照护照与身份证的作用、材料清单、认证审核与常见卡点。",
+      "primaryIntent": "StarryBlu 开户必须有护照吗",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "starryblu-passport-kyc",
+        "shortPath": "/s/KMFe76bc"
+      },
+      "storageKey": "/articles/vcard/KMFe76bc",
+      "contentFile": "content/articles/vcard/starryblu-passport-kyc/starryblu-passport-kyc.md",
+      "historicalPaths": [
+        "/articles/banking/starryblu-passport-and-kyc-requirements",
+        "/articles/starryblu-passport-and-kyc-requirements",
+        "/articles/vcard/KMFe76bc",
+        "/s/KMFe76bc"
+      ]
+    },
+    {
+      "articleId": "StarryBlu-vcard",
+      "domainId": "cross-border",
+      "before": "/articles/banking/starryblu-account-and-card-guide",
+      "after": "/articles/cross-border/starryblu-account",
+      "beforeSlug": "starryblu-account-and-card-guide",
+      "afterSlug": "starryblu-account",
+      "why": "开户、充值和收付款是主线；卡片只是账户的一项功能。",
+      "contentScope": "StarryBlu 账户开通、充值、转账、开卡消费及收款主体与 OCBC 的关系。",
+      "primaryIntent": "StarryBlu 怎么开户充值转账",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "StarryBlu-vcard",
+        "shortPath": "/s/uQfN0J0j"
+      },
+      "storageKey": "/articles/vcard/uQfN0J0j",
+      "contentFile": "content/articles/vcard/StarryBlu/StarryBlu.md",
+      "historicalPaths": [
+        "/articles/banking/starryblu-account-and-card-guide",
+        "/articles/starryblu-account-and-card-guide",
+        "/articles/vcard/uQfN0J0j",
+        "/s/uQfN0J0j"
+      ]
+    },
+    {
+      "articleId": "starryblu-vs-wise",
+      "domainId": "cross-border",
+      "before": "/articles/banking/starryblu-vs-wise",
+      "after": "/articles/cross-border/starryblu-vs-wise",
+      "beforeSlug": "starryblu-vs-wise",
+      "afterSlug": "starryblu-vs-wise",
+      "why": "已有短名准确表示两种产品的比较。",
+      "contentScope": "从地区、收款资料、转账、卡片和费用比较 StarryBlu 和 Wise。",
+      "primaryIntent": "StarryBlu 和 Wise 哪个适合",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "starryblu-vs-wise",
+        "shortPath": "/s/qQ8fTcmD"
+      },
+      "storageKey": "/articles/vcard/qQ8fTcmD",
+      "contentFile": "content/articles/vcard/starryblu-vs-wise/starryblu-vs-wise.md",
+      "historicalPaths": [
+        "/articles/banking/starryblu-vs-wise",
+        "/articles/starryblu-vs-wise",
+        "/articles/vcard/qQ8fTcmD",
+        "/s/qQ8fTcmD"
+      ]
+    },
+    {
+      "articleId": "StockCoin",
+      "domainId": "crypto",
+      "before": "/articles/crypto/stockcoin-hong-kong-ipo-guide",
+      "after": "/articles/crypto/stockcoin-ipo",
+      "beforeSlug": "stockcoin-hong-kong-ipo-guide",
+      "afterSlug": "stockcoin-ipo",
+      "why": "品牌加 IPO 明确打新需求，也能涵盖 IPO Earn 的区别。",
+      "contentScope": "认证与链上入金、现金或融资申购，与 IPO Earn 份额、锁定和赎回相互区分。",
+      "primaryIntent": "StockCoin 港股打新教程",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "StockCoin",
+        "shortPath": "/s/YGkvEHeX"
+      },
+      "storageKey": "/articles/onchain/YGkvEHeX",
+      "contentFile": "content/articles/OnChain/StockCoin/stablestock.md",
+      "historicalPaths": [
+        "/articles/crypto/stockcoin-hong-kong-ipo-guide",
+        "/articles/onchain/YGkvEHeX",
+        "/articles/stockcoin-account-and-ipo-guide",
+        "/articles/stockcoin-hong-kong-ipo-guide",
+        "/s/YGkvEHeX"
+      ]
+    },
+    {
+      "articleId": "tengda-broker",
+      "domainId": "cross-border",
+      "before": "/articles/brokers/gigamoney-account",
+      "after": "/articles/cross-border/gigamoney-account",
+      "beforeSlug": "gigamoney-account",
+      "afterSlug": "gigamoney-account",
+      "why": "采用腾达的英文品牌 GigaMoney 并保留开户主文现名。",
+      "contentScope": "申请腾达证券账户，核对首次入金和历史奖励达标条件。",
+      "primaryIntent": "腾达证券 GigaMoney 开户 入金",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "tengda-broker",
+        "shortPath": "/s/4k1kTctf"
+      },
+      "storageKey": "/articles/broker/4k1kTctf",
+      "contentFile": "content/articles/broker/腾达/腾达.md",
+      "historicalPaths": [
+        "/articles/broker/4k1kTctf",
+        "/articles/brokers/gigamoney-account",
+        "/articles/gigamoney-account-opening-and-funding",
+        "/s/4k1kTctf"
+      ]
+    },
+    {
+      "articleId": "tesla-business-earnings",
+      "domainId": "us-stocks",
+      "before": "/articles/research/tesla-automotive-and-energy-margins",
+      "after": "/articles/us-stocks/tesla-auto-energy-margins",
+      "beforeSlug": "tesla-automotive-and-energy-margins",
+      "afterSlug": "tesla-auto-energy-margins",
+      "why": "两块业务加利润率共同组成文中比较，避免写成整个特斯拉业务概览。",
+      "contentScope": "对照汽车与能源业务毛利，从销量、价格和储能盈利解释对集团毛利的贡献。",
+      "primaryIntent": "特斯拉储能能补上汽车利润下滑吗",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "tesla-business-earnings",
+        "shortPath": "/s/w2KkRQU6"
+      },
+      "storageKey": "/articles/companies/w2KkRQU6",
+      "contentFile": "content/articles/companies/tesla-business-earnings/index.md",
+      "historicalPaths": [
+        "/articles/companies/w2KkRQU6",
+        "/articles/research/tesla-automotive-and-energy-margins",
+        "/articles/strategy/w2KkRQU6",
+        "/articles/tesla-automotive-and-energy-earnings",
+        "/articles/tesla-automotive-and-energy-margins",
+        "/s/w2KkRQU6"
+      ]
+    },
+    {
+      "articleId": "tianxing-register",
+      "domainId": "cross-border",
+      "before": "/articles/banking/elebank-account",
+      "after": "/articles/cross-border/elebank-account",
+      "beforeSlug": "elebank-account",
+      "afterSlug": "elebank-account",
+      "why": "以现行 EleBank 命名，天星、Airstar 作为旧名用于中文检索。",
+      "contentScope": "访港申请大象银行，参照旧截图准备材料、查补件并确认账户状态。",
+      "primaryIntent": "大象银行原天星银行怎么开户",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "tianxing-register",
+        "shortPath": "/s/ucHyMf8P"
+      },
+      "storageKey": "/articles/bank/ucHyMf8P",
+      "contentFile": "content/articles/bank/天星/tianxing.md",
+      "historicalPaths": [
+        "/articles/bank/ucHyMf8P",
+        "/articles/banking/elebank-account",
+        "/articles/elebank-account-opening",
+        "/s/ucHyMf8P"
+      ]
+    },
+    {
+      "articleId": "tokenized-us-stocks",
+      "domainId": "crypto",
+      "before": "/articles/crypto/tokenized-stocks-vs-real-shares",
+      "after": "/articles/crypto/tokenized-vs-real-stocks",
+      "beforeSlug": "tokenized-stocks-vs-real-shares",
+      "afterSlug": "tokenized-vs-real-stocks",
+      "why": "保留“代币化与真股”的比较意图，不把产品比较泛化为买美股。",
+      "contentScope": "比较券商登记持股与代币化价格敞口，分辨 bStocks、OKX 与 OKXICE 的权利和市场差异。",
+      "primaryIntent": "代币化美股和真实股票有什么区别",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "tokenized-us-stocks",
+        "shortPath": "/s/sWgrEF8f"
+      },
+      "storageKey": "/articles/onchain/sWgrEF8f",
+      "contentFile": "content/articles/OnChain/tokenized-us-stocks/tokenized-us-stocks.md",
+      "historicalPaths": [
+        "/articles/crypto/tokenized-stocks-vs-real-shares",
+        "/articles/onchain/sWgrEF8f",
+        "/articles/tokenized-stocks-vs-real-shares",
+        "/s/sWgrEF8f"
+      ]
+    },
+    {
+      "articleId": "ucard-comparison",
+      "domainId": "crypto",
+      "before": "/articles/crypto/crypto-payment-card-comparison",
+      "after": "/articles/crypto/payment-card-comparison",
+      "beforeSlug": "crypto-payment-card-comparison",
+      "afterSlug": "payment-card-comparison",
+      "why": "分类加支付卡比较足以标明 U 卡横评，与各品牌的单卡教程区分。",
+      "contentScope": "七款卡的开卡与消费成本、充值返现和移动支付支持，用同额消费比较。",
+      "primaryIntent": "U 卡哪张好手续费怎么比较",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "ucard-comparison",
+        "shortPath": "/s/ACGrkqnQ"
+      },
+      "storageKey": "/articles/vcard/ACGrkqnQ",
+      "contentFile": "content/articles/vcard/ucard-comparison/ucard-comparison.md",
+      "historicalPaths": [
+        "/articles/crypto-payment-card-comparison",
+        "/articles/crypto/crypto-payment-card-comparison",
+        "/articles/vcard/ACGrkqnQ",
+        "/s/ACGrkqnQ"
+      ]
+    },
+    {
+      "articleId": "ucard-subscribe-chatgpt",
+      "domainId": "ai",
+      "before": "/articles/tools/subscribe-to-chatgpt-with-a-crypto-card",
+      "after": "/articles/ai/chatgpt-crypto-card-setup",
+      "beforeSlug": "subscribe-to-chatgpt-with-a-crypto-card",
+      "afterSlug": "chatgpt-crypto-card-setup",
+      "why": "限定使用加密支付卡，区别通用选卡篇和已有卡的结账篇。",
+      "contentScope": "从开通合资格 U 卡，到充值至可消费余额，再绑定 ChatGPT 付款。",
+      "primaryIntent": "U 卡怎么充值订阅 ChatGPT",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "ucard-subscribe-chatgpt",
+        "shortPath": "/s/sWUbzCno"
+      },
+      "storageKey": "/articles/vcard/sWUbzCno",
+      "contentFile": "content/articles/vcard/ucard-subscribe-chatgpt/ucard-subscribe-chatgpt.md",
+      "historicalPaths": [
+        "/articles/subscribe-to-chatgpt-with-a-crypto-card",
+        "/articles/tools/subscribe-to-chatgpt-with-a-crypto-card",
+        "/articles/vcard/sWUbzCno",
+        "/s/sWUbzCno"
+      ]
+    },
+    {
+      "articleId": "us-earnings-reading",
+      "domainId": "us-stocks",
+      "before": "/articles/research/how-to-read-earnings-reports",
+      "after": "/articles/us-stocks/read-earnings-reports",
+      "beforeSlug": "how-to-read-earnings-reports",
+      "afterSlug": "read-earnings-reports",
+      "why": "保留读者动作与文档类型，指向财报入门。",
+      "contentScope": "用微软历史案例贯通三张报表、每股收益、现金流与业绩电话会。",
+      "primaryIntent": "美股财报怎么看",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "us-earnings-reading",
+        "shortPath": "/s/S4RNiT8v"
+      },
+      "storageKey": "/articles/strategy/S4RNiT8v",
+      "contentFile": "content/articles/earnings/us-earnings-reading/index.md",
+      "historicalPaths": [
+        "/articles/earnings/S4RNiT8v",
+        "/articles/how-to-read-earnings-reports",
+        "/articles/research/how-to-read-earnings-reports",
+        "/articles/strategy/S4RNiT8v",
+        "/s/S4RNiT8v"
+      ]
+    },
+    {
+      "articleId": "us-guide",
+      "domainId": "cross-border",
+      "before": "/articles/investing/how-to-invest-in-us-stocks",
+      "after": "/articles/cross-border/us-stock-investing",
+      "beforeSlug": "how-to-invest-in-us-stocks",
+      "afterSlug": "us-stock-investing",
+      "why": "从资金到交易的全流程承担美股投资入门，避免与仅讲准备或选平台的两篇重合。",
+      "contentScope": "从准备账户、选择资金路径，走到下第一笔美股订单、卖出和出金。",
+      "primaryIntent": "如何投资美股",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "us-guide",
+        "shortPath": "/s/carWp7d7"
+      },
+      "storageKey": "/articles/domestic/carWp7d7",
+      "contentFile": "content/articles/domestic/meigu/index.md",
+      "historicalPaths": [
+        "/articles/domestic/carWp7d7",
+        "/articles/how-to-invest-in-us-stocks",
+        "/articles/investing/how-to-invest-in-us-stocks",
+        "/s/carWp7d7"
+      ]
+    },
+    {
+      "articleId": "us-stock-account-basics",
+      "domainId": "us-stocks",
+      "before": "/articles/brokers/brokerage-cash-buying-power-and-margin",
+      "after": "/articles/us-stocks/buying-power",
+      "beforeSlug": "brokerage-cash-buying-power-and-margin",
+      "afterSlug": "buying-power",
+      "why": "buying power 是用户看到的账户字段，区分入金、结算和可提款状态。",
+      "contentScope": "说明现金、总资产、购买力与保证金账户的差异，并检查币种和可交易金额。",
+      "primaryIntent": "美股账户有钱为什么购买力不足",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "us-stock-account-basics",
+        "shortPath": "/s/oe62xl0g"
+      },
+      "storageKey": "/articles/domestic/oe62xl0g",
+      "contentFile": "content/articles/domestic/us-stock-account-basics/index.md",
+      "historicalPaths": [
+        "/articles/brokerage-cash-buying-power-and-margin",
+        "/articles/brokers/brokerage-cash-buying-power-and-margin",
+        "/articles/domestic/oe62xl0g",
+        "/s/oe62xl0g"
+      ]
+    },
+    {
+      "articleId": "us-stock-first-order",
+      "domainId": "us-stocks",
+      "before": "/articles/investing/how-to-place-your-first-us-stock-order",
+      "after": "/articles/us-stocks/first-order",
+      "beforeSlug": "how-to-place-your-first-us-stock-order",
+      "afterSlug": "first-order",
+      "why": "已选定的短名，配合美股领域明确表示第一次证券下单。",
+      "contentScope": "从报价、买卖价、数量和时段讲到市价单、限价单与成交状态核对。",
+      "primaryIntent": "美股第一次下单市价限价怎么选",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "us-stock-first-order",
+        "shortPath": "/s/8iSauzix"
+      },
+      "storageKey": "/articles/domestic/8iSauzix",
+      "contentFile": "content/articles/domestic/us-stock-first-order/index.md",
+      "historicalPaths": [
+        "/articles/domestic/8iSauzix",
+        "/articles/how-to-place-your-first-us-stock-order",
+        "/articles/investing/how-to-place-your-first-us-stock-order",
+        "/s/8iSauzix"
+      ]
+    },
+    {
+      "articleId": "us-stock-money-status",
+      "domainId": "us-stocks",
+      "before": "/articles/brokers/brokerage-deposits-settlement-and-withdrawals",
+      "after": "/articles/us-stocks/settlement-and-withdrawal",
+      "beforeSlug": "brokerage-deposits-settlement-and-withdrawals",
+      "afterSlug": "settlement-and-withdrawal",
+      "why": "卖股后何时可取是首要问题，保留结算与提现，避免与购买力文章混用。",
+      "contentScope": "从银行汇出、券商入账、可交易到卖出交收和可提款，解释各阶段的区别。",
+      "primaryIntent": "美股卖出后为什么不能提现",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "us-stock-money-status",
+        "shortPath": "/s/QKEIghQr"
+      },
+      "storageKey": "/articles/domestic/QKEIghQr",
+      "contentFile": "content/articles/domestic/us-stock-money-status/index.md",
+      "historicalPaths": [
+        "/articles/brokerage-deposits-settlement-and-withdrawals",
+        "/articles/brokers/brokerage-deposits-settlement-and-withdrawals",
+        "/articles/domestic/QKEIghQr",
+        "/s/QKEIghQr"
+      ]
+    },
+    {
+      "articleId": "us-stock-platform-comparison",
+      "domainId": "cross-border",
+      "before": "/articles/brokers/us-stock-investing-platforms-for-chinese-investors",
+      "after": "/articles/cross-border/us-stock-access-from-china",
+      "beforeSlug": "us-stock-investing-platforms-for-chinese-investors",
+      "afterSlug": "us-stock-access-from-china",
+      "why": "保留大陆来源和进入美股市场的主题，覆盖基金、券商和数字证券路线。",
+      "contentScope": "比较大陆读者的可办渠道、资格、交易标的和持有权利，筛选适合的路径。",
+      "primaryIntent": "大陆买美股 还能开户 哪个平台",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "us-stock-platform-comparison",
+        "shortPath": "/s/iy2fdMsF"
+      },
+      "storageKey": "/articles/broker/iy2fdMsF",
+      "contentFile": "content/articles/broker/美股平台对比/us-stock-platform-comparison.md",
+      "historicalPaths": [
+        "/articles/broker/iy2fdMsF",
+        "/articles/brokers/us-stock-investing-platforms-for-chinese-investors",
+        "/articles/us-stock-investing-platforms",
+        "/articles/us-stock-investing-platforms-for-chinese-investors",
+        "/s/iy2fdMsF"
+      ]
+    },
+    {
+      "articleId": "us-stock-start",
+      "domainId": "us-stocks",
+      "before": "/articles/investing/us-stock-investing-account-and-funding-basics",
+      "after": "/articles/us-stocks/accounts-and-funding",
+      "beforeSlug": "us-stock-investing-account-and-funding-basics",
+      "afterSlug": "accounts-and-funding",
+      "why": "用 accounts 与 funding 表明开户前的资金准备，与品牌开户实操区分。",
+      "contentScope": "说明银行、券商等账户分工，串起传统汇款和数字资产路径以及后续学习顺序。",
+      "primaryIntent": "美股开户和入金先做什么",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "us-stock-start",
+        "shortPath": "/s/mIBTWi7b"
+      },
+      "storageKey": "/articles/domestic/mIBTWi7b",
+      "contentFile": "content/articles/domestic/us-stock-start/index.md",
+      "historicalPaths": [
+        "/articles/domestic/mIBTWi7b",
+        "/articles/investing/us-stock-investing-account-and-funding-basics",
+        "/articles/us-stock-investing-account-and-funding-basics",
+        "/s/mIBTWi7b"
+      ]
+    },
+    {
+      "articleId": "usmart-sg",
+      "domainId": "cross-border",
+      "before": "/articles/brokers/usmart-sg-account",
+      "after": "/articles/cross-border/usmart-sg-account",
+      "beforeSlug": "usmart-sg-account",
+      "afterSlug": "usmart-sg-account",
+      "why": "保留 SG，防止与香港主体及 App 混淆。",
+      "contentScope": "申请盈立新加坡账户，核对 App、证件、税务资料和提交后的状态。",
+      "primaryIntent": "盈立新加坡 身份证开户 uSMART SG",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "usmart-sg",
+        "shortPath": "/s/oWZtTL7V"
+      },
+      "storageKey": "/articles/broker/oWZtTL7V",
+      "contentFile": "content/articles/broker/usmart-sg/usmart-sg.md",
+      "historicalPaths": [
+        "/articles/broker/oWZtTL7V",
+        "/articles/brokers/usmart-sg-account",
+        "/articles/usmart-singapore-account-opening",
+        "/s/oWZtTL7V"
+      ]
+    },
+    {
+      "articleId": "UUWallet-vcard",
+      "domainId": "crypto",
+      "before": "/articles/crypto/uuwallet-card",
+      "after": "/articles/crypto/uuwallet-card",
+      "beforeSlug": "uuwallet-card",
+      "afterSlug": "uuwallet-card",
+      "why": "按指定品牌短写加 card，区分钱包本身和开卡教程。",
+      "contentScope": "核对护照认证、虚拟卡与实体卡、激活、消费和返还开卡费的条件。",
+      "primaryIntent": "UU Wallet 虚拟卡怎么申请",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "UUWallet-vcard",
+        "shortPath": "/s/aQ7pEkbH"
+      },
+      "storageKey": "/articles/vcard/aQ7pEkbH",
+      "contentFile": "content/articles/vcard/UUWallet/BenPay.md",
+      "historicalPaths": [
+        "/articles/uu-wallet-card-application",
+        "/articles/vcard/aQ7pEkbH",
+        "/s/aQ7pEkbH"
+      ]
+    },
+    {
+      "articleId": "VIP",
+      "domainId": "site-guides",
+      "before": "/articles/site-guides/wise-vip-membership-guide",
+      "after": "/articles/site-guides/vip-membership",
+      "beforeSlug": "wise-vip-membership-guide",
+      "afterSlug": "vip-membership",
+      "why": "站点指南里直接说明会员权益主题。",
+      "contentScope": "解释 Wise VIP 适用人群、权益和加入条件，并区分普通账户与会员服务。",
+      "primaryIntent": "WiseInvest VIP 加入 权益",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "VIP",
+        "shortPath": "/s/mMMvDYhI"
+      },
+      "storageKey": "/articles/VIP/mMMvDYhI",
+      "contentFile": "content/articles/VIP/web.md",
+      "historicalPaths": [
+        "/articles/VIP/mMMvDYhI",
+        "/articles/site-guides/wise-vip-membership-guide",
+        "/articles/wise-vip-membership-guide",
+        "/s/mMMvDYhI"
+      ]
+    },
+    {
+      "articleId": "VIP001",
+      "domainId": "us-stocks",
+      "before": "/articles/research/market-outlook-2026-second-half",
+      "after": "/articles/us-stocks/market-outlook-2026-h2",
+      "beforeSlug": "market-outlook-2026-second-half",
+      "afterSlug": "market-outlook-2026-h2",
+      "why": "年份与半年度是这期市场手记的必要限定，不应占用长期市场展望入口。",
+      "contentScope": "记录 2026 年下半年的估值、长端利率、AI、黄金、BTC 以及作者当时的判断。",
+      "primaryIntent": "2026 下半年美股市场展望",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "VIP001",
+        "shortPath": "/s/WGa8Mm2t"
+      },
+      "storageKey": "/articles/VIP/WGa8Mm2t",
+      "contentFile": "content/articles/VIP/001.md",
+      "historicalPaths": [
+        "/articles/VIP/WGa8Mm2t",
+        "/articles/market-outlook-2026-second-half",
+        "/articles/research/market-outlook-2026-second-half",
+        "/s/WGa8Mm2t"
+      ]
+    },
+    {
+      "articleId": "VIP002",
+      "domainId": "us-stocks",
+      "before": "/articles/research/fed-interest-rates-stocks-bitcoin-gold",
+      "after": "/articles/us-stocks/fed-rates-asset-prices",
+      "beforeSlug": "fed-interest-rates-stocks-bitcoin-gold",
+      "afterSlug": "fed-rates-asset-prices",
+      "why": "以利率和资产价格概括跨市场传导，避免标题只被理解为美股问题。",
+      "contentScope": "按预期、政策落地与经济变化解释利率传导，以美股、BTC 和黄金为例。",
+      "primaryIntent": "美联储加息降息对美股比特币黄金的影响",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "VIP002",
+        "shortPath": "/s/Kcr8I81t"
+      },
+      "storageKey": "/articles/VIP/Kcr8I81t",
+      "contentFile": "content/articles/VIP/002.md",
+      "historicalPaths": [
+        "/articles/VIP/Kcr8I81t",
+        "/articles/fed-interest-rates-stocks-bitcoin-gold",
+        "/articles/fed-policy-stocks-bitcoin-and-gold",
+        "/articles/research/fed-interest-rates-stocks-bitcoin-gold",
+        "/s/Kcr8I81t"
+      ]
+    },
+    {
+      "articleId": "web-guide",
+      "domainId": "site-guides",
+      "before": "/articles/site-guides/wise-invest-websites-and-tools",
+      "after": "/articles/site-guides/wise-sites-and-tools",
+      "beforeSlug": "wise-invest-websites-and-tools",
+      "afterSlug": "wise-sites-and-tools",
+      "why": "保留 Wise 品牌和站点工具范围，避免被理解为单站帮助页。",
+      "contentScope": "说明 WiseInvest、WiseETF、WiseHold 等站各自用途及衔接场景。",
+      "primaryIntent": "WiseInvest 有哪些网站工具怎么用",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "web-guide",
+        "shortPath": "/s/EYO11DG3"
+      },
+      "storageKey": "/articles/web/EYO11DG3",
+      "contentFile": "content/articles/web/web.md",
+      "historicalPaths": [
+        "/articles/site-guides/wise-invest-websites-and-tools",
+        "/articles/web/EYO11DG3",
+        "/articles/wise-invest-websites-and-tools",
+        "/s/EYO11DG3"
+      ]
+    },
+    {
+      "articleId": "wise-register",
+      "domainId": "cross-border",
+      "before": "/articles/banking/wise-account",
+      "after": "/articles/cross-border/wise-account",
+      "beforeSlug": "wise-account",
+      "afterSlug": "wise-account",
+      "why": "这是 Wise 多币种账户主教程；银行字样会误导。",
+      "contentScope": "注册与验证个人账户，核对地区可用的币种余额、收款资料及补件。",
+      "primaryIntent": "Wise 怎么注册和验证账户",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "wise-register",
+        "shortPath": "/s/Ysn8tPfj"
+      },
+      "storageKey": "/articles/bank/Ysn8tPfj",
+      "contentFile": "content/articles/bank/Wise/wise.md",
+      "historicalPaths": [
+        "/articles/bank/Ysn8tPfj",
+        "/articles/banking/wise-account",
+        "/articles/wise-account-opening-guide",
+        "/s/Ysn8tPfj"
+      ]
+    },
+    {
+      "articleId": "wise-witness-guide",
+      "domainId": "cross-border",
+      "before": "/articles/banking/wise-witness-guide",
+      "after": "/articles/cross-border/wise-witness",
+      "beforeSlug": "wise-witness-guide",
+      "afterSlug": "wise-witness",
+      "why": "Wise Witness 是本站见证开户服务的独立产品名，区别 Wise 多币种账户。",
+      "contentScope": "用 Wise Witness 查询银行和网点、比较办理方案、了解见证到收卡的流程。",
+      "primaryIntent": "Wise Witness 见证开户怎么查询办理",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "wise-witness-guide",
+        "shortPath": "/s/eY9HPVD5"
+      },
+      "storageKey": "/articles/web/eY9HPVD5",
+      "contentFile": "content/articles/web/wise-witness/wise-witness-guide.md",
+      "historicalPaths": [
+        "/articles/banking/wise-witness-guide",
+        "/articles/web/eY9HPVD5",
+        "/articles/wise-witness-bank-account-opening",
+        "/s/eY9HPVD5"
+      ]
+    },
+    {
+      "articleId": "xesim-guide",
+      "domainId": "cross-border",
+      "before": "/articles/tools/xesim-x2-pro-setup",
+      "after": "/articles/cross-border/xesim-x2-pro-setup",
+      "beforeSlug": "xesim-x2-pro-setup",
+      "afterSlug": "xesim-x2-pro-setup",
+      "why": "已有短名包含具体型号与配置任务，避免套用其他型号。",
+      "contentScope": "购买及绑定 XeSIM X2 Pro，激活工具卡、下载 eSIM 并核对迁移限制。",
+      "primaryIntent": "XeSIM X2 Pro 怎么安装 eSIM",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "xesim-guide",
+        "shortPath": "/s/EAN52fdr"
+      },
+      "storageKey": "/articles/simcard/EAN52fdr",
+      "contentFile": "content/articles/simcard/xesim/xesim.mdx",
+      "historicalPaths": [
+        "/articles/simcard/EAN52fdr",
+        "/articles/tools/xesim-x2-pro-setup",
+        "/articles/xesim-x2-pro-setup",
+        "/s/EAN52fdr"
+      ]
+    },
+    {
+      "articleId": "xianggangmayi-register",
+      "domainId": "cross-border",
+      "before": "/articles/banking/ant-bank-hk-account",
+      "after": "/articles/cross-border/ant-bank-hk-account",
+      "beforeSlug": "ant-bank-hk-account",
+      "afterSlug": "ant-bank-hk-account",
+      "why": "保留 HK 和银行品牌，区别澳门实体。",
+      "contentScope": "在港申请蚂蚁银行香港账户，检查提交状态、限额及可用币种。",
+      "primaryIntent": "香港蚂蚁银行怎么开户",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "xianggangmayi-register",
+        "shortPath": "/s/OwFAe2JD"
+      },
+      "storageKey": "/articles/bank/OwFAe2JD",
+      "contentFile": "content/articles/bank/香港蚂蚁/xianggangmayi.md",
+      "historicalPaths": [
+        "/articles/ant-bank-hong-kong-account-opening",
+        "/articles/bank/OwFAe2JD",
+        "/articles/banking/ant-bank-hk-account",
+        "/s/OwFAe2JD"
+      ]
+    },
+    {
+      "articleId": "zhifu",
+      "domainId": "cross-border",
+      "before": "/articles/brokers/chief-securities-account",
+      "after": "/articles/cross-border/chief-securities-account",
+      "beforeSlug": "chief-securities-account",
+      "afterSlug": "chief-securities-account",
+      "why": "Chief Securities 是官网名称，保留证券限定词消除 Chief 歧义。",
+      "contentScope": "致富证券开户申请、渠道免佣和入金奖励的资格与留存条件。",
+      "primaryIntent": "致富证券 开户 免佣 入金奖励",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "zhifu",
+        "shortPath": "/s/GaobLP0X"
+      },
+      "storageKey": "/articles/broker/GaobLP0X",
+      "contentFile": "content/articles/broker/致富/zhifu.md",
+      "historicalPaths": [
+        "/articles/broker/GaobLP0X",
+        "/articles/brokers/chief-securities-account",
+        "/articles/chief-securities-account-opening",
+        "/s/GaobLP0X"
+      ]
+    },
+    {
+      "articleId": "zhongan-intro",
+      "domainId": "cross-border",
+      "before": "/articles/banking/za-bank-transfers-cards-and-investing",
+      "after": "/articles/cross-border/za-bank-features",
+      "beforeSlug": "za-bank-transfers-cards-and-investing",
+      "afterSlug": "za-bank-features",
+      "why": "综合介绍账户功能，区别 ZA Bank 专门开户页。",
+      "contentScope": "区分银行账户与投资权限，查看转账、ZA Card、投资功能和活动记录。",
+      "primaryIntent": "众安银行怎么用 转账 ZA Card 美股",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "zhongan-intro",
+        "shortPath": "/s/4EB0zNOS"
+      },
+      "storageKey": "/articles/bank/4EB0zNOS",
+      "contentFile": "content/articles/bank/众安介绍/zhongan.md",
+      "historicalPaths": [
+        "/articles/bank/4EB0zNOS",
+        "/articles/banking/za-bank-transfers-cards-and-investing",
+        "/articles/za-bank-transfers-cards-and-investing",
+        "/s/4EB0zNOS"
+      ]
+    },
+    {
+      "articleId": "zhongan-register",
+      "domainId": "cross-border",
+      "before": "/articles/banking/za-bank-account",
+      "after": "/articles/cross-border/za-bank-account",
+      "beforeSlug": "za-bank-account",
+      "afterSlug": "za-bank-account",
+      "why": "现有短名准确指向基础账户的申请，与功能介绍互补。",
+      "contentScope": "申请众安银行基础账户，被拒或需补件时按本人情况选择下一步。",
+      "primaryIntent": "众安银行怎么开户 被拒怎么办",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "zhongan-register",
+        "shortPath": "/s/2aiiqnjt"
+      },
+      "storageKey": "/articles/bank/2aiiqnjt",
+      "contentFile": "content/articles/bank/众安/zhongan.md",
+      "historicalPaths": [
+        "/articles/bank/2aiiqnjt",
+        "/articles/banking/za-bank-account",
+        "/articles/za-bank-account-opening",
+        "/s/2aiiqnjt"
+      ]
+    },
+    {
+      "articleId": "zhongying-register",
+      "domainId": "cross-border",
+      "before": "/articles/banking/bochk-account",
+      "after": "/articles/cross-border/bochk-account",
+      "beforeSlug": "bochk-account",
+      "afterSlug": "bochk-account",
+      "why": "BOCHK 是中银香港官方缩写，排除了内地中国银行账户。",
+      "contentScope": "访港开户、填写本人资料、跟进核验并启用手机银行。",
+      "primaryIntent": "中银香港开户需要什么材料",
+      "existingSearchCoverage": "primary-intent",
+      "identity": {
+        "articleId": "zhongying-register",
+        "shortPath": "/s/AO9Yfph5"
+      },
+      "storageKey": "/articles/bank/AO9Yfph5",
+      "contentFile": "content/articles/bank/中银香港/zhongying.md",
+      "historicalPaths": [
+        "/articles/bank-of-china-hong-kong-account-opening",
+        "/articles/bank/AO9Yfph5",
+        "/articles/banking/bochk-account",
+        "/s/AO9Yfph5"
+      ]
+    }
+  ]
+}

@@ -16,13 +16,13 @@ interface AssetGrowthChartProps {
 export function AssetGrowthChart({ data }: AssetGrowthChartProps) {
   if (data.length === 0) {
     return (
-      <Card className="bg-gradient-to-br from-gray-900/80 to-black/80 backdrop-blur-xl border-amber-500/20 lg:col-span-2">
+      <Card className="bg-[var(--sample-paper)] rounded-[13px] border-[var(--sample-line)] shadow-[var(--sample-shadow)] lg:col-span-2">
         <CardContent className="p-6">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-xl font-serif font-semibold text-white">资产增长</h3>
-            <div className="text-sm text-gray-400">30 天</div>
+            <h3 className="text-xl tracking-tight font-semibold text-[var(--sample-ink)]">资产增长</h3>
+            <div className="text-sm text-[var(--sample-muted)]">30 天</div>
           </div>
-          <div className="h-[300px] flex items-center justify-center text-gray-400">
+          <div className="h-[300px] flex items-center justify-center text-[var(--sample-muted)]">
             暂无数据
           </div>
         </CardContent>
@@ -31,11 +31,11 @@ export function AssetGrowthChart({ data }: AssetGrowthChartProps) {
   }
 
   return (
-    <Card className="bg-gradient-to-br from-gray-900/80 to-black/80 backdrop-blur-xl border-amber-500/20 lg:col-span-2">
+    <Card className="bg-[var(--sample-paper)] rounded-[13px] border-[var(--sample-line)] shadow-[var(--sample-shadow)] lg:col-span-2">
       <CardContent className="p-6">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-xl font-serif font-semibold text-white">资产增长</h3>
-          <div className="text-sm text-gray-400">30 天</div>
+          <h3 className="text-xl tracking-tight font-semibold text-[var(--sample-ink)]">资产增长</h3>
+          <div className="text-sm text-[var(--sample-muted)]">30 天</div>
         </div>
         <ResponsiveContainer width="100%" height={300}>
           <AreaChart data={data}>

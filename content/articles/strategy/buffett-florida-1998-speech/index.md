@@ -1,7 +1,7 @@
 ---
 id: buffett-florida-1998-speech
 seoTitle: 巴菲特 1998 年佛罗里达大学演讲中文全文：品行、好生意与投资判断
-slug: warren-buffett-florida-speech-1998-chinese
+slug: buffett-florida-speech-1998
 title: 巴菲特1998佛罗里达演讲讲了什么？（汉化全文）
 categoryId: strategy
 date: 2026-01-20

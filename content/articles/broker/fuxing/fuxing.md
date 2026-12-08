@@ -1,7 +1,7 @@
 ---
 id: futu-broker
 seoTitle: 复星证券星财富开户教程：材料、账户权限与免佣条件
-slug: fosun-securities-account-opening
+slug: fosun-securities-account
 guideAudience: 正在比较复星星财富账户，想先了解产品与收费的人 | 准备注册复星，但需要理清真实材料和权限选择的人
 guideOutcomes: 看懂复星账户申请、资料申报与提交审核的主要步骤 | 分清入金免佣和其他费用，知道开户后该接着看哪篇入金教程
 guidePrepare: 从正规入口获取星财富 App，准备本人的身份、住址及职业财务资料；根据投资需要选择账户权限，不照抄截图里的个人答案。

@@ -1,6 +1,6 @@
 ---
 id: safepal-za-ibkr-funding
-slug: fund-interactive-brokers-with-safepal-and-za-bank
+slug: ibkr-deposit-safepal-za
 title: SafePal 和众安如何入金盈透证券：欧元与美元转账实操
 categoryId: transfers
 articleType: tutorial

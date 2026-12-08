@@ -1,17 +1,17 @@
 .page {
-  --ink: #1e2834;
-  --muted: #596572;
-  --gold: #815b22;
-  --line: #e3dfd8;
-  --surface: #fff;
+  --ink: var(--sample-ink);
+  --muted: var(--sample-muted);
+  --link: var(--sample-blue-ink);
+  --line: var(--sample-line);
+  --surface: var(--sample-paper);
   color: var(--ink);
-  background: linear-gradient(#fff 0, #fbfaf7 44rem, #f6f5f1);
-  padding: 6rem 1.25rem 5rem;
+  background: var(--sample-canvas);
+  padding: clamp(1.5rem, 4vw, 3rem) 1.25rem 4rem;
 }
 .wrap { max-width: 67rem; margin: 0 auto; }
 .hero {
   position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center;
-  min-height: 320px; border-radius: 20px; background: #f8f8f6;
+  min-height: 320px; border: 1px solid var(--line); border-radius: 16px; background: color-mix(in srgb, var(--surface) 82%, var(--sample-blue-tint)); box-shadow: var(--sample-shadow);
 }
 .hero img.heroArt {
   z-index: -1; left: auto !important; width: 62% !important;
@@ -20,23 +20,25 @@
 }
 .heroCopy { width: 53%; padding: 2.7rem 0 2.7rem 2.7rem; }
 .hero h1 { font-size: clamp(2.3rem,4.5vw,4.2rem); font-weight: 690; letter-spacing: -.06em; line-height: 1.12; }
-.hero h1 span { font-family: Georgia, "Times New Roman", serif; font-weight: 500; letter-spacing: -.055em; }
+.hero h1 span { color: var(--link); font-weight: 690; letter-spacing: -.045em; }
 .hero p { max-width: 26rem; margin-top: 1.1rem; font-size: .98rem; line-height: 1.95; color: var(--muted); }
 .actions { display: flex; align-items: center; gap: 1.35rem; flex-wrap: wrap; margin-top: 1.6rem; }
 .actions a, .formHeading a { display: inline-flex; align-items: center; gap: .55rem; font-size: .85rem; font-weight: 650; }
-.primary { min-height: 44px; padding: .6rem 1.05rem; border-radius: .55rem; background: #22303c; color: #fff; }
-.primary:hover { background: #394858; }
-.secondary, .formHeading a, .guide a { color: var(--gold); }
+.primary { min-height: 44px; padding: .6rem 1.05rem; border-radius: .55rem; background: var(--site-action, #3654a7); color: #fff; }
+.primary:hover { background: var(--site-action-hover, #294386); }
+.secondary, .formHeading a, .guide a { color: var(--link); }
 .secondary:hover, .formHeading a:hover, .guide a { text-decoration: underline; text-underline-offset: 4px; }
-.benefits { display: grid; grid-template-columns: repeat(3,1fr); padding: 2.6rem 0; border-bottom: 1px solid var(--line); }
-.benefits > div { padding: 0 2rem; }
-.benefits > div + div { border-left: 1px solid var(--line); }
+.benefits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin-top: 1rem; }
+.benefits > div { min-width: 0; padding: clamp(.8rem, 2.2vw, 1.4rem); border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--sample-shadow); }
 .benefits h2 { display: flex; align-items: center; gap: .65rem; font-size: 1.03rem; font-weight: 700; }
-.benefits svg { color: var(--gold); }
+.benefits h2 > svg {
+  box-sizing: content-box; flex: none; padding: .42rem; border: 1px solid var(--sample-tone-line); border-radius: 8px;
+  color: var(--sample-tone-ink); background: linear-gradient(145deg, var(--surface), var(--sample-tone-tint));
+}
 .benefits p, .guide p, .guide dd { line-height: 1.85; font-size: .875rem; color: var(--muted); }
 .benefits p { margin-top: .6rem; }
-.application { scroll-margin-top: 5.5rem; display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: clamp(2rem,6vw,5rem); align-items: start; padding: 2.8rem 1rem 0; }
-.guide { padding-top: .75rem; }
+.application { scroll-margin-top: 5.5rem; display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: clamp(1rem, 3vw, 2rem); align-items: start; padding-top: 1.8rem; }
+.guide { padding: 1.35rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--sample-shadow); }
 .guide h2, .formHeading h2 { font-size: clamp(1.3rem,2vw,1.55rem); letter-spacing: -.035em; font-weight: 720; }
 .guide > p { margin: .75rem 0 1.2rem; }
 .guide dl { margin-bottom: 1.5rem; }
@@ -46,26 +48,22 @@
 .guide summary::-webkit-details-marker { display: none; }
 .guide details[open] svg { transform: rotate(45deg); }
 .guide details p { padding-bottom: 1rem; }
-.form { overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: 0 12px 36px rgb(57 48 28 / .05); }
+.form { overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--sample-shadow); }
 .formHeading { display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: 1.3rem 1.5rem .15rem; }
 .formHeading a { font-size: .75rem; }
-.unavailable { padding: 1rem 1.5rem 0; color: var(--gold); font-size: .85rem; }
-:global(.dark) .page { --ink: #f2f3f5; --muted: #b3bdc7; --gold: #e5c68e; --line: #364150; --surface: #111925; background: #101620; }
-:global(.dark) .hero { background: #192330; }
+.unavailable { padding: 1rem 1.5rem 0; color: var(--sample-orange-ink); font-size: .85rem; }
 :global(.dark) .heroArt { opacity: .62; }
-:global(.dark) .primary { color: #192330; background: #edce99; }
 @media (max-width: 700px) {
-  .page { padding: 4.8rem 1rem 3rem; }
+  .page { padding: 1rem .85rem 2.5rem; }
   .hero { min-height: 296px; align-items: flex-end; }
   .hero img.heroArt { width: 80% !important; height: 140px !important; object-position: 50% 40%; mask-image: linear-gradient(0deg, transparent, black 40%),linear-gradient(90deg,transparent,black 25%); mask-composite: intersect; }
   .heroCopy { width: 100%; padding: 105px 1.25rem 1.4rem; }
   .hero p { font-size: .87rem; margin-top: .65rem; }
   .actions { margin-top: 1rem; }
-  .benefits { padding: 1.3rem .25rem; gap: .6rem; }
-  .benefits > div { padding: 0 .35rem; }
+  .benefits { grid-template-columns: minmax(0,1fr); gap: .55rem; }
   .benefits h2 { flex-wrap: wrap; gap: .25rem; font-size: .88rem; }
   .benefits p { font-size: .74rem; line-height: 1.6; }
   .application { grid-template-columns: minmax(0,1fr); gap: 1.3rem; padding: 1.5rem 0 0; }
-  .guide { order: 2; padding: 0 .5rem; }
+  .guide { order: 2; padding: 1rem; }
   .formHeading { padding-inline: 1.25rem; }
 }

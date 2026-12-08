@@ -1,7 +1,7 @@
 ---
 id: web-guide
 seoTitle: WiseInvest 网站与工具怎么用？WiseETF、WiseHold、WiseIPO 导航
-slug: wise-invest-websites-and-tools
+slug: wise-sites-and-tools
 guideAudience: 第一次来到 Wise，不知道各网站分别做什么的人 | 有投资、账户或通信需求，想快速找到入口的人
 guideOutcomes: 按定投、研究、打新和开户场景找到对应网站 | 把分散的工具与教程连成适合自己的使用顺序
 guidePrepare: 不需要先注册所有网站；先确定眼前要解决的是学习、研究、开户、打新还是通信问题。

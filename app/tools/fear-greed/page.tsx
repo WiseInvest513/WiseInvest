@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ToolFrame, ToolHeading } from "../tool-frame";
 import { FearGreedIndex } from "@/components/tools/FearGreedIndex";
 import { Metadata } from "next";
 
@@ -10,23 +9,9 @@ export const metadata: Metadata = {
 
 export default function FearGreedPage() {
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 py-10">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6">
-        {/* Back Button */}
-        <div className="mb-6">
-          <Link
-            href="/tools"
-            className="inline-flex items-center text-sm text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4 mr-1" />
-            返回工具列表
-          </Link>
-        </div>
-
-        {/* Tool Component */}
-        <FearGreedIndex />
-      </div>
-    </div>
+    <ToolFrame>
+      <ToolHeading title="贪婪恐慌指数" description="查看加密资产市场情绪与历史读数。" />
+      <FearGreedIndex />
+    </ToolFrame>
   );
 }
-

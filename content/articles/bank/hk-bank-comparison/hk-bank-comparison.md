@@ -1,6 +1,6 @@
 ---
 id: hk-bank-comparison
-slug: hong-kong-bank-account-comparison
+slug: hk-bank-comparison
 guideAudience: 想办港卡却不知道先开众安、汇丰还是见证路径的人 | 已看过多篇单行开户教程，需要先按能否到港、费用与入金用途做对比的人
 guideOutcomes: 用能否远程／见证、月费与低结存、入金出海用途、适合谁四条标准筛出更合适的账户类型 | 知道对比表只能缩小范围，完整开户与费用以对应专文和官方／账户页为准
 guidePrepare: 先写清主要用途（券商入金、港币收付款、访港消费或暂时无法赴港）、本人能否在港提交申请、以及可接受的账户维护成本；不必先同时申请多家银行。

@@ -27,8 +27,8 @@
 .expandHint { position: absolute; right: 8px; bottom: 8px; display: inline-flex; align-items: center; gap: 5px; padding: 6px 8px; border: 1px solid rgb(255 255 255 / 70%); border-radius: 7px; background: rgb(255 255 255 / 95%); color: #202630; font-size: 11px; line-height: 1.4; }
 .controls { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 16px; }
 .arrow { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 38px; height: 38px; padding: 0; border: 1px solid var(--vip-line, #e6e9ed); border-radius: 50%; background: var(--vip-bg, #fff); color: var(--vip-text, #202630); cursor: pointer; }
-.arrow:hover { border-color: var(--vip-gold, #a68149); color: var(--vip-gold, #a68149); }
-.imageButton:focus-visible, .arrow:focus-visible, .originalLink:focus-visible { outline: 2px solid var(--vip-gold, #a68149); outline-offset: 4px; }
+.arrow:hover { border-color: var(--vip-active, #3654a7); color: var(--vip-active, #3654a7); }
+.imageButton:focus-visible, .arrow:focus-visible, .originalLink:focus-visible { outline: 2px solid var(--vip-active, #3654a7); outline-offset: 4px; }
 .counter { min-width: 48px; color: var(--vip-muted, #6d7480); font-size: 12px; line-height: 1.5; text-align: center; font-variant-numeric: tabular-nums; }
 .caption { margin-top: 10px; color: var(--vip-muted, #6d7480); font-size: 11px; line-height: 1.6; text-align: center; }
 .dialogToolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }

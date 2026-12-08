@@ -1,11 +1,12 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
-import { Gift, Sparkles, Calendar as CalendarIcon, Menu, X, Search, UserCircle, Crown } from "lucide-react";
+import { Sparkles, Calendar as CalendarIcon, Menu, X, Search, UserCircle, Crown } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { WiseWordmark } from "@/components/wise-wordmark";
 import { type Tool } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { clearNavSession, readNavSession, subscribeNavSession, type NavSession } from "@/lib/auth/nav-session-client";
@@ -21,45 +22,51 @@ function NavPanelLoading() {
   return <div role="status" className="fixed bottom-6 right-6 z-[120] rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm text-slate-600 shadow-md dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">正在加载...</div>;
 }
 
+function NavLinkPending() {
+  const { pending } = useLinkStatus();
+  if (!pending) return null;
+  return <span role="status" className="pointer-events-none absolute inset-x-3 bottom-0 h-0.5 animate-pulse rounded-full bg-amber-500 motion-reduce:animate-none"><span className="sr-only">正在打开页面…</span></span>;
+}
+
 const CommunityDialog = dynamic(() => import("@/components/business/community-dialog").then(module => module.CommunityDialog), { ssr: false });
 
 const SearchCommand = dynamic(() => import("@/components/search-command").then((module) => module.SearchCommand), { ssr: false, loading: NavPanelLoading });
 const EventCalendar = dynamic(() => import("@/components/EventCalendar").then((module) => module.EventCalendar), { ssr: false, loading: NavPanelLoading });
-const DailyRecommendation = dynamic(() => import("@/components/business/DailyRecommendation").then((module) => module.DailyRecommendation), { ssr: false, loading: NavPanelLoading });
 const CompoundInterestCalc = dynamic(() => import("@/components/tools/CompoundInterestCalc").then((module) => module.CompoundInterestCalc), { ssr: false, loading: NavPanelLoading });
 
 const navItemsBefore = [
   { label: "首页", href: "/" },
-  { label: "学习路线", href: "/roadmap" },
-  { label: "文章", href: "/articles" },
+  { label: "路线中心", href: "/roadmap" },
+  { label: "文章中心", href: "/articles" },
 ];
 
 const navItemsAfter = [
-  { label: "福利", href: "/perk" },
-  { label: "其他网站", href: "/website" },
+  { label: "福利中心", href: "/perk" },
   { label: "关于我", href: "/aboutme" },
 ];
+
+const navTextClass = "font-sans text-sm font-medium leading-5 tracking-normal";
 
 export function Navbar() {
   const [communityOpen, setCommunityOpen] = useState(false);
   const openCommunity = () => {
     window.dispatchEvent(new Event("wise-community:opening"));
-    setRecommendationOpen(false);
     setCommunityOpen(true);
   };
 
   const [eventCalendarOpen, setEventCalendarOpen] = useState(false);
-  const [recommendationOpen, setRecommendationOpen] = useState(false);
+  const [weeklyCalendarTrigger, setWeeklyCalendarTrigger] = useState<HTMLButtonElement | null>(null);
   const [selectedTool, setSelectedTool] = useState<Tool | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [requestedPanels, setRequestedPanels] = useState({ search: false, calendar: false, recommendation: false });
+  const [requestedPanels, setRequestedPanels] = useState({ search: false, calendar: false });
   const [accountUser, setAccountUser] = useState<NonNullable<NavSession>["user"] | null>(null);
   const pathname = usePathname();
   const isPointAdmin = pathname === "/admin/point" || pathname.startsWith("/admin/point/");
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
+    if (href === "/aboutme" && pathname === "/website") return true;
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
@@ -68,14 +75,26 @@ export function Navbar() {
   }, [pathname]);
 
   useEffect(() => {
-    if (!searchOpen && !eventCalendarOpen && !recommendationOpen) return;
+    if (pathname !== "/") return;
+    const openWeeklyCalendar = (event: MouseEvent) => {
+      if (!(event.target instanceof Element)) return;
+      const trigger = event.target.closest<HTMLButtonElement>("button[data-wise-weekly-calendar]");
+      if (!trigger) return;
+      setWeeklyCalendarTrigger(trigger);
+      setEventCalendarOpen(true);
+    };
+    window.addEventListener("click", openWeeklyCalendar);
+    return () => window.removeEventListener("click", openWeeklyCalendar);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!searchOpen && !eventCalendarOpen) return;
     // Keep opened panels mounted so closing them does not discard search data.
     setRequestedPanels((previous) => ({
       search: previous.search || searchOpen,
       calendar: previous.calendar || eventCalendarOpen,
-      recommendation: previous.recommendation || recommendationOpen,
     }));
-  }, [searchOpen, eventCalendarOpen, recommendationOpen]);
+  }, [searchOpen, eventCalendarOpen]);
 
   useEffect(() => {
     const handler = (event: KeyboardEvent) => {
@@ -111,18 +130,18 @@ export function Navbar() {
 
   return (
     <>
-      <nav className={`sticky top-0 z-50 w-full flex justify-center px-4 pt-3 pb-1 pointer-events-none ${pathname === "/" ? "sm:px-8 sm:pt-4" : ""}`}>
-        <div className={`pointer-events-auto w-full max-w-[1400px] flex items-center px-3 border border-slate-200/70 dark:border-slate-700/60 backdrop-blur-xl ${pathname === "/" ? "h-14 sm:h-16 rounded-[22px] bg-white/95 dark:bg-[#202327]/95 shadow-[0_4px_20px_rgba(40,45,50,0.06)]" : "h-12 rounded-2xl bg-slate-50/95 dark:bg-slate-800/95 shadow-md shadow-slate-300/30 dark:shadow-slate-950/60"}`}>
+      <nav className="sticky top-0 z-50 flex w-full justify-center px-4 pt-3 pb-1 pointer-events-none">
+        <div className="pointer-events-auto flex h-12 w-full max-w-[1400px] items-center rounded-2xl border border-slate-200/70 bg-slate-50/95 px-3 shadow-md shadow-slate-300/30 backdrop-blur-xl dark:border-slate-700/60 dark:bg-slate-800/95 dark:shadow-slate-950/60">
 
           {/* Logo */}
-          <Link href="/" prefetch={true} className="font-heading flex items-center gap-1.5 px-2 text-base font-bold text-slate-900 dark:text-white shrink-0 max-[360px]:gap-1 max-[360px]:px-0 max-[360px]:text-sm">
+          <Link href="/" aria-label="Wise Invest 首页" prefetch={true} className="flex items-center gap-2 px-2 shrink-0 max-[360px]:gap-1.5 max-[360px]:px-0">
             <img
-              src="/wise-invest-icon.svg"
+              src="/wise-invest-icon.svg?v=orbit-c1"
               alt=""
               aria-hidden="true"
               className="h-7 w-7 shrink-0 rounded-[7px] max-[360px]:h-6 max-[360px]:w-6"
             />
-            <span>Wise <span className={pathname === "/" ? "text-[#a97919] dark:text-[#d3ac64]" : undefined}>Invest</span></span>
+            <WiseWordmark />
           </Link>
 
           <div className="w-px h-5 bg-slate-200 dark:bg-slate-700 mx-2 shrink-0 hidden xl:block" />
@@ -135,15 +154,18 @@ export function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  aria-current={active ? "page" : undefined}
                   prefetch={true}
                   className={cn(
-                    "relative flex items-center gap-1 px-3 py-1.5 rounded-xl text-sm font-medium transition-all duration-200",
+                    navTextClass,
+                    "relative flex items-center gap-1 px-3 py-1.5 rounded-xl transition-all duration-200",
                     active
                       ? "bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300"
                       : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800/70"
                   )}
                 >
                   {item.label}
+                  <NavLinkPending />
                 </Link>
               );
             })}
@@ -155,9 +177,11 @@ export function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  aria-current={active ? "page" : undefined}
                   prefetch={true}
                   className={cn(
-                    "relative flex items-center gap-1 px-3 py-1.5 rounded-xl text-sm font-medium transition-all duration-200",
+                    navTextClass,
+                    "relative flex items-center gap-1 px-3 py-1.5 rounded-xl transition-all duration-200",
                     active
                       ? "bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300"
                       : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800/70"
@@ -165,6 +189,7 @@ export function Navbar() {
                 >
                   {isPerks && <Sparkles className="h-3 w-3 text-yellow-500 dark:text-yellow-400 shrink-0" />}
                   {item.label}
+                  <NavLinkPending />
                   {isPerks && <span className="absolute -top-0.5 -right-0.5 h-1.5 w-1.5 bg-red-500 rounded-full animate-pulse" />}
                 </Link>
               );
@@ -176,12 +201,12 @@ export function Navbar() {
           <Link
             href="/vip/apply"
             aria-label="加入 VIP"
-            className="mr-1 inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-amber-50 px-2 text-xs font-semibold text-amber-700 transition-colors hover:bg-amber-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 dark:bg-amber-900/20 dark:text-amber-300 sm:px-3 xl:mr-2"
+            className="mr-1 inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-amber-50 px-2 text-xs font-semibold text-amber-700 transition-colors hover:bg-amber-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 dark:bg-amber-900/20 dark:text-amber-300 max-[360px]:mr-0 max-[360px]:px-1.5 sm:px-3 xl:mr-2"
           >
             <Crown className="h-4 w-4" aria-hidden="true" /><span className="hidden sm:inline">加入 VIP</span>
           </Link>
           <button
-            className="xl:hidden p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors mr-1"
+            className="mr-1 rounded-xl p-2 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 max-[360px]:mr-0 max-[360px]:px-1.5 xl:hidden"
             onClick={() => setMobileMenuOpen(v => !v)}
             aria-label="菜单"
             aria-expanded={mobileMenuOpen}
@@ -209,12 +234,9 @@ export function Navbar() {
             <button onClick={() => setEventCalendarOpen(true)} className="hidden xl:inline-flex p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" title="重要事件日历">
               <CalendarIcon className="h-4 w-4 text-amber-600 dark:text-amber-400" />
             </button>
-            <button onClick={() => setRecommendationOpen(true)} className="hidden xl:inline-flex p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" title="今日精选">
-              <Gift className="h-4 w-4 text-amber-600 dark:text-amber-400" />
-            </button>
             <Link
               href="/account"
-              className="flex h-9 w-9 items-center justify-center rounded-xl transition-colors hover:bg-slate-100 dark:hover:bg-slate-800"
+              className="flex h-9 w-9 items-center justify-center rounded-xl transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 max-[360px]:w-8"
               title={accountUser?.name ? `Wise 账户：${accountUser.name}` : "Wise 账户"}
             >
               {accountUser?.image ? (
@@ -241,9 +263,11 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={isActive(item.href) ? "page" : undefined}
                 onClick={() => setMobileMenuOpen(false)}
                 className={cn(
-                  "flex items-center px-5 py-3 text-sm font-medium transition-colors",
+                  navTextClass,
+                  "flex items-center px-5 py-3 transition-colors",
                   isActive(item.href)
                     ? "text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-900/20"
                     : "text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
@@ -258,9 +282,11 @@ export function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  aria-current={isActive(item.href) ? "page" : undefined}
                   onClick={() => setMobileMenuOpen(false)}
                   className={cn(
-                    "flex items-center gap-2 px-5 py-3 text-sm font-medium transition-colors",
+                    navTextClass,
+                    "flex items-center gap-2 px-5 py-3 transition-colors",
                     isActive(item.href)
                       ? "text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-900/20"
                       : "text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
@@ -279,9 +305,6 @@ export function Navbar() {
               <button className="flex items-center gap-3 w-full px-5 py-3 text-sm text-slate-700 dark:text-slate-300" onClick={() => { setMobileMenuOpen(false); setEventCalendarOpen(true); }}>
                 <CalendarIcon className="h-4 w-4" />重要事件日历
               </button>
-              <button className="flex items-center gap-3 w-full px-5 py-3 text-sm text-slate-700 dark:text-slate-300" onClick={() => { setMobileMenuOpen(false); setRecommendationOpen(true); }}>
-                <Gift className="h-4 w-4" />今日精选
-              </button>
               <div className="flex items-center justify-between px-5 py-2 text-sm text-slate-700 dark:text-slate-300 sm:hidden">
                 <span>切换主题</span><ThemeToggle />
               </div>
@@ -292,8 +315,20 @@ export function Navbar() {
 
       {communityOpen && <CommunityDialog open={communityOpen} onOpenChange={setCommunityOpen} />}
       {(searchOpen || requestedPanels.search) && <SearchCommand open={searchOpen} onOpenChange={setSearchOpen} />}
-      {(eventCalendarOpen || requestedPanels.calendar) && <EventCalendar open={eventCalendarOpen} onOpenChange={setEventCalendarOpen} />}
-      {(recommendationOpen || requestedPanels.recommendation) && <DailyRecommendation open={recommendationOpen} onOpenChange={setRecommendationOpen} />}
+      {(eventCalendarOpen || requestedPanels.calendar) && (
+        <EventCalendar
+          open={eventCalendarOpen}
+          onOpenChange={setEventCalendarOpen}
+          showTodayReminder={!weeklyCalendarTrigger}
+          onCloseAutoFocus={weeklyCalendarTrigger ? (event) => {
+            if (weeklyCalendarTrigger.isConnected) {
+              event.preventDefault();
+              weeklyCalendarTrigger.focus({ preventScroll: true });
+            }
+            setWeeklyCalendarTrigger(null);
+          } : undefined}
+        />
+      )}
 
       <Dialog open={selectedTool !== null} onOpenChange={(open) => !open && setSelectedTool(null)}>
         <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto">

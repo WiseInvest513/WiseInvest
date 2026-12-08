@@ -1,0 +1,9 @@
+.thumb:global(.slider)[type="range"]::-webkit-slider-thumb {
+  background: var(--site-action, #facc15);
+  border-color: var(--sample-paper, #fff);
+}
+
+.thumb:global(.slider)[type="range"]::-moz-range-thumb {
+  background: var(--site-action, #facc15);
+  border-color: var(--sample-paper, #fff);
+}

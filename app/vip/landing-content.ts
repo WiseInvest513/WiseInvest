@@ -17,10 +17,10 @@ export const problems = [
 ];
 export const brokerageChannels = [
   { name: "银河证券", href: "/perk/broker#a-share-broker", cta: "开户说明" },
-  { name: "腾达证券", href: "/articles/gigamoney-account-opening-and-funding", cta: "查看教程" },
-  { name: "致富证券", href: "/articles/chief-securities-account-opening", cta: "查看教程" },
-  { name: "复星证券", href: "/articles/fosun-securities-account-opening", cta: "查看教程" },
-  { name: "BIT 证券", href: "/articles/bit-stock-account-opening-and-funding", cta: "查看教程" },
+  { name: "腾达证券", href: getArticleRoute({ id: "tengda-broker" }), cta: "查看教程" },
+  { name: "致富证券", href: getArticleRoute({ id: "zhifu" }), cta: "查看教程" },
+  { name: "复星证券", href: getArticleRoute({ id: "futu-broker" }), cta: "查看教程" },
+  { name: "BIT 证券", href: getArticleRoute({ id: "bit-account-guide" }), cta: "查看教程" },
   { name: "BBAE 证券", href: getArticleRoute({ id: "BBAE" }), cta: "查看教程" },
 ];
 export const exchangeOrder = ["binance", "bitget", "bybit", "gate", "okx", "kraken"];

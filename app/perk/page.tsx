@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, FileText, Globe2, Wrench, Building2, Blocks, CandlestickChart, ChartNoAxesColumnIncreasing, Check, ShieldCheck, ChevronDown } from "lucide-react";
+import { ArrowRight, ArrowUpRight, FileText, Globe2, Wrench, Building2, Blocks, CandlestickChart, ChartNoAxesColumnIncreasing, Check, ShieldCheck, ChevronDown, Sparkles } from "lucide-react";
 import { ProtectedContentLink } from "@/components/content-access-gate";
 import { siteConfig } from "@/lib/config";
 import { perkSections } from "./data";
@@ -35,42 +35,41 @@ export const metadata: Metadata = {
 
 const entryIcons = { document: FileText, sim: Globe2, tools: Wrench, broker: Building2, onchain: Blocks, market: CandlestickChart, ipo: ChartNoAxesColumnIncreasing };
 
-const categoryDetails: Record<string, { artwork: PerkArtworkName; caption: string }> = {
-  exchanges: { artwork: "exchanges", caption: "注册与手续费福利" },
-  brokers: { artwork: "brokers", caption: "港美股与 A 股开户" },
-  banking: { artwork: "banking", caption: "香港与海外账户" },
-  cards: { artwork: "cards", caption: "订阅支付与日常消费" },
-  ipo: { artwork: "ipo", caption: "申购流程与门槛" },
-  tools: { artwork: "tools", caption: "通信、保号与订阅" },
+const categoryDetails: Record<string, { artwork: PerkArtworkName; caption: string; tone: string }> = {
+  exchanges: { artwork: "exchanges", caption: "注册与手续费福利", tone: "blue" },
+  brokers: { artwork: "brokers", caption: "港美股与 A 股开户", tone: "red" },
+  banking: { artwork: "banking", caption: "香港与海外账户", tone: "green" },
+  cards: { artwork: "cards", caption: "订阅支付与日常消费", tone: "orange" },
+  ipo: { artwork: "ipo", caption: "申购流程与门槛", tone: "blue" },
+  tools: { artwork: "tools", caption: "通信、保号与订阅", tone: "green" },
 };
 
 function EntryContent({ entry }: { entry: OverviewEntry }) {
   const Icon = entry.icon ? entryIcons[entry.icon] : null;
   const guide = entryGuides[entry.id];
   return <>
-    {entry.kind === "card" && entry.image && <div className={styles.cardArt}>
-      <Image src={entry.image} alt={entry.title + " 卡面示意"} fill sizes="(max-width: 599px) calc(100vw - 40px), (max-width: 1099px) 30vw, 300px" />
-    </div>}
     <div className={styles.entryHeading}>
+      {entry.kind === "card" && entry.image && <span className={styles.cardArt}>
+        <Image src={entry.image} alt="" fill sizes="96px" />
+      </span>}
       {entry.image && !entry.kind && <span className={styles.brandFrame}><Image src={entry.image} alt="" width={40} height={40} className={styles.brandMark} /></span>}
-      {Icon && <Icon className={styles.entryIcon} strokeWidth={1.5} aria-hidden="true" />}
-      <h3>{entry.title}</h3>
+      {Icon && <span className={styles.entryIcon}><Icon size={23} strokeWidth={1.6} aria-hidden="true" /></span>}
+      <div className={styles.entryCopy}>
+        <h3>{entry.title}</h3>
+        <p>{guide?.purpose ?? entry.description}</p>
+        {entry.marks && <div className={styles.bankMarks} aria-hidden="true">
+          {entry.marks.map((mark) => <span key={mark.name}>
+            <Image src={mark.src} alt="" width={16} height={16} />{mark.name}
+          </span>)}
+        </div>}
+      </div>
     </div>
-    {entry.marks && <div className={styles.bankMarks} aria-hidden="true">
-      {entry.marks.map((mark) => <span key={mark.name}>
-        <Image src={mark.src} alt="" width={36} height={36} />
-        <b>{mark.name}</b>
-      </span>)}
-    </div>}
-    {guide && <span className={styles.entryPurpose}>{guide.purpose}</span>}
-    <p>{guide?.description ?? entry.description}</p>
-    {guide && <span className={styles.entryFocus}><Check size={15} aria-hidden="true" />{guide.focus}</span>}
-    <span className={styles.entryAction}>{entry.action}<ArrowRight size={20} aria-hidden="true" /></span>
+    <span className={styles.entryAction}>{entry.action}<ArrowRight size={16} aria-hidden="true" /></span>
   </>;
 }
 
 function EntryCard({ entry }: { entry: OverviewEntry }) {
-  const className = [styles.entry, entry.highlighted ? styles.highlighted : "", entry.kind === "card" ? styles.cardEntry : "", entry.kind === "resource" ? styles.resourceEntry : ""].filter(Boolean).join(" ");
+  const className = entry.highlighted ? `${styles.entry} ${styles.highlighted}` : styles.entry;
   const content = <EntryContent entry={entry} />;
   // Tutorials still use the existing access component; this page grants no access.
   if (entry.href.startsWith("/articles/")) {
@@ -81,20 +80,21 @@ function EntryCard({ entry }: { entry: OverviewEntry }) {
 
 function FeaturedCard({ item, priority }: { item: (typeof featuredPerks)[number]; priority: boolean }) {
   const images = { binance: "binance-studio", bbae: "broker-studio", gate: "gate-card-studio" };
-  const className = `${styles.feature} ${item.id === "binance" ? styles.featurePrimary : ""}`;
+  const className = item.id === "binance" ? `${styles.feature} ${styles.featurePrimary}` : styles.feature;
+  const tone = item.id === "gate" ? "orange" : "blue";
   const content = <>
     <div className={styles.featureArt} aria-hidden="true">
-      <Image src={`/images/perks/overview/${images[item.id]}.webp`} alt="" fill sizes="(max-width: 599px) calc(100vw - 40px), (max-width: 999px) 45vw, 480px" priority={priority} />
+      <Image src={`/images/perks/overview/${images[item.id]}.webp`} alt="" fill sizes="(max-width: 639px) calc(100vw - 52px), (max-width: 959px) 30vw, 480px" priority={priority} />
     </div>
     <div className={styles.featureCopy}>
       <h3>{item.title}</h3>
       <p>{item.description}</p>
-      <span className={styles.featureAction}>{item.action}<ArrowRight size={19} aria-hidden="true" /></span>
+      <span className={styles.featureAction}>{item.action}<ArrowRight size={17} aria-hidden="true" /></span>
     </div>
   </>;
   return item.href.startsWith("/articles/")
-    ? <ProtectedContentLink href={item.href} className={className}>{content}</ProtectedContentLink>
-    : <Link href={item.href} prefetch={false} className={className}>{content}</Link>;
+    ? <ProtectedContentLink href={item.href} className={className} data-sample-tone={tone}>{content}</ProtectedContentLink>
+    : <Link href={item.href} prefetch={false} className={className} data-sample-tone={tone}>{content}</Link>;
 }
 
 export default function PerkPage() {
@@ -109,46 +109,60 @@ export default function PerkPage() {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(perkJsonLd) }} />
     <div className={styles.page}>
       <div className={styles.container}>
-        <header className={styles.header}>
-          <div className={styles.identity}>
-            <PerkArtwork name="gift" className={styles.headerIcon} />
-            <div><h1>Wise <span>福利中心</span></h1><p>开户、返佣、支付与出海资源。</p></div>
-          </div>
-          <PerkSearch entries={perkSearchEntries} />
-        </header>
+        <h1 className={styles.srOnly}>Wise 福利中心</h1>
 
         <nav className={styles.categoryLaunchpad} aria-label="选择福利需求">
-          {overviewTopics.map((topic) => <a href={`#${topic.id}`} key={topic.id} className={styles.categoryLink}>
+          {overviewTopics.map((topic) => <a href={`#${topic.id}`} key={topic.id} className={styles.categoryLink} data-category={topic.id} data-sample-tone={categoryDetails[topic.id].tone}>
             <PerkArtwork name={categoryDetails[topic.id].artwork} />
-            <span className={styles.categoryName}>{topic.nav}<ArrowUpRight size={15} aria-hidden="true" /></span>
-            <span className={styles.categoryCaption}>{categoryDetails[topic.id].caption}</span>
+            <span className={styles.categoryCopy}>
+              <span className={styles.categoryName}>{topic.nav}</span>
+              <span className={styles.categoryCaption}>{categoryDetails[topic.id].caption}</span>
+            </span>
           </a>)}
         </nav>
 
         <section aria-labelledby="featured-perks" className={styles.featured}>
-          <div className={styles.sectionHeading}><h2 id="featured-perks">精选福利</h2><p>开户与使用前，先看条件和费用。</p></div>
+          <div className={styles.sectionHeading}>
+            <span className={styles.featureIcon} data-sample-tone="red"><Sparkles size={21} strokeWidth={1.7} aria-hidden="true" /></span>
+            <h2 id="featured-perks">精选福利</h2>
+            <PerkSearch entries={perkSearchEntries} />
+          </div>
           <div className={styles.featureGrid}>{featuredPerks.map((item, index) => <FeaturedCard key={item.id} item={item} priority={index === 0} />)}</div>
         </section>
 
         <PerkTopicNav items={overviewTopics.map((topic) => ({ id: topic.id, label: topic.nav }))} />
 
         <div className={styles.topics}>
-          {overviewTopics.map((topic, index) => <section key={topic.id} id={topic.id} data-tone={index % 3} className={styles.topic} aria-labelledby={topic.id + "-heading"}>
+          {overviewTopics.map((topic, index) => <section key={topic.id} id={topic.id} data-category={topic.id} data-sample-tone={categoryDetails[topic.id].tone} className={styles.topic} aria-labelledby={topic.id + "-heading"}>
             <div className={styles.topicIntro}>
-              <div className={styles.topicTitle}><PerkArtwork name={categoryDetails[topic.id].artwork} /><h2 id={topic.id + "-heading"}>{topic.title}</h2></div>
+              <div className={styles.topicTitle}>
+                <span className={styles.topicIcon}><PerkArtwork name={categoryDetails[topic.id].artwork} /></span>
+                <h2 id={topic.id + "-heading"}>{topic.title}</h2>
+              </div>
+              {topic.allHref && <Link href={topic.allHref} prefetch={false} className={styles.allLink}>{topic.allLabel}<ArrowRight size={17} aria-hidden="true" /></Link>}
               <p>{topicGuides[topic.id].intro}</p>
-              <span className={styles.selectionCount}>{String(topic.entries.length).padStart(2, "0")} 精选入口</span>
-              {topic.allHref && <Link href={topic.allHref} prefetch={false} className={styles.allLink}>{topic.allLabel}<ArrowRight size={21} aria-hidden="true" /></Link>}
             </div>
-            <div className={styles.topicBody}>
             <div className={styles.entries}>
               {topic.entries.map((entry) => <EntryCard key={entry.id} entry={entry} />)}
             </div>
             <details className={styles.checklist} open={index === 0}>
-              <summary><ShieldCheck size={19} aria-hidden="true" /><span>申请前核对</span><small>资格、费用与使用限制</small><ChevronDown size={18} className={styles.disclosureArrow} aria-hidden="true" /></summary>
-              <dl>{topicGuides[topic.id].checks.map(([title, detail]) => <div key={title}><dt>{title}</dt><dd>{detail}</dd></div>)}</dl>
+              <summary>
+                <span className={styles.checkIcon}><ShieldCheck size={19} aria-hidden="true" /></span>
+                <span>申请前核对</span><small>资格、费用与使用限制</small>
+                <ChevronDown size={17} className={styles.disclosureArrow} aria-hidden="true" />
+              </summary>
+              <div className={styles.checkBody}>
+                <dl>{topicGuides[topic.id].checks.map(([title, detail]) => <div key={title}><dt>{title}</dt><dd>{detail}</dd></div>)}</dl>
+                <dl className={styles.entryGuides}>{topic.entries.map((entry) => {
+                  const guide = entryGuides[entry.id];
+                  return guide && <div key={entry.id}>
+                    <dt>{entry.title}</dt>
+                    <dd>{guide.description}</dd>
+                    <dd className={styles.entryFocus}><Check size={14} aria-hidden="true" />{guide.focus}</dd>
+                  </div>;
+                })}</dl>
+              </div>
             </details>
-            </div>
           </section>)}
         </div>
 

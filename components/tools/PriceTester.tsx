@@ -281,7 +281,7 @@ export default function PriceTester() {
                 setHistoricalPrice(null);
                 addLog(`切换资产类型: ${value}`);
               }}
-              className="w-full px-3 py-2 border border-border-color rounded-md bg-bg-primary text-text-primary focus:outline-none focus:ring-2 focus:ring-yellow-400"
+              className="w-full px-3 py-2 border border-border-color rounded-md bg-bg-primary text-text-primary focus:outline-none focus:ring-2 focus:ring-blue-400"
             >
               <option value="crypto">加密货币 (Crypto)</option>
               <option value="stock">股票 (Stock)</option>
@@ -300,7 +300,7 @@ export default function PriceTester() {
                 setHistoricalPrice(null);
                 addLog(`切换资产符号: ${e.target.value}`);
               }}
-              className="w-full px-3 py-2 border border-border-color rounded-md bg-bg-primary text-text-primary focus:outline-none focus:ring-2 focus:ring-yellow-400"
+              className="w-full px-3 py-2 border border-border-color rounded-md bg-bg-primary text-text-primary focus:outline-none focus:ring-2 focus:ring-blue-400"
               disabled={getAssetOptions().length === 0}
             >
               {getAssetOptions().length === 0 ? (
@@ -331,9 +331,9 @@ export default function PriceTester() {
         </CardHeader>
         <CardContent className="space-y-4">
           {rateLimitWait > 0 && (
-            <div className="p-3 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-md flex items-center gap-2">
-              <Clock className="h-4 w-4 text-yellow-600 dark:text-yellow-400" />
-              <span className="text-yellow-800 dark:text-yellow-400 text-sm">
+            <div className="p-3 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-md flex items-center gap-2">
+              <Clock className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+              <span className="text-blue-800 dark:text-blue-400 text-sm">
                 请求过于频繁，请等待 {Math.ceil(rateLimitWait / 1000)} 秒
               </span>
             </div>
@@ -460,10 +460,10 @@ export default function PriceTester() {
                   </div>
                 </>
               ) : (
-                <div className="p-3 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-md">
+                <div className="p-3 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-md">
                   <div className="flex items-start gap-2">
-                    <AlertCircle className="h-4 w-4 text-yellow-600 dark:text-yellow-400 mt-0.5" />
-                    <p className="text-yellow-800 dark:text-yellow-400 text-sm">
+                    <AlertCircle className="h-4 w-4 text-blue-600 dark:text-blue-400 mt-0.5" />
+                    <p className="text-blue-800 dark:text-blue-400 text-sm">
                       {historicalPrice.error || "该代币在指定日期时还不存在"}
                     </p>
                   </div>
@@ -919,7 +919,7 @@ export default function PriceTester() {
                   key={index}
                   className="text-xs font-mono p-2 bg-bg-secondary rounded border border-border-color"
                 >
-                  <span className={log.includes("✅") ? "text-green-600 dark:text-green-400" : log.includes("❌") ? "text-red-600 dark:text-red-400" : log.includes("⚠️") ? "text-yellow-600 dark:text-yellow-400" : "text-text-secondary"}>
+                  <span className={log.includes("✅") ? "text-green-600 dark:text-green-400" : log.includes("❌") ? "text-red-600 dark:text-red-400" : log.includes("⚠️") ? "text-blue-600 dark:text-blue-400" : "text-text-secondary"}>
                     {log}
                   </span>
                 </div>

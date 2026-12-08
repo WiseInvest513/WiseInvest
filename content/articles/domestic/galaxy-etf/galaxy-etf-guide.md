@@ -1,7 +1,7 @@
 ---
 id: galaxy-etf-guide
 seoTitle: 银河证券 ETF 免五怎么申请？万 0.5、0.1 元起与条件
-slug: china-galaxy-etf-minimum-commission
+slug: galaxy-etf-commission
 guideAudience: 每次小额买入 ETF，想核算免五条件与佣金的人 | 已有银河账户，准备完成第一笔场内 ETF 委托的人
 guideOutcomes: 分清 ETF 免五与股票佣金，比较申请条件和六档成交费用 | 按银证转账、产品核对、委托和交割单检查的顺序完成交易准备
 guidePrepare: 先查账户 ETF 费率与最低佣金，确认入金 1.5 万元、留存 2 个月的渠道条件；准备本人绑定银行卡及要核对的基金代码。

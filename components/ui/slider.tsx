@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import styles from "./slider.module.css";
 
 export interface SliderProps
   extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "type"> {
@@ -16,6 +17,8 @@ const Slider = React.forwardRef<HTMLInputElement, SliderProps>(
       onValueChange?.(newValue);
     };
 
+    const progress = ((value || 0) - Number(min)) / (Number(max) - Number(min)) * 100;
+
     return (
       <input
         type="range"
@@ -27,10 +30,11 @@ const Slider = React.forwardRef<HTMLInputElement, SliderProps>(
         onChange={handleChange}
         className={cn(
           "w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer slider",
+          styles.thumb,
           className
         )}
         style={{
-          background: `linear-gradient(to right, #FACC15 0%, #FACC15 ${((value || 0) - Number(min)) / (Number(max) - Number(min)) * 100}%, #E2E8F0 ${((value || 0) - Number(min)) / (Number(max) - Number(min)) * 100}%, #E2E8F0 100%)`,
+          background: `linear-gradient(to right, var(--site-action, #FACC15) 0% ${progress}%, var(--sample-line, #E2E8F0) ${progress}% 100%)`,
         }}
         {...props}
       />

@@ -180,10 +180,10 @@ export function VipManagementClient({
         ].map((item) => {
           const Icon = item.icon;
           return (
-            <div key={item.label} className="rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div key={item.label} className="rounded-2xl border border-[var(--sample-line)] bg-[var(--sample-paper)] px-5 py-4 shadow-sm">
               <div className="flex items-center justify-between gap-3">
                 <p className="text-sm font-black text-slate-500 dark:text-slate-400">{item.label}</p>
-                <Icon className="h-4 w-4 text-amber-500" />
+                <Icon className="h-4 w-4 text-[var(--sample-blue-ink)]" />
               </div>
               <p className="mt-3 text-3xl font-black">{item.value}</p>
               <p className="mt-1 text-xs font-bold text-slate-400">{item.detail}</p>
@@ -192,8 +192,8 @@ export function VipManagementClient({
         })}
       </section>
 
-      <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <div className="flex flex-col gap-4 border-b border-slate-200 p-5 dark:border-slate-800 xl:flex-row xl:items-center xl:justify-between">
+      <section className="overflow-hidden rounded-3xl border border-[var(--sample-line)] bg-[var(--sample-paper)] shadow-sm">
+        <div className="flex flex-col gap-4 border-b border-[var(--sample-line)] p-5 xl:flex-row xl:items-center xl:justify-between">
           <div>
             <h2 className="text-xl font-black">交易所用户清单</h2>
             <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">仅收录交易所审核用户和管理员手动添加的返佣记录。</p>
@@ -205,18 +205,18 @@ export function VipManagementClient({
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="搜索邮箱、微信、平台或 UID"
-                className="h-11 rounded-xl border-slate-200 pl-10 dark:border-slate-700"
+                className="h-11 rounded-xl border-[var(--sample-line)] pl-10"
               />
             </label>
             <select
               value={platform}
               onChange={(event) => setPlatform(event.target.value)}
-              className="h-11 rounded-xl border border-slate-200 bg-white px-3 text-sm font-bold outline-none focus:border-amber-400 dark:border-slate-700 dark:bg-slate-950"
+              className="h-11 rounded-xl border border-[var(--sample-line)] bg-[var(--sample-paper)] px-3 text-sm font-bold outline-none focus:border-[var(--sample-blue-line)]"
             >
               <option value="ALL">全部平台</option>
               {allPlatforms.map((item) => <option key={item} value={item}>{item}</option>)}
             </select>
-            <Button onClick={openCreate} className="h-11 rounded-xl bg-slate-950 px-4 font-black text-amber-300 hover:bg-slate-900 dark:bg-white dark:text-slate-950">
+            <Button onClick={openCreate} className="h-11 rounded-xl bg-[var(--site-action)] text-white px-4 font-black hover:bg-[var(--site-action-hover)]">
               <Plus className="mr-2 h-4 w-4" />
               手动新增
             </Button>
@@ -225,7 +225,7 @@ export function VipManagementClient({
 
         <div className="overflow-x-auto">
           <div className="min-w-[1040px]">
-            <div className="grid grid-cols-[1.25fr_0.9fr_0.7fr_0.85fr_1fr_0.72fr_0.6fr] gap-4 border-b border-slate-200 px-5 py-3 text-xs font-black text-slate-400 dark:border-slate-800">
+            <div className="grid grid-cols-[1.25fr_0.9fr_0.7fr_0.85fr_1fr_0.72fr_0.6fr] gap-4 border-b border-[var(--sample-line)] px-5 py-3 text-xs font-black text-slate-400">
               <span>用户邮箱</span>
               <span>微信号</span>
               <span>城市</span>
@@ -248,7 +248,7 @@ export function VipManagementClient({
                   {record.wechatId && <CopyButton value={record.wechatId} label="" />}
                 </div>
                 <span className="truncate text-xs font-bold text-slate-500 dark:text-slate-400">{record.wechatCity ?? "未填写"}</span>
-                <span className="w-fit rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-black text-amber-800 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-200">{record.platform}</span>
+                <span className="w-fit rounded-lg border border-[var(--sample-blue-line)] bg-[var(--sample-blue-tint)] px-2.5 py-1 text-xs font-black text-[var(--sample-blue-ink)]">{record.platform}</span>
                 <div className="flex min-w-0 items-center gap-2">
                   <span className="truncate font-mono text-xs font-black" title={record.uid}>{record.uid}</span>
                   <CopyButton value={record.uid} label="" />
@@ -260,10 +260,10 @@ export function VipManagementClient({
                   <p className="mt-1 text-xs text-slate-400">{formatDate(record.updatedAt)}</p>
                 </div>
                 <div className="flex justify-end gap-1">
-                  <button type="button" onClick={() => openEdit(record)} title="编辑记录" className="grid h-9 w-9 place-items-center rounded-lg border border-slate-200 text-slate-500 transition hover:border-amber-300 hover:text-amber-700 dark:border-slate-700">
+                  <button type="button" onClick={() => openEdit(record)} title="编辑记录" className="grid h-9 w-9 place-items-center rounded-lg border border-[var(--sample-line)] text-slate-500 transition hover:border-[var(--sample-blue-line)] hover:text-[var(--sample-blue-ink)]">
                     <Edit3 className="h-4 w-4" />
                   </button>
-                  <button type="button" onClick={() => remove(record)} title="删除记录" className="grid h-9 w-9 place-items-center rounded-lg border border-slate-200 text-slate-500 transition hover:border-rose-300 hover:text-rose-600 dark:border-slate-700">
+                  <button type="button" onClick={() => remove(record)} title="删除记录" className="grid h-9 w-9 place-items-center rounded-lg border border-[var(--sample-line)] text-slate-500 transition hover:border-rose-300 hover:text-rose-600">
                     <Trash2 className="h-4 w-4" />
                   </button>
                 </div>
@@ -281,8 +281,8 @@ export function VipManagementClient({
       </section>
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="max-h-[90vh] max-w-xl overflow-y-auto rounded-2xl border-slate-200 bg-white p-0 dark:border-slate-800 dark:bg-slate-950">
-          <div className="border-b border-slate-200 px-6 py-5 dark:border-slate-800">
+        <DialogContent className="max-h-[90vh] max-w-xl overflow-y-auto rounded-2xl border-[var(--sample-line)] bg-[var(--sample-paper)] p-0">
+          <div className="border-b border-[var(--sample-line)] px-6 py-5">
             <DialogHeader>
               <DialogTitle className="text-xl font-black">{editing ? "编辑 VIP 交易所记录" : "手动新增 VIP 交易所用户"}</DialogTitle>
               <DialogDescription className="leading-6">填写返佣维护需要的邮箱、微信、所属平台和 UID。邮箱匹配到现有用户时会自动关联 Wise ID。</DialogDescription>
@@ -312,13 +312,13 @@ export function VipManagementClient({
             </label>
             <label className="text-sm font-black text-slate-700 dark:text-slate-200 sm:col-span-2">
               管理备注
-              <textarea value={values.note} onChange={(event) => setValue("note", event.target.value)} placeholder="可记录返佣状态、联系情况或需要跟进的事项" className="mt-2 min-h-24 w-full resize-y rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm outline-none focus:border-amber-400 dark:border-slate-700 dark:bg-slate-950" />
+              <textarea value={values.note} onChange={(event) => setValue("note", event.target.value)} placeholder="可记录返佣状态、联系情况或需要跟进的事项" className="mt-2 min-h-24 w-full resize-y rounded-xl border border-[var(--sample-line)] bg-[var(--sample-paper)] px-3 py-3 text-sm outline-none focus:border-[var(--sample-blue-line)]" />
             </label>
             {message && <p className="rounded-xl bg-rose-50 px-3 py-2 text-sm font-bold text-rose-700 dark:bg-rose-950/30 dark:text-rose-300 sm:col-span-2">{message}</p>}
           </div>
-          <DialogFooter className="border-t border-slate-200 px-6 py-4 dark:border-slate-800">
+          <DialogFooter className="border-t border-[var(--sample-line)] px-6 py-4">
             <Button variant="outline" onClick={() => setDialogOpen(false)} className="rounded-xl">取消</Button>
-            <Button disabled={isPending || !values.email || !values.platform || !values.uid} onClick={submit} className="rounded-xl bg-slate-950 font-black text-amber-300 hover:bg-slate-900 dark:bg-white dark:text-slate-950">
+            <Button disabled={isPending || !values.email || !values.platform || !values.uid} onClick={submit} className="rounded-xl bg-[var(--site-action)] text-white font-black hover:bg-[var(--site-action-hover)]">
               {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <CheckCircle2 className="mr-2 h-4 w-4" />}
               {editing ? "保存修改" : "新增记录"}
             </Button>

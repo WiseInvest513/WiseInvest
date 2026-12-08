@@ -2,6 +2,8 @@
 
 适用：MyBlog 新文章、操作教程、产品比较、原理解释、补绑说明、研究与系列内容。用户只需说明主题；AI 默认执行这里的流程，不需要用户重复提示导读、版式、封面和邀请卡。
 
+产品教程正式入库后，按 [产品专题维护规则](platform-hubs.md) 将文章 ID 加入 `lib/platforms.ts` 的对应阅读组。已有产品专题与系列分别关联；通用基础课标记为配套阅读，不把交易所、钱包和卡片的文章混归到同一产品。
+
 ## 两层约束
 
 1. `wise-article-authoring`、`wise-article-layout`、`wise-article-referrals` 等 skills 决定如何理解材料、按文章类型写作和复核。
@@ -33,6 +35,7 @@
 {
   "id": "etf-fee-reading-example",
   "slug": "how-to-read-etf-trading-fees",
+  "routeCategory": "etf",
   "title": "ETF 交易费用怎么看：费率与最低佣金的区别",
   "categoryId": "index",
   "type": "concept",
@@ -71,7 +74,7 @@ npm run article:draft -- compose --id ARTICLE_ID --body /absolute/path/body.md
 - 纯列表封面不放进正文。不要按“第一张图”或文件名猜测并删除操作图。
 - 文章统一由 `lib/content-access.ts` 返回 `PUBLIC`，包括原 VIP 文章和系列内文章。正文页面、内容接口与权限检查遵守同一公开策略，历史数据库权限和限时开放规则不能重新锁住文章；学习路线、资金地图与账户功能保留各自权限。脚本复用真实解析结果，上线后仍需用未登录会话验证全文。
 - 若指定系列，更新 `lib/article-library.ts` 中真实章节、阶段或综合教程映射，`lib/article-series.ts` 提供查询辅助。不要拿一篇文章重复充当多个可读章节，不生成指向未发布章节的可点击链接。
-- 使用稳定 ID，独立维护英文 `slug`，正式地址为 `/articles/<slug>`。slug 使用小写英文、数字和连字符，准确概括主题，不能与分类、系列入口或历史别名重名。以后调整分类或中文标题时默认保持 slug 不变；确需改名，运行 `npm run article:routes` 自动保留旧地址的 308 跳转，不改文章 ID 或收藏存储标识。目标已存在时 finalize 会拒绝覆盖；已有文章改稿应在原文件小范围修改，再跑校验，而不是删掉重建。
+- 使用稳定 ID，独立维护英文 `slug`，正式地址为 `/articles/<routeCategory>/<slug>`。首发主领域在注册表冻结，slug 使用小写英文、数字和连字符，准确概括主题，不能与分类、系列入口或历史别名重名。以后调整分类或中文标题时默认保持地址不变；确需改名，运行 `npm run article:routes` 自动保留旧地址的 308 跳转，不改文章 ID 或收藏存储标识。目标已存在时 finalize 会拒绝覆盖；已有文章改稿应在原文件小范围修改，再跑校验，而不是删掉重建。
 - 选词先读正文，判断读者遇到什么问题，再实际检索 Google 核对结果类型与需求；不是逐字翻译标题。记录关键词、日期、结果观察、本文能解决的范围和未覆盖事项；没有检索量数据时不声称“热门词”。参考 [逐篇搜索意图表](article-search-intent.md)。
 - 可选 `seoTitle` 用于搜索和分享元标题，页面主标题仍用 `title`；两者必须讲同一篇实际内容。摘要、H2 与 FAQ 回答真实问题，不堆同义关键词；加密教程优先区分新注册、邀请关系补绑、充值/提现与钱包卡产品，再接真实邀请入口。
 
@@ -108,7 +111,7 @@ npm run article:draft -- finalize --id ARTICLE_ID --review /absolute/path/review
 npm run article:validate
 ```
 
-finalize 会同步 `lib/article-url-registry.json`，新文章必须在计划中提供 slug。`npm run article:validate` 同时检查全库 slug 唯一性及索引是否同步。
+finalize 会同步 `lib/article-url-registry.json`，新文章必须在计划中提供 slug。prepare 可以通过已配置的分类映射或明确的 `routeCategory` 确定首发领域；finalize 前须在 `lib/article-taxonomy-data.json` 为新 ID 配置主领域与主题，且与 prepare 的领域一致。文章列表的分类计数、产品与系列关联、已完成的 To Do 同步维护。未完成稿与内部选题不得提前加入正式文章映射。`npm run article:validate` 同时检查全库 slug 唯一性及索引是否同步。
 
 finalize 再次校验后才创建 `content/articles/` 下的正式文章，并保留审阅记录；**它只写本地，不提交 Git、不推送、不部署**。本地开发服务可能立即展示这篇正式文章，因此未完成内容不要提前写进该目录。
 
@@ -117,7 +120,7 @@ finalize 再次校验后才创建 `content/articles/` 下的正式文章，并�
 新增或改稿时，正文中引用本站文章、教程或系列路线，统一用卡片完整展示，不只挑部分产品处理。把句子里的入口整理为自然引导文字和独立卡片；同一处有多个教程时，连续写卡片行，复用响应式分组。**表格内的链接保留文字形式**，不塞卡片、不为卡片拆掉表格。外部来源、当前文章的章节锚点也保留文字链接；用户明确指定文字展示时按指定执行。
 
 ```markdown
-[支付宝买入实操](/articles/how-to-buy-index-funds-on-alipay){card}
+[支付宝买入实操](/articles/etf/alipay-index-funds){card}
 [港资券商开户与入金](/articles/series/hk-stock-funding#stage-brokers){card}
 ```
 

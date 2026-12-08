@@ -17,7 +17,7 @@ export default function ValuesCorrectorPage() {
   }, [targetUrl]);
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 py-10">
+    <div data-site-canvas className="min-h-screen bg-slate-50 dark:bg-slate-950 py-10">
       <div className="max-w-2xl mx-auto px-4 sm:px-6">
         {/* Back Button */}
         <div className="mb-6">
@@ -32,7 +32,7 @@ export default function ValuesCorrectorPage() {
 
         {/* Info Card */}
         <div className="bg-white dark:bg-slate-900 rounded-xl shadow-lg border border-slate-200 dark:border-slate-800 p-8 text-center">
-          <div className="mb-4">
+          <div data-site-hero className="p-4 md:p-6 mb-4">
             <ExternalLink className="w-12 h-12 mx-auto text-amber-500 mb-4" />
           </div>
           <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-50 mb-2">

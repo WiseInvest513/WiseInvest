@@ -251,7 +251,7 @@ export default function IndexYieldsPage() {
 
 
   return (
-    <div className="min-h-screen bg-background text-foreground p-4 md:p-6">
+    <div data-site-canvas className="min-h-screen bg-background text-foreground p-4 md:p-6">
       <div className="max-w-7xl mx-auto space-y-6">
         {/* Back Button */}
         <div className="mb-4">
@@ -265,13 +265,13 @@ export default function IndexYieldsPage() {
         </div>
 
         {/* Header */}
-        <Card className="backdrop-blur-xl border-border">
+        <Card data-site-hero className="backdrop-blur-xl border-border">
           <CardHeader>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <BarChart3 className="w-8 h-8 text-primary" />
                 <div>
-                  <CardTitle className="text-3xl font-serif font-bold">
+                  <CardTitle className="text-3xl font-bold tracking-tight">
                     Index ROI Matrix
                   </CardTitle>
                   <p className="text-sm text-muted-foreground mt-2">

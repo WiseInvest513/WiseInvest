@@ -22,6 +22,8 @@ function loadModule(relativePath) {
   }).outputText;
   const requireMock = name => {
     if (name.endsWith('article-url-registry.json')) return { __esModule: true, default: JSON.parse(fs.readFileSync(new URL('../lib/article-url-registry.json', import.meta.url), 'utf8')) };
+    if (name.endsWith('article-taxonomy-data.json')) return { __esModule: true, default: JSON.parse(fs.readFileSync(new URL('../lib/article-taxonomy-data.json', import.meta.url), 'utf8')) };
+    if (name.endsWith('content-plans.json')) return { __esModule: true, default: JSON.parse(fs.readFileSync(new URL('../lib/content-plans.json', import.meta.url), 'utf8')) };
 
     if (name === 'fs') return fs;
     if (name === 'path') return path;
@@ -81,15 +83,15 @@ test('Binance exposes its existing guide before collapsed planning without inven
   const series = getArticleSeries('binance');
   const reading = getSeriesReadingState(series, articles, series.existingArticleId);
   assert.equal(reading.publishedCount, 0);
-  assert.equal(getSeriesAvailabilityLabel(series, reading), '综合教程已可读 · 独立章节筹备');
+  assert.equal(getSeriesAvailabilityLabel(series, reading), '综合教程已可读 · 1 项待补充');
   for (const Component of [SeriesNavigation, SeriesOverview]) {
     const html = render(Component, { series, reading, articleId: series.existingArticleId, articles });
-    assert.match(html, /综合教程已可读 · 独立章节筹备/);
+    assert.match(html, /综合教程已可读 · 1 项待补充/);
     assert.ok(html.indexOf(`href="${reading.existingHref}"`) < html.indexOf('<details'));
     assert.doesNotMatch(html, /<details[^>]* open|6 篇已发布/);
     const planned = html.match(/<details[\s\S]*?<\/details>/)?.[0];
     assert.ok(planned);
-    assert.doesNotMatch(planned, /<a /);
+    for (const [, href] of planned.matchAll(/<a[^>]+href="([^"]+)"/g)) assert.ok(articles.some(article => loadModule('lib/articles.ts').getArticleRoute(article) === href));
   }
   assert.match(render(SeriesNavigation, { series, reading, articleId: series.existingArticleId }), /class="supplement" aria-current="page"/);
 });
@@ -101,7 +103,9 @@ test('published topic articles stay outside the collapsed planned section; missi
     const html = render(Component, { series, reading, articles });
     const beforePlanning = html.split('<details')[0];
     for (const chapter of reading.chapters.filter(chapter => chapter.href)) assert.ok(beforePlanning.includes(`href="${chapter.href}"`));
-    assert.doesNotMatch(html.match(/<details[\s\S]*?<\/details>/)?.[0] ?? '', /<a /);
+    const planned = html.match(/<details[\s\S]*?<\/details>/)?.[0] ?? '';
+    assert.doesNotMatch(planned, /<a[^>]+>OKX 邀请码补填|<a[^>]+>Bybit 邀请码补填|<a[^>]+>Gate 邀请码补填/);
+    for (const [, href] of planned.matchAll(/<a[^>]+href="([^"]+)"/g)) assert.ok(articles.some(article => loadModule('lib/articles.ts').getArticleRoute(article) === href));
   }
   const binance = getArticleSeries('binance');
   assert.doesNotMatch(getSeriesAvailabilityLabel(binance, getSeriesReadingState(binance, [])), /已可读|已发布/);

@@ -1,6 +1,6 @@
 ---
 id: MP-vcard
-slug: mpcard-application-and-mobile-payments
+slug: mpcard
 guideAudience: 想用稳定币支付订阅或日常消费，需要比较 MPCard 卡种的人 | 需要 Apple Pay 或实体刷卡，想避免选错卡片的用户
 guideOutcomes: 区分现行云影虚拟卡与无界实体卡，了解瞬行退役后的余额和支付绑定变化 | 看懂实名开卡，以及稳定币进入 MP Pay 再划到卡片的过程
 guidePrepare: 先列清实际需要的支付方式，再准备本人证件完成认证；核对选定卡种的开卡费、支持地区和充值路径，不只看能否绑定。

@@ -1,7 +1,7 @@
 ---
 id: StockCoin
 seoTitle: StockCoin 港股打新教程：注册认证、USDT 入金与 IPO Earn
-slug: stockcoin-hong-kong-ipo-guide
+slug: stockcoin-ipo
 guideAudience: 资金主要在交易所或链上，准备了解 StockCoin 港股申购的人 | 看到 IPO、Pre-IPO 或 Earn 入口，想先弄清持仓与退出安排的读者
 guideOutcomes: 检查本人认证、链上到账及现金或融资申购的关键字段 | 结合官方 IPO Earn 说明认识确认份额、锁定和赎回的先后关系
 guidePrepare: 准备本人有效证件与真实身份信息，先读取对应产品协议；转入只使用自己的实时地址，申购前确认资金何时冻结、退款和可退出。

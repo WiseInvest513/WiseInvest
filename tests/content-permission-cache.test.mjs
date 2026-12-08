@@ -8,7 +8,7 @@ import ts from 'typescript';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const publicPath = '/roadmap/crypto-trading';
-const articlePath = '/articles/broker/example';
+const articlePath = '/articles/crypto/GaM38JYk';
 const minute = 60_000;
 const deadline = Date.parse('2026-09-14T00:00:00+08:00');
 

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import styles from "./section-intro.module.css";
 import type { Perks2Product, Perks2Section } from "../data";
 import { createFaqJsonLd, SeoFaqBlock, SeoJsonLd, type SeoFaqItem } from "@/lib/seo-jsonld";
 
@@ -96,7 +97,7 @@ export function BrokerSearchAnswer({ section }: { section: Perks2Section }) {
   return (
     <>
       <SeoJsonLd data={createFaqJsonLd({ faqs: brokerPerkFaqs })} />
-      <section className="mt-8 border-t border-slate-200 pt-7 dark:border-slate-800">
+      <section className={styles.brokerGuide}>
         <h2 className="text-xl font-bold text-slate-950 dark:text-white">
           当前可见福利对照
         </h2>
@@ -107,19 +108,19 @@ export function BrokerSearchAnswer({ section }: { section: Perks2Section }) {
           数字和条件都来自上方产品卡当时展示，不另编优惠额。要办理，回到对应卡片或教程。
         </p>
 
-        <div className="mt-5 overflow-x-auto">
-          <table className="min-w-[720px] w-full border-collapse text-left text-sm">
+        <div className={styles.brokerGuideTable}>
+          <table className="text-sm">
             <thead>
               <tr className="text-xs font-semibold text-slate-400">
-                <th className="border-b border-slate-200 py-2.5 pr-4 font-semibold dark:border-slate-800">券商</th>
-                <th className="border-b border-slate-200 py-2.5 pr-4 font-semibold dark:border-slate-800">当前可见福利</th>
-                <th className="border-b border-slate-200 py-2.5 font-semibold dark:border-slate-800">主要条件</th>
+                <th>券商</th>
+                <th>当前可见福利</th>
+                <th>主要条件</th>
               </tr>
             </thead>
             <tbody>
               {products.map((product) => (
                 <tr key={product.id} className="align-top">
-                  <td className="border-b border-slate-100 py-3 pr-4 text-sm font-semibold text-slate-900 dark:border-slate-800 dark:text-slate-100">
+                  <td className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                     <a href={`#product-${product.id}`} className="underline-offset-2 hover:underline">
                       {product.title}
                     </a>
@@ -131,10 +132,10 @@ export function BrokerSearchAnswer({ section }: { section: Perks2Section }) {
                       </div>
                     ) : null}
                   </td>
-                  <td className="border-b border-slate-100 py-3 pr-4 text-xs leading-6 text-slate-600 dark:border-slate-800 dark:text-slate-400">
+                  <td className="text-xs leading-6 text-slate-600 dark:text-slate-400">
                     {formatBenefit(product)}
                   </td>
-                  <td className="border-b border-slate-100 py-3 text-xs leading-6 text-slate-500 dark:border-slate-800 dark:text-slate-400">
+                  <td className="text-xs leading-6 text-slate-500 dark:text-slate-400">
                     {formatCondition(product)}
                   </td>
                 </tr>

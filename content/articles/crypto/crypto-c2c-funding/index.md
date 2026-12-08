@@ -1,6 +1,6 @@
 ---
 id: crypto-c2c-funding
-slug: how-to-buy-usdt-with-p2p
+slug: buy-usdt-p2p
 title: C2C 怎么买 USDT？币安付款、收币、到账与冻卡注意
 seoTitle: C2C 怎么买 USDT？币安 P2P 付款、收币与到账教程
 categoryId: crypto
@@ -115,6 +115,10 @@ readTime: 12
 4. 查看划转记录和现货账户的可用余额。
 
 这里移动的是同一平台里本人不同用途账户的余额，不需要填链上地址，也不需要选 ERC20、TRC20 等网络。看到要求填写收款地址的页面，先检查是不是误进了提币入口。
+
+USDT 已经划到现货账户，下一步想买比特币，可以直接从这组下单实拍开始。
+
+[用现货账户里的 USDT 买 BTC，核对成交和到账数量](/articles/how-to-buy-bitcoin#h-7){card}
 
 如果币仍处于冻结、交易限制或待核验状态，能看到总额也不等于能立刻划转、交易或提走。先读账户提示，按要求完成核对。
 

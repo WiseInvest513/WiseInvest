@@ -91,6 +91,9 @@ test('missing metadata, repeated summary, invalid dates and unknown taxonomy fai
   assert(codes(validate(markdown({ ...meta, title: '' }))).includes('metadata.required'));
   assert(codes(validate(markdown({ ...meta, summary: meta.title }))).includes('metadata.summaryDuplicate'));
   assert(codes(validate(markdown({ ...meta, date: '2026-02-30' }))).includes('metadata.date'));
+  assert(codes(validate(markdown({ ...meta, updated: '2027-02-30' }))).includes('metadata.updated'));
+  assert(codes(validate(markdown({ ...meta, updated: '2026-11-05' }))).includes('metadata.updated'));
+  assert(!codes(validate(markdown({ ...meta, updated: '2026-12-08' }))).includes('metadata.updated'));
   assert(codes(validate(markdown({ ...meta, readTime: '0' }))).includes('metadata.readTime'));
   assert(codes(validate(markdown({ ...meta, categoryId: 'unknown' }))).includes('metadata.category'));
   assert(codes(validate(markdown({ ...meta, subcategoryId: 'wrong' }))).includes('metadata.subcategory'));

@@ -1,7 +1,7 @@
 ---
 id: pingan
 seoTitle: 香港平安数字银行开户教程：材料、身份核验与投资账户
-slug: ping-an-digital-bank-account-opening
+slug: ping-an-digital-bank-account
 guideAudience: 想在平安数字银行管理储蓄，并了解投资申请步骤的读者 | 已有银行账户，正在判断是否需要另开港美股投资服务的用户
 guideOutcomes: 理清银行身份核验与投资风险问卷、地址补件的不同步骤 | 区分存款、投资与保险的权限和风险，不把旧高息活动当现价
 guidePrepare: 先决定只开储蓄还是同时申请投资服务；除 NFC 读证外，投资申请需按页面准备真实地址证明，并按自己的经验填写风险与税务问卷。

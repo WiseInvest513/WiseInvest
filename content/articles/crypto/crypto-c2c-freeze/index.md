@@ -1,6 +1,6 @@
 ---
 id: crypto-c2c-freeze
-slug: p2p-crypto-bank-account-freeze
+slug: p2p-bank-account-freeze
 title: C2C 买 U 冻卡怎么办？银行风控与司法冻结怎么分
 categoryId: crypto
 articleType: tutorial

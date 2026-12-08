@@ -79,10 +79,10 @@ export default async function VipManagementPage() {
 
   return (
     <AdminShell>
-      <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 md:p-8">
+      <section className="rounded-3xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-6 shadow-sm md:p-8">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-black uppercase text-amber-800 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-200">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--sample-blue-line)] bg-[var(--sample-blue-tint)] px-3 py-1 text-xs font-black uppercase text-[var(--sample-blue-ink)]">
               <BadgeDollarSign className="h-4 w-4" />
               Rebate Operations
             </div>
@@ -91,7 +91,7 @@ export default async function VipManagementPage() {
               集中维护交易所 VIP 用户的邮箱、微信号、所属平台和 UID。已通过审核的交易所账户会自动进入这里，券商及其他渠道不会收录。
             </p>
           </div>
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-800 dark:bg-slate-950">
+          <div className="rounded-2xl border border-[var(--sample-line)] bg-[var(--sample-canvas)] px-4 py-3">
             <p className="text-xs font-bold text-slate-400">独立访问地址</p>
             <code className="mt-1 block font-mono text-sm font-black text-slate-700 dark:text-slate-200">/admin/vip-management</code>
           </div>

@@ -1,12 +1,13 @@
 ---
 id: crypto-first-steps
-slug: bitcoin-ethereum-and-usdt-explained
+slug: btc-eth-usdt
 title: BTC、ETH、USDT 分别是什么？第一次接触加密货币先看这篇
 categoryId: crypto
 articleType: concept
 authoringVersion: 1
 summary: 从买入一小份 BTC 的假设例子出发，分清 BTC、ETH 与稳定币，再认识区块链、交易所账户和自管钱包，把买入、持有、转账与卖出的流程接起来。
 date: 2026-11-07
+updated: 2026-12-08
 guideAudience: 听过比特币和 USDT，却还分不清币、交易所与钱包的新手 | 准备读平台注册教程，希望先知道自己买到什么、由谁保管的人
 guideOutcomes: 区分 BTC、ETH 与稳定币的用途，以及价格、数量和估值的关系 | 看懂交易所账户与自管钱包的保管差异，知道买入和转账分别发生了什么
 guidePrepare: 不需要先注册或入金；文中用假设价格与小额数字说明账户变化，可以先把完整流程读完。
@@ -87,6 +88,12 @@ USDT 常被用作交易中间资产，但**买币不只有先买 USDT 这一条�
 - **助记词**：许多钱包用于恢复密钥的一组词。它不是普通登录验证码，更不是可以发给客服的资料。
 
 “公开地址”和“秘密凭证”要分开保存。别人知道你的收款地址，和别人拿到你的助记词，完全是两种情况。地址本身也可能暴露交易关联，所以并不意味着应该到处公开。
+
+**在 Web3 网站点「登录」，钱包到底交给了对方什么？** 假设你只想查看某个地址持有哪些币。把公开地址粘进区块浏览器，就能查看这条链上的公开记录。换到一个应用，如果点「连接钱包」并同意共享地址，网站便知道你选择了哪个地址，可以据此显示余额。到这里，网站还没有取得花费你代币的权限。[MetaMask 的应用连接说明](https://support.metamask.com/more-web3/dapps/user-guide-dapps)
+
+再往前一步，钱包可能打开第二个窗口。若目的是登录，核对消息里的域名和用途；如果看到某个合约可以动用你的 USDC、还有一栏「额度」，你面对的是资产授权。只想查看余额时可以关掉这个请求。下面有三张模拟弹窗，可以在不连接真钱包的情况下练习辨认。
+
+[读三张钱包弹窗，区分登录签名与代币授权](/articles/crypto-wallet-approvals-and-signatures#h-6){card}
 
 ![教学示意：交易所账户中的余额记录，与由本人管理签名权限的自管钱包并列展示](/images/articles/crypto-basics/assets-and-accounts.webp)
 

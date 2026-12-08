@@ -3,35 +3,55 @@
 import { useId, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowRight, ChevronRight, FileText, Layers2, X } from "lucide-react";
+import { ArrowRight, ChevronRight, ClipboardCheck, FileText, Layers2, Lightbulb, Tag, X } from "lucide-react";
 import type { ArticleListItem } from "@/lib/articles";
 import { getArticleRoute } from "@/lib/article-routes";
+import { getPlatformsForArticle, getPlatformHref } from "@/lib/platforms";
 import { articleHasTag, articleTagLevels, getArticleTag, getArticleTagHref, getArticleTags, getArticleLearningProfile, getArticleTagSimilarity } from "@/lib/article-learning-catalog";
 import styles from "./article-discovery.module.css";
 
-export function ArticleTags({ articleId, articles, mapHref }: { articleId: string; articles: readonly ArticleListItem[]; mapHref?: (href: string) => string }) {
+const tagIcons = { domain: Layers2, topic: Tag, task: ClipboardCheck, concept: Lightbulb };
+
+export function ArticleTags({ articleId, articles, mapHref }: {
+  articleId: string;
+  articles: readonly ArticleListItem[];
+  mapHref?: (href: string) => string;
+}) {
   const [activeId, setActiveId] = useState<string | null>(null);
   const trigger = useRef<HTMLButtonElement | null>(null);
   const dialogId = useId();
   const tags = getArticleTags(articleId);
+  const platforms = getPlatformsForArticle(articleId);
   const active = activeId ? getArticleTag(activeId) : undefined;
+  const ActiveIcon = active ? tagIcons[active.level] : Layers2;
   const matching = useMemo(() => activeId ? articles.filter(article => articleHasTag(article.id, activeId)) : [], [articles, activeId]);
   const related = useMemo(() => matching.filter(article => article.id !== articleId)
     .sort((a,b) => getArticleTagSimilarity(articleId,b.id)-getArticleTagSimilarity(articleId,a.id) || a.id.localeCompare(b.id)).slice(0,3), [matching, articleId]);
-  if (!tags.length) return null;
+  if (!tags.length && !platforms.length) return null;
   return (
     <Dialog.Root open={Boolean(active)} onOpenChange={open => { if (!open) setActiveId(null); }}>
+      {!!platforms.length && <nav aria-label="相关产品专题" className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-amber-800 dark:text-amber-300">
+        {platforms.map(platform => <Link href={getPlatformHref(platform.slug)} key={platform.slug} prefetch={false} className="inline-flex items-center gap-1.5 rounded py-1 font-semibold hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-500">
+          {platform.name}专题<ArrowRight size={12} aria-hidden="true" />
+        </Link>)}
+      </nav>}
       <div className={styles.tagList} aria-label="文章标签" data-article-tags={articleId}>
-        {tags.map(tag => <button key={tag.id} type="button" className={`${styles.tag} ${styles.tone}`} data-tone={tag.color}
-          aria-label={`${articleTagLevels[tag.level].label}：${tag.name}`} aria-haspopup="dialog" aria-expanded={activeId === tag.id} aria-controls={activeId === tag.id ? dialogId : undefined}
-          onClick={event => { trigger.current=event.currentTarget; setActiveId(tag.id); }}>{tag.name}</button>)}
+        {tags.map(tag => {
+          const Icon = tagIcons[tag.level];
+          return <button key={tag.id} type="button" className={`${styles.tag} ${styles.tone}`} data-tone={tag.color} data-sample-tone={tag.color}
+            aria-label={`${articleTagLevels[tag.level].label}：${tag.name}`} aria-haspopup="dialog" aria-expanded={activeId === tag.id} aria-controls={activeId === tag.id ? dialogId : undefined}
+            onClick={event => { trigger.current=event.currentTarget; setActiveId(tag.id); }}>
+            <Icon size={13} strokeWidth={1.9} aria-hidden="true" />
+            {tag.name}
+          </button>;
+        })}
       </div>
       {active && <Dialog.Portal>
         <Dialog.Overlay className={styles.overlay} />
-        <Dialog.Content id={dialogId} className={`${styles.tagDialog} ${styles.tone}`} data-tone={active.color}
+        <Dialog.Content id={dialogId} className={`${styles.tagDialog} ${styles.tone}`} data-tone={active.color} data-sample-tone={active.color}
           onCloseAutoFocus={event => { event.preventDefault(); trigger.current?.focus(); }}>
           <div className={styles.dialogHeader}>
-            <span className={styles.symbol}><Layers2 size={21} aria-hidden="true" /></span>
+            <span className={styles.symbol}><ActiveIcon size={21} aria-hidden="true" /></span>
             <div className={styles.heading}><p className={styles.level}>{articleTagLevels[active.level].label} · 相关阅读</p><Dialog.Title className={styles.dialogTitle}>{active.name}</Dialog.Title></div>
             <Dialog.Close className={styles.close} aria-label="关闭标签文章"><X size={18} /></Dialog.Close>
           </div>

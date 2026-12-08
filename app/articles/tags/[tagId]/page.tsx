@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import { notFound, permanentRedirect } from "next/navigation";
+import { ArrowLeft, Tag } from "lucide-react";
 import { ArticleCard } from "@/components/article-card";
 import { getAllArticles, toArticleListItem } from "@/lib/articles";
 import { articleHasTag, articleTags, articleTagLevels, getArticleTag, getArticleTagHref } from "@/lib/article-learning-catalog";
@@ -34,12 +34,16 @@ export default async function ArticleTagPage({ params }: Props) {
   const tag = getArticleTag(tagId);
   const articles = matchingArticles(tagId).map(toArticleListItem);
   if (!tag || !articles.length) notFound();
+  const canonical = getArticleTagHref(tagId);
+  if (canonical !== `/articles/tags/${encodeURIComponent(tagId)}`) permanentRedirect(canonical);
   return <div className={styles.topicPage}>
     <Link href="/articles" className={styles.textLink}><ArrowLeft size={14} aria-hidden="true" />返回文章中心</Link>
-    <header className={styles.topicIntro}>
-      <span className={`${styles.tag} ${styles.tone}`} data-tone={tag.color}>{articleTagLevels[tag.level].label}</span>
-      <h1>{tag.name}</h1>
-      <p>📚 共 {articles.length} 篇相关文章。从你关心的问题出发，选择接下来要学习的内容。</p>
+    <header className={styles.topicIntro} data-sample-tone={tag.color}>
+      <div className={styles.topicHeading}>
+        <span className={styles.topicSymbol} aria-hidden="true"><Tag size={22} strokeWidth={1.7} /></span>
+        <div><h1>{tag.name}</h1><span className={`${styles.tag} ${styles.tone}`} data-tone={tag.color} data-sample-tone={tag.color}>{articleTagLevels[tag.level].label}</span></div>
+      </div>
+      <p><span aria-hidden="true">📚</span>共 {articles.length} 篇相关文章。从你关心的问题出发，选择接下来要学习的内容。</p>
     </header>
     <div className={styles.topicGrid}>{articles.map(article => <ArticleCard key={article.id} article={article} variant="compact" />)}</div>
   </div>;

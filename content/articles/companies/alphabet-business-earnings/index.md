@@ -1,6 +1,6 @@
 ---
 id: alphabet-business-earnings
-slug: google-ai-search-advertising-revenue
+slug: google-ai-search-ads
 seoTitle: 谷歌 AI 搜索赚钱吗？广告收入、TAC 与云业务财报分析
 title: 谷歌多赚的搜索广告费，能证明 AI 搜索赚钱吗？
 categoryId: companies

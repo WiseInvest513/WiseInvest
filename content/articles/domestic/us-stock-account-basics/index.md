@@ -1,6 +1,6 @@
 ---
 id: us-stock-account-basics
-slug: brokerage-cash-buying-power-and-margin
+slug: buying-power
 title: 账户里有钱，为什么还买不了美股？现金、购买力与保证金入门
 categoryId: domestic
 articleType: concept

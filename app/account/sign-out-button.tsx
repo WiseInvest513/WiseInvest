@@ -14,7 +14,7 @@ export function SignOutButton() {
     <Button
       type="button"
       variant="outline"
-      className="rounded-xl border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900"
+      className="rounded-xl border-[var(--sample-line)] bg-[var(--sample-paper)]"
       onClick={handleSignOut}
     >
       <LogOut className="mr-2 h-4 w-4" />

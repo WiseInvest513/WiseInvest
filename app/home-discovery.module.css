@@ -1,0 +1,151 @@
+.discovery {
+  display: grid;
+  grid-template-columns: var(--home-columns);
+  gap: var(--home-column-gap);
+}
+.discovery > section {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+}
+.recommendations { position: relative; }
+.heading {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+  min-height: 38px;
+}
+.recommendations .heading { padding-right: 77px; }
+.heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--sample-ink);
+  font-size: clamp(16px, 1.5vw, 22px);
+  font-weight: 750;
+  line-height: 1.3;
+}
+.questionSection .heading { justify-content: space-between; gap: 12px; }
+.headingHint { color: var(--sample-muted); font-size: 11px; line-height: 1.5; text-align: right; }
+.sliderControls {
+  position: absolute;
+  top: 3px;
+  right: 0;
+  display: flex;
+  gap: 5px;
+}
+.sliderControls button {
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  border: 1px solid var(--sample-line);
+  border-radius: 8px;
+  background: var(--sample-paper);
+  color: var(--sample-link);
+  cursor: pointer;
+}
+.sliderControls button:hover:not(:disabled) { background: var(--sample-blue-tint); }
+.sliderControls button:disabled { opacity: .46; cursor: default; }
+.slider, .questions {
+  list-style: none;
+  margin: 0;
+}
+.slider {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(196px, 32%, 260px);
+  gap: 11px;
+  padding: 0;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.slider li { min-width: 0; scroll-snap-align: start; }
+.article {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 9px;
+  height: 100%;
+  padding: 8px;
+  border: 1px solid var(--sample-line);
+  background: var(--sample-paper);
+  border-radius: 12px;
+  color: var(--sample-ink);
+}
+.article img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; border-radius: 7px; background: var(--sample-canvas); }
+.article strong {
+  align-self: center;
+  font-size: 13px;
+  line-height: 1.45;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+  margin: 2px 2px 3px;
+}
+.article:hover { border-color: var(--sample-blue-line); color: var(--sample-link); }
+.slider .article:focus-visible { outline: 2px solid var(--sample-link); outline-offset: -2px; }
+
+.questions {
+  display: grid;
+  grid-auto-rows: minmax(min-content, 1fr);
+  padding: 5px 8px;
+  background: var(--sample-paper);
+  border: 1px solid var(--sample-line);
+  border-radius: 14px;
+}
+.questions li { position: relative; min-width: 0; }
+.questions li + li::before {
+  position: absolute;
+  content: "";
+  inset: 0 9px auto 54px;
+  border-top: 1px solid color-mix(in srgb, var(--sample-line) 65%, transparent);
+}
+.questions a {
+  position: relative;
+  display: grid;
+  grid-template-columns: 35px minmax(0, 1fr) 24px;
+  gap: 10px;
+  align-items: center;
+  min-height: 45px;
+  height: 100%;
+  padding: 9px 9px;
+  border-radius: 9px;
+  color: var(--sample-ink);
+  text-decoration: none;
+  transition: background-color 160ms, color 160ms;
+}
+.questionTopic {
+  display: grid;
+  place-items: center;
+  min-height: 24px;
+  border-radius: 6px;
+  background: var(--sample-tone-tint);
+  color: var(--sample-tone-ink);
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.questionText { font-size: 14px; line-height: 1.5; font-weight: 600; overflow-wrap: anywhere; }
+.questionArrow { display: grid; place-items: center; color: var(--sample-muted); transition: color 160ms, transform 160ms; }
+.questions a:hover, .questions a:focus-visible {
+  background: color-mix(in srgb, var(--sample-paper) 45%, var(--sample-tone-tint));
+  color: var(--sample-tone-ink);
+}
+.questions a:hover .questionArrow, .questions a:focus-visible .questionArrow { color: var(--sample-tone-ink); transform: translate(2px, -2px); }
+.questions a:focus-visible { outline: 2px solid var(--sample-link); outline-offset: -2px; }
+
+@media (max-width: 760px) {
+  .discovery { gap: 19px; }
+  .heading { margin-bottom: 8px; }
+  .slider { grid-auto-columns: min(68%, 232px); }
+  .sliderControls { top: 2px; }
+  .questions { grid-auto-rows: auto; }
+  .questions a { min-height: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .questions a, .questionArrow { transition: none; }
+  .questions a:hover .questionArrow, .questions a:focus-visible .questionArrow { transform: none; }
+}

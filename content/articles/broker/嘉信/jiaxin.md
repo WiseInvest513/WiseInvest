@@ -1,6 +1,6 @@
 ---
 id: jiaxin
-slug: charles-schwab-account-opening
+slug: schwab-international-account
 guideAudience: 想用嘉信账户配置美股、ETF，先了解申请流程的人 | 正在准备护照、地址证明，或不确定账户权限怎么选的人
 guideOutcomes: 理清个人资料、税务表格到提交审核的申请顺序 | 分清普通股票账户与融资、期权等附加权限的用途
 guidePrepare: 准备本人的有效护照、真实地址证明及税务资料，整理英文姓名、住址和邮编；预留一段完整时间填写并核对申请。

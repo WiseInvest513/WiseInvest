@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import styles from "./get.module.css";
 import { CommunityDialog } from "@/components/community-dialog";
 
 export function CommunityDialogLauncher({ children }: { children: ReactNode }) {
@@ -11,7 +12,7 @@ export function CommunityDialogLauncher({ children }: { children: ReactNode }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-950 px-5 py-3 text-sm font-black text-amber-300 transition-colors hover:bg-amber-400 hover:text-slate-950 dark:bg-amber-400 dark:text-slate-950 dark:hover:bg-amber-300"
+        className={styles.button}
       >
         {children}
       </button>

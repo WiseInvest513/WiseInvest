@@ -1,3 +1,5 @@
+import { getArticleRoute } from "@/lib/article-routes";
+
 export type CardAiTone = "strong" | "stable" | "usable" | "watch" | "pending";
 export type CardPaymentSupport = "yes" | "no" | "partial" | "unknown";
 
@@ -54,7 +56,7 @@ export const virtualCardProducts: VirtualCardProduct[] = [
     inviteCode: "Wise6666",
     registerLink:
       "https://web3.bitget.com/invite/card/Wise6666?channel=Copylink&utm_source=newInviteRebate&inviteCode=Wise6666",
-    tutorialLink: "/articles/bitget-wallet-card-eligibility-and-application",
+    tutorialLink: getArticleRoute({ id: "bitget-vcard" }),
     score: 5,
     ratingLabel: "日常最佳",
     ai: {
@@ -128,7 +130,7 @@ export const virtualCardProducts: VirtualCardProduct[] = [
     iconUrl: "/images/perks/safepal-card.jpeg",
     inviteCode: "884823",
     registerLink: "https://www.safepal.com/bank/register?referral=884823",
-    tutorialLink: "/articles/safepal-fiat24-card-guide",
+    tutorialLink: getArticleRoute({ id: "safepal-vcard" }),
     score: 5,
     ratingLabel: "出入金友好",
     ai: {
@@ -212,7 +214,7 @@ export const virtualCardProducts: VirtualCardProduct[] = [
     iconUrl: "/images/perks/bybit-card.jpeg",
     inviteCode: "JJKZWA4",
     registerLink: "https://www.bybit.com/en/card/",
-    tutorialLink: "/articles/bybit-card-eligibility-and-application",
+    tutorialLink: getArticleRoute({ id: "bybit-vcard" }),
     score: 5,
     ratingLabel: "AI 订阅",
     ai: {
@@ -292,7 +294,7 @@ export const virtualCardProducts: VirtualCardProduct[] = [
     iconUrl: "/images/perks/uu-wallet.jpg",
     inviteCode: "d1wvsq",
     registerLink: "/articles/uu-wallet-card-application",
-    tutorialLink: "/articles/uu-wallet-card-application",
+    tutorialLink: getArticleRoute({ id: "UUWallet-vcard" }),
     score: 5,
     ratingLabel: "转账安全",
     ai: {
@@ -358,7 +360,7 @@ export const virtualCardProducts: VirtualCardProduct[] = [
     iconUrl: "/images/perks/benpay-card.jpg",
     inviteCode: "9WJVG9",
     registerLink: "https://benpay.com/card?invite_code=9WJVG9",
-    tutorialLink: "/articles/benpay-delta-card-guide",
+    tutorialLink: getArticleRoute({ id: "Benpay-vcard" }),
     score: 5,
     ratingLabel: "轻量开卡",
     ai: {
@@ -442,7 +444,7 @@ export const virtualCardProducts: VirtualCardProduct[] = [
     iconUrl: "/images/perks/biyapay-card.jpeg",
     inviteCode: "53443445",
     registerLink: "https://www.biyapay.com/en/virtualcard/apply",
-    tutorialLink: "/articles/biyapay-stock-trading-and-remittance",
+    tutorialLink: getArticleRoute({ id: "biyapay" }),
     score: 5,
     ratingLabel: "法币通道",
     ai: {
@@ -576,7 +578,7 @@ export const virtualCardProducts: VirtualCardProduct[] = [
     iconUrl: "/images/perks/starryblu-card.jpeg",
     inviteCode: "MPFK00F",
     registerLink: "/articles/starryblu-account-and-card-guide",
-    tutorialLink: "/articles/starryblu-account-and-card-guide",
+    tutorialLink: getArticleRoute({ id: "StarryBlu-vcard" }),
     score: 5,
     ratingLabel: "跨境消费",
     ai: {
@@ -641,7 +643,7 @@ export const virtualCardProducts: VirtualCardProduct[] = [
     iconUrl: "/images/perks/gate-card.jpg",
     inviteCode: "WISEGGGG",
     registerLink: "/articles/gate-card-application-and-payments",
-    tutorialLink: "/articles/gate-card-application-and-payments",
+    tutorialLink: getArticleRoute({ id: "Gate-vcard" }),
     ratingLabel: "实测开卡",
     ai: {
       label: "教程已接入",
@@ -795,7 +797,7 @@ export const virtualCardProducts: VirtualCardProduct[] = [
     iconUrl: "/images/perks/mp-chat.png",
     inviteCode: "61298139",
     registerLink: "https://mp.net/i/WiseInvest",
-    tutorialLink: "/articles/mpcard-application-and-mobile-payments",
+    tutorialLink: getArticleRoute({ id: "MP-vcard" }),
     ratingLabel: "教程已接入",
     ai: {
       label: "AI 订阅可用",

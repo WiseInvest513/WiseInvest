@@ -1,6 +1,6 @@
 ---
 id: domestic-hk-us-guide
-slug: hong-kong-us-stock-investing-preparation
+slug: hk-us-stock-preparation
 guideAudience: 想投资港美股，但还没分清基金与证券账户的人 | 准备安排境外银行、券商及资金衔接的新手
 guideOutcomes: 分清人民币基金、境外银行和证券账户的用途 | 按开户资格与资金条件排出自己的学习和办理顺序
 guidePrepare: 先列出准备投资的市场、可用币种及资金用途；不必在阅读前把文中所有账户都开好。

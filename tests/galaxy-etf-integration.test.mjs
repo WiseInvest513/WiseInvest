@@ -19,10 +19,10 @@ const { getContentAccessRule, requiresLoginForContent, canReadContentAccess } =
   loadModule('lib/content-access.ts');
 const { perkSections } = loadModule('app/perk/data.ts');
 const { perks } = loadModule('lib/perks-data.ts');
-const articlePath = '/articles/china-galaxy-etf-minimum-commission';
+const articlePath = loadModule('lib/article-routes.ts').getArticleRoute({ id: 'galaxy-etf-guide' });
 
 test('the Galaxy ETF guide is explicitly public for signed-out readers', () => {
-  assert.equal(articlePath, '/articles/china-galaxy-etf-minimum-commission');
+  assert.equal(articlePath, '/articles/etf/galaxy-etf-commission');
   const matches = publicArticleAccessRules.filter(rule => rule.articleId === 'galaxy-etf-guide');
   assert.equal(matches.length, 1);
   assert.equal(matches[0].categoryId, 'domestic');

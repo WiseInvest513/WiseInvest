@@ -13,7 +13,12 @@ export interface Article {
   title: string;
   categoryId: string;
   subcategoryId?: string;
+  /** Current directory membership; legacy categoryId and canonical route remain independent. */
+  domainId?: string;
+  topicId?: string;
+  secondaryTopicIds?: string[];
   date: string;
+  updated?: string;
   readTime: number;
   summary: string;
   content: string;

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function TokenScannerPage() {
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 py-10">
+    <div data-site-canvas className="min-h-screen bg-slate-50 dark:bg-slate-950 py-10">
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
         {/* Back Button */}
         <div className="mb-6">

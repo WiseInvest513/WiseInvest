@@ -1,6 +1,6 @@
 ---
 id: crypto-buying-platforms
-slug: how-to-choose-a-crypto-exchange
+slug: choose-an-exchange
 title: 第一次买币去哪？大陆资格、手续费对比与交易所入口怎么选
 seoTitle: 买币选哪个交易所？币安、欧易、Bitget 怎么比较
 categoryId: crypto

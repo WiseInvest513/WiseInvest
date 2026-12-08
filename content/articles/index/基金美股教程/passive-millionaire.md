@@ -1,6 +1,6 @@
 ---
 id: indexStock
-slug: stocks-bonds-funds-and-indexes-explained
+slug: stocks-bonds-funds-indexes
 guideAudience: 刚开始学投资，分不清股票、债券和基金的人 | 想先理解标普 500、纳斯达克 100，再选产品的人
 guideOutcomes: 建立资产、基金与指数之间的关系 | 看懂回报来源、债券风险及利率影响的基本逻辑
 guidePrepare: 不需要先开户或买基金；带着自己常听到但没弄懂的投资名词，按章节逐个对照。

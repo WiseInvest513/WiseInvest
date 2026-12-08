@@ -5,9 +5,10 @@ import { getToolRoute } from "@/lib/tool-routes";
 import { articleSeries } from "@/lib/article-library";
 import { roadmaps } from "@/lib/roadmaps-data";
 import { getAllArticles, getArticleRoute } from "@/lib/articles";
-import { categories } from "@/lib/articles-data";
+import { articleDomains, articleTopics, getTaxonomyCounts } from "@/lib/article-taxonomy";
 import { requiresLoginForContent } from "@/lib/content-access";
 import { articleTags, articleHasTag, getArticleTagHref } from "@/lib/article-learning-catalog";
+import { platforms, getPlatformHref } from "@/lib/platforms";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.baseUrl;
@@ -15,8 +16,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 静态页面
   const staticPages = [
     { url: baseUrl, priority: 1.0, changeFrequency: "daily" as const },
+    { url: `${baseUrl}/articles`, priority: 0.9, changeFrequency: "weekly" as const },
+    { url: siteConfig.url("/articles/categories"), priority: 0.85, changeFrequency: "weekly" as const },
     { url: `${baseUrl}/start`, priority: 0.95, changeFrequency: "weekly" as const },
     { url: `${baseUrl}/get`, priority: 0.92, changeFrequency: "weekly" as const },
+    { url: `${baseUrl}/platforms`, priority: 0.9, changeFrequency: "weekly" as const },
     { url: `${baseUrl}/tools`, priority: 0.9, changeFrequency: "weekly" as const },
     { url: `${baseUrl}/tweets`, priority: 0.8, changeFrequency: "daily" as const },
     { url: `${baseUrl}/anthology`, priority: 0.8, changeFrequency: "weekly" as const },
@@ -49,27 +53,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
     }));
 
-  const articlePages = getAllArticles()
-    .filter((article) => article.categoryId)
+  const allArticles = getAllArticles();
+  const articlePages = allArticles
     .map((article) => ({
       url: `${baseUrl}${getArticleRoute(article)}`,
-      lastModified: article.date ? new Date(article.date) : undefined,
+      lastModified: article.date ? new Date(article.updated || article.date) : undefined,
       priority: requiresLoginForContent(getArticleRoute(article)) ? 0.72 : 0.82,
       changeFrequency: "monthly" as const,
     }));
 
-  const articleCategoryIds = new Set(getAllArticles().map((article) => article.categoryId));
-  const allArticles = getAllArticles();
+  const counts = getTaxonomyCounts(allArticles);
+  const articleCategoryPages = [
+    ...articleDomains,
+    ...articleTopics.filter(topic => topic.standalonePage),
+  ].flatMap(node => {
+    return node.entryPath && counts[node.id] > 0
+      ? [{ url: siteConfig.url(node.entryPath), priority: 0.8, changeFrequency: "weekly" as const }]
+      : [];
+  });
+  // Domain tags share category landings; keep their category metadata only once.
+  const categoryUrls = new Set(articleCategoryPages.map(page => page.url));
   const tagPages = articleTags
     .filter(tag => allArticles.filter(article => articleHasTag(article.id, tag.id)).length >= 3)
-    .map(tag => ({ url: `${baseUrl}${getArticleTagHref(tag.id)}`, priority: 0.55, changeFrequency: "weekly" as const }));
-  const articleCategoryPages = categories
-    .filter((category) => articleCategoryIds.has(category.id))
-    .map((category) => ({
-      url: `${baseUrl}/articles/${category.id}`,
-      priority: ["vcard", "crypto", "broker", "bank", "index"].includes(category.id) ? 0.85 : 0.65,
-      changeFrequency: "weekly" as const,
-    }));
+    .map(tag => ({ url: siteConfig.url(getArticleTagHref(tag.id)), priority: 0.55, changeFrequency: "weekly" as const }))
+    .filter(page => !categoryUrls.has(page.url));
 
   // Series overview pages (unique indexable landings)
   const seriesPages = articleSeries.map((series) => ({
@@ -83,6 +90,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...staticPages,
+    ...platforms.map(platform => ({ url: siteConfig.url(getPlatformHref(platform.slug)), priority: 0.85, changeFrequency: "weekly" as const })),
     ...toolPages,
     ...roadmapPages,
     ...articleCategoryPages,

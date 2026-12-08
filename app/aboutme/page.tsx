@@ -1,8 +1,11 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
-import { Twitter, Youtube, Video, Instagram, MessageCircle, ArrowUpRight, TrendingUp, Bitcoin, BookOpen, Crown, Target, Send, type LucideIcon } from "lucide-react";
+import { Twitter, Youtube, Video, Instagram, MessageCircle, ArrowUpRight, TrendingUp, BookOpen, Crown, Send, Globe2, type LucideIcon } from "lucide-react";
 import Link from "next/link";
+import { WiseSiteLinks } from "@/components/wise-site-links";
+import { WiseWordmark } from "@/components/wise-wordmark";
+import siteStyles from "@/components/wise-sites.module.css";
 import { getSafeExternalUrl } from "@/lib/security/external-links";
 import {
   Dialog,
@@ -74,12 +77,6 @@ const socials = [
 ] as const;
 
 // ─── 坚持的事 ─────────────────────────────────────────────
-type CommitmentChartLine = {
-  key: string;
-  name: string;
-  color: string;
-};
-
 type CommitmentItem = {
   icon: LucideIcon;
   color: string;
@@ -88,87 +85,47 @@ type CommitmentItem = {
   title: string;
   since: string;
   desc: string;
-  stats: { label: string; value: string }[];
+  outcome: string;
+  action: string;
   href: string;
-  chart?: {
-    label: string;
-    data: Record<string, string | number>[];
-    lines: CommitmentChartLine[];
-  };
 };
 
 const commitments: CommitmentItem[] = [
   {
-    icon: Target,
+    icon: Twitter,
     color: "from-slate-700 to-slate-950",
     bgColor: "bg-slate-50 dark:bg-slate-900/70",
     borderColor: "border-slate-200 dark:border-slate-700",
-    title: "持续 DCA",
-    since: "日线持续更新",
-    desc: "跟踪 BTC、ETH 与 QQQ 距离 52 周高点的回撤，判断当前处于常规定投、击球区还是深度击球区。基础定投不停，回撤到线后再决定是否启用备用资金。",
-    stats: [
-      { label: "跟踪产品", value: "BTC · ETH · QQQ" },
-      { label: "击球区", value: "回撤 10%" },
-      { label: "深度区", value: "回撤 20%" },
-    ],
-    href: "/DCA",
+    title: "文字社媒 · 了解资讯",
+    since: "X 与全网社媒持续更新",
+    desc: "在 X 等文字社媒平台持续分享市场资讯、公司观察与投资思考。围绕美股、加密货币与资金出海，讲清发生了什么、为什么值得关注，让每一次阅读都成为理解市场的起点。",
+    outcome: "从获取信息，到建立自己的判断。",
+    action: "关注文字更新",
+    href: "https://x.com/WiseInvest513",
   },
   {
-    icon: Bitcoin,
-    color: "from-orange-400 to-amber-500",
-    bgColor: "bg-orange-50 dark:bg-orange-900/20",
+    icon: Video,
+    color: "from-sky-500 to-indigo-600",
+    bgColor: "bg-sky-50/60 dark:bg-sky-950/25",
+    borderColor: "border-sky-200 dark:border-sky-800/40",
+    title: "视频内容 · 深度学习",
+    since: "视频平台持续创作",
+    desc: "通过 YouTube、B 站等视频平台，把复杂的问题逐层拆开。从投资基础、公司业务到开户与资金操作，用完整讲解和具体案例串起知识，让你既看懂步骤，也理解背后的逻辑。",
+    outcome: "从看懂一个问题，到掌握一套方法。",
+    action: "观看视频内容",
+    href: "https://www.youtube.com/@WiseInvest513",
+  },
+  {
+    icon: Globe2,
+    color: "from-orange-400 to-orange-600",
+    bgColor: "bg-orange-50/70 dark:bg-orange-950/25",
     borderColor: "border-orange-200 dark:border-orange-800/40",
-    title: "BTC / ETH 定投",
-    since: "2025 年 08 月起",
-    desc: "BTC / ETH 是已经开始执行的长期定投记录，不择时、不预测，用时间换收益。记录每一笔买入，公开持仓与盈亏，和大家一起穿越牛熊。",
-    stats: [
-      { label: "产品", value: "BTC · ETH" },
-      { label: "定投周期", value: "12+ 个月" },
-      { label: "记录", value: "全程公开" },
-    ],
-    href: "/practice/dca-investment",
-    chart: {
-      label: "BTC / ETH 累计执行节奏",
-      data: [
-        { month: "25/08", btc: 1, eth: 1 },
-        { month: "25/11", btc: 4, eth: 4 },
-        { month: "26/02", btc: 7, eth: 7 },
-        { month: "26/05", btc: 10, eth: 10 },
-        { month: "26/08", btc: 13, eth: 13 },
-      ],
-      lines: [
-        { key: "btc", name: "BTC", color: "#f59e0b" },
-        { key: "eth", name: "ETH", color: "#6366f1" },
-      ],
-    },
-  },
-  {
-    icon: TrendingUp,
-    color: "from-yellow-400 to-indigo-600",
-    bgColor: "bg-yellow-50 dark:bg-yellow-900/20",
-    borderColor: "border-yellow-200 dark:border-yellow-800/40",
-    title: "BNB / QQQ 定投",
-    since: "计划启动",
-    desc: "BNB 和 QQQ 放在同一个定投入口里，进入后再选择查看 BNB 还是 QQQ。两套逻辑独立展示，后续有真实数据后再分别接入。",
-    stats: [
-      { label: "产品", value: "BNB · QQQ" },
-      { label: "曲线", value: "分开展示" },
-      { label: "状态", value: "计划启动" },
-    ],
-    href: "/practice/binance-dca",
-    chart: {
-      label: "BNB / QQQ 计划入口",
-      data: [
-        { month: "准备", bnb: 0, qqq: 0 },
-        { month: "第 1 期", bnb: 1, qqq: 1 },
-        { month: "第 2 期", bnb: 2, qqq: 2 },
-        { month: "第 3 期", bnb: 3, qqq: 3 },
-      ],
-      lines: [
-        { key: "bnb", name: "BNB", color: "#f0b90b" },
-        { key: "qqq", name: "QQQ", color: "#4f46e5" },
-      ],
-    },
+    title: "网站主站 · 沉淀成长",
+    since: "内容与工具持续构建",
+    desc: "持续建设 Wise Invest 主站，将分散的内容整理为学习路线、专题文章与实用工具。把美股、加密货币和资金出海的知识连接起来，让每一步学习都有路径，每一次积累都能回看、复习与实践。",
+    outcome: "从零散学习，到形成自己的知识体系。",
+    action: "进入文章中心",
+    href: "/articles",
   },
 ];
 
@@ -226,7 +183,7 @@ export default function AboutMe() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 relative overflow-x-hidden dot-grid dot-grid-light">
+    <div className="min-h-screen relative overflow-x-hidden" data-site-canvas>
 
       {/* ══ 微信群聊弹窗 ════════════════════════════════════ */}
       <Dialog open={wechatGroupOpen} onOpenChange={setWechatGroupOpen}>
@@ -316,18 +273,18 @@ export default function AboutMe() {
       </Dialog>
 
       {/* ══ SECTION 1: Hero ══════════════════════════════════ */}
-      <section className="min-h-[60vh] md:min-h-[80vh] flex items-center">
-        <div className="max-w-6xl mx-auto px-4 md:px-6 py-10 md:py-20 w-full">
+      <section className="mx-auto w-[calc(100%-1.5rem)] max-w-6xl overflow-hidden my-4 sm:my-7" data-site-hero>
+        <div className="px-4 py-8 sm:p-8 md:p-12">
           <div
             ref={heroFade.ref}
-            className={`grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center transition-all duration-1000 ${heroFade.visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
+            className={`grid grid-cols-1 items-center gap-10 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12 transition-all duration-1000 ${heroFade.visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
           >
             {/* 左：图片区域 */}
-            <div className="relative flex justify-center lg:justify-end">
-              <div className="relative w-52 h-52 sm:w-72 sm:h-72 lg:w-96 lg:h-96">
-                <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-amber-400/20 to-orange-500/20 rotate-6" />
-                <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-amber-400/10 to-orange-500/10 -rotate-3" />
-                <div className="relative w-full h-full rounded-3xl overflow-hidden border-2 border-white dark:border-slate-800 shadow-2xl shadow-amber-200/30 dark:shadow-amber-900/20">
+            <div className="relative flex justify-center">
+              <div className="relative aspect-square w-[min(100%,19rem)] lg:w-[min(100%,22rem)]">
+                <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-blue-400/20 to-slate-300/25 rotate-3" />
+                <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-blue-400/10 to-slate-300/20 -rotate-3" />
+                <div className="relative w-full h-full rounded-3xl overflow-hidden border-2 border-white dark:border-slate-800 shadow-lg shadow-blue-200/30 dark:shadow-black/20">
                   <img
                     src="/images/profile/avatar.png"
                     alt="Wise Invest"
@@ -355,10 +312,8 @@ export default function AboutMe() {
             {/* 右：文字介绍 */}
             <div className="space-y-6">
               <div>
-                <p className="text-amber-500 font-semibold text-sm tracking-widest uppercase mb-2">Web3 & Investment Creator</p>
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white tracking-tight leading-none mb-4">
-                  Wise<br />
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500">Invest</span>
+                  <WiseWordmark className="!w-[min(100%,23rem)]" />
                 </h1>
                 <p className="text-base md:text-lg text-slate-500 dark:text-slate-400 leading-relaxed">
                   2025 年 8 月从零开始，专注 Web3 与港美股投资的独立内容创作者。
@@ -376,31 +331,46 @@ export default function AboutMe() {
                   { value: "5", unit: "个平台", label: "同步更新" },
                   { value: totalFollowersDisplay, unit: "", label: "全网粉丝" },
                 ].map((stat, i) => (
-                  <div key={i} className="bg-white dark:bg-slate-900 rounded-xl p-2.5 md:p-4 border border-slate-100 dark:border-slate-800 text-center shadow-sm">
+                  <div key={i} className="p-2.5 md:p-4 text-center" data-site-panel>
                     <div className="text-lg md:text-2xl font-black text-slate-900 dark:text-white">{stat.value}<span className="text-sm font-medium text-slate-400 ml-0.5">{stat.unit}</span></div>
                     <div className="text-[10px] md:text-xs text-slate-400 mt-0.5">{stat.label}</div>
                   </div>
                 ))}
               </div>
 
-              <div className="flex flex-wrap items-center gap-2 md:gap-3 pt-2">
-                <a href={getSafeExternalUrl("https://x.com/WiseInvest513")} target="_blank" rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-2 md:px-6 md:py-2.5 rounded-xl font-semibold text-xs md:text-sm hover:bg-amber-500 hover:text-white transition-all shadow-md">
+              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 items-center gap-2 pt-2">
+                <a href={getSafeExternalUrl("https://x.com/WiseInvest513")} target="_blank" rel="noopener noreferrer" data-site-action
+                  className="inline-flex items-center justify-center whitespace-nowrap gap-2 px-4 py-2 md:py-2.5 rounded-lg font-semibold text-xs md:text-sm transition-colors">
                   <Twitter className="w-4 h-4" /> 关注我
                 </a>
                 <button
                   onClick={() => setWechatGroupOpen(true)}
-                  className="inline-flex items-center gap-2 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 px-4 py-2 md:px-6 md:py-2.5 rounded-xl font-semibold text-xs md:text-sm hover:border-green-400 hover:text-green-600 transition-all">
+                  className="inline-flex items-center justify-center whitespace-nowrap gap-2 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 px-4 py-2 md:py-2.5 rounded-xl font-semibold text-xs md:text-sm hover:border-green-400 hover:text-green-600 transition-all">
                   <MessageCircle className="w-4 h-4" /> 加入社群
                 </button>
                 <Link
+                  href="/website"
+                  className="inline-flex items-center justify-center whitespace-nowrap gap-2 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 px-4 py-2 md:py-2.5 rounded-xl font-semibold text-xs md:text-sm hover:border-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors">
+                  <Globe2 className="w-4 h-4" aria-hidden="true" /> 其他网站
+                </Link>
+                <Link
                   href="/vip"
-                  className="inline-flex items-center gap-2 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 px-4 py-2 md:px-6 md:py-2.5 rounded-xl font-semibold text-xs md:text-sm hover:border-amber-400 hover:text-amber-600 transition-all">
+                  className="inline-flex items-center justify-center whitespace-nowrap gap-2 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 px-4 py-2 md:py-2.5 rounded-xl font-semibold text-xs md:text-sm hover:border-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors">
                   <Crown className="w-4 h-4" aria-hidden="true" /> 加入 VIP
                 </Link>
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section id="my-websites" aria-labelledby="my-websites-title" className={siteStyles.section}>
+        <div className={siteStyles.sectionInner}>
+          <div className={siteStyles.sectionHeader}>
+            <div><h2 id="my-websites-title">我的网站</h2><p>把文章里的研究与方法，延伸成可以使用的产品。</p></div>
+            <Link href="/website" className={siteStyles.sectionMore}>查看全部网站<ArrowUpRight size={15} aria-hidden="true" /></Link>
+          </div>
+          <WiseSiteLinks />
         </div>
       </section>
 
@@ -486,8 +456,8 @@ export default function AboutMe() {
           >
             <div className="mb-6 md:mb-10">
               <div className="flex items-center gap-2 mb-2">
-                <TrendingUp className="w-5 h-5 text-amber-500" />
-                <span className="text-amber-500 font-semibold text-sm tracking-widest uppercase">Growth Story</span>
+                <TrendingUp className="w-5 h-5 text-orange-500" />
+                <span className="text-orange-500 font-semibold text-sm tracking-widest uppercase">Growth Story</span>
               </div>
               <h2 className="text-2xl md:text-3xl font-black text-slate-900 dark:text-white mb-3">从零开始的增长轨迹</h2>
               <p className="text-slate-500 dark:text-slate-400">2025 年 8 月从零粉丝起步，目前全网累计 {totalFollowersDisplay} 位关注者</p>
@@ -534,7 +504,7 @@ export default function AboutMe() {
       </section>
 
       {/* ══ SECTION 4: 在坚持的事 ════════════════════════════ */}
-      <section className="py-10 md:py-20">
+      <section id="commitments" aria-labelledby="commitments-title" className="py-10 md:py-20">
         <div className="max-w-6xl mx-auto px-4 md:px-6">
           <div
             ref={commitFade.ref}
@@ -542,17 +512,17 @@ export default function AboutMe() {
           >
             <div className="mb-6 md:mb-10">
               <div className="flex items-center gap-2 mb-2">
-                <span className="text-amber-500 font-semibold text-sm tracking-widest uppercase">Commitments</span>
+                <span className="text-orange-500 font-semibold text-sm tracking-widest uppercase">Commitments</span>
               </div>
-              <h2 className="text-2xl md:text-3xl font-black text-slate-900 dark:text-white mb-3">一直在坚持的事</h2>
-              <p className="text-slate-500 dark:text-slate-400">不只是内容，更是真实的实践——所有数据全程公开</p>
+              <h2 id="commitments-title" className="text-2xl md:text-3xl font-black text-slate-900 dark:text-white mb-3">一直在坚持的事</h2>
+              <p className="max-w-4xl text-slate-500 leading-relaxed dark:text-slate-400">以文字连接资讯，以视频深化理解，以网站沉淀知识。持续创作、持续构建，陪你从 0 到 1 认识美股、加密货币与资金出海，让学习成为长期成长的力量。</p>
             </div>
 
             <div className="grid gap-4 md:grid-cols-3 md:gap-4">
-              {commitments.map((item, i) => {
+              {commitments.map((item) => {
                 const Icon = item.icon;
                 return (
-                  <Link key={i} href={item.href}
+                  <Link key={item.title} href={item.href}
                     className={`group relative flex h-full w-full flex-col rounded-3xl border ${item.borderColor} ${item.bgColor} p-5 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 overflow-hidden`}
                   >
                     <div className="flex items-start gap-3 mb-4">
@@ -560,54 +530,15 @@ export default function AboutMe() {
                         <Icon className="w-5 h-5 text-white" />
                       </div>
                       <div>
-                        <div className="text-xs text-slate-400 mb-1">{item.since}</div>
+                        <div className="text-xs text-slate-500 dark:text-slate-400 mb-1">{item.since}</div>
                         <h3 className="text-base font-black text-slate-900 dark:text-white md:text-lg">{item.title}</h3>
                       </div>
-                      <ArrowUpRight className="ml-auto h-4 w-4 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-amber-500 dark:text-slate-600" />
+                      <ArrowUpRight className="ml-auto h-4 w-4 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-orange-500 dark:text-slate-600" />
                     </div>
                     <p className="mb-4 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{item.desc}</p>
-                    {item.chart && (
-                      <div className="mb-4 rounded-2xl border border-white/80 bg-white/70 p-3 shadow-inner shadow-white/70 dark:border-slate-800 dark:bg-slate-950/55 dark:shadow-none">
-                        <div className="mb-2 flex items-center justify-between gap-3">
-                          <span className="text-[11px] font-black text-slate-400">{item.chart.label}</span>
-                          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-black text-slate-400 dark:bg-slate-900">独立展示</span>
-                        </div>
-                        <div className="h-[62px]">
-                          {chartsMounted ? (
-                            <ResponsiveContainer width="100%" height="100%" minWidth={1}>
-                              <LineChart data={item.chart.data} margin={{ top: 6, right: 4, bottom: 0, left: 4 }}>
-                                <XAxis dataKey="month" hide />
-                                <YAxis hide domain={["dataMin", "dataMax"]} />
-                                <Tooltip content={<CustomTooltip />} cursor={{ stroke: "#cbd5e1", strokeDasharray: "3 3" }} />
-                                {item.chart.lines.map((line) => (
-                                  <Line
-                                    key={line.key}
-                                    type="monotone"
-                                    dataKey={line.key}
-                                    name={line.name}
-                                    stroke={line.color}
-                                    strokeWidth={2.5}
-                                    dot={false}
-                                    activeDot={{ r: 4 }}
-                                  />
-                                ))}
-                              </LineChart>
-                            </ResponsiveContainer>
-                          ) : (
-                            <div className="h-full" aria-hidden="true" />
-                          )}
-                        </div>
-                      </div>
-                    )}
-                    <div className="mt-auto">
-                      <div className="grid grid-cols-3 gap-2">
-                        {item.stats.map((stat, j) => (
-                          <div key={j} className="rounded-lg bg-white/80 p-2 text-center dark:bg-slate-950/80 md:p-3">
-                            <div className="text-xs font-bold text-slate-800 dark:text-slate-100 md:text-sm">{stat.value}</div>
-                            <div className="mt-0.5 text-[10px] text-slate-400 md:text-[11px]">{stat.label}</div>
-                          </div>
-                        ))}
-                      </div>
+                    <div className="mt-auto border-t border-slate-200/70 pt-4 dark:border-slate-700/70">
+                      <p className="text-sm font-medium leading-relaxed text-slate-700 dark:text-slate-200">{item.outcome}</p>
+                      <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-orange-700 dark:text-orange-400">{item.action}<ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" /></span>
                     </div>
                   </Link>
                 );
@@ -622,8 +553,8 @@ export default function AboutMe() {
         <div className="max-w-6xl mx-auto px-4 md:px-6">
           <div className="mb-6 md:mb-10">
             <div className="flex items-center gap-2 mb-2">
-              <BookOpen className="w-5 h-5 text-amber-500" />
-              <span className="text-amber-500 font-semibold text-sm tracking-widest uppercase">US Stock Guide</span>
+              <BookOpen className="w-5 h-5 text-orange-500" />
+              <span className="text-orange-500 font-semibold text-sm tracking-widest uppercase">US Stock Guide</span>
             </div>
             <h2 className="text-2xl md:text-3xl font-black text-slate-900 dark:text-white mb-3">美股投资教程</h2>
             <p className="text-slate-500 dark:text-slate-400">先选一条适合你的资金路线，再进入学习路线查看完整产品与操作方案</p>
@@ -634,14 +565,14 @@ export default function AboutMe() {
               {
                 step: "01",
                 tag: "传统方式",
-                tagColor: "bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400",
+                tagColor: "bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-400",
                 title: "传统美股：通过中转卡入金券商",
                 desc: "适合习惯使用传统券商的人。先解决资金中转，再把资金汇入美股券商账户。",
                 flow: ["国内资金", "中转卡 / 港卡 / 美卡", "美股券商"],
                 href: "/roadmap?route=traditional-us-stocks",
-                accent: "from-amber-400 to-orange-500",
-                border: "border-amber-200 dark:border-amber-800/40",
-                bg: "bg-amber-50/50 dark:bg-amber-900/10",
+                accent: "from-orange-400 to-orange-500",
+                border: "border-orange-200 dark:border-orange-800/40",
+                bg: "bg-orange-50/50 dark:bg-orange-900/10",
               },
               {
                 step: "02",
@@ -667,7 +598,7 @@ export default function AboutMe() {
                   </div>
                   <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${item.tagColor}`}>{item.tag}</span>
                 </div>
-                <h3 className="text-base md:text-lg font-black text-slate-900 dark:text-white leading-snug mb-3 group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors">
+                <h3 className="text-base md:text-lg font-black text-slate-900 dark:text-white leading-snug mb-3 group-hover:text-orange-700 dark:group-hover:text-orange-400 transition-colors">
                   {item.title}
                 </h3>
                 <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-6">
@@ -685,7 +616,7 @@ export default function AboutMe() {
                     </div>
                   ))}
                 </div>
-                <div className="flex items-center gap-1.5 text-sm font-semibold text-amber-600 dark:text-amber-400">
+                <div className="flex items-center gap-1.5 text-sm font-semibold text-orange-600 dark:text-orange-400">
                   <span>查看完整学习路线</span>
                   <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </div>
@@ -701,7 +632,7 @@ export default function AboutMe() {
           <h3 className="text-2xl md:text-3xl font-black text-slate-900 dark:text-slate-50 mb-3">想要建立商务合作？</h3>
           <p className="text-slate-500 dark:text-slate-400 mb-8">无论是项目推广、工具开发还是深度投研，欢迎随时通过推特联系我</p>
           <a href={getSafeExternalUrl("https://x.com/WiseInvest513")} target="_blank" rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-8 py-3 rounded-full font-bold hover:bg-amber-500 hover:text-white dark:hover:bg-amber-500 transition-all shadow-lg hover:shadow-amber-200">
+            data-site-action className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-bold transition-colors">
             <Twitter className="w-4 h-4" />
             <span>推特联系我</span>
           </a>

@@ -3,11 +3,12 @@ import { applyFirstTouchAcquisitionCookie } from "@/lib/auth/acquisition-source"
 import { WISE_DEV_PREVIEW_COOKIE, isDevPreviewCookieValue } from "@/lib/identity/dev-preview";
 import { requiresLoginForContent } from "@/lib/content-access";
 import { getArticleIdByPath, getArticleRoute } from "@/lib/article-routes";
+import { getArticleRequestOrigin, isApexArticleRequest } from "@/lib/article-request-origin";
 import { getArticleTag } from "@/lib/article-learning-catalog";
-import { categories } from "@/lib/articles-data";
+import { getCategoryBySegments, getLegacyCategoryEntry } from "@/lib/article-taxonomy";
+import { getArticleSeries } from "@/lib/article-series";
 
 const authCookieNames = ["authjs.session-token", "__Secure-authjs.session-token"];
-const articleCategoryIds = new Set(categories.map((category) => category.id));
 
 function hasAuthSessionCookie(request: NextRequest) {
   return authCookieNames.some((name) => Boolean(request.cookies.get(name)?.value));
@@ -24,32 +25,46 @@ function getAuthResponse(request: NextRequest) {
     return NextResponse.next();
   }
 
-  const loginUrl = new URL("/login", request.url);
+  const loginUrl = new URL("/login", getArticleRequestOrigin(request));
   loginUrl.searchParams.set("callbackUrl", `${request.nextUrl.pathname}${request.nextUrl.search}`);
   return NextResponse.redirect(loginUrl);
 }
 
 export function middleware(request: NextRequest) {
-  // New aliases can be added while the dev server is running. Resolve them
-  // before a loading boundary can turn a page-level redirect into a 200 stream.
-  const articleId = getArticleIdByPath(request.nextUrl.pathname);
-  if (articleId) {
-    const canonicalPath = getArticleRoute({ id: articleId });
-    if (request.nextUrl.pathname !== canonicalPath) {
-      const destination = new URL(request.url);
-      destination.pathname = canonicalPath;
-      return NextResponse.redirect(destination, 308);
+  const pathname = request.nextUrl.pathname;
+  if (/^\/(articles|s)(?:\/|$)/.test(pathname)) {
+    const path = pathname.replace(/\/$/, "");
+    const [, section, first, ...rest] = path.split("/");
+    const articleId = getArticleIdByPath(path);
+    const directory = section === "articles" && first && !rest.length ? getLegacyCategoryEntry(first) : undefined;
+    let destination = path;
+    if (articleId) {
+      destination = getArticleRoute({ id: articleId });
+    } else if (directory?.destinationPath) {
+      destination = directory.destinationPath;
+    } else if (path === "/articles/categories/offers") {
+      destination = "/articles/offers";
+    } else if (section === "articles" && first === "categories") {
+      destination = getCategoryBySegments(rest)?.entryPath ?? path;
     }
-  }
-  // Reject unknown slugs and legacy paths before the root loading boundary
-  // starts streaming a 200 response. Keep real categories and tag collections.
-  const articleSegment = request.nextUrl.pathname.match(/^\/articles\/([^/]+)\/?$/)?.[1];
-  const invalidSlug = articleSegment && !articleId && !articleCategoryIds.has(articleSegment);
-  const articlePath = request.nextUrl.pathname.match(/^\/articles\/([^/]+)\/([^/]+)\/?$/);
-  const invalidTag = articlePath?.[1] === "tags" && !getArticleTag(articlePath[2]);
-  const invalidArticle = articlePath && !["series", "tags"].includes(articlePath[1]) && !getArticleIdByPath(request.nextUrl.pathname);
-  if (invalidSlug || invalidTag || invalidArticle) {
-    return NextResponse.rewrite(new URL("/404", request.url), { status: 404 });
+    // Fail before a loading boundary can turn a missing article into a streamed 200.
+    if (section === "articles" && first && !articleId && !directory && destination === path) {
+      const validDirectory = first === "categories" && (!rest.length || getCategoryBySegments(rest));
+      const validTag = first === "tags" && rest.length === 1 && getArticleTag(rest[0]);
+      const validSeries = first === "series" && rest.length === 1 && getArticleSeries(rest[0]);
+      if (!validDirectory && !validTag && !validSeries) {
+        return NextResponse.rewrite(new URL("/404", request.url), { status: 404 });
+      }
+    }
+
+    // Custom /s tokens have a stored target. Let their handler resolve it
+    // directly, including requests using the old host or a trailing slash.
+    if ((section === "articles" || articleId) && (destination !== pathname || isApexArticleRequest(request))) {
+      const url = new URL(getArticleRequestOrigin(request));
+      url.pathname = destination;
+      url.search = request.nextUrl.search;
+      return NextResponse.redirect(url, 308);
+    }
   }
   const response = getAuthResponse(request);
   applyFirstTouchAcquisitionCookie(request, response);

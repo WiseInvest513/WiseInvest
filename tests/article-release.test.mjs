@@ -37,7 +37,7 @@ function loadModule(relativePath) {
     },
   }).outputText;
   const requireMock = (name) => {
-    if (name.endsWith('article-url-registry.json')) return JSON.parse(fs.readFileSync(path.join(root, 'lib/article-url-registry.json'), 'utf8'));
+    if (name.startsWith('./') && name.endsWith('.json')) return JSON.parse(fs.readFileSync(path.resolve(path.dirname(filename), name), 'utf8'));
     if (name === "@/lib/article-reading-meter-server") return { requiresReadingRegistration: async () => false };
     if (name === 'fs') return fs;
     if (name === 'path') return path;
@@ -83,11 +83,14 @@ const { getAllArticles, getArticleRoute } = loadModule('lib/articles.ts');
 const { createArticlePreview, getArticlePreviewPercentage } = loadModule('lib/article-preview.ts');
 const { getContentAccessRule } = loadModule('lib/content-access.ts');
 const { getResolvedContentAccessRules } = loadModule('lib/content-access-server.ts');
-const page = { default: async () => loadModule('app/articles/article-page.tsx').renderArticlePage(article) };
+const page = loadModule('app/articles/[categoryId]/[uid]/page.tsx');
 const api = loadModule('app/api/articles-fs/route.ts');
+const articleListRequest = { nextUrl: new URL('http://localhost/api/articles-fs'), headers: new Headers() };
 const article = getAllArticles().find(item => item.id === 'VIP002' && item.categoryId === 'VIP');
 assert.ok(article, 'The new VIP002 article must exist');
 const articlePath = getArticleRoute(article);
+const [, , categoryId, slug] = articlePath.split('/');
+const pageParams = Promise.resolve({ categoryId, uid: slug });
 const uid = loadModule('lib/article-uid.ts').genUid(article.id);
 const historicalPath = '/articles/VIP/' + uid;
 const preview = createArticlePreview(article);
@@ -150,13 +153,13 @@ for (const [phase, at] of [['before', deadline - 1], ['exactly at', deadline], [
     now = at;
     for (const tier of [null, 'MEMBER', 'VIP', 'VIP_PLUS']) {
       viewerTier = tier;
-      const tree = await page.default({ params: Promise.resolve({ categoryId: 'VIP', uid }) });
+      const tree = await page.default({ params: pageParams, searchParams: Promise.resolve({}) });
       const props = tree.props.children.find(child => child.type === ArticlesContent).props;
       assert.equal(props.initialArticle.content, article.content);
       assert.equal(props.lockedContent, undefined);
       assert.equal(props.limitedRelease, undefined, 'the browser must not receive an expiry timer or preview payload');
       assert.ok(props.initialArticles.every(item => !Object.hasOwn(item, 'content')));
-      const response = await api.GET();
+      const response = await api.GET(articleListRequest);
       assert.ok(!Object.hasOwn(response.body.find(item => item.id === article.id), 'content'), 'list API must not disclose article bodies');
       assert.ok(props.initialArticle.content.includes(secretEnding));
       assert.equal(getContentAccessRule(articlePath).access, 'PUBLIC');
@@ -166,7 +169,7 @@ for (const [phase, at] of [['before', deadline - 1], ['exactly at', deadline], [
 
 test('all saved article restrictions are superseded by public reading', async () => {
   databaseConfigured = true;
-  const normalPath = '/articles/broker/ordinary';
+  const normalPath = '/articles/crypto/GaM38JYk';
   for (const access of ['PUBLIC', 'MEMBER', 'VIP', 'VIP_PLUS']) {
     permissions = [articlePath, normalPath].map(contentKey => ({ contentType: 'ARTICLE', contentKey, access, reason: 'Old stored policy' }));
     for (const at of [deadline - 1, deadline, deadline + 1]) {
@@ -185,8 +188,8 @@ test('auth and permission database outages cannot prevent public article reading
   afterIdentityLookup = () => { throw new Error('Auth unavailable'); };
   const rules = await getResolvedContentAccessRules([articlePath]);
   assert.equal(rules.get(articlePath).access, 'PUBLIC');
-  const tree = await page.default({ params: Promise.resolve({ categoryId: 'VIP', uid }) });
+  const tree = await page.default({ params: pageParams, searchParams: Promise.resolve({}) });
   assert.equal(tree.props.children.find(child => child.type === ArticlesContent).props.initialArticle.content, article.content);
-  const response = await api.GET();
+  const response = await api.GET(articleListRequest);
   assert.ok(!Object.hasOwn(response.body.find(item => item.id === article.id), 'content'), 'list API must not disclose article bodies');
 });

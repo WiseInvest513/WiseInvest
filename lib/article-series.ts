@@ -1,3 +1,4 @@
+import { getPublicPlans } from "./content-plans";
 import { articleSeries, type ArticleSeries } from "./article-library";
 import { getArticleRoute, getArticleIdByPath, canonicalArticleHref } from "./article-routes";
 
@@ -63,7 +64,7 @@ export function addSeriesReturnContext(href: string, returnTo?: SeriesReturnTarg
   const url = internalUrl(href);
   if (!url) return href;
   const isOverview = resourceSeries(href)?.id === returnTo.targetSeriesId;
-  const isArticle = (Boolean(getArticleIdByPath(url.pathname)) || /^\/articles\/[^/]+\/[a-zA-Z0-9]{8}$/.test(url.pathname))
+  const isArticle = Boolean(getArticleIdByPath(url.pathname))
     && url.searchParams.get("series") === returnTo.targetSeriesId;
   if (!isOverview && !isArticle) return href;
   url.searchParams.set("fromSeries", returnTo.seriesId);
@@ -84,7 +85,7 @@ export function resolveSeriesResource(href: string, parentSeries: ArticleSeries,
     if (stage) url.searchParams.set("stage", stage.id);
     return { kind: "series", label: "系列教程", href: addSeriesReturnContext(localHref(url), returnTo), series };
   }
-  if (url && (getArticleIdByPath(url.pathname) || /^\/articles\/[^/]+\/[a-zA-Z0-9]{8}$/.test(url.pathname))) return { kind: "article", label: "学习文章", href: canonicalArticleHref(href) };
+  if (url && getArticleIdByPath(url.pathname)) return { kind: "article", label: "学习文章", href: canonicalArticleHref(href) };
   if (url && /^\/book(?:\/|$)/.test(url.pathname)) return { kind: "book", label: "电子书", href };
   if ((url && /^\/(?:tools|roadmap)(?:\/|$)/.test(url.pathname)) || /^https:\/\/(?:www\.)?wise-etf\.com(?:\/|$)/i.test(href)) return { kind: "tool", label: "查询工具", href };
   return { kind: "resource", label: "参考资料", href };
@@ -204,8 +205,9 @@ export type SeriesReadingState = ReturnType<typeof getSeriesReadingState>;
 
 /** Existing comprehensive guides are readable, but are not standalone chapters. */
 export function getSeriesAvailabilityLabel(series: ArticleSeries, reading: Pick<SeriesReadingState, "publishedCount" | "existingHref">) {
-  if (reading.existingHref && reading.publishedCount === 0) return "综合教程已可读 · 独立章节筹备";
+  const plannedCount = getPublicPlans({ seriesId: series.id }).length;
+  if (reading.existingHref && reading.publishedCount === 0) return `综合教程已可读${plannedCount ? ` · ${plannedCount} 项待补充` : ""}`;
   if (reading.publishedCount > 0 && series.stages?.length) return `${series.stages.length} 个阶段 · ${reading.publishedCount} 篇已发布`;
-  if (reading.publishedCount > 0) return `${reading.publishedCount} 篇已发布 · ${series.chapters.length} ${series.kind === "topic" ? "篇内容" : "个章节"}`;
-  return series.kind === "topic" ? `内容筹备中 · ${series.chapters.length} 篇规划` : `独立章节筹备中 · ${series.chapters.length} 个规划章节`;
+  if (reading.publishedCount > 0) return `${reading.publishedCount} 篇已发布${plannedCount ? ` · ${plannedCount} 项待补充` : ""}`;
+  return plannedCount ? `待补充 · ${plannedCount} 项内容规划` : "暂未发布";
 }

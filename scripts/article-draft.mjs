@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { syncArticleRoutes } from './sync-article-routes.mjs';
+import { buildArticleRouteRegistry, syncArticleRoutes } from './sync-article-routes.mjs';
 
 // Local authoring stages only: no model calls, network requests, Git or deployment.
 import fs from 'node:fs';
@@ -125,14 +125,9 @@ function validatePlan(input, root) {
   if (input.seriesId !== undefined) plan.seriesId = singleLine(input.seriesId, 'seriesId');
   const peers = published(root);
   if (input.seoTitle !== undefined) plan.seoTitle = singleLine(input.seoTitle, 'seoTitle');
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(plan.slug) || ['series', ...categories.map(c => c.id.toLowerCase())].includes(plan.slug)) fail('slug 必须使用小写英文与短横线，且不能与分类或 series 重名');
-  if (peers.some(entry => entry.meta.slug === plan.slug)) fail('slug 已被其他文章使用');
-  const routesFile = path.join(root, 'lib/article-url-registry.json');
-  if (fs.existsSync(routesFile) && Object.values(readJson(routesFile)).some(entry => entry.slug === plan.slug || entry.legacyPaths.includes(`/articles/${plan.slug}`))) fail('slug 与现有文章或历史地址冲突');
-
   if (peers.some(entry => entry.meta.id === plan.id)) fail(`文章 id 已存在，生成流程不覆盖既有文章：${plan.id}`);
-  const { genUid } = configLoader(root)('lib/article-uid.ts');
-  if (peers.some(entry => entry.meta.categoryId === plan.categoryId && genUid(entry.meta.id) === genUid(plan.id))) fail('新 ID 与现有文章路由 UID 冲突，请选择不同 ID');
+  const routes = buildArticleRouteRegistry(root, [...peers.map(entry => entry.meta), plan], { draft: plan });
+  plan.routeCategory = routes[plan.id].routeCategory;
   assertIssues(validateGuide(planMeta(plan), { peers }), '逐篇导读');
   if (plan.summary.replace(/\s/g, '') === plan.title.replace(/\s/g, '')) fail('summary 不能重复标题');
   return plan;
@@ -229,9 +224,10 @@ export function checkDraft({ root = projectRoot, id }) {
   if (fs.existsSync(target)) fail(`目标文件已存在，不允许覆盖：${plan.target}`);
   const issues = validateArticle({ raw, file: target, root, peers: published(root), strict: true });
   const load = configLoader(root);
-  const { getContentAccessRule } = load('lib/content-access.ts');
-  const { genUid } = load('lib/article-uid.ts');
-  const staticAccess = getContentAccessRule(`/articles/${plan.categoryId}/${genUid(plan.id)}`).access;
+  // A draft has no public route yet. Use the same base rule as the article
+  // dispatcher without pretending an unpublished or legacy URL is readable.
+  const { defaultArticleAccessRule } = load('lib/content-access-rules.ts');
+  const staticAccess = defaultArticleAccessRule.access;
   if (staticAccess !== plan.access) issues.push({ code: 'static-access-mismatch', severity: 'error', message: `计划权限 ${plan.access} 与静态权限 ${staticAccess} 不一致，请配置真实权限，不要改计划掩盖差异` });
   if (plan.seriesId) {
     const { articleSeries } = load('lib/article-library.ts');
@@ -260,15 +256,13 @@ export function finalizeDraft({ root = projectRoot, id, reviewFile, review: inpu
     const note = singleLine(review.checks[key], `review.checks.${key}`);
     if (note.length < 10 || /^(?:true|通过|已检查|无问题|ok)[。.!！\s]*$/i.test(note)) fail(`review.checks.${key} 必须写具体核对说明，不能只打勾`);
   }
-  const { receipt, receiptFile } = prepared(root, id);
+  const { plan, receipt, receiptFile } = prepared(root, id);
   // Persist review before installation; output is always a new file (exclusive create).
   const savedReview = draftPath(root, id, 'review.json');
   saveJson(savedReview, review);
-  fs.mkdirSync(path.dirname(checked.target), { recursive: true });
   const raw = fs.readFileSync(checked.articleFile, 'utf8');
   if (digest(raw) !== checked.articleSha256) fail('文章在检查后发生变化，请重试校验与审阅');
-  fs.writeFileSync(checked.target, raw, { encoding: 'utf8', flag: 'wx', mode: 0o644 });
-  syncArticleRoutes(root);
+  syncArticleRoutes(root, { publish: { target: checked.target, raw, routeCategory: plan.routeCategory } });
   saveJson(receiptFile, { ...receipt, stage: 'finalized', target: checked.target, reviewSha256: digest(json(review)) });
   return { stage: 'finalized', id, target: checked.target, reviewFile: savedReview,
     message: '已加入本地网站文章目录；未提交、推送或部署', staticAccess: checked.staticAccess, accessScope: checked.accessScope };

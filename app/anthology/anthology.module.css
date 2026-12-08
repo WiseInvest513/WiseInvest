@@ -1,0 +1,22 @@
+.reader :global(.prose) :is(h1, h2, h3) { color: var(--sample-ink); }
+.reader :global(.prose) a { color: var(--sample-blue-ink); }
+.reader :global(.prose) table { display: block; max-width: 100%; overflow-x: auto; }
+
+@media (max-width: 767px) {
+  .reader [data-anthology-layout]:not([data-fullscreen="true"]) { display: block; }
+  .reader [data-anthology-sidebar] {
+    position: static;
+    width: 100%;
+    height: min(285px, 42dvh);
+    border: 0;
+    border-bottom: 1px solid var(--sample-line);
+  }
+  .reader [data-anthology-search] {
+    position: static;
+    width: 100% !important;
+    padding: 10px 14px;
+  }
+  .reader [data-anthology-spacer] { display: none; }
+  .reader [data-anthology-heading] > div { flex-wrap: wrap; gap: 8px; }
+  .reader [data-anthology-heading] { padding-inline: 14px; }
+}

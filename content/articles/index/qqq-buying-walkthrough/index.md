@@ -1,7 +1,7 @@
 ---
 id: qqq-buying-walkthrough
 seoTitle: 纳斯达克基金怎么买？支付宝、券商与 QQQ 购买步骤图解
-slug: how-to-buy-nasdaq-funds-step-by-step
+slug: buy-nasdaq-funds
 title: 纳斯达克从 0 到 1 购买教程：开户、入金、下单与费用图解
 categoryId: index
 articleType: tutorial
