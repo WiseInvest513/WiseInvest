@@ -69,7 +69,7 @@ export async function HomeBenefits() {
       <div className={styles.campaignGrid}>
         {campaigns.map(({ brand, channel, policy }) => <article key={policy.id} className={styles.campaign}>
           <div className={styles.campaignBrand}>
-            <Image src={channel.iconSrc} width={32} height={32} alt="" unoptimized />
+            <Image src={channel.iconSrc} width={32} height={32} alt="" fetchPriority="low" />
             <div><h4>{brand}</h4><span>{policy.benefits.title}</span></div>
           </div>
           <div className={styles.window} aria-label="报名窗口">
@@ -99,7 +99,7 @@ export async function HomeBenefits() {
             const channel = registrationChannels[id];
             const entry = exchangeEntries.find(item => item.id === id);
             return <li key={id}><Link href={entry?.href ?? channel.tutorial} prefetch={false}>
-              <Image src={channel.iconSrc} width={35} height={35} alt="" unoptimized />
+              <Image src={channel.iconSrc} width={35} height={35} alt="" fetchPriority="low" />
               <span><b>{channel.name}</b><small>邀请码 {channel.code}</small></span>
               <ArrowRight size={14} aria-hidden="true" />
             </Link></li>;
@@ -118,7 +118,7 @@ export async function HomeBenefits() {
             if (!card?.tutorialLink || !benefits) return null;
             return <article key={id} className={styles.product}>
               <Link href={canonicalArticleHref(card.tutorialLink)} prefetch={false} className={styles.productHeading}>
-                <span className={styles.productPhoto}><Image src={image} width={120} height={67} alt={alt} sizes="120px" /></span>
+                <span className={styles.productPhoto}><Image src={image} width={120} height={67} alt={alt} sizes="120px" fetchPriority="low" /></span>
                 <span><h4>{card.name}</h4><small>{benefits.title}</small></span><ArrowRight size={14} aria-hidden="true" />
               </Link>
               <BenefitTerms benefits={benefits} />
@@ -137,7 +137,7 @@ export async function HomeBenefits() {
             if (!benefits) return null;
             return <article key={id} className={styles.product}>
               <Link href={channel.tutorial} prefetch={false} className={styles.productHeading}>
-                <Image src={channel.iconSrc} width={42} height={42} alt="" className={styles.brokerLogo} unoptimized />
+                <Image src={channel.iconSrc} width={42} height={42} alt="" className={styles.brokerLogo} fetchPriority="low" />
                 <span><h4>{channel.name}</h4><small>开户与费用说明</small></span><ArrowRight size={14} aria-hidden="true" />
               </Link>
               <BenefitTerms benefits={benefits} />

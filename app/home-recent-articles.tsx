@@ -74,7 +74,15 @@ export function HomeLearningSeries({ articles }: { articles: readonly AnyArticle
         {series.map(item => (
           <li key={item.id}>
             <Link className={styles.seriesCard} href={getSeriesOverviewHref(item.id)} prefetch={false}>
-              <Image src={item.artwork} alt="" width={ARTICLE_COVER_WIDTH} height={ARTICLE_COVER_HEIGHT} unoptimized className={styles.seriesCover} />
+              <Image
+                src={item.artwork}
+                alt=""
+                width={ARTICLE_COVER_WIDTH}
+                height={ARTICLE_COVER_HEIGHT}
+                sizes="(max-width: 600px) 31vw, (max-width: 760px) 190px, (max-width: 1000px) 18vw, 260px"
+                fetchPriority="low"
+                className={styles.seriesCover}
+              />
               <div className={styles.seriesInfo}>
                 <div>
                   <h3>{item.title}</h3>

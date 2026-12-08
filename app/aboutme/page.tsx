@@ -6,6 +6,7 @@ import Link from "next/link";
 import { WiseSiteLinks } from "@/components/wise-site-links";
 import { WiseWordmark } from "@/components/wise-wordmark";
 import siteStyles from "@/components/wise-sites.module.css";
+import vipEntry from "@/components/vip-entry.module.css";
 import { getSafeExternalUrl } from "@/lib/security/external-links";
 import {
   Dialog,
@@ -354,9 +355,10 @@ export default function AboutMe() {
                   <Globe2 className="w-4 h-4" aria-hidden="true" /> 其他网站
                 </Link>
                 <Link
-                  href="/vip"
-                  className="inline-flex items-center justify-center whitespace-nowrap gap-2 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 px-4 py-2 md:py-2.5 rounded-xl font-semibold text-xs md:text-sm hover:border-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors">
-                  <Crown className="w-4 h-4" aria-hidden="true" /> 加入 VIP
+                  href="/vip/apply"
+                  prefetch={false}
+                  className={`${vipEntry.cta} ${vipEntry.motion} ${vipEntry.fullWidth} min-h-10 px-4 py-2 md:min-h-11 md:text-sm`}>
+                  <span className={vipEntry.crown} aria-hidden="true"><Crown size={15} /></span> 加入 VIP
                 </Link>
               </div>
             </div>

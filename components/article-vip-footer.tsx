@@ -4,6 +4,7 @@ import { getChannelBenefits } from "@/lib/registration-benefits";
 import { getRegistrationChannel, type ChannelId, type RegistrationChannel } from "@/lib/registration-channels";
 import { ArrowRight, ArrowUpRight, BookOpen, Crown } from "lucide-react";
 import styles from "./article-vip-footer.module.css";
+import vipEntry from "./vip-entry.module.css";
 
 // Shared article footer: ordinary articles, series reading, and future articles use the same compact directory.
 const brokerIds: ChannelId[] = ["galaxy", "tengda", "chief", "fosun", "bbae"];
@@ -35,7 +36,7 @@ function PartnerRow({ partner }: { partner: RegistrationChannel }) {
           <a className={styles.register} href={partner.registration ?? partner.tutorial} target="_blank" rel="noopener noreferrer" aria-label={`${partner.name} ${partner.registration ? "专属注册" : exchange ? "注册指引" : "开户指引"}`}>
             {partner.registration ? "专属注册" : exchange ? "注册指引" : "开户指引"}<ArrowUpRight size={13} aria-hidden="true" />
           </a>
-          {vipHref && <a href={vipHref} aria-label={`${partner.name}申请 VIP`}><Crown size={13} aria-hidden="true" />申请 VIP</a>}
+          {vipHref && <a className={`${styles.partnerApply} ${vipEntry.cta} ${vipEntry.motion}`} href={vipHref} aria-label={`${partner.name}申请 VIP`}><Crown size={13} aria-hidden="true" />申请 VIP</a>}
         </div>
       </div>
     </li>
@@ -48,10 +49,10 @@ export function ArticleVipFooter() {
       <section className={`${styles.panel} not-prose`} aria-labelledby="article-vip-footer-title">
         <header>
           <div className={styles.headingRow}>
-            <h2 id="article-vip-footer-title" className={styles.title}><Crown size={17} strokeWidth={1.5} aria-hidden="true" />加入 Wise VIP</h2>
+            <h2 id="article-vip-footer-title" className={styles.title}><span className={vipEntry.crown}><Crown size={15} strokeWidth={1.6} aria-hidden="true" /></span>加入 Wise VIP</h2>
             <div className={styles.actions}>
               <a href="https://vip.wise-invest.org/join" target="_blank" rel="noopener noreferrer">了解权益<ArrowUpRight size={12} aria-hidden="true" /></a>
-              <a className={styles.primary} href="/vip/apply">提交申请<ArrowRight size={13} aria-hidden="true" /></a>
+              <a className={`${styles.primary} ${vipEntry.solid} ${vipEntry.motion}`} href="/vip/apply">提交申请<ArrowRight size={13} aria-hidden="true" /></a>
             </div>
           </div>
           <p className={styles.intro}>社群交流 · 市场投研 · 专属工具。使用以下合作产品，满足条件后提交 UID / 账户 ID，核验通过即可加入。</p>

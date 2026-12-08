@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, LockKeyhole, ShieldCheck } from "lucide-react";
 import { POINT_DISCLAIMER, POINT_RISK_NOTE } from "@/lib/point/presentation";
+import vipEntry from "@/components/vip-entry.module.css";
 import s from "./point.module.css";
 
 export function DemoNotice() {
@@ -35,10 +36,10 @@ export function VipGate() {
           普通用户可先阅读最新 3 条公开摘要。
         </p>
       </div>
-      <Link href="/vip#how-it-works" className={s.button}>
-        <LockKeyhole size={15} />
+      <Link href="/vip#how-it-works" prefetch={false} className={`${s.button} ${vipEntry.solid} ${vipEntry.motion}`}>
+        <LockKeyhole size={15} aria-hidden="true" />
         了解如何加入 VIP
-        <ArrowUpRight size={15} />
+        <ArrowUpRight size={15} aria-hidden="true" />
       </Link>
     </section>
   );

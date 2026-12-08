@@ -1,17 +1,16 @@
 .root { width: 100%; margin: 0 0 1.5rem; }
 .trigger {
   display: flex; align-items: flex-start; gap: .8rem; padding: 1rem 1.2rem;
-  border: 1px solid #e6d9be; border-radius: 12px;
-  background: linear-gradient(100deg, #fffdf8, #faf7ef); color: #253148;
+  border: 1px solid #d1dcf4; border-radius: 12px;
+  background: linear-gradient(100deg, #f1f5ff, #fbfcff); color: #253148;
 }
-.emblem { flex: none; margin-top: .15rem; color: #9a702d; }
+.emblem { margin-top: .15rem; }
 .copy { min-width: 0; }
 .triggerTitle { font-size: .95rem; line-height: 1.55; }
 .summary { margin: .25rem 0; color: #566172; font-size: .8125rem; line-height: 1.75; }
-.actions { display: flex; flex-wrap: wrap; gap: .15rem 1rem; }
-.actions a { display: inline-flex; align-items: center; gap: .35rem; min-height: 36px; color: #825c25; font-size: .8125rem; font-weight: 650; }
-.actions a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.actions a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-:global(.dark) .trigger { color: #e4e9f1; background: #282b2d; border-color: #62543e; }
-:global(.dark) .emblem, :global(.dark) .actions a { color: #ebc98a; }
+.actions { display: flex; flex-wrap: wrap; gap: .35rem .55rem; }
+.actions a { min-height: 34px; }
+.actions a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+:global(.dark) .trigger { color: #e4e9f1; background: #202b42; border-color: #435784; }
 :global(.dark) .summary { color: #bec8d5; }
+@media (pointer: coarse) { .actions a { min-height: 44px; } }

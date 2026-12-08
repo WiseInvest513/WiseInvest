@@ -449,18 +449,8 @@
   gap: .5rem 1rem;
 }
 .vipTitle { display: flex; flex: 1 1 auto; align-items: center; gap: .45rem; color: var(--brand-accent); font-size: .8125rem; font-weight: 600; }
-.vipLink {
-  display: inline-flex;
-  align-items: center;
-  gap: .4rem;
+.vipRow .vipLink {
   min-height: 40px;
   padding: .4rem .8rem;
-  border-radius: .5rem;
-  border: 1px solid var(--brand-border);
-  background: var(--brand-surface);
-  color: var(--brand-accent);
   font-size: .8125rem;
-  font-weight: 650;
 }
-.vipLink:hover { border-color: currentColor; }
-.vipLink:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }

@@ -1,5 +1,7 @@
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, CalendarDays, CalendarRange, ChartColumn, NotebookPen } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, CalendarDays, CalendarRange, ChartColumn, Crown, NotebookPen } from "lucide-react";
+import vipEntry from "@/components/vip-entry.module.css";
 import { addDaysToDateKey, calendarEvents, getBeijingTodayKey, getDateKeyWeekday, sortCalendarEvents } from "@/lib/calendar-events";
 import styles from "./home-weekly-market.module.css";
 
@@ -222,10 +224,13 @@ export function HomeWeeklyMarket() {
               </a>
             )}
           </div>
-          <div className={styles.actions}>
+          <div className={`${styles.actions} ${styles.vipActions}`}>
             <a className={styles.action} href={`${vipWeeklyHref}#observation-calendar`}>
               往期市场观察 <ArrowUpRight size={15} aria-hidden="true" />
             </a>
+            <Link href="/vip/apply" prefetch={false} className={`${vipEntry.cta} ${vipEntry.motion}`}>
+              <span className={vipEntry.crown} aria-hidden="true"><Crown size={14} /></span> 加入 VIP
+            </Link>
           </div>
         </li>
       </ol>

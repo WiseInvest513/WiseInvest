@@ -65,7 +65,6 @@ export default function Home() {
                 alt=""
                 width={36}
                 height={36}
-                unoptimized
               />
             </span>
             <strong>{topic.label}</strong>

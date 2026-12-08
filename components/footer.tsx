@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Send } from "lucide-react";
+import { ArrowUpRight, Crown, Send } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import styles from "./footer.module.css";
 import { WiseWordmark } from "./wise-wordmark";
+import vipEntry from "./vip-entry.module.css";
 
 const navigation = [
   { title: "学习与工具", links: [
@@ -21,7 +22,7 @@ const navigation = [
 const ecosystem = [
   { name: "WiseTicks", detail: "基金查询、额度与溢价", href: "https://www.wise-etf.com/", icon: "wiseticks-icon.svg" },
   { name: "Wise HOLD", detail: "机构持仓与投资研究", href: "https://www.wise-hold.com/", icon: "wise-hold.svg" },
-  { name: "Wise VIP", detail: "会员内容与研究服务", href: "https://vip.wise-invest.org/join", icon: "wise-vip.webp" },
+  { name: "Wise VIP", detail: "会员权益与加入方式", href: "https://vip.wise-invest.org/join", vip: true },
 ];
 
 const social = [
@@ -33,6 +34,7 @@ const social = [
 ];
 
 const wechatImage = "/images/footer/qingbian-wechat.png";
+const wechatPreview = "/images/footer/qingbian-wechat-preview.webp";
 
 export function Footer() {
   const pathname = usePathname();
@@ -61,13 +63,15 @@ export function Footer() {
             <h2>我的生态</h2>
             <ul>{ecosystem.map(site => (
               <li key={site.href}>
-                <a href={site.href} className={styles.site} target="_blank" rel="noopener noreferrer">
-                  <img src={`/images/footer/${site.icon}`} width="28" height="28" alt="" loading="lazy" />
+                <a href={site.href} className={site.vip ? `${styles.site} ${vipEntry.motion}` : styles.site} target="_blank" rel="noopener noreferrer">
+                  {site.vip
+                    ? <span className={`${vipEntry.crown} ${styles.vipMark}`} aria-hidden="true"><Crown size={15} /></span>
+                    : <img src={`/images/footer/${site.icon}`} width="28" height="28" alt="" loading="lazy" />}
                   <span><strong>{site.name} <ArrowUpRight size={12} aria-hidden="true" /></strong><small>{site.detail}</small></span>
                 </a>
               </li>
             ))}</ul>
-            <Link href="/website" className={styles.link}>查看全部网站 <ArrowUpRight size={12} aria-hidden="true" /></Link>
+            <Link href="/website" prefetch={false} className={styles.link}>查看全部网站 <ArrowUpRight size={12} aria-hidden="true" /></Link>
           </nav>
           <nav aria-label="我的社媒平台" className={styles.social}>
             <h2>我的社媒平台</h2>
@@ -82,7 +86,7 @@ export function Footer() {
             <Dialog>
               <DialogTrigger asChild>
                 <button type="button" className={styles.wechat} aria-label="查看庆辩微信公众号二维码大图">
-                  <img src={wechatImage} width="1710" height="623" alt="" loading="lazy" />
+                  <img src={wechatPreview} width="364" height="133" alt="" loading="lazy" decoding="async" />
                   <span>公众号 · 庆辩 <span>查看大图</span></span>
                 </button>
               </DialogTrigger>
@@ -91,7 +95,7 @@ export function Footer() {
                   <DialogTitle>微信公众号 · 庆辩</DialogTitle>
                   <DialogDescription>用微信扫描二维码，或搜索「庆辩」关注公众号。</DialogDescription>
                 </DialogHeader>
-                <img src={wechatImage} width="1710" height="623" alt="庆辩微信公众号二维码" className="h-auto w-full rounded-lg" />
+                <img src={wechatImage} width="1710" height="624" alt="庆辩微信公众号二维码" className="h-auto w-full rounded-lg" />
               </DialogContent>
             </Dialog>
           </nav>

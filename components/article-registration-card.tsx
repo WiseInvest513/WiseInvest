@@ -6,6 +6,7 @@ import { getRegistrationBrand } from "@/lib/registration-brands";
 import { resolveRegistrationBenefits, getRegistrationBenefitSnapshot } from "@/lib/registration-benefits";
 import { cn } from "@/lib/utils";
 import styles from "./article-registration-card.module.css";
+import vipEntry from "./vip-entry.module.css";
 import type { RegistrationCallout } from "@/lib/article-registration";
 
 export function ArticleRegistrationCard({
@@ -123,7 +124,7 @@ export function ArticleRegistrationCard({
       </div>
       {vipHref && <div className={styles.vipRow} data-registration-vip data-reading-chrome>
         <p className={styles.vipTitle}><Crown size={16} aria-hidden="true" />达标后可申请加入 Wise VIP 群</p>
-        <a href={vipHref} className={styles.vipLink} aria-label={`用${brand?.name}账户申请 Wise VIP`}>
+        <a href={vipHref} className={cn(styles.vipLink, vipEntry.solid, vipEntry.motion)} aria-label={`用${brand?.name}账户申请 Wise VIP`}>
           申请 VIP <ArrowUpRight size={15} aria-hidden="true" />
         </a>
       </div>}

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BookOpen, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
 import styles from "./home-recent-articles.module.css";
 
 type FeaturedArticle = {
@@ -21,6 +21,9 @@ type SlidePosition = {
 };
 
 const rotationDelay = 6000;
+const nextCoverDelay = 4000;
+const autoCoverWaitLimit = 900;
+const manualCoverWaitLimit = 350;
 const swipeThreshold = 42;
 
 export function HomeFeaturedCarousel({ slides }: { slides: readonly FeaturedArticle[] }) {
@@ -34,8 +37,39 @@ export function HomeFeaturedCarousel({ slides }: { slides: readonly FeaturedArti
   const [manualAnnouncement, setManualAnnouncement] = useState("");
   const swipeStart = useRef<{ id: number; x: number; y: number } | null>(null);
   const ignoreClickUntil = useRef(0);
+  const coverLoads = useRef(new Map<string, Promise<void>>());
+  const pendingChoice = useRef<{ index: number } | null>(null);
   const hasMultipleSlides = slides.length > 1;
   const autoplay = hasMultipleSlides && !rotationPaused && !reducedMotion;
+
+  const prepareCover = useCallback((src: string, priority: "low" | "auto") => {
+    const existing = coverLoads.current.get(src);
+    if (existing) return existing;
+
+    const image = new window.Image();
+    image.fetchPriority = priority;
+    const loaded = typeof image.decode === "function" ? undefined : new Promise<void>((resolve, reject) => {
+      image.onload = () => resolve();
+      image.onerror = () => reject(new Error("Cover image failed to load"));
+    });
+    image.src = src;
+    const ready = (loaded ?? image.decode()).catch(() => {
+      coverLoads.current.delete(src);
+    });
+    coverLoads.current.set(src, ready);
+    return ready;
+  }, []);
+
+  const waitForCover = useCallback(async (src: string, waitLimit: number) => {
+    let timeout = 0;
+    await Promise.race([
+      prepareCover(src, "auto"),
+      new Promise<void>(resolve => { timeout = window.setTimeout(resolve, waitLimit); }),
+    ]);
+    window.clearTimeout(timeout);
+  }, [prepareCover]);
+
+  useEffect(() => () => { pendingChoice.current = null; }, []);
 
   useEffect(() => {
     if (!hasMultipleSlides) return;
@@ -61,24 +95,53 @@ export function HomeFeaturedCarousel({ slides }: { slides: readonly FeaturedArti
   useEffect(() => {
     if (!autoplay || !pageVisible || pointerInside || focusInside || touching) return;
 
-    const timeout = window.setTimeout(() => {
+    const nextIndex = (position.index + 1) % slides.length;
+    const nextCover = slides[nextIndex].cover;
+    let cancelled = false;
+    const warmUp = window.setTimeout(() => { void prepareCover(nextCover, "low"); }, nextCoverDelay);
+    let timeout: number;
+    const rotate = async () => {
+      await waitForCover(nextCover, autoCoverWaitLimit);
+      if (cancelled) return;
+      if (pendingChoice.current) {
+        timeout = window.setTimeout(rotate, rotationDelay);
+        return;
+      }
+
       setPosition(current => ({
-        index: (current.index + 1) % slides.length,
+        index: nextIndex,
         previous: current.index,
         direction: "forward",
       }));
-    }, rotationDelay);
-    return () => window.clearTimeout(timeout);
-  }, [autoplay, focusInside, pageVisible, pointerInside, position.index, slides.length, touching]);
+    };
+    timeout = window.setTimeout(rotate, rotationDelay);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(warmUp);
+      window.clearTimeout(timeout);
+    };
+  }, [autoplay, focusInside, pageVisible, pointerInside, position.index, prepareCover, slides, touching, waitForCover]);
 
-  function selectSlide(index: number, direction: SlidePosition["direction"]) {
-    if (index === position.index) return;
-    setPosition({ index, previous: reducedMotion ? null : position.index, direction });
+  async function selectSlide(index: number, direction: SlidePosition["direction"]) {
+    if (index === position.index) {
+      pendingChoice.current = null;
+      return;
+    }
+    const choice = { index };
+    pendingChoice.current = choice;
+
+    await waitForCover(slides[index].cover, manualCoverWaitLimit);
+    if (choice !== pendingChoice.current) return;
+    pendingChoice.current = null;
+
+    const animate = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setPosition(current => ({ index, previous: animate ? current.index : null, direction }));
     setManualAnnouncement(`第 ${index + 1} 篇，共 ${slides.length} 篇，${slides[index].title}`);
   }
 
   function move(step: -1 | 1) {
-    const index = (position.index + step + slides.length) % slides.length;
+    const from = pendingChoice.current?.index ?? position.index;
+    const index = (from + step + slides.length) % slides.length;
     selectSlide(index, step > 0 ? "forward" : "backward");
   }
 
@@ -164,7 +227,9 @@ export function HomeFeaturedCarousel({ slides }: { slides: readonly FeaturedArti
                   }
                 }}
               >
-                <Image src={article.cover} alt="" width={640} height={360} priority={index === 0} unoptimized className={styles.featureCover} />
+                {active || index === position.previous ? (
+                  <Image src={article.cover} alt="" width={640} height={360} priority={index === 0} fetchPriority={index === 0 ? "high" : undefined} loading="eager" unoptimized className={styles.featureCover} />
+                ) : <span aria-hidden="true" className={styles.featureCover} />}
                 <div className={styles.featureContent}>
                   <h3 id={titleId}>{article.title}</h3>
                   {article.summary && <p>{article.summary}</p>}

@@ -3,6 +3,7 @@ import Image from "next/image";
 import styles from "./apply.module.css";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, BookOpen, ChartNoAxesCombined, MessagesSquare, Plus } from "lucide-react";
+import vipEntry from "@/components/vip-entry.module.css";
 import { BindingForm } from "@/app/account/vip/binding-form";
 import { getContentViewerTier } from "@/lib/identity/content-viewer";
 import { getProductVipApplyHref, vipApplyPath } from "@/lib/article-vip-invitation";
@@ -42,7 +43,7 @@ export default async function VipApplyPage({ searchParams }: { searchParams: Pro
           <h1>加入 <span>Wise VIP</span></h1>
           <p>与关注美股和加密市场的朋友一起读研究、看市场、做复盘。已有 Wise 合作账户，就可以从这里申请会员资格。</p>
           <div className={styles.actions}>
-            <a href="#application" className={styles.primary}>{selected ? `用${selected.name}申请` : "开始申请"} <ArrowRight size={16} /></a>
+            <a href="#application" className={`${styles.primary} ${vipEntry.solid} ${vipEntry.motion}`}>{selected ? `用${selected.name}申请` : "开始申请"} <ArrowRight size={16} aria-hidden="true" /></a>
             <Link href="/vip" className={styles.secondary}>了解全部权益 <ArrowUpRight size={15} /></Link>
           </div>
         </div>

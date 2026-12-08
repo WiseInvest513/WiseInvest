@@ -41,6 +41,7 @@ import { WechatQrImage } from "@/components/wechat-qr-image";
 import { ProtectedContentLink } from "@/components/content-access-gate";
 import { isWiseInvestHref } from "@/lib/content-access";
 import { VipDiscoveryCard } from "@/components/vip-discovery-card";
+import vipEntry from "@/components/vip-entry.module.css";
 import styles from "./section-intro.module.css";
 import { BrokerSearchAnswer, BrokerSearchFaq } from "./broker-search-answer";
 
@@ -49,9 +50,9 @@ export const dynamic = "force-dynamic";
 
 function ProductVipLink({ product }: { product: Perks2Product }) {
   if (!product.vipApplyHref) return null;
-  return <Link href={product.vipApplyHref} aria-label={`通过${product.title}申请 Wise VIP`}
-    className={styles.vipLink}>
-    <Crown size={14} aria-hidden="true" />申请 Wise VIP
+  return <Link href={product.vipApplyHref} prefetch={false} aria-label={`通过${product.title}申请 Wise VIP`}
+    className={`${styles.vipLink} ${vipEntry.cta} ${vipEntry.motion}`}>
+    <span className={vipEntry.crown} aria-hidden="true"><Crown size={14} /></span>申请 Wise VIP
   </Link>;
 }
 

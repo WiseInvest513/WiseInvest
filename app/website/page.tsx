@@ -1,8 +1,9 @@
 import Image from "next/image";
-import { ArrowUpRight, Globe2 } from "lucide-react";
+import { ArrowUpRight, Crown, Globe2 } from "lucide-react";
 
 import { wiseSites as sites, type WiseSite } from "@/lib/wise-sites";
 import { AboutSectionNav } from "@/components/about-section-nav";
+import vipEntry from "@/components/vip-entry.module.css";
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/config";
 
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
 const siteImageSizes = "(min-width: 1280px) 300px, (min-width: 1024px) calc((100vw - 80px) / 3), (min-width: 768px) calc((100vw - 64px) / 2), (min-width: 640px) calc((100vw - 48px) / 2), calc(100vw - 32px)";
 
 function SiteCard({ site, priority }: { site: WiseSite; priority: boolean }) {
+  const isVip = site.name === "Wise VIP";
   const card = (
     <div data-site-panel className="overflow-hidden transition-colors group-hover:border-[var(--sample-blue-signal)]">
       <div className="relative aspect-[4/3] border-b border-[var(--sample-line)] bg-white">
@@ -37,7 +39,9 @@ function SiteCard({ site, priority }: { site: WiseSite; priority: boolean }) {
             </span>
           )}
         </div>
-        {site.url && <span data-site-tile><ArrowUpRight aria-hidden /></span>}
+        {site.url && (isVip
+          ? <span className={vipEntry.crown} aria-hidden="true"><Crown size={16} /></span>
+          : <span data-site-tile><ArrowUpRight aria-hidden /></span>)}
       </div>
     </div>
   );
@@ -46,7 +50,7 @@ function SiteCard({ site, priority }: { site: WiseSite; priority: boolean }) {
 
   if (site.url) {
     return (
-      <a href={site.url} target="_blank" rel="noopener noreferrer" className={wrapperClass} aria-label={`访问 ${site.name}：${site.url}`}>
+      <a href={site.url} target="_blank" rel="noopener noreferrer" className={isVip ? `${wrapperClass} ${vipEntry.motion}` : wrapperClass} aria-label={`访问 ${site.name}：${site.url}`}>
         {card}
       </a>
     );

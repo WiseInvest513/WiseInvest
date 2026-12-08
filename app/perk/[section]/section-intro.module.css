@@ -120,27 +120,7 @@
 .direction > svg { flex: none; color: var(--sample-blue-ink); opacity: .7; }
 .directionList[data-columns="two"] .directionCopy > span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .directionList[data-columns="two"] .direction:last-child:nth-child(odd) { grid-column: 1 / -1; }
-.layout .vip[data-vip-variant="rail"] {
-  --vip-ink: var(--sample-ink);
-  --vip-muted: var(--sample-muted);
-  min-width: 0;
-  border-color: var(--sample-blue-line);
-  background: linear-gradient(160deg, var(--sample-paper) 18%, var(--sample-blue-tint));
-  box-shadow: none;
-}
-
-.layout .vip::before { content: none; }
-.layout .vip:focus-visible { outline: 2px solid var(--sample-blue-signal); outline-offset: -3px; }
-.layout .vip > span:first-child > span:first-child {
-  border-color: var(--sample-orange-line);
-  background: var(--sample-orange-tint);
-  color: var(--sample-orange-ink);
-  box-shadow: none;
-  animation: none;
-}
-
-.layout .vip > span:last-child { border-color: var(--sample-blue-line); color: var(--sample-blue-ink); }
-.layout .vip:hover > span:last-child { text-decoration: underline; text-underline-offset: 3px; }
+.layout .vip:focus-visible { outline-offset: -3px; }
 
 .sections { display: grid; gap: 24px; }
 .block { min-width: 0; padding: 19px; }
@@ -225,7 +205,7 @@
 .benefitSummary { width: fit-content; color: var(--sample-red-ink); }
 .benefitSummary:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-.primaryAction, .secondaryAction, .backLink, .compactAction, .vipLink {
+.primaryAction, .secondaryAction, .backLink, .compactAction {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -260,9 +240,7 @@
 .compactAction { min-height: 34px; padding: 4px 9px; font-size: 12px; }
 .compactAction[data-copied="true"] { border-color: var(--sample-green-line); color: var(--sample-green-ink); }
 .backLink { min-height: 36px; box-shadow: var(--sample-shadow); }
-.vipLink { min-height: 40px; border-color: transparent; background: transparent; padding-inline: 6px; font-size: 12px; }
-.vipLink svg { color: var(--sample-orange-signal); }
-.vipLink:hover { background: var(--sample-blue-tint); }
+.layout .vipLink { min-height: 40px; }
 
 .direction:focus-visible, .primaryAction:focus-visible, .secondaryAction:focus-visible, .backLink:focus-visible,
 .compactAction:focus-visible, .vipLink:focus-visible, .qrButton:focus-visible, .specialCallout:focus-visible,

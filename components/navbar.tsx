@@ -10,6 +10,7 @@ import { WiseWordmark } from "@/components/wise-wordmark";
 import { type Tool } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { clearNavSession, readNavSession, subscribeNavSession, type NavSession } from "@/lib/auth/nav-session-client";
+import vipEntry from "@/components/vip-entry.module.css";
 import {
   Dialog,
   DialogContent,
@@ -200,10 +201,13 @@ export function Navbar() {
           <div className="flex-1 xl:hidden" />
           <Link
             href="/vip/apply"
+            prefetch={false}
             aria-label="加入 VIP"
-            className="mr-1 inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-amber-50 px-2 text-xs font-semibold text-amber-700 transition-colors hover:bg-amber-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 dark:bg-amber-900/20 dark:text-amber-300 max-[360px]:mr-0 max-[360px]:px-1.5 sm:px-3 xl:mr-2"
+            className={cn(vipEntry.cta, vipEntry.motion, vipEntry.navbar, "mr-1 shrink-0 max-[360px]:mr-0 xl:mr-2")}
           >
-            <Crown className="h-4 w-4" aria-hidden="true" /><span className="hidden sm:inline">加入 VIP</span>
+            <span className={vipEntry.crown} aria-hidden="true"><Crown size={14} /></span>
+            <span className="hidden min-[390px]:inline sm:hidden" aria-hidden="true">VIP</span>
+            <span className="hidden sm:inline">加入 VIP</span>
           </Link>
           <button
             className="mr-1 rounded-xl p-2 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 max-[360px]:mr-0 max-[360px]:px-1.5 xl:hidden"
@@ -236,6 +240,7 @@ export function Navbar() {
             </button>
             <Link
               href="/account"
+              prefetch={false}
               className="flex h-9 w-9 items-center justify-center rounded-xl transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 max-[360px]:w-8"
               title={accountUser?.name ? `Wise 账户：${accountUser.name}` : "Wise 账户"}
             >

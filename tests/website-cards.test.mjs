@@ -20,9 +20,10 @@ const module = { exports: {} };
 new Function('require', 'module', 'exports', compiled)((name) => {
   if (name === 'react/jsx-runtime') return { jsx, jsxs: jsx };
   if (name === 'next/image') return { __esModule: true, default: Image };
-  if (name === 'lucide-react') return { ArrowUpRight: icon, Globe2: icon };
+  if (name === 'lucide-react') return { ArrowUpRight: icon, Crown: icon, Globe2: icon };
   if (name === '@/lib/wise-sites') return sitesModule.exports;
   if (name === '@/components/about-section-nav') return { AboutSectionNav: () => null };
+  if (name === '@/components/vip-entry.module.css') return { crown: 'vip-crown', motion: 'vip-motion' };
   if (name === '@/lib/config') return { siteConfig: { url: path => `https://www.wise-invest.org${path}` } };
   throw new Error(`Unexpected dependency: ${name}`);
 }, module, module.exports);
@@ -53,6 +54,7 @@ test('all eight website cards are direct links with VIP first', () => {
     assert.equal(card.props.target, '_blank');
     assert.equal(card.props.rel, 'noopener noreferrer');
     assert.equal(card.props['aria-label'], `访问 ${titles[index]}：${destinations[index]}`);
+    assert.equal(card.props.className.includes('vip-motion'), index === 0);
   });
 });
 

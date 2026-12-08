@@ -4,6 +4,7 @@ import Image from "next/image";
 import { ArrowRight, ArrowUpRight, BookOpen, Building2, CandlestickChart, Check, Crown, LockKeyhole, MessageCircle, Plus, ShieldCheck } from "lucide-react";
 import { CommunityDialogButton } from "@/components/community-dialog-button";
 import { CopyTextButton } from "@/components/copy-text-button";
+import vipEntry from "@/components/vip-entry.module.css";
 import { getContentViewerTier } from "@/lib/identity/content-viewer";
 import { getEnabledVipPartners } from "@/lib/vip/partners";
 import { perks } from "@/lib/perks-data";
@@ -62,7 +63,11 @@ export default async function VipPage() {
             <h1 id="vip-title">看懂机会，也看清风险。<br /><span>和 Wise 一起，把投资聊透。</span></h1>
             <p className={styles.heroDescription}>从美股到加密，在群里持续讨论、跟踪与复盘。<br />有值得关注的方向，也有一起推敲判断的人。</p>
             <div className={styles.actions}>
-              {isVip ? <Link className={styles.primary} href="/account/vip">进入我的 VIP 中心<ArrowRight /></Link> : <Link className={styles.primary} href="/vip/apply">申请 Wise VIP<ArrowRight /></Link>}
+              {isVip ? <Link className={styles.primary} href="/account/vip">进入我的 VIP 中心<ArrowRight aria-hidden="true" /></Link> : (
+                <Link className={`${styles.primary} ${vipEntry.motion} ${vipEntry.solid}`} href="/vip/apply" prefetch={false}>
+                  <Crown size={16} aria-hidden="true" />加入 Wise VIP<ArrowRight aria-hidden="true" />
+                </Link>
+              )}
               <a className={styles.secondary} href="#vip-history">先看历史战绩<ArrowUpRight size={15} /></a>
             </div>
             <p className={styles.heroFootnote}>群内交流为主 · 网站与点位工具辅助</p>
@@ -119,7 +124,7 @@ export default async function VipPage() {
             </article>
           </div>
           <h3 className={styles.stepsTitle}>加入流程，只需 5 步。</h3><ol className={styles.steps}>{joinSteps.map(([title, description], index) => <li key={title}><span className={styles.stepNumber}>{String(index + 1).padStart(2, "0")}</span><h4>{title}</h4><p>{description}</p></li>)}</ol>
-          <div className={styles.joinCallout} data-vip-reveal><div><h3>已经准备好了？</h3><p>提交真实的合作账户，人工核验通过后即可加入。<br />不是填入邀请码，就自动获得 VIP。</p></div><Link className={styles.primary} href={accountHref}>{isVip ? "查看我的 VIP 权益" : "提交账户核验"}<ArrowRight /></Link></div>
+          <div className={styles.joinCallout} data-vip-reveal><div><h3>已经准备好了？</h3><p>提交真实的合作账户，人工核验通过后即可加入。<br />不是填入邀请码，就自动获得 VIP。</p></div><Link className={isVip ? styles.primary : `${styles.primary} ${vipEntry.solid} ${vipEntry.motion}`} href={accountHref} prefetch={false}>{isVip ? "查看我的 VIP 权益" : "提交账户核验"}<ArrowRight aria-hidden="true" /></Link></div>
           <p className={styles.joinNote}><ShieldCheck size={15} />请选择自己真实需要、适合所在地区的账户，量力参与；无需为获得 VIP 使用杠杆或承担不适合自己的风险。</p>
         </section>
         <section id="svip" tabIndex={-1} aria-labelledby="svip-title" className={`${styles.section} ${styles.svipSection}`}>

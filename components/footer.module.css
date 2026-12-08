@@ -31,6 +31,7 @@
 .link:hover, .site:hover strong, .wechat:hover > span { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
 .site { gap: 11px; padding: 5px 0; }
 .site img { width: 28px; height: 28px; object-fit: contain; flex: none; }
+.site .vipMark { width: 28px; height: 28px; }
 .site strong { color: var(--ink); font-weight: 600; }
 .site strong svg { display: inline; color: var(--muted); vertical-align: 1px; }
 .site small { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; }
