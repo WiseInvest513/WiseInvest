@@ -9,7 +9,10 @@ import {
   CreditCard,
   Landmark,
   LockKeyhole,
+  Maximize,
+  Minus,
   Network,
+  Plus,
   Route,
   WalletCards,
   type LucideIcon,
@@ -18,8 +21,10 @@ import { cn } from "@/lib/utils";
 import { ProtectedContentLink, useContentAccessGate } from "@/components/content-access-gate";
 import { getLockedContentHint } from "@/lib/content-access";
 import { getMapArticleSeries, getSeriesReadingState, type SeriesArticle } from "@/lib/article-series";
+import { getRegistrationChannel, type ChannelId } from "@/lib/registration-channels";
 import { RoadmapLearning } from "@/components/roadmap-learning";
 import { VipDiscoveryCard } from "@/components/vip-discovery-card";
+import styles from "./capital-flow-map.module.css";
 
 type NodeKind =
   | "domestic-bank"
@@ -90,7 +95,7 @@ type RoutePreset = {
 const iconBase = "/images/capital-flow";
 const graphWidth = 1200;
 const graphHeight = 760;
-const overviewSize = 760;
+const overviewSize = 900;
 
 const articleHref = {
   wise: "/articles/wise-account-opening-guide",
@@ -226,6 +231,11 @@ const routeCategories: { id: RouteCategoryId; label: string; description: string
   { id: "capital-flow", label: "资金通道", description: "银行卡、U 卡和回流路径" },
 ];
 
+function channelNode(channelId: ChannelId, node: Omit<FlowNode, "label" | "icon" | "href">): FlowNode {
+  const channel = getRegistrationChannel(channelId);
+  return { ...node, label: channel.name, icon: channel.iconSrc, href: channel.tutorial };
+}
+
 const nodes: FlowNode[] = [
   { id: "domestic-hub", label: "国内银行卡", subtitle: "起点 / 承接", kind: "domestic-bank", icon: `${iconBase}/ccb.jpeg`, x: 140, y: 390 },
   { id: "cib", label: "兴业", subtitle: "启动", kind: "domestic-bank", icon: `${iconBase}/cib.jpeg`, x: 190, y: 250 },
@@ -247,6 +257,7 @@ const nodes: FlowNode[] = [
   { id: "ibkr", label: "盈透", subtitle: "美资券商", kind: "us-broker", icon: `${iconBase}/ibkr.jpeg`, href: articleHref.ibkr, x: 930, y: 335 },
   { id: "schwab", label: "嘉信", subtitle: "美资券商", kind: "us-broker", icon: `${iconBase}/schwab.jpeg`, href: articleHref.schwab, x: 1040, y: 420 },
   { id: "firstrade", label: "第一", subtitle: "美资券商", kind: "us-broker", icon: `${iconBase}/firstrade.jpeg`, href: articleHref.firstrade, x: 930, y: 505 },
+  channelNode("bbae", { id: "bbae", subtitle: "美资券商", kind: "us-broker", x: 1050, y: 505 }),
 
   { id: "tiger", label: "老虎", subtitle: "港资券商", kind: "hk-broker", icon: `${iconBase}/tiger.jpeg`, x: 810, y: 365 },
   { id: "futu", label: "富途", subtitle: "港资券商", kind: "hk-broker", icon: `${iconBase}/futu.jpeg`, x: 860, y: 470 },
@@ -260,9 +271,11 @@ const nodes: FlowNode[] = [
   { id: "okx", label: "欧易", subtitle: "交易所", kind: "exchange", icon: `${iconBase}/okx.jpeg`, href: articleHref.okx, x: 445, y: 690 },
   { id: "bitget-exchange", label: "Bitget", subtitle: "交易所", kind: "exchange", icon: `${iconBase}/bitget.jpeg`, href: articleHref.bitgetExchange, x: 585, y: 690 },
   { id: "bybit", label: "Bybit", subtitle: "交易所", kind: "exchange", icon: `${iconBase}/bybit.jpeg`, href: articleHref.bybit, x: 725, y: 670 },
+  channelNode("kraken", { id: "kraken", subtitle: "交易所", kind: "exchange", x: 870, y: 670 }),
+  channelNode("gate", { id: "gate", subtitle: "交易所", kind: "exchange", x: 1015, y: 670 }),
 
   { id: "binance-stock", label: "币安", subtitle: "链上美股", kind: "onchain-broker", icon: `${iconBase}/binance.jpeg`, href: articleHref.binance, x: 760, y: 615, showInOverview: false },
-  { id: "bit", label: "Bit", subtitle: "链上美股", kind: "onchain-broker", icon: `${iconBase}/bit.jpeg`, x: 805, y: 665 },
+  channelNode("bit", { id: "bit", subtitle: "美股账户", kind: "onchain-broker", x: 805, y: 665 }),
   { id: "biyapay", label: "BiyaPay", subtitle: "链上美股", kind: "onchain-broker", icon: `${iconBase}/biyapay.jpeg`, href: articleHref.biyapay, x: 865, y: 695 },
   { id: "stockcoin", label: "StockCoin", subtitle: "链上美股 / 打新", kind: "onchain-broker", icon: `${iconBase}/stockcoin.jpeg`, href: articleHref.stockcoin, x: 925, y: 675 },
 
@@ -291,7 +304,7 @@ const overviewRings = [
     ids: ["wise", "starryblu", "hsbc-hk", "bochk", "za-bank", "airstar", "tiger", "futu", "bitget-wallet", "safepal"],
   },
   {
-    radius: 245,
+    radius: 270,
     startDeg: -105,
     ids: [
       "domestic-hub",
@@ -304,6 +317,7 @@ const overviewRings = [
       "ibkr",
       "schwab",
       "firstrade",
+      "bbae",
       "longbridge",
       "usmart",
       "binance",
@@ -311,9 +325,9 @@ const overviewRings = [
     ],
   },
   {
-    radius: 318,
+    radius: 380,
     startDeg: -98,
-    ids: ["bitget-exchange", "bybit", "bit", "biyapay", "stockcoin", "galaxy", "fosun", "chief", "tengda", "neverless", "wechat", "alipay", "taobao", "meituan"],
+    ids: ["bitget-exchange", "bybit", "kraken", "gate", "bit", "biyapay", "stockcoin", "galaxy", "fosun", "chief", "tengda", "neverless", "wechat", "alipay", "taobao", "meituan"],
   },
 ];
 
@@ -952,6 +966,7 @@ function FlowNodeCard({
 
   return (
     <div
+      aria-hidden={dimmed || undefined}
       className={cn(
         "absolute z-10 -translate-x-1/2 -translate-y-1/2 transition-all duration-700 ease-[cubic-bezier(.2,.8,.2,1)]",
         overview && "overview-float",
@@ -967,6 +982,7 @@ function FlowNodeCard({
       {node.href ? (
         <ProtectedContentLink
           href={node.href}
+          tabIndex={dimmed ? -1 : undefined}
           aria-label={`打开${node.label}教程`}
           title={`打开${node.label}教程`}
           className="block cursor-pointer rounded-2xl transition-transform duration-200 hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
@@ -1027,9 +1043,12 @@ function RouteLines({ route }: { route: RoutePreset }) {
     const center = overviewSize / 2;
     return (
       <>
-        <circle cx={center} cy={center} r="318" fill="none" stroke="#f59e0b" strokeWidth="2.5" strokeDasharray="9 12" opacity="0.26" className="orbit-line" />
-        <circle cx={center} cy={center} r="245" fill="none" stroke="#94a3b8" strokeWidth="1.6" strokeDasharray="5 10" opacity="0.25" className="orbit-line orbit-line-slow" />
-        <circle cx={center} cy={center} r="160" fill="none" stroke="#f59e0b" strokeWidth="1.4" strokeDasharray="4 12" opacity="0.18" />
+        {overviewRings.map((ring, index) => (
+          <circle key={ring.radius} cx={center} cy={center} r={ring.radius} fill="none"
+            stroke={index === 1 ? "#94a3b8" : "#f59e0b"}
+            strokeWidth={index === 2 ? 2.5 : 1.5} strokeDasharray="5 10" opacity="0.25"
+            className={index === 1 ? "orbit-line orbit-line-slow" : index === 2 ? "orbit-line" : undefined} />
+        ))}
       </>
     );
   }
@@ -1083,6 +1102,9 @@ export default function CapitalFlowMap({ mode = "full", articles = noArticles }:
   const [selectedRouteId, setSelectedRouteId] = useState(() => resolveRouteId(requestedRouteId));
   const [routeMenuOpen, setRouteMenuOpen] = useState(false);
   const routeMenuRef = useRef<HTMLDivElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const [viewportSize, setViewportSize] = useState({ width: 0, height: 0 });
+  const [zoom, setZoom] = useState(1);
   const { guardHref, dialog: contentGateDialog } = useContentAccessGate();
   const selectedRoute = routes.find((route) => route.id === selectedRouteId) ?? routes[0];
   const overview = selectedRoute.id === "overview";
@@ -1092,6 +1114,32 @@ export default function CapitalFlowMap({ mode = "full", articles = noArticles }:
   }, [activeNodeIds, overview]);
   const canvasWidth = overview ? overviewSize : graphWidth;
   const canvasHeight = overview ? overviewSize : graphHeight;
+  const fitScale = viewportSize.width && viewportSize.height
+    ? Math.min((viewportSize.width - 32) / canvasWidth, (viewportSize.height - 32) / canvasHeight)
+    : 0;
+  const canvasScale = Math.max(0, fitScale) * zoom;
+
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+    const observer = new ResizeObserver(([entry]) => {
+      setViewportSize({ width: entry.contentRect.width, height: entry.contentRect.height });
+    });
+    observer.observe(viewport);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    setZoom(1);
+  }, [selectedRouteId]);
+
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+    // Keep the whole map centred after a resize, route change or zoom action.
+    viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2;
+    viewport.scrollTop = (viewport.scrollHeight - viewport.clientHeight) / 2;
+  }, [canvasScale, canvasWidth, canvasHeight]);
   const seriesArticleLinks = useMemo(() => {
     const series = getMapArticleSeries(selectedRoute.id);
     if (!series) return new Map<string, string>();
@@ -1161,37 +1209,42 @@ export default function CapitalFlowMap({ mode = "full", articles = noArticles }:
     <div
       className={cn(
         "relative overflow-hidden bg-slate-50 dot-grid dot-grid-light dark:bg-slate-950",
-        visualOnly ? "h-[520px] min-h-[420px] rounded-[28px]" : "min-h-[calc(100vh-64px)] xl:h-[calc(100vh-64px)]"
+        visualOnly ? styles.visual : styles.root
       )}
     >
       {contentGateDialog}
       <div
         className={cn(
           "relative z-[1] grid w-full",
-          visualOnly ? "h-full grid-cols-1 p-0" : "gap-3 px-3 py-3 xl:h-full xl:grid-cols-[286px_minmax(0,1fr)]"
+          visualOnly ? styles.visualLayout : styles.layout
         )}
       >
-        <section aria-label="资金路径地图" className={cn("relative flex min-w-0 flex-col overflow-hidden rounded-[28px] border border-slate-200/90 bg-white/86 shadow-[0_24px_72px_rgba(15,23,42,0.09)] ring-1 ring-white/80 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/86 dark:ring-white/5", visualOnly ? "min-h-0" : "order-2 h-[660px] xl:h-auto xl:min-h-0")}>
+        <section aria-label="资金路径地图" className={cn("relative flex min-w-0 flex-col overflow-hidden rounded-[28px] border border-slate-200/90 bg-white/86 shadow-[0_24px_72px_rgba(15,23,42,0.09)] ring-1 ring-white/80 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/86 dark:ring-white/5", styles.map)}>
           {!visualOnly ? (
-            <div className="pointer-events-none absolute left-3 top-3 z-30 flex max-w-[calc(100%-24px)] flex-col items-end xl:left-auto xl:right-4 xl:top-4" data-map-overlay>
+            <div className={styles.vipOrb} data-map-overlay>
               <VipDiscoveryCard variant="orb" className="pointer-events-auto" />
             </div>
           ) : null}
-          <div className="min-h-0 flex-1 overflow-auto xl:overflow-hidden" data-map-viewport>
-          <div className={cn("relative overflow-hidden bg-[radial-gradient(circle_at_1px_1px,rgba(148,163,184,0.28)_1px,transparent_0)] [background-size:22px_22px]", visualOnly ? "h-full w-full" : "h-[760px] w-[1000px] xl:h-full xl:w-full")}>
+          <div className={cn(styles.toolbar, "border-b border-slate-200/70 dark:border-slate-800")}>
+            <span className="min-w-0 text-[11px] text-slate-500 dark:text-slate-400">{zoom === 1 ? "全图展示 · 可放大查看" : "滑动或滚动查看细节"}</span>
+            <div role="group" aria-label="地图缩放" className={styles.zoomControls}>
+              <button type="button" aria-label="缩小地图" disabled={zoom <= 1} onClick={() => setZoom(value => Math.max(1, value - 0.5))}><Minus size={16} aria-hidden="true" /></button>
+              <button type="button" aria-label="恢复全图" onClick={() => setZoom(1)}><Maximize size={14} aria-hidden="true" /><span>全图</span></button>
+              <button type="button" aria-label="放大地图" disabled={zoom >= 4} onClick={() => setZoom(value => Math.min(4, value + 0.5))}><Plus size={16} aria-hidden="true" /></button>
+            </div>
+          </div>
+          <div ref={viewportRef} className={styles.viewport} data-map-viewport tabIndex={0} aria-label="资金地图画布，可滚动查看放大后的内容">
+          <div className={styles.stage} style={{ width: canvasWidth * canvasScale + 32, height: canvasHeight * canvasScale + 32 }}>
+          <div className={styles.scaledBounds} style={{ width: canvasWidth * canvasScale, height: canvasHeight * canvasScale }}>
             <div
-              className={cn(
-                "absolute transition-all duration-700 ease-[cubic-bezier(.2,.8,.2,1)]",
-                overview
-                  ? "left-1/2 top-1/2 aspect-square max-h-[calc(100%-24px)] max-w-[calc(100%-24px)] -translate-x-1/2 -translate-y-1/2"
-                  : "inset-0 h-full w-full"
-              )}
-              style={overview ? { height: visualOnly ? "min(100%, 520px)" : "calc(100% - 24px)" } : undefined}
+              className={styles.canvas}
+              data-map-canvas
+              style={{ width: canvasWidth, height: canvasHeight, transform: `scale(${canvasScale})`, visibility: fitScale > 0 ? "visible" : "hidden" }}
             >
             <svg
               className="absolute inset-0 z-[3] h-full w-full"
               viewBox={`0 0 ${canvasWidth} ${canvasHeight}`}
-              preserveAspectRatio={overview ? "xMidYMid meet" : "none"}
+              preserveAspectRatio="xMidYMid meet"
               aria-hidden="true"
             >
               <defs>
@@ -1234,11 +1287,12 @@ export default function CapitalFlowMap({ mode = "full", articles = noArticles }:
             </div>
           </div>
           </div>
+          </div>
         </section>
 
         {!visualOnly && (
-        <aside className="order-1 min-h-0 min-w-0 overflow-y-auto rounded-[26px] border border-slate-200/90 bg-white/92 p-3 shadow-[0_18px_54px_rgba(15,23,42,0.07)] ring-1 ring-white/80 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/92 dark:ring-white/5">
-          <div className="mb-3">
+        <aside className={styles.sidebar}>
+          <div className={cn(styles.routePicker, "rounded-[26px] border border-slate-200/90 bg-white/92 p-3 shadow-sm dark:border-slate-800 dark:bg-slate-900/92")}>
             <label className="mb-1.5 block text-[11px] font-black text-slate-400">选择资金路线</label>
             <div ref={routeMenuRef} className="relative z-50">
               <button
@@ -1256,7 +1310,7 @@ export default function CapitalFlowMap({ mode = "full", articles = noArticles }:
                 <div
                   role="listbox"
                   aria-label="选择资金路线"
-                  className="absolute left-0 right-0 top-[calc(100%+8px)] z-50 max-h-[520px] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-2 shadow-[0_24px_64px_rgba(15,23,42,0.18)] ring-1 ring-white dark:border-slate-800 dark:bg-slate-950 dark:ring-white/5"
+                  className="absolute left-0 right-0 top-[calc(100%+8px)] z-50 max-h-[min(520px,60dvh)] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-2 shadow-[0_24px_64px_rgba(15,23,42,0.18)] ring-1 ring-white dark:border-slate-800 dark:bg-slate-950 dark:ring-white/5"
                 >
                   {routeCategories.map((category, categoryIndex) => {
                     const categoryRoutes = routes.filter((route) => route.category === category.id);
@@ -1308,6 +1362,7 @@ export default function CapitalFlowMap({ mode = "full", articles = noArticles }:
             </div>
           </div>
 
+          <div className={cn(styles.learningPanel, "rounded-[26px] border border-slate-200/90 bg-white/92 p-3 shadow-sm dark:border-slate-800 dark:bg-slate-900/92")}>
           {!overview && <div className="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-3 dark:border-slate-800 dark:bg-slate-950/70">
             <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-amber-200 bg-white px-2.5 py-1 text-[10px] font-black text-amber-700 dark:border-amber-800/60 dark:bg-slate-950 dark:text-amber-300">
               <span className="h-2 w-2 rounded-full" style={{ backgroundColor: routeTones[selectedRoute.tone].stroke }} />
@@ -1332,6 +1387,8 @@ export default function CapitalFlowMap({ mode = "full", articles = noArticles }:
             ))}
           </div>
           </details>}
+          <div className={styles.vipInline}><VipDiscoveryCard compact /></div>
+          </div>
         </aside>
         )}
       </div>
