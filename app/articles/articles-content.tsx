@@ -14,6 +14,7 @@ import { categories, subcategories, type Article } from "@/lib/articles-data";
 import { extractArticleBodyFaqs, type ArticleFaqItem, type ArticleListItem } from "@/lib/articles";
 import { cn } from "@/lib/utils";
 import { extractToc, renderInline, renderMarkdown, genUid } from "@/lib/article-renderer";
+import { splitArticleLead } from "@/lib/article-lead";
 import { ArticleExportButton } from "@/components/article-export-button";
 import { ArticleShareButton } from "@/components/article-share-button";
 import { ArticleReadingRegistration } from "@/components/article-reading-registration";
@@ -375,7 +376,9 @@ export function ArticlesContent({
     : effectiveLockedContent?.readingTrial && !lockedContent?.readingTrial
       ? createMeteredArticlePreview(selectedArticle?.content ?? "")
       : selectedArticle?.content ?? "";
-  const toc = useMemo(() => selectedContent ? extractToc(selectedContent) : [], [selectedContent]);
+  // Optional lead block (<!-- wise-article-lead -->) shown between the header and the guide blocks.
+  const { lead: articleLead, body: articleBody } = useMemo(() => splitArticleLead(selectedContent ?? ""), [selectedContent]);
+  const toc = useMemo(() => articleBody ? extractToc(articleBody) : [], [articleBody]);
   // Keep every heading in `toc` for stable body anchors; only navigation is condensed.
   const navigationToc = useMemo(() => {
     const depth = selectedArticle?.tocDepth;
@@ -546,8 +549,8 @@ export function ArticlesContent({
     return addSeriesReturnContext(resolveSeriesResource(href, series, stageId, initialMapRouteId).href, reading.returnTo);
   }, [seriesContext, initialMapRouteId]);
   const renderedContent = useMemo(
-    () => selectedContent ? renderMarkdown(selectedContent, toc, selectedArticle?.imageLayout, allArticles, linkedSeries, mapSeriesLink, { references: vipReferences, invitation: vipInvitation }) : null,
-    [selectedArticle?.imageLayout, selectedContent, toc, allArticles, linkedSeries, mapSeriesLink, vipReferences, vipInvitation]
+    () => articleBody ? renderMarkdown(articleBody, toc, selectedArticle?.imageLayout, allArticles, linkedSeries, mapSeriesLink, { references: vipReferences, invitation: vipInvitation }) : null,
+    [selectedArticle?.imageLayout, articleBody, toc, allArticles, linkedSeries, mapSeriesLink, vipReferences, vipInvitation]
   );
 
   return (
@@ -685,6 +688,12 @@ export function ArticlesContent({
                   onExpire={handleReleaseExpire}
                   onResume={handleReleaseResume}
                 />
+              )}
+
+              {articleLead && !effectiveLockedContent && (
+                <div data-article-lead={selectedArticle?.id} className={cn("mt-6 md:mt-7", readingStyles.body)}>
+                  {renderMarkdown(articleLead, [], selectedArticle?.imageLayout, allArticles, linkedSeries, mapSeriesLink)}
+                </div>
               )}
 
               {guideProfile && (

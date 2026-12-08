@@ -514,6 +514,9 @@ export default function CardPageClient() {
               <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600 dark:text-slate-300">
                 想办 U卡、USDT卡或加密卡，指的都是同一类用加密资产支付的虚拟卡；搜索里写的 U card，通常也是这个意思。人在大陆先核自己能不能申请，再比开卡成本、消费／换汇费率，以及 Apple Pay / Google Pay、支付宝、微信绑定情况。点进对应教程办理；办理步骤在列表下方。
               </p>
+              <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600 dark:text-slate-300">
+                <strong className="font-semibold text-slate-800 dark:text-slate-100">U卡是什么？</strong>OK，按照老规矩，我先给大家简单说一下。U 卡其实就是一张虚拟支付卡：你先把 USDT、USDC 这类稳定币充进去，再拿它去刷卡消费。为什么叫「U」呢？因为大家平时说的「U」，指的就是 USDT 这种美元稳定币，所以也有人管它叫 USDT卡、加密卡，说的其实是一类东西。用法也不复杂，大概三步：先把 U 充到卡里，发卡方帮你换成卡里能花的法币余额，然后在支持的线上或线下场景刷卡就行。至于哪张卡能办、费用多少、能不能绑支付宝和微信，大家点进下面的卡片，对照各自的教程看。
+              </p>
             </div>
 
             <div className="grid grid-cols-3 gap-2">
