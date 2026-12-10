@@ -64,7 +64,7 @@
       "navigationGroup": "campaign",
       "order": 6,
       "entryPath": "/articles/offers",
-      "primaryArticleCount": 1,
+      "primaryArticleCount": 2,
       "iconKey": "offers"
     },
     {
@@ -582,11 +582,12 @@
       "slug": "campaigns",
       "description": "按活动原有时间和条件查阅月度汇总，不把过期奖励放回当前报名入口。",
       "entryArticleIds": [
+        "kraken-december-2026",
         "december-2026-account-rewards"
       ],
       "standalonePage": false,
       "navigationVisible": false,
-      "primaryArticleCount": 1,
+      "primaryArticleCount": 2,
       "relatedArticleCount": 0,
       "entryPath": "/articles/offers",
       "indexingProposal": "index-after-editorial-and-route-validation",
@@ -1184,6 +1185,14 @@
       "initialRouteCategory": "offers",
       "routeCategory": "offers",
       "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "kraken-december-2026",
+      "domainId": "offers",
+      "topicId": "offers-campaigns",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "offers",
+      "routeCategory": "offers"
     },
     {
       "articleId": "diyi",

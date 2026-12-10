@@ -155,6 +155,7 @@ const rows = [
   "naval-leverage|investing/naval/learn/leverage|时间有限，劳动成果怎样被放大？|分清劳动力、产品媒体与资本三类杠杆，理解组合方式。",
   "sp500-midterm-strategy|investing/sp500/plan/drawdown|历史窗口表现好，怎样检查执行风险？|区分统计价格与真实成交，再核对途中回撤、仓位和退出安排。",
   "december-2026-account-rewards|wise/rewards/benefits/rewards|开户奖励看起来很多，条件到底怎么比？|把资金、留存、交易与奖励形式分开核对，按当期窗口阅读。",
+  "kraken-december-2026|offers/kraken/benefits/rewards|海妖节日抽奖和亚太交易赛怎么参加？|先对照考试号与合约赛的报名入口，再核对成交门槛、奖励分档和截止时间。",
   "biyapay|payments/biyapay/use/accounts|BiyaPay 的卡片、股票和转账是一套账户吗？|分别检查服务关系与费用，再对照注册、充值和资金转出。",
   "stablestock|investing/stablestock/fund/ipo|稳定币转入后，港股申购还要查什么？|按认证、入金、申购与退出顺序，核对产品协议和订单状态。",
   "StockCoin|investing/stockcoin/learn/ipo|股票申购与 IPO 收益产品是一回事吗？|先区分产品协议，再了解认证、链上转入与赎回条件。",

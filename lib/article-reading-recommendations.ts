@@ -50,6 +50,9 @@ const connections: Record<string, { id: string; label: string; reason: string }[
     { id: "futu-broker", label: "开户教程 · 复星", reason: "按账户用途核对申请准备。" },
     { id: "kraken-guide", label: "使用教程 · Kraken", reason: "按实际需要了解认证和资金通道。" },
   ],
+  "kraken-december-2026": [
+    { id: "kraken-guide", label: "开户与出入金 · Kraken 实拍教程", reason: "从实名认证和资金入口开始，按需要对照稳定币充值或本人银行提现的步骤。" },
+  ],
   "bank-account-preparation": [
     { id: "bank-fx-transfer-cost", label: "下一课 · 算清汇款成本", reason: "把账户费用继续拆成汇率、汇出费和途中扣费，用同一笔预算比较。" },
     { id: "hk-bank-comparison", label: "选择账户 · 香港银行", reason: "明确用途和材料后，再比较具体银行的开户方式与服务。" },

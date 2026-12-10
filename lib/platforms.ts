@@ -81,7 +81,7 @@ export const platforms: Platform[] = [
   { slug: "kraken", name: "Kraken 海妖", aliases: ["海妖", "Kraken Pro"], categoryId: "exchanges", icon: channelIcon("kraken"), channelId: "kraken", mainArticleId: "kraken-guide",
     description: "从 Kraken Pro 注册认证、稳定币与银行入金，读到提现至众安和 iFAST；再分别了解收款账户的准备。",
     note: "交易所余额、法币提现和银行入账是三个环节；能否使用某条通道要核对本人账户、币种和服务地区。",
-    sections: [section("registration", "注册、入金与银行提现", "综合教程包含众安美元与 iFAST 欧元提现的操作说明。", ["kraken-guide"]), section("receiving", "准备接收资金的账户", "配套阅读众安与 iFAST 账户教程；银行规则与交易所规则分别核对。", ["zhongan-intro", "ifast-guide"], true), exchangeBasics()], related: ["za-bank", "ifast", "binance"] },
+    sections: [section("registration", "注册、入金与银行提现", "综合教程包含众安美元与 iFAST 欧元提现的操作说明。", ["kraken-guide"]), section("offers", "活动与福利", "按活动日期查阅考试号抽奖、交易赛和报名条件。", ["kraken-december-2026"]), section("receiving", "准备接收资金的账户", "配套阅读众安与 iFAST 账户教程；银行规则与交易所规则分别核对。", ["zhongan-intro", "ifast-guide"], true), exchangeBasics()], related: ["za-bank", "ifast", "binance"] },
   { slug: "gate", name: "Gate 交易所", aliases: ["Gate.io", "芝麻开门"], categoryId: "exchanges", icon: channelIcon("gate"), channelId: "gate", mainArticleId: "gate-exchange-guide",
     description: "先核对 Gate 交易所服务资格，再学习注册、链上转入 USDT、现货成交与转出记录。卡片申请另有独立入口。",
     note: "Gate 交易所、Gate Wallet 与 Gate Card 不能当作同一个账户产品；本页聚焦交易所。",

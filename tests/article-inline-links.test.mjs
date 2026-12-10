@@ -47,3 +47,19 @@ test('Markdown links retain label formatting while standalone URLs remain clicka
   assert.match(html, /href="https:\/\/example.org\/help"/);
   assert.doesNotMatch(html, /<a\b[^>]*>[^]*?<a\b[^>]*>[^]*?<\/a>[^]*?<\/a>/);
 });
+
+test('single-star article captions render as emphasis without consuming ordinary stars', () => {
+  const html = renderToStaticMarkup(renderInline('*Wise 历史测算。每笔成交使用自己的产品费率。*\n\n**报名后**再核对*本人账户*。\n\n品牌 E*TRADE 和 E*TRADE，费用是 4 张 * 100 港币，账号 12****34。\n\n`*选择分支*` 与 \\*字面星号*。'));
+  assert.match(html, /<em>Wise 历史测算。每笔成交使用自己的产品费率。<\/em>/);
+  assert.match(html, /<strong[^>]*>报名后<\/strong><span>再核对<\/span><em>本人账户<\/em>/);
+  assert.match(html, /E\*TRADE 和 E\*TRADE，费用是 4 张 \* 100 港币，账号 12\*\*\*\*34。/);
+  assert.match(html, /<code[^>]*>\*选择分支\*<\/code>/);
+  assert.match(html, /字面星号\*/);
+});
+
+test('strong text retains its inline lesson link and formatted labels do not nest anchors', () => {
+  const html = renderToStaticMarkup(renderInline('**先看[第五节的卡片入口与余额核对](#h-4)。**\n\n[**购买步骤**和*规则*](https://example.com)', true, href => href.startsWith('#') ? `/lesson${href}` : href));
+  assert.match(html, /<strong[^>]*><span>先看<\/span><a[^>]+href="\/lesson#h-4"[^>]*><span>第五节的卡片入口与余额核对<\/span><\/a><span>。<\/span><\/strong>/);
+  assert.match(html, /<a[^>]+href="https:\/\/example.com"[^>]*><strong[^>]*>购买步骤<\/strong><span>和<\/span><em>规则<\/em><\/a>/);
+  assert.equal((html.match(/<a\b/g) ?? []).length, 2);
+});

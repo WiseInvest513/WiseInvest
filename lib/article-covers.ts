@@ -140,6 +140,11 @@ export const articleCovers: Record<string, { src: string; alt: string; topics: s
     alt: "手机号与 eSIM 怎么选：收短信、旅行流量与工具卡",
     topics: ["手机号", "SIM", "eSIM", "XeSIM", "BeeSIM", "giffgaff", "旅行流量"],
   },
+  "kraken-december-2026": {
+    src: "/images/articles/covers/kraken-december-2026.webp",
+    alt: "海妖 Kraken 12 月活动：考试号、节日抽奖与亚太交易赛",
+    topics: ["Kraken", "海妖", "12月福利", "考试号", "抽奖", "交易赛"],
+  },
   "kraken-guide": {
     src: "/images/articles/covers/kraken-guide.webp",
     alt: "Kraken 海妖交易所：从注册到交易，开户认证、加密入金、法币出金、理财与 IPO 教程",

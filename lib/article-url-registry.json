@@ -912,6 +912,12 @@
     ],
     "storageKey": "/articles/broker/MWyWMwwN"
   },
+  "kraken-december-2026": {
+    "slug": "kraken-december-2026",
+    "routeCategory": "offers",
+    "legacyPaths": [],
+    "storageKey": "/articles/offers/kraken-december-2026"
+  },
   "kraken-guide": {
     "slug": "kraken-pro-guide",
     "routeCategory": "crypto",
