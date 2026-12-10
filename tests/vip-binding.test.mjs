@@ -17,8 +17,9 @@ function load(file, dependencies = {}) {
 const platforms = load('lib/vip/binding-platforms.ts');
 const identifiers = load('lib/vip/partner-identifier.ts');
 const status = load('lib/vip/status.ts');
+const contact = load('lib/vip/wechat-contact.ts');
 
-function setup({ enabled = true, existing = null, signedIn = true } = {}) {
+function setup({ enabled = true, existing = null, signedIn = true, devPreview = false } = {}) {
   const calls = [];
   const prisma = {
     partner: {
@@ -31,16 +32,20 @@ function setup({ enabled = true, existing = null, signedIn = true } = {}) {
       update: async args => { calls.push(['update', args]); return { id: 'application', status: args.data.status }; },
     },
     auditLog: { create: async args => { calls.push(['audit', args]); } },
+    user: { update: async args => { calls.push(['contact', args]); } },
+    vipExchangeRecord: { updateMany: async args => { calls.push(['vipContact', args]); } },
   };
+  prisma.$transaction = callback => callback(prisma);
   const { POST } = load('app/api/account/partner-accounts/route.ts', {
     'next/server': { NextResponse: { json: (body, options) => ({ status: options?.status ?? 200, body }) } },
     '@/auth': { auth: async () => signedIn ? { user: { id: 'user' } } : null },
-    '@/lib/identity/dev-preview': { WISE_DEV_PREVIEW_COOKIE: 'preview', isDevPreviewCookieValue: () => false },
+    '@/lib/identity/dev-preview': { WISE_DEV_PREVIEW_COOKIE: 'preview', isDevPreviewCookieValue: () => devPreview },
     '@/lib/prisma': { getPrisma: () => prisma, isDatabaseConfigured: () => true },
     '@/lib/vip/api-guards': { checkVipBindingSubmitLimit: async () => null },
     '@/lib/vip/status': status,
     '@/lib/vip/partner-identifier': identifiers,
     '@/lib/vip/binding-platforms': platforms,
+    '@/lib/vip/wechat-contact': contact,
   });
   return { calls, post: body => POST({ json: async () => body, cookies: { get: () => undefined } }) };
 }
@@ -107,6 +112,34 @@ test('rejected other submissions can be corrected; pending duplicates remain blo
   const pending = setup({ existing: { id: 'existing', status: 'PENDING' } });
   assert.equal((await pending.post(application)).status, 409);
   assert.ok(!pending.calls.some(([action]) => action === 'create' || action === 'update'));
+});
+
+test('the web application stores complete contact info for the signed-in account without copying it into the audit payload', async () => {
+  const { post, calls } = setup();
+  const result = await post({ ...application, wechatId: ' example123 ', wechatCity: ' 上海 ' });
+  assert.equal(result.status, 200);
+  const data = { wechatId: 'example123', wechatCity: '上海' };
+  assert.deepEqual(calls.find(([kind]) => kind === 'contact')[1], { where: { id: 'user' }, data });
+  assert.deepEqual(calls.find(([kind]) => kind === 'vipContact')[1], { where: { userId: 'user' }, data });
+  assert.doesNotMatch(JSON.stringify(calls.find(([kind]) => kind === 'audit')), /example123|上海/);
+});
+
+test('incomplete, invalid, and duplicate applications do not update member contact info', async () => {
+  for (const info of [{ wechatId: 'userwechat' }, { wechatId: 'WiseInvest520', wechatCity: '上海' }, { wechatId: 'userwechat', wechatCity: true }]) {
+    const { post, calls } = setup();
+    assert.equal((await post({ ...application, ...info })).status, 400);
+    assert.equal(calls.length, 0);
+  }
+  const duplicate = setup({ existing: { id: 'pending', status: 'PENDING' } });
+  assert.equal((await duplicate.post({ ...application, wechatId: 'userwechat', wechatCity: '上海' })).status, 409);
+  assert.ok(!duplicate.calls.some(([kind]) => kind === 'contact'));
+});
+
+test('a local preview application never writes contact or partner-account data', async () => {
+  const demo = setup({ signedIn: false, devPreview: true });
+  const result = await demo.post({ ...application, wechatId: 'example123', wechatCity: '上海' });
+  assert.equal(result.body.preview, true);
+  assert.equal(demo.calls.length, 0);
 });
 
 test('fallback catalogue fills missing rows while honoring admin disabled / ineligible settings', async () => {

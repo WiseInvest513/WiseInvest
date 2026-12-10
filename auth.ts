@@ -7,6 +7,7 @@ import { createOAuthProxyFetch } from "@/lib/auth/oauth-proxy-fetch";
 import { verifyPassword } from "@/lib/auth/password";
 import { WisePrismaAdapter } from "@/lib/auth/wise-prisma-adapter";
 import { isAdminAssistantEmail } from "@/lib/identity/user-id";
+import { clearRequestInvitation } from "@/lib/invitations/attribution";
 import { findPasswordUser } from "@/lib/identity/users";
 import { getPrisma, isDatabaseConfigured } from "@/lib/prisma";
 
@@ -72,6 +73,11 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   ...authConfig,
   adapter: databaseConfigured ? WisePrismaAdapter(getPrisma()) : undefined,
   providers,
+  events: {
+    async signIn() {
+      await clearRequestInvitation();
+    },
+  },
   session: {
     strategy: "jwt",
   },

@@ -63,7 +63,6 @@ function loadUsersPage({
   role = "ADMIN",
   deny = false,
   preview = false,
-  databaseConfigured = true,
   users = [makeUser()],
   previewUsers = [],
   monthCount = 1234,
@@ -95,7 +94,9 @@ function loadUsersPage({
   const registrationHelpers = loadModule("lib/identity/registration-stats.ts");
   const { default: AdminUsersPage } = loadModule("app/admin/users/page.tsx", {
     "next/link": { default: "a" },
-    "lucide-react": { Search: (props) => createElement("svg", props) },
+    "lucide-react": Object.fromEntries(["ArrowUpRight", "Search", "Waypoints"].map(
+      (name) => [name, (props) => createElement("svg", props)],
+    )),
     "@/app/admin/admin-shell": {
       AdminShell: ({ children }) => createElement("main", null, children),
     },
@@ -108,26 +109,18 @@ function loadUsersPage({
         calls.push({ method: "authorize" });
         if (deny) throw new Error("ADMIN_STAFF_REQUIRED");
         authorized = true;
-        return { role };
+        return { role, id: preview ? "dev_mock_user" : "admin-actor" };
       },
     },
     "@/lib/identity/dev-preview-data": { devPreviewUsers: previewUsers },
-    "@/lib/identity/dev-preview-server": {
-      async isDevPreviewAdminSession() {
-        assert.equal(authorized, true);
-        calls.push({ method: "previewSession" });
-        return preview;
-      },
-    },
     "@/lib/identity/registration-stats": {
       ...registrationHelpers,
       getRegistrationWindows: () => registrationHelpers.getRegistrationWindows(NOW),
     },
     "@/lib/prisma": {
-      isDatabaseConfigured: () => databaseConfigured,
       getPrisma() {
         assert.equal(authorized, true, "authorization must precede database initialization");
-        assert.equal(databaseConfigured, true, "database-free preview must not initialize Prisma");
+        assert.equal(preview, false, "mock admins must not initialize Prisma");
         calls.push({ method: "getPrisma" });
         return database;
       },
@@ -241,14 +234,14 @@ test("admin assistants without an email query do not read users or global counts
 });
 
 test("empty development preview safely displays zero registrations without accessing Prisma", async () => {
-  const { render, calls } = loadUsersPage({ preview: true, databaseConfigured: false });
+  const { render, calls } = loadUsersPage({ preview: true });
   const html = await render();
   assert.deepEqual(getRegistrationStats(html), {
     本月注册: "0人2026-10-01 至今",
     昨日注册: "0人2026-10-17",
   });
   assert.match(html, /没有找到匹配用户。/);
-  assert.deepEqual(calls.map(({ method }) => method), ["authorize", "previewSession"]);
+  assert.deepEqual(calls.map(({ method }) => method), ["authorize"]);
 });
 
 test("preview statistics count all fixture users with the same boundaries, not only matching rows", async () => {
@@ -266,7 +259,7 @@ test("preview statistics count all fixture users with the same boundaries, not o
     membershipTier: index === 2 ? "VIP" : "MEMBER",
     createdAt,
   }));
-  const { render, calls } = loadUsersPage({ preview: true, databaseConfigured: false, previewUsers });
+  const { render, calls } = loadUsersPage({ preview: true, previewUsers });
   const html = await render({ q: "target@example.com", tier: "VIP" });
   assert.deepEqual(getRegistrationStats(html), {
     本月注册: "4人2026-10-01 至今",
@@ -275,7 +268,7 @@ test("preview statistics count all fixture users with the same boundaries, not o
   assert.equal((html.match(/<time\b/g) || []).length, 1);
   assert.match(html, /target@example.com/);
   assert.doesNotMatch(html, /other-\d@example.com/);
-  assert.deepEqual(calls.map(({ method }) => method), ["authorize", "previewSession"]);
+  assert.deepEqual(calls.map(({ method }) => method), ["authorize"]);
 });
 
 test("admin user rows show acquisition source and can filter first-touch channels", async () => {
@@ -305,5 +298,43 @@ test("unattributed users can be filtered without changing global registration co
     { where: { createdAt: { gte: EXPECTED_WINDOWS.yesterdayStart, lt: EXPECTED_WINDOWS.todayStart } } },
   ]);
   assert.match(html, /未记录/);
+});
+
+const invitedUser = makeUser({
+  acquisitionSource: "wx",
+  receivedInvitation: { inviter: { id: "inviter-1", wiseUserId: "YINVITER123", name: "邀请示例" } },
+});
+
+test("admins can read the inviter separately from the acquisition source and combine both filters", async () => {
+  const { render, calls } = loadUsersPage({ users: [invitedUser] });
+  const html = await render({ source: "wx", tier: "VIP", referral: "invited" });
+  const [list] = getReads(calls, "findMany");
+  assert.deepEqual(list.args.where, {
+    membershipTier: "VIP", acquisitionSource: "wx", receivedInvitation: { isNot: null },
+  });
+  assert.deepEqual(list.args.select.receivedInvitation.select.inviter.select, { id: true, wiseUserId: true, name: true });
+  assert.match(html, /微信（wx）[\s\S]+邀请人（上级）[\s\S]+href="\/admin\/users\/inviter-1"[^>]*>[\s\S]+邀请示例[\s\S]+YINVITER123/);
+  assert.match(html, /href="\/admin\/users\?tier=VIP&amp;source=wx&amp;referral=unattributed"/);
+  assert.match(html, /href="\/admin\/invitations"/);
+});
+
+test("users without a recorded inviter are filterable, including in the database-free preview", async () => {
+  const { render, calls } = loadUsersPage();
+  await render({ referral: "unattributed" });
+  assert.deepEqual(getReads(calls, "findMany")[0].args.where, { receivedInvitation: { is: null } });
+  const noInviter = makeUser({ id: "unattributed", email: "no-inviter@example.com" });
+  const preview = loadUsersPage({ preview: true, previewUsers: [invitedUser, noInviter] });
+  const html = await preview.render({ referral: "unattributed" });
+  assert.match(html, /no-inviter@example\.com/);
+  assert.doesNotMatch(html, /YINVITER123|target@example\.com/);
+});
+
+test("admin assistants do not query or display invitation relationships", async () => {
+  const { render, calls } = loadUsersPage({ role: "ADMIN_ASSISTANT", users: [invitedUser] });
+  const html = await render({ q: invitedUser.email, referral: "invited" });
+  const [list] = getReads(calls, "findMany");
+  assert.equal(list.args.select.receivedInvitation, undefined);
+  assert.equal(list.args.where.receivedInvitation, undefined);
+  assert.doesNotMatch(html, /邀请关系|邀请人|YINVITER123|\/admin\/invitations/);
 });
 

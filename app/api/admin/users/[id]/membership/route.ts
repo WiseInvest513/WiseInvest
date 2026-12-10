@@ -4,6 +4,7 @@ import { isAdminAssistantRole, isAdminStaffRole } from "@/lib/auth/admin-roles";
 import { WISE_DEV_PREVIEW_COOKIE, isDevPreviewAdminCookieValue } from "@/lib/identity/dev-preview";
 import { getPrisma, isDatabaseConfigured } from "@/lib/prisma";
 import { checkAdminMutationLimit } from "@/lib/vip/api-guards";
+import { lockInvitationMembership, recordApprovedVipInvitation } from "@/lib/invitations/ledger";
 import { setUserMembership } from "@/lib/vip/membership";
 
 export const runtime = "nodejs";
@@ -29,7 +30,8 @@ function isMembershipTier(value: string): value is MembershipTier {
 export async function PATCH(request: NextRequest, context: RouteContext) {
   const session = await auth();
   const isDevAdmin = isDevPreviewAdminCookieValue(request.cookies.get(WISE_DEV_PREVIEW_COOKIE)?.value);
-  if ((!session?.user?.id || !isAdminStaffRole(session.user.role)) && !isDevAdmin) {
+  const authorizedStaff = Boolean(session?.user?.id && isAdminStaffRole(session.user.role));
+  if (!authorizedStaff && !isDevAdmin) {
     return NextResponse.json({ ok: false, message: "Forbidden" }, { status: 403 });
   }
   const isAssistant = isAdminAssistantRole(session?.user?.role);
@@ -52,7 +54,7 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
     return NextResponse.json({ ok: false, message: "管理员助理只能把用户升级为 Wise VIP。" }, { status: 403 });
   }
 
-  if (isDevAdmin && !isDatabaseConfigured()) {
+  if (isDevAdmin && (!authorizedStaff || !isDatabaseConfigured())) {
     return NextResponse.json({
       ok: true,
       preview: true,
@@ -65,35 +67,33 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
 
   const prisma = getPrisma();
   const updated = await prisma.$transaction(async (tx) => {
-    const current = await tx.user.findUnique({
-      where: { id },
-      select: {
-        id: true,
-        membershipTier: true,
-      },
-    });
+    const previousTier = await lockInvitationMembership(tx, id);
 
-    if (!current) {
-      throw new Error("User not found.");
-    }
-
-    if (isAssistant && current.membershipTier === "VIP_PLUS") {
+    if (isAssistant && previousTier === "VIP_PLUS") {
       throw new Error("管理员助理不能调整 Wise SVIP 用户。");
     }
 
     await setUserMembership(tx, id, membershipTier);
 
-    if (current.membershipTier !== membershipTier) {
+    await recordApprovedVipInvitation(tx, {
+      userId: id,
+      previousTier,
+      newTier: membershipTier,
+      adminUserId,
+      source: "MANUAL_UPGRADE",
+    });
+
+    if (previousTier !== membershipTier) {
       await tx.auditLog.create({
         data: {
           actorUserId: adminUserId,
           targetUserId: id,
           action:
-            membershipOrder[membershipTier] > membershipOrder[current.membershipTier]
+            membershipOrder[membershipTier] > membershipOrder[previousTier]
               ? "MEMBERSHIP_UPGRADED"
               : "MEMBERSHIP_DOWNGRADED",
           metadata: {
-            from: current.membershipTier,
+            from: previousTier,
             to: membershipTier,
             note: body.note?.trim() || null,
             method: "admin_manual",

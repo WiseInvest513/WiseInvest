@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import { AccountSectionShell } from "@/app/account/account-section-shell";
 import Link from "next/link";
 import {
   AlertTriangle,
-  ArrowLeft,
   ArrowUpRight,
   BadgeCheck,
   Banknote,
@@ -146,15 +146,8 @@ export default async function AccountVipPage({ searchParams }: { searchParams: P
     vipPlusPartners.some((partner) => partner.slug === account.partner.slug && account.status === "VERIFIED")
   );
   return (
-    <main className="min-h-[calc(100svh-64px)] bg-[var(--sample-canvas)] text-[var(--sample-ink)]">
-      <div className="mx-auto max-w-6xl space-y-8 px-4 py-10">
-        <Button asChild variant="outline" className="h-10 rounded-xl border-[var(--sample-line)] bg-[var(--sample-paper)]">
-          <Link href="/account">
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            账户中心
-          </Link>
-        </Button>
-
+    <AccountSectionShell person={user} active="vip">
+      <div className="min-w-0 space-y-8">
         <section className="grid gap-6 rounded-3xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-6 shadow-sm md:p-8 lg:grid-cols-[1fr_360px] lg:items-center">
           <div>
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--sample-blue-line)] bg-[var(--sample-blue-tint)] px-3 py-1 text-xs font-bold text-[var(--sample-blue-ink)]">
@@ -369,7 +362,7 @@ export default async function AccountVipPage({ searchParams }: { searchParams: P
                   <h3 className="mt-1 text-xl font-black">选择你真正会用的交易路径</h3>
                 </div>
                 <p className="max-w-md text-sm leading-6 text-slate-500 dark:text-slate-400">
-                  先完成对应平台开户或注册，再回到账户中心提交账户标识。
+                  完成平台开户或注册后，前往 VIP 申请页提交账户标识。
                 </p>
               </div>
 
@@ -628,6 +621,6 @@ export default async function AccountVipPage({ searchParams }: { searchParams: P
           </div>
         </section>
       </div>
-    </main>
+    </AccountSectionShell>
   );
 }

@@ -1,0 +1,1 @@
+export const INVITATION_REWARD_AMOUNT = 88;

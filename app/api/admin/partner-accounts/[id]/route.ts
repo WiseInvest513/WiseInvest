@@ -4,6 +4,7 @@ import { isAdminAssistantRole, isAdminStaffRole } from "@/lib/auth/admin-roles";
 import { WISE_DEV_PREVIEW_COOKIE, isDevPreviewAdminCookieValue } from "@/lib/identity/dev-preview";
 import { getPrisma, isDatabaseConfigured } from "@/lib/prisma";
 import { checkAdminMutationLimit } from "@/lib/vip/api-guards";
+import { lockInvitationMembership, recordApprovedVipInvitation } from "@/lib/invitations/ledger";
 import { refreshUserMembership } from "@/lib/vip/membership";
 
 export const runtime = "nodejs";
@@ -29,7 +30,8 @@ type RouteContext = {
 export async function PATCH(request: NextRequest, context: RouteContext) {
   const session = await auth();
   const isDevAdmin = isDevPreviewAdminCookieValue(request.cookies.get(WISE_DEV_PREVIEW_COOKIE)?.value);
-  if ((!session?.user?.id || !isAdminStaffRole(session.user.role)) && !isDevAdmin) {
+  const authorizedStaff = Boolean(session?.user?.id && isAdminStaffRole(session.user.role));
+  if (!authorizedStaff && !isDevAdmin) {
     return NextResponse.json({ ok: false, message: "Forbidden" }, { status: 403 });
   }
   const isAssistant = isAdminAssistantRole(session?.user?.role);
@@ -55,7 +57,7 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
     );
   }
 
-  if (isDevAdmin && !isDatabaseConfigured()) {
+  if (isDevAdmin && (!authorizedStaff || !isDatabaseConfigured())) {
     return NextResponse.json({
       ok: true,
       preview: true,
@@ -69,7 +71,10 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
 
   const prisma = getPrisma();
   const reviewed = await prisma.$transaction(async (tx) => {
-    const current = await tx.partnerAccount.findUnique({
+    const account = await tx.partnerAccount.findUnique({ where: { id }, select: { userId: true } });
+    if (!account) throw new Error("Partner account not found.");
+    const previousTier = await lockInvitationMembership(tx, account.userId);
+    const current = await tx.partnerAccount.findUniqueOrThrow({
       where: { id },
       select: {
         id: true,
@@ -89,14 +94,11 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
             name: true,
             type: true,
             vipEligible: true,
+            enabled: true,
           },
         },
       },
     });
-
-    if (!current) {
-      throw new Error("Partner account not found.");
-    }
 
     if (isAssistant && current.status === "VERIFIED") {
       throw new Error("管理员助理不能操作已审核通过的绑定记录。");
@@ -162,6 +164,15 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
     }
 
     const nextTier = await refreshUserMembership(tx, current.userId);
+    if (body.action === "approve" && current.partner.enabled && current.partner.vipEligible) {
+      await recordApprovedVipInvitation(tx, {
+        userId: current.userId,
+        previousTier,
+        newTier: nextTier,
+        adminUserId,
+        source: "PARTNER_APPROVAL",
+      });
+    }
     if (body.action === "approve" && nextTier === "VIP") {
       await tx.auditLog.create({
         data: {

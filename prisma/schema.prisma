@@ -135,6 +135,13 @@ model User {
   articleProgress       UserArticleProgress[]
   seriesProgress        UserSeriesProgress[]
   vipExchangeRecords    VipExchangeRecord[]
+  invitationCode        InvitationCode?
+  invitationClicks      InvitationClick[]
+  sentInvitations       Invitation[]             @relation("InvitationInviter")
+  receivedInvitation    Invitation?              @relation("InvitationInvitee")
+  approvedRewards       InvitationReward[]       @relation("InvitationApprover")
+  withdrawals           InvitationWithdrawal[]   @relation("WithdrawalApplicant")
+  reviewedWithdrawals   InvitationWithdrawal[]   @relation("WithdrawalReviewer")
 
   @@index([acquisitionSource])
   @@index([acquisitionSite])
@@ -516,4 +523,101 @@ model PopupCampaign {
   revision Int @default(0)
   updatedAt DateTime @updatedAt @map("updated_at")
   @@map("popup_campaigns")
+}
+
+enum InvitationRewardSource {
+  PARTNER_APPROVAL
+  MANUAL_UPGRADE
+}
+
+enum InvitationWithdrawalStatus {
+  PENDING
+  SETTLED
+  REJECTED
+}
+
+model InvitationCode {
+  userId    String   @id @map("user_id")
+  code      String   @unique @db.VarChar(6)
+  createdAt DateTime @default(now()) @map("created_at")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("invitation_codes")
+}
+
+model InvitationClick {
+  id         String      @id @default(uuid())
+  inviterId  String      @map("inviter_id")
+  createdAt  DateTime    @default(now()) @map("created_at")
+  inviter    User        @relation(fields: [inviterId], references: [id], onDelete: Cascade)
+  invitation Invitation?
+
+  @@unique([id, inviterId])
+  @@index([inviterId, createdAt])
+  @@map("invitation_clicks")
+}
+
+model Invitation {
+  invitedUserId String            @id @map("invited_user_id")
+  inviterId     String            @map("inviter_id")
+  clickId       String            @unique @map("click_id")
+  createdAt     DateTime          @default(now()) @map("created_at")
+  inviter       User              @relation("InvitationInviter", fields: [inviterId], references: [id], onDelete: Restrict)
+  invitedUser   User              @relation("InvitationInvitee", fields: [invitedUserId], references: [id], onDelete: Restrict)
+  click         InvitationClick   @relation(fields: [clickId, inviterId], references: [id, inviterId], onDelete: Restrict)
+  reward        InvitationReward?
+
+  @@unique([clickId, inviterId])
+  @@index([inviterId, createdAt])
+  @@map("invitations")
+}
+
+model InvitationReward {
+  invitedUserId String                     @id @map("invited_user_id")
+  amount        Int                        @default(88)
+  currency      String?
+  approvedAt    DateTime                   @default(now()) @map("approved_at")
+  approvedById  String                     @map("approved_by_id")
+  source        InvitationRewardSource
+  withdrawalId  String?                    @map("withdrawal_id")
+  invitation    Invitation                 @relation(fields: [invitedUserId], references: [invitedUserId], onDelete: Restrict)
+  approvedBy    User                       @relation("InvitationApprover", fields: [approvedById], references: [id], onDelete: Restrict)
+  withdrawal    InvitationWithdrawal?      @relation(fields: [withdrawalId], references: [id], onDelete: Restrict)
+  items         InvitationWithdrawalItem[]
+
+  @@index([withdrawalId])
+  @@map("invitation_rewards")
+}
+
+model InvitationWithdrawal {
+  id           String                     @id @default(cuid())
+  userId       String                     @map("user_id")
+  requestKey   String                     @map("request_key") @db.VarChar(128)
+  amount       Int
+  currency     String
+  status       InvitationWithdrawalStatus @default(PENDING)
+  createdAt    DateTime                   @default(now()) @map("created_at")
+  reviewedAt   DateTime?                  @map("reviewed_at")
+  reviewedById String?                    @map("reviewed_by_id")
+  reviewNote   String?                    @map("review_note") @db.VarChar(500)
+  payoutContact String?                   @map("payout_contact")
+  user         User                       @relation("WithdrawalApplicant", fields: [userId], references: [id], onDelete: Restrict)
+  reviewedBy   User?                      @relation("WithdrawalReviewer", fields: [reviewedById], references: [id], onDelete: Restrict)
+  rewards      InvitationReward[]
+  items        InvitationWithdrawalItem[]
+
+  @@unique([userId, requestKey])
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
+  @@map("invitation_withdrawals")
+}
+
+model InvitationWithdrawalItem {
+  withdrawalId  String               @map("withdrawal_id")
+  invitedUserId String               @map("invited_user_id")
+  withdrawal    InvitationWithdrawal @relation(fields: [withdrawalId], references: [id], onDelete: Restrict)
+  reward        InvitationReward     @relation(fields: [invitedUserId], references: [invitedUserId], onDelete: Restrict)
+
+  @@id([withdrawalId, invitedUserId])
+  @@map("invitation_withdrawal_items")
 }

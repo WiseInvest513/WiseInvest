@@ -3,6 +3,9 @@ import { redirect } from "next/navigation";
 import { BadgeCheck, LockKeyhole, ShieldCheck } from "lucide-react";
 import { WiseIdentityShell } from "@/components/wise-identity-shell";
 import { auth } from "@/auth";
+import { getLoginDestination } from "@/app/login/login-destination";
+import { RegisterInvitationGate } from "./invitation/gate";
+import type { RegisterQuery } from "@/lib/invitations/registration-path";
 import { RegisterForm } from "@/app/register/register-form";
 import { isDatabaseConfigured } from "@/lib/prisma";
 
@@ -18,14 +21,12 @@ export const metadata: Metadata = {
 };
 
 type RegisterPageProps = {
-  searchParams: Promise<{
-    callbackUrl?: string;
-  }>;
+  searchParams: Promise<RegisterQuery>;
 };
 
 export default async function RegisterPage({ searchParams }: RegisterPageProps) {
-  const [{ callbackUrl }, session] = await Promise.all([searchParams, auth()]);
-  const safeCallbackUrl = callbackUrl?.startsWith("/") ? callbackUrl : "/account";
+  const [query, session] = await Promise.all([searchParams, auth()]);
+  const safeCallbackUrl = getLoginDestination(query.callbackUrl);
 
   if (session?.user) {
     redirect(safeCallbackUrl);
@@ -43,12 +44,14 @@ export default async function RegisterPage({ searchParams }: RegisterPageProps) 
         { icon: LockKeyhole, tone: "orange", title: "安全账户", description: "使用 Google、GitHub 或邮箱创建账户。" },
       ]}
     >
-      <RegisterForm
-        callbackUrl={safeCallbackUrl}
-        databaseConfigured={isDatabaseConfigured()}
-        googleEnabled={Boolean(process.env.AUTH_GOOGLE_ID ?? process.env.GOOGLE_CLIENT_ID)}
-        githubEnabled={Boolean(process.env.AUTH_GITHUB_ID ?? process.env.GITHUB_CLIENT_ID)}
-      />
+      <RegisterInvitationGate query={query}>
+        <RegisterForm
+          callbackUrl={safeCallbackUrl}
+          databaseConfigured={isDatabaseConfigured()}
+          googleEnabled={Boolean(process.env.AUTH_GOOGLE_ID ?? process.env.GOOGLE_CLIENT_ID)}
+          githubEnabled={Boolean(process.env.AUTH_GITHUB_ID ?? process.env.GITHUB_CLIENT_ID)}
+        />
+      </RegisterInvitationGate>
     </WiseIdentityShell>
   );
 }

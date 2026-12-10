@@ -2,10 +2,11 @@ import { formatBindingNote, getAdditionalBindingPartner, getBindingNoteError } f
 import { NextResponse, type NextRequest } from "next/server";
 import { auth } from "@/auth";
 import { WISE_DEV_PREVIEW_COOKIE, isDevPreviewCookieValue } from "@/lib/identity/dev-preview";
-import { getPrisma, isDatabaseConfigured } from "@/lib/prisma";
+import { getPrisma } from "@/lib/prisma";
 import { checkVipBindingSubmitLimit } from "@/lib/vip/api-guards";
 import { partnerAccountStatusLabels } from "@/lib/vip/status";
 import { getPartnerIdentifierError, normalizePartnerIdentifier } from "@/lib/vip/partner-identifier";
+import { invalidWechatCityMessage, invalidWechatMessage, normalizeWechatCity, normalizeWechatId } from "@/lib/vip/wechat-contact";
 
 export const runtime = "nodejs";
 
@@ -21,12 +22,17 @@ export async function POST(request: NextRequest) {
   const limitedResponse = await checkVipBindingSubmitLimit(request, userId);
   if (limitedResponse) return limitedResponse;
 
-  const body = (await request.json()) as {
+  const body = (await request.json().catch(() => null)) as {
     partnerSlug?: string;
     externalIdentifier?: string;
     userNote?: string;
     platformName?: string;
-  };
+    wechatId?: unknown;
+    wechatCity?: unknown;
+  } | null;
+  if (!body || typeof body !== "object") {
+    return NextResponse.json({ ok: false, message: "请检查提交资料。" }, { status: 400 });
+  }
 
   const partnerSlug = typeof body.partnerSlug === "string" ? body.partnerSlug.trim() : "";
   const rawIdentifier = typeof body.externalIdentifier === "string" ? body.externalIdentifier : "";
@@ -59,7 +65,18 @@ export async function POST(request: NextRequest) {
 
   const userNote = formatBindingNote(partnerSlug, rawNote, platformName);
 
-  if (isDevPreview && !isDatabaseConfigured()) {
+  // Older callers may still submit account-only applications.
+  const hasContact = Object.hasOwn(body, "wechatId") || Object.hasOwn(body, "wechatCity");
+  const wechatId = normalizeWechatId(body.wechatId);
+  const wechatCity = normalizeWechatCity(body.wechatCity);
+  if (hasContact && !wechatId) {
+    return NextResponse.json({ ok: false, message: wechatId === undefined ? invalidWechatMessage : "请填写个人微信号。" }, { status: 400 });
+  }
+  if (hasContact && !wechatCity) {
+    return NextResponse.json({ ok: false, message: wechatCity === undefined ? invalidWechatCityMessage : "请填写所在城市。" }, { status: 400 });
+  }
+
+  if (!session?.user?.id) {
     return NextResponse.json({
       ok: true,
       partnerAccount: {
@@ -111,41 +128,7 @@ export async function POST(request: NextRequest) {
     },
   });
 
-  if (existing) {
-    if (existing.status === "REJECTED" || existing.status === "NEEDS_REVIEW") {
-      const partnerAccount = await prisma.partnerAccount.update({
-        where: { id: existing.id },
-        data: {
-          userNote,
-          status: "PENDING",
-          submittedAt: new Date(),
-          verifiedAt: null,
-          verifiedById: null,
-        },
-        select: {
-          id: true,
-          status: true,
-        },
-      });
-
-      await prisma.auditLog.create({
-        data: {
-          actorUserId: userId,
-          targetUserId: userId,
-          action: "PARTNER_ACCOUNT_SUBMITTED",
-          metadata: {
-            partnerSlug,
-            partnerAccountId: partnerAccount.id,
-            resubmitted: true,
-            previousStatus: existing.status,
-            previousReviewNote: existing.reviewNote,
-          },
-        },
-      });
-
-      return NextResponse.json({ ok: true, partnerAccount, resubmitted: true });
-    }
-
+  if (existing && existing.status !== "REJECTED" && existing.status !== "NEEDS_REVIEW") {
     return NextResponse.json(
       {
         ok: false,
@@ -157,31 +140,45 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const partnerAccount = await prisma.partnerAccount.create({
-    data: {
-      userId,
-      partnerId: partner.id,
-      externalIdentifier,
-      userNote,
-      status: "PENDING",
-    },
-    select: {
-      id: true,
-      status: true,
-    },
-  });
+  try {
+    const partnerAccount = await prisma.$transaction(async (tx) => {
+      const select = { id: true, status: true } as const;
+      const account = existing
+        ? await tx.partnerAccount.update({
+            where: { id: existing.id, status: existing.status },
+            data: { userNote, status: "PENDING", submittedAt: new Date(), verifiedAt: null, verifiedById: null },
+            select,
+          })
+        : await tx.partnerAccount.create({
+            data: { userId, partnerId: partner.id, externalIdentifier, userNote, status: "PENDING" },
+            select,
+          });
 
-  await prisma.auditLog.create({
-    data: {
-      actorUserId: userId,
-      targetUserId: userId,
-      action: "PARTNER_ACCOUNT_SUBMITTED",
-      metadata: {
-        partnerSlug,
-        partnerAccountId: partnerAccount.id,
-      },
-    },
-  });
+      if (wechatId && wechatCity) {
+        const data = { wechatId, wechatCity };
+        await tx.user.update({ where: { id: userId }, data });
+        await tx.vipExchangeRecord.updateMany({ where: { userId }, data });
+      }
 
-  return NextResponse.json({ ok: true, partnerAccount });
+      await tx.auditLog.create({
+        data: {
+          actorUserId: userId,
+          targetUserId: userId,
+          action: "PARTNER_ACCOUNT_SUBMITTED",
+          metadata: {
+            partnerSlug,
+            partnerAccountId: account.id,
+            ...(existing ? { resubmitted: true, previousStatus: existing.status, previousReviewNote: existing.reviewNote } : {}),
+          },
+        },
+      });
+      return account;
+    });
+    return NextResponse.json({ ok: true, partnerAccount, ...(existing ? { resubmitted: true } : {}) });
+  } catch (error) {
+    if (error && typeof error === "object" && "code" in error && (error.code === "P2002" || error.code === "P2025")) {
+      return NextResponse.json({ ok: false, message: "申请状态刚刚发生变化，请刷新后查看审核进度。" }, { status: 409 });
+    }
+    return NextResponse.json({ ok: false, message: "提交失败，请稍后再试。" }, { status: 500 });
+  }
 }

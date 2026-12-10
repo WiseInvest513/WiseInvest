@@ -1,4 +1,6 @@
+import type { Prisma } from "@prisma/client";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdminShell } from "@/app/admin/admin-shell";
 import { MembershipForm } from "@/app/admin/users/[id]/membership-form";
@@ -8,8 +10,8 @@ import { getLoginProviderLabels } from "@/lib/auth/provider-display";
 import { formatAcquisitionAttribution } from "@/lib/auth/acquisition-source";
 import { requireAdminStaffUser } from "@/lib/identity/current-user";
 import { getDevPreviewUserDetail } from "@/lib/identity/dev-preview-data";
-import { isDevPreviewAdminSession } from "@/lib/identity/dev-preview-server";
-import { getPrisma, isDatabaseConfigured } from "@/lib/prisma";
+import { formatRegistrationTimestamp } from "@/lib/identity/registration-stats";
+import { getPrisma } from "@/lib/prisma";
 import { membershipTierLabels, partnerAccountStatusLabels, partnerTypeLabels } from "@/lib/vip/status";
 
 export const dynamic = "force-dynamic";
@@ -29,83 +31,105 @@ type AdminUserDetailPageProps = {
   }>;
 };
 
+const userDetailSelect = {
+  id: true,
+  wiseUserId: true,
+  email: true,
+  name: true,
+  wechatId: true,
+  wechatCity: true,
+  membershipTier: true,
+  role: true,
+  acquisitionSource: true,
+  acquisitionSite: true,
+  acquisitionContent: true,
+  createdAt: true,
+  accounts: {
+    select: {
+      provider: true,
+      type: true,
+    },
+  },
+  partnerAccounts: {
+    select: {
+      id: true,
+      externalIdentifier: true,
+      status: true,
+      userNote: true,
+      reviewNote: true,
+      submittedAt: true,
+      verifiedAt: true,
+      partner: {
+        select: {
+          name: true,
+          type: true,
+        },
+      },
+    },
+    orderBy: { submittedAt: "desc" },
+  },
+  entitlements: {
+    select: {
+      id: true,
+      key: true,
+      source: true,
+      startsAt: true,
+      expiresAt: true,
+    },
+    orderBy: { createdAt: "desc" },
+  },
+  targetAuditLogs: {
+    select: {
+      id: true,
+      action: true,
+      metadata: true,
+      createdAt: true,
+      actorUser: {
+        select: {
+          email: true,
+          wiseUserId: true,
+        },
+      },
+    },
+    orderBy: { createdAt: "desc" },
+    take: 20,
+  },
+} satisfies Prisma.UserSelect;
+
+async function readUserDetail(id: string, isAssistant: boolean) {
+  const users = getPrisma().user;
+  if (isAssistant) {
+    const user = await users.findUnique({ where: { id }, select: userDetailSelect });
+    return user && { ...user, receivedInvitation: null };
+  }
+  return users.findUnique({
+    where: { id },
+    select: {
+      ...userDetailSelect,
+      receivedInvitation: {
+        select: {
+          createdAt: true,
+          inviter: { select: { id: true, wiseUserId: true, name: true } },
+        },
+      },
+    },
+  });
+}
+
 export default async function AdminUserDetailPage({ params }: AdminUserDetailPageProps) {
   const adminUser = await requireAdminStaffUser();
   const isAssistant = isAdminAssistantRole(adminUser.role);
   const { id } = await params;
-  const isMockAdmin = await isDevPreviewAdminSession();
   const user =
-    isMockAdmin && !isDatabaseConfigured()
+    adminUser.id === "dev_mock_user"
       ? getDevPreviewUserDetail(id)
-      : await getPrisma().user.findUnique({
-          where: { id },
-          select: {
-            id: true,
-            wiseUserId: true,
-            email: true,
-            name: true,
-            wechatId: true,
-            wechatCity: true,
-            membershipTier: true,
-            role: true,
-            acquisitionSource: true,
-            acquisitionSite: true,
-            acquisitionContent: true,
-            createdAt: true,
-            accounts: {
-              select: {
-                provider: true,
-                type: true,
-              },
-            },
-            partnerAccounts: {
-              select: {
-                id: true,
-                externalIdentifier: true,
-                status: true,
-                userNote: true,
-                reviewNote: true,
-                submittedAt: true,
-                verifiedAt: true,
-                partner: {
-                  select: {
-                    name: true,
-                    type: true,
-                  },
-                },
-              },
-              orderBy: { submittedAt: "desc" },
-            },
-            entitlements: {
-              select: {
-                id: true,
-                key: true,
-                source: true,
-                startsAt: true,
-                expiresAt: true,
-              },
-              orderBy: { createdAt: "desc" },
-            },
-            targetAuditLogs: {
-              select: {
-                id: true,
-                action: true,
-                metadata: true,
-                createdAt: true,
-                actorUser: {
-                  select: {
-                    email: true,
-                    wiseUserId: true,
-                  },
-                },
-              },
-              orderBy: { createdAt: "desc" },
-              take: 20,
-            },
-          },
-        });
+      : await readUserDetail(id, isAssistant);
 
   if (!user) notFound();
+
+  const invitation = isAssistant ? null : user.receivedInvitation;
+  const inviterName = invitation?.inviter.name?.trim();
+  const attributedAt = invitation && formatRegistrationTimestamp(invitation.createdAt);
 
   return (
     <AdminShell role={adminUser.role}>
@@ -116,6 +140,30 @@ export default async function AdminUserDetailPage({ params }: AdminUserDetailPag
           <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">
             注册来源：<span className="font-black text-slate-950 dark:text-white">{formatAcquisitionAttribution(user)}</span>
           </p>
+          {!isAssistant && (
+            <dl aria-label="邀请归因" className="mt-4 grid gap-3 border-t border-[var(--sample-line)] pt-4 text-sm sm:grid-cols-2">
+              <div className="min-w-0">
+                <dt className="text-xs text-[var(--sample-muted)]">邀请人（上级）</dt>
+                <dd className="mt-1">
+                  {invitation ? (
+                    <Link href={`/admin/users/${encodeURIComponent(invitation.inviter.id)}`} prefetch={false}
+                      className="inline-flex flex-wrap items-baseline gap-x-2 break-all font-semibold text-[var(--sample-blue-ink)] hover:underline">
+                      {inviterName && <span>{inviterName}</span>}
+                      <span className="font-mono">{invitation.inviter.wiseUserId}</span>
+                    </Link>
+                  ) : <span className="text-[var(--sample-muted)]">暂无邀请记录</span>}
+                </dd>
+              </div>
+              {invitation && attributedAt && (
+                <div>
+                  <dt className="text-xs text-[var(--sample-muted)]">归因时间（北京时间）</dt>
+                  <dd className="mt-1 font-medium tabular-nums">
+                    <time dateTime={invitation.createdAt.toISOString()}>{attributedAt.date} {attributedAt.time}</time>
+                  </dd>
+                </div>
+              )}
+            </dl>
+          )}
         </section>
 
         <section className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">

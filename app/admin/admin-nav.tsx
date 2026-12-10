@@ -31,6 +31,7 @@ const adminGroups = [
       { href: "/admin/users", label: "用户查询", icon: Users, assistant: true },
       { href: "/admin/share-links", label: "分享链接", icon: Share2, assistant: true },
       { href: "/admin/vip-management", label: "VIP 管理", icon: BadgeDollarSign },
+      { href: "/admin/invitations", label: "邀请与结算", icon: Waypoints },
     ],
   },
   {

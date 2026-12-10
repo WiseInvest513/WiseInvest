@@ -1,3 +1,4 @@
+import { createUserWithInvitation } from "@/lib/invitations/attribution";
 import { getPrisma } from "@/lib/prisma";
 import { hashPassword } from "@/lib/auth/password";
 import { acquisitionAttributionCreateData, type AcquisitionAttributionInput } from "@/lib/auth/acquisition-source";
@@ -45,14 +46,12 @@ export async function findOrCreateEmailUser(email: string, options?: Acquisition
     return user;
   }
 
-  const user = await prisma.user.create({
-    data: {
-      email: normalizedEmail,
-      emailVerified: new Date(),
-      wiseUserId: generateWiseUserId(),
-      role: isInitialAdminEmail(normalizedEmail) ? "ADMIN" : "USER",
-      ...acquisitionAttributionCreateData(options),
-    },
+  const user = await createUserWithInvitation(prisma, {
+    email: normalizedEmail,
+    emailVerified: new Date(),
+    wiseUserId: generateWiseUserId(),
+    role: isInitialAdminEmail(normalizedEmail) ? "ADMIN" : "USER",
+    ...acquisitionAttributionCreateData(options),
   });
 
   await markAccountLogin(user.id, "email-otp", normalizedEmail);
@@ -114,15 +113,13 @@ export async function registerEmailPasswordUser(email: string, password: string,
           passwordHash,
         },
       })
-    : await prisma.user.create({
-        data: {
-          email: normalizedEmail,
-          emailVerified: new Date(),
-          passwordHash,
-          wiseUserId: generateWiseUserId(),
-          role: isInitialAdminEmail(normalizedEmail) ? "ADMIN" : "USER",
-          ...acquisitionAttributionCreateData(options),
-        },
+    : await createUserWithInvitation(prisma, {
+        email: normalizedEmail,
+        emailVerified: new Date(),
+        passwordHash,
+        wiseUserId: generateWiseUserId(),
+        role: isInitialAdminEmail(normalizedEmail) ? "ADMIN" : "USER",
+        ...acquisitionAttributionCreateData(options),
       });
 
   await markAccountLogin(user.id, "password", normalizedEmail);

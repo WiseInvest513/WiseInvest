@@ -1,13 +1,14 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { validatePasswordStrength } from "@/lib/auth/password";
 import { normalizeEmail, verifyEmailOtp } from "@/lib/email/otp";
 import { getAcquisitionAttributionFromCookieHeader } from "@/lib/auth/acquisition-source";
+import { INVITATION_COOKIE } from "@/lib/invitations/attribution";
 import { registerEmailPasswordUser } from "@/lib/identity/users";
 import { isDatabaseConfigured } from "@/lib/prisma";
 
 export const runtime = "nodejs";
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
   try {
     if (!isDatabaseConfigured()) {
       return NextResponse.json({ ok: false, message: "DATABASE_URL is not configured." }, { status: 503 });
@@ -32,7 +33,9 @@ export async function POST(request: Request) {
     }
 
     await registerEmailPasswordUser(email, password, getAcquisitionAttributionFromCookieHeader(request.headers.get("cookie")));
-    return NextResponse.json({ ok: true });
+    const response = NextResponse.json({ ok: true });
+    if (request.cookies.has(INVITATION_COOKIE)) response.cookies.delete(INVITATION_COOKIE);
+    return response;
   } catch (error) {
     const message = error instanceof Error ? error.message : "注册失败，请稍后再试。";
     return NextResponse.json({ ok: false, message }, { status: 400 });

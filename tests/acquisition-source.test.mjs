@@ -19,6 +19,10 @@ function loadModule(filename, overrides = {}) {
   const loadedModule = { exports: {} };
   const localRequire = (name) => {
     if (Object.hasOwn(overrides, name)) return overrides[name];
+    if (name === "@/lib/invitations/attribution") return loadModule("lib/invitations/attribution.ts", {
+      "node:crypto": require("node:crypto"),
+      "next/headers": { cookies: async () => new Map() },
+    });
     throw new Error(`Unexpected import in isolated acquisition source test: ${name}`);
   };
   new Function("require", "module", "exports", compiled)(

@@ -1,6 +1,7 @@
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import type { Adapter, AdapterUser } from "next-auth/adapters";
 import type { PrismaClient } from "@prisma/client";
+import { createUserWithInvitation } from "@/lib/invitations/attribution";
 import { cookies } from "next/headers";
 import { acquisitionAttributionCreateData, getAcquisitionAttributionFromCookieStore } from "@/lib/auth/acquisition-source";
 import { generateWiseUserId, isInitialAdminEmail } from "@/lib/identity/user-id";
@@ -19,16 +20,14 @@ export function WisePrismaAdapter(prisma: PrismaClient): Adapter {
   return {
     ...baseAdapter,
     async createUser(user) {
-      const createdUser = await prisma.user.create({
-        data: {
-          email: user.email,
-          emailVerified: user.emailVerified,
-          image: user.image,
-          name: user.name,
-          wiseUserId: generateWiseUserId(),
-          role: isInitialAdminEmail(user.email) ? "ADMIN" : "USER",
-          ...acquisitionAttributionCreateData(await readRequestAcquisitionAttribution()),
-        },
+      const createdUser = await createUserWithInvitation(prisma, {
+        email: user.email,
+        emailVerified: user.emailVerified,
+        image: user.image,
+        name: user.name,
+        wiseUserId: generateWiseUserId(),
+        role: isInitialAdminEmail(user.email) ? "ADMIN" : "USER",
+        ...acquisitionAttributionCreateData(await readRequestAcquisitionAttribution()),
       });
 
       await prisma.auditLog

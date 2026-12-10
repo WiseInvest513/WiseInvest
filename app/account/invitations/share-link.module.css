@@ -1,0 +1,96 @@
+.share {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+  margin-block: 13px 12px;
+}
+
+.linkRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 4px 4px 12px;
+  border: 1px solid var(--sample-blue-line);
+  border-radius: 10px;
+  background: linear-gradient(110deg, var(--sample-canvas), var(--sample-paper) 85%);
+}
+
+.linkIcon, .codeRow label, .copyLink, .copyCode {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.linkIcon { color: var(--sample-blue-ink); }
+.url, .code {
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--sample-ink);
+  opacity: 1;
+  -webkit-text-fill-color: currentColor;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.url {
+  width: 100%;
+  padding-block: 7px;
+  font-size: 13px;
+  text-overflow: ellipsis;
+}
+.copyLink, .copyCode {
+  justify-content: center;
+  border: 0;
+  cursor: pointer;
+  font-weight: 650;
+}
+.copyLink {
+  min-height: 36px;
+  padding-inline: 12px;
+  border-radius: 7px;
+  background: var(--site-action);
+  color: white;
+  font-size: 13px;
+}
+.copyLink:enabled:hover { background: var(--site-action-hover); }
+.copyLink:disabled { cursor: default; background: var(--sample-blue-tint); color: var(--sample-blue-ink); }
+
+.codeRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding-inline: 3px;
+}
+.codeRow label, .feedback { color: var(--sample-muted); font-size: 12px; }
+.codeRow label svg { color: var(--sample-blue-ink); }
+.code {
+  box-sizing: content-box;
+  width: 7.1ch;
+  padding: 3px 7px;
+  border: 1px dashed var(--sample-blue-line);
+  border-radius: 5px;
+  font-size: 13px;
+  line-height: 1.25;
+  letter-spacing: .1em;
+  font-weight: 700;
+}
+.copyCode {
+  min-height: 30px;
+  padding: 3px 5px;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--sample-blue-ink);
+  font-size: 12px;
+}
+.copyCode:enabled:hover { background: var(--sample-blue-tint); }
+.copyCode:disabled { cursor: default; color: var(--sample-muted); }
+.feedback { margin: 0; }
+
+@media (max-width: 360px) {
+  .linkRow { gap: 6px; padding-inline-start: 8px; }
+  .copyLink { padding-inline: 9px; }
+  .linkWord { display: none; }
+  .url { font-size: 12px; }
+}

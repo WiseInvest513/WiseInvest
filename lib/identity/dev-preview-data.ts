@@ -1,6 +1,11 @@
 import { defaultWiseVipPartners } from "@/lib/vip/partners";
 
 const now = new Date("2026-08-28T10:00:00.000Z");
+const invitationDemoInviter = {
+  id: "dev_member_user",
+  wiseUserId: "YVIPMEMBER",
+  name: "已通过 VIP 用户",
+};
 
 export const devPreviewPartnerAccounts = [
   {
@@ -56,6 +61,7 @@ export const devPreviewUsers = [
     membershipTier: "VIP_PLUS" as const,
     role: "ADMIN" as const,
     createdAt: now,
+    receivedInvitation: null,
     accounts: [{ provider: "google" }],
     _count: {
       partnerAccounts: 2,
@@ -72,6 +78,7 @@ export const devPreviewUsers = [
     membershipTier: "MEMBER" as const,
     role: "USER" as const,
     createdAt: now,
+    receivedInvitation: { createdAt: now, inviter: invitationDemoInviter },
     accounts: [{ provider: "password" }],
     _count: {
       partnerAccounts: 0,
@@ -79,15 +86,14 @@ export const devPreviewUsers = [
     },
   },
   {
-    id: "dev_member_user",
-    wiseUserId: "YVIPMEMBER",
+    ...invitationDemoInviter,
     email: "vip.member@wise-invest.local",
-    name: "已通过 VIP 用户",
     wechatId: "WisePreview520",
     wechatCity: "深圳",
     membershipTier: "VIP" as const,
     role: "USER" as const,
     createdAt: now,
+    receivedInvitation: null,
     accounts: [{ provider: "google" }],
     _count: {
       partnerAccounts: 1,
@@ -104,6 +110,7 @@ export const devPreviewUsers = [
     membershipTier: "VIP_PLUS" as const,
     role: "USER" as const,
     createdAt: now,
+    receivedInvitation: { createdAt: now, inviter: invitationDemoInviter },
     accounts: [{ provider: "github" }],
     _count: {
       partnerAccounts: 2,
@@ -120,6 +127,7 @@ export const devPreviewUsers = [
     membershipTier: "MEMBER" as const,
     role: "USER" as const,
     createdAt: now,
+    receivedInvitation: null,
     accounts: [{ provider: "password" }],
     _count: {
       partnerAccounts: 1,
@@ -197,6 +205,7 @@ export function getDevPreviewUserDetail(id: string) {
     acquisitionSite: null,
     acquisitionContent: null,
     createdAt: user.createdAt,
+    receivedInvitation: user.receivedInvitation,
     accounts: user.accounts,
     partnerAccounts:
       user.id === "dev_plain_member_user"

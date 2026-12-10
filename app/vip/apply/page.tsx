@@ -5,12 +5,8 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, BookOpen, ChartNoAxesCombined, MessagesSquare, Plus } from "lucide-react";
 import vipEntry from "@/components/vip-entry.module.css";
 import { BindingForm } from "@/app/account/vip/binding-form";
-import { getContentViewerTier } from "@/lib/identity/content-viewer";
-import { getProductVipApplyHref, vipApplyPath } from "@/lib/article-vip-invitation";
-import { registrationChannels } from "@/lib/registration-channels";
-import { additionalBindingPartners, OTHER_BINDING_SLUG } from "@/lib/vip/binding-platforms";
-import { getEnabledVipPartners, getPartnerDisplayConfig } from "@/lib/vip/partners";
-import { perks } from "@/lib/perks-data";
+import { getCurrentWiseUser } from "@/lib/identity/current-user";
+import { getVipApplicationOptions } from "@/lib/vip/application-options";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "申请 Wise VIP", description: "了解会员权益，使用合作账户提交 Wise VIP 资格核验。" };
@@ -22,17 +18,7 @@ const benefits = [
 ];
 
 export default async function VipApplyPage({ searchParams }: { searchParams: Promise<{ partner?: string | string[] }> }) {
-  const [params, tier, partners] = await Promise.all([searchParams, getContentViewerTier(), getEnabledVipPartners()]);
-  const options = partners.filter(p => p.type !== "OTHER" || p.slug === OTHER_BINDING_SLUG).map(p => {
-    const channel = Object.values(registrationChannels).find(c => getProductVipApplyHref(c.name) === vipApplyPath(p.slug));
-    const display = getPartnerDisplayConfig(p);
-    return {
-      slug: p.slug, name: p.name, type: p.type, referralCode: channel && "code" in channel ? channel.code : p.referralCode,
-      identifierLabel: display.identifierLabel, identifierPlaceholder: display.identifierPlaceholder,
-      tutorialHref: channel?.tutorial ?? additionalBindingPartners.find(item => item.slug === p.slug)?.tutorialHref
-        ?? (p.type === "EXCHANGE" ? perks.find(item => item.category === "Crypto" && item.id === p.slug)?.tutorialLink : null) ?? null,
-    };
-  });
+  const [params, user, options] = await Promise.all([searchParams, getCurrentWiseUser(), getVipApplicationOptions()]);
   const requested = typeof params.partner === "string" ? params.partner : "";
   const selected = options.find(p => p.slug === requested);
   return <div className={styles.page}>
@@ -75,7 +61,8 @@ export default async function VipApplyPage({ searchParams }: { searchParams: Pro
             <Link href="/account/vip">查看进度 <ArrowUpRight size={13} /></Link>
           </div>
           {requested && !selected && <p role="status" className={styles.unavailable}>这个平台暂未开放申请。你可以选择下方其他已开户的平台。</p>}
-          <BindingForm key={requested} partners={options} signedIn={Boolean(tier)} initialPartnerSlug={selected?.slug} />
+          <BindingForm key={requested} partners={options} signedIn={Boolean(user)} initialPartnerSlug={selected?.slug}
+            initialWechatId={user?.wechatId} initialWechatCity={user?.wechatCity} />
         </section>
       </div>
     </div>

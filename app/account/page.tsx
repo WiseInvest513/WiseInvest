@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { ArrowRight, Crown, Settings, ShieldCheck } from "lucide-react";
+import { ArrowRight, Crown, Gift, Settings, ShieldCheck } from "lucide-react";
 import { SignOutButton } from "@/app/account/sign-out-button";
 import { WechatIdForm } from "@/app/account/vip/wechat-id-form";
 import { isAdminStaffRole } from "@/lib/auth/admin-roles";
@@ -78,6 +78,11 @@ export default async function AccountPage() {
                 <Crown size={17} />
                 会员与合作账户
                 <ArrowRight size={15} />
+              </Link>
+              <Link href="/account/invitations">
+                <Gift size={17} aria-hidden="true" />
+                邀请好友
+                <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </nav>
             <div className={styles.signOut}>
