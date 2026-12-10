@@ -123,19 +123,16 @@
 }
 
 .navigationLink:hover,
-.groupButton:hover,
-.categoryLink:hover {
+.groupButton:hover {
   background: var(--directory-hover);
 }
 
-.navigationLink[aria-current="page"],
-.categoryLink[aria-current="page"] {
+.navigationLink[aria-current="page"] {
   background: var(--directory-selected);
   color: var(--directory-accent);
 }
 
-.navigationLink[aria-current="page"]::before,
-.categoryLink[aria-current="page"]::after {
+.navigationLink[aria-current="page"]::before {
   position: absolute;
   top: 50%;
   left: 0;
@@ -217,14 +214,37 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 9px;
-  border-radius: 5px;
+  min-height: 36px;
+  padding: 3px 0;
+  border-radius: 999px;
   color: var(--directory-muted);
   font-size: 14px;
   font-weight: 400;
   line-height: 22px;
   text-decoration: none;
-  transition: background-color 150ms ease, color 150ms ease;
+  transition: color 150ms ease;
+}
+
+/* Keep the full row clickable while the highlight hugs its text and count. */
+.categoryLink > span {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px 9px;
+  border-radius: 999px;
+  transition: background-color 150ms ease;
+}
+
+.categoryLink:hover > span {
+  background: var(--directory-hover);
+}
+
+.categoryLink[aria-current="page"] {
+  color: var(--directory-accent);
+}
+
+.categoryLink[aria-current="page"] > span {
+  background: var(--directory-selected);
 }
 
 .categoryIcon {
@@ -488,6 +508,7 @@
   .navigationLink,
   .groupButton,
   .categoryLink,
+  .categoryLink > span,
   .categoryIcon,
   .chevron {
     transition: none;
