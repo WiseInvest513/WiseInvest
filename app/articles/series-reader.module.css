@@ -109,16 +109,19 @@ a.chapter:hover { background: var(--directory-hover); }
 .introduction { display: flex; align-items: flex-start; gap: 12px; margin-top: 22px; padding: 16px 18px; border: 1px solid var(--series-step-line, #eee3cc); border-radius: 12px; background: var(--series-step, #f8f3e7); }
 .introduction > span:first-child { flex: none; }
 .introduction > span:last-child { min-width: 0; }
-.introActions { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; margin-top: 23px; }
-.introActions > span { color: var(--library-muted); font-size: 12px; }
-.introVip { margin-left: auto; }
-@media (max-width: 767px) { .introActions > .introVip { width: 100%; } }
+.introActions { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 12px; margin-top: 23px; }
+.introActionGroup { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; min-width: 0; }
+.introActionGroup > span { margin-left: auto; color: var(--library-muted); font-size: 12px; white-space: nowrap; }
+.introActions > .introVip { width: 100%; max-width: none; justify-self: stretch; padding-block: 11px; }
+@media (max-width: 767px) {
+  .introActionGroup > span { margin-left: 0; flex-basis: 100%; white-space: normal; }
+}
 .start { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 10px 16px; border: 1px solid #d9af46; border-radius: 6px; background: #f8d366; color: #352c17; font-size: 13px; font-weight: 500; transition: background 160ms ease; }
 .start:hover { background: #f3c64b; }
 .favoriteButton { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 14px; border: 1px solid var(--library-line); border-radius: 6px; background: transparent; color: var(--library-ink); font-size: 13px; font-weight: 500; transition: border-color 160ms ease, color 160ms ease; }
 .favoriteButton:hover, .favoriteButton[aria-pressed="true"] { border-color: var(--library-gold); color: var(--library-gold); }
 .favoriteButton:disabled { opacity: .55; cursor: wait; }
-.introActions > .favoriteError { flex-basis: 100%; color: var(--library-gold); }
+.introActionGroup > .favoriteError { flex-basis: 100%; color: var(--library-gold); }
 .overview .caution { margin-top: 18px; font-size: 11px; color: var(--library-muted); }
 .caution a { display: inline-flex; align-items: center; gap: 3px; margin-left: 8px; color: var(--library-gold); }
 .learning { padding: 28px 0 30px; border-bottom: 1px solid var(--library-line); }
@@ -248,7 +251,6 @@ a.articleEntry:hover h3 { color: var(--library-gold); }
   .pageLayout .productTitle { gap: 10px; }
   .pageLayout .brandMark { width: 40px; height: 40px; flex-basis: 40px; }
   .pageLayout .introActions { gap: 10px 16px; }
-  .pageLayout .introActions > span { flex-basis: 100%; }
   .pathOverview .stageTabs { gap: 3px; padding: 10px 0; }
   .pathOverview .stageTabs a { padding: 5px 6px; font-size: 11px; min-height: 40px; }
   .pathOverview .stageTabs svg { display: none; }
