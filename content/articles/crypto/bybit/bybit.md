@@ -75,6 +75,8 @@ Bybit 的交易、赚币与活动入口需要分别理解：现货是两种资�
 
 官方充值说明强调资产、网络、最低金额及附加标签等要求；错用网络或遗漏标签可能造成损失。[Bybit 充值说明](https://www.bybit.com/en/help-center/article/How-to-make-a-deposit)
 
+![Bybit 充值进度教学示意：按同一笔转账的提币记录、链上确认和 Bybit 充值记录核对。](/images/articles/crypto-reading-diagrams/g2-bybit-deposit-status.webp)
+
 原稿收到 **100U** 是当时那笔记录，不是统一开户门槛。网络拥堵、提币审核和手续费都会影响结果，不能把它写成“秒到、无损耗”。
 
 ## 五、现货买卖与资金转出的文字流程
@@ -82,6 +84,8 @@ Bybit 的交易、赚币与活动入口需要分别理解：现货是两种资�
 ### 收到了 USDT，为什么现货显示没有可用余额？
 
 在 App 右下角打开“资产”，看 USDT 在**资金账户（Funding Account）**还是**统一交易账户（UTA）**。如果已在 UTA 可用，直接去现货页；若记在资金账户，点“划转”，从资金账户转入统一交易账户，币种选 USDT，输入数量并确认。这一步只在本人账户之间调拨，无需链上地址。若可划转金额比总额小，点金额旁的问号查看被冻结的部分；完成后从划转记录看方向和数量，再回下单页核对可用 USDT。[Bybit 账户划转图解](https://www.bybit.com/en/help-center/article/How-to-Transfer-Assets-on-Bybit)
+
+![Bybit 站内划转教学示意：USDT 在资金账户时，先核对划入统一交易账户的方向和金额，再查订单页可用额。](/images/articles/crypto-reading-diagrams/g2-bybit-funding-to-uta.webp)
 
 ### 先确认订单买的是什么
 

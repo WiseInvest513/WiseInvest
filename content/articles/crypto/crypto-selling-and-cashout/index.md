@@ -31,6 +31,8 @@ readTime: 9
 
 先打开资产明细，读清币种代码与所在账户。美元符号下的折算总值，可能只是显示单位，不能用来证明账户已经有可以银行提现的美元余额。
 
+![卖出 BTC 后的三种记录示意：BTC/USDT 成交得到的是 USDT，兑换后才有法币余额，提现后仍要有本人银行的入账记录。](/images/articles/crypto-reading-diagrams/crypto-selling-and-cashout-balances.webp)
+
 如果还不会检查现货成交，可以先完成这一课：
 
 [第一笔现货买卖](/articles/bitcoin-spot-limit-and-market-orders?series=crypto-basics){card}

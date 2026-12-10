@@ -28,6 +28,8 @@ readTime: 9
 
 在浏览器搜索框粘贴完整哈希，进入交易详情。搜不到时，先查是否选错网络、复制了订单号、发送端仍在审核或该浏览器尚未同步，再联系发送端核对。**查无结果，不足以证明资金已经丢失。** [Etherscan 查询说明](https://info.etherscan.com/viewing-transactions-on-etherscan/?id=50)
 
+![平台订单号和链上 TxID 的用途。前者向发送平台查订单，后者在实际发送网络查询状态、收款人和数量。](/images/articles/wallet-fieldnotes/explorer-identifiers.webp)
+
 页面上的广告、评论和陌生链接不是处理工单。查询过程中若有人要求连接钱包“修复到账”或付钱“同步余额”，先停止，回到自己核实的官方支持入口。
 
 ## 二、读交易页，先找六个关键位置
@@ -78,6 +80,8 @@ Ethereum 的交易文档把 value 定义为交易附带的 ETH 数量，也区�
 用普通 Ethereum 交易做一道算术题：假设 Gas Used 为 50,000，实际 Gas 价格为 20 Gwei。1 Gwei＝0.000000001 ETH，所以费用为：
 
 **50,000 × 20 × 0.000000001＝0.001 ETH。**
+
+![Ethereum 费用演算。50,000 单位实际 Gas 乘以 20 Gwei，得到 0.001 ETH。](/images/articles/wallet-fieldnotes/explorer-gas-equation.webp)
 
 不要再把 0.001 ETH 从代币数量里扣一遍。本例发送 25 个代币，与支付 0.001 ETH，是两种资产的变动。若是交易所提币，还应把平台收取的提币费与链上实际 Gas 分开，不能假定平台向你收的费用等于这一条链上账单。
 

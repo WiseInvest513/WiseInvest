@@ -57,6 +57,8 @@ readTime: 9
 
 完成后，留下可以复查的结果：安全页显示什么方式已启用、备用方式位于哪个设备、官方恢复入口在哪里。这些说明不需要包含密码、验证码或密钥。
 
+![加密交易所安全层次教学示意：先确认邮箱可恢复，再确认交易所登录凭证和资金操作保护分别启用。](/images/articles/crypto-reading-diagrams/g2-security-credential-layers.webp)
+
 有的平台把登录、资金操作和恢复机制分别配置。例如 Kraken 的[验证器设置说明](https://support.kraken.com/articles/360000572186-using-an-authenticator-app-for-two-factor-authentication-2fa-)列出不同用途的验证功能。不能因为登录已经弹出验证码，就推断所有敏感操作都受同样保护。
 
 ## 四、换手机前怎样验证恢复路线

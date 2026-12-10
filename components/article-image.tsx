@@ -31,7 +31,7 @@ export function ArticleImage({ src, alt, guide = false, unfold = false }: { src:
   const [layout, setLayout] = useState({ width: 0, limit: 448 });
   const [expanded, setExpanded] = useState(false);
   const [open, setOpen] = useState(false);
-  const [zoomed, setZoomed] = useState(false);
+  const [viewMode, setViewMode] = useState<"fit" | "read" | "original">("fit");
   const previewRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -42,7 +42,7 @@ export function ArticleImage({ src, alt, guide = false, unfold = false }: { src:
   const titleId = useId();
   const ready = size.src === src && size.width > 0;
   const long = !unfold && ready && shouldFoldArticleImage(size.width, size.height, layout.width || 896, layout.limit, guide, alt);
-  const scrollable = long || (ready && size.height / size.width >= 1.25);
+  const portrait = ready && size.height / size.width >= 1.25;
   const label = alt || "文章配图";
 
   useEffect(() => {
@@ -86,8 +86,12 @@ export function ArticleImage({ src, alt, guide = false, unfold = false }: { src:
 
   const openViewer = (event: React.MouseEvent<HTMLElement>) => {
     triggerRef.current = event.currentTarget;
-    setZoomed(false);
+    setViewMode("fit");
     setOpen(true);
+  };
+  const changeViewMode = (mode: typeof viewMode) => {
+    setViewMode(mode);
+    scrollerRef.current?.scrollTo(0, 0);
   };
   const toggleExpanded = () => {
     if (expanded) previewRef.current?.scrollIntoView({ block: "nearest" });
@@ -111,22 +115,31 @@ export function ArticleImage({ src, alt, guide = false, unfold = false }: { src:
         {long && !expanded ? <span className={styles.fade}><span>点击查看完整长图 <span aria-hidden="true">↗</span></span></span> : null}
       </button>
     </div>
-    <dialog ref={dialogRef} aria-labelledby={titleId} className={styles.dialog}
+    <dialog ref={dialogRef} aria-labelledby={titleId} className={styles.dialog} data-portrait={portrait}
       onCancel={event => { event.preventDefault(); setOpen(false); }}
       onClose={() => setOpen(false)}
       onClick={event => { if (event.target === event.currentTarget) setOpen(false); }}>
       {open ? <div className={styles.viewer}>
         <div className={styles.viewerHeader}>
-          <div><p id={titleId}>{label}</p><span>{scrollable ? "上下滚动查看完整长图，可放大查看细节" : "查看完整图片，可放大查看细节"}</span></div>
-          <div className={styles.viewerActions}>
-            <button type="button" aria-pressed={zoomed} onClick={() => setZoomed(value => !value)}>{zoomed ? "适应宽度" : "放大细节"}</button>
-            <a href={src} target="_blank" rel="noopener noreferrer">原图 <span aria-hidden="true">↗</span></a>
-            <button ref={closeRef} type="button" onClick={() => setOpen(false)} aria-label="关闭图片">关闭</button>
+          <div className={styles.viewerTitle}>
+            <p id={titleId}>{label}</p>
+            <button ref={closeRef} type="button" onClick={() => setOpen(false)} aria-label="关闭图片" className={styles.closeButton}>
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="m6 6 12 12M6 18 18 6" /></svg>
+            </button>
           </div>
+          <div className={styles.viewerActions}>
+            <div role="group" aria-label="图片查看方式" className={styles.viewModes}>
+              <button type="button" aria-pressed={viewMode === "fit"} onClick={() => changeViewMode("fit")}>看全图</button>
+              <button type="button" aria-pressed={viewMode === "read"} onClick={() => changeViewMode("read")}>放大阅读</button>
+              <button type="button" aria-pressed={viewMode === "original"} onClick={() => changeViewMode("original")}>原始尺寸</button>
+            </div>
+            <a href={src} target="_blank" rel="noopener noreferrer" aria-label="在新标签页打开原图（可选）">原图 <span aria-hidden="true">↗</span></a>
+          </div>
+          <span className={styles.viewerHint} aria-live="polite">{viewMode === "fit" ? "已显示完整图片，放大阅读可查看文字细节" : "在图片内滑动查看，点击「看全图」恢复完整视图"}</span>
         </div>
-        <div ref={scrollerRef} className={styles.scroller} tabIndex={0} aria-label="完整图片，可滚动查看" data-zoomed={zoomed} data-long={scrollable}>
+        <div ref={scrollerRef} className={styles.scroller} tabIndex={0} aria-label={viewMode === "fit" ? "完整图片" : "放大图片，可滚动查看"} data-view-mode={viewMode}>
           <img src={src} alt={alt} className={styles.fullImage}
-            style={zoomed ? { width: Math.max(size.width, 1200), maxWidth: "none", maxHeight: "none" } : undefined} />
+            style={viewMode === "original" && ready ? { width: size.width } : undefined} />
         </div>
       </div> : null}
     </dialog>

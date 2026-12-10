@@ -92,6 +92,8 @@ readTime: 12
 
 限价单挂上后，100 USDT 可能显示为占用，而 BTC 还没有增加，这可以是正常的未成交状态。如果 0.002 BTC 的委托只成交了 0.0008 BTC，剩余的 0.0012 BTC 可以继续排队，也可以撤掉。撤单后，去成交记录找已经买到的 0.0008 BTC，去可用余额查未成交部分释放的 USDT。
 
+![Gate 部分成交教学算例：0.002 BTC 委托中，0.0008 BTC 已成交，未成交的 0.0012 BTC 撤单后解除对应资金占用。](/images/articles/crypto-reading-diagrams/g2-gate-order-remainder.webp)
+
 成交后打开明细，至少看四个字段：**实际数量、成交均价、手续费金额、手续费扣除币种。** 费用若扣在买到的 BTC 上，持仓净增加量会少于成交量；若扣在其他资产上，去对应账本查。不能只拿“投入 100”减去“当前估值”就断定扣费异常。
 
 [现货限价、市价、部分成交与撤单示例](/articles/bitcoin-spot-limit-and-market-orders){card}
