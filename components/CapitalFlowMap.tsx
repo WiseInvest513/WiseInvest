@@ -1131,11 +1131,11 @@ type CapitalFlowMapProps = {
 const noArticles: SeriesArticle[] = [];
 
 export default function CapitalFlowMap({ mode = "full", articles = noArticles }: CapitalFlowMapProps) {
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "/roadmap";
   const router = useRouter();
   const searchParams = useSearchParams();
   const visualOnly = mode === "visual";
-  const requestedRouteId = searchParams.get("route");
+  const requestedRouteId = searchParams?.get("route") ?? null;
   const [selectedRouteId, setSelectedRouteId] = useState(() => resolveRouteId(requestedRouteId));
   const [routeMenuOpen, setRouteMenuOpen] = useState(false);
   const routeMenuRef = useRef<HTMLDivElement>(null);
@@ -1206,7 +1206,7 @@ export default function CapitalFlowMap({ mode = "full", articles = noArticles }:
     setSelectedRouteId(routeId);
     setRouteMenuOpen(false);
 
-    const params = new URLSearchParams(searchParams.toString());
+    const params = new URLSearchParams(searchParams?.toString());
     params.delete("view");
     if (routeId === "overview") {
       params.delete("route");

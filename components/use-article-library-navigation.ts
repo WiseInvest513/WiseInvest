@@ -13,7 +13,7 @@ const empty: LibraryState = { q: "", topic: "", sort: "" };
 
 /** URL owns filters; session storage remembers only the list's viewport position. */
 export function useArticleLibraryNavigation(pathname: string, pane: RefObject<HTMLElement | null>, isListing: boolean) {
-  const observedSearch = useSearchParams().toString();
+  const observedSearch = useSearchParams()?.toString() ?? "";
   const [state, setState] = useState<LibraryState>(empty);
   const [ready, setReady] = useState(false);
   const restoring = useRef(false);

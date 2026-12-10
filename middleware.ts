@@ -1,4 +1,5 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
+import { reportA7sCrawler } from "@/lib/a7s-crawler";
 import { applyFirstTouchAcquisitionCookie } from "@/lib/auth/acquisition-source";
 import { WISE_DEV_PREVIEW_COOKIE, isDevPreviewCookieValue } from "@/lib/identity/dev-preview";
 import { requiresLoginForContent } from "@/lib/content-access";
@@ -30,7 +31,7 @@ function getAuthResponse(request: NextRequest) {
   return NextResponse.redirect(loginUrl);
 }
 
-export function middleware(request: NextRequest) {
+function routeRequest(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
   if (/^\/(articles|s)(?:\/|$)/.test(pathname)) {
     const path = pathname.replace(/\/$/, "");
@@ -68,6 +69,12 @@ export function middleware(request: NextRequest) {
   }
   const response = getAuthResponse(request);
   applyFirstTouchAcquisitionCookie(request, response);
+  return response;
+}
+
+export function middleware(request: NextRequest, event?: NextFetchEvent) {
+  const response = routeRequest(request);
+  reportA7sCrawler(request, response, event);
   return response;
 }
 

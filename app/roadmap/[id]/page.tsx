@@ -108,7 +108,7 @@ function StepCard({
 
 export default function RoadmapDetailPage() {
   const params = useParams();
-  const roadmapId = params.id as string;
+  const roadmapId = params?.id;
   const roadmap = roadmaps.find((r) => r.id === roadmapId);
 
   const [completedSteps, setCompletedSteps] = useState<Set<string>>(new Set());

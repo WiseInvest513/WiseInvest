@@ -1,6 +1,7 @@
 "use client";
 
 import { CircleAlert } from "lucide-react";
+import { A7sScripts } from "@/components/a7s-scripts";
 import styles from "./status-page.module.css";
 
 export default function GlobalError({ error, reset }: {
@@ -9,6 +10,7 @@ export default function GlobalError({ error, reset }: {
 }) {
   return (
     <html lang="zh-CN">
+      <head><A7sScripts /></head>
       <body className={styles.rootError}>
         <div className={styles.page}>
           <section className={styles.card} role="alert">

@@ -242,7 +242,7 @@ export function ArticlesContent({
   lockedContent,
   limitedRelease,
 }: ArticlesPageProps = {}) {
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "/articles";
   const router = useRouter();
   const [selectedArticleId, setSelectedArticleId] = useState<string | null>(initialArticleId ?? null);
   const [meterLocked, setMeterLocked] = useState(false);

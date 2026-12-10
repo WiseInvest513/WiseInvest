@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Nunito, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/navbar";
+import { A7sScripts } from "@/components/a7s-scripts";
 import { Footer } from "@/components/footer";
 import { SiteContent } from "@/components/site-content";
 import { Toaster } from "sonner";
@@ -107,6 +108,7 @@ export default function RootLayout({
     <html lang="zh-CN" suppressHydrationWarning>
       <head>
         <meta name="referrer" content="strict-origin-when-cross-origin" />
+        <A7sScripts />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}

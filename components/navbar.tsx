@@ -62,7 +62,7 @@ export function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [requestedPanels, setRequestedPanels] = useState({ search: false, calendar: false });
   const [accountUser, setAccountUser] = useState<NonNullable<NavSession>["user"] | null>(null);
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "";
   const isPointAdmin = pathname === "/admin/point" || pathname.startsWith("/admin/point/");
 
   const isActive = (href: string) => {

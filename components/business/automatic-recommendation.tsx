@@ -8,6 +8,6 @@ const DailyRecommendation = dynamic(() => import("./DailyRecommendation").then((
 
 export function AutomaticRecommendation() {
   const pathname = usePathname();
-  if (suppressAutomaticRecommendation(pathname)) return null;
+  if (!pathname || suppressAutomaticRecommendation(pathname)) return null;
   return <DailyRecommendation />;
 }

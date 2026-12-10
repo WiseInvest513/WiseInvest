@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { auth } from "@/auth";
+import { a7sQueue, a7sScriptProps } from "@/lib/a7s-browser";
 import { getPrisma } from "@/lib/prisma";
 import { buildContentSecurityPolicy } from "@/lib/security/content-security-policy";
 import { hashToken, randomToken } from "@/lib/sso/crypto";
@@ -26,6 +27,9 @@ type ValidAuthorizationRequest = {
 };
 
 const trustedWiseOrigins = new Set(["https://wise-invest.org", "https://www.wise-invest.org"]);
+const analyticsAttributes = Object.entries(a7sScriptProps)
+  .map(([name, value]) => `${name}="${value === true ? "" : escapeHtml(value)}"`)
+  .join(" ");
 
 function secureAuthorizationResponse(response: NextResponse, redirectOrigin?: string) {
   response.headers.set(
@@ -118,6 +122,8 @@ function renderConsentPage({
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>${a7sQueue}</script>
+  <script ${analyticsAttributes}></script>
   <title>授权 ${escapeHtml(clientName)} 使用 Wise ID</title>
   <style>
     :root {

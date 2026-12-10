@@ -61,7 +61,7 @@ const adminGroups = [
 ];
 
 export function AdminNav({ role = "ADMIN" }: { role?: string }) {
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "";
   const isAssistant = isAdminAssistantRole(role);
   const visibleGroups = adminGroups
     .map((group) => ({

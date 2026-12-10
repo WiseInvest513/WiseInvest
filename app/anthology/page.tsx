@@ -384,9 +384,9 @@ export default function AnthologyPage() {
   const searchParams = useSearchParams();
   const router = useRouter();
   
-  const authorParam = searchParams.get("author");
-  const categoryParam = searchParams.get("category");
-  const articleIdParam = searchParams.get("id") || searchParams.get("article");
+  const authorParam = searchParams?.get("author") ?? null;
+  const categoryParam = searchParams?.get("category") ?? null;
+  const articleIdParam = searchParams?.get("id") || searchParams?.get("article") || null;
 
   // 获取文集元数据（同步，轻量级）
   const knowledgeBase = useMemo(() => getKnowledgeBaseMetadata(), []);

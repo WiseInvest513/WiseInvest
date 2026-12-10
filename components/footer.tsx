@@ -38,7 +38,7 @@ const wechatPreview = "/images/footer/qingbian-wechat-preview.webp";
 
 export function Footer() {
   const pathname = usePathname();
-  if (pathname === "/admin/point" || pathname.startsWith("/admin/point/")) return null;
+  if (pathname === "/admin/point" || pathname?.startsWith("/admin/point/")) return null;
 
   return (
     <footer id="site-footer" className={styles.footer}>

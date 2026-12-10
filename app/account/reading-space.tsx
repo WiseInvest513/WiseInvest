@@ -113,9 +113,9 @@ export function ReadingSpace({
   const router = useRouter();
   const params = useSearchParams();
   const tab: Tab =
-    params.get("tab") === "progress"
+    params?.get("tab") === "progress"
       ? "progress"
-      : params.get("tab") === "sites"
+      : params?.get("tab") === "sites"
         ? "sites"
         : "favorites";
   const [favorites, setFavorites] = useState<SavedContent[]>([]);
@@ -233,7 +233,7 @@ export function ReadingSpace({
     return () => window.removeEventListener("focus", refresh);
   }, []);
   function selectTab(next: Tab) {
-    const p = new URLSearchParams(params);
+    const p = new URLSearchParams(params ?? undefined);
     p.set("tab", next);
     router.replace(`/account?${p}`, { scroll: false });
   }

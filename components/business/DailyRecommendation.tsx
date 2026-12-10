@@ -29,7 +29,7 @@ interface DailyRecommendationProps {
 
 export function DailyRecommendation({ open: controlledOpen, onOpenChange: controlledOnOpenChange }: DailyRecommendationProps = {}) {
   const pathname = usePathname();
-  const suppressAutomatic = suppressAutomaticRecommendation(pathname);
+  const suppressAutomatic = !pathname || suppressAutomaticRecommendation(pathname);
   const [internalOpen, setInternalOpen] = useState(false);
   const [communityChannel, setCommunityChannel] = useState<"telegram" | "wechat">("wechat");
   const recommendations: RecommendationItem[] = useMemo(
