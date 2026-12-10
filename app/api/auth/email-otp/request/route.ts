@@ -17,10 +17,10 @@ export async function POST(request: Request) {
     const body = (await request.json()) as { email?: string };
     const result = await requestEmailOtp(body.email ?? "");
 
+    // The client only needs the email delivery status.
     return NextResponse.json({
       ok: true,
       sent: result.sent,
-      devCode: process.env.NODE_ENV === "production" ? undefined : result.devCode,
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Failed to request email OTP.";

@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowLeft, Github, IdCard, LockKeyhole, Mail, ShieldCheck, UserRound } from "lucide-react";
+import { AccountSectionShell } from "@/app/account/account-section-shell";
+import { Github, IdCard, LockKeyhole, Mail, ShieldCheck, UserRound } from "lucide-react";
 import { PasswordSettingsForm } from "@/app/account/settings/password-settings-form";
 import { ProfileSettingsForm } from "@/app/account/settings/profile-settings-form";
 import { SignOutButton } from "@/app/account/sign-out-button";
-import { Button } from "@/components/ui/button";
 import { requireWiseUser } from "@/lib/identity/current-user";
 import { getPrisma } from "@/lib/prisma";
 import { getPublicTierLabel } from "@/lib/vip/display";
@@ -58,22 +57,15 @@ export default async function AccountSettingsPage() {
   ];
 
   return (
-    <main className="min-h-[calc(100svh-64px)] bg-[var(--sample-canvas)] text-[var(--sample-ink)]">
-      <div className="mx-auto max-w-4xl space-y-6 px-4 py-10">
-        <Button asChild variant="outline" className="h-10 rounded-xl border-[var(--sample-line)] bg-[var(--sample-paper)]">
-          <Link href="/account">
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            账户中心
-          </Link>
-        </Button>
-
+    <AccountSectionShell person={user} active="settings">
+      <div className="min-w-0 space-y-6">
         <section className="p-5 md:p-7" data-site-hero>
           <h1 className="flex items-center gap-3 font-heading text-3xl font-extrabold md:text-4xl">
             <span data-site-tile><LockKeyhole aria-hidden /></span>
             账户设置
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-500 dark:text-slate-400">
-            这里保留身份、安全和登录方式信息。会员权益和合作账户状态请回到账户中心查看。
+            编辑昵称和头像，查看 Wise ID 和已绑定的登录方式，管理账户密码。
           </p>
         </section>
 
@@ -92,7 +84,7 @@ export default async function AccountSettingsPage() {
           })}
         </section>
 
-        <section className="rounded-3xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-6 shadow-sm">
+        <section id="profile-details" className="scroll-mt-24 rounded-3xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-6 shadow-sm">
           <ProfileSettingsForm name={user.name} email={user.email} image={user.image} />
         </section>
 
@@ -126,7 +118,7 @@ export default async function AccountSettingsPage() {
           </div>
         </section>
 
-        <section className="rounded-3xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-6 shadow-sm">
+        <section id="account-password" className="scroll-mt-24 rounded-3xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-6 shadow-sm">
           <PasswordSettingsForm hasPassword={Boolean(passwordUser?.passwordHash)} />
         </section>
 
@@ -140,6 +132,6 @@ export default async function AccountSettingsPage() {
           <SignOutButton />
         </section>
       </div>
-    </main>
+    </AccountSectionShell>
   );
 }

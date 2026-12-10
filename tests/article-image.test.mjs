@@ -35,6 +35,7 @@ const renderer = load('lib/article-renderer.tsx', {
   '@/lib/article-registration': { parseRegistrationCallout: () => null },
   '@/lib/article-uid': { genUid: value => value },
   '@/lib/article-routes': loadTsModule('lib/article-routes.ts'),
+  '@/lib/article-reading-location': loadTsModule('lib/article-reading-location.ts'),
 });
 
 test('real Fosun tall screenshots fold at article width on desktop and mobile', () => {

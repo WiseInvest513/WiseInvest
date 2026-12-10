@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import type { Prisma } from "@prisma/client";
 import { auth } from "@/auth";
-import { resolveSavedContentItem } from "@/lib/content-access";
+import { resolveAccountSavedContentItem } from "@/lib/account-saved-content";
 import { getPrisma, isDatabaseConfigured } from "@/lib/prisma";
 
 export const runtime = "nodejs";
@@ -14,26 +14,30 @@ type ContentActivityPayload = {
   metadata?: Record<string, unknown>;
 };
 
+const activityTypes = new Set(["VIEW", "PREVIEW_LOCKED", "LOGIN_PROMPT", "FAVORITE_ADD", "FAVORITE_REMOVE"]);
+
 function normalizePayload(body: ContentActivityPayload) {
   const href = typeof body.href === "string" && body.href.trim() ? body.href : "/";
-  const item = resolveSavedContentItem(href);
+  const item = resolveAccountSavedContentItem(href);
   if (!item) return;
   const eventType = body.eventType ?? "VIEW";
+  if (!activityTypes.has(eventType)) return;
+  if (item.contentType === "ARTICLE_CATEGORY" && eventType !== "FAVORITE_ADD" && eventType !== "FAVORITE_REMOVE") return;
 
   return {
     eventType,
     contentType: item.contentType,
     contentKey: item.contentKey,
     href: item.href,
-    title: typeof body.title === "string" ? body.title.slice(0, 180) : null,
-    summary: typeof body.summary === "string" ? body.summary.slice(0, 500) : null,
+    title: item.contentType === "ARTICLE_CATEGORY" ? item.title : typeof body.title === "string" ? body.title.slice(0, 180) : null,
+    summary: item.contentType === "ARTICLE_CATEGORY" ? item.summary : typeof body.summary === "string" ? body.summary.slice(0, 500) : null,
     metadata: body.metadata ? (JSON.parse(JSON.stringify(body.metadata)) as Prisma.InputJsonValue) : undefined,
   };
 }
 
 export async function POST(request: NextRequest) {
-  const body = (await request.json().catch(() => ({}))) as ContentActivityPayload;
-  const payload = normalizePayload(body);
+  const body = (await request.json().catch(() => null)) as ContentActivityPayload | null;
+  const payload = body && normalizePayload(body);
   if (!payload) return NextResponse.json({ ok: false, message: "Invalid content link" }, { status: 400 });
   const session = await auth();
   const userId = session?.user?.id;
@@ -97,7 +101,7 @@ export async function POST(request: NextRequest) {
 
   if (userId && (payload.eventType === "FAVORITE_ADD" || payload.eventType === "FAVORITE_REMOVE")) {
     const favoritedAt = payload.eventType === "FAVORITE_ADD" ? new Date() : null;
-    await Promise.all([
+    await prisma.$transaction([
       prisma.userContentItem.upsert({
         where: {
           userId_contentType_contentKey: {

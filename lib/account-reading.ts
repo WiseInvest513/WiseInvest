@@ -13,12 +13,30 @@ export type ReadingChapter = {
   stage: string;
 };
 export type SeriesVisit = Omit<ReadingRecord, "completedAt">;
+export type ReadingResume = {
+  articleId: string;
+  href: string;
+  heading: string | null;
+  cover?: string;
+};
+
+export function latestReadingRecord(
+  records: readonly SeriesVisit[],
+  hasArticle: (id: string) => boolean,
+) {
+  return records.reduce<SeriesVisit | undefined>((latest, record) => {
+    if (!hasArticle(record.articleId)) return latest;
+    if (!latest || record.lastReadAt > latest.lastReadAt) return record;
+    return latest;
+  }, undefined);
+}
 export const FAVORITES_PAGE_SIZE = 4;
 export type ReadingSeries = {
   id: string;
   title: string;
   href: string;
   cover?: string;
+  description?: string;
   planned: number;
   chapters: ReadingChapter[];
 };
@@ -43,12 +61,31 @@ export type ConnectedSite = {
   scopes: string[];
 };
 
+function continueSeriesHref(chapterHref: string, currentHref: string) {
+  if (!currentHref.startsWith("/articles/") || !chapterHref.startsWith("/articles/")) return chapterHref;
+  const current = new URL(currentHref, "https://www.wise-invest.org");
+  const chapter = new URL(chapterHref, "https://www.wise-invest.org");
+  if (current.searchParams.get("series") !== chapter.searchParams.get("series")) return chapterHref;
+  // The reading API already validated these series parameters for the current route.
+  for (const key of ["route", "fromSeries", "fromStage", "fromRoute"]) {
+    const value = current.searchParams.get(key);
+    if (value) chapter.searchParams.set(key, value);
+  }
+  return chapter.pathname + chapter.search + chapter.hash;
+}
+
 export function buildReadingSeries(
   catalog: ReadingSeries[],
   records: ReadingRecord[],
   visits: SeriesVisit[] = [],
 ) {
-  const byId = new Map(records.map((record) => [record.articleId, record]));
+  const byId = new Map<string, ReadingRecord>();
+  for (const record of records) {
+    const previous = byId.get(record.articleId);
+    if (!previous || record.lastReadAt > previous.lastReadAt) {
+      byId.set(record.articleId, record);
+    }
+  }
   return catalog
     .flatMap((series) => {
       const started = [...records, ...visits].filter(
@@ -63,20 +100,20 @@ export function buildReadingSeries(
       const done = series.chapters.filter(
         (chapter) => byId.get(chapter.id)?.completedAt,
       );
-      const current = series.chapters.find(
+      const currentIndex = series.chapters.findIndex(
         (chapter) => chapter.id === latest.articleId,
-      )!;
-      const next = series.chapters.find(
-        (chapter) => !byId.get(chapter.id)?.completedAt,
       );
+      const current = series.chapters[currentIndex];
+      const unfinished = (chapter: ReadingChapter) => !byId.get(chapter.id)?.completedAt;
+      const next = series.chapters.find((chapter, index) => index > currentIndex && unfinished(chapter))
+        ?? series.chapters.find(unfinished);
       const complete = done.length === series.chapters.length;
       const isCompleted = Boolean(byId.get(latest.articleId)?.completedAt);
       const resume = isCompleted ? (next ?? current) : current;
-      // Keep the validated series/stage/parent context of an unfinished article.
       const resumeHref =
-        !isCompleted && resume.id === latest.articleId
-          ? latest.href
-          : resume.href;
+        !isCompleted ? latest.href
+          : next ? continueSeriesHref(next.href, latest.href)
+            : current.href;
       return [
         {
           ...series,

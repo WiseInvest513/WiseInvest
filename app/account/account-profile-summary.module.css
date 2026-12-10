@@ -1,0 +1,60 @@
+.profile {
+  container-type: inline-size;
+  min-width: 0;
+  border: 1px solid var(--sample-line);
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--sample-paper);
+  color: var(--sample-ink);
+  box-shadow: var(--sample-shadow);
+}
+.body { min-width: 0; }
+.identity {
+  --identity-wash: var(--sample-blue-tint);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 19px;
+  min-width: 0;
+  padding: 23px 24px;
+  background: radial-gradient(ellipse at 6% 0%, var(--identity-wash), transparent 88%), var(--sample-paper);
+  border-block-end: 1px solid var(--sample-line);
+}
+.identity[data-tier="VIP_PLUS"] { --identity-wash: var(--sample-yellow-tint); }
+.heading { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 170px; }
+.name { min-width: 0; }
+.name h2 { margin: 0; font-size: clamp(20px, 2vw, 24px); font-weight: 750; line-height: 1.3; overflow-wrap: anywhere; }
+.name p { display: inline-block; margin: 5px 0 0; padding: 2px 7px; border: 1px solid var(--sample-blue-line); border-radius: 6px; background: var(--sample-paper); color: var(--sample-blue-ink); font-size: 11px; font-weight: 650; line-height: 1.4; }
+.identity[data-tier="VIP_PLUS"] .name p { border-color: var(--sample-yellow-line); color: var(--sample-yellow-ink); }
+.avatar { display: grid; flex: none; place-items: center; width: 52px; height: 52px; overflow: hidden; border: 2px solid var(--sample-paper); border-radius: 50%; background: var(--sample-blue-tint); color: var(--sample-blue-ink); box-shadow: var(--sample-shadow); font-size: 22px; font-weight: 740; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.actions { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.action { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 38px; padding: 7px 11px; border: 1px solid var(--sample-line); border-radius: 8px; background: var(--sample-paper); color: var(--sample-ink); font-size: 13px; font-weight: 650; line-height: 1.4; white-space: nowrap; }
+.action svg { flex: none; color: var(--sample-muted); }
+.action:hover, .previewAction[open] .action { background: var(--sample-soft); border-color: var(--sample-blue-line); }
+.action:focus-visible { outline: 2px solid var(--sample-blue-ink); outline-offset: 3px; }
+.action.signOut svg { margin: 0; }
+.previewAction { max-width: 190px; }
+.previewAction summary { cursor: pointer; list-style: none; }
+.previewAction summary::-webkit-details-marker { display: none; }
+.previewAction p { margin: 7px 0 0; color: var(--sample-muted); font-size: 12px; line-height: 1.6; }
+.fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; min-width: 0; margin: 0; padding: 17px 24px 19px; }
+.field { --field-inset: 16px; position: relative; display: grid; align-content: center; gap: 3px; min-width: 0; padding: 2px 14px 2px calc(var(--field-inset) + 40px); }
+.field:first-child { --field-inset: 0px; }
+.field:last-child { padding-inline-end: 0; }
+.field + .field { border-inline-start: 1px solid var(--sample-line); }
+.term { color: var(--sample-muted); font-size: 12px; line-height: 1.4; }
+.icon { position: absolute; inset-inline-start: var(--field-inset); top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 30px; height: 32px; border-radius: 8px; background: var(--sample-blue-tint); color: var(--sample-blue-ink); }
+.icon[data-tone="green"] { background: var(--sample-green-tint); color: var(--sample-green-ink); }
+.icon[data-tone="orange"] { background: var(--sample-orange-tint); color: var(--sample-orange-ink); }
+.value { min-width: 0; margin: 0; font-size: 14px; font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1.5; overflow-wrap: anywhere; }
+@container (max-width: 620px) {
+  .identity { padding: 16px; }
+  .actions { gap: 5px; }
+  .fields { grid-template-columns: 1fr; padding: 4px 16px 14px; }
+  .field:nth-child(n) { --field-inset: 0px; padding: 12px 0 12px 40px; border-inline-start: 0; }
+  .field + .field { border-block-start: 1px solid var(--sample-line); }
+  .field:last-child { padding-block-end: 2px; }
+  .action { min-height: 44px; padding-inline: 8px; font-size: 12px; }
+}

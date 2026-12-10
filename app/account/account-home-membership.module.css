@@ -1,0 +1,58 @@
+.panel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px 20px;
+  border: 1px solid var(--sample-line);
+  border-radius: 16px;
+  background: var(--sample-paper);
+  box-shadow: var(--sample-shadow);
+}
+
+.icon {
+  display: grid;
+  align-self: start;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--sample-yellow-line);
+  border-radius: 11px;
+  background: var(--sample-yellow-tint);
+  color: var(--sample-yellow-ink);
+}
+
+.content { min-width: 0; }
+.heading { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 9px; }
+.heading h2 { margin: 0; font-size: 16px; line-height: 1.45; font-weight: 730; }
+.status { padding: 2px 7px; border-radius: 5px; background: var(--sample-yellow-tint); color: var(--sample-yellow-ink); font-size: 11px; line-height: 1.4; font-weight: 640; }
+.status[data-pending="true"] { background: var(--sample-blue-tint); color: var(--sample-blue-ink); }
+.task, .empty { margin: 4px 0 0; font-size: 13px; line-height: 1.55; color: var(--sample-muted); overflow-wrap: anywhere; }
+.task { display: flex; flex-wrap: wrap; gap: 2px 9px; }
+.task strong { color: var(--ink); font-weight: 640; }
+.action {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 11px;
+  border: 1px solid var(--sample-line);
+  border-radius: 8px;
+  color: var(--sample-blue-ink);
+  font-size: 13px;
+  line-height: 1.45;
+  font-weight: 650;
+}
+.action svg { flex: none; }
+.action[data-required="true"] { border-color: var(--sample-blue-line); background: var(--sample-blue-tint); }
+.action:hover { border-color: var(--sample-blue-line); background: var(--sample-blue-tint); }
+.action:focus-visible { outline: 2px solid var(--sample-blue-ink); outline-offset: 3px; }
+
+@media (max-width: 600px) {
+  .panel { grid-template-columns: auto minmax(0, 1fr); padding: 14px; gap: 9px; }
+  .icon { width: 34px; height: 34px; }
+  .icon svg { width: 18px; height: 18px; }
+  .action { grid-column: 2; }
+}

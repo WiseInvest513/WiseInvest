@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { useRouter, useSearchParams } from "next/navigation";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -11,45 +10,24 @@ import {
   BookOpen,
   Check,
   CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
-  Clock3,
   Globe2,
   Link2,
-  Search,
   ShieldCheck,
-  Trash2,
 } from "lucide-react";
 import {
   buildReadingSeries,
-  FAVORITES_PAGE_SIZE,
   type ConnectedSite,
   type ReadingRecord,
   type ReadingSeries,
-  type SavedContent,
   type SeriesVisit,
 } from "@/lib/account-reading";
+import type { LearningInsightArticle, LearningInsightCategory } from "@/lib/account-learning-insights";
+import type { AccountPreviewData, AccountSection } from "./account-model";
+import { LearningOverview, LearningProgress } from "./learning-overview";
+import { AccountFavorites } from "./account-favorites";
+import { LearningRecommendations, useAccountInterests } from "./account-learning-recommendations";
 import styles from "./reading-space.module.css";
 
-type Tab = "favorites" | "progress" | "sites";
-const tabs = [
-  { id: "favorites", label: "我的收藏", icon: Bookmark },
-  { id: "progress", label: "阅读进度", icon: BookOpen },
-  { id: "sites", label: "子站授权", icon: Link2 },
-] as const;
-const categoryNames: Record<string, string> = {
-  bank: "银行开户",
-  broker: "证券账户",
-  crypto: "加密资产",
-  index: "指数投资",
-  strategy: "投资学习",
-  offers: "限时福利",
-  vcard: "支付卡",
-  domestic: "境内投资",
-  simcard: "通讯",
-  ai: "AI 工具",
-  series: "系列教程",
-};
 const scopeNames: Record<string, string> = {
   openid: "Wise ID 身份",
   profile: "昵称与头像",
@@ -103,44 +81,36 @@ function LoadError({ message, retry }: { message: string; retry: () => void }) {
   );
 }
 
-export function ReadingSpace({
-  catalog,
-  articleIndex,
+export function ReadingSpace(props: Parameters<typeof ReadingWorkspace>[0]) {
+  return props.tab === "favorites" ? <AccountFavorites {...props} /> : <ReadingWorkspace {...props} />;
+}
+
+function ReadingWorkspace({
+  catalog, articleIndex, categories, tab, basePath, preview,
 }: {
   catalog: ReadingSeries[];
-  articleIndex: { id: string; title: string; href: string }[];
+  articleIndex: LearningInsightArticle[];
+  categories: LearningInsightCategory[];
+  tab: AccountSection;
+  basePath: string;
+  preview?: AccountPreviewData;
 }) {
-  const router = useRouter();
-  const params = useSearchParams();
-  const tab: Tab =
-    params?.get("tab") === "progress"
-      ? "progress"
-      : params?.get("tab") === "sites"
-        ? "sites"
-        : "favorites";
-  const [favorites, setFavorites] = useState<SavedContent[]>([]);
-  const [favoriteCount, setFavoriteCount] = useState<number | null>(null);
-  const [total, setTotal] = useState(0);
-  const [page, setPage] = useState(1);
-  const [query, setQuery] = useState("");
-  const [search, setSearch] = useState("");
-  const [sort, setSort] = useState("newest");
-  const [favoriteError, setFavoriteError] = useState("");
-  const [loadingFavorites, setLoadingFavorites] = useState(true);
-  const [records, setRecords] = useState<ReadingRecord[]>([]);
+  const [records, setRecords] = useState<ReadingRecord[]>(preview?.records ?? []);
   const [visits, setVisits] = useState<SeriesVisit[]>([]);
-  const [sites, setSites] = useState<ConnectedSite[]>([]);
+  const [viewed, setViewed] = useState<SeriesVisit[]>(preview?.records ?? []);
+  const [sites, setSites] = useState<ConnectedSite[]>(preview?.sites ?? []);
   const [progressError, setProgressError] = useState("");
   const [siteError, setSiteError] = useState("");
-  const [loadingProgress, setLoadingProgress] = useState(true);
-  const [loadingSites, setLoadingSites] = useState(true);
-  const [reloadFavorites, setReloadFavorites] = useState(0);
+  const [loadingProgress, setLoadingProgress] = useState(!preview);
+  const [loadingSites, setLoadingSites] = useState(!preview);
   const [reloadProgress, setReloadProgress] = useState(0);
   const [reloadSites, setReloadSites] = useState(0);
   const [filter, setFilter] = useState("all");
   const [busy, setBusy] = useState<string | null>(null);
   const [notice, setNotice] = useState("");
-  const [removed, setRemoved] = useState<SavedContent | null>(null);
+  const interests = useAccountInterests({
+    catalog, articleIndex, categories, preview, reload: reloadProgress, enabled: tab === "progress",
+  });
   const series = useMemo(
     () => buildReadingSeries(catalog, records, visits),
     [catalog, records, visits],
@@ -149,46 +119,8 @@ export function ReadingSpace({
   const visibleSeries = series.filter(
     (s) => filter === "all" || (filter === "done" ? s.complete : !s.complete),
   );
-  const latest = records[0];
-  const latestArticle =
-    latest && articleIndex.find((a) => a.id === latest.articleId);
-  const pages = Math.max(1, Math.ceil(total / FAVORITES_PAGE_SIZE));
-
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setSearch(query.trim());
-      setPage(1);
-    }, 250);
-    return () => clearTimeout(timer);
-  }, [query]);
-  useEffect(() => {
-    const controller = new AbortController();
-    setLoadingFavorites(true);
-    setFavoriteError("");
-    const searchParams = new URLSearchParams({
-      view: "favorites",
-      page: String(page),
-      q: search,
-      sort,
-    });
-    readJson(`/api/account/content-library?${searchParams}`, controller.signal)
-      .then((data) => {
-        if (controller.signal.aborted) return;
-        setFavorites(data.favorites);
-        setTotal(data.total);
-        setFavoriteCount(data.count);
-        if (page > Math.max(1, Math.ceil(data.total / FAVORITES_PAGE_SIZE)))
-          setPage(Math.max(1, Math.ceil(data.total / FAVORITES_PAGE_SIZE)));
-      })
-      .catch((error) => {
-        if (!controller.signal.aborted) setFavoriteError(error.message);
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setLoadingFavorites(false);
-      });
-    return () => controller.abort();
-  }, [page, search, sort, reloadFavorites]);
-  useEffect(() => {
+    if (preview || (tab !== "profile" && tab !== "progress")) return;
     const controller = new AbortController();
     setLoadingProgress(true);
     setProgressError("");
@@ -197,6 +129,7 @@ export function ReadingSpace({
         if (!controller.signal.aborted) {
           setRecords(data.records);
           setVisits(data.visits ?? []);
+          setViewed(data.viewed ?? []);
         }
       })
       .catch((error) => {
@@ -206,8 +139,9 @@ export function ReadingSpace({
         if (!controller.signal.aborted) setLoadingProgress(false);
       });
     return () => controller.abort();
-  }, [reloadProgress]);
+  }, [preview, tab, reloadProgress]);
   useEffect(() => {
+    if (preview || tab !== "sites") return;
     const controller = new AbortController();
     setLoadingSites(true);
     setSiteError("");
@@ -222,53 +156,33 @@ export function ReadingSpace({
         if (!controller.signal.aborted) setLoadingSites(false);
       });
     return () => controller.abort();
-  }, [reloadSites]);
+  }, [preview, tab, reloadSites]);
   useEffect(() => {
     const refresh = () => {
       setReloadProgress((n) => n + 1);
-      setReloadFavorites((n) => n + 1);
       setReloadSites((n) => n + 1);
     };
     window.addEventListener("focus", refresh);
     return () => window.removeEventListener("focus", refresh);
   }, []);
-  function selectTab(next: Tab) {
-    const p = new URLSearchParams(params ?? undefined);
-    p.set("tab", next);
-    router.replace(`/account?${p}`, { scroll: false });
-  }
-  async function favoriteAction(item: SavedContent, add: boolean) {
-    if (busy) return;
-    setBusy(item.id);
-    setNotice("");
-    try {
-      const response = await fetch("/api/content/activity", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          eventType: add ? "FAVORITE_ADD" : "FAVORITE_REMOVE",
-          href: item.href,
-          title: item.title,
-          summary: item.summary,
-        }),
-      });
-      const data = await response.json();
-      if (!response.ok || !data.ok)
-        throw new Error(data.message || "收藏未修改成功，请重试。");
-      setRemoved(add ? null : item);
-      setNotice(add ? "已恢复收藏" : "已取消收藏");
-      setReloadFavorites((n) => n + 1);
-    } catch (error) {
-      setNotice(error instanceof Error ? error.message : "操作失败，请重试。");
-    } finally {
-      setBusy(null);
-    }
-  }
   async function toggleComplete(
     chapter: { id: string; href: string },
     complete: boolean,
   ) {
     if (busy) return;
+    if (preview) {
+      const now = new Date().toISOString();
+      setRecords(current => {
+        const previous = current.find(record => record.articleId === chapter.id);
+        return [{
+          articleId: chapter.id, href: chapter.href,
+          seriesId: new URL(chapter.href, "https://www.wise-invest.org").searchParams.get("series") ?? previous?.seriesId ?? null,
+          lastReadAt: now, completedAt: complete ? now : null,
+        }, ...current.filter(record => record.articleId !== chapter.id)];
+      });
+      setNotice(complete ? "已标记为已读" : "已恢复为未读");
+      return;
+    }
     setBusy(chapter.id);
     setNotice("");
     try {
@@ -307,395 +221,183 @@ export function ReadingSpace({
       setBusy(null);
     }
   }
-  const counts = {
-    favorites: favoriteCount,
-    progress: loadingProgress || progressError ? null : series.length,
-    sites: loadingSites || siteError ? null : sites.length,
-  };
+  if (tab === "progress") {
+    return (
+      <div className={styles.workspace}>
+        {notice && <div className={styles.notice} role="status">
+          <span>{notice}</span>
+          <button type="button" aria-label="关闭提示" onClick={() => setNotice("")}>关闭</button>
+        </div>}
+        <LearningProgress records={records} visits={visits} viewed={viewed} categories={categories}
+            articleIndex={articleIndex} series={series}
+            progressStatus={loadingProgress
+              ? <div className={styles.loading} role="status">正在加载阅读进度…</div>
+              : progressError ? <LoadError message={progressError} retry={() => setReloadProgress(value => value + 1)} /> : null}
+            recommendations={<LearningRecommendations summary={interests.summary}
+              recommendations={interests.recommendations} titleId="progress-recommendations-title" />}
+            seriesPanel={(
+              <section aria-labelledby="learning-series">
+                <div className={styles.sectionIntro}>
+                  <h2 id="learning-series">系列学习进度</h2>
+                  <p>从头读到文末可自动标记已读，也可以在下方手动调整。</p>
+                </div>
+                <div className={styles.filters} aria-label="系列阅读状态">
+                  {[
+                    { id: "all", label: `全部 ${series.length}` },
+                    {
+                      id: "reading",
+                      label: `阅读中 ${series.length - completed}`,
+                    },
+                    { id: "done", label: `已读完 ${completed}` },
+                  ].map((f) => (
+                    <button
+                      key={f.id}
+                      aria-pressed={filter === f.id}
+                      className={filter === f.id ? styles.selectedFilter : ""}
+                      onClick={() => setFilter(f.id)}
+                    >
+                      {f.label}
+                    </button>
+                  ))}
+                </div>
+                {!visibleSeries.length ? (
+                  <Empty
+                    icon={BookOpen}
+                    title={
+                      series.length
+                        ? "这个状态下还没有系列"
+                        : "你的学习路线，从第一篇开始"
+                    }
+                  >
+                    <p>打开系列中的文章，这里会记录你读到的章节。</p>
+                    <Link
+                      href="/articles?view=series"
+                      className={styles.outlineButton}
+                    >
+                      探索学习系列
+                      <ArrowRight size={15} />
+                    </Link>
+                  </Empty>
+                ) : (
+                  <div className={styles.seriesList}>
+                    {visibleSeries.map((s) => (
+                      <article key={s.id} className={styles.seriesRow}>
+                        <div className={styles.seriesTop}>
+                          {s.cover && (
+                            <Image src={s.cover} width={104} height={59} alt="" />
+                          )}
+                          <div>
+                            <Link href={s.href}>
+                              <h3>{s.title}</h3>
+                            </Link>
+                            <p>
+                              {s.complete
+                                ? "已经阅读完毕"
+                                : `上次读到：${s.current.stage ? `${s.current.stage} · ` : ""}${s.current.title}`}
+                            </p>
+                          </div>
+                          {s.complete && (
+                            <CheckCircle2
+                              size={20}
+                              className={styles.completeIcon}
+                            />
+                          )}
+                        </div>
+                        <div className={styles.progressLine}>
+                          <div
+                            role="progressbar"
+                            aria-label={`${s.title}已读进度`}
+                            aria-valuenow={s.percent}
+                            aria-valuemin={0}
+                            aria-valuemax={100}
+                          >
+                            <span style={{ width: `${s.percent}%` }} />
+                          </div>
+                          <span>
+                            已读 {s.done} / {s.total} 篇 · 还剩 {s.total - s.done} 篇
+                          </span>
+                        </div>
+                        {s.description && <p className={styles.seriesOutcomes}>{s.description}</p>}
+                        <div className={styles.seriesBottom}>
+                          <span>
+                            {s.planned
+                              ? `按 ${s.total} 篇已发布内容计算，另有 ${s.planned} 篇筹备中`
+                              : `最近阅读 ${date(s.lastReadAt)}`}
+                          </span>
+                          <Link
+                            className={styles.textLink}
+                            href={s.complete ? s.href : s.resumeHref}
+                          >
+                            {s.complete
+                              ? "回顾本系列"
+                              : `继续：${s.resume.title}`}
+                            <ArrowRight size={15} />
+                          </Link>
+                        </div>
+                        <details className={styles.chapters}>
+                          <summary>查看章节与已读状态</summary>
+                          <ul>
+                            {s.chapters.map((chapter) => {
+                              const done = Boolean(
+                                records.find((r) => r.articleId === chapter.id)
+                                  ?.completedAt,
+                              );
+                              return (
+                                <li key={chapter.id}>
+                                  <Link href={chapter.href}>
+                                    {done ? (
+                                      <Check size={15} />
+                                    ) : (
+                                      <span className={styles.dot} />
+                                    )}
+                                    {chapter.title}
+                                  </Link>
+                                  <button
+                                    disabled={Boolean(busy)}
+                                    aria-label={`${done ? "取消" : "标记"}已读：${chapter.title}`}
+                                    onClick={() => toggleComplete(chapter, !done)}
+                                  >
+                                    {done ? "已读 · 取消" : "标记为已读"}
+                                  </button>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        </details>
+                      </article>
+                    ))}
+                  </div>
+                )}
+              </section>
+            )}
+          />
+      </div>
+    );
+  }
+
   return (
     <div className={styles.workspace}>
-      <section className={styles.resume} aria-label="继续阅读">
-        <BookOpen size={23} strokeWidth={1.5} />
-        <div>
-          <strong>
-            {latestArticle ? "继续上次阅读" : "下一次阅读，从这里开始"}
-          </strong>
-          <p>
-            {latestArticle?.title ??
-              "在文章中收藏内容、标记已读，建立自己的学习记录。"}
-          </p>
-        </div>
-        <Link
-          className={styles.primaryButton}
-          href={latestArticle ? latest.href : "/articles"}
-        >
-          {latestArticle ? "继续阅读" : "浏览文章"}
-          <ArrowRight size={16} />
-        </Link>
-      </section>
-      <section className={styles.panel}>
-        <div role="tablist" aria-label="阅读空间" className={styles.tabs}>
-          {tabs.map(({ id, label, icon: Icon }, index) => (
-            <button
-              key={id}
-              role="tab"
-              id={`tab-${id}`}
-              aria-selected={tab === id}
-              aria-controls={`panel-${id}`}
-              tabIndex={tab === id ? 0 : -1}
-              className={tab === id ? styles.activeTab : ""}
-              onClick={() => selectTab(id)}
-              onKeyDown={(event) => {
-                const next =
-                  event.key === "ArrowRight"
-                    ? (index + 1) % tabs.length
-                    : event.key === "ArrowLeft"
-                      ? (index + tabs.length - 1) % tabs.length
-                      : event.key === "Home"
-                        ? 0
-                        : event.key === "End"
-                          ? tabs.length - 1
-                          : null;
-                if (next !== null) {
-                  event.preventDefault();
-                  selectTab(tabs[next].id);
-                  document.getElementById(`tab-${tabs[next].id}`)?.focus();
-                }
-              }}
-            >
-              <Icon size={18} />
-              <span>{label}</span>
-              <small>{counts[id] ?? "—"}</small>
-            </button>
-          ))}
-        </div>
+      {tab === "profile" && loadingProgress && <div className={styles.loading} role="status">正在加载学习进度…</div>}
+      {tab === "profile" && progressError && <LoadError message={progressError} retry={() => setReloadProgress(value => value + 1)} />}
+      {tab === "profile" && !loadingProgress && !progressError && (
+        <LearningOverview records={records} visits={visits} categories={categories}
+          articleIndex={articleIndex} series={series} basePath={basePath} />
+      )}
+      {tab !== "profile" && <section className={styles.panel}>
         {notice && (
           <div className={styles.notice} role="status">
-            {notice}
-            {removed && (
-              <button
-                disabled={Boolean(busy)}
-                onClick={() => favoriteAction(removed, true)}
-              >
-                撤销取消收藏
-              </button>
-            )}
+            <span>{notice}</span>
             <button
               aria-label="关闭提示"
               onClick={() => {
                 setNotice("");
-                setRemoved(null);
               }}
             >
               关闭
             </button>
           </div>
         )}
-        <div
-          role="tabpanel"
-          id={`panel-${tab}`}
-          aria-labelledby={`tab-${tab}`}
-          className={styles.panelBody}
-          tabIndex={0}
-        >
-          {tab === "favorites" && (
-            <>
-              <div className={styles.toolbar}>
-                <label className={styles.search}>
-                  <Search size={17} />
-                  <input
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                    placeholder="搜索收藏的标题"
-                    aria-label="搜索收藏的标题"
-                    type="search"
-                  />
-                </label>
-                <select
-                  aria-label="收藏排序"
-                  value={sort}
-                  onChange={(e) => {
-                    setSort(e.target.value);
-                    setPage(1);
-                  }}
-                >
-                  <option value="newest">最近收藏</option>
-                  <option value="oldest">最早收藏</option>
-                </select>
-              </div>
-              {loadingFavorites ? (
-                <div className={styles.loading} role="status">
-                  正在加载收藏…
-                </div>
-              ) : favoriteError ? (
-                <LoadError
-                  message={favoriteError}
-                  retry={() => setReloadFavorites((n) => n + 1)}
-                />
-              ) : !favorites.length ? (
-                <Empty
-                  icon={Bookmark}
-                  title={
-                    search ? "没有找到匹配的收藏" : "把值得再读的文章留在这里"
-                  }
-                >
-                  <p>
-                    {search
-                      ? "换个关键词试试，或清空搜索查看全部收藏。"
-                      : "阅读文章时点击「收藏」，下次就能从这里快速找到。"}
-                  </p>
-                  {search ? (
-                    <button
-                      className={styles.outlineButton}
-                      onClick={() => setQuery("")}
-                    >
-                      清空搜索
-                    </button>
-                  ) : (
-                    <Link href="/articles" className={styles.outlineButton}>
-                      去找一篇好文章
-                      <ArrowRight size={15} />
-                    </Link>
-                  )}
-                </Empty>
-              ) : (
-                <>
-                  <div className={styles.savedList}>
-                    {favorites.map((item, index) => (
-                      <article key={item.id} className={styles.savedRow}>
-                        <Link href={item.href} className={styles.savedLink}>
-                          {item.cover ? (
-                            <Image
-                              className={styles.cover}
-                              src={item.cover}
-                              width={152}
-                              height={81}
-                              alt=""
-                              sizes="(max-width: 560px) 88px, 152px"
-                              priority={index === 0}
-                            />
-                          ) : (
-                            <span className={styles.coverFallback}>
-                              <BookOpen size={25} />
-                            </span>
-                          )}
-                          <div className={styles.savedCopy}>
-                            <h2>{item.title}</h2>
-                            <p>{item.summary}</p>
-                            <span>
-                              {categoryNames[item.category] ??
-                                (item.contentType === "ARTICLE"
-                                  ? "学习文章"
-                                  : "学习路线")}
-                              <i>·</i>收藏于 {date(item.favoritedAt)}
-                            </span>
-                          </div>
-                        </Link>
-                        <button
-                          className={styles.remove}
-                          disabled={Boolean(busy)}
-                          aria-label={`取消收藏：${item.title}`}
-                          onClick={() => favoriteAction(item, false)}
-                        >
-                          <Trash2 size={16} />
-                          <span>移除</span>
-                        </button>
-                      </article>
-                    ))}
-                  </div>
-                  <div className={styles.pagination}>
-                    <span>共 {total} 条收藏</span>
-                    <div>
-                      <button
-                        aria-label="上一页收藏"
-                        disabled={page === 1}
-                        onClick={() => setPage((p) => p - 1)}
-                      >
-                        <ChevronLeft size={16} />
-                      </button>
-                      <span>
-                        {page} / {pages}
-                      </span>
-                      <button
-                        aria-label="下一页收藏"
-                        disabled={page >= pages}
-                        onClick={() => setPage((p) => p + 1)}
-                      >
-                        <ChevronRight size={16} />
-                      </button>
-                    </div>
-                  </div>
-                </>
-              )}
-            </>
-          )}
-          {tab === "progress" && (
-            <>
-              <div className={styles.sectionIntro}>
-                <h2>我的系列阅读</h2>
-                <p>
-                  读完后点击「标记为已读」。打开过的文章会保留阅读位置，不自动算作完成。
-                </p>
-              </div>
-              <div className={styles.filters} aria-label="系列阅读状态">
-                {[
-                  { id: "all", label: `全部 ${series.length}` },
-                  {
-                    id: "reading",
-                    label: `阅读中 ${series.length - completed}`,
-                  },
-                  { id: "done", label: `已读完 ${completed}` },
-                ].map((f) => (
-                  <button
-                    key={f.id}
-                    aria-pressed={filter === f.id}
-                    className={filter === f.id ? styles.selectedFilter : ""}
-                    onClick={() => setFilter(f.id)}
-                  >
-                    {f.label}
-                  </button>
-                ))}
-              </div>
-              {loadingProgress ? (
-                <div className={styles.loading} role="status">
-                  正在加载阅读进度…
-                </div>
-              ) : progressError ? (
-                <LoadError
-                  message={progressError}
-                  retry={() => setReloadProgress((n) => n + 1)}
-                />
-              ) : !visibleSeries.length ? (
-                <Empty
-                  icon={BookOpen}
-                  title={
-                    series.length
-                      ? "这个状态下还没有系列"
-                      : "你的学习路线，从第一篇开始"
-                  }
-                >
-                  <p>打开系列中的文章，这里会记录你读到的章节。</p>
-                  <Link
-                    href="/articles?view=series"
-                    className={styles.outlineButton}
-                  >
-                    探索学习系列
-                    <ArrowRight size={15} />
-                  </Link>
-                </Empty>
-              ) : (
-                <div className={styles.seriesList}>
-                  {visibleSeries.map((s) => (
-                    <article key={s.id} className={styles.seriesRow}>
-                      <div className={styles.seriesTop}>
-                        {s.cover && (
-                          <Image src={s.cover} width={104} height={59} alt="" />
-                        )}
-                        <div>
-                          <Link href={s.href}>
-                            <h3>{s.title}</h3>
-                          </Link>
-                          <p>
-                            {s.complete
-                              ? "已经阅读完毕"
-                              : `上次读到：${s.current.stage ? `${s.current.stage} · ` : ""}${s.current.title}`}
-                          </p>
-                        </div>
-                        {s.complete && (
-                          <CheckCircle2
-                            size={20}
-                            className={styles.completeIcon}
-                          />
-                        )}
-                      </div>
-                      <div className={styles.progressLine}>
-                        <div
-                          role="progressbar"
-                          aria-label={`${s.title}已读进度`}
-                          aria-valuenow={s.percent}
-                          aria-valuemin={0}
-                          aria-valuemax={100}
-                        >
-                          <span style={{ width: `${s.percent}%` }} />
-                        </div>
-                        <span>
-                          {s.done} / {s.total} 篇 · {s.percent}%
-                        </span>
-                      </div>
-                      <div className={styles.seriesBottom}>
-                        <span>
-                          {s.planned
-                            ? `按 ${s.total} 篇已发布内容计算，另有 ${s.planned} 篇筹备中`
-                            : `最近阅读 ${date(s.lastReadAt)}`}
-                        </span>
-                        <Link
-                          className={styles.textLink}
-                          href={s.complete ? s.href : s.resumeHref}
-                        >
-                          {s.complete
-                            ? "回顾本系列"
-                            : `继续：${s.resume.title}`}
-                          <ArrowRight size={15} />
-                        </Link>
-                      </div>
-                      <details className={styles.chapters}>
-                        <summary>查看章节与已读状态</summary>
-                        <ul>
-                          {s.chapters.map((chapter) => {
-                            const done = Boolean(
-                              records.find((r) => r.articleId === chapter.id)
-                                ?.completedAt,
-                            );
-                            return (
-                              <li key={chapter.id}>
-                                <Link href={chapter.href}>
-                                  {done ? (
-                                    <Check size={15} />
-                                  ) : (
-                                    <span className={styles.dot} />
-                                  )}
-                                  {chapter.title}
-                                </Link>
-                                <button
-                                  disabled={Boolean(busy)}
-                                  aria-label={`${done ? "取消" : "标记"}已读：${chapter.title}`}
-                                  onClick={() => toggleComplete(chapter, !done)}
-                                >
-                                  {done ? "已读 · 取消" : "标记为已读"}
-                                </button>
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      </details>
-                    </article>
-                  ))}
-                </div>
-              )}
-              {!loadingProgress && !progressError && records.length > 0 && (
-                <section className={styles.recent}>
-                  <h3>
-                    <Clock3 size={16} />
-                    最近读过
-                  </h3>
-                  {records.slice(0, 6).map((record) => {
-                    const article = articleIndex.find(
-                      (a) => a.id === record.articleId,
-                    );
-                    return article ? (
-                      <Link key={record.articleId} href={record.href}>
-                        <span>{article.title}</span>
-                        <small>
-                          {record.completedAt ? "已读完" : "继续阅读"}
-                          <ArrowRight size={13} />
-                        </small>
-                      </Link>
-                    ) : null;
-                  })}
-                </section>
-              )}
-            </>
-          )}
+        <div className={styles.panelBody}>
           {tab === "sites" && (
             <>
               <div className={styles.sectionIntro}>
@@ -801,28 +503,7 @@ export function ReadingSpace({
             </>
           )}
         </div>
-      </section>
-      {tab === "favorites" && series.length > 0 && !progressError && (
-        <section className={styles.quickProgress}>
-          <h2>
-            <BookOpen size={17} />
-            我的系列阅读
-            <button onClick={() => selectTab("progress")}>
-              查看全部
-              <ArrowRight size={14} />
-            </button>
-          </h2>
-          {series.slice(0, 2).map((s) => (
-            <Link key={s.id} href={s.complete ? s.href : s.resumeHref}>
-              <span>{s.title}</span>
-              <small>
-                {s.complete ? "已经阅读完毕" : `${s.done} / ${s.total} 篇已读`}
-              </small>
-              <ArrowRight size={14} />
-            </Link>
-          ))}
-        </section>
-      )}
+      </section>}
     </div>
   );
 }

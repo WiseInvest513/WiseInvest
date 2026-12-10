@@ -22,6 +22,7 @@ import { ArticleExportButton } from "@/components/article-export-button";
 import { ArticleShareButton } from "@/components/article-share-button";
 import { ArticleReadingRegistration } from "@/components/article-reading-registration";
 import { ArticleCompletion } from "@/components/article-completion";
+import { ArticleLearningContext } from "@/components/article-learning-context";
 import { createMeteredArticlePreview } from "@/lib/article-preview";
 import { ArticleReadingModeButton } from "@/components/article-reading-mode-button";
 import { ArticleMoreActions } from "@/components/article-more-actions";
@@ -258,6 +259,7 @@ export function ArticlesContent({
   const [expiredReleaseKey, setExpiredReleaseKey] = useState<string | null>(null);
   const { dialog: contentGateDialog } = useContentAccessGate();
   const contentRef = useRef<HTMLDivElement>(null);
+  const readingBodyRef = useRef<HTMLDivElement>(null);
   const { searchQuery, setSearchQuery, filterTopic, sortOrder, onFiltersChange } = useArticleLibraryNavigation(
     pathname, contentRef, !initialArticleId && !initialSeriesId,
   );
@@ -748,7 +750,9 @@ export function ArticlesContent({
                 </section>
               )}
 
-              <div data-reading-body className={cn("mt-6 md:mt-8", immersiveStyles.body, readingStyles.body, effectiveLockedContent && !effectiveLockedContent.previewPercentage && !effectiveLockedContent.readingTrial && "relative max-h-[720px] overflow-hidden")}>
+              {!effectiveLockedContent && <ArticleLearningContext key={`learning:${selectedArticle.id}`} articleId={selectedArticle.id} articles={allArticles} seriesContext={seriesContext} />}
+
+              <div ref={readingBodyRef} data-reading-body className={cn("mt-6 md:mt-8", immersiveStyles.body, readingStyles.body, effectiveLockedContent && !effectiveLockedContent.previewPercentage && !effectiveLockedContent.readingTrial && "relative max-h-[720px] overflow-hidden")}>
                 {renderedContent}
                 {effectiveLockedContent && !effectiveLockedContent.previewPercentage && !effectiveLockedContent.readingTrial && (
                   <div data-reading-fade className={cn("pointer-events-none absolute inset-x-0 bottom-0 h-44", readingStyles.fade)} />
@@ -821,7 +825,7 @@ export function ArticlesContent({
                 </section>
               )}
 
-              {!effectiveLockedContent && <ArticleCompletion key={selectedArticle.id} articleId={selectedArticle.id} />}
+              {!effectiveLockedContent && <ArticleCompletion key={selectedArticle.id} articleId={selectedArticle.id} bodyRef={readingBodyRef} paneRef={contentRef} />}
               {showNextStep && readingNextStep && (
                 <ArticleNextStep step={readingNextStep} mapHref={mapSeriesLink} favoriteHrefs={favoriteHrefs} favoriteBusy={favoriteBusy}
                   onToggleFavorite={article => { void toggleFavorite(allArticles.find(item => item.id === article.id)); }} />

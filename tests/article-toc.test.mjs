@@ -81,6 +81,7 @@ function createHarness(context, tocDepth, articleId = article.id, articleContent
     if (name === '@/lib/article-routes') return loadTsModule('lib/article-routes.ts');
     if (name === '@/lib/article-favorite-status') return loadTsModule('lib/article-favorite-status.ts');
     if (name === '@/lib/article-lead') return loadTsModule('lib/article-lead.ts');
+    if (name === '@/lib/article-reading-location') return loadTsModule('lib/article-reading-location.ts');
     if (name === '@/lib/article-icons') return loadTsModule('lib/article-icons.ts');
     if (name === '@/lib/article-taxonomy') return loadTsModule('lib/article-taxonomy.ts');
     if (name === 'react/jsx-runtime') return { jsx, jsxs: jsx, Fragment: 'fragment' };

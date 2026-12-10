@@ -23,7 +23,6 @@ export function ResetPasswordForm({ callbackUrl, databaseConfigured }: ResetPass
   const [password, setPassword] = useState("");
   const [step, setStep] = useState<"email" | "reset">("email");
   const [message, setMessage] = useState("");
-  const [devCode, setDevCode] = useState("");
   const [isPending, startTransition] = useTransition();
 
   const emailReady = useMemo(() => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()), [email]);
@@ -44,23 +43,25 @@ export function ResetPasswordForm({ callbackUrl, databaseConfigured }: ResetPass
     }
 
     setMessage("");
-    setDevCode("");
     startTransition(async () => {
-      const response = await fetch("/api/auth/email-otp/request", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
-      });
-      const result = (await response.json()) as { ok: boolean; message?: string; devCode?: string };
+      try {
+        const response = await fetch("/api/auth/email-otp/request", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email }),
+        });
+        const result = (await response.json()) as { ok: boolean; sent?: boolean; message?: string };
 
-      if (!response.ok || !result.ok) {
-        setMessage(result.message ?? "验证码发送失败，请稍后再试。");
-        return;
+        if (!response.ok || !result.ok) {
+          setMessage(result.message ?? "验证码发送失败，请稍后再试。");
+          return;
+        }
+
+        setStep("reset");
+        setMessage(result.sent ? "验证码已发送，请查看邮箱。" : "验证码已生成，当前环境未发送邮件。");
+      } catch {
+        setMessage("暂时无法连接邮件服务，请检查网络后重试。");
       }
-
-      setStep("reset");
-      setDevCode(result.devCode ?? "");
-      setMessage("验证码已发送，请查看邮箱。");
     });
   };
 
@@ -92,8 +93,8 @@ export function ResetPasswordForm({ callbackUrl, databaseConfigured }: ResetPass
         callbackUrl,
       });
 
-      if (loginResult?.error) {
-        router.push("/login");
+      if (!loginResult || loginResult.error) {
+        router.push(`/login?callbackUrl=${encodeURIComponent(callbackUrl)}`);
         router.refresh();
         return;
       }
@@ -175,11 +176,6 @@ export function ResetPasswordForm({ callbackUrl, databaseConfigured }: ResetPass
         </p>
       )}
       {message && <p className="text-sm text-[var(--sample-ink)]" role="status">{message}</p>}
-      {devCode && (
-        <p className="rounded-xl bg-slate-100 px-4 py-3 font-mono text-sm text-slate-700 dark:bg-slate-900 dark:text-slate-200">
-          本地开发验证码：{devCode}
-        </p>
-      )}
 
       <div className="border-t border-[var(--sample-line)] pt-4 text-center text-sm text-[var(--sample-muted)]">
         想起密码了？

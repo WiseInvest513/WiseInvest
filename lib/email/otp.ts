@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import { isDevPreviewEnabled } from "@/lib/identity/dev-preview";
 import { getPrisma, isDatabaseConfigured } from "@/lib/prisma";
 
 const OTP_TTL_MINUTES = 10;
@@ -7,7 +8,6 @@ const MAX_ATTEMPTS = 5;
 
 export type EmailOtpRequestResult = {
   sent: boolean;
-  devCode?: string;
 };
 
 export function normalizeEmail(email: string) {
@@ -111,9 +111,6 @@ function buildOtpEmailText(code: string) {
 
 async function sendOtpEmail(email: string, code: string) {
   if (!process.env.RESEND_API_KEY) {
-    if (process.env.NODE_ENV === "production") {
-      throw new Error("RESEND_API_KEY is required for production email OTP.");
-    }
     return false;
   }
 
@@ -150,6 +147,11 @@ export async function requestEmailOtp(rawEmail: string): Promise<EmailOtpRequest
     throw new Error("Invalid email address.");
   }
 
+  const localPreview = isDevPreviewEnabled();
+  if (!process.env.RESEND_API_KEY && !localPreview) {
+    throw new Error("RESEND_API_KEY is required for email OTP.");
+  }
+
   const prisma = getPrisma();
   const recentWindow = new Date(Date.now() - 10 * 60 * 1000);
   const recentRequests = await prisma.emailOtp.count({
@@ -175,7 +177,13 @@ export async function requestEmailOtp(rawEmail: string): Promise<EmailOtpRequest
   });
 
   const sent = await sendOtpEmail(email, code);
-  return process.env.NODE_ENV === "production" ? { sent } : { sent, devCode: sent ? undefined : code };
+
+  // 本地预览可从服务端日志取验证码，验证码本身始终不进入 HTTP 响应。
+  if (!sent && localPreview) {
+    console.info(`[email-otp] 本地验证码 ${email}: ${code}`);
+  }
+
+  return { sent };
 }
 
 export async function verifyEmailOtp(rawEmail: string, code: string) {

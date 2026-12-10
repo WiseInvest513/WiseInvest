@@ -21,6 +21,7 @@ import { ArticleCard } from "@/components/article-card";
 import { VipDiscoveryCard } from "@/components/vip-discovery-card";
 import { ArticleLibraryGlyph } from "./article-library-glyph";
 import { getArticlePreviewTone } from "./article-preview-palette";
+import { SavedContentFavoriteButton } from "./saved-content-favorite-button";
 import styles from "./article-library.module.css";
 
 export type ArticleLibraryView = "recommended" | "series" | "all";
@@ -157,12 +158,26 @@ export function ArticleLibrary({ articles, view, categoryId, taxonomyId, subcate
 
   return (
     <div className={styles.library} data-library-home={isHome || undefined}>
-      {taxonomyNode && !isSearching && <nav aria-label="分类路径" className={styles.taxonomyBreadcrumb}><Link href="/articles">文章中心</Link><span aria-hidden="true">/</span>{taxonomyDomain && taxonomyDomain.id !== taxonomyNode.id ? <><Link href={getCategoryHref(taxonomyDomain.id)}>{taxonomyDomain.title}</Link><span aria-hidden="true">/</span></> : null}<span>{taxonomyNode.title}</span></nav>}
+      {taxonomyNode && !isSearching && <nav aria-label="分类路径" className={styles.taxonomyBreadcrumb}>
+        <Link href="/articles">文章中心</Link><span aria-hidden="true">/</span>
+        {taxonomyDomain && taxonomyDomain.id !== taxonomyNode.id ? <><Link href={getCategoryHref(taxonomyDomain.id)}>{taxonomyDomain.title}</Link><span aria-hidden="true">/</span></> : null}
+        <span>{taxonomyNode.title}</span>
+      </nav>}
       <header className={`${styles.pageHeader} ${!isHome && (guide || headingGlyph || (taxonomyNode && !isSearching)) ? styles.categoryHeader : ""}`} data-library-search={isSearching || undefined}>
         {isHome ? <h1 className="sr-only">{title}</h1> : taxonomyNode && !isSearching ? <div className={styles.categoryIntro}>
           <div className={styles.categoryIdentity} data-sample-tone={getArticlePreviewTone(taxonomyDomain?.id)}>
             {taxonomyDomain && <ArticleLibraryGlyph src={articleCategoryIcons[taxonomyDomain.iconKey as keyof typeof articleCategoryIcons]} size="page" />}
-            <div><p className={styles.categoryEyebrow}>{taxonomyDomain?.id === taxonomyNode.id ? "领域分类" : taxonomyDomain?.title}</p><h1 className={styles.categoryTitle}>{taxonomyNode.title}</h1><p className={styles.categoryTagline}>{results.length} 篇文章 · 按问题查找，也可以从系列开始学习</p></div>
+            <div>
+              <p className={styles.categoryEyebrow}>{taxonomyDomain?.id === taxonomyNode.id ? "领域分类" : taxonomyDomain?.title}</p>
+              <div className={styles.categoryTitleRow}>
+                <h1 className={styles.categoryTitle}>{taxonomyNode.title}</h1>
+                {(!("standalonePage" in taxonomyNode) || taxonomyNode.standalonePage) && (
+                  <SavedContentFavoriteButton key={taxonomyNode.entryPath} href={taxonomyNode.entryPath} title={taxonomyNode.title} summary={taxonomyNode.description}
+                    label="分类" className={styles.categoryFavorite} errorClassName={styles.categoryFavoriteError} />
+                )}
+              </div>
+              <p className={styles.categoryTagline}>{results.length} 篇文章 · 按问题查找，也可以从系列开始学习</p>
+            </div>
           </div>
           <div className={styles.libraryIntroduction} data-with-vip>
             <p className={styles.categoryDescription}><span className={styles.introEmoji} aria-hidden="true">📚</span><span>{taxonomyNode.description}</span></p>

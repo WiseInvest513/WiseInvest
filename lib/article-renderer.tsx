@@ -14,15 +14,7 @@ import { getArticlePaths, canonicalArticleHref } from "@/lib/article-routes";
 export { genUid } from "@/lib/article-uid";
 
 // ─── TOC 提取 ──────────────────────────────────────────────
-export function extractToc(content: string) {
-  const toc: { id: string; text: string; level: number }[] = [];
-  let idx = 0;
-  content.split("\n").forEach((line) => {
-    const m = line.match(/^(#{1,4})\s+(.+)/);
-    if (m) toc.push({ id: `h-${idx++}`, text: m[2].replace(/\*\*/g, ""), level: m[1].length });
-  });
-  return toc;
-}
+export { extractToc } from "@/lib/article-reading-location";
 
 // ─── Inline markdown (bold / code / link) ─────────────────
 export function renderInline(text: string, allowLinks = true, mapHref?: (href: string) => string): React.ReactNode {

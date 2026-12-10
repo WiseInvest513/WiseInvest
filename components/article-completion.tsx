@@ -1,7 +1,9 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import Link from "next/link";
 import { Check } from "lucide-react";
+import { toast } from "sonner";
+import { readNavSession } from "@/lib/auth/nav-session-client";
 import {
   fetchAccountReadingProgress,
   saveAccountReadingProgress,
@@ -11,35 +13,49 @@ import {
   readSeriesProgressIds,
   writeSeriesProgressIds,
 } from "@/lib/article-series-progress";
+import { useArticleTraversal } from "@/components/use-article-traversal";
+import { useArticleReadingLocation } from "@/components/use-article-reading-location";
 
-export function ArticleCompletion({ articleId }: { articleId: string }) {
+export function ArticleCompletion({ articleId, bodyRef, paneRef }: {
+  articleId: string;
+  bodyRef: RefObject<HTMLElement | null>;
+  paneRef: RefObject<HTMLElement | null>;
+}) {
   const [complete, setComplete] = useState(false);
   const [account, setAccount] = useState<boolean | null>(null);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [disabled, setDisabled] = useState(false);
   const [retry, setRetry] = useState(0);
+  const saving = useRef(false);
+  const automaticAttempted = useRef(false);
+  const manualOverride = useRef(false);
+  const automaticFailed = useRef(false);
+  const revision = useRef(0);
+  const traversed = useArticleTraversal(bodyRef, paneRef);
+  useArticleReadingLocation(articleId, account === true, bodyRef, paneRef);
   useEffect(() => {
     let active = true;
-    setAccount(null);
+    const requestedRevision = revision.current;
     setMessage("");
-    fetchAccountReadingProgress()
-      .then((records) => {
+    Promise.all([readNavSession(), fetchAccountReadingProgress()])
+      .then(([session, records]) => {
         if (!active) return;
+        // A previously authenticated session may receive 401. Don't convert that failed read into a guest write.
+        if (session && records === null) throw new Error("账户登录已失效，请重新登录后重试。");
         setAccount(records !== null);
         if (records) {
-          setComplete(
+          if (requestedRevision === revision.current) setComplete(
             Boolean(
               records.find((r) => r.articleId === articleId)?.completedAt,
             ),
           );
-          // Opening is only a visit. Completion always requires the reader's action.
           void saveAccountReadingProgress(articleId, "visit").catch(() => {
-            if (active) setMessage("本次阅读记录未保存，请稍后重试。");
+            if (active && requestedRevision === revision.current) setMessage("本次阅读记录未保存，请稍后重试。");
           });
         } else {
           try {
-            setComplete(
+            if (requestedRevision === revision.current) setComplete(
               readSeriesProgressIds(window.localStorage).has(articleId),
             );
             setDisabled(isSeriesProgressDisabled(window.localStorage));
@@ -62,14 +78,18 @@ export function ArticleCompletion({ articleId }: { articleId: string }) {
           { articleId: string; completedAt: string | null } | undefined
         >
       ).detail;
-      if (record?.articleId === articleId)
+      if (record?.articleId === articleId) {
+        revision.current += 1;
+        if (!record.completedAt) manualOverride.current = true;
         setComplete(Boolean(record.completedAt));
+      }
       if (!record && account === false) {
         try {
+          const next = readSeriesProgressIds(window.localStorage).has(articleId);
+          if (complete && !next) manualOverride.current = true;
+          revision.current += 1;
           setDisabled(isSeriesProgressDisabled(window.localStorage));
-          setComplete(
-            readSeriesProgressIds(window.localStorage).has(articleId),
-          );
+          setComplete(next);
         } catch {
           /* Storage unavailable. */
         }
@@ -84,37 +104,68 @@ export function ArticleCompletion({ articleId }: { articleId: string }) {
       window.removeEventListener("focus", refresh);
       window.removeEventListener("storage", refresh);
     };
-  }, [account, articleId]);
-  async function toggle() {
-    if (busy || account === null) return;
+  }, [account, articleId, complete]);
+
+  const saveCompletion = useCallback(async (next: boolean, automatic = false) => {
+    if (saving.current || account === null) return;
+    const body = bodyRef.current;
+    saving.current = true;
+    revision.current += 1;
     setBusy(true);
     setMessage("");
+    automaticFailed.current = false;
     try {
       if (account) {
         const record = await saveAccountReadingProgress(
           articleId,
-          complete ? "uncomplete" : "complete",
+          next ? "complete" : "uncomplete",
         );
-        setComplete(Boolean(record.completedAt));
+        if (Boolean(record.completedAt) !== next) throw new Error("服务器未确认阅读状态，请重试。");
+        setComplete(next);
       } else {
         if (isSeriesProgressDisabled(window.localStorage)) {
           setDisabled(true);
           return;
         }
         const ids = readSeriesProgressIds(window.localStorage);
-        if (complete) ids.delete(articleId);
-        else ids.add(articleId);
+        if (next) ids.add(articleId);
+        else ids.delete(articleId);
         writeSeriesProgressIds(ids, window.localStorage);
+        if (readSeriesProgressIds(window.localStorage).has(articleId) !== next) {
+          throw new Error("浏览器未保存阅读进度，请重试或登录同步。");
+        }
         window.dispatchEvent(new CustomEvent("wise-reading-progress-changed"));
-        setComplete(!complete);
+        setComplete(next);
+      }
+      if (automatic && body?.isConnected && body === bodyRef.current) {
+        toast.success("已自动标记为已读");
       }
     } catch (error) {
+      automaticFailed.current = automatic;
       setMessage(
         error instanceof Error ? error.message : "进度未保存，请重试。",
       );
     } finally {
+      saving.current = false;
       setBusy(false);
     }
+  }, [account, articleId, bodyRef]);
+
+  useEffect(() => {
+    if (!traversed || complete || busy || account === null || (!account && disabled)) return;
+    if (automaticAttempted.current || manualOverride.current) return;
+    automaticAttempted.current = true;
+    void saveCompletion(true, true);
+  }, [account, busy, complete, disabled, saveCompletion, traversed]);
+
+  function toggle() {
+    manualOverride.current = true;
+    void saveCompletion(!complete);
+  }
+
+  function retryProgress() {
+    if (automaticFailed.current && !manualOverride.current) automaticAttempted.current = false;
+    setRetry((n) => n + 1);
   }
   return (
     <section
@@ -169,7 +220,7 @@ export function ArticleCompletion({ articleId }: { articleId: string }) {
           {message}
           <button
             className="ml-3 underline"
-            onClick={() => setRetry((n) => n + 1)}
+            onClick={retryProgress}
           >
             重试
           </button>

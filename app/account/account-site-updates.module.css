@@ -1,0 +1,56 @@
+.panel {
+  padding: 18px 20px;
+  border: 1px solid var(--sample-line);
+  border-radius: 14px;
+  background: var(--sample-paper);
+  box-shadow: var(--sample-shadow);
+}
+
+.header, .heading, .headingLink, .meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header { justify-content: space-between; }
+.heading { color: var(--sample-blue-ink); }
+.heading h2 { color: var(--sample-ink); font-size: 16px; font-weight: 660; }
+.headingLink { color: var(--sample-blue-ink); font-size: 12px; font-weight: 630; flex-shrink: 0; }
+.headingLink:hover { text-decoration: underline; }
+.columns { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.columns ul { flex: 1 1 300px; padding: 0; min-width: 0; list-style: none; }
+.item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 9px;
+  padding: 10px 0;
+  border-top: 1px solid var(--sample-line);
+}
+.columns li:first-child .item { border-top: 0; }
+.item:hover strong { color: var(--sample-blue-ink); text-decoration: underline; }
+.itemIcon, .arrow { color: var(--sample-blue-ink); }
+.itemIcon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--sample-blue-tint);
+  border: 1px solid var(--sample-blue-line);
+}
+.itemIcon[data-kind="planned"] { color: var(--sample-green-ink); background: var(--sample-green-tint); border-color: var(--sample-green-line); }
+.itemIcon[data-kind="benefit"], .itemIcon[data-kind="vip"] { color: var(--sample-yellow-ink); background: var(--sample-yellow-tint); border-color: var(--sample-yellow-line); }
+.arrow { margin-top: 8px; }
+.body { display: grid; min-width: 0; gap: 3px; overflow-wrap: anywhere; }
+.body strong { color: var(--sample-ink); font-size: 13px; line-height: 1.45; }
+.meta { color: var(--sample-blue-ink); font-size: 11px; font-weight: 640; }
+.meta time { color: var(--sample-muted); font-weight: 460; }
+.summary, .audience { color: var(--sample-muted); font-size: 12px; line-height: 1.5; }
+.summary { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.audience { font-size: 11px; }
+
+@media (max-width: 560px) {
+  .panel { padding: 14px; }
+  .headingLink { min-height: 44px; }
+  .columns ul + ul { border-top: 1px solid var(--sample-line); }
+}

@@ -4,7 +4,7 @@ import { signOut } from "next-auth/react";
 import { LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-export function SignOutButton() {
+export function SignOutButton({ className }: { className?: string } = {}) {
   const handleSignOut = async () => {
     await fetch("/api/dev/mock-logout", { method: "POST" }).catch(() => null);
     await signOut({ callbackUrl: "/" });
@@ -14,7 +14,7 @@ export function SignOutButton() {
     <Button
       type="button"
       variant="outline"
-      className="rounded-xl border-[var(--sample-line)] bg-[var(--sample-paper)]"
+      className={className ?? "rounded-xl border-[var(--sample-line)] bg-[var(--sample-paper)]"}
       onClick={handleSignOut}
     >
       <LogOut className="mr-2 h-4 w-4" />

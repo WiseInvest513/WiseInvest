@@ -42,7 +42,7 @@ export function ProfileSettingsForm({ name, email, image }: ProfileSettingsFormP
     <div>
       <h2 className="text-xl font-black">个人资料</h2>
       <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
-        昵称会显示在账户中心；Google / GitHub 登录用户的头像会自动同步，也可以手动填写头像图片地址。
+        昵称会显示在个人中心；Google / GitHub 登录用户的头像会自动同步，也可以手动填写头像图片地址。
       </p>
 
       <div className="mt-5 flex flex-col gap-5 md:flex-row md:items-start">

@@ -43,6 +43,7 @@ enum ContentItemType {
   ARTICLE
   ROADMAP_DETAIL
   ROADMAP_ROUTE
+  ARTICLE_CATEGORY
 }
 
 enum ContentAccessLevel {
@@ -132,6 +133,7 @@ model User {
   updatedContentRules   ContentPermission[]    @relation("UpdatedContentPermissions")
   contentEvents         ContentEvent[]
   contentItems          UserContentItem[]
+  topicFollows          UserTopicFollow[]
   articleProgress       UserArticleProgress[]
   seriesProgress        UserSeriesProgress[]
   vipExchangeRecords    VipExchangeRecord[]
@@ -387,6 +389,16 @@ model UserContentItem {
   @@index([userId, lastViewedAt])
   @@index([userId, favoritedAt])
   @@map("user_content_items")
+}
+
+model UserTopicFollow {
+  userId  String @map("user_id")
+  topicId String @map("topic_id")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, topicId])
+  @@map("user_topic_follows")
 }
 
 model UserArticleProgress {

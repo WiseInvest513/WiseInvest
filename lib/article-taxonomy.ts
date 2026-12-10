@@ -44,6 +44,16 @@ export function getCategoryBySegments(segments: readonly string[]) {
   const node = [...articleDomains, ...articleTopics.filter(topic => topic.standalonePage)].find(node => node.entryPath === pathname);
   return node ?? getTaxonomyNode(data.categoryAliases.find(alias => alias.path === pathname)?.destinationNodeId);
 }
+/** Resolve only public category routes and their configured permanent redirects. */
+export function getCategoryByPath(pathname: string): TaxonomyNode | undefined {
+  const segments = pathname.match(/^\/articles\/categories\/([^/]+(?:\/[^/]+)*)$/)?.[1];
+  if (segments) return getCategoryBySegments(segments.split("/"));
+  const legacyId = pathname.match(/^\/articles\/([^/]+)$/)?.[1];
+  if (!legacyId) return;
+  const entry = getLegacyCategoryEntry(legacyId);
+  if (!entry || entry.behavior === "compatibility-bridge") return;
+  return getTaxonomyNode(entry.destinationNodeId);
+}
 export function articleBelongsToNode(articleId: string, nodeId: string) {
   nodeId = resolveNodeId(nodeId);
   const a = assignments.get(articleId);

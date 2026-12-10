@@ -1,13 +1,13 @@
 "use client";
 
-import { useMemo, useState, useTransition } from "react";
+import { useState, useTransition } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
-import { Loader2, LockKeyhole } from "lucide-react";
+import { ArrowRight, Loader2, LockKeyhole } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import identityStyles from "@/components/wise-identity-shell.module.css";
+import styles from "./login.module.css";
 import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/ui/password-input";
 import { notifyNavSessionChanged } from "@/lib/auth/nav-session-client";
@@ -29,52 +29,69 @@ export function LoginForm({
   const [passwordEmail, setPasswordEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
+  const [pendingMethod, setPendingMethod] = useState<"google" | "github" | "password" | null>(null);
   const [isPending, startTransition] = useTransition();
 
-  const passwordEmailReady = useMemo(() => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(passwordEmail.trim()), [passwordEmail]);
+  const passwordEmailReady = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(passwordEmail.trim());
   const effectiveGoogleEnabled = databaseConfigured && googleEnabled;
   const effectiveGithubEnabled = databaseConfigured && githubEnabled;
 
   const handleOAuth = (provider: "google" | "github") => {
-    startTransition(() => {
-      void signIn(provider, { callbackUrl });
+    if (isPending) return;
+    setMessage("");
+    setPendingMethod(provider);
+    startTransition(async () => {
+      try {
+        await signIn(provider, { callbackUrl });
+      } catch {
+        setMessage("暂时无法连接登录服务，请稍后重试，或使用其他登录方式。");
+      } finally {
+        setPendingMethod(null);
+      }
     });
   };
 
   const loginWithPassword = () => {
-    if (!passwordEmailReady || password.length === 0 || !databaseConfigured) return;
+    if (!passwordEmailReady || password.length === 0 || !databaseConfigured || isPending) return;
 
     setMessage("");
+    setPendingMethod("password");
     startTransition(async () => {
-      const result = await signIn("password", {
-        email: passwordEmail,
-        password,
-        redirect: false,
-        callbackUrl,
-      });
+      try {
+        const result = await signIn("password", {
+          email: passwordEmail.trim(),
+          password,
+          redirect: false,
+          callbackUrl,
+        });
 
-      if (result?.error) {
-        setMessage("邮箱或密码不正确。没有账户时，请先完成邮箱验证码注册。");
-        return;
+        if (!result || result.error) {
+          setMessage("邮箱或密码不正确，请检查后重试，或通过「忘记密码」重设密码。");
+          return;
+        }
+
+        notifyNavSessionChanged();
+        router.push(callbackUrl);
+        router.refresh();
+      } catch {
+        setMessage("暂时无法连接登录服务，请检查网络后重试。");
+      } finally {
+        setPendingMethod(null);
       }
-
-      notifyNavSessionChanged();
-      router.push(callbackUrl);
-      router.refresh();
     });
   };
 
   return (
-    <div className="space-y-5">
-      <div className="grid gap-3 sm:grid-cols-2">
+    <div className={styles.formBody} aria-busy={isPending}>
+      <div className={styles.providers}>
         <Button
           type="button"
           variant="outline"
-          className={identityStyles.provider}
+          className={styles.provider}
           disabled={!effectiveGoogleEnabled || isPending}
           onClick={() => handleOAuth("google")}
         >
-          {isPending ? (
+          {isPending && pendingMethod === "google" ? (
             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
           ) : (
             <Image src="/images/auth/google.jpg" alt="" width={20} height={20} className="mr-2 h-5 w-5 rounded-md object-cover" />
@@ -84,11 +101,11 @@ export function LoginForm({
         <Button
           type="button"
           variant="outline"
-          className={identityStyles.provider}
+          className={styles.provider}
           disabled={!effectiveGithubEnabled || isPending}
           onClick={() => handleOAuth("github")}
         >
-          {isPending ? (
+          {isPending && pendingMethod === "github" ? (
             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
           ) : (
             <Image src="/images/auth/github.jpg" alt="" width={20} height={20} className="mr-2 h-5 w-5 rounded-md object-cover" />
@@ -97,67 +114,69 @@ export function LoginForm({
         </Button>
       </div>
 
-      <div className={identityStyles.formBlock + " space-y-3"}>
-        <div className="flex items-start justify-between gap-3">
-          <div>
-          <p className="text-sm font-black text-slate-950 dark:text-white">邮箱 / 密码登录</p>
-          <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">已注册邮箱账户可以直接登录。</p>
-          </div>
-          <Link
-            href={`/reset-password?callbackUrl=${encodeURIComponent(callbackUrl)}`}
-            className="shrink-0 text-xs font-black text-[var(--sample-link)] hover:underline"
-          >
-            忘记密码
-          </Link>
+      <div className={styles.divider}>或使用邮箱登录</div>
+      <form className={styles.passwordForm} onSubmit={(event) => { event.preventDefault(); loginWithPassword(); }}>
+        <div className={styles.field}>
+          <label htmlFor="login-email">邮箱</label>
+          <Input
+            id="login-email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            autoCapitalize="none"
+            spellCheck={false}
+            required
+            value={passwordEmail}
+            disabled={!databaseConfigured || isPending}
+            onChange={(event) => setPasswordEmail(event.target.value)}
+            placeholder="name@example.com"
+            className={styles.control}
+          />
         </div>
-        <Input
-          type="email"
-          autoComplete="email"
-          value={passwordEmail}
-          disabled={!databaseConfigured || isPending}
-          onChange={(event) => setPasswordEmail(event.target.value)}
-          placeholder="邮箱"
-          aria-label="邮箱"
-          className={identityStyles.control}
-        />
-        <PasswordInput
-          autoComplete="current-password"
-          value={password}
-          disabled={!databaseConfigured || isPending}
-          onChange={(event) => setPassword(event.target.value)}
-          placeholder="密码"
-          aria-label="密码"
-          className={identityStyles.control}
-        />
+        <div className={styles.field}>
+          <div className={styles.fieldHeading}>
+            <label htmlFor="login-password">密码</label>
+            <Link href={`/reset-password?callbackUrl=${encodeURIComponent(callbackUrl)}`} className={styles.textLink}>忘记密码</Link>
+          </div>
+          <PasswordInput
+            id="login-password"
+            name="password"
+            autoComplete="current-password"
+            required
+            value={password}
+            disabled={!databaseConfigured || isPending}
+            onChange={(event) => setPassword(event.target.value)}
+            placeholder="输入你的密码"
+            className={styles.control}
+          />
+        </div>
+        {message && <p className={styles.notice} role="alert">{message}</p>}
         <Button
-          type="button"
-          className={identityStyles.action}
+          type="submit"
+          className={styles.action}
           disabled={!passwordEmailReady || !password || !databaseConfigured || isPending}
-          onClick={loginWithPassword}
         >
-          {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <LockKeyhole className="mr-2 h-4 w-4" />}
-          登录账户
+          {isPending && pendingMethod === "password" ? <><Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />正在登录…</> : <>登录账户<ArrowRight size={20} aria-hidden="true" /></>}
         </Button>
-      </div>
+      </form>
 
       {!databaseConfigured && (
-        <p className={identityStyles.note}>
-          当前环境还没有配置数据库，OAuth 和邮箱密码登录都需要 `DATABASE_URL` 后才能创建真实 Wise ID。
+        <p className={styles.notice} role="status">
+          当前登录服务暂不可用，请稍后再试。
         </p>
       )}
-      {!effectiveGoogleEnabled || !effectiveGithubEnabled ? (
-        <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-          未配置数据库或对应 OAuth 密钥时，第三方登录会自动禁用，不影响页面构建。
+      {databaseConfigured && (!effectiveGoogleEnabled || !effectiveGithubEnabled) ? (
+        <p className={styles.serviceNote}>
+          部分第三方登录暂不可用，你仍可使用邮箱密码登录。
         </p>
       ) : null}
-      {message && <p className="text-sm text-[var(--sample-ink)]" role="status">{message}</p>}
-
-      <div className="border-t border-[var(--sample-line)] pt-4 text-center text-sm text-[var(--sample-muted)]">
+      <p className={styles.register}>
         还没有 Wise 账户？
-        <Link href={`/register?callbackUrl=${encodeURIComponent(callbackUrl)}`} className="ml-1 font-black text-[var(--sample-link)] hover:underline">
-          去注册
+        <Link href={`/register?callbackUrl=${encodeURIComponent(callbackUrl)}`} className={styles.textLink}>
+          创建账户
         </Link>
-      </div>
+      </p>
+      <p className={styles.securityNote}><LockKeyhole size={15} aria-hidden="true" /><span>安全登录 · 不需要提供任何交易账户密码</span></p>
     </div>
   );
 }

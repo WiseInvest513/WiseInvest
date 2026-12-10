@@ -2,12 +2,15 @@ import { canonicalArticleHref } from "@/lib/article-routes";
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { getPrisma, isDatabaseConfigured } from "@/lib/prisma";
-import { getAllArticles, getArticleRoute } from "@/lib/articles";
+import { getAllArticles, getArticleRoute, type AnyArticle } from "@/lib/articles";
+import { getArticleListCover } from "@/lib/article-covers";
+import { latestReadingRecord } from "@/lib/account-reading";
+import { resolveArticleReadingLocation } from "@/lib/article-reading-location";
 import {
   resolveArticleSeries,
   getSeriesReadingState,
 } from "@/lib/article-series";
-import { mergeReadingHistory } from "@/lib/account-reading-server";
+import { getReadingHistoryVisits, mergeReadingHistory } from "@/lib/account-reading-server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -17,7 +20,31 @@ const json = (value: unknown, status = 200) =>
     headers: { "Cache-Control": "private, no-store" },
   });
 
-export async function GET() {
+function parseReadingUrl(href: string): URL | null {
+  try {
+    const url = new URL(href, "https://www.wise-invest.org");
+    return url.origin === "https://www.wise-invest.org" && !url.username && !url.password ? url : null;
+  } catch {
+    return null;
+  }
+}
+
+function getReadingContext(url: URL, article: AnyArticle, articles: AnyArticle[]) {
+  const series = resolveArticleSeries(url.searchParams.get("series"), article.id);
+  const reading = series ? getSeriesReadingState(series, articles, article.id, url.searchParams.get("route"), {
+    fromSeries: url.searchParams.get("fromSeries"),
+    fromStage: url.searchParams.get("fromStage"),
+    fromRoute: url.searchParams.get("fromRoute"),
+    stage: url.searchParams.get("stage"),
+  }) : null;
+  return {
+    seriesId: series?.id ?? null,
+    href: reading?.chapters.find(chapter => chapter.articleId === article.id)?.href
+      ?? reading?.existingHref ?? getArticleRoute(article),
+  };
+}
+
+export async function GET(request: Request) {
   const session = await auth();
   if (!session?.user?.id) return json({ ok: false }, 401);
   if (!isDatabaseConfigured())
@@ -57,18 +84,31 @@ export async function GET() {
         },
       }),
     ]);
-    return json({
-      ok: true,
-      records: mergeReadingHistory(
-        progress.map((p) => ({
-          ...p,
-          lastReadAt: p.lastReadAt.toISOString(),
-          completedAt: p.completedAt?.toISOString() ?? null,
-        })),
-        history,
-      ),
-      visits,
-    });
+    const articles = getAllArticles();
+    const viewed = getReadingHistoryVisits(history, articles);
+    const records = mergeReadingHistory(progress.map(p => ({
+      ...p,
+      lastReadAt: p.lastReadAt.toISOString(),
+      completedAt: p.completedAt?.toISOString() ?? null,
+    })), viewed);
+    const seriesVisits = visits.map(visit => ({ ...visit, lastReadAt: visit.lastReadAt.toISOString() }));
+    const data = { ok: true, records, visits: seriesVisits, viewed };
+    if (!request || new URL(request.url).searchParams.get("view") !== "resume") return json(data);
+
+    const byId = new Map(articles.map(article => [article.id, article]));
+    const latest = latestReadingRecord([...records, ...seriesVisits], id => byId.has(id));
+    if (!latest) return json({ ...data, resume: null });
+    const article = byId.get(latest.articleId)!;
+    const url = parseReadingUrl(canonicalArticleHref(latest.href));
+    const href = url?.pathname === getArticleRoute(article)
+      ? getReadingContext(url, article, articles).href + url.hash
+      : getArticleRoute(article);
+    const resume = {
+      ...resolveArticleReadingLocation(article.content, href),
+      articleId: article.id,
+      cover: getArticleListCover(article.id),
+    };
+    return json({ ...data, resume });
   } catch {
     return json(
       { ok: false, message: "阅读进度暂时无法加载，收藏与账户设置仍可使用。" },
@@ -91,44 +131,14 @@ export async function POST(request: Request) {
     return json({ ok: false }, 400);
   const articles = getAllArticles();
   const article = articles.find((a) => a.id === body.articleId);
-  let url: URL;
-  try {
-    url = new URL(body.href, "https://www.wise-invest.org");
-  } catch {
-    return json({ ok: false }, 400);
-  }
+  const url = parseReadingUrl(body.href);
   if (
-    !article ||
-    url.origin !== "https://www.wise-invest.org" ||
-    url.username ||
-    url.password ||
+    !article || !url ||
     canonicalArticleHref(url.pathname) !== getArticleRoute(article)
   )
     return json({ ok: false }, 400);
-  const series = resolveArticleSeries(
-    url.searchParams.get("series"),
-    article.id,
-  );
-  const reading = series
-    ? getSeriesReadingState(
-        series,
-        articles,
-        article.id,
-        url.searchParams.get("route"),
-        {
-          fromSeries: url.searchParams.get("fromSeries"),
-          fromStage: url.searchParams.get("fromStage"),
-          fromRoute: url.searchParams.get("fromRoute"),
-          stage: url.searchParams.get("stage"),
-        },
-      )
-    : null;
-  let href =
-    reading?.chapters.find((c) => c.articleId === article.id)?.href ??
-    reading?.existingHref ??
-    getArticleRoute(article);
-  // Store only real in-article heading anchors, never arbitrary URLs or query data.
-  if (/^#h-\d+$/.test(url.hash)) href += url.hash;
+  const { href, seriesId } = getReadingContext(url, article, articles);
+  const position = resolveArticleReadingLocation(article.content, href + url.hash);
   if (!isDatabaseConfigured())
     return json({ ok: false, message: "阅读进度暂时无法保存。" }, 503);
   try {
@@ -137,43 +147,50 @@ export async function POST(request: Request) {
         ? {}
         : { completedAt: body.action === "complete" ? new Date() : null };
     const record = await getPrisma().$transaction(async (tx) => {
-      const record = await tx.userArticleProgress.upsert({
-        where: {
-          userId_articleId: { userId: session.user.id, articleId: article.id },
-        },
+      const where = { userId_articleId: { userId: session.user.id, articleId: article.id } };
+      const select = { articleId: true, seriesId: true, href: true, lastReadAt: true, completedAt: true } as const;
+      const now = new Date();
+      let record = await tx.userArticleProgress.upsert({
+        where,
         create: {
           userId: session.user.id,
           articleId: article.id,
-          seriesId: series?.id ?? null,
-          href,
+          seriesId,
+          href: position.href,
+          lastReadAt: now,
           ...completed,
         },
         update: {
-          seriesId: series?.id ?? null,
-          href,
-          lastReadAt: new Date(),
+          ...(position.heading ? { seriesId, href: position.href } : {}),
+          lastReadAt: now,
           ...completed,
         },
-        select: {
-          articleId: true,
-          seriesId: true,
-          href: true,
-          lastReadAt: true,
-          completedAt: true,
-        },
+        select,
       });
-      if (series)
+      if (!position.heading) {
+        // Upsert acquired the row lock. An ordinary open or completion update can
+        // change the reading context without losing a concurrent section save.
+        const oldUrl = parseReadingUrl(canonicalArticleHref(record.href));
+        const stored = oldUrl?.pathname === getArticleRoute(article) ? getReadingContext(oldUrl, article, articles) : null;
+        const hash = stored && oldUrl && resolveArticleReadingLocation(article.content, stored.href + oldUrl.hash).heading ? oldUrl.hash : "";
+        const nextHref = (!seriesId && hash && stored ? stored.href : href) + hash;
+        const nextSeriesId = (!seriesId && hash && stored) ? stored.seriesId : seriesId;
+        if (record.href !== nextHref || record.seriesId !== nextSeriesId)
+          record = await tx.userArticleProgress.update({ where, select, data: { seriesId: nextSeriesId, href: nextHref } });
+      }
+      if (seriesId)
         await tx.userSeriesProgress.upsert({
           where: {
-            userId_seriesId: { userId: session.user.id, seriesId: series.id },
+            userId_seriesId: { userId: session.user.id, seriesId },
           },
           create: {
             userId: session.user.id,
-            seriesId: series.id,
+            seriesId,
             articleId: article.id,
-            href,
+            href: record.href,
+            lastReadAt: now,
           },
-          update: { articleId: article.id, href, lastReadAt: new Date() },
+          update: { articleId: article.id, href: record.href, lastReadAt: now },
         });
       return record;
     });

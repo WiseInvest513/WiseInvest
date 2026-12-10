@@ -1,0 +1,144 @@
+.page {
+  min-height: calc(100svh - 64px);
+  display: grid;
+  align-items: center;
+  padding: clamp(48px, 7vh, 88px) 32px 72px;
+  color: var(--sample-ink);
+  background: radial-gradient(ellipse at 12% 8%, var(--sample-blue-tint), transparent 58%), var(--sample-canvas);
+}
+
+.layout {
+  display: grid;
+  grid-template-areas: "intro form";
+  grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+  align-items: center;
+  gap: clamp(40px, 6vw, 88px);
+  width: min(100%, 1160px);
+  margin-inline: auto;
+}
+
+.intro { grid-area: intro; min-width: 0; }
+.intro h2 {
+  font-size: clamp(32px, 3.35vw, 48px);
+  font-weight: 750;
+  line-height: 1.4;
+  letter-spacing: -.045em;
+}
+.intro h2 span { display: block; color: var(--sample-blue-ink); }
+.description { margin-top: 22px; color: var(--sample-muted); font-size: 17px; line-height: 1.85; }
+.features { display: grid; gap: 28px; margin: 36px 0 0; padding: 0; list-style: none; }
+.features li { display: flex; gap: 18px; align-items: center; }
+.featureIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--sample-blue-tint);
+  color: var(--sample-blue-ink);
+}
+.featureIcon[data-tone="green"] { color: var(--sample-green-ink); background: var(--sample-green-tint); }
+.featureIcon[data-tone="gold"] { color: var(--sample-yellow-ink); background: var(--sample-yellow-tint); }
+.features h3 { font-size: 19px; font-weight: 680; line-height: 1.55; }
+.features p { margin-top: 4px; color: var(--sample-muted); font-size: 16px; line-height: 1.7; }
+.membershipNote { margin-top: 32px; border-top: 1px solid var(--sample-line); padding-top: 17px; color: var(--sample-muted); font-size: 14px; line-height: 1.8; }
+
+.formCard {
+  grid-area: form;
+  min-width: 0;
+  padding: 40px;
+  border: 1px solid var(--sample-line);
+  border-top: 4px solid var(--sample-blue-signal);
+  border-radius: 24px;
+  background: var(--sample-paper);
+  box-shadow: 0 16px 42px rgb(31 42 62 / 7%), 0 2px 5px rgb(31 42 62 / 3%);
+}
+.formHeader { margin-bottom: 28px; }
+.formHeader h1 { font-size: 32px; font-weight: 750; line-height: 1.35; letter-spacing: -.035em; }
+.formHeader p { margin-top: 8px; font-size: 15px; color: var(--sample-muted); line-height: 1.7; }
+.formBody { display: grid; gap: 24px; }
+.providers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.provider {
+  min-height: 50px;
+  padding-inline: 12px;
+  border: 1px solid var(--sample-line);
+  border-radius: 10px;
+  background: var(--sample-paper);
+  color: var(--sample-ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+.provider:hover { color: var(--sample-blue-ink); border-color: var(--sample-blue-line); background: var(--sample-blue-tint); }
+.divider { display: flex; align-items: center; gap: 16px; color: var(--sample-muted); font-size: 14px; line-height: 1.5; }
+.divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--sample-line); }
+.passwordForm { display: grid; gap: 22px; }
+.field { display: grid; gap: 9px; }
+.field label { color: var(--sample-ink); font-size: 15px; font-weight: 650; }
+.fieldHeading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.fieldHeading a { font-size: 13px; }
+.control {
+  height: 52px;
+  padding-inline: 14px;
+  border: 1px solid color-mix(in srgb, var(--sample-line), var(--sample-muted) 20%);
+  border-radius: 10px;
+  background: var(--sample-paper);
+  color: var(--sample-ink);
+  font-size: 16px;
+  line-height: 1.5;
+  box-shadow: 0 1px 2px rgb(31 42 62 / 2%) inset;
+}
+.control[name="password"] { padding-right: 48px; }
+.control::placeholder { color: var(--sample-muted); opacity: .72; }
+.control:focus-visible { border-color: var(--sample-blue-signal); outline: 3px solid var(--sample-blue-line); outline-offset: 1px; box-shadow: none; }
+.action {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 4px;
+  gap: 12px;
+  border-radius: 10px;
+  background: var(--site-action);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 650;
+  box-shadow: 0 4px 10px rgb(54 84 167 / 12%);
+}
+.action:hover { color: #fff; background: var(--site-action-hover); }
+.action:disabled { opacity: .62; box-shadow: none; }
+.textLink { color: var(--sample-link); font-weight: 650; text-underline-offset: 4px; }
+.textLink:hover { text-decoration: underline; }
+.textLink:focus-visible, .action:focus-visible, .provider:focus-visible { outline: 2px solid var(--sample-blue-signal); outline-offset: 4px; box-shadow: none; }
+.register { display: flex; justify-content: center; flex-wrap: wrap; column-gap: 6px; font-size: 14px; line-height: 1.7; color: var(--sample-muted); }
+.securityNote { display: flex; align-items: flex-start; justify-content: center; gap: 7px; color: var(--sample-muted); font-size: 12px; line-height: 1.65; }
+.securityNote svg { flex: none; margin-top: 2px; }
+.notice { border: 1px solid var(--sample-red-line); border-radius: 10px; background: var(--sample-red-tint); color: var(--sample-red-ink); padding: 12px 14px; font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; }
+.notice strong { display: block; font-weight: 650; }
+.notice p { margin-top: 4px; }
+.formCard > .notice { margin-bottom: 22px; }
+.serviceNote { color: var(--sample-muted); font-size: 13px; line-height: 1.7; }
+
+@media (max-width: 900px) {
+  .page { padding: 32px 20px 56px; }
+  .layout { grid-template-areas: "form" "intro"; grid-template-columns: minmax(0, 1fr); max-width: 520px; gap: 48px; }
+  .intro { padding-inline: 12px; }
+  .intro h2 { font-size: 32px; }
+  .description { font-size: 16px; }
+}
+
+@media (max-width: 480px) {
+  .page { padding: 24px 14px 40px; }
+  .formCard { padding: 28px 22px; border-radius: 20px; }
+  .formHeader { margin-bottom: 24px; }
+  .formHeader h1 { font-size: 28px; }
+  .formHeader p { font-size: 14px; }
+  .formBody { gap: 22px; }
+  .providers { gap: 10px; }
+  .provider { padding-inline: 8px; font-size: 13px; }
+  .provider img { width: 18px; height: 18px; margin-right: 6px; }
+  .intro h2 { font-size: clamp(25px, 7.2vw, 32px); }
+  .features { gap: 24px; margin-top: 28px; }
+  .features li { gap: 14px; align-items: flex-start; }
+  .featureIcon { width: 44px; height: 44px; border-radius: 12px; }
+  .features h3 { font-size: 17px; }
+  .features p { font-size: 14px; }
+}

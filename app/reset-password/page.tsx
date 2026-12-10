@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { KeyRound, MailCheck, ShieldCheck } from "lucide-react";
 import { WiseIdentityShell } from "@/components/wise-identity-shell";
 import { auth } from "@/auth";
+import { getLoginDestination } from "@/app/login/login-destination";
 import { ResetPasswordForm } from "@/app/reset-password/reset-password-form";
 import { isDatabaseConfigured } from "@/lib/prisma";
 
@@ -25,7 +26,7 @@ type ResetPasswordPageProps = {
 
 export default async function ResetPasswordPage({ searchParams }: ResetPasswordPageProps) {
   const [{ callbackUrl }, session] = await Promise.all([searchParams, auth()]);
-  const safeCallbackUrl = callbackUrl?.startsWith("/") ? callbackUrl : "/account";
+  const safeCallbackUrl = getLoginDestination(callbackUrl);
 
   if (session?.user) {
     redirect("/account/settings");

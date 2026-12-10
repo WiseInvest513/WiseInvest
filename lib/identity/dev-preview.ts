@@ -1,7 +1,7 @@
 export const WISE_DEV_PREVIEW_COOKIE = "wise_dev_preview";
 
 export function isDevPreviewEnabled() {
-  return process.env.NODE_ENV !== "production";
+  return process.env.NODE_ENV !== "production" && process.env.WISE_DEV_PREVIEW === "1";
 }
 
 export function isDevPreviewCookieValue(value: string | undefined) {
