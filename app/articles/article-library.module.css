@@ -8,12 +8,12 @@
   font-family: var(--font-inter), "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 
-.frame { display: flex; width: 100%; max-width: 1800px; height: calc(100dvh - 64px); min-height: 480px; margin: 0 auto; }
+.frame { display: flex; width: 100%; max-width: 1800px; height: calc(100dvh - var(--site-nav-height, 64px)); min-height: 480px; margin: 0 auto; }
 .content { flex: 1; min-width: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #d8dde5 transparent; }
 .seriesFrame { max-width: 1400px; }
 .seriesFrame > aside { width: 232px; padding: 32px 18px 28px 14px; border-right: 1px solid var(--library-line); }
 .mobileBar { display: none; }
-.seriesMobileBar { position: sticky; top: 64px; z-index: 20; background: var(--series-bar-background, #fff); }
+.seriesMobileBar { position: sticky; top: var(--site-nav-height, 64px); z-index: 20; background: var(--series-bar-background, #fff); }
 :global(.dark) .seriesMobileBar { --series-bar-background: #111827; }
 .library { max-width: 1340px; margin: 0 auto; padding: 44px 46px 56px 32px; }
 .pageHeader { display: flex; justify-content: space-between; align-items: center; gap: 32px; margin-bottom: 40px; }
@@ -200,7 +200,7 @@
   .categoryOutcomes li + li { border-left: 0; padding-left: 0; }
   .categoryOutcomes p { font-size: 12px; }
   .categoryArticleHeading > span { display: none; }
-  .frame { height: auto; min-height: calc(100dvh - 64px); }
+  .frame { height: auto; min-height: calc(100dvh - var(--site-nav-height, 64px)); }
   .content { overflow-y: visible; }
   .mobileBar { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 6px 21px; border-bottom: 1px solid var(--library-line); font-size: 13px; color: var(--library-muted); }
   .mobileBar button { display: inline-flex; align-items: center; gap: 7px; padding: 7px 3px; color: var(--library-ink); }

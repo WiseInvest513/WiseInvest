@@ -305,7 +305,7 @@ export function renderMarkdown(content: string, toc: { id: string; text: string;
       const items: string[] = [];
       while (i < lines.length && (lines[i].trim().startsWith("- ") || lines[i].trim().startsWith("* "))) { items.push(lines[i].trim().slice(2)); i++; }
       elements.push(
-        <ul key={k++} className="my-4 space-y-2 pl-5">
+        <ul key={k++} data-markdown-list className="my-4 space-y-2 pl-5">
           {items.map((it, j) => <li key={j} className="text-slate-700 dark:text-slate-300 text-[16px] leading-8 list-disc marker:text-amber-400">{renderText(it)}</li>)}
         </ul>
       );
@@ -317,7 +317,7 @@ export function renderMarkdown(content: string, toc: { id: string; text: string;
       const items: string[] = [];
       while (i < lines.length && /^\d+\.\s/.test(lines[i].trim())) { items.push(lines[i].trim().replace(/^\d+\.\s/, "")); i++; }
       elements.push(
-        <div key={k++} className="my-4 space-y-3">
+        <div key={k++} data-markdown-list className="my-4 space-y-3">
           {items.map((it, j) => (
             <div key={j} className="flex items-start gap-3">
               <span className="shrink-0 w-6 h-6 rounded-full bg-amber-400 text-white text-xs font-bold flex items-center justify-center mt-0.5">{j + 1}</span>

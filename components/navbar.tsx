@@ -135,7 +135,7 @@ export function Navbar() {
         <div className="pointer-events-auto flex h-12 w-full max-w-[1400px] items-center rounded-2xl border border-slate-200/70 bg-slate-50/95 px-3 shadow-md shadow-slate-300/30 backdrop-blur-xl dark:border-slate-700/60 dark:bg-slate-800/95 dark:shadow-slate-950/60">
 
           {/* Logo */}
-          <Link href="/" aria-label="Wise Invest 首页" prefetch={true} className="flex items-center gap-2 px-2 shrink-0 max-[420px]:gap-1.5 max-[420px]:px-0">
+          <Link href="/" aria-label="Wise Invest 首页" data-site-brand prefetch={true} className="flex items-center gap-2 px-2 shrink-0 max-[420px]:gap-1.5 max-[420px]:px-0">
             <img
               src="/wise-invest-icon.svg?v=orbit-c1"
               alt=""
@@ -148,7 +148,7 @@ export function Navbar() {
           <div className="w-px h-5 bg-slate-200 dark:bg-slate-700 mx-2 shrink-0 hidden xl:block" />
 
           {/* Nav items - desktop only */}
-          <div className="hidden xl:flex flex-1 items-center justify-center gap-0.5 whitespace-nowrap">
+          <div data-site-primary-links className="hidden xl:flex flex-1 items-center justify-center gap-0.5 whitespace-nowrap">
             {navItemsBefore.map((item) => {
               const active = isActive(item.href);
               return (

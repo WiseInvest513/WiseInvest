@@ -861,16 +861,46 @@
   margin-top: 20px;
 }
 
+.editorialReader .body {
+  --reading-body-font-size: 15px;
+  --reading-body-line-height: 1.8;
+}
+
+/* Scope text density to prose and Markdown lists, leaving embedded cards intact. */
+.editorialReader .body > :is(p, blockquote),
+.editorialReader .body > [data-markdown-list] > li,
+.editorialReader .body > [data-markdown-list] > div > span:last-child {
+  font-size: var(--reading-body-font-size);
+  line-height: var(--reading-body-line-height);
+}
+
+.editorialReader .body > :is(p, ul, ol, blockquote, [data-markdown-list]) {
+  margin-bottom: 16px;
+}
+
+.editorialReader .body > [data-markdown-list] > :not(:first-child) {
+  margin-top: 6px;
+}
+
 .editorialReader .body > :is(h1, h2) {
+  margin-bottom: 16px;
   color: var(--reading-ink);
-  font-size: clamp(20px, 1.65vw, 25px);
+  font-size: clamp(19px, 1.45vw, 22px);
   font-weight: 650;
   line-height: 1.55;
+}
+
+.editorialReader .body > :is(h1, h2) ~ :is(h1, h2) {
+  margin-top: 22px;
+  padding-top: 22px;
 }
 
 .editorialReader .body > :is(h3, h4) {
   color: var(--reading-ink);
 }
+
+.editorialReader .body > h3 { font-size: 17px; }
+.editorialReader .body > h4 { font-size: 15px; }
 
 .editorialReader .body > :is(h1, h2) ~ :is(h1, h2)::before {
   width: 28px;
@@ -1174,6 +1204,15 @@
 
   .editorialReader .header > p {
     font-size: 14px;
+  }
+
+  .editorialReader .body {
+    --reading-body-font-size: 16px;
+  }
+
+  .editorialReader .body > :is(h1, h2) ~ :is(h1, h2) {
+    margin-top: 18px;
+    padding-top: 20px;
   }
 }
 
