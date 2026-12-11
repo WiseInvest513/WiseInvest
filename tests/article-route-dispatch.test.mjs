@@ -5,6 +5,7 @@ import test from 'node:test';
 import { adapter } from 'next/dist/server/web/adapter.js';
 import nextServer from 'next/server.js';
 import nextTesting from 'next/experimental/testing/server.js';
+import { expectedArticlePath } from './helpers/current-article-paths.mjs';
 import { createTsLoader, loadTsModule } from './helpers/load-ts-module.mjs';
 
 const { NextRequest } = nextServer;
@@ -74,21 +75,23 @@ test('every registered historical path goes directly to its canonical article pr
   }
 });
 
-test('middleware admits each reviewed canonical and redirects every old address once to the reviewed V2 path', () => {
+test('middleware admits the current canonical and redirects each reviewed V2 and older alias in one hop', () => {
   const plan = JSON.parse(readFileSync(new URL('../docs/content-upgrade/url-v2-plan.json', import.meta.url), 'utf8'));
-  const known = new Set(plan.articles.flatMap(article => [article.after, ...article.historicalPaths]));
-  for (const { after, afterSlug, domainId, historicalPaths } of plan.articles) {
-    const final = read(after + query);
-    assert.equal(final.status, 200, after);
-    assert.equal(final.headers.get('x-middleware-next'), '1', after);
-    for (const old of historicalPaths) {
+  const known = new Set(plan.articles.flatMap(article => [article.after, expectedArticlePath(article), ...article.historicalPaths]));
+  for (const article of plan.articles) {
+    const canonical = expectedArticlePath(article);
+    const final = read(canonical + query);
+    assert.equal(final.status, 200, canonical);
+    assert.equal(final.headers.get('x-middleware-next'), '1', canonical);
+    for (const old of new Set([article.after, ...article.historicalPaths])) {
+      if (old === canonical) continue;
       const response = read(old + query);
       assert.equal(response.status, 308, old);
-      assert.equal(response.headers.get('location'), origin + after + query, old);
+      assert.equal(response.headers.get('location'), origin + canonical + query, old);
     }
     for (const alternate of Object.keys(plan.counts.byDomain)) {
-      const misplaced = `/articles/${alternate}/${afterSlug}`;
-      if (alternate !== domainId && !known.has(misplaced)) {
+      const misplaced = `/articles/${alternate}/${canonical.split('/').at(-1)}`;
+      if (alternate !== article.domainId && !known.has(misplaced)) {
         assert.equal(read(misplaced).status, 404, misplaced);
       }
     }

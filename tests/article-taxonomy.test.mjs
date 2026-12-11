@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
+import { expectedArticlePath } from './helpers/current-article-paths.mjs';
 import { createTsLoader, loadTsModule as load } from './helpers/load-ts-module.mjs';
 const taxonomy = load('lib/article-taxonomy.ts');
 const { getAllArticles, getArticleRoute, toArticleListItem } = load('lib/articles.ts');
@@ -17,16 +18,21 @@ const migration = JSON.parse(fs.readFileSync(new URL('../docs/content-upgrade/ur
 
 test('the five focus pillars have the requested order while auxiliary material and frozen article URLs stay separate', () => {
   assert.deepEqual(taxonomy.primaryArticleDomains.map(d=>d.id), ['etf','us-stocks','crypto','cross-border','ai']);
-  assert.deepEqual(taxonomy.primaryArticleDomains.map(d=>d.primaryArticleCount), [19,31,38,49,6]);
+  assert.deepEqual(taxonomy.primaryArticleDomains.map(d=>d.primaryArticleCount), [20,31,73,53,7]);
   assert.deepEqual(taxonomy.auxiliaryArticleDomains.map(d=>d.id), ['offers','site-guides','extended-reading']);
   assert.deepEqual(data.routeMigration, JSON.parse(fs.readFileSync(new URL('../docs/content-upgrade/taxonomy-plan.json', import.meta.url))).routeMigration);
+  const approvedById = new Map(migration.articles.map(row => [row.articleId, row]));
   for (const a of data.articleAssignments) {
-    const approved = migration.articles.find(row=>row.articleId===a.articleId);
+    const approved = approvedById.get(a.articleId);
+    assert.equal(registry[a.articleId].routeCategory, a.routeCategory);
+    if (!approved) {
+      assert.equal(a.routeCategory, a.initialRouteCategory, a.articleId);
+      continue;
+    }
     assert.equal(a.initialRouteCategory, approved.before.split('/')[2], 'retain the v1 category as historical evidence');
     assert.equal(a.routeCategory, approved.domainId, 'freeze the explicit approved v2 category');
     assert.equal(a.routeMigrationId, data.routeMigration.id);
-    assert.equal(registry[a.articleId].routeCategory, a.routeCategory);
-    assert.equal(getArticleRoute({id:a.articleId}), approved.after);
+    assert.equal(getArticleRoute({id:a.articleId}), expectedArticlePath(approved));
     assert.equal(registry[a.articleId].storageKey, approved.storageKey);
   }
   assert.equal(getArticleRoute({id:'galaxy-etf-guide'}), `/articles/${registry['galaxy-etf-guide'].routeCategory}/${registry['galaxy-etf-guide'].slug}`);
@@ -56,7 +62,10 @@ test('SEO work topics can differ from article primary topics without duplicating
 });
 
 test('every real article has one primary topic and preserves identity and series relationships', () => {
-  assert.deepEqual(articles.map(a => a.id).sort(), baseline.articles.map(a => a.articleId).sort());
+  assert.equal(articles.length, 190);
+  const byBaselineId = new Map(baseline.articles.map(article => [article.articleId, article]));
+  const currentIds = new Set(articles.map(article => article.id));
+  for (const id of byBaselineId.keys()) assert.ok(currentIds.has(id), id);
   assert.deepEqual(data.articleAssignments.map(a => a.articleId).sort(), articles.map(a => a.id).sort());
   assert.equal(new Set(data.articleAssignments.map(a => a.articleId)).size, articles.length);
   for (const article of articles) {
@@ -65,8 +74,12 @@ test('every real article has one primary topic and preserves identity and series
     assert.equal(a.topic.domainId, a.domainId);
     assert.equal(a.topic.parentId, a.domainId);
     for (const id of a.secondaryTopicIds) assert.ok(taxonomy.getTaxonomyNode(id));
-    assert.equal(article.categoryId, baseline.articles.find(old => old.articleId === article.id).currentCategoryId);
-    assert.deepEqual(articleSeries.filter(s => s.existingArticleId === article.id || s.chapters.some(c => c.articleId === article.id)).map(s => s.id).sort(), baseline.articles.find(old => old.articleId === article.id).seriesIds.slice().sort());
+    const previous = byBaselineId.get(article.id);
+    if (previous) {
+      assert.equal(article.categoryId, previous.currentCategoryId, article.id);
+      const currentSeries = articleSeries.filter(series => series.existingArticleId === article.id || series.chapters.some(chapter => chapter.articleId === article.id));
+      assert.deepEqual(currentSeries.map(series => series.id).sort(), previous.seriesIds.slice().sort(), article.id);
+    }
     assert.equal(getArticleTags(article.id)[0].id, `domain-${a.domainId}`);
   }
 });
@@ -77,6 +90,10 @@ test('directory pages have real primary content; internal candidate topics have 
   for (const node of [...data.domains, ...data.topics]) {
     assert.equal(counts[node.id], node.primaryArticleCount);
     assert.ok(counts[node.id] > 0);
+    if ('relatedArticleCount' in node) {
+      const secondaryCount = articles.filter(article => taxonomy.getArticleTaxonomy(article.id).secondaryTopicIds.includes(node.id)).length;
+      assert.equal(secondaryCount, node.relatedArticleCount, node.id);
+    }
     if (node.standalonePage === false || node.id === 'offers') continue;
     assert.equal(taxonomy.getCategoryBySegments(node.entryPath.split('/').slice(3))?.id, node.id);
   }
@@ -91,8 +108,13 @@ test('semantic classification and filters distinguish securities, payment accoun
   const brokerIds = filterArticleLibrary(articles, { taxonomyId: 'cross-border' }).map(a => a.id);
   assert.ok(brokerIds.includes('bank-broker-funding-details'));
   assert.ok(!brokerIds.includes('spacex-how-to-buy'));
-  assert.equal(filterArticleLibrary(articles, { taxonomyId:'crypto' }).length, 38);
-  assert.equal(filterArticleLibrary(articles, { taxonomyId:'etf' }).length, 19);
+  assert.equal(filterArticleLibrary(articles, { taxonomyId:'crypto' }).length, 73);
+  assert.equal(filterArticleLibrary(articles, { taxonomyId:'etf' }).length, 20);
+  for (const [id, topicId] of Object.entries({
+    'w8ben-investor': 'cross-border-preparation',
+    'hk-bank-home-remittance': 'cross-border-transfers',
+    'gemini-membership': 'ai-subscriptions',
+  })) assert.equal(taxonomy.getArticleTaxonomy(id).topicId, topicId, id);
   assert.equal(readArticleLibraryFilters('q=入金&topic=brokers-funding&sort=shortest', []).topic, 'brokers-funding');
   assert.ok(filterArticleLibrary(articles, { query:'入金', topic:'brokers-funding' }).every(a => taxonomy.getArticleTaxonomy(a.id).topicId === 'cross-border-transfers'));
   assert.ok(articleHasTag('wise-register','domain-payments'), 'historical tag remains accessible');
@@ -170,7 +192,8 @@ test('category UI filters actual memberships and renders compact cards, real top
   const rendered=nodes(tree);
   const cards=rendered.filter(n=>n.type==='article-card');
   const primaryIds=new Set(taxonomy.getCategoryArticles(articles,'cross-border').map(a=>a.id));
-  assert.equal(cards.filter(c=>primaryIds.has(c.props.article.id)).length,49);
+  assert.equal(primaryIds.size, 53);
+  assert.deepEqual(cards.filter(c => primaryIds.has(c.props.article.id)).map(c => c.props.article.id).sort(), [...primaryIds].sort());
   assert.ok(cards.every(c=>c.props.variant==='compact'));
   assert.ok(rendered.some(n=>n.type==='a' && n.props.href==='/articles/categories/cross-border/transfers'));
   assert.ok(rendered.some(n=>n.type==='h1' && n.props.children==='跨境投资'));

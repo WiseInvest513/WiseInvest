@@ -69,7 +69,7 @@ test('crypto articles with their own FAQs do not fall back to the generic crypto
     assert.ok(article, `missing ${id}`);
     const faqs = getArticleFaqs(article);
     assert.ok(faqs.length > 0, `${id} should have body FAQs`);
-    assert.ok(faqs.some(item => item.question === expected[id]), `${id} missing ${expected[id]}: ${faqs.map(item => item.question).join(' | ')}`);
+    assert.ok(faqs.some(item => item.question.replace(/^\d\uFE0F?\u20E3、\s*/u, '') === expected[id]), `${id} missing ${expected[id]}: ${faqs.map(item => item.question).join(' | ')}`);
     assert.ok(!faqs.some(item => item.question.includes('大陆用户注册交易所前要先看什么')), `${id} still returning generic footer FAQ`);
   }
 });

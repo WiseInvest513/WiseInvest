@@ -21,6 +21,7 @@ import { getArticleRoute } from "@/lib/article-routes";
 const pageUrl = siteConfig.url("/guide/exchange-referral");
 const binanceArticleHref = `${getArticleRoute({ id: "binance-referral" })}?series=exchange-referral`;
 const bitgetArticleHref = `${getArticleRoute({ id: "bitget-referral" })}?series=exchange-referral`;
+const bitgetClosurePolicy = "Bitget 官方指引中的 24 小时是注销申请审核时间。注销后，如需用相同手机号、邮箱或身份证件注册，须等待 30 天。";
 
 export const metadata: Metadata = {
   title: "交易所绑定了他人邀请码怎么办 | Wise Invest",
@@ -81,7 +82,7 @@ const faqJsonLd = {
       name: "Bitget 绑定了他人邀请码怎么办？",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "注册三天内可先联系 Wise 协助核对补绑或换绑，结果以平台确认为准。已绑定其他邀请人的老账户不要直接注销，先确认处理方案并迁移资金。据 Wise 反馈，注销完成后通常 24 小时即可重新注册，并非 Wise 专属渠道待遇；官方公开指南仍写同手机号、邮箱或身份证需等待 30 天，注销前确认本人账户是否适用，以实际处理结果为准。",
+        text: `先请 Bitget 官方客服核对原账户的邀请关系和处理入口。注册三天内也可联系 Wise 协助核对，是否受理由平台决定。注销前须确认资金已到账且没有未结事项。${bitgetClosurePolicy}`,
       },
     },
     {
@@ -208,12 +209,13 @@ export default function ExchangeReferralGuidePage() {
           <article className={`${styles.panel} p-5 md:p-6`}>
             <RefreshCcw className={styles.icon} data-sample-tone="blue" />
             <p className="mt-4 text-xs font-semibold">Bitget</p>
-            <h2 className="mt-1 text-xl font-semibold">两种情况，都先联系 Wise 核对</h2>
+            <h2 className="mt-1 text-xl font-semibold">先查原账户的邀请关系</h2>
             <p className="mt-3 text-sm leading-7">
-              注册三天内发现邀请码漏填或绑定不符，可联系 Wise 协助向平台核对是否能处理。已绑定其他邀请人的老账户，先确认方案；只有平台确认适用后，才考虑迁移资金、注销和重新注册。
+              先请 Bitget 官方客服核对原账户的邀请关系和处理入口。注册三天内发现漏填或绑定不符，也可联系 Wise 协助核对，是否受理由平台决定。如果本来就要关闭账户，先确认资金已到账且没有未结事项。
             </p>
             <p className="mt-3 text-xs leading-6">
-              据 Wise 反馈，注销完成后通常 24 小时即可重新注册，并非 Wise 专属渠道待遇。官方公开指南仍写同手机号、邮箱或身份证需等待 30 天；注销前确认本人账户是否适用，以实际处理结果为准。
+              {bitgetClosurePolicy}{" "}
+              <a href="https://www.bitget.com/support/articles/12560603807406" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Bitget 账号删除指引</a>
             </p>
             <Link href={bitgetArticleHref} className={`${styles.link} mt-4 inline-flex items-center gap-2 text-sm`}>
               阅读完整 Bitget 处理指南 <ArrowUpRight className="h-4 w-4" />

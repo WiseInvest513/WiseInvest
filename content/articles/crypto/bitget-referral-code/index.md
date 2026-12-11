@@ -67,7 +67,7 @@ Bitget 这个码里全是小写字母，抄的时候手一滑就成大写了。�
 
 判断顺序先看原账户有没有上级邀请人——用原 UID 向客服查。已绑定别人的账户，靠另填一个码通常改不了。
 
-补绑的完整步骤、查询话术和三种结果的处理方式，我写在[Bitget 邀请码补填](/articles/crypto/bitget-referral-code-changes)那篇。
+[Bitget 邀请码补填：完整步骤、查询话术和三种结果](/articles/crypto/bitget-referral-code-changes){card}
 
 ## 五、注销重开之前要先算什么？
 

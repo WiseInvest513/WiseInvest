@@ -143,7 +143,7 @@ test('the existing Binance guide remains a separate real article, not six repeat
   assert.equal(binance.existingArticleId, 'biance-guide');
   const existing = articles.find(article => article.id === binance.existingArticleId);
   assert.ok(existing);
-  assert.equal(getArticleRoute(existing), '/articles/crypto/binance-beginners-guide');
+  assert.equal(getArticleRoute(existing), '/articles/crypto/binance-register');
   assert.ok(binance.chapters.every(chapter => !chapter.articleId));
   assert.deepEqual(binance.chapters.map(chapter => chapter.todoId), ['seo-exchange-yield-mechanics']);
   assert.doesNotMatch(binance.introduction, /六篇|拆章规划/);
@@ -238,7 +238,7 @@ test('unpublished or missing chapters have no href and are skipped by reading na
   const binance = getSeriesReadingState(getArticleSeries('binance'), listItems);
   assert.equal(binance.first, undefined);
   assert.equal(binance.publishedCount, 0);
-  assert.equal(binance.existingHref, '/articles/crypto/binance-beginners-guide?series=binance');
+  assert.equal(binance.existingHref, '/articles/crypto/binance-register?series=binance');
   assert.ok(binance.chapters.every(chapter => !chapter.href));
 });
 
@@ -268,7 +268,7 @@ test('exchange referral links two real guides without publishing maintenance tas
   assert.equal(bitgetReading.currentIndex, 1);
   assert.equal(bitgetReading.publishedCount, 2);
   assert.equal(bitgetReading.previous.articleId, 'binance-referral');
-  assert.equal(bitgetReading.previous.href, '/articles/crypto/binance-missing-referral-code?series=exchange-referral');
+  assert.equal(bitgetReading.previous.href, '/articles/crypto/binance-referral-code-changes?series=exchange-referral');
   assert.equal(bitgetReading.next, undefined);
   assert.equal(getArticleSeries('exchange-referral', 'biance-guide'), undefined);
 });
@@ -340,12 +340,18 @@ test('overseas readiness map links real preparation articles and preserves condi
   assert.deepEqual(needs.map(node => node.props['aria-pressed']), [true, false, false]);
   assert.match(renderedText(map), /号码、漫游和平台规则均支持时/);
   assert.match(renderedText(map), /需要英国号码时的可选方案/);
-  for (const link of mapNodes.filter(node => node?.type === 'a')) {
+  const links = mapNodes.filter(node => node?.type === 'a');
+  const landingGuide = links.find(link => link.props.href === '/overseas');
+  assert.ok(landingGuide, 'the map should link to the standalone overseas guide');
+  assert.match(renderedText(landingGuide), /查看出海准备指南/);
+  const articleLinks = links.filter(link => link !== landingGuide);
+  assert.ok(articleLinks.length > 0, 'published map articles should be linked');
+  for (const link of articleLinks) {
     assert.ok(reading.chapters.some(chapter => chapter.href === link.props.href), `unmapped preparation link: ${link.props.href}`);
   }
   const empty = renderedNodes(SeriesOverview({ series, reading: getSeriesReadingState(series, []), articles: [] }));
   const emptyMap = empty.find(node => node?.props?.['data-overseas-readiness']);
-  assert.equal(renderedNodes(emptyMap).filter(node => node?.type === 'a').length, 0);
+  assert.deepEqual(renderedNodes(emptyMap).filter(node => node?.type === 'a').map(node => node.props.href), ['/overseas']);
   const other = getArticleSeries('exchange-referral');
   assert.ok(!renderedNodes(SeriesOverview({ series: other, reading: getSeriesReadingState(other, listItems), articles: listItems })).some(node => node?.props?.['data-overseas-readiness']));
 });
@@ -495,7 +501,7 @@ test('the index curriculum covers all index lessons and the domestic ETF tutoria
   assert.deepEqual(reading.stages.map(stage => stage.id), ['understand', 'compare', 'practice']);
   const practice = reading.stages.find(stage => stage.id === 'practice');
   assert.deepEqual(practice.chapters.map(chapter => chapter.articleId), ['nasdaq-investment-guide', 'qqq-buying-walkthrough', 'index-practice', 'galaxy-etf-guide', 'index-qa-2', 'sp500-midterm-strategy']);
-  for (const id of ['idifferentIndex', 'index-guide', 'index-qa-1']) {
+  for (const id of ['idifferentIndex', 'index-guide', 'magnificent-seven-holdings', 'index-qa-1']) {
     assert.equal(series.chapters.find(chapter => chapter.articleId === id).stageId, 'compare');
   }
   for (const stage of reading.stages) {

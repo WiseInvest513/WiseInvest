@@ -210,6 +210,7 @@ export const articleSeries: ArticleSeries[] = [
       {"title": "历史回撤与修复", "articleId": "etf-historical-drawdowns", "stageId": "compare"},
       {"title": "限购、溢价与净值", "articleId": "etf-premium-nav", "stageId": "compare"},
       {"title": "ETF 产品筛选", "articleId": "index-guide", "stageId": "compare"},
+      {"title": "MAGS 与 QQQ 持仓对比", "articleId": "magnificent-seven-holdings", "stageId": "compare", "summary": "用同日披露对照七巨头的实际权重，理解等权设计和集中度。"},
       {"title": "复利与定投测算", "articleId": "passive-millionaire", "stageId": "compare"},
       {"title": "定投与一次买入", "articleId": "index-qa-1", "stageId": "compare"},
       {"title": "纳指购买渠道", "articleId": "nasdaq-investment-guide", "stageId": "practice", "summary": "支付宝、银河场内 ETF、港资与美资券商、数字证券和链上产品，按已有账户选择对应教程。"},

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
+import { expectedArticlePath } from './helpers/current-article-paths.mjs';
 import { loadTsModule as load } from './helpers/load-ts-module.mjs';
 
 const read = name => JSON.parse(fs.readFileSync(new URL(`../${name}`, import.meta.url), 'utf8'));
@@ -20,12 +21,15 @@ test('the approved second migration preserves every pre-migration identity and c
     assert(article, before.articleId);
     assert(decision, before.articleId);
     assert.equal(routes.getArticleStorageKey(article), before.registry.storageKey, before.articleId);
-    assert.equal(routes.getArticleRoute(article), decision.after, before.articleId);
-    assert.equal(article.slug, decision.afterSlug, before.articleId);
-    const paths = new Set([before.canonicalPath, ...before.registry.legacyPaths, decision.identity.shortPath]);
+    const canonical = expectedArticlePath(decision);
+    assert.equal(routes.getArticleRoute(article), canonical, before.articleId);
+    assert.equal(article.slug, canonical.split('/').at(-1), before.articleId);
+    const paths = new Set([
+      before.canonicalPath, ...before.registry.legacyPaths, decision.after, decision.identity.shortPath,
+    ]);
     for (const oldPath of paths) {
       assert.equal(routes.getArticleIdByPath(oldPath), article.id, oldPath);
-      assert.equal(routes.canonicalArticleHref(oldPath + suffix), decision.after + suffix, oldPath);
+      assert.equal(routes.canonicalArticleHref(oldPath + suffix), canonical + suffix, oldPath);
     }
   }
 });

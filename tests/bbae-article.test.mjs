@@ -9,7 +9,7 @@ import ts from 'typescript';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const markdownPath = path.join(root, 'content/articles/broker/BBAE/IBKR.md');
 const markdown = fs.readFileSync(markdownPath, 'utf8');
-const expectedTitle = 'BBAE 必贝怎么开户入金？平台结构、申请步骤与奖励条件';
+const expectedTitle = '2026 BBAE 必贝怎么开户入金？平台结构、申请步骤与奖励条件';
 const expectedImages = ['3.webp', '4.webp', '5.webp', '6.webp', '7.webp', '8.webp', '10.webp', '11.webp', '12.webp', '13.webp', '14.webp', '16.webp', '17.jpeg', '18.webp'];
 
 // Run the real loader, UID helper and landing metadata with only local access.
@@ -27,7 +27,7 @@ test('BBAE loads from its real Markdown with its edited title, summary and stabl
   assert.ok(article, 'The BBAE Markdown must be discoverable by loadFsArticles');
   assert.equal(article.title, expectedTitle);
   assert.notEqual(article.summary, expectedTitle);
-  assert.match(article.summary, /BBAE、Redbridge/);
+  assert.match(article.summary, /BBAE、Redbridge 与 Apex/);
   assert.match(article.summary, /首次入金奖励/);
   assert.match(markdown, /2,000 美元/);
   assert.match(markdown, /20 美元/);
@@ -61,7 +61,7 @@ test('adding the BBAE tutorial preserves the other four brokerage links and thei
   ]);
   assert.deepEqual(brokerageChannels.slice(0, 4), [
     { name: '银河证券', href: '/perk/broker#a-share-broker', cta: '开户说明' },
-    { name: '腾达证券', href: '/articles/cross-border/gigamoney-account', cta: '查看教程' },
+    { name: '腾达证券', href: '/articles/cross-border/tengda-account', cta: '查看教程' },
     { name: '致富证券', href: '/articles/cross-border/chief-securities-account', cta: '查看教程' },
     { name: '复星证券', href: '/articles/cross-border/fosun-securities-account', cta: '查看教程' },
   ]);
@@ -159,8 +159,9 @@ test('the Markdown keeps images out of the server content directory and has no c
 test('seven primary sections and twelve subsections remain Markdown headings for the renderer and TOC', () => {
   const mainHeadings = [...article.content.matchAll(/^## (.+)$/gm)].map(match => match[1]);
   assert.deepEqual(mainHeadings, [
-    '一、BBAE 是什么，这篇教程适合谁？', '二、BBAE、Redbridge 和 Apex 是什么关系？', '三、开户', '四、入金', '五、福利',
-    '六、注意事项：现金、证券与转仓分别核对', '七、总结：开户只是开始，资金与权限要持续检查',
+    '一、BBAE 是什么，这篇教程适合谁？', '二、BBAE、Redbridge 和 Apex 是什么关系？', '三、BBAE 怎么开户？',
+    '四、BBAE 入金有哪几种方式？', '五、BBAE 的入金福利怎么领？', '六、现金、证券和转仓各要核对什么？',
+    '七、总结：开户只是开始，资金与权限要持续检查',
   ]);
   const subheadings = [...article.content.matchAll(/^### (.+)$/gm)].map(match => match[1]);
   assert.equal(subheadings.length, 12);

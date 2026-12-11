@@ -70,7 +70,7 @@ summary: 币安把邀请码写在注册页的「您是否有邀请人」这一�
 
 **第三种，注册超过 90 天、近期没用过币安产品。** 看 Recall 召回入口是否开放，处理方式与前两种不同，别按新账户的补绑页去操作。
 
-三条路径的判断依据、所需记录和入口位置，我另写在[币安邀请码补填](/articles/crypto/binance-referral-code-changes)那篇里，含四步实拍图。
+[币安邀请码补填：三条路径、所需记录和四步实拍图](/articles/crypto/binance-referral-code-changes){card}
 
 ## 五、哪些做法代价很高？
 

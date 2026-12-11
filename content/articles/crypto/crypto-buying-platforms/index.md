@@ -129,7 +129,14 @@ readTime: 14
 
 把三类数字分开：
 
-**平台费率**决定一笔成交收多少交易手续费。Maker／Taker 是成交角色，账户等级、交易对及抵扣方式也可能改变实际费率；看自己的费用页和成交单。各家的完整算法和档位分别见[币安](/articles/crypto/binance-fee)、[OKX](/articles/crypto/okx-fee)、[Bitget](/articles/crypto/bitget-fee)、[Bybit](/articles/crypto/bybit-fee)、[Gate](/articles/crypto/gate-fee)、[Kraken](/articles/crypto/kraken-fee)。
+**平台费率**决定一笔成交收多少交易手续费。Maker／Taker 是成交角色，账户等级、交易对及抵扣方式也可能改变实际费率；看自己的费用页和成交单。具体算法和费率档位可以按平台查。
+
+[币安手续费：挂单、吃单与返佣](/articles/crypto/binance-fee){card}
+[OKX 手续费：账户等级与返佣](/articles/crypto/okx-fee){card}
+[Bitget 手续费：等级、挂单与吃单](/articles/crypto/bitget-fee){card}
+[Bybit 手续费：现货与合约费率](/articles/crypto/bybit-fee){card}
+[Gate 手续费：分档费率与返佣核对](/articles/crypto/gate-fee){card}
+[Kraken 手续费：分档费率与出金成本](/articles/crypto/kraken-fee){card}
 
 **邀请返佣**以符合渠道规则、已经产生的手续费为基数。例如本来产生 1 USDT 手续费，若这一笔确实适用 20% 返佣，对应的是 0.2 USDT；不是投入本金的 20%，也不是免手续费。
 
@@ -137,7 +144,9 @@ readTime: 14
 
 比较两家交易所时，用同一笔金额、同一目标资产，分别估算：法币侧实付 → 得到的稳定币数量 → 现货成交后的目标币数量 → 若提币，再扣网络费。站内教程里的返佣口径一致时，可到 [福利中心 · 加密](/perk/crypto) 核对邀请码，但**返佣补不了提错网络的损失，也补不了资格不符**。
 
-KYC 被拒时，先按该平台认证页给出的原因处理（证件、照片、人脸、地区、重复身份等），别指望一篇「万能过审」教程；认证被拒的常见原因和处理顺序，见[交易所实名认证过不去卡在哪一步](/articles/crypto/kyc-failed)；币安／欧易 FAQ 见下方卡片，欧易官方说明见 [官方被拒说明](https://www.okx.com/help/why-did-my-account-verification-fail)。
+KYC 被拒时，先按该平台认证页给出的原因处理（证件、照片、人脸、地区、重复身份等），别指望一篇「万能过审」教程；币安／欧易 FAQ 见下方卡片。欧易用户也可以查看[官方认证失败说明](https://www.okx.com/help/why-did-my-account-verification-fail)。
+
+[交易所实名认证被拒：常见原因和处理顺序](/articles/crypto/kyc-failed){card}
 
 
 ## 四、大陆用户还能开哪家？先看资格，再点教程

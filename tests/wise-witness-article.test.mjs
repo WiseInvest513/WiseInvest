@@ -23,8 +23,9 @@ test('Witness overview has its own guide and preserves seven numbered sections',
 
 test('channel quotes stay distinct from bank eligibility and application approval', () => {
   assert.match(body, /渠道方案的参考记录，不是五家银行共同发布的收费表/);
-  assert.match(body, /不等于存入一笔钱就一定能开户/);
-  assert.match(body, /不应交给 Wise、律师或个人代办/);
+  assert.match(body, /账户审批.*存入一笔钱也只是其中一项条件/);
+  assert.match(body, /审批权依旧留在银行/);
+  assert.match(body, /本人名下、已经核实的银行账户.*交给 Wise、律师或个人代办.*钱就离开了你的账户/);
   assert.match(body, /连续三个月日均资产总值/);
   assert.match(body, /50 万元人民币或等值外币/);
   assert.match(body, /90 天以上/);

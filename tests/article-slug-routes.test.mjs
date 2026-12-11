@@ -4,6 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { expectedArticlePath } from './helpers/current-article-paths.mjs';
 import { createTsLoader, loadTsModule as load } from './helpers/load-ts-module.mjs';
 import { syncArticleRoutes } from '../scripts/sync-article-routes.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
@@ -42,7 +43,7 @@ test('all historical article paths resolve directly to the final article without
 });
 test('canonicalization preserves reading context and anchors and never rewrites foreign links',()=>{
  const suffix='?series=us-stock-zero-to-one&fromStage=basics&tag=a&tag=b#h-2';
- assert.equal(canonicalArticleHref('/articles/crypto/GaM38JYk'+suffix),'/articles/crypto/binance-beginners-guide'+suffix);
+ assert.equal(canonicalArticleHref('/articles/crypto/GaM38JYk'+suffix),'/articles/crypto/binance-register'+suffix);
  for(const p of ['https://evil.example/articles/crypto/GaM38JYk','//evil.example/articles/crypto/GaM38JYk','https://user@www.wise-invest.org/articles/crypto/GaM38JYk','#h-2','/articles/series/crypto-zero-to-one'])assert.equal(canonicalArticleHref(p),p);
  assert.equal(withArticleQuery('/articles/how-to-buy-bitcoin',{series:'crypto-zero-to-one',tag:['a','b'],empty:undefined}),'/articles/how-to-buy-bitcoin?series=crypto-zero-to-one&tag=a&tag=b');
 });
@@ -129,13 +130,17 @@ test('search titles describe the article without replacing its authored heading'
   '@/lib/article-reading-meter-server':{requiresReadingRegistration:async()=>false},
   '@/app/articles/articles-content':{ArticlesContent:()=>null},
  });
- const {buildArticleMetadata}=pageLoad('app/articles/article-page.tsx');
- const kraken=getArticleBySlug('kraken-pro-guide');
+ const {buildArticleMetadata,renderArticlePage}=pageLoad('app/articles/article-page.tsx');
+ const kraken=getArticleBySlug('kraken-register');
+ assert.equal(kraken?.id,'kraken-guide');
  const metadata=buildArticleMetadata(kraken);
  assert.equal(metadata.openGraph.title,kraken.seoTitle);
  assert.equal(metadata.description,kraken.summary);
  assert.match(metadata.title,/注册与出入金/);
- assert.equal(kraken.title,'海妖 Kraken Pro 教程：注册认证、入金出金、理财与交易');
+ assert.notEqual(kraken.seoTitle,kraken.title);
+ const page=await renderArticlePage(kraken);
+ const article=page.props.children.find(child=>child?.props?.initialArticle)?.props.initialArticle;
+ assert.equal(article.title,kraken.title);
  const plain=articles.find(a=>!a.seoTitle);
  assert.equal(buildArticleMetadata(plain).openGraph.title,plain.title);
 });
@@ -187,7 +192,7 @@ test('each historical migration source resolves to its original ID, storage key 
   }
 });
 
-test('the approved V2 migration preserves every earlier source and has exactly the reviewed aliases per article', () => {
+test('the current routes preserve every alias and storage identity from the approved V2 migration', () => {
   const plan = JSON.parse(fs.readFileSync(path.join(root, 'docs/content-upgrade/url-v2-plan.json'), 'utf8'));
   const previousPlan = JSON.parse(fs.readFileSync(path.join(root, 'docs/content-upgrade/url-plan.json'), 'utf8'));
   const historicalById = new Map(previousPlan.articles.map(article => [article.articleId, article.historicalPaths]));
@@ -206,10 +211,15 @@ test('the approved V2 migration preserves every earlier source and has exactly t
     for (const source of historicalById.get(articleId)) assert(reviewed.has(source), source);
     if (before !== after) assert(reviewed.has(before), before);
     assert(reviewed.has(identity.shortPath), identity.shortPath);
-    assert.equal(getArticleRoute(current), after);
+    const canonical = expectedArticlePath(row);
+    assert.equal(getArticleRoute(current), canonical);
     assert.equal(getArticleStorageKey(current), storageKey);
-    assert.equal(getArticleIdByPath(after), articleId);
-    assert.deepEqual(new Set(getArticlePaths(current)), new Set([after, ...reviewed]), articleId);
+    assert.equal(getArticleIdByPath(canonical), articleId);
+    const livePaths = new Set(getArticlePaths(current));
+    for (const source of [after, ...reviewed]) {
+      assert(livePaths.has(source), source);
+      assert.equal(canonicalArticleHref(source), canonical, source);
+    }
     for (const source of reviewed) {
       assert(!paths.has(source), source);
       paths.add(source);

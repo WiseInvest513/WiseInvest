@@ -29,6 +29,7 @@ function loadModule(relativePath) {
 }
 
 const { getAllArticles, getArticleRoute } = loadModule('lib/articles.ts');
+const { canonicalArticleHref } = loadModule('lib/article-routes.ts');
 const { createArticlePreview } = loadModule('lib/article-preview.ts');
 const { getArticleSeries, getSeriesArticleHref, getSeriesReadingState } = loadModule('lib/article-series.ts');
 const articles = getAllArticles();
@@ -37,27 +38,29 @@ const article = articles.find(item => item.id === 'binance-referral');
 test('Binance referral is a distinct article and the existing registration guide stays intact', () => {
   assert.ok(article);
   assert.equal(article.categoryId, 'crypto');
-  assert.equal(getArticleRoute(article), '/articles/crypto/binance-missing-referral-code');
-  assert.equal(getArticleRoute(articles.find(item => item.id === 'biance-guide')), '/articles/crypto/binance-beginners-guide');
-  assert.equal(getSeriesArticleHref('exchange-referral', article), '/articles/crypto/binance-missing-referral-code?series=exchange-referral');
+  assert.equal(getArticleRoute(article), '/articles/crypto/binance-referral-code-changes');
+  assert.equal(getArticleRoute(articles.find(item => item.id === 'biance-guide')), '/articles/crypto/binance-register');
+  assert.equal(canonicalArticleHref('/articles/crypto/binance-missing-referral-code'), getArticleRoute(article));
+  assert.equal(canonicalArticleHref('/articles/crypto/binance-beginners-guide'), '/articles/crypto/binance-register');
+  assert.equal(getSeriesArticleHref('exchange-referral', article), '/articles/crypto/binance-referral-code-changes?series=exchange-referral');
 });
 
 test('the very first block and unauthenticated preview disclose the existing-inviter restriction', () => {
   const firstBlock = article.content.split('\n\n')[0];
   assert.match(firstBlock, /^> \*\*先说结论/);
-  assert.match(firstBlock, /已经绑定了邀请人/);
-  assert.match(firstBlock, /不能.*更换/);
+  assert.match(firstBlock, /原账户确认没有邀请人、也符合平台条件/);
+  assert.match(firstBlock, /已经绑了邀请人的.*换不掉、解不掉/);
   const preview = createArticlePreview(article);
   assert.ok(preview.startsWith(firstBlock));
-  assert.match(preview, /不要借用别人的身份证/);
+  assert.match(preview, /(?:不要|别)借用别人的身份证/);
 });
 
 test('the three dated routes retain the verified thresholds and application-versus-binding distinction', () => {
   assert.equal((article.content.match(/^## [三四五]、/gm) ?? []).length, 3);
   assert.match(article.content, /过去 180 天没有用于其他账户/);
   assert.match(article.content, /低于 5,000 美元或等值金额/);
-  assert.match(article.content, /邀请方也须完成 KYC/);
-  assert.match(article.content, /提交申请不等于绑定成功。从提交当天起算，30 天内累计达到 150,000 美元/);
+  assert.match(article.content, /邀请方也(?:要|须)完成 KYC/);
+  assert.match(article.content, /提交申请，还没到绑定成功。从提交当天起算，30 天内累计达到 150,000 美元/);
   assert.match(article.content, /不计子账户、零手续费交易对/);
   assert.match(article.content, /注册已超过 90 天、从未绑定过邀请人/);
   assert.match(article.content, /没有使用任何币安产品/);

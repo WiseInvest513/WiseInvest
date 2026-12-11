@@ -9,7 +9,7 @@
       "navigationGroup": "primary",
       "order": 1,
       "entryPath": "/articles/categories/etf",
-      "primaryArticleCount": 19,
+      "primaryArticleCount": 20,
       "iconKey": "index"
     },
     {
@@ -31,7 +31,7 @@
       "navigationGroup": "primary",
       "order": 3,
       "entryPath": "/articles/categories/crypto",
-      "primaryArticleCount": 52,
+      "primaryArticleCount": 73,
       "iconKey": "crypto"
     },
     {
@@ -42,7 +42,7 @@
       "navigationGroup": "primary",
       "order": 4,
       "entryPath": "/articles/categories/cross-border",
-      "primaryArticleCount": 49,
+      "primaryArticleCount": 53,
       "iconKey": "bank"
     },
     {
@@ -53,7 +53,7 @@
       "navigationGroup": "primary",
       "order": 5,
       "entryPath": "/articles/categories/ai",
-      "primaryArticleCount": 6,
+      "primaryArticleCount": 7,
       "iconKey": "ai"
     },
     {
@@ -127,7 +127,7 @@
       ],
       "standalonePage": true,
       "navigationVisible": true,
-      "primaryArticleCount": 4,
+      "primaryArticleCount": 5,
       "relatedArticleCount": 7,
       "entryPath": "/articles/categories/etf/selection",
       "indexingProposal": "index-after-editorial-and-route-validation",
@@ -316,8 +316,8 @@
       ],
       "standalonePage": true,
       "navigationVisible": true,
-      "primaryArticleCount": 23,
-      "relatedArticleCount": 3,
+      "primaryArticleCount": 43,
+      "relatedArticleCount": 4,
       "entryPath": "/articles/categories/crypto/exchanges",
       "indexingProposal": "index-after-editorial-and-route-validation",
       "publicationState": "published"
@@ -379,7 +379,7 @@
       ],
       "standalonePage": true,
       "navigationVisible": true,
-      "primaryArticleCount": 3,
+      "primaryArticleCount": 4,
       "relatedArticleCount": 6,
       "entryPath": "/articles/categories/crypto/security",
       "indexingProposal": "index-after-editorial-and-route-validation",
@@ -442,7 +442,7 @@
       ],
       "standalonePage": true,
       "navigationVisible": true,
-      "primaryArticleCount": 16,
+      "primaryArticleCount": 17,
       "relatedArticleCount": 3,
       "entryPath": "/articles/categories/cross-border/banks",
       "indexingProposal": "index-after-editorial-and-route-validation",
@@ -484,7 +484,7 @@
       ],
       "standalonePage": true,
       "navigationVisible": true,
-      "primaryArticleCount": 5,
+      "primaryArticleCount": 6,
       "relatedArticleCount": 17,
       "entryPath": "/articles/categories/cross-border/transfers",
       "indexingProposal": "index-after-editorial-and-route-validation",
@@ -526,7 +526,7 @@
       ],
       "standalonePage": true,
       "navigationVisible": true,
-      "primaryArticleCount": 9,
+      "primaryArticleCount": 11,
       "relatedArticleCount": 2,
       "entryPath": "/articles/categories/cross-border/preparation",
       "indexingProposal": "index-after-editorial-and-route-validation",
@@ -567,7 +567,7 @@
       ],
       "standalonePage": true,
       "navigationVisible": true,
-      "primaryArticleCount": 4,
+      "primaryArticleCount": 5,
       "relatedArticleCount": 5,
       "entryPath": "/articles/categories/ai/subscriptions",
       "indexingProposal": "index-after-editorial-and-route-validation",
@@ -2569,7 +2569,7 @@
       "domainId": "cross-border",
       "topicId": "cross-border-banks",
       "secondaryTopicIds": [],
-      "initialRouteCategory": "banking",
+      "initialRouteCategory": "cross-border",
       "routeCategory": "cross-border",
       "routeMigrationId": "five-pillar-url-v2-2026-12-08"
     }
@@ -2657,7 +2657,8 @@
       "preserveRelatedArticleIds": [
         "anthropic-how-to-buy",
         "ifas-fuxing",
-        "spacex-how-to-buy"
+        "spacex-how-to-buy",
+        "w8ben-investor"
       ],
       "reason": "目标主列表与明确标注的相关内容合计须能找到旧入口全部文章，不新增第二主分类。"
     },
@@ -2670,6 +2671,7 @@
       "preserveRelatedArticleIds": [
         "bank-broker-funding-details",
         "bank-fx-transfer-cost",
+        "hk-bank-home-remittance",
         "wise-register"
       ],
       "reason": "目标主列表与明确标注的相关内容合计须能找到旧入口全部文章，不新增第二主分类。"
@@ -2703,6 +2705,7 @@
         "chatgpt-which-card",
         "claude-how-to-subscribe",
         "easyclaw-ai-research-system",
+        "gemini-membership",
         "immersive-translate-guide"
       ],
       "reason": "目标主列表与明确标注的相关内容合计须能找到旧入口全部文章，不新增第二主分类。"
