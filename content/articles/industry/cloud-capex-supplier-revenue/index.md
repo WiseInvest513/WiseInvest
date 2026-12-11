@@ -35,6 +35,8 @@ readTime: 5
 
 真正拿到一张采购清单，还要去掉不同环节的加价。比如机房向整机商支付的服务器售价已经包含芯片成本。把芯片厂销售额与整机销售额相加，可以描述两层供应商各自做了多少生意，却会高估终端客户为同一台服务器付的钱。
 
+[AI产业链怎么看？从一美元 CAPEX 看懂 GPU、HBM、光模块到电力](/articles/us-stocks/ai-infrastructure-supply-chain){card}
+
 ## 二、一批设备，为什么能在三份季报里出现？
 
 再看一个独立合同。整机商以 120 万元向云厂商卖设备，3 月预收 20 万，6 月验收转移控制权，7 月设备装好可用，8 月收回余款。假定整机商是自营卖方，合同没有分拆的持续服务义务。
@@ -62,5 +64,5 @@ readTime: 5
 
 所以，若问题是「微软本季付了多少设备款」，194 亿美元更接近答案。若问题是「它本季承担了多少含租赁的资产投入」，349 亿更合适。若问题换成「某芯片厂当季能确认多少收入」，这两个数都还缺采购内容、份额和履约时间。能让估算真正向前走的，通常是一份明确了交付与验收条件的订单，而非另一个更大的预算标题。
 
-[微软的云收入怎样覆盖新增投入](/articles/microsoft-ai-capex-and-azure-growth){card}
-[亚马逊的 AWS 利润与集团现金流](/articles/amazon-aws-profits-and-free-cash-flow){card}
+[微软的云收入怎样覆盖新增投入](/articles/us-stocks/microsoft-ai-capex){card}
+[亚马逊的 AWS 利润与集团现金流](/articles/us-stocks/aws-profit-amazon-cash-flow){card}

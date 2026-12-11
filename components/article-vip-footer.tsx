@@ -10,6 +10,14 @@ import vipEntry from "./vip-entry.module.css";
 const brokerIds: ChannelId[] = ["galaxy", "tengda", "chief", "fosun", "bbae"];
 const rightColumnIds: ChannelId[] = ["binance", "bitget", "okx", "kraken", "gate", "bit"];
 
+// Emphasize reward phrases in the current policy copy, leaving deposits,
+// retention periods and invitation codes in the surrounding text unchanged.
+function BenefitSummary({ text }: { text?: string }) {
+  return text?.split(/(\d+(?:\.\d+)?%(?=\s*交易手续费返佣)|可申请永久免五|(?:可领取?|分领|三项券合计|对应|解锁)[^，。；;]+)/g).map((part, index) =>
+    index % 2 ? <strong className={styles.reward} key={index}>{part}</strong> : part
+  );
+}
+
 function PartnerRow({ partner }: { partner: RegistrationChannel }) {
   const exchange = partner.kind === "exchange";
   const benefits = getChannelBenefits(partner.name);
@@ -25,7 +33,7 @@ function PartnerRow({ partner }: { partner: RegistrationChannel }) {
           <h4 className={styles.partnerName}>{partner.name}</h4>
           {benefits?.rebate && <span className={styles.rebate}>{benefits?.rebate}<small>返佣</small></span>}
         </div>
-        <p className={styles.partnerBenefit}>{benefit}</p>
+        <p className={styles.partnerBenefit}><BenefitSummary text={benefit} /></p>
         {benefits?.period ? <p className={styles.partnerBenefit}>{benefits.period}</p> : null}
         {benefits?.note && !benefits.summaryText ? <p className={styles.partnerBenefit}>{benefits.note}</p> : null}
         {benefits?.detailsHref ? <a href={benefits.detailsHref} className={styles.policyLink}>查看福利条件<ArrowUpRight size={11} aria-hidden="true" /></a> : null}

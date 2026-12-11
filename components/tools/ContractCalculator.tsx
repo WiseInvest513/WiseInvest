@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import Link from "next/link";
 import { TrendingUp, TrendingDown, AlertTriangle, DollarSign, Zap, Calculator, ArrowUpRight, ArrowDownRight } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
@@ -15,7 +16,7 @@ import { Input } from "@/components/ui/input";
  * - 计算强平价格
  * - 计算未来价格对应的盈亏
  */
-export function ContractCalculator() {
+export function ContractCalculator({ lessonHref }: { lessonHref: string }) {
   // 输入参数
   const [entryPrice, setEntryPrice] = useState<string>("");
   const [positionSize, setPositionSize] = useState<string>(""); // 开仓金额（合约价值）
@@ -111,7 +112,7 @@ export function ContractCalculator() {
           合约交易计算器
         </h1>
         <p className="text-muted-foreground">
-          计算合约交易的保证金、盈亏、强平价格等关键指标
+          用一笔假设交易，算出开仓要占用多少保证金，以及价格变动后仓位会赚亏多少。
         </p>
       </div>
 
@@ -120,7 +121,7 @@ export function ContractCalculator() {
         <Card>
           <CardHeader>
             <CardTitle>交易参数</CardTitle>
-            <CardDescription>输入您的合约交易信息</CardDescription>
+            <CardDescription>试算做多：开仓价填 100,000，开仓金额填 1,000，杠杆填 10，当前价填 95,000。保证金为 100 美元，未计费用时亏损 50 美元。<Link href={lessonHref} prefetch={false} className="font-medium underline underline-offset-4">对照同样本金买现货的结果</Link>。</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">

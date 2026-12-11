@@ -24,8 +24,8 @@
 .compactMeta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; color: #748093; font-size: 11px; line-height: 1.5; }
 .compactMeta span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
 .compactMeta svg { flex: none; }
-.compactHeading h2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin: 9px 0 0; font-size: 16px; font-weight: 650; line-height: 1.6; overflow-wrap: anywhere; transition: color 180ms ease; }
-.compactCard:hover .compactHeading h2 { color: #946117; }
+.compactTitle { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin: 9px 0 0; font-size: 16px; font-weight: 650; line-height: 1.6; overflow-wrap: anywhere; transition: color 180ms ease; }
+.compactCard:hover .compactTitle { color: #946117; }
 .compactSummary { grid-column: 1 / -1; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 0; min-height: 3.4em; color: #657086; font-size: 13px; line-height: 1.7; }
 .compactFooter { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 13px; border-top: 1px solid #efebe3; }
 .compactTopics { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
@@ -36,7 +36,6 @@
 @container article-preview (max-width: 340px) {
   .compactLayout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .compactMedia { max-width: 220px; justify-self: center; }
-  .compactHeading h2 { -webkit-line-clamp: 3; }
   .compactSummary { min-height: 0; }
   .compactFooter { align-items: flex-start; }
 }
@@ -46,11 +45,11 @@
 :global(.dark) .compactCard:focus-visible { outline-color: #d9b96f; }
 :global(.dark) .compactMedia { background: #101722; border-color: #2c3646; }
 :global(.dark) .compactMeta, :global(.dark) .compactSummary { color: #a2aec0; }
-:global(.dark) .compactCard:hover .compactHeading h2, :global(.dark) .compactAction { color: #e1bd78; }
+:global(.dark) .compactCard:hover .compactTitle, :global(.dark) .compactAction { color: #e1bd78; }
 :global(.dark) .compactFooter { border-color: #38372f; }
 
 @media (prefers-reduced-motion: reduce) {
-  .compactCard, .compactHeading h2, .compactAction svg { transition: none; }
+  .compactCard, .compactTitle, .compactAction svg { transition: none; }
   .compactCard:hover .compactAction svg { transform: none; }
 }
 
@@ -88,7 +87,7 @@
   color: var(--sample-muted);
 }
 
-:global([data-article-appearance="silver"]) .compactHeading h2 {
+:global([data-article-appearance="silver"]) .compactTitle {
   margin-top: 5px;
   font-weight: 600;
 }
@@ -98,7 +97,7 @@
   border-color: var(--sample-line);
 }
 
-:global([data-article-appearance="silver"]) .compactCard:hover .compactHeading h2,
+:global([data-article-appearance="silver"]) .compactCard:hover .compactTitle,
 :global([data-article-appearance="silver"]) .compactAction {
   color: var(--sample-link);
 }

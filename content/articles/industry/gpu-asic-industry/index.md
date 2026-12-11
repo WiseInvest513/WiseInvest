@@ -53,5 +53,7 @@ GPU 平台的一个现实优势，是软件团队可以改动模型并复用已�
 
 读到「云厂商又自研了一颗芯片」时，最有用的数字常常还没写进新闻：有多少按时完成的请求可以摊开发费。对买方，这决定项目是否回本；对卖方，还隔着量产、交付和结款。把这两本账分开，既能理解客户为什么自研，也能理解它为什么可能继续增购 GPU。
 
-[博通怎样从定制芯片和网络设备收钱](/articles/broadcom-business-and-earnings){card}
-[云厂商的预算怎样落到供应商收入](/articles/cloud-capex-and-supplier-revenue-recognition){card}
+[博通怎样从定制芯片和网络设备收钱](/articles/us-stocks/broadcom-business-model){card}
+[云厂商的预算怎样落到供应商收入](/articles/us-stocks/cloud-capex-supplier-revenue){card}
+[AI产业链怎么看？从一美元 CAPEX 看懂 GPU、HBM、光模块到电力](/articles/us-stocks/ai-infrastructure-supply-chain){card}
+[多生产一份 HBM，会少多少普通 DRAM？](/articles/us-stocks/hbm-dram-capacity){card}

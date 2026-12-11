@@ -41,7 +41,7 @@ Google 账号可以理解为登录 Google 服务的一套身份；Gmail 是它�
 
 这篇已有教程会接着讲注册、验证、恢复与安全设置：
 
-[Google 账号注册与安全设置](/articles/google-account-registration-and-security?series=overseas){card}
+[Google 账号注册与安全设置](/articles/cross-border/google-account-signup?series=overseas){card}
 
 ## 三、Apple 账号：从哪里下载应用
 
@@ -61,7 +61,7 @@ iPhone 用户从产品官网进入 App Store；Android 用户通常从产品官�
 
 下载到应用以后，还要分别满足该服务自己的注册和使用要求。换了商店地区，并不意味着自动获得服务资格，也不会改变手机的 SIM 硬件能力。
 
-[Apple 账号注册与地区更改](/articles/apple-account-registration-and-region-change?series=overseas){card}
+[Apple 账号注册与地区更改](/articles/cross-border/apple-account-region-setup?series=overseas){card}
 
 ## 四、Telegram：按需要准备的沟通账号
 
@@ -83,7 +83,7 @@ Telegram 的账号与手机号相关。准备时应使用自己可以长期控�
 
 下一篇把这些关系单独讲清楚，也提供 BeeSIM 流量商城和英国手机卡的购买入口：
 
-[手机号与 eSIM 怎么选](/articles/overseas-phone-numbers-and-esim?series=overseas){card}
+[手机号与 eSIM 怎么选](/articles/cross-border/travel-sim-and-esim?series=overseas){card}
 
 ## 六、按这个顺序继续学习
 

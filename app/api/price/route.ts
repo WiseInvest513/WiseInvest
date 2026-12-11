@@ -60,11 +60,10 @@ type PriceResponse = {
   timestamp: number;
   change24h?: number;
   change24hPercent?: number;
-  _isMock?: boolean;
 };
 type SearchResponse = {
   results: Array<{ symbol: string; name?: string; id?: string; exchange?: string; type?: string }>;
-  _isMock?: boolean;
+  error?: string;
 };
 type HistoricalResponse = {
   price: number;
@@ -76,99 +75,45 @@ type ApiResponsePayload = ApiError | PriceResponse | SearchResponse | Historical
 // ==================== 缓存机制 ====================
 
 const CACHE_TTL = 30 * 1000;
+// key 里含用户可控的 symbol，必须设上限，否则随机 symbol 可以无限撑大进程内存。
+const CACHE_MAX_ENTRIES = 500;
 const priceCache = new Map<string, { ts: number; data: ApiResponsePayload }>();
 
 function readCache<T extends ApiResponsePayload>(key: string): T | null {
   const cached = priceCache.get(key);
   if (!cached) return null;
-  if (Date.now() - cached.ts > CACHE_TTL) return null;
+  if (Date.now() - cached.ts > CACHE_TTL) {
+    priceCache.delete(key);
+    return null;
+  }
   return cached.data as T;
 }
 
 function writeCache(key: string, data: ApiResponsePayload): void {
+  if (priceCache.size >= CACHE_MAX_ENTRIES) {
+    const now = Date.now();
+    for (const [entryKey, entry] of priceCache) {
+      if (now - entry.ts > CACHE_TTL) priceCache.delete(entryKey);
+    }
+    // 仍然满则淘汰最早写入的一项（Map 保持插入顺序）
+    while (priceCache.size >= CACHE_MAX_ENTRIES) {
+      const oldestKey = priceCache.keys().next().value;
+      if (oldestKey === undefined) break;
+      priceCache.delete(oldestKey);
+    }
+  }
   priceCache.set(key, { ts: Date.now(), data });
 }
 
-// ==================== Mock 数据生成器 (Hybrid Mock/Real Strategy) ====================
+// ==================== 上游失败处理 ====================
+//
+// 历史上这里会在上游失败时生成"看起来像真的"随机价格（MOCK_PRICES + ±2% 抖动），
+// 并以 200 写入缓存。该标记 _isMock 在全仓库没有任何消费者读取，结果就是
+// 投资组合估值与收益率计算会静默使用伪造数据。已全部移除：失败即报错，
+// 让调用方明确知道"拿不到价格"，而不是拿到一个假的。
 
-const MOCK_PRICES: Record<string, number> = {
-  BTC: 90000, // 更新为接近当前市场价（2025年1月）
-  ETH: 3200,
-  BNB: 420,
-  OKB: 45,
-  SOL: 150,
-  AAPL: 180,
-  MSFT: 420,
-  GOOGL: 140,
-  AMZN: 150,
-  NVDA: 500,
-  META: 480,
-  TSLA: 250,
-  'DX-Y.NYB': 104.5,
-  DXY: 104.5,
-  'GC=F': 2050,
-  // Index fallback prices (only used if API completely fails)
-  TNX: 4.25, // 10-Year Treasury Yield (realistic range: 3-5%)
-  VIX: 15.0, // VIX (realistic range: 10-30)
-  SPX: 5200, // S&P 500
-};
-
-function generateMockPrice(symbol: string, type: string): any {
-  const basePrice = MOCK_PRICES[symbol.toUpperCase()] || 100;
-  // 添加 ±2% 的随机波动，模拟实时价格
-  const variation = (Math.random() - 0.5) * 0.04;
-  const price = basePrice * (1 + variation);
-  const change24h = basePrice * (Math.random() - 0.5) * 0.02;
-  const change24hPercent = (change24h / basePrice) * 100;
-
-  return {
-    price: Math.round(price * 100) / 100,
-    source: `Mock (${type})`,
-    timestamp: Date.now(),
-    change24h: Math.round(change24h * 100) / 100,
-    change24hPercent: Math.round(change24hPercent * 100) / 100,
-    _isMock: true, // 标记为 Mock 数据
-  };
-}
-
-function generateMockSearchResults(query: string, type: string): any {
-  const mockResults: any[] = [];
-  
-  if (type === 'crypto') {
-    const cryptos = ['BTC', 'ETH', 'BNB', 'SOL', 'DOGE', 'ADA', 'DOT'];
-    cryptos.forEach(symbol => {
-      if (symbol.toLowerCase().includes(query.toLowerCase()) || 
-          query.toLowerCase().includes(symbol.toLowerCase())) {
-        mockResults.push({
-          symbol,
-          name: symbol === 'BTC' ? 'Bitcoin' : symbol === 'ETH' ? 'Ethereum' : `${symbol} Coin`,
-          type: 'crypto',
-        });
-      }
-    });
-  } else if (type === 'stock') {
-    const stocks = [
-      { symbol: 'AAPL', name: 'Apple Inc.' },
-      { symbol: 'MSFT', name: 'Microsoft Corporation' },
-      { symbol: 'GOOGL', name: 'Alphabet Inc.' },
-      { symbol: 'AMZN', name: 'Amazon.com Inc.' },
-      { symbol: 'NVDA', name: 'NVIDIA Corporation' },
-      { symbol: 'META', name: 'Meta Platforms Inc.' },
-      { symbol: 'TSLA', name: 'Tesla Inc.' },
-    ];
-    stocks.forEach(stock => {
-      if (stock.name.toLowerCase().includes(query.toLowerCase()) ||
-          stock.symbol.toLowerCase().includes(query.toLowerCase())) {
-        mockResults.push({
-          ...stock,
-          type: 'stock',
-          exchange: 'NASDAQ',
-        });
-      }
-    });
-  }
-
-  return { results: mockResults, _isMock: true };
+function priceUnavailable(symbol: string, type: string): { error: string } {
+  return { error: `Price unavailable for ${symbol} (${type})` };
 }
 
 // ==================== 网络请求工具 ====================
@@ -259,15 +204,10 @@ async function fetchJsonWithTimeout(url: string, timeoutMs: number = 8000): Prom
 
 // ==================== 加密货币操作 ====================
 
-async function getCryptoPrice(symbol: string, useMock: boolean = false): Promise<any> {
+async function getCryptoPrice(symbol: string): Promise<any> {
   const config = CRYPTO_CONFIG[symbol.toUpperCase()];
   if (!config) {
     return { error: 'Unsupported crypto symbol' };
-  }
-
-  // 如果启用 Mock 模式，直接返回 Mock 数据
-  if (useMock) {
-    return generateMockPrice(symbol, 'crypto');
   }
 
   try {
@@ -294,18 +234,12 @@ async function getCryptoPrice(symbol: string, useMock: boolean = false): Promise
     
     return { error: 'Invalid price data' };
   } catch (error) {
-    // 网络失败时降级到 Mock 数据
-    debugWarn(`[Price API] Crypto price fetch failed for ${symbol}, using mock data`);
-    return generateMockPrice(symbol, 'crypto');
+    debugWarn(`[Price API] Crypto price fetch failed for ${symbol}`);
+    return priceUnavailable(symbol, 'crypto');
   }
 }
 
-async function searchCrypto(query: string, useMock: boolean = false): Promise<any> {
-  // 如果启用 Mock 模式，直接返回 Mock 数据
-  if (useMock) {
-    return generateMockSearchResults(query, 'crypto');
-  }
-
+async function searchCrypto(query: string): Promise<any> {
   try {
     const url = `https://api.coingecko.com/api/v3/search?query=${encodeURIComponent(query)}`;
     const response = await fetchJsonWithTimeout(url, 8000);
@@ -501,20 +435,15 @@ async function getCryptoHistorical(symbol: string, date: Date): Promise<any> {
 
 // ==================== 股票操作 ====================
 
-async function getStockPrice(symbol: string, useMock: boolean = false): Promise<any> {
+async function getStockPrice(symbol: string): Promise<any> {
   // 特殊处理：DXY 和 GC=F
   const specialSymbols: Record<string, string> = {
     'DX-Y.NYB': 'DX-Y.NYB',
     'DXY': 'DX-Y.NYB',
     'GC=F': 'GC=F',
   };
-  
-  const yahooSymbol = specialSymbols[symbol.toUpperCase()] || symbol.toUpperCase();
 
-  // 如果启用 Mock 模式，直接返回 Mock 数据
-  if (useMock) {
-    return generateMockPrice(symbol, 'stock');
-  }
+  const yahooSymbol = specialSymbols[symbol.toUpperCase()] || symbol.toUpperCase();
 
   try {
     // 尝试多个 Yahoo Finance API 端点，如果第一个失败则尝试备用
@@ -662,28 +591,19 @@ async function getStockPrice(symbol: string, useMock: boolean = false): Promise<
       }
     }
     
-    // 所有端点都失败了，降级到 Mock 数据
-    debugWarn(`[Price API] ⚠️ 所有 Yahoo Finance 端点都失败，降级到 Mock 数据`);
+    // 所有端点都失败了。绝不返回伪价格。
+    console.error(`[Price API] 所有 Yahoo Finance 端点都失败: ${symbol}`);
     debugWarn(`[Price API] 最后错误:`, lastError?.message || 'Unknown error');
-    return generateMockPrice(symbol, 'stock');
-    
+    return priceUnavailable(symbol, 'stock');
+
   } catch (error: any) {
     console.error(`[Price API] Yahoo Finance 获取 ${symbol} 价格失败:`);
     console.error(`[Price API] 错误消息:`, error.message);
-    console.error(`[Price API] 错误堆栈:`, error.stack);
-    
-    // 如果所有端点都失败，降级到 Mock 数据
-    debugWarn(`[Price API] ⚠️ 降级到 Mock 数据`);
-    return generateMockPrice(symbol, 'stock');
+    return priceUnavailable(symbol, 'stock');
   }
 }
 
-async function searchStock(query: string, useMock: boolean = false): Promise<any> {
-  // 如果启用 Mock 模式，直接返回 Mock 数据
-  if (useMock) {
-    return generateMockSearchResults(query, 'stock');
-  }
-
+async function searchStock(query: string): Promise<any> {
   try {
     const url = `https://query2.finance.yahoo.com/v1/finance/search?q=${encodeURIComponent(query)}&quotesCount=10&newsCount=0`;
     const response = await fetchJsonWithTimeout(url, 8000);
@@ -706,9 +626,8 @@ async function searchStock(query: string, useMock: boolean = false): Promise<any
         })),
     };
   } catch (error) {
-    // 网络失败时降级到 Mock 数据
-    debugWarn(`[Price API] Stock search failed for "${query}", using mock data`);
-    return generateMockSearchResults(query, 'stock');
+    debugWarn(`[Price API] Stock search failed for "${query}"`);
+    return { results: [], error: 'Search unavailable' };
   }
 }
 
@@ -814,20 +733,15 @@ async function getStockHistorical(symbol: string, date: Date): Promise<any> {
 
 // ==================== 指数操作 ====================
 
-async function getIndexPrice(symbol: string, useMock: boolean = false): Promise<any> {
+async function getIndexPrice(symbol: string): Promise<any> {
   const index = INDEX_CONFIG[symbol.toUpperCase()];
   let yahooSymbol: string;
-  
+
   if (index) {
     yahooSymbol = index.symbol;
   } else {
     // 如果不在配置中，尝试直接使用symbol作为Yahoo ticker
     yahooSymbol = symbol.startsWith('^') ? symbol : `^${symbol}`;
-  }
-
-  // 如果启用 Mock 模式，直接返回 Mock 数据
-  if (useMock) {
-    return generateMockPrice(symbol, 'index');
   }
 
   try {
@@ -904,10 +818,8 @@ async function getIndexPrice(symbol: string, useMock: boolean = false): Promise<
     // 网络失败时，返回错误而不是使用可能错误的 Mock 数据
     console.error(`[Price API] Index price fetch failed for ${symbol}:`, error.message);
     // 返回错误，让调用者决定如何处理（显示 "--" 或加载状态）
-    return { 
+    return {
       error: `Failed to fetch ${symbol}: ${error.message}`,
-      // 可选：如果确实需要回退，使用合理的默认值
-      // price: MOCK_PRICES[symbol.toUpperCase()] || null,
     };
   }
 }

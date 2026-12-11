@@ -1,5 +1,6 @@
 import { ToolFrame } from "../tool-frame";
 import { ContractCalculator } from "@/components/tools/ContractCalculator";
+import { getArticleRoute } from "@/lib/article-routes";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
 export default function ContractCalculatorPage() {
   return (
     <ToolFrame>
-      <ContractCalculator />
+      <ContractCalculator lessonHref={getArticleRoute({ id: "crypto-spot-futures" })} />
     </ToolFrame>
   );
 }

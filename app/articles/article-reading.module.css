@@ -11,7 +11,8 @@
 
 .header,
 .guide,
-.body {
+.body,
+.savePrompt {
   --reading-border: #e4e6e9;
   --reading-gold: #c59135;
   --reading-paper: #fff;
@@ -353,7 +354,8 @@
 
 :global(.dark) .header,
 :global(.dark) .guide,
-:global(.dark) .body {
+:global(.dark) .body,
+:global(.dark) .savePrompt {
   --reading-border: #334155;
   --reading-gold: #dbb569;
   --reading-paper: #0f172a;
@@ -700,7 +702,7 @@
   background: var(--sample-paper);
 }
 
-.editorialReader :is(.header, .guide, .body) {
+.editorialReader :is(.header, .guide, .body, .savePrompt) {
   --reading-border: var(--sample-line);
   --reading-gold: var(--sample-link);
   --reading-paper: var(--sample-paper);
@@ -946,6 +948,85 @@
 
 .editorialReader [data-reading-article] > nav[aria-label="相关工具与入口"] a {
   color: var(--sample-link);
+}
+
+.savePrompt {
+  margin-top: 24px;
+  padding: 16px 18px 18px;
+  border: 1px solid var(--reading-border);
+  border-radius: 12px;
+  background: var(--reading-tint);
+  color: var(--reading-ink);
+  scroll-margin-top: 90px;
+}
+.savePrompt h2 { margin-bottom: 12px; font-size: 16px; font-weight: 650; line-height: 1.5; }
+.savePromptOptions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.savePromptOption {
+  --save-accent: var(--sample-blue-ink, var(--reading-ink));
+  --save-tint: var(--sample-blue-tint, var(--reading-head));
+  --save-line: var(--sample-blue-line, var(--reading-border));
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr auto;
+  gap: 4px 10px;
+  min-width: 0;
+  padding: 13px 14px;
+  border: 1px solid var(--save-line);
+  border-radius: 9px;
+  background: var(--reading-paper);
+}
+.savePromptOption[data-recommendation] {
+  --save-accent: var(--sample-green-ink, var(--reading-ink));
+  --save-tint: var(--sample-green-tint, var(--reading-head));
+  --save-line: var(--sample-green-line, var(--reading-border));
+}
+.savePromptIcon {
+  display: grid;
+  place-items: center;
+  grid-column: 1;
+  grid-row: 1 / 3;
+  height: 34px;
+  border-radius: 8px;
+  color: var(--save-accent);
+  background: var(--save-tint);
+}
+.savePromptOption :is(h3, p) { grid-column: 2; overflow-wrap: anywhere; }
+.savePromptOption h3 { font-size: 14px; font-weight: 650; line-height: 1.5; }
+.savePromptOption p { color: var(--reading-muted); font-size: 13px; line-height: 1.65; }
+.savePromptOption .savePromptSeries { margin-top: 2px; font-size: 12px; }
+.savePromptOption p a { color: var(--save-accent); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+.savePromptActions { display: flex; flex-wrap: wrap; grid-column: 2; grid-row: 4; gap: 8px; margin-top: 8px; }
+.savePromptActions :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 11px;
+  border: 1px solid var(--save-line);
+  border-radius: 8px;
+  background: var(--reading-paper);
+  color: var(--save-accent);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.savePromptActions :is(button, a):where([data-primary], :hover:not(:disabled)) { background: var(--save-tint); }
+.savePromptActions a { text-decoration: none; }
+.savePromptActions button[aria-pressed="true"] {
+  color: var(--sample-green-ink, var(--reading-ink));
+  border-color: var(--sample-green-line, var(--reading-border));
+  background: var(--sample-green-tint, var(--reading-paper));
+}
+.savePromptActions button:disabled { opacity: .65; }
+.savePrompt :is(a, button):focus-visible { outline: 2px solid var(--save-accent); outline-offset: 2px; }
+
+@media (max-width: 639px) {
+  .savePrompt { padding: 13px; }
+  .savePromptOptions { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  .savePromptOption { padding: 12px; }
+  .savePromptActions { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); grid-column: 1 / -1; }
+  .savePromptActions :is(button, a) { min-height: 44px; }
 }
 
 .editorialReader [data-reading-rail] {

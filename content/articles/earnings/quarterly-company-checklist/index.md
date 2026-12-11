@@ -83,6 +83,8 @@ Q3 公告对 Q4 的指引是营收 **10.7 ± 0.3 十亿美元**、GAAP 毛利率
 
 因此，不能把整份清单都打成绿色。更准确的更新是：**经营改善获得支持，当季资本开支后现金没有同步改善，新增现金更多被投入吸收。**这并不自动证明投资失败，但足以要求继续验证扩产回报。
 
+[财报超预期，究竟与什么比较](/articles/us-stocks/earnings-expectations){card}
+
 ## 五、把解释再拆一层，避免所有功劳都给 HBM
 
 Q4 公告提供了新的部门数据。云内存 CMBU 收入由 Q3 的 3.386 增至 4.543 十亿美元，毛利率由 58% 升到 59%；移动与客户端 MCBU 收入由 3.255 增至 3.760，毛利率由 24% 升到 36%。
@@ -132,14 +134,14 @@ Q4 公告提供了新的部门数据。云内存 CMBU 收入由 Q3 的 3.386 增
 
 英伟达的主线，是系统交付能否继续形成收入、毛利和回款。网络占比、应收库存与客户资本开支，比照搬美光的 bit 出货更合适。
 
-[用英伟达财报核对网络收入、毛利和回款](/articles/research/nvidia-earnings-analysis){card}
+[用英伟达财报核对网络收入、毛利和回款](/articles/us-stocks/nvidia-earnings-analysis){card}
 
 博通的主线，是定制项目进入哪个阶段、软件按什么方式确认收入，以及高利润能留下多少现金。新增项目数量不能直接替代当季芯片收入，软件合同总额也不能替代当季销售。
 
 微软的主线，是容量投入怎样转为云使用和软件付费，收入能否覆盖折旧与运行成本。总资本开支和现金资本开支都要留，但不能混成同一个数。
 
+[从一份微软财报贯通三张报表](/articles/us-stocks/read-earnings-reports){card}
+
 每家公司保留三个真正影响理解的问题，再加一个新出现的疑点，就足以启动持续研究。指标多不等于判断更可靠；能明确写出“我为什么修正了上一季的解释”，才说明这张清单在工作。
 
-[美光：从产品、周期走到扩产回报](/articles/micron-dram-nand-hbm-and-earnings){card}
-[财报超预期，究竟与什么比较](/articles/earnings-beats-expectations-and-guidance){card}
-[从一份微软财报贯通三张报表](/articles/how-to-read-earnings-reports){card}
+[美光：从产品、周期走到扩产回报](/articles/us-stocks/micron-memory-business){card}

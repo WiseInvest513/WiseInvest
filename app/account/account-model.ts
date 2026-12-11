@@ -2,6 +2,9 @@ import type { ConnectedSite, ReadingRecord, SavedContent } from "@/lib/account-r
 
 export type AccountSection = "profile" | "favorites" | "progress" | "sites";
 
+export const accountRecommendationsHref = "/account?tab=favorites&focus=recommendations";
+export const favoriteRecommendationsTitleId = "favorite-recommendations-title";
+
 export function getAccountSection(tab: string | string[] | undefined): AccountSection {
   return tab === "favorites" || tab === "progress" || tab === "sites" ? tab : "profile";
 }

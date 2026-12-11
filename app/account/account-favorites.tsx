@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Bookmark, BookOpen, ChartPie, ChevronLeft, ChevronRight, Compass, FolderOpen, Layers, Search, Trash2, X } from "lucide-react";
@@ -9,7 +9,7 @@ import type { LearningInsightArticle, LearningInsightCategory } from "@/lib/acco
 import { distinctFavorites, favoriteKind, type FavoriteFilter, type FavoriteCounts, type InterestSummary } from "@/lib/account-interest-recommendations";
 import { articleCategoryIcons } from "@/lib/article-icons";
 import { LearningRecommendations, useAccountInterests } from "./account-learning-recommendations";
-import type { AccountPreviewData } from "./account-model";
+import { favoriteRecommendationsTitleId, type AccountPreviewData } from "./account-model";
 import styles from "./account-favorites.module.css";
 
 const types = [
@@ -152,6 +152,16 @@ export function AccountFavorites({ catalog, articleIndex, categories, preview }:
   const { summary, recommendations, error: insightError } = useAccountInterests({
     catalog, articleIndex, categories, preview, previewFavorites: previewItems, reload,
   });
+  const recommendationFocused = useRef(false);
+  useEffect(() => {
+    if (recommendationFocused.current || loading || (!summary && !insightError)) return;
+    if (new URLSearchParams(window.location.search).get("focus") !== "recommendations") return;
+    const title = document.getElementById(favoriteRecommendationsTitleId);
+    if (!title) return;
+    recommendationFocused.current = true;
+    title.scrollIntoView({ block: "start" });
+    title.focus({ preventScroll: true });
+  }, [loading, summary, insightError]);
   const previewMatches = useMemo(() => preview ? distinctFavorites(previewItems).filter(item =>
     (type === "all" || favoriteKind(item) === type) && item.title.toLocaleLowerCase().includes(search.toLocaleLowerCase()),
   ).sort((a, b) => (sort === "oldest" ? 1 : -1) * (a.favoritedAt ?? "").localeCompare(b.favoritedAt ?? "") || a.id.localeCompare(b.id)) : null, [preview, previewItems, search, sort, type]);
@@ -233,6 +243,6 @@ export function AccountFavorites({ catalog, articleIndex, categories, preview }:
       </section>
       {summary ? <FavoriteDistribution counts={summary.distribution} active={type} onSelect={selectType} /> : null}
     </div>
-    <LearningRecommendations summary={summary} recommendations={recommendations} titleId="favorite-recommendations-title" />
+    <LearningRecommendations summary={summary} recommendations={recommendations} titleId={favoriteRecommendationsTitleId} />
   </div>;
 }

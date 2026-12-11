@@ -2,12 +2,13 @@
 id: apple-business-earnings
 slug: apple-buybacks-eps
 seoTitle: 苹果股票回购如何影响 EPS？服务利润与税项拆解
-title: 苹果每股多赚的 1.38 美元，有多少来自股数减少？
+title: 2026 苹果每股多赚的 1.38 美元，有多少来自股数减少？
 categoryId: companies
 articleType: research
 authoringVersion: 1
 summary: 固定稀释股数算出 0.19 美元的影响，再从服务毛利和爱尔兰税项辨认 FY2025 利润增长的两种来源。
 date: 2026-12-07
+updated: 2026-12-11
 guideAudience: 习惯用 iPhone 销量解释苹果盈利的读者 | 想知道回购究竟影响了多少每股收益的人
 guideOutcomes: 复算服务对新增毛利的贡献 | 固定股数重算每股收益并辨认跨年税项的影响
 guidePrepare: 在苹果年报中对照 Gross Margin、每股收益附注与所得税调节表，三处使用同一财年。
@@ -57,5 +58,5 @@ readTime: 5
 
 这三组数各有位置。服务贡献约 78% 的**新增毛利**，是经营发生的变化；107.32 亿是**税项跨年差额**；0.19 美元是**分母变化带来的每股差额**。用它们读这份年报，结论比“苹果又回购了”更具体：即使股数一股不减，每股收益也会上升；能在下一年继续贡献多少，更值得从服务业务的毛利去找，而那桩旧税案已经改变过一次比较基数。
 
-[三张报表如何连接](/articles/how-to-read-earnings-reports){card}
-[怎样记录下季需要核验的判断](/articles/quarterly-earnings-tracking-checklist){card}
+[三张报表如何连接](/articles/us-stocks/read-earnings-reports){card}
+[怎样记录下季需要核验的判断](/articles/us-stocks/quarterly-earnings-checklist){card}

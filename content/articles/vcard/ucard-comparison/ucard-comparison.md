@@ -5,15 +5,18 @@ slug: payment-card-comparison
 title: 虚拟 U 卡深度对比：Bitget、Bybit、Gate 等七款卡，开卡费、消费成本、返现与支付绑定
 categoryId: vcard
 date: 2026-11-08
+updated: 2026-12-10
 readTime: 28
 summary: 把七款 U 卡的开卡费、充值与消费收费、返现门槛和支付绑定放在一起比较。按 20／200 美元订单算成本，分清 Gate 卡种、Bybit 地区版本、MP 新旧卡和一次性渠道奖励。
 guideAudience: 已经看过单卡教程，想比较 Bitget Wallet、Bybit、Gate、MP 等 U 卡实际成本的人 | 准备用卡订阅 AI 或在支付宝、微信消费，希望弄清返现条件的人
 guideOutcomes: 区分开卡费、可用余额与保证金，按卡种对照充值、消费和换汇收费 | 用 20 美元订阅、200 美元消费和人民币订单算出费用，再判断返现能覆盖多少 | 核对 Apple Pay、Google Pay、支付宝和微信的支持依据，并找到各卡完整教程
 guidePrepare: 准备自己的卡种或地区版本、常用消费币种、每月预算和充值网络；已持卡者可对照一笔已结算账单。
-guideStatus: 官方资料核对至 2026-11-17；卡种与适用地区逐项标注，作者实付记录与公开规则分开。算例不含买 U 溢价、链上费用和税，UU Wallet 未公开的完整卡费不参与费用排名。
+guideStatus: 费用与奖励表保留 2026-11-17 的资料时点；2026-12-10 补充预算核对并复核 Bitget 大陆新申请通知，不表示七卡费率均已重新实测。算例不含买 U 溢价、链上费用和税，UU Wallet 费用缺项不参与排名。
 ---
 
 人在大陆想办 U 卡，先核自己能不能申请，再比费用。这篇把 Bitget、Bybit、Gate、MP、SafePal、BenPay、UU 七款卡的开卡费、充值和消费成本、返现和支付绑定放在一起比；资料核对至 2026 年 11 月 17 日。已持卡的人对着卡种和结算币种看表就行；还没有卡的，先确认申请资格，再往下算哪张更适合订 AI，还是支付宝、微信消费。
+
+**同样付 20 美元，不能只比较卡面上的返现率。** 先排除本人不能申请、商户不接受的版本，再把充值、兑换、消费和固定费放到同一个预算里。已持卡可直接看[20／200 美元扣款模型](#h-4)；首次办卡还要把[开卡费与冻结资金](#h-1)加进去，最后才减已经到账的奖励。
 
 ## 一、先看卡种，再比较同一笔消费
 
@@ -33,7 +36,7 @@ guideStatus: 官方资料核对至 2026-11-17；卡种与适用地区逐项标�
 | BenPay | Delta Card | Alpha、Sigma 是另外的卡种，不能混用其月费和充值费 |
 | UU Wallet | 站内教程中的虚拟 Visa 卡 | 开卡费返还按本站渠道记录；未公开的完整卡费不填成 0 |
 
-如果你人在大陆，还要先确认自己的真实居住地和材料能申请哪一版。Bitget 官方 APAC 申请页目前列出韩国、日本、越南、马来西亚、台湾、澳大利亚、泰国和菲律宾的相应公民或居民条件，**没有把中国大陆列入这份 APAC 新申请名单**；帮助中心另保留大陆旧 Fiat24 路径的说明。旧卡能用、作者曾经开过，不能直接推导出今天的新用户也能按同一流程申请。[Bitget APAC 申请条件](https://web3.bitget.com/helpCenter/425)
+如果你人在大陆，还要先确认自己的真实居住地和材料能申请哪一版。**2026-12-10 复核的 Bitget 官方通知明确：中国大陆用户目前无法申请新的 Bitget Wallet Card，现有用户不受这次暂停新申请影响。** 这比旧教程中的申请记录更适合回答今天的新开卡问题。APAC、Fiat24 等版本仍应分别看服务状态，旧卡能用不能推导出新用户也能申请。[大陆新申请通知](https://web3.bitget.com/helpCenter/article/802) · [APAC 申请条件](https://web3.bitget.com/helpCenter/425)
 
 Bybit 和 Gate 同样需要单独通过卡片资格审核。读者若已持卡，直接对照卡片名称、结算币种和费用页；还没有卡，则先确认申请资格，再往下算成本。
 
@@ -116,6 +119,22 @@ BenPay 的保证金尤其值得单独说。50U 在持卡期间冻结，不能拿
 一是订阅金额不大时，**先看固定费用**。假设每月只有一笔 20 美元订单，Delta 还要承担 1U 月费。若把月费也按相同充值路径筹备，模型所需资金约为 `(20＋0.05＋1)÷0.995＝21.16U`，初次开卡的 9.9U 与冻结保证金仍需另备。
 
 二是比较“我已经有这张卡”和“我要重新开一张卡”。如果为了一笔 20 美元订单节省几角钱，却先支付 10U 开卡费，短期可能不合算。已持卡用户可以比较边际费用，新用户应把固定成本一起算进去。
+
+### 用自己的预算再算一遍：支出与占用分两栏
+
+沿用上表的历史费率模型，假设新开 MP 云影卡后只支付一笔 20 USD 订单：消费需要约 20.20–20.30U，再加 10U 发行费，合计约 **30.20–30.30U**，尚未计入金通道费，也未减任何首卡奖励。若同月改成支付 200 USD，按相同条件是约 **212.00–213.02U**。这是把固定费加回预算的演算，不是当前开卡报价。
+
+Delta 则要把“花掉”与“暂时不能动用”分开。前面的 20 USD 月度模型需约 21.16U，另加开卡费 9.9U；50U 冻结保证金再单列。依这些假设，初次需要准备约 **81.06U**，其中约 **31.06U 是消费与费用，50U 是占用资金**。保证金未来能否、何时退回要按销卡状态核对，不能在第一天当返现减掉。
+
+| 用本人订单填写 | 去哪里找 | 记账方法 |
+| --- | --- | --- |
+| 开卡费、月费 | 本人版本的申请确认页、扣费记录 | 一次性与每月支出分开，不摊成看不见的小数 |
+| 转入数量与卡内净到账 | 源账户出账、充值或兑换明细 | 记录币种和汇率，余额还没消费也不是损失 |
+| 原币消费、结算金额、单列费用 | 商户订单、卡片已结算账单 | 同一订单配对，授权处理中先不算最终结果 |
+| 保证金、暂扣款 | 冻结／占用明细 | 单列资金占用，等释放记录后再更新 |
+| 实际奖励 | 领取记录、可用奖励余额 | 待领取、积分或券分别注明，未到账先不抵费用 |
+
+先用这张表筛掉不适合自己金额和使用频率的卡，再到文末打开对应版本教程。这样可以回答的是“我这次要准备多少钱”，而不是把一张缺少资格或费用项目的卡排成全场最便宜。
 
 ### 人民币订单：支付平台的费用会再叠一层
 
@@ -224,51 +243,51 @@ T0 用户一笔消费 400 USD，表面按 1% 算是 4U，但单笔上限只有 2
 
 这篇负责比较，具体 App 页面、身份材料和申请顺序继续看下面的单卡教程。邀请码和渠道权益集中保留在原教程中，避免抄成第二套规则。
 
-[Bitget Wallet Card：钱包准备、认证与地址证明](/articles/bitget-wallet-card-eligibility-and-application){card}
-[Bybit Card：卡片资格、申请与返现](/articles/bybit-card-eligibility-and-application){card}
-[Gate Card：开卡、支付宝绑定与消费记录](/articles/gate-card-application-and-payments){card}
-[MPCard：云影、无界与支付绑定](/articles/mpcard-application-and-mobile-payments){card}
-[SafePal：Fiat24 账户与卡片激活](/articles/safepal-fiat24-card-guide){card}
-[BenPay Delta：充值、开卡与订阅](/articles/benpay-delta-card-guide){card}
-[UU Wallet：申请与渠道开卡费返还](/articles/uu-wallet-card-application){card}
+[Bitget Wallet Card：钱包准备、认证与地址证明](/articles/crypto/bitget-wallet-card){card}
+[Bybit Card：卡片资格、申请与返现](/articles/crypto/bybit-card){card}
+[Gate Card：开卡、支付宝绑定与消费记录](/articles/crypto/gate-card){card}
+[MPCard：云影、无界与支付绑定](/articles/crypto/mpcard){card}
+[SafePal：Fiat24 账户与卡片激活](/articles/crypto/safepal-fiat24-card){card}
+[BenPay Delta：充值、开卡与订阅](/articles/crypto/benpay-delta-card){card}
+[UU Wallet：申请与渠道开卡费返还](/articles/crypto/uuwallet-card){card}
 
 还没有稳定币或没有转账经验，先把买币、网络和到账确认补上；充值网络必须以本人当前收款页为准。
 
-[第一次买币：交易所怎么选](/articles/how-to-choose-a-crypto-exchange?series=crypto-basics){card}
-[C2C 买 USDT 的订单与付款步骤](/articles/how-to-buy-usdt-with-p2p?series=crypto-basics){card}
-[转币时的网络、地址和到账检查](/articles/how-to-transfer-crypto?series=crypto-basics){card}
-[C2C 付款后的银行卡限制怎么区分](/articles/p2p-crypto-bank-account-freeze?series=crypto-basics){card}
+[第一次买币：交易所怎么选](/articles/crypto/choose-an-exchange?series=crypto-basics){card}
+[C2C 买 USDT 的订单与付款步骤](/articles/crypto/buy-usdt-p2p?series=crypto-basics){card}
+[转币时的网络、地址和到账检查](/articles/crypto/transfer-networks?series=crypto-basics){card}
+[C2C 付款后的银行卡限制怎么区分](/articles/crypto/p2p-bank-account-freeze?series=crypto-basics){card}
 
 如果卡已经开好，接下来就是订阅结账。整条「开卡→充值→官网绑卡」可以先看流程文，再按需进入选卡或结账细节：
 
-[怎么用U卡订阅 ChatGPT？开卡、充值到绑卡一步走完](/articles/subscribe-to-chatgpt-with-a-crypto-card){card}
-[ChatGPT 订阅选卡：先对照产品和付款要求](/articles/cards-for-chatgpt-subscription){card}
-[ChatGPT 官方结账：账单地址与付款步骤](/articles/how-to-subscribe-to-chatgpt-plus){card}
+[怎么用U卡订阅 ChatGPT？开卡、充值到绑卡一步走完](/articles/ai/chatgpt-crypto-card-setup){card}
+[ChatGPT 订阅选卡：先对照产品和付款要求](/articles/ai/chatgpt-payment-cards){card}
+[ChatGPT 官方结账：账单地址与付款步骤](/articles/ai/chatgpt-subscription){card}
 
 想快速查看卡片入口，可打开[虚拟 U 卡资料库](/card)。如果实际需求是香港多币种收付款，而非稳定币卡消费，则另看对应账户教程：
 
-[StarryBlu 多币种账户与充值](/articles/starryblu-account-and-card-guide){card}
+[StarryBlu 多币种账户与充值](/articles/cross-border/starryblu-account){card}
 
 下次比较一张新卡时，拿一笔自己的真实订单按同样顺序算：**固定成本、充值到账、最终扣款、实际奖励**。四项都能对应到账单，才知道它是否适合长期使用。
 
 ## 九、常见问题
 
-### 大陆用户现在还能办 U 卡吗？
+### 1️⃣、大陆用户现在还能办 U 卡吗？
 
 不一定，先看你要办的那张卡对居住地和材料的要求。Bitget 官方 APAC 申请页目前没有把中国大陆列入新申请名单，旧 Fiat24 路径的卡能用，不能推导出今天新用户还能按同一流程申请。Bybit、Gate 也要单独过卡片资格审核。资格以各卡申请页当天为准，这篇只比较费用和绑定，不教绕过限制。资料核对至 2026-11-17。
 
-### 开卡要准备的 10U 是手续费吗？
+### 2️⃣、开卡要准备的 10U 是手续费吗？
 
 不一定。钱可能变成可消费余额，也可能被收走，或者冻成保证金，对预算的影响不一样。具体看第二节各卡怎么写，不要把页面上的「准备 10U」直接当成手续费。
 
-### 哪张卡更适合订 ChatGPT、Claude 这类美元 AI 订阅？
+### 3️⃣、哪张卡更适合订 ChatGPT、Claude 这类美元 AI 订阅？
 
 先看你手上的卡能不能直接付给目标商户、续费稳不稳。已持有符合资格的 Bitget APAC、Bybit APAC 或 Gate，可以按文里的美元订单比费用；想新办 MP 云影，要把 10U 固定成本和兑换差价算进去。作者近期用 Bybit、Gate、MP 都订过 AI，但不能写成所有新账户都一定能过。
 
-### 哪张能绑支付宝或微信？
+### 4️⃣、哪张能绑支付宝或微信？
 
 优先看官方有没有明确支持，以及站内有没有实际成功记录。MP 现行卡有官方支付宝、微信支持说明；Gate 站内有支付宝记录，但不能据此承诺微信也能用。订单若再收 3% 外卡费，要重新算总成本。
 
-### 充值进去就有返现吗？
+### 5️⃣、充值进去就有返现吗？
 
 不是。返现通常有合格消费、档位和上限，充值本身不等于已经拿到奖励。Gate 有单笔上限，Bybit 普通用户有月上限，Bitget 也有合格消费额度。为了冲档去增加不必要的消费，常常比多拿的奖励花得更多。细节见文里返现各节。

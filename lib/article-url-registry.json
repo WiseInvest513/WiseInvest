@@ -181,24 +181,68 @@
     "storageKey": "/articles/vcard/oCyhotvX"
   },
   "biance-guide": {
-    "slug": "binance-beginners-guide",
+    "slug": "binance-register",
     "routeCategory": "crypto",
     "legacyPaths": [
       "/articles/crypto/GaM38JYk",
+      "/articles/crypto/binance-beginners-guide",
       "/articles/crypto/how-to-buy-crypto-on-binance",
       "/articles/how-to-buy-crypto-on-binance"
     ],
     "storageKey": "/articles/crypto/GaM38JYk"
   },
+  "binance-deposit-fee-breakdown": {
+    "slug": "binance-deposit-fee-breakdown",
+    "routeCategory": "crypto",
+    "legacyPaths": [],
+    "storageKey": "/articles/crypto/binance-deposit-fee-breakdown"
+  },
+  "binance-fee": {
+    "slug": "binance-fee",
+    "routeCategory": "crypto",
+    "legacyPaths": [],
+    "storageKey": "/articles/crypto/binance-fee"
+  },
+  "binance-first-deposit": {
+    "slug": "binance-first-deposit",
+    "routeCategory": "crypto",
+    "legacyPaths": [],
+    "storageKey": "/articles/crypto/binance-first-deposit"
+  },
+  "binance-mainland-eligibility": {
+    "slug": "binance-mainland-eligibility",
+    "routeCategory": "crypto",
+    "legacyPaths": [],
+    "storageKey": "/articles/crypto/binance-mainland-eligibility"
+  },
+  "binance-p2p-payment-appeal": {
+    "slug": "binance-p2p-payment-appeal",
+    "routeCategory": "crypto",
+    "legacyPaths": [],
+    "storageKey": "/articles/crypto/binance-p2p-payment-appeal"
+  },
   "binance-referral": {
-    "slug": "binance-missing-referral-code",
+    "slug": "binance-referral-code-changes",
     "routeCategory": "crypto",
     "legacyPaths": [
       "/articles/add-binance-referral-code-after-registration",
       "/articles/binance-referral-code-after-registration",
-      "/articles/crypto/2WaKMVIz"
+      "/articles/crypto/2WaKMVIz",
+      "/articles/crypto/binance-missing-referral-code"
     ],
     "storageKey": "/articles/crypto/2WaKMVIz"
+  },
+  "binance-referral-code": {
+    "slug": "binance-referral-code",
+    "routeCategory": "crypto",
+    "legacyPaths": [],
+    "storageKey": "/articles/crypto/binance-referral-code"
+  },
+  "binance-review": {
+    "slug": "binance-review",
+    "routeCategory": "crypto",
+    "legacyPaths": [],
+    "storageKey": "/articles/crypto/binance-review"
   },
   "bit-account-guide": {
     "slug": "bit-stock-account",
@@ -221,15 +265,34 @@
     ],
     "storageKey": "/articles/broker/AEXjQDo5"
   },
+  "bitget-bybit-uta-balances": {
+    "slug": "bitget-bybit-uta",
+    "routeCategory": "crypto",
+    "legacyPaths": [],
+    "storageKey": "/articles/crypto/bitget-bybit-uta"
+  },
   "bitget-exchange": {
-    "slug": "bitget-signup-and-funding",
+    "slug": "bitget-register",
     "routeCategory": "crypto",
     "legacyPaths": [
       "/articles/bitget-registration-and-funding",
       "/articles/crypto/bitget-registration-and-funding",
+      "/articles/crypto/bitget-signup-and-funding",
       "/articles/crypto/k3RVVcw4"
     ],
     "storageKey": "/articles/crypto/k3RVVcw4"
+  },
+  "bitget-fee": {
+    "slug": "bitget-fee",
+    "routeCategory": "crypto",
+    "legacyPaths": [],
+    "storageKey": "/articles/crypto/bitget-fee"
+  },
+  "bitget-proof-of-address": {
+    "slug": "bitget-proof-of-address",
+    "routeCategory": "crypto",
+    "legacyPaths": [],
+    "storageKey": "/articles/crypto/bitget-proof-of-address"
   },
   "bitget-referral": {
     "slug": "bitget-referral-code-changes",
@@ -240,6 +303,24 @@
     ],
     "storageKey": "/articles/crypto/o85j85GH"
   },
+  "bitget-referral-code": {
+    "slug": "bitget-referral-code",
+    "routeCategory": "crypto",
+    "legacyPaths": [],
+    "storageKey": "/articles/crypto/bitget-referral-code"
+  },
+  "bitget-review": {
+    "slug": "bitget-review",
+    "routeCategory": "crypto",
+    "legacyPaths": [],
+    "storageKey": "/articles/crypto/bitget-review"
+  },
+  "bitget-signup-reward-status": {
+    "slug": "bitget-signup-rewards",
+    "routeCategory": "crypto",
+    "legacyPaths": [],
+    "storageKey": "/articles/crypto/bitget-signup-rewards"
+  },
   "bitget-vcard": {
     "slug": "bitget-wallet-card",
     "routeCategory": "crypto",
@@ -249,6 +330,12 @@
       "/articles/vcard/WK8p1cCV"
     ],
     "storageKey": "/articles/vcard/WK8p1cCV"
+  },
+  "bitget-vs-bybit-uta": {
+    "slug": "bitget-vs-bybit-uta",
+    "routeCategory": "crypto",
+    "legacyPaths": [],
+    "storageKey": "/articles/crypto/bitget-vs-bybit-uta"
   },
   "biyapay": {
     "slug": "biyapay-stocks-remittance",
@@ -283,15 +370,40 @@
     ],
     "storageKey": "/articles/strategy/Wy48PP4d"
   },
+  "bybit-deposit-eligibility": {
+    "slug": "bybit-deposit-eligibility",
+    "routeCategory": "crypto",
+    "legacyPaths": [],
+    "storageKey": "/articles/crypto/bybit-deposit-eligibility"
+  },
+  "bybit-fee": {
+    "slug": "bybit-fee",
+    "routeCategory": "crypto",
+    "legacyPaths": [],
+    "storageKey": "/articles/crypto/bybit-fee"
+  },
   "bybit-guide": {
-    "slug": "bybit-signup-requirements",
+    "slug": "bybit-register",
     "routeCategory": "crypto",
     "legacyPaths": [
       "/articles/bybit-registration-and-eligibility",
       "/articles/crypto/bybit-registration-and-eligibility",
+      "/articles/crypto/bybit-signup-requirements",
       "/articles/crypto/e6utod7B"
     ],
     "storageKey": "/articles/crypto/e6utod7B"
+  },
+  "bybit-referral-code": {
+    "slug": "bybit-referral-code",
+    "routeCategory": "crypto",
+    "legacyPaths": [],
+    "storageKey": "/articles/crypto/bybit-referral-code"
+  },
+  "bybit-review": {
+    "slug": "bybit-review",
+    "routeCategory": "crypto",
+    "legacyPaths": [],
+    "storageKey": "/articles/crypto/bybit-review"
   },
   "bybit-vcard": {
     "slug": "bybit-card",
@@ -647,6 +759,12 @@
     ],
     "storageKey": "/articles/index/E4W4l3nh"
   },
+  "exchange-yield-mechanics": {
+    "slug": "binance-simple-earn",
+    "routeCategory": "crypto",
+    "legacyPaths": [],
+    "storageKey": "/articles/crypto/binance-simple-earn"
+  },
   "futu-broker": {
     "slug": "fosun-securities-account",
     "routeCategory": "cross-border",
@@ -679,14 +797,33 @@
     "storageKey": "/articles/ai/AYoe5wH7"
   },
   "gate-exchange-guide": {
-    "slug": "gate-exchange-guide",
+    "slug": "gate-register",
     "routeCategory": "crypto",
     "legacyPaths": [
       "/articles/crypto/2uaTHW0z",
+      "/articles/crypto/gate-exchange-guide",
       "/articles/crypto/gate-registration-deposit-and-spot-trading",
       "/articles/gate-registration-deposit-and-spot-trading"
     ],
     "storageKey": "/articles/gate-registration-deposit-and-spot-trading"
+  },
+  "gate-fee": {
+    "slug": "gate-fee",
+    "routeCategory": "crypto",
+    "legacyPaths": [],
+    "storageKey": "/articles/crypto/gate-fee"
+  },
+  "gate-referral-code": {
+    "slug": "gate-referral-code",
+    "routeCategory": "crypto",
+    "legacyPaths": [],
+    "storageKey": "/articles/crypto/gate-referral-code"
+  },
+  "gate-review": {
+    "slug": "gate-review",
+    "routeCategory": "crypto",
+    "legacyPaths": [],
+    "storageKey": "/articles/crypto/gate-review"
   },
   "Gate-vcard": {
     "slug": "gate-card",
@@ -696,6 +833,12 @@
       "/articles/vcard/GUhygjYV"
     ],
     "storageKey": "/articles/vcard/GUhygjYV"
+  },
+  "gemini-membership": {
+    "slug": "gemini-subscription",
+    "routeCategory": "ai",
+    "legacyPaths": [],
+    "storageKey": "/articles/ai/gemini-subscription"
   },
   "giffgaff-guide": {
     "slug": "giffgaff-sim-activation",
@@ -739,6 +882,18 @@
     ],
     "storageKey": "/articles/bank/OmOzlPII"
   },
+  "hk-bank-home-remittance": {
+    "slug": "hong-kong-mainland-remittance",
+    "routeCategory": "cross-border",
+    "legacyPaths": [],
+    "storageKey": "/articles/cross-border/hong-kong-mainland-remittance"
+  },
+  "hk-phone-number": {
+    "slug": "hong-kong-sim-mainland",
+    "routeCategory": "cross-border",
+    "legacyPaths": [],
+    "storageKey": "/articles/cross-border/hong-kong-sim-mainland"
+  },
   "hk-sg-broker-comparison": {
     "slug": "hk-sg-broker-comparison",
     "routeCategory": "cross-border",
@@ -760,12 +915,22 @@
     ],
     "storageKey": "/articles/crypto/6Wi6bgLU"
   },
+  "hsbc-fee": {
+    "slug": "hsbc-fee",
+    "routeCategory": "cross-border",
+    "legacyPaths": [
+      "/articles/cross-border/hsbc-one-account-fee"
+    ],
+    "storageKey": "/articles/cross-border/hsbc-one-account-fee"
+  },
   "huifeng-register": {
-    "slug": "hsbc-one-account",
+    "slug": "hsbc-account",
     "routeCategory": "cross-border",
     "legacyPaths": [
       "/articles/bank/WoxUXncV",
       "/articles/banking/hsbc-one-account",
+      "/articles/cross-border/hsbc-one-account",
+      "/articles/cross-border/huifeng-register",
       "/articles/hsbc-one-account-opening-and-fees"
     ],
     "storageKey": "/articles/bank/WoxUXncV"
@@ -912,23 +1077,60 @@
     ],
     "storageKey": "/articles/broker/MWyWMwwN"
   },
+  "kraken-bank-withdrawal": {
+    "slug": "kraken-bank-withdrawal",
+    "routeCategory": "crypto",
+    "legacyPaths": [],
+    "storageKey": "/articles/crypto/kraken-bank-withdrawal"
+  },
   "kraken-december-2026": {
     "slug": "kraken-december-2026",
     "routeCategory": "offers",
     "legacyPaths": [],
     "storageKey": "/articles/offers/kraken-december-2026"
   },
+  "kraken-fee": {
+    "slug": "kraken-fee",
+    "routeCategory": "crypto",
+    "legacyPaths": [],
+    "storageKey": "/articles/crypto/kraken-fee"
+  },
   "kraken-guide": {
-    "slug": "kraken-pro-guide",
+    "slug": "kraken-register",
     "routeCategory": "crypto",
     "legacyPaths": [
       "/articles/crypto/QWWO6E4L",
+      "/articles/crypto/kraken-pro-guide",
       "/articles/crypto/kraken-registration-deposit-withdrawal-guide",
       "/articles/kraken-bank-withdrawal-guide",
       "/articles/kraken-pro-registration-and-trading",
       "/articles/kraken-registration-deposit-withdrawal-guide"
     ],
     "storageKey": "/articles/crypto/QWWO6E4L"
+  },
+  "kraken-referral-code": {
+    "slug": "kraken-referral-code",
+    "routeCategory": "crypto",
+    "legacyPaths": [],
+    "storageKey": "/articles/crypto/kraken-referral-code"
+  },
+  "kraken-review": {
+    "slug": "kraken-review",
+    "routeCategory": "crypto",
+    "legacyPaths": [],
+    "storageKey": "/articles/crypto/kraken-review"
+  },
+  "kyc-failed": {
+    "slug": "kyc-failed",
+    "routeCategory": "crypto",
+    "legacyPaths": [],
+    "storageKey": "/articles/crypto/kyc-failed"
+  },
+  "magnificent-seven-holdings": {
+    "slug": "mags-vs-qqq",
+    "routeCategory": "etf",
+    "legacyPaths": [],
+    "storageKey": "/articles/etf/mags-vs-qqq"
   },
   "memory-hbm-dram-nand": {
     "slug": "hbm-dram-capacity",
@@ -1041,15 +1243,58 @@
     ],
     "storageKey": "/articles/strategy/A8DSBTUH"
   },
+  "okx-bybit-missing-referral-code": {
+    "slug": "okx-bybit-missing-referral-code",
+    "routeCategory": "crypto",
+    "legacyPaths": [],
+    "storageKey": "/articles/crypto/okx-bybit-missing-referral-code"
+  },
+  "okx-c2c-buy-usdt": {
+    "slug": "okx-c2c-buy-usdt",
+    "routeCategory": "crypto",
+    "legacyPaths": [],
+    "storageKey": "/articles/crypto/okx-c2c-buy-usdt"
+  },
+  "okx-fee": {
+    "slug": "okx-fee",
+    "routeCategory": "crypto",
+    "legacyPaths": [],
+    "storageKey": "/articles/crypto/okx-fee"
+  },
   "okx-guide": {
-    "slug": "buy-crypto-on-okx",
+    "slug": "okx-register",
     "routeCategory": "crypto",
     "legacyPaths": [
+      "/articles/crypto/buy-crypto-on-okx",
       "/articles/crypto/how-to-buy-crypto-on-okx",
       "/articles/crypto/mAPQm7WZ",
       "/articles/how-to-buy-crypto-on-okx"
     ],
     "storageKey": "/articles/crypto/mAPQm7WZ"
+  },
+  "okx-mainland-eligibility": {
+    "slug": "okx-mainland-eligibility",
+    "routeCategory": "crypto",
+    "legacyPaths": [],
+    "storageKey": "/articles/crypto/okx-mainland-eligibility"
+  },
+  "okx-referral-code": {
+    "slug": "okx-referral-code",
+    "routeCategory": "crypto",
+    "legacyPaths": [],
+    "storageKey": "/articles/crypto/okx-referral-code"
+  },
+  "okx-review": {
+    "slug": "okx-review",
+    "routeCategory": "crypto",
+    "legacyPaths": [],
+    "storageKey": "/articles/crypto/okx-review"
+  },
+  "okx-to-bitget-usdt": {
+    "slug": "okx-to-bitget-usdt",
+    "routeCategory": "crypto",
+    "legacyPaths": [],
+    "storageKey": "/articles/crypto/okx-to-bitget-usdt"
   },
   "overseas-mobile-basics": {
     "slug": "travel-sim-and-esim",
@@ -1265,11 +1510,12 @@
     "storageKey": "/articles/onchain/YGkvEHeX"
   },
   "tengda-broker": {
-    "slug": "gigamoney-account",
+    "slug": "tengda-account",
     "routeCategory": "cross-border",
     "legacyPaths": [
       "/articles/broker/4k1kTctf",
       "/articles/brokers/gigamoney-account",
+      "/articles/cross-border/gigamoney-account",
       "/articles/gigamoney-account-opening-and-funding"
     ],
     "storageKey": "/articles/broker/4k1kTctf"
@@ -1398,6 +1644,12 @@
     ],
     "storageKey": "/articles/domestic/mIBTWi7b"
   },
+  "usdt-transfer-fees": {
+    "slug": "usdt-transfer-fees",
+    "routeCategory": "crypto",
+    "legacyPaths": [],
+    "storageKey": "/articles/crypto/usdt-transfer-fees"
+  },
   "usmart-sg": {
     "slug": "usmart-sg-account",
     "routeCategory": "cross-border",
@@ -1447,6 +1699,12 @@
       "/articles/research/fed-interest-rates-stocks-bitcoin-gold"
     ],
     "storageKey": "/articles/VIP/Kcr8I81t"
+  },
+  "w8ben-investor": {
+    "slug": "w-8ben-form",
+    "routeCategory": "cross-border",
+    "legacyPaths": [],
+    "storageKey": "/articles/cross-border/w-8ben-form"
   },
   "web-guide": {
     "slug": "wise-sites-and-tools",

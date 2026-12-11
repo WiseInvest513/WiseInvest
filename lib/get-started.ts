@@ -60,13 +60,13 @@ export const starterPaths: StarterPath[] = [
     title: "开港美股券商",
     question: "我想买美股、ETF 或港股，应该先开哪个券商？",
     description: "先看还能开的路径，对照大陆用户买美股还能开哪家，再根据证件、入金方式和长期持有需求选择账户。不要把长桥、富途、老虎默认成当前可新开的入口。",
-    href: "/articles/us-stock-investing-platforms-for-chinese-investors",
+    href: "/articles/cross-border/us-stock-access-from-china",
     primaryAction: "先看还能开的路径",
     icon: Building2,
     keywords: ["还能开哪家", "盈透", "IBKR", "嘉信", "Schwab", "复星", "致富", "盈立新加坡", "港美股", "美股券商", "券商开户"],
     steps: ["先阅读还能开哪家的路径比较", "再按自己的证件和资金条件选择账户", "开户后先解决入金路径，再开始交易"],
     tools: [
-      { label: "大陆用户买美股还能开哪家", href: "/articles/us-stock-investing-platforms-for-chinese-investors" },
+      { label: "大陆用户买美股还能开哪家", href: "/articles/cross-border/us-stock-access-from-china" },
       { label: "港美股券商教程", href: "/articles/broker" },
     ],
   },
@@ -118,10 +118,10 @@ export const starterPaths: StarterPath[] = [
 ];
 
 export const quickAnswerItems = [
-  { question: "大陆用户怎么注册币安？", href: "/articles/how-to-buy-crypto-on-binance", answer: "先核对本地区法规与平台注册页资格，再从币安教程里的唯一邀请卡完成注册、KYC 与安全设置。", icon: Banknote },
-  { question: "MPCard 邀请链接在哪里？", href: "/articles/mpcard-application-and-mobile-payments", answer: "MPCard 教程里保留了产品专属邀请链接、邀请码和 MP 产品群入口。", icon: CreditCard },
+  { question: "大陆用户怎么注册币安？", href: "/articles/crypto/binance-register", answer: "先核对本地区法规与平台注册页资格，再从币安教程里的唯一邀请卡完成注册、KYC 与安全设置。", icon: Banknote },
+  { question: "MPCard 邀请链接在哪里？", href: "/articles/crypto/mpcard", answer: "MPCard 教程里保留了产品专属邀请链接、邀请码和 MP 产品群入口。", icon: CreditCard },
   { question: "哪张 U 卡适合 AI 订阅？", href: "/card", answer: "进入虚拟 U 卡资料库，用 AI 订阅筛选，再查看每张卡的教程和费率。", icon: CreditCard },
-  { question: "我想买美股先看什么？", href: "/articles/us-stock-investing-platforms-for-chinese-investors", answer: "先看还能开的路径，对照《大陆用户买美股还能开哪家》，再决定盈透、复星、致富、盈立新加坡或 BIT 等是否适合自己。不要把长桥、富途、老虎默认成当前可新开的入口。", icon: Building2 },
+  { question: "我想买美股先看什么？", href: "/articles/cross-border/us-stock-access-from-china", answer: "先看还能开的路径，对照《大陆用户买美股还能开哪家》，再决定盈透、复星、致富、盈立新加坡或 BIT 等是否适合自己。不要把长桥、富途、老虎默认成当前可新开的入口。", icon: Building2 },
   { question: "定投 BTC / ETH 看哪里？", href: "/practice/dca-investment", answer: "查看 Wise 的定投实盘、收益曲线和定投明细，再结合 DCA 工具。", icon: Target },
   { question: "找不到内容怎么办？", href: "/get", answer: "进入领取和行动入口页，或者使用导航栏搜索直接搜产品名和问题。", icon: Search },
 ];

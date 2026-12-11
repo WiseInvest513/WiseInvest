@@ -265,6 +265,7 @@
 .taxonomyBreadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 18px; color: #64748b; font-size: 13px; line-height: 1.7; }
 .taxonomyBreadcrumb > span { display: inline-flex; flex-wrap: wrap; gap: 8px; }
 .taxonomyBreadcrumb a:hover { color: #95600a; text-decoration: underline; }
+.taxonomyBreadcrumb .topicLearningLink { display: inline-flex; align-items: center; gap: 5px; margin-inline-start: auto; color: var(--sample-link); font-weight: 600; }
 :global(.dark) .taxonomyBreadcrumb { color: #b3bfd0; }
 :global(.dark) .taxonomyBreadcrumb a:hover { color: #e7c477; }
 

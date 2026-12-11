@@ -17,7 +17,7 @@ export const dailyRecommendations: RecommendationItem[] = [
     type: "article",
     title: "VIP 文章（加入 VIP）",
     desc: "从 0 到 1 学习 Wise 体系：如何加入、如何学习、如何高效筛选后续入口。",
-    link: "/articles/wise-vip-membership-guide",
+    link: "/articles/site-guides/vip-membership",
     tag: "VIP 入门",
     featured: true,
   },

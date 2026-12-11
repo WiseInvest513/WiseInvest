@@ -114,3 +114,7 @@ Q：这是致富保证吗？
 ## 八、下一步
 
 若你还没开始：先搞清自己准备拿什么钱做资本杠杆；同时把最近学会的一点投资认知写清楚——内容和仓位可以一起长。
+
+[巴菲特 1998 年佛罗里达演讲讲了什么？](/articles/us-stocks/buffett-florida-speech-1998){card}
+[股票、债券、基金和指数是什么？先分清这四个](/articles/etf/stocks-bonds-funds-indexes){card}
+[长期定投能积累多少？把本金、复利与时间算清楚](/articles/etf/dca-compounding){card}

@@ -1,12 +1,13 @@
 ---
 id: nvidia-business-earnings
 slug: nvidia-earnings-analysis
-title: 英伟达财报怎么看？从计算、网络到毛利率与现金回款
+title: 2026 英伟达财报怎么看？从计算、网络到毛利率与现金回款
 categoryId: companies
 articleType: research
 authoringVersion: 1
 summary: 沿训练、推理和系统部署理解英伟达，解释 CUDA、HBM、NVLink 与网络的作用，再用真实计算网络收入、三期利润和营运资金检验平台价值与客户回报。
 date: 2026-12-06
+updated: 2026-12-11
 guideAudience: 想知道英伟达除了 GPU 还交付什么的读者 | 希望把系统优势、毛利率和客户资金链一起研究的人
 guideOutcomes: 把 CUDA 与 Mellanox 的路径接到 GB200 系统和客户部署成本 | 对照计算与网络增长，分开市场平台与报告分部 | 用三期毛利、九个月现金和库存组成建立有反证的公司判断
 guidePrepare: 打开 FY2026 Q3 公告和 10-Q；先区分单季、九个月累计以及财年初与季末余额。
@@ -55,6 +56,8 @@ GPU 做计算，HBM 为其提供高带宽数据访问，CPU 承担系统中的�
 客户面对的是整套部署问题：设备能否按时到达，液冷与供电是否准备好，软件是否调通。整机厂、系统集成商、云厂商都可能在链条中承担不同职责。英伟达的直接客户，未必就是最终运行模型的企业。
 
 这也决定了阅读公司公告的方式。一个大型合作计划可以说明未来需求方向，却未必已经形成全部可执行订单；订单也未必全部在当季交付。实际收入需要回到报表，不能用规划装机量乘一个假定单价来替代。
+
+[美光：HBM 为什么仍需要接受现金回报检验](/articles/us-stocks/micron-memory-business){card}
 
 ## 四、报表怎样证明网络已经成为重要生意
 
@@ -118,6 +121,9 @@ FY2026 Q3 总收入为 **570.06 亿美元**。按终端市场披露，数据中�
 
 对英伟达最重要的需求验证，还在客户一侧。客户采购设备，是希望未来获得收入、提升效率或形成能力。如果终端使用和现金回报长期跟不上，下一轮预算就可能调整。供应商已经确认的强劲收入，与客户尚在兑现的投资回报，可以同时存在。
 
+[博通：定制计算与网络怎样参与这条产业链](/articles/us-stocks/broadcom-business-model){card}
+[微软：客户的 AI 投入怎样回收](/articles/us-stocks/microsoft-ai-capex){card}
+
 ## 八、读完这一季，可以下什么判断
 
 本例已经显示：数据中心构成收入主体，网络增长扩大了系统价值，营业利润也随规模显著增加。这些是实际经营成果。与此同时，应收、库存与供应承诺说明，系统扩张需要占用资金并承担交付风险。
@@ -128,6 +134,6 @@ FY2026 Q3 总收入为 **570.06 亿美元**。按终端市场披露，数据中�
 
 原始材料从[英伟达 IR](https://investor.nvidia.com/)进入，先读公告与 CFO 评论，再查 10-Q。能说明客户买什么、系统多赚了什么、利润在哪里变成现金，才算把这份财报读到了经营层面。
 
-[博通：定制计算与网络怎样参与这条产业链](/articles/broadcom-business-and-earnings){card}
-[微软：客户的 AI 投入怎样回收](/articles/microsoft-ai-capex-and-azure-growth){card}
-[美光：HBM 为什么仍需要接受现金回报检验](/articles/micron-dram-nand-hbm-and-earnings){card}
+[2026 Costco 会员费涨了，顾客为什么还愿意回来？](/articles/us-stocks/costco-membership-renewal){card}
+[2026 特斯拉少赚的汽车毛利，储能补上了多少？](/articles/us-stocks/tesla-auto-energy-margins){card}
+[2026 EasyClaw 是什么？一套会选股、盯盘、追踪逻辑的 AI 投研系统](/articles/ai/easyclaw-stock-research){card}

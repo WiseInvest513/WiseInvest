@@ -2,12 +2,13 @@
 id: micron-business-earnings
 seoTitle: 美光财报怎么看？DRAM、NAND 与 HBM 怎样影响利润
 slug: micron-memory-business
-title: 美光靠什么赚钱？从 DRAM、NAND 到 HBM，怎样读懂它的财报
+title: 2026 美光靠什么赚钱？从 DRAM、NAND 到 HBM，怎样读懂它的财报
 categoryId: companies
 articleType: research
 authoringVersion: 1
 summary: 以美光 FY2025 为案例，从 DRAM、NAND 与 HBM 的用途和制造出发，拆解四季度毛利、业务部门差异、库存与扩产，判断产品升级怎样影响存储周期和现金回报。
 date: 2026-12-06
+updated: 2026-12-11
 guideAudience: 想把美光从 AI 存储概念读成一门制造业生意的人 | 关心 HBM 高价值能否转成利润与现金回报的读者
 guideOutcomes: 解释 DRAM、NAND、HBM 的用途以及堆叠、良率与客户验证的关系 | 对照四季度与四业务部门，分辨规模增长和组合改善 | 用 FY2023 下行与 FY2025 投入理解 HBM 不能自动消除周期的原因
 guidePrepare: 不要求芯片专业知识；准备对照美光 FY2025 四季公告及年报，文中会解释 bit、毛利与资本开支。
@@ -66,6 +67,8 @@ HBM 还改变了产能分配。美光年报指出，HBM 每单位 bit 需要更�
 这让 HBM 的影响有两层：它直接改善美光的产品组合，也可能通过产能配置影响其他 DRAM 产品的供给。但不能由此推出“所有存储都会一直涨价”，NAND 有自己的供给和需求节奏。
 
 对进展也要按阶段理解。美光在 2024 年开始量产 8 层 HBM3E，FY2025 Q4 的 HBM 出货以 12 层产品为主；这些是该时点已经进入生产和交付的证据。新一代送样，则仍需走完后续环节。产品路线图的下一站，不能提前放进本季收入。
+
+[英伟达怎样把计算与网络交付变成收入](/articles/us-stocks/nvidia-earnings-analysis){card}
 
 ## 四、把四个季度放在一起，才看得出变化
 
@@ -134,5 +137,5 @@ FY2025 Q4，美光按调整后的业务部门披露了下面这张表。收入�
 
 获取材料时，从[美光季度业绩页](https://investors.micron.com/financials/quarterly-results/default.aspx)同时打开公告、演示稿和监管文件。把已经证明的恢复、仍待验证的结构改善、以及投资回报这三件事分开，美光的财报才会从“AI 需求很强”，变成一门可以持续跟踪的生意。
 
-[用美光两个季度练习更新研究判断](/articles/quarterly-earnings-tracking-checklist){card}
-[英伟达怎样把计算与网络交付变成收入](/articles/nvidia-earnings-analysis){card}
+[用美光两个季度练习更新研究判断](/articles/us-stocks/quarterly-earnings-checklist){card}
+[2026 EasyClaw 是什么？一套会选股、盯盘、追踪逻辑的 AI 投研系统](/articles/ai/easyclaw-stock-research){card}

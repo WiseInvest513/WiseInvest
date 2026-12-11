@@ -72,7 +72,7 @@ updated: 2026-12-09
 
 如果页面显示购买力很高，却不清楚实际现金或是否有借款，先把账户字段看明白，再继续下单：
 
-[账户余额、购买力与借款怎么区分](/articles/brokerage-cash-buying-power-and-margin){card}
+[账户余额、购买力与借款怎么区分](/articles/us-stocks/buying-power){card}
 
 ## 四、卖出以后，T+1 管的是哪一步
 
@@ -158,9 +158,9 @@ IBKR 的 Transaction Status & History 页面就是按入金、出金、转仓和
 
 如果还不熟悉订单与成交记录，先把第一笔交易的几个字段看明白：
 
-[第一次买美股：从报价到确认成交](/articles/how-to-place-your-first-us-stock-order){card}
+[第一次买美股：从报价到确认成交](/articles/us-stocks/first-order){card}
 
 已有复星账户、准备核对银行入金的，可以继续看配套图文；想把不同账户路线串起来，则回到完整流程：
 
 [港卡与港股券商开户入金](/articles/series/hk-stock-funding#stage-transfers){card}
-[美股投资全流程](/articles/how-to-invest-in-us-stocks){card}
+[美股投资全流程](/articles/cross-border/us-stock-investing){card}

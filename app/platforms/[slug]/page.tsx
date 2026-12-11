@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
-import { ArticleCard } from "@/components/article-card";
+import { ChevronRight } from "lucide-react";
 import { getAllArticles, toArticleListItem } from "@/lib/articles";
 import { getArticleRoute } from "@/lib/article-routes";
 import { siteConfig } from "@/lib/config";
 import { articleSeries } from "@/lib/article-library";
 import { getPlatform, getPlatformCategory, getPlatformArticleIds, getPlatformHref, platforms } from "@/lib/platforms";
-import styles from "../platforms.module.css";
+import { PlatformDetail } from "../platform-detail";
+import styles from "../platform-detail.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
+// Referral offers follow the current policy period in the shared channel data.
+export const revalidate = 300;
 export function generateStaticParams() { return platforms.map(platform => ({ slug: platform.slug })); }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -50,29 +52,6 @@ export default async function PlatformPage({ params }: Props) {
   return <div className={styles.page}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
     <nav className={styles.breadcrumb} aria-label="面包屑"><Link href="/">首页</Link><ChevronRight size={12} aria-hidden="true" /><Link href="/platforms">产品平台</Link><ChevronRight size={12} aria-hidden="true" /><Link href={`/platforms#${category.id}`}>{category.name}</Link><ChevronRight size={12} aria-hidden="true" /><span aria-current="page">{platform.name}</span></nav>
-    <header className={styles.hero}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={platform.icon} alt="" width={88} height={88} className={styles.logo} />
-      <div className={styles.heroCopy}><h1>{platform.name} 教程</h1><p>{platform.description}</p>
-        <p className={styles.meta}>{category.name} · 产品专题 · {articles.length} 篇教程与配套阅读</p>
-        <div className={styles.actions}><Link href={getArticleRoute(mainArticle)} className={styles.primary} prefetch={false}>从{platform.categoryId === "exchanges" ? "注册" : platform.categoryId === "cards" ? "开卡" : "开户"}教程开始<ArrowRight size={16} aria-hidden="true" /></Link><a href={`#${sections[0].id}`} className={styles.textLink}>查看相关教程<ChevronRight size={15} /></a>{series && <Link href={`/articles/series/${series.id}`} className={styles.textLink} prefetch={false}>查看系列教程<ChevronRight size={15} /></Link>}</div>
-      </div>
-    </header>
-    <section className={styles.routeSection} aria-labelledby="reading-route"><h2 className={styles.sectionTitle} id="reading-route">从哪一步开始？</h2><div className={styles.steps}>
-      {sections.map((section, index) => <a href={`#${section.id}`} className={styles.step} key={section.id}>
-        <h3 className={styles.stepTitle}><span>{String(index + 1).padStart(2, "0")}</span>{section.title}</h3><p>{section.description}</p><span className={styles.stepAction}>{section.shared ? "查看配套阅读" : "查看相关教程"}<ArrowRight size={14} aria-hidden="true" /></span>
-      </a>)}
-    </div></section>
-    <aside className={styles.note}><span aria-hidden="true">📚</span><p>{platform.note}</p></aside>
-    {sections.map(section => <section id={section.id} key={section.id} className={styles.articleSection} aria-labelledby={`${section.id}-title`}>
-      <h2 id={`${section.id}-title`} className={styles.sectionTitle}>{section.title}{section.shared && <span className={styles.sharedLabel}>配套阅读</span>}</h2>
-      <p className={styles.sectionDescription}>{section.description}</p>
-      <div className={styles.articleGrid}>{section.articles.map(article => <ArticleCard article={article} variant="compact" key={article.id} />)}</div>
-    </section>)}
-    {!!related.length && <section className={styles.related} aria-labelledby="related-platforms"><h2 id="related-platforms" className={styles.sectionTitle}>继续了解其他产品</h2><div className={styles.relatedGrid}>{related.map(item => <Link href={getPlatformHref(item.slug)} key={item.slug} className={styles.relatedLink} prefetch={false}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={item.icon} width={36} height={36} alt="" className={styles.logo} loading="lazy" /><span>{item.name}</span><ArrowRight size={15} aria-hidden="true" />
-    </Link>)}</div></section>}
-    <p className={styles.back}><Link href={`/platforms#${category.id}`} className={styles.textLink}><ArrowLeft size={15} aria-hidden="true" />返回{category.name}目录</Link></p>
+    <PlatformDetail platform={platform} mainHref={getArticleRoute(mainArticle)} sections={sections} related={related} seriesHref={series ? `/articles/series/${series.id}` : undefined} />
   </div>;
 }

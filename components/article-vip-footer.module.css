@@ -1,11 +1,11 @@
-.root { container-type: inline-size; margin-top: 28px; --vip-ink: #263345; --vip-muted: #788291; --vip-gold: #9c7432; --vip-line: #e9e9e6; --vip-surface: #fff; scroll-margin-top: 100px; }
+.root { container-type: inline-size; margin-top: 28px; --vip-ink: #263345; --vip-muted: #788291; --vip-gold: #9c7432; --vip-reward: #bd303d; --vip-line: #e9e9e6; --vip-surface: #fff; scroll-margin-top: 100px; }
 .panel { color: var(--vip-ink); border: 1px solid #e4dfd4; border-radius: 12px; background: var(--vip-surface); padding: 18px 22px 12px; }
 .panel p, .panel h2, .panel h3, .panel h4, .panel ul, .panel li { margin: 0; padding: 0; }
 .panel ul { list-style: none; }
 .panel a { text-decoration: none; }
 .panel svg { flex-shrink: 0; }
 .headingRow { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.panel .title { display: flex; align-items: center; gap: 7px; color: var(--vip-ink); font-size: 15px; font-weight: 600; line-height: 1.6; scroll-margin-top: 110px; }
+.panel .title { display: flex; align-items: center; gap: 7px; color: var(--vip-ink); font-size: 17px; font-weight: 650; line-height: 1.6; scroll-margin-top: 110px; }
 .actions { display: flex; align-items: center; gap: 17px; }
 .actions a:where(:not(.primary)) { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; color: var(--vip-muted); font-size: 11px; }
 .actions .primary { font-size: 11px; }
@@ -22,10 +22,11 @@
 .logo img { width: 28px; height: 28px; border-radius: 5px; object-fit: contain; }
 .partnerCopy { flex: 1; min-width: 0; }
 .partnerHeading { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.panel .partnerName { color: var(--vip-ink); font-size: 13px; font-weight: 600; line-height: 1.5; }
-.panel .partnerBenefit { color: var(--vip-gold); font-size: 11px; line-height: 1.6; margin-top: 1px; }
-.rebate { color: var(--vip-gold); font-size: 16px; font-weight: 600; line-height: 1.2; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.rebate small { font-size: 9px; margin-left: 4px; font-weight: 400; }
+.panel .partnerName { color: var(--vip-ink); font-size: 16px; font-weight: 700; line-height: 1.5; }
+.panel .partnerBenefit { color: var(--vip-gold); font-size: 12px; line-height: 1.7; margin-top: 3px; }
+.panel .reward { color: var(--vip-reward); font-weight: 650; }
+.rebate { color: var(--vip-reward); font-size: 20px; font-weight: 700; line-height: 1.2; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rebate small { font-size: 10px; margin-left: 4px; font-weight: 500; }
 .partnerLinks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 7px; }
 .partnerLinks a { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 34px; padding: 6px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; line-height: 1.5; white-space: nowrap; }
 .partnerLinks a:where(:not(.partnerApply)) { border: 1px solid #dce1e7; background: #f7f8fa; color: var(--vip-ink); transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease; }
@@ -47,15 +48,15 @@
   .directory { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .headingRow { flex-wrap: wrap; gap: 3px 12px; }
   .actions { gap: 14px; }
-  .panel .title { font-size: 14px; }
+  .panel .title { font-size: 16px; }
   .panel .intro { font-size: 11px; }
-  .panel .partnerName { font-size: 13px; }
-  .panel .partnerBenefit { font-size: 11px; }
+  .panel .partnerName { font-size: 15px; }
+  .panel .partnerBenefit { font-size: 12px; }
   .partnerLinks a { min-height: 44px; padding-inline: 12px; }
   .panel .partner { padding-block: 9px; }
   .column + .column { border-top: 1px solid var(--vip-line); padding-top: 13px; }
 }
-:global(.dark) .root { --vip-ink: #e7ebf2; --vip-muted: #a1adbd; --vip-gold: #d5b276; --vip-line: #334153; --vip-surface: #192434; }
+:global(.dark) .root { --vip-ink: #e7ebf2; --vip-muted: #a1adbd; --vip-gold: #d5b276; --vip-reward: #ff9ca6; --vip-line: #334153; --vip-surface: #192434; }
 :global(.dark) .panel { border-color: #4c493e; }
 :global(.dark) .partnerLinks a:where(:not(.partnerApply)) { background: #243246; border-color: #47566b; }
 :global(.dark) .partnerLinks .register { background: #3a3022; border-color: #80643d; color: #edcc91; }

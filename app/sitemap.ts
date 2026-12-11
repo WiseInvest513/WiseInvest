@@ -9,6 +9,7 @@ import { articleDomains, articleTopics, getTaxonomyCounts } from "@/lib/article-
 import { requiresLoginForContent } from "@/lib/content-access";
 import { articleTags, articleHasTag, getArticleTagHref } from "@/lib/article-learning-catalog";
 import { platforms, getPlatformHref } from "@/lib/platforms";
+import { topicLearningPages } from "@/lib/topic-learning";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.baseUrl;
@@ -18,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: baseUrl, priority: 1.0, changeFrequency: "daily" as const },
     { url: `${baseUrl}/articles`, priority: 0.9, changeFrequency: "weekly" as const },
     { url: siteConfig.url("/articles/categories"), priority: 0.85, changeFrequency: "weekly" as const },
+    ...topicLearningPages.map(({ href }) => ({ url: siteConfig.url(href) })),
     { url: `${baseUrl}/start`, priority: 0.95, changeFrequency: "weekly" as const },
     { url: `${baseUrl}/get`, priority: 0.92, changeFrequency: "weekly" as const },
     { url: `${baseUrl}/platforms`, priority: 0.9, changeFrequency: "weekly" as const },

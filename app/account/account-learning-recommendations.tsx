@@ -138,7 +138,7 @@ export function LearningRecommendations({ summary, recommendations, titleId }: {
   const account = choice?.topic === scenario ? choice.status : null;
   return <section className={styles.panel} aria-labelledby={titleId}>
     <div className={styles.recommendationHeader}>
-      <h2 id={titleId} className={styles.panelTitle}><Sparkles size={17} aria-hidden="true" />接着学什么</h2>
+      <h2 id={titleId} className={styles.panelTitle} tabIndex={-1}><Sparkles size={17} aria-hidden="true" />接着学什么</h2>
       <div className={styles.filters} role="group" aria-label="选择下一步学习主题">
         {topics.map(item => <button key={item.id} type="button" aria-pressed={scenario === item.id}
           onClick={() => { setSelected(item.id); if (scenario !== item.id) setChoice(null); }}>{item.title}</button>)}

@@ -53,7 +53,7 @@ PS：本篇内容 耗时 10 小时做内容整理和核查，总计1 万+字，�
 
 ![商业航天配图：SpaceX](./02-figure.jpg)
 
-[SpaceX 股票怎么买？SPCX 上市后大陆怎么参与](/articles/how-to-buy-spacex-stock){card}
+[SpaceX 股票怎么买？SPCX 上市后大陆怎么参与](/articles/us-stocks/buy-spacex-stock){card}
 
 SpaceX 股票代码：$SPCX，目前在纳斯达克上市，最新价格是 164.19 美元，当前市场主流口径下最新市值约为 2.1 万亿美元左右。
 SpaceX 在 2026 年 6 月完成 IPO，IPO 发行价为 135 美元/股，上市后股价一度冲高到 200 美元上方，也曾回落到 150 美元附近，说明市场对于这家公司其实既有极高预期，也有非常大的估值分歧，这个其实我们在前面也都聊到过！

@@ -6,9 +6,10 @@ guideAudience: 准备为 ChatGPT 或 Claude 选择付款卡的大陆读者 | 已
 guideOutcomes: 按已有卡、新开卡和材料受限三种情况选择付款路径 | 区分 Wise 实付反馈、卡方产品说明与新用户申请资格，并算清开卡和订阅分别需要的余额
 guidePrepare: 先确认本人实际居住地、现有卡种和资金来源；没有卡时先查申请条件，再决定是否充值。
 guideStatus: 2026-11-16 更新。Wise 确认近期使用 Bybit、Gate 和 MP 的卡成功订阅过 AI 产品，但未记录每张卡分别对应的产品、卡种和交易日期；新开卡资格与单笔付款仍需分别核对。
-title: ChatGPT 订阅可以用哪些卡？大陆怎么选、怎么开
+title: 2026 ChatGPT 订阅可以用哪些卡？大陆怎么选、怎么开
 categoryId: ai
 date: 2026-11-14
+updated: 2026-12-11
 readTime: 11
 summary: 已有 Bybit、Gate 或 MP 的卡，可以先准备卡片资料进入订阅；还没卡则先比较申请条件、充值路径与费用。结合 Wise 的近期实付反馈，讲清 ChatGPT、Claude 选卡的具体顺序。
 ---
@@ -57,7 +58,7 @@ MPCard 把稳定币余额连接到银行卡消费网络。它需要先充值，�
 
 还要更新一个旧印象：当前官方写明**瞬行卡已下线，云影卡支持 Apple Pay**。仅为网页订阅时直接填写卡号即可，不必先绑定 Apple Pay；不要照旧教程再找瞬行卡。站内专文保留了详细操作截图，卡种和费用以本次链接的官方说明为准。
 
-[MPCard 开卡、充值与卡片使用教程](/articles/mpcard-application-and-mobile-payments){card}
+[MPCard 开卡、充值与卡片使用教程](/articles/crypto/mpcard){card}
 
 ### Bybit Card：已有卡的读者，先检查可消费余额
 
@@ -67,7 +68,7 @@ Wise 最近有使用 Bybit 的卡成功订阅 AI 的反馈，所以**已有可�
 
 Bybit 官方申请流程包含居住国和身份核验；若居住国尚未支持，可能只登记开通意向。不同地区卡项目的材料、费用和资金账户也有区别。不能把别人持有的地区版本，直接当成大陆新用户的通用申请路径。[Bybit 官方开卡流程](https://www.bybit.com/en/help-center/article/How-to-Apply-for-Bybit-Card)
 
-[Bybit Card 资格与申请教程](/articles/bybit-card-eligibility-and-application){card}
+[Bybit Card 资格与申请教程](/articles/crypto/bybit-card){card}
 
 ### Gate Card：已有 Gate 卡的读者，确认卡片状态后付款
 
@@ -75,7 +76,7 @@ Gate 交易所账户和 Gate Card 是两个层次：先有账户，再申请和�
 
 如果尚未开卡，进入 Gate 的卡片服务，查看本人可申请的产品、身份材料及费用。这里没有核实到适用于所有大陆新用户、所有 Gate 卡项目的统一资格承诺，因此按本人卡片申请页处理。充值时也要确认资金进入了这张卡能实际消费的账户。
 
-[Gate Card 开卡、费用与使用教程](/articles/gate-card-application-and-payments){card}
+[Gate Card 开卡、费用与使用教程](/articles/crypto/gate-card){card}
 
 ## 四、哪些卡要多看一步，哪些不适合直接照旧文申请
 
@@ -83,18 +84,18 @@ Gate 交易所账户和 Gate Card 是两个层次：先有账户，再申请和�
 
 BenPay 当前费用页不同位置的消费费说明也有差异。本篇不据此拼出一个确定的总费率；有资格申请的读者，应先看申请页的实际收费。站内教程可以用来了解账户和充值过程。[BenPay 卡种与费用说明](https://support.benpay.com/eng/docs/What-types-of-cards-are-available-for-application-Is-there-a-quantity-limit)
 
-[BenPay Delta Card 账户与开卡教程](/articles/benpay-delta-card-guide){card}
+[BenPay Delta Card 账户与开卡教程](/articles/crypto/benpay-delta-card){card}
 
 **Bitget Wallet Card 要先看地区版本与材料要求。** 这是 Bitget Wallet 的卡，不是 Bitget 交易所账户。当前 APAC 帮助页面向指定国家或地区的公民／居民，并对居民资格、证件及地址材料作要求；名单未列中国大陆。不能简化成“有中国护照，再找一个境外地址就能办”。[Bitget Wallet APAC 申请说明](https://web3.bitget.com/helpCenter/425)
 
-[Bitget Wallet Card 身份认证与地址证明教程](/articles/bitget-wallet-card-eligibility-and-application){card}
+[Bitget Wallet Card 身份认证与地址证明教程](/articles/crypto/bitget-wallet-card){card}
 
 SafePal、BiyaPay、UU Wallet、StarryBlu 等产品，仍可按各自的消费或资金用途了解。但本次没有补充这些卡的逐产品订阅实付记录，不和上述三张卡放在同一实测层级。已有这些卡的人可以先查商户支持；没有卡的人不必为了尝试 AI 订阅同时申请一圈。
 
-[SafePal 开卡与使用](/articles/safepal-fiat24-card-guide){card}
-[BiyaPay 虚拟卡与资金使用](/articles/biyapay-stock-trading-and-remittance){card}
-[UU Wallet 虚拟卡](/articles/uu-wallet-card-application){card}
-[StarryBlu 开户与消费](/articles/starryblu-account-and-card-guide){card}
+[SafePal 开卡与使用](/articles/crypto/safepal-fiat24-card){card}
+[BiyaPay 虚拟卡与资金使用](/articles/crypto/biyapay-stocks-remittance){card}
+[UU Wallet 虚拟卡](/articles/crypto/uuwallet-card){card}
+[StarryBlu 开户与消费](/articles/cross-border/starryblu-account){card}
 
 ## 五、开卡费、充值和月费，要分开准备
 
@@ -106,16 +107,16 @@ SafePal、BiyaPay、UU Wallet、StarryBlu 等产品，仍可按各自的消费�
 
 例如 MP 云影卡默认开卡费为 10 USDT；如果开卡后还要订阅，就需要另外准备消费资金，不能认为充了 20 USDT 就一定足够支付开卡加一个月会员。实际应充多少，以申请页与结账页两边的金额计算，而不是照抄一个固定数。
 
-[大陆用户 U 卡申请条件与费用对比](/articles/crypto-payment-card-comparison){card}
+[大陆用户 U 卡申请条件与费用对比](/articles/crypto/payment-card-comparison){card}
 
 ## 六、卡准备好以后，进入对应产品付款
 
 准备完成的标准很具体：**卡已启用，能查看卡号、有效期和安全码，知道账单资料从哪里查，卡片可用余额足够。** 满足后即可进入产品教程，不需要先绑定支付宝、微信或 Apple Pay。
 
-[ChatGPT 官网升级、填卡与账单地址](/articles/how-to-subscribe-to-chatgpt-plus){card}
-[Claude 套餐、选卡与官方付款步骤](/articles/how-to-subscribe-to-claude){card}
+[ChatGPT 官网升级、填卡与账单地址](/articles/ai/chatgpt-subscription){card}
+[Claude 套餐、选卡与官方付款步骤](/articles/ai/claude-subscription){card}
 
 如果要比较第三方购买方式，再单独阅读 GamsGo。它涉及另一套商品交付、账号和售后关系，购买前先看自己得到的是什么。
 
-[GamsGo 第三方订阅购买指南](/articles/gamsgo-subscription-guide){card}
+[GamsGo 第三方订阅购买指南](/articles/cross-border/gamsgo-subscriptions){card}
 [AI 工具订阅指南](/articles/series/chatgpt-subscribe){card}

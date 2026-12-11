@@ -1,0 +1,6652 @@
+{
+  "binance-referral-code": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "biance-guide",
+        "label": "尚未注册 · 币安操作图解",
+        "reason": "本人服务资格已确认、准备注册时，对照账户创建与实名步骤，核对邀请信息和账户状态。"
+      },
+      {
+        "id": "binance-referral",
+        "label": "已有账户 · 查询补绑",
+        "reason": "注册后才发现漏填时，用原账户查邀请归属，再按使用记录选择适用入口，不重新开户。"
+      },
+      {
+        "id": "binance-fee",
+        "label": "核对返现 · 成交与费用",
+        "reason": "已有成交时，分开查实际扣费和返现记录，核对币种与发放时间，不拿入金金额计算返佣。"
+      },
+      {
+        "id": "crypto-account-security",
+        "label": "注册完成后 · 保护原账户",
+        "reason": "核对邀请信息后，配置登录验证、提币保护与备用恢复方式，避免把账户凭证交给代办人员。"
+      }
+    ],
+    "series": [
+      {
+        "id": "exchange-referral",
+        "reason": "按平台核对邀请关系与补填条件，找到适合自己账户的处理方式。"
+      },
+      {
+        "id": "binance",
+        "reason": "本人资格明确后，回到币安图解核账户创建、实名与资金功能。"
+      }
+    ]
+  },
+  "bitget-referral-code": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "bitget-exchange",
+        "label": "准备注册 · 核对交易所账户",
+        "reason": "确认本人地区和所用实体允许后，继续看 Bitget 交易所的认证、资金记录与现货入口。"
+      },
+      {
+        "id": "bitget-referral",
+        "label": "漏填或填错 · 查原 UID",
+        "reason": "已有账户先请官方核对现有邀请人和可用处理入口，分清工单受理与归属实际更新。"
+      },
+      {
+        "id": "bitget-fee",
+        "label": "已有成交 · 核对返佣成本",
+        "reason": "用成交明细和实际返还记录算成本，区分手续费返佣、服务群门槛及其他费用。"
+      },
+      {
+        "id": "bitget-signup-reward-status",
+        "label": "若查的是新人奖励",
+        "reason": "邀请关系确认后，若仍找不到新手券或任务奖励，分别核对领取资格、任务状态和奖励去向。"
+      }
+    ],
+    "series": [
+      {
+        "id": "exchange-referral",
+        "reason": "按平台核对邀请关系与补填条件，找到适合自己账户的处理方式。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "需要查平台操作入口时，选择实际使用的交易所教程，钱包卡片另行区分。"
+      }
+    ]
+  },
+  "okx-referral-code": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "okx-guide",
+        "label": "新账户 · 欧易注册与认证",
+        "reason": "确认所属实体及本人资格后，对照欧易注册、身份认证和资金账户的具体步骤。"
+      },
+      {
+        "id": "okx-bybit-missing-referral-code",
+        "label": "已经注册 · 进入 OKX 分支",
+        "reason": "先查原账户归属，再核普通推荐与地区联盟入口；不套用文中 Bybit 的补填条件。"
+      },
+      {
+        "id": "okx-fee",
+        "label": "核对权益 · 实际费用",
+        "reason": "按本人实体与产品对照成交扣费、返还记录和等效成本，不把其他邀请体系的权益加进来。"
+      },
+      {
+        "id": "crypto-account-security",
+        "label": "账户启用前 · 登录与恢复",
+        "reason": "邀请信息核对完成后，检查验证器和备用恢复资料，再使用本人获准的账户功能。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "邀请信息确认后，继续检查账户安全、资金到账与实际交易费用。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "需要查平台操作入口时，选择实际使用的交易所教程，钱包卡片另行区分。"
+      }
+    ]
+  },
+  "bybit-referral-code": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "bybit-guide",
+        "label": "准备使用 · 资格与账户",
+        "reason": "先核本人服务资格，再回原教程找认证、资金账户和活动入口，历史奖励不代表当前可领。"
+      },
+      {
+        "id": "okx-bybit-missing-referral-code",
+        "label": "已有账户 · 进入 Bybit 分支",
+        "reason": "依据原注册时间、已有归属与码类型核对联盟入口，提交后仍要查原账户的结果。"
+      },
+      {
+        "id": "bybit-fee",
+        "label": "已有成交 · 分开查费用和券",
+        "reason": "对照实际成交手续费与返还记录，不把新手券面值当成现金，也不为核验返佣另做交易。"
+      },
+      {
+        "id": "bybit-deposit-eligibility",
+        "label": "准备转入 · 先核充值资格",
+        "reason": "取得邀请码不代表充值获准，转入前还要检查真实居住地、所属实体与原账户当前权限。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "邀请信息确认后，继续检查账户安全、资金到账与实际交易费用。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "需要查平台操作入口时，选择实际使用的交易所教程，钱包卡片另行区分。"
+      }
+    ]
+  },
+  "gate-referral-code": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "gate-exchange-guide",
+        "label": "继续使用 · Gate 原教程",
+        "reason": "符合本人服务条件后，按账户准备、链上入金和现货步骤继续；卡片邀请另按产品核对。"
+      },
+      {
+        "id": "gate-fee",
+        "label": "返还没对上 · 核查原记录",
+        "reason": "已有交易时，分别核邀请归属、适用权益和实际费用，保留同一笔成交与返还记录。"
+      },
+      {
+        "id": "crypto-account-security",
+        "label": "账户准备 · 登录与恢复",
+        "reason": "需要联系客服或使用资金前，检查官方入口、验证方式和恢复资料，登录凭证由本人保管。"
+      },
+      {
+        "id": "crypto-cost-and-profit",
+        "label": "已有交易 · 复算净结果",
+        "reason": "拿已有成交、手续费和资产变化复算实际盈亏，将邀请返还与买卖利润分别记账。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "邀请信息确认后，继续检查账户安全、资金到账与实际交易费用。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "需要查平台操作入口时，选择实际使用的交易所教程，钱包卡片另行区分。"
+      }
+    ]
+  },
+  "kraken-referral-code": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "kraken-guide",
+        "label": "核对账户 · Kraken 与 Pro",
+        "reason": "准备使用账户时，对照注册、认证与资金入口；邀请关系、产品资格和实际功能分别确认。"
+      },
+      {
+        "id": "kraken-fee",
+        "label": "算清成本 · 按实际档位核账",
+        "reason": "有成交记录后，按实际产品、扣费与返还记录复算成本，将银行出金费用另行核对。"
+      },
+      {
+        "id": "crypto-account-security",
+        "label": "账户可用后 · 安全准备",
+        "reason": "核验合作信息后，检查登录保护和备用恢复方式；密码、验证码和密钥不随 UID 交给他人。"
+      },
+      {
+        "id": "kraken-bank-withdrawal",
+        "label": "需要银行提现时",
+        "reason": "确需提取法币且双方账户支持时，另查银行通道与实际到账；手续费返还不等于银行出金免费。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "邀请信息确认后，继续检查账户安全、资金到账与实际交易费用。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "需要查平台操作入口时，选择实际使用的交易所教程，钱包卡片另行区分。"
+      }
+    ]
+  },
+  "okx-bybit-missing-referral-code": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "crypto-account-security",
+        "label": "处理原账户后 · 检查安全",
+        "reason": "归属确认后，检查登录验证、提币保护与换机恢复；查询邀请关系本身不需要转账或下单。"
+      },
+      {
+        "id": "okx-fee",
+        "label": "使用 OKX · 核对费用",
+        "reason": "欧易用户依据本人所属实体和已有成交记录，分开核对扣费与实际返还，不把归属更新当作已到账。"
+      },
+      {
+        "id": "bybit-fee",
+        "label": "使用 Bybit · 核对费用",
+        "reason": "Bybit 用户按实际产品与账单核对费用、返还和新手券，避免把另一个平台的口径混入。"
+      },
+      {
+        "id": "crypto-cost-and-profit",
+        "label": "费用查清后 · 核实际盈亏",
+        "reason": "已有交易时，将扣费、实际返还与买卖损益分开核对，不能仅凭账户总余额判断邀请权益或交易收益。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "邀请信息确认后，继续检查账户安全、资金到账与实际交易费用。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "需要查平台操作入口时，选择实际使用的交易所教程，钱包卡片另行区分。"
+      }
+    ]
+  },
+  "bitget-signup-reward-status": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "crypto-cost-and-profit",
+        "label": "记录找齐后 · 算清实际盈亏",
+        "reason": "将已有成交、手续费和资金变化逐笔对齐，区分奖励入账与交易利润，不按卡券面值估算现金收益。"
+      },
+      {
+        "id": "bitget-referral",
+        "label": "若查的是渠道关系",
+        "reason": "如果问题是注册时有没有挂上邀请人，回原 UID 查询与补绑教程；任务未完成不等于没有邀请关系。"
+      },
+      {
+        "id": "bitget-fee",
+        "label": "若查的是手续费返佣",
+        "reason": "要核对成交后的手续费返还时，用原成交明细与返还记录算账，不用新人任务进度替代。"
+      },
+      {
+        "id": "bitget-exchange",
+        "label": "找不到入口 · 回查原教程",
+        "reason": "需要定位交易所认证、资金账户或活动入口时，回综合教程对照；历史活动画面不代表当前奖励资格。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "邀请信息确认后，继续检查账户安全、资金到账与实际交易费用。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "需要查平台操作入口时，选择实际使用的交易所教程，钱包卡片另行区分。"
+      }
+    ]
+  },
+  "binance-referral": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "binance-fee",
+        "label": "归属明确后 · 查实际费用",
+        "reason": "原账户确认归属后，再用已有成交和返现记录核对适用权益，不把申请回执当成返现到账。"
+      },
+      {
+        "id": "binance-first-deposit",
+        "label": "尚未入金 · 选择本人路径",
+        "reason": "仅在补绑结果、服务资格和账户准备已明确且确有资金需求时，按钱所在位置继续核对第一笔入金。"
+      },
+      {
+        "id": "crypto-account-security",
+        "label": "继续使用前 · 安全检查",
+        "reason": "保存原申请结果后，检查验证器与备用恢复资料，不为证明绑定成功专门交易。"
+      },
+      {
+        "id": "crypto-cost-and-profit",
+        "label": "已有交易 · 分清返现与利润",
+        "reason": "把原账户的买入成本、卖出收入和实际手续费分别核对，不将补绑后的返现直接当作交易盈利。"
+      }
+    ],
+    "series": [
+      {
+        "id": "exchange-referral",
+        "reason": "按平台核对邀请关系与补填条件，找到适合自己账户的处理方式。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "找官方 App、注册交易所，或比较钱包卡的实际支付成本。"
+      }
+    ]
+  },
+  "bitget-referral": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "bitget-fee",
+        "label": "归属查明后 · 对照原费用",
+        "reason": "用同一 UID 的已有成交和返还记录检查实际权益，工单已受理不代表返佣已生效。"
+      },
+      {
+        "id": "bitget-signup-reward-status",
+        "label": "还在找新人奖励",
+        "reason": "若想查的是新手礼或任务券，另到福利中心核资格、领取状态和奖励去向，不与邀请归属混查。"
+      },
+      {
+        "id": "crypto-account-security",
+        "label": "保留原账户 · 检查安全",
+        "reason": "联系支持后复核登录与恢复方式，密码、验证码和验证器密钥继续由本人保管。"
+      },
+      {
+        "id": "crypto-cost-and-profit",
+        "label": "已有交易 · 对齐成本记录",
+        "reason": "归属与返还记录确认后，再用原成交数量、价格和费用算实际盈亏，避免把转入资金算作利润。"
+      }
+    ],
+    "series": [
+      {
+        "id": "exchange-referral",
+        "reason": "按平台核对邀请关系与补填条件，找到适合自己账户的处理方式。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "找官方 App、注册交易所，或比较钱包卡的实际支付成本。"
+      }
+    ]
+  },
+  "binance-review": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "binance-mainland-eligibility",
+        "label": "决定是否使用前 · 核对资格",
+        "reason": "了解产品后，先按真实居住地、证件与所需功能核对服务范围；能打开页面不等于可以开户。"
+      },
+      {
+        "id": "crypto-buying-platforms",
+        "label": "还在选择 · 比较入口",
+        "reason": "按资金来源和资产保管方式比较购买入口，再判断交易所是否符合自己的用途。"
+      },
+      {
+        "id": "biance-guide",
+        "label": "资格明确后 · 注册图解",
+        "reason": "本人已确认符合开户与产品条件时，对照币安实拍核对账户创建、实名和安全设置。"
+      },
+      {
+        "id": "binance-fee",
+        "label": "还在比较 · 核对费用口径",
+        "reason": "按准备使用的现货、合约或提币功能分别了解费用，再区分名义费率、实际扣费与返现。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "先理解资产、账户与购买入口，再判断自己需要哪些功能，不必逐个开通产品。"
+      },
+      {
+        "id": "binance",
+        "reason": "已确认本人资格且选定币安时，进入综合教程核对注册、认证和资金记录。"
+      }
+    ]
+  },
+  "binance-mainland-eligibility": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "biance-guide",
+        "label": "资格明确后 · 对照币安账户",
+        "reason": "只有本人资格和所需功能已确认时，再对照币安注册认证图；仍受限就留在原账户核验，不转钱测试。"
+      },
+      {
+        "id": "kyc-failed",
+        "label": "可以提交但审核未过",
+        "reason": "已确认可申请却收到补件或退回提示时，按证件、人脸和地址分别检查本次材料。"
+      },
+      {
+        "id": "crypto-account-security",
+        "label": "账户可用后 · 安全准备",
+        "reason": "先检查验证器、通行密钥与换机恢复，确认自己能持续控制账户，再考虑入金。"
+      },
+      {
+        "id": "binance-review",
+        "label": "先了解产品 · 分清功能",
+        "reason": "仍在判断用途时，回看币安的账户、交易与资金功能；产品介绍不能替代本人服务资格核验。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "可先阅读资产、账户与安全知识；实际操作仍以本人服务资格为前提。"
+      },
+      {
+        "id": "binance",
+        "reason": "仅在资格明确后，对照币安原有实拍找认证与账户入口，历史画面不代替当前权限。"
+      }
+    ]
+  },
+  "biance-guide": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "binance-first-deposit",
+        "label": "账户准备好后 · 第一笔入金",
+        "reason": "资格、实名与安全准备都完成后，按钱所在的位置选择法币、外部 USDT 或站内划转，并核对可用余额。"
+      },
+      {
+        "id": "crypto-first-spot-trade",
+        "label": "已经到账 · 核对现货订单",
+        "reason": "现货已有可用余额时，直接学习限价、市价与成交记录，不必重复入金。"
+      },
+      {
+        "id": "kyc-failed",
+        "label": "认证仍未通过",
+        "reason": "收到材料退回或补件提示时，先在原认证中核对原因，再判断账户功能是否可用。"
+      },
+      {
+        "id": "crypto-account-security",
+        "label": "操作前 · 检查账户保护",
+        "reason": "注册认证完成后，再检查登录验证、提币保护和备用恢复方式，避免换机时失去账户控制。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "从账户安全接到入金、现货和盈亏核对，按已完成的步骤继续学习。"
+      },
+      {
+        "id": "binance",
+        "reason": "保存币安综合教程入口，后续按认证、资金和订单问题回查对应章节。"
+      }
+    ]
+  },
+  "binance-first-deposit": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "crypto-first-spot-trade",
+        "label": "余额可用后 · 第一笔现货",
+        "reason": "确认这笔 USDT 已入账且现货余额可用后，继续看限价、市价、部分成交和撤单怎样核对。"
+      },
+      {
+        "id": "crypto-explorer-reading",
+        "label": "已转出但仍未入账",
+        "reason": "已有 TxID 时，用同一笔记录核对链上确认和接收平台记账，避免重复转出。"
+      },
+      {
+        "id": "crypto-c2c-funding",
+        "label": "已付款但还没收币",
+        "reason": "法币付款订单尚未完成时，回原订单检查放币、付款凭证和申诉入口。"
+      },
+      {
+        "id": "binance-fee",
+        "label": "到账以后 · 分开核费用",
+        "reason": "入金完成后，如要交易或再次转出，按对应功能核手续费；充值余额不能用来直接计算交易返佣。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "确认可用余额后，从首笔现货接到成本核算；未入账时先处理原单。"
+      },
+      {
+        "id": "binance",
+        "reason": "需要对照历史付款和链上充值画面时，回币安综合教程定位同一笔记录。"
+      }
+    ]
+  },
+  "okx-guide": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "okx-c2c-buy-usdt",
+        "label": "需要入金 · 欧易订单核对",
+        "reason": "本人地区、账户与付款工具均允许 C2C 时，跟欧易原单核对付款、放币和资金账户到账；已有可用币可直接看现货。"
+      },
+      {
+        "id": "crypto-first-spot-trade",
+        "label": "已有可用余额 · 现货订单",
+        "reason": "准备下单或想复核成交时，用独立算例区分挂单、部分成交、撤单和资产变化。"
+      },
+      {
+        "id": "kyc-failed",
+        "label": "实名还未通过",
+        "reason": "仍在审核或收到补件要求时，先处理原认证，不因看完注册教程就继续入金。"
+      },
+      {
+        "id": "okx-fee",
+        "label": "准备交易 · 查实际费用",
+        "reason": "按所属实体和所用产品检查费率、成交扣费及返还记录，把交易成本与充值金额分开。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "按账户安全、收币、现货成交和成本核算继续，补齐每一步的结果检查。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "把交易所、钱包和支付工具分开查；需要另一产品时，再选择对应教程。"
+      }
+    ]
+  },
+  "bitget-exchange": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "crypto-first-spot-trade",
+        "label": "入账可用后 · 核对现货成交",
+        "reason": "账户与资金均确认可用后，用独立算例核对订单、部分成交、撤单和余额，不把提交成功当作买入完成。"
+      },
+      {
+        "id": "okx-to-bitget-usdt",
+        "label": "资金在欧易 · 查转入步骤",
+        "reason": "确需从本人欧易账户转入 Bitget 时，先核两端资格，再对充值网络、发送记录与实际入账。"
+      },
+      {
+        "id": "bitget-proof-of-address",
+        "label": "遇到补件 · 地址证明",
+        "reason": "Bitget 要求地址材料时，先核姓名、地址、出具日期和允许的文件，再从原审核入口提交。"
+      },
+      {
+        "id": "bitget-fee",
+        "label": "已有成交 · 对照费用记录",
+        "reason": "在原成交明细中核对手续费及实际返还，区分交易所账户费用与其他产品的收费。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "从现货订单继续学成本和转账记录；合约、钱包与授权作为不同用途另学。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "按真实用途选择平台与钱包教程，Bitget 交易所和 Wallet 分别进入。"
+      }
+    ]
+  },
+  "bybit-guide": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "bybit-deposit-eligibility",
+        "label": "转入之前 · 核对原账户",
+        "reason": "准备向 Bybit 转入时，先确认真实居住地、服务实体和充值权限；旧地址可见也不能代替资格核对。"
+      },
+      {
+        "id": "crypto-account-security",
+        "label": "入金前 · 登录与恢复",
+        "reason": "账户符合服务条件后，检查验证器、提币保护和备用恢复方式，不用转账验证安全设置。"
+      },
+      {
+        "id": "okx-bybit-missing-referral-code",
+        "label": "已有账户 · 查询邀请关系",
+        "reason": "忘填邀请码时，进入文中的 Bybit 分支，先查原归属，再核联盟码补填条件，不照搬 OKX 的规则。"
+      },
+      {
+        "id": "bybit-fee",
+        "label": "已有订单 · 核查成本",
+        "reason": "对照实际产品、订单和扣费记录核对费用；任务券、手续费返还与现金余额分别计算。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "先把账户、资产和安全知识补齐；有资格操作时再学入金、现货与转账。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "按产品查阅工具教程；交易所账户、钱包和卡片各自核对权限。"
+      }
+    ]
+  },
+  "bybit-deposit-eligibility": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "crypto-explorer-reading",
+        "label": "已经发出 · 查原笔转账",
+        "reason": "已发出加密资产且有 TxID 时，核对链上记录与 Bybit 充值状态；受限账户仍通过原平台处理，不追加转账。"
+      },
+      {
+        "id": "crypto-account-security",
+        "label": "获准使用后 · 安全准备",
+        "reason": "尚未转入且资格已经明确时，先检查登录验证和恢复资料，再考虑本人允许的资金操作。"
+      },
+      {
+        "id": "bybit-guide",
+        "label": "需要定位 · 原账户入口",
+        "reason": "回 Bybit 综合教程找认证、资金账户和 UTA 的位置，充值权限仍按本人账户逐项确认。"
+      },
+      {
+        "id": "crypto-transfer-basics",
+        "label": "尚未转出 · 核对网络地址",
+        "reason": "只有服务资格与充值权限均已确认、确需转入时，再检查两端币种、网络、地址和到账条件。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "沿网络、地址、链上记录和平台入账学习，不把发送成功当作余额可用。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "找具体平台入口时按需查阅，所列产品不代表本人已获得服务资格。"
+      }
+    ]
+  },
+  "bitget-proof-of-address": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "crypto-account-security",
+        "label": "核验完成后 · 安全准备",
+        "reason": "地址与所需功能都确认可用后，先检查登录、提币保护和备用验证，再考虑入金。"
+      },
+      {
+        "id": "kyc-failed",
+        "label": "仍被退回 · 对照失败原因",
+        "reason": "如果材料仍被拒，按证件、人脸和地址分别排查；有待办时继续处理原核验。"
+      },
+      {
+        "id": "bitget-exchange",
+        "label": "回到 Bitget 操作教程",
+        "reason": "需要找原账户入口时，对照综合教程里的注册、认证与账户检查画面。"
+      },
+      {
+        "id": "crypto-transfer-basics",
+        "label": "准备充值 · 检查两端信息",
+        "reason": "地址核验与充值资格都确认通过后，确需链上转入时再检查网络、充值地址及接收端记录。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "核验完成后，按账户安全、入金与买卖的顺序学习，先确认前一步的结果。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "需要平台实际入口时，从系列中找到 Bitget 综合教程；钱包与卡片另行选择。"
+      }
+    ]
+  },
+  "okx-mainland-eligibility": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "okx-guide",
+        "label": "资格明确后 · 对照原账户",
+        "reason": "仅在本人资格和所需功能已确认时，对照欧易综合教程核对邮箱、身份与账户状态；仍受限就继续原核验。"
+      },
+      {
+        "id": "kyc-failed",
+        "label": "补件仍未通过",
+        "reason": "已确认可提交材料却仍被拒时，按本次失败提示检查证件、人脸和地址。"
+      },
+      {
+        "id": "crypto-account-security",
+        "label": "账户可用后的准备",
+        "reason": "入金前核对验证器、通行密钥与换机恢复，确认自己能持续控制账户。"
+      },
+      {
+        "id": "okx-fee",
+        "label": "功能获准后 · 了解成本",
+        "reason": "确认本人所用实体及产品可用后，再查对应费率、扣费与返还口径；费用说明不代表开户资格。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "先补齐资产、账户与安全知识；涉及操作的章节仍须符合本人服务资格。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "从交易所教程核对适用账户与产品，比较资料不代表任一平台已允许本人使用。"
+      }
+    ]
+  },
+  "okx-c2c-buy-usdt": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "crypto-first-spot-trade",
+        "label": "已收到 USDT · 看第一笔现货单",
+        "reason": "确认本次资金到账、交易余额可用后，再学习下单、部分成交、撤单与成交记录。"
+      },
+      {
+        "id": "crypto-c2c-freeze",
+        "label": "付款账户受到限制",
+        "reason": "如果银行卡或支付账户受限，分清银行限制、平台风控与订单争议，找对应处理入口。"
+      },
+      {
+        "id": "okx-to-bitget-usdt",
+        "label": "需要转到另一平台",
+        "reason": "计划把已有 USDT 从欧易转往 Bitget 时，另核两端资格、网络与到账记录。"
+      },
+      {
+        "id": "okx-fee",
+        "label": "已收币后 · 了解后续费用",
+        "reason": "准备现货买卖或链上转出时，分别核对应费用，不把 C2C 报价与交易手续费混为一项。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "从已收币接到现货订单、成本核算和卖币回款，逐步核对资金状态。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "需要查询具体平台的操作位置时，再进入对应交易所教程。"
+      }
+    ]
+  },
+  "kyc-failed": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "bitget-proof-of-address",
+        "label": "继续排查 · 地址补件",
+        "reason": "卡在地址证明时，用 Bitget 的账单示例检查姓名、地址、日期和上传入口；其他平台需另核材料要求。"
+      },
+      {
+        "id": "okx-mainland-eligibility",
+        "label": "提示地区不支持",
+        "reason": "若用的是欧易，先区分服务资格与资料问题，再按新开户、旧账户补件或居住地变更核对。"
+      },
+      {
+        "id": "crypto-account-security",
+        "label": "认证通过以后",
+        "reason": "准备入金前，检查登录、提币保护与备用验证，并了解换手机后的恢复方式。"
+      },
+      {
+        "id": "binance-mainland-eligibility",
+        "label": "使用币安 · 核对服务范围",
+        "reason": "若币安提示地区或功能限制，按真实居住地、证件和所需服务核资格，不靠反复重传材料解决。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "认证问题处理后，从账户安全接着学入金、买卖和转账，按顺序补齐基础。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "想回到自己使用的平台操作时，按交易所找到注册、认证和账户使用教程。"
+      }
+    ]
+  },
+  "gate-exchange-guide": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "crypto-cost-and-profit",
+        "label": "完成成交后 · 算清实际成本",
+        "reason": "拿已有成交数量、均价与实际费用复算成本和盈亏，区分买卖结果与充值造成的余额增加。"
+      },
+      {
+        "id": "crypto-explorer-reading",
+        "label": "遇到问题 · 充值没到账",
+        "reason": "链上已经成功时，再用 TxID 和接收端记录定位到账环节。"
+      },
+      {
+        "id": "crypto-first-spot-trade",
+        "label": "继续练习 · 现货订单",
+        "reason": "用独立示例理解限价、市价、部分成交和撤单。"
+      },
+      {
+        "id": "gate-fee",
+        "label": "核对账单 · Gate 费用",
+        "reason": "已有 Gate 记录时，按交易、提现及其他产品分别查费用，避免把卡片收费或返还混入现货账单。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "从现货成交继续理解成本、卖出与到账；用同一口径检查自己的资金记录。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "想了解钱包或卡片时，再从对应产品入口核对资格，不套用交易所账户规则。"
+      }
+    ]
+  },
+  "kraken-guide": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "kraken-bank-withdrawal",
+        "label": "需要回银行 · 逐笔核对提现",
+        "reason": "有可提现法币且平台与本人银行均支持这条路线时，对照众安美元或 iFAST 欧元记录，查最终实收。"
+      },
+      {
+        "id": "bank-fx-transfer-cost",
+        "label": "转账前 · 比较成本",
+        "reason": "把兑换价差、提现费和收款扣费放在同一笔转账里核对。"
+      },
+      {
+        "id": "crypto-transfer-basics",
+        "label": "加密入金 · 核对到账",
+        "reason": "从其他平台转入前，核对两端网络、地址与实际到账记录。"
+      },
+      {
+        "id": "kraken-fee",
+        "label": "交易与兑换 · 核实际成本",
+        "reason": "在进入银行提现前，先区分 Kraken 与 Pro 的费用口径、实际成交和返还，避免重复计入成本。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "补齐交易、卖币与资金转出知识，把加密余额和银行实际入账分开核对。"
+      },
+      {
+        "id": "hk-stock-funding",
+        "reason": "确有银行收款需要时，查阅系列中的银行材料与账户教程；开户不代表一定可收交易所来款。"
+      }
+    ]
+  },
+  "kraken-bank-withdrawal": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "bank-fx-transfer-cost",
+        "label": "收到款项后 · 核对总成本",
+        "reason": "将兑换、平台提现和银行扣款放到同一笔账核对，区分报价、预计汇出与银行实收，避免重复计算费用。"
+      },
+      {
+        "id": "kraken-guide",
+        "label": "回查入口 · Kraken 原教程",
+        "reason": "需要定位原来的账户、兑换或提现入口时，再对照综合教程；历史界面不代替当前功能与资格。"
+      },
+      {
+        "id": "crypto-selling-and-cashout",
+        "label": "补齐基础 · 卖出与到账",
+        "reason": "若还分不清币已卖出、法币可提和银行入账，先把这三个结果与各自记录对应起来。"
+      },
+      {
+        "id": "kraken-fee",
+        "label": "回查上游 · 兑换与交易费",
+        "reason": "银行实收之外，若还要核对先前卖币或兑换成本，回 Kraken 费用教程查对应产品和原成交记录。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "把卖出、可提现余额与银行实收接起来，按已有资金记录复核每一步。"
+      },
+      {
+        "id": "hk-stock-funding",
+        "reason": "需要核对收款账户或后续用途时，再查银行和入金教程；每条通道分别确认本人资格。"
+      }
+    ]
+  },
+  "okx-review": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "okx-mainland-eligibility",
+        "label": "先核资格",
+        "reason": "先区分服务实体、真实居住地和具体功能，再决定能否进入注册步骤。"
+      },
+      {
+        "id": "okx-guide",
+        "label": "资格明确后",
+        "reason": "对照欧易账户的认证、资金和现货入口，不把钱包创建当成交易所开户。"
+      },
+      {
+        "id": "okx-fee",
+        "label": "比较使用成本",
+        "reason": "分开核对产品费表、成交扣费和返还，理解两套邀请体系的费用口径。"
+      },
+      {
+        "id": "crypto-wallet-first-use",
+        "label": "需要 Web3 时",
+        "reason": "如果实际需要自管钱包，另学助记词备份和恢复，保管责任与交易所不同。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "先分清托管账户和自管钱包，再学买币与转账。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "按需要查交易所或钱包教程，两类账户分开使用。"
+      }
+    ]
+  },
+  "kraken-review": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "kraken-guide",
+        "label": "确认账户入口",
+        "reason": "核对 Kraken 与 Pro 的注册和认证步骤，再定位所需交易或出金功能。"
+      },
+      {
+        "id": "kraken-bank-withdrawal",
+        "label": "需要提回银行",
+        "reason": "符合双方资格后，按币种和通道核对银行实收，不能只看平台成功状态。"
+      },
+      {
+        "id": "kraken-fee",
+        "label": "先算总成本",
+        "reason": "分别查交易、兑换和银行出金费用，不拿一个产品的费率套另一个产品。"
+      },
+      {
+        "id": "crypto-account-security",
+        "label": "准备使用账户",
+        "reason": "检查登录保护、提币设置和备用恢复，平台历史不能代替个人账户防护。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "串起卖币、资金转出与实际到账。"
+      },
+      {
+        "id": "hk-stock-funding",
+        "reason": "需要银行收款时，再查同名账户和汇款资料。"
+      }
+    ]
+  },
+  "gate-review": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "gate-exchange-guide",
+        "label": "选择交易所时",
+        "reason": "资格明确后，对照交易所注册、链上入金和现货操作。"
+      },
+      {
+        "id": "gate-fee",
+        "label": "分开算三类费用",
+        "reason": "查交易扣费、提现成本及其他产品费用，避免将卡片权益算进交易返佣。"
+      },
+      {
+        "id": "crypto-wallet-first-use",
+        "label": "选择自管钱包时",
+        "reason": "先学创建、备份和收发币，明确自己保管私钥的责任。"
+      },
+      {
+        "id": "Gate-vcard",
+        "label": "确有消费需要时",
+        "reason": "单独核对发卡资格与支付条件，不用交易所的邀请规则推断卡片权益。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "把资产、平台账户和链上钱包分开理解。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "按交易、钱包和消费用途选择具体教程。"
+      }
+    ]
+  },
+  "bybit-review": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "bybit-deposit-eligibility",
+        "label": "转入前先核资格",
+        "reason": "先查本人服务实体和充值权限，看得见地址不代表允许转入。"
+      },
+      {
+        "id": "bitget-bybit-uta-balances",
+        "label": "余额为什么不同",
+        "reason": "区分 Funding、UTA、挂单占用与可划转数量，不靠再下一单测试。"
+      },
+      {
+        "id": "bybit-fee",
+        "label": "核对产品成本",
+        "reason": "按实际产品和订单查费用，新手券与成交返还分别记录。"
+      },
+      {
+        "id": "crypto-account-security",
+        "label": "检查个人防护",
+        "reason": "核对登录、提币保护和恢复资料，不将平台规模当作安全保证。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "先理解账户安全和资产记录，再判断产品用途。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "按产品选择教程，交易所和卡片资格分别核对。"
+      }
+    ]
+  },
+  "bitget-review": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "crypto-spot-futures",
+        "label": "先理解杠杆风险",
+        "reason": "看清现货、借币与合约的损益和强平差别，再判断是否需要跟单或合约。"
+      },
+      {
+        "id": "bitget-exchange",
+        "label": "符合资格再操作",
+        "reason": "回交易所综合教程找认证与资金记录；受限时留在原流程核验。"
+      },
+      {
+        "id": "bitget-vs-bybit-uta",
+        "label": "查账户风险范围",
+        "reason": "比较抵押品、保证金模式和借款，理解哪些资产会共同承担风险。"
+      },
+      {
+        "id": "bitget-fee",
+        "label": "核算跟单成本",
+        "reason": "用实际成交次数与扣费记录查成本，不只看带单员展示的收益。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "先学现货、杠杆与资产控制，明确风险来自哪里。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "根据真实用途找交易所或钱包入口，避免混用产品规则。"
+      }
+    ]
+  },
+  "bitget-vs-bybit-uta": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "bitget-bybit-uta-balances",
+        "label": "回到具体余额",
+        "reason": "用账户位置、委托占用和划转预览解释能下单与能转出为何不同。"
+      },
+      {
+        "id": "crypto-spot-futures",
+        "label": "补齐保证金基础",
+        "reason": "先分清自有现货、借币和合约，避免把不同风险合成一个余额。"
+      },
+      {
+        "id": "bitget-fee",
+        "label": "Bitget 费用核对",
+        "reason": "按本人产品和实际账单查扣费，再核对借款或交易产生的其他成本。"
+      },
+      {
+        "id": "bybit-fee",
+        "label": "Bybit 费用核对",
+        "reason": "使用 Bybit 时按该平台的产品和记录算费，不沿用 Bitget 的口径。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "从现货余额学到杠杆和风险，按需补前置知识。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "定位本人平台的资金与账户入口，不把两家模式混用。"
+      }
+    ]
+  },
+  "bitget-bybit-uta-balances": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "crypto-transfer-basics",
+        "label": "确需转到外部时",
+        "reason": "可划转不等于外部地址可收，发送前再核币种、网络、最低额和地址。"
+      },
+      {
+        "id": "bitget-vs-bybit-uta",
+        "label": "有保证金或负债时",
+        "reason": "查看抵押折算、保证金模式和还款记录，解释总权益与可转出的差额。"
+      },
+      {
+        "id": "crypto-first-spot-trade",
+        "label": "现货资金可用后",
+        "reason": "用普通订单示例核对委托占用、部分成交和撤单后的余额。"
+      },
+      {
+        "id": "crypto-cost-and-profit",
+        "label": "已成交后核账",
+        "reason": "把实际数量、手续费和资金划转分开记录，避免把划入误当盈利。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "沿资金可用、现货成交与转账结果逐步核对。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "需要具体按钮位置时再查本人平台教程。"
+      }
+    ]
+  },
+  "usdt-transfer-fees": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "crypto-explorer-reading",
+        "label": "已发出但数额不符",
+        "reason": "拿同笔 TxID 对照发送扣款、链上转移和接收记录，找出差额所在。"
+      },
+      {
+        "id": "crypto-transfer-basics",
+        "label": "尚未发出时",
+        "reason": "先确认两端支持同一网络、资产版本及最低额，再比较费用。"
+      },
+      {
+        "id": "okx-to-bitget-usdt",
+        "label": "跨平台转账实例",
+        "reason": "跟一笔欧易到 Bitget 的记录核对净额、状态和可用余额。"
+      },
+      {
+        "id": "crypto-wallet-first-use",
+        "label": "自己用钱包发送",
+        "reason": "单独检查 Gas 资产和助记词备份，不把交易所提币费套进钱包。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "从发送前核对接到链上查询和实际入账。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "按发送工具查操作入口，平台提币与钱包发送分别核费。"
+      }
+    ]
+  },
+  "okx-to-bitget-usdt": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "bitget-bybit-uta-balances",
+        "label": "已到账却不能用",
+        "reason": "确认钱落在哪个账户、是否被委托占用，再查现货可用与可转出。"
+      },
+      {
+        "id": "crypto-explorer-reading",
+        "label": "有 TxID 仍未到账",
+        "reason": "在正确网络核接收地址和状态，再联系对应的发送或接收平台。"
+      },
+      {
+        "id": "usdt-transfer-fees",
+        "label": "实收少于输入时",
+        "reason": "分清总扣款、提币费与净收数量，不重复计算同一笔费用。"
+      },
+      {
+        "id": "crypto-first-spot-trade",
+        "label": "现货余额可用后",
+        "reason": "用普通现货示例核对委托、成交与撤单，提交成功不等于买入完成。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "把转入、交易可用与现货成交接成完整步骤。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "回查两端交易所入口，钱包与账户分别定位。"
+      }
+    ]
+  },
+  "binance-p2p-payment-appeal": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "crypto-c2c-funding",
+        "label": "放币后核对原单",
+        "reason": "确认同一订单完成和资金账户入账，不只看聊天回复或现货余额。"
+      },
+      {
+        "id": "crypto-c2c-freeze",
+        "label": "付款账户也受限",
+        "reason": "分清平台订单争议、银行风控和司法冻结，分别联系能处理的机构。"
+      },
+      {
+        "id": "binance-first-deposit",
+        "label": "需要找收币位置",
+        "reason": "对照币安资金账户与现货划转入口，回查原有资金去向。"
+      },
+      {
+        "id": "crypto-account-security",
+        "label": "出现异常联系时",
+        "reason": "检查官方支持入口及账户保护，不向陌生人提供验证码或恢复资料。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "按付款、收币和账户记录核结果，未解决先处理原单。"
+      },
+      {
+        "id": "binance",
+        "reason": "回综合教程找原 C2C 订单与资金账户位置。"
+      }
+    ]
+  },
+  "binance-deposit-fee-breakdown": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "crypto-cost-and-profit",
+        "label": "入金后再算交易成本",
+        "reason": "把买 U 成本、现货手续费和卖出收入接到同一笔账中。"
+      },
+      {
+        "id": "usdt-transfer-fees",
+        "label": "链上净额有差异",
+        "reason": "分别核交易所提币费和钱包 Gas，确认费用包含还是另扣。"
+      },
+      {
+        "id": "binance-first-deposit",
+        "label": "回查原入金步骤",
+        "reason": "按法币、外部币或站内划转定位记录，比较时保持同一起点和终点。"
+      },
+      {
+        "id": "binance-fee",
+        "label": "准备现货交易时",
+        "reason": "核对成交费率与实际扣费，不把入金报价直接当成交易成本。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "从净收成本接到现货、盈亏和资金转出。"
+      },
+      {
+        "id": "binance",
+        "reason": "需要原始界面时回查币安入金与账户记录。"
+      }
+    ]
+  },
+  "exchange-yield-mechanics": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "crypto-transfer-basics",
+        "label": "赎回后需要提币",
+        "reason": "本金变成可用余额后，仍要另核提币网络、地址和接收条件。"
+      },
+      {
+        "id": "crypto-stablecoin-basics",
+        "label": "持有 USDT 或 USDC",
+        "reason": "理解发行方、赎回和链上版本，赚币年化不能消除稳定币本身风险。"
+      },
+      {
+        "id": "crypto-cost-and-profit",
+        "label": "核对实际所得",
+        "reason": "把申购本金、实际奖励和费用分别记录，不把显示年化直接当作收益。"
+      },
+      {
+        "id": "crypto-account-security",
+        "label": "使用赚币前",
+        "reason": "核对账户验证与恢复方式，不为查看收益交出验证码或私钥。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "先弄清稳定币和资产风险，再核收益与退出。"
+      },
+      {
+        "id": "binance",
+        "reason": "需要资金入口时回币安教程定位钱包和记录。"
+      }
+    ]
+  },
+  "binance-fee": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "crypto-cost-and-profit",
+        "label": "费用核清后",
+        "reason": "用成交均价、实际手续费和卖出收入复算净盈亏。"
+      },
+      {
+        "id": "crypto-first-spot-trade",
+        "label": "挂单为何成吃单",
+        "reason": "用限价、市价和部分成交示例理解真实成交方式。"
+      },
+      {
+        "id": "binance-referral",
+        "label": "返还记录对不上",
+        "reason": "回原账户查邀请归属与补绑条件，不用新订单证明权益生效。"
+      },
+      {
+        "id": "binance-deposit-fee-breakdown",
+        "label": "还要核入金成本",
+        "reason": "将买 U 报价和发送费另行对账，不与现货扣费重复计入。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "把实际成交接到成本与盈亏核算。"
+      },
+      {
+        "id": "binance",
+        "reason": "按需回查币安订单与原账户入口。"
+      }
+    ]
+  },
+  "bitget-fee": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "crypto-cost-and-profit",
+        "label": "算最终盈亏",
+        "reason": "把成交数量、扣费和实际返还对齐，区分资金转入与利润。"
+      },
+      {
+        "id": "bitget-referral",
+        "label": "查原邀请关系",
+        "reason": "如果疑问是归属未更新，先核原 UID 与官方处理结果。"
+      },
+      {
+        "id": "bitget-signup-reward-status",
+        "label": "查新人任务券",
+        "reason": "新人奖励与手续费返还不是同一笔账，另核领取和到账状态。"
+      },
+      {
+        "id": "bitget-bybit-uta-balances",
+        "label": "余额仍不可转出",
+        "reason": "查账户位置、占用与负债，不能仅凭手续费已结清判断余额可提。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "沿现货成交、净成本和转账继续核对。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "按本人产品找操作入口，交易所与钱包卡片分别算账。"
+      }
+    ]
+  },
+  "okx-fee": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "crypto-cost-and-profit",
+        "label": "核对净结果",
+        "reason": "将成交扣费与实际返还分别计入，不把名义费率当最终成本。"
+      },
+      {
+        "id": "okx-bybit-missing-referral-code",
+        "label": "查 OKX 原归属",
+        "reason": "进入欧易分支核普通推荐或地区联盟入口，不套 Bybit 条件。"
+      },
+      {
+        "id": "crypto-first-spot-trade",
+        "label": "看懂成交方式",
+        "reason": "用订单示例理解限价单何时仍是吃单，再核成交明细。"
+      },
+      {
+        "id": "usdt-transfer-fees",
+        "label": "需要提币时",
+        "reason": "将平台发送费和接收净额单独核算，不与交易返佣混算。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "从交易记录理解费用、盈利和资金可用。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "需要入口时查欧易教程，按本人实体选择产品。"
+      }
+    ]
+  },
+  "bybit-fee": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "crypto-cost-and-profit",
+        "label": "核算实际盈亏",
+        "reason": "把费用、返还与券的实际使用分开，避免把券面值算成现金利润。"
+      },
+      {
+        "id": "bitget-bybit-uta-balances",
+        "label": "可用余额不一致",
+        "reason": "查看 Funding、UTA、挂单占用及可转出上限，再核资金位置。"
+      },
+      {
+        "id": "okx-bybit-missing-referral-code",
+        "label": "查 Bybit 原归属",
+        "reason": "在 Bybit 分支检查账户时间和码类型，不通过重新交易测试绑定。"
+      },
+      {
+        "id": "crypto-spot-futures",
+        "label": "比较不同产品成本",
+        "reason": "理解现货与杠杆的风险和资金占用，再比较对应费表。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "从账户与订单记录理解成本和资金去向。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "按本人平台和账户模式回查教程。"
+      }
+    ]
+  },
+  "gate-fee": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "crypto-cost-and-profit",
+        "label": "核对净成本",
+        "reason": "用实际成交与返还记录计算，不将其他产品费用加进同一档返佣。"
+      },
+      {
+        "id": "gate-referral-code",
+        "label": "查邀请权益",
+        "reason": "核清码属于交易所还是卡片，老账户结果以原记录查询为准。"
+      },
+      {
+        "id": "usdt-transfer-fees",
+        "label": "核链上发送费",
+        "reason": "分别记录平台提币、钱包 Gas 和接收净额，避免重复计费。"
+      },
+      {
+        "id": "Gate-vcard",
+        "label": "若查的是卡费",
+        "reason": "转到 Gate Card 的开卡与消费说明，不用交易所费表推算刷卡费用。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "核清交易成本后再看买卖结果和资金转出。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "交易所、钱包和卡片按各自用途查教程。"
+      }
+    ]
+  },
+  "kraken-fee": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "kraken-bank-withdrawal",
+        "label": "接着核银行实收",
+        "reason": "具备可提余额和支持通道后，将平台出金与银行流水逐笔对上。"
+      },
+      {
+        "id": "crypto-cost-and-profit",
+        "label": "核对原成交结果",
+        "reason": "把兑换、买卖和费用分开算，避免只用账户总值估利润。"
+      },
+      {
+        "id": "kraken-referral-code",
+        "label": "查返还适用口径",
+        "reason": "回原账户核实际邀请关系和适用产品，不将多档权益相加。"
+      },
+      {
+        "id": "bank-fx-transfer-cost",
+        "label": "还有换汇和汇款费",
+        "reason": "统一币种与终点算总成本，注意银行扣费是否已经计入。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "分清交易所得、可提现余额和实际到账。"
+      },
+      {
+        "id": "hk-stock-funding",
+        "reason": "确有银行收款需求时再核账户与汇款资料。"
+      }
+    ]
+  },
+  "crypto-first-steps": {
+    "mode": "course",
+    "articles": [
+      {
+        "id": "crypto-market-basics",
+        "label": "读懂价格",
+        "reason": "用流通量和成交深度判断单价之外的信息。"
+      },
+      {
+        "id": "crypto-stablecoin-basics",
+        "label": "分清稳定币",
+        "reason": "继续区分美元存款、平台余额与链上代币。"
+      },
+      {
+        "id": "crypto-buying-platforms",
+        "label": "选择入口",
+        "reason": "按本人资格、付款方式和资产终点选择购买路径。"
+      },
+      {
+        "id": "crypto-wallet-first-use",
+        "label": "了解保管",
+        "reason": "需要自己保管时，先学空钱包备份与恢复。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "从资产与账户的区别继续学习买卖、转账和结果核对。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "需要对照具体产品时，再查交易所与钱包工具教程。"
+      }
+    ]
+  },
+  "crypto-market-basics": {
+    "mode": "course",
+    "articles": [
+      {
+        "id": "crypto-stablecoin-basics",
+        "label": "继续学稳定币",
+        "reason": "价格目标与实际卖出、赎回仍需分开核对。"
+      },
+      {
+        "id": "crypto-first-spot-trade",
+        "label": "看成交记录",
+        "reason": "把买卖盘与限价、部分成交和撤单联系起来。"
+      },
+      {
+        "id": "crypto-cost-and-profit",
+        "label": "复算持仓",
+        "reason": "将价格变化、外部投入和交易费用分开计算。"
+      },
+      {
+        "id": "crypto-spot-futures",
+        "label": "识别价格敞口",
+        "reason": "进一步区分持有资产与保证金合约。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "沿基础课程接着理解稳定币、交易成本和保管。"
+      },
+      {
+        "id": "investment-foundations",
+        "reason": "想比较代币与股票、基金的权利差别时，补充资产基础。"
+      }
+    ]
+  },
+  "crypto-stablecoin-basics": {
+    "mode": "course",
+    "articles": [
+      {
+        "id": "crypto-buying-platforms",
+        "label": "选择购买入口",
+        "reason": "先核本人资格与资金位置，再决定怎样取得资产。"
+      },
+      {
+        "id": "crypto-selling-and-cashout",
+        "label": "核实最终回款",
+        "reason": "卖成 USDT、法币余额与银行到账是不同状态。"
+      },
+      {
+        "id": "exchange-yield-mechanics",
+        "label": "需要使用赚币时",
+        "reason": "用申购、奖励与赎回记录核对币数和可用余额。"
+      },
+      {
+        "id": "crypto-transfer-basics",
+        "label": "核对多链转账",
+        "reason": "同名稳定币仍要对照两端网络和具体版本。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "把稳定币机制接到购买、持有和退出的完整过程。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "需要具体平台入口时，核对交易所和支付工具的不同资产关系。"
+      }
+    ]
+  },
+  "crypto-buying-platforms": {
+    "mode": "course",
+    "articles": [
+      {
+        "id": "crypto-account-security",
+        "label": "入金前准备",
+        "reason": "先处理邮箱、验证器和换机恢复，确保账户可持续控制。"
+      },
+      {
+        "id": "how-to-buy-bitcoin",
+        "label": "目标是 BTC",
+        "reason": "按银行卡直购与已有 USDT 分流，核对净收到的 BTC。"
+      },
+      {
+        "id": "crypto-c2c-funding",
+        "label": "选择 C2C 时",
+        "reason": "核对本人订单、付款凭证与收币记录。"
+      },
+      {
+        "id": "crypto-cost-and-profit",
+        "label": "比较全程成本",
+        "reason": "把报价差、交易费和退出费用放进同一笔账。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "按安全设置、入金与第一笔现货的顺序继续学习。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "选择已确认符合资格的平台后，对照对应产品教程。"
+      }
+    ]
+  },
+  "crypto-account-security": {
+    "mode": "course",
+    "articles": [
+      {
+        "id": "crypto-c2c-funding",
+        "label": "确需入金时",
+        "reason": "资格与安全设置确认后，学习付款、放币与账户到账的区别。"
+      },
+      {
+        "id": "crypto-wallet-first-use",
+        "label": "改用自管钱包时",
+        "reason": "交易所验证器与钱包恢复凭证不同，备份方式另学。"
+      },
+      {
+        "id": "crypto-wallet-permissions",
+        "label": "识别授权请求",
+        "reason": "理解签名和代币额度，避免把登录验证当成资产授权。"
+      },
+      {
+        "id": "kyc-failed",
+        "label": "若账户仍受限",
+        "reason": "按原认证提示处理证件、人脸或地址，不靠转账测试账户。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "安全准备完成后，再按本人需要学习资金与交易记录。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "查具体平台设置时，对照对应账户教程而不重复开户。"
+      }
+    ]
+  },
+  "crypto-c2c-funding": {
+    "mode": "course",
+    "articles": [
+      {
+        "id": "crypto-first-spot-trade",
+        "label": "余额可用以后",
+        "reason": "用现货订单核对委托、成交和实际收到的资产。"
+      },
+      {
+        "id": "binance-p2p-payment-appeal",
+        "label": "已经付款却未放币",
+        "reason": "保留原订单和回单，从同一笔交易进入申诉。"
+      },
+      {
+        "id": "crypto-c2c-freeze",
+        "label": "银行出现限制",
+        "reason": "先按真实通知区分银行措施与平台订单问题。"
+      },
+      {
+        "id": "crypto-cost-and-profit",
+        "label": "完成后对账",
+        "reason": "将法币支出、净收 USDT 和后续费用一起记录。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "收币后沿现货与记账课程继续，不把入金当作买入完成。"
+      },
+      {
+        "id": "binance",
+        "reason": "需要定位币安订单与划转入口时，回到综合操作图解。"
+      }
+    ]
+  },
+  "crypto-first-spot-trade": {
+    "mode": "course",
+    "articles": [
+      {
+        "id": "crypto-cost-and-profit",
+        "label": "算实际盈亏",
+        "reason": "把部分成交、扣费与剩余持仓合成可复查的账。"
+      },
+      {
+        "id": "crypto-market-basics",
+        "label": "理解成交均价",
+        "reason": "用订单簿深度解释为什么报价不等于整单成交价。"
+      },
+      {
+        "id": "crypto-selling-and-cashout",
+        "label": "准备退出时",
+        "reason": "卖成 USDT 后，再核本人可用的法币收款路径。"
+      },
+      {
+        "id": "crypto-practice-check",
+        "label": "做纸上练习",
+        "reason": "用新的部分卖出题检查是否理解余额与持仓变化。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "沿成交、成本与卖出回款的顺序核对一笔交易。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "需要找所用平台的现货入口时，对照对应教程。"
+      }
+    ]
+  },
+  "crypto-cost-and-profit": {
+    "mode": "course",
+    "articles": [
+      {
+        "id": "crypto-selling-and-cashout",
+        "label": "核最终回款",
+        "reason": "将平台成交、提现费用与银行净收对齐。"
+      },
+      {
+        "id": "crypto-practice-check",
+        "label": "独立复算一次",
+        "reason": "用部分卖出和余额题验证成本与收益计算。"
+      },
+      {
+        "id": "usdt-transfer-fees",
+        "label": "需要转账时",
+        "reason": "分开核提币扣费、链上 Gas 与对方净收数量。"
+      },
+      {
+        "id": "crypto-market-basics",
+        "label": "解释账面估值",
+        "reason": "区分最新报价、成交深度与整笔资产的可兑现价值。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "从成本核算接到退出、转账与综合练习。"
+      },
+      {
+        "id": "investment-foundations",
+        "reason": "比较不同资产的收益来源时，补上股票、债券和基金基础。"
+      }
+    ]
+  },
+  "crypto-selling-and-cashout": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "kraken-bank-withdrawal",
+        "label": "使用 Kraken 银行通道时",
+        "reason": "对照本人可用的币种、提现状态和收款记录。"
+      },
+      {
+        "id": "crypto-cost-and-profit",
+        "label": "核对净结果",
+        "reason": "把最初法币投入与最终净收用同一单位比较。"
+      },
+      {
+        "id": "crypto-c2c-freeze",
+        "label": "收款账户受限时",
+        "reason": "按银行通知找受理机构，保存订单与回单。"
+      },
+      {
+        "id": "bank-fx-transfer-cost",
+        "label": "还涉及换汇时",
+        "reason": "将汇率价差、中间行与收款费用分开核算。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "把卖出、转账和到账证据串回完整资金记录。"
+      },
+      {
+        "id": "hk-stock-funding",
+        "reason": "需要了解银行账户与跨境收款条件时，补充开户和汇款准备。"
+      }
+    ]
+  },
+  "crypto-transfer-basics": {
+    "mode": "course",
+    "articles": [
+      {
+        "id": "crypto-explorer-reading",
+        "label": "已经发出后",
+        "reason": "沿同一 TxID 核对真实接收方与平台记账。"
+      },
+      {
+        "id": "usdt-transfer-fees",
+        "label": "先算净收到多少",
+        "reason": "核对扣费方式与最低充值额，不只比较网络名称。"
+      },
+      {
+        "id": "okx-to-bitget-usdt",
+        "label": "欧易转 Bitget 时",
+        "reason": "对照两端历史图解，先取得本人的最新收款信息。"
+      },
+      {
+        "id": "crypto-wallet-first-use",
+        "label": "收款端是自管钱包",
+        "reason": "先核恢复出的账户和网络，再判断余额是否出现。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "从转账信息继续学链上查账、钱包恢复与权限。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "需要具体平台发送与收款位置时，再查对应工具教程。"
+      }
+    ]
+  },
+  "crypto-explorer-reading": {
+    "mode": "course",
+    "articles": [
+      {
+        "id": "crypto-wallet-first-use",
+        "label": "自管地址收款时",
+        "reason": "核对原账户、当前网络和代币显示，区别恢复与转移资产。"
+      },
+      {
+        "id": "crypto-transfer-basics",
+        "label": "回查发送信息",
+        "reason": "网络、地址或备注不一致时，核原提币预览与接收要求。"
+      },
+      {
+        "id": "usdt-transfer-fees",
+        "label": "数量不一致时",
+        "reason": "分开查提币扣费、Gas 和接收端最低额。"
+      },
+      {
+        "id": "okx-to-bitget-usdt",
+        "label": "查两端平台记录",
+        "reason": "以欧易到 Bitget 的同笔记录对照链上确认与平台入账。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "把公开链上记录接到钱包账户、权限与复盘练习。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "需要找平台充值明细时，回到实际所用的账户教程。"
+      }
+    ]
+  },
+  "crypto-wallet-first-use": {
+    "mode": "course",
+    "articles": [
+      {
+        "id": "crypto-wallet-permissions",
+        "label": "连接应用之前",
+        "reason": "分清连接、额度授权、签名与发送交易。"
+      },
+      {
+        "id": "crypto-explorer-reading",
+        "label": "查实际收款",
+        "reason": "通过正确网络的公开记录核对账户和代币数量。"
+      },
+      {
+        "id": "usdt-transfer-fees",
+        "label": "发送前算费用",
+        "reason": "理解普通钱包 Gas 与交易所提币费的不同扣费方式。"
+      },
+      {
+        "id": "crypto-practice-check",
+        "label": "检查理解",
+        "reason": "用转账门槛和授权场景验证自己的判断。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "钱包恢复与收发学会后，继续理解签名权限。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "比较自管钱包与平台工具时，先确认各自保管与支付角色。"
+      }
+    ]
+  },
+  "crypto-wallet-permissions": {
+    "mode": "course",
+    "articles": [
+      {
+        "id": "crypto-practice-check",
+        "label": "做权限练习",
+        "reason": "用登录、授权与收款的新场景检查判断。"
+      },
+      {
+        "id": "crypto-explorer-reading",
+        "label": "核撤销结果",
+        "reason": "只读链上记录，区分提交请求和权限实际变化。"
+      },
+      {
+        "id": "crypto-wallet-first-use",
+        "label": "恢复账户时",
+        "reason": "回查公开地址、备份和网络，别把助记词交给应用。"
+      },
+      {
+        "id": "crypto-account-security",
+        "label": "也使用交易所时",
+        "reason": "平台登录与邮箱恢复需要另一套保护方式。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "用综合练习检查收款证据与权限边界。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "使用钱包或平台工具前，对照具体产品功能和账户关系。"
+      }
+    ]
+  },
+  "crypto-practice-check": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "crypto-cost-and-profit",
+        "label": "余额与利润算错",
+        "reason": "回看加权成本、部分卖出和外部资金流。"
+      },
+      {
+        "id": "crypto-first-spot-trade",
+        "label": "订单状态没看懂",
+        "reason": "回查委托、部分成交和撤单分别改变什么。"
+      },
+      {
+        "id": "crypto-explorer-reading",
+        "label": "到账证据找不全",
+        "reason": "沿实际网络、哈希、收款方与平台记账复查。"
+      },
+      {
+        "id": "crypto-wallet-permissions",
+        "label": "权限题拿不准",
+        "reason": "逐项读出网络、代币、被授权者与额度。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "按错题定位现货、转账与权限章节，逐项补回缺口。"
+      },
+      {
+        "id": "investment-foundations",
+        "reason": "完成加密基础后，如需比较其他资产，可继续学习股票和基金的权利。"
+      }
+    ]
+  },
+  "crypto-spot-futures": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "crypto-first-spot-trade",
+        "label": "回到现货订单",
+        "reason": "用不借款的连续算例理解成交、撤单与持仓。"
+      },
+      {
+        "id": "crypto-cost-and-profit",
+        "label": "算清资金变化",
+        "reason": "将交易损益、费用和外部转入分开记录。"
+      },
+      {
+        "id": "bitget-vs-bybit-uta",
+        "label": "需要比较账户模式时",
+        "reason": "按资产共享范围与保证金安排理解 UTA 的差异。"
+      },
+      {
+        "id": "crypto-practice-check",
+        "label": "用题目检验",
+        "reason": "先在纸上算持仓与余额，不必用真实仓位练习。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "先掌握现货、余额与资金流，再按需补充产品机制。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "需要定位实际平台的账户模式时，再查对应教程。"
+      }
+    ]
+  },
+  "crypto-c2c-freeze": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "binance-p2p-payment-appeal",
+        "label": "原单已付未放币",
+        "reason": "从同一订单提交付款凭证，区分放币争议与银行措施。"
+      },
+      {
+        "id": "crypto-c2c-funding",
+        "label": "补齐原订单记录",
+        "reason": "将付款、放币和账户到账按时间对齐。"
+      },
+      {
+        "id": "crypto-selling-and-cashout",
+        "label": "发生在卖币收款时",
+        "reason": "核真实付款方与本人银行入账，不凭截图放币。"
+      },
+      {
+        "id": "crypto-account-security",
+        "label": "同时有可疑登录时",
+        "reason": "独立检查邮箱和登录记录，通过官方入口处理账户风险。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "按问题回到付款、卖出和结果核对，不为恢复访问追加交易。"
+      },
+      {
+        "id": "binance",
+        "reason": "需要定位原币安订单时，回查平台教程的对应入口。"
+      }
+    ]
+  },
+  "how-to-buy-bitcoin": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "crypto-cost-and-profit",
+        "label": "买到以后核成本",
+        "reason": "用净收 BTC、实际扣款与费用计算成本，而不是只看报价。"
+      },
+      {
+        "id": "crypto-first-spot-trade",
+        "label": "挂单或撤单问题",
+        "reason": "对照累计成交量与剩余委托，判断钱和币的变化。"
+      },
+      {
+        "id": "crypto-wallet-first-use",
+        "label": "需要自己保管时",
+        "reason": "先学空钱包备份与恢复，再核 Bitcoin 网络支持。"
+      },
+      {
+        "id": "crypto-selling-and-cashout",
+        "label": "考虑将来退出",
+        "reason": "区分卖成稳定币、法币余额与银行实际回款。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "从第一笔 BTC 继续学习持仓、成本与保管。"
+      },
+      {
+        "id": "binance",
+        "reason": "使用币安且资格明确时，回查实际现货与资金划转入口。"
+      }
+    ]
+  },
+  "tokenized-us-stocks": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "us-stock-zero-to-one",
+        "reason": "按账户准备、交易和资金状态理解美股操作，不把开户当成投资判断。"
+      },
+      {
+        "id": "crypto-basics",
+        "reason": "补齐资产、交易、转账与保管基础，按当前问题找到对应课程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "us-stock-platform-comparison",
+        "label": "比较持有方式",
+        "reason": "把券商股票、基金和代币的权利与资金路径分开。"
+      },
+      {
+        "id": "bit-comparison",
+        "label": "进一步看证券账户",
+        "reason": "比较 BIT 与传统券商的账户主体、成本和使用限制。"
+      },
+      {
+        "id": "crypto-market-basics",
+        "label": "盘后价格怎么看",
+        "reason": "用价差与成交深度理解屏幕报价的边界。"
+      },
+      {
+        "id": "indexStock",
+        "label": "补充资产权利",
+        "reason": "先弄清股票所有权、基金份额与指数的关系。"
+      }
+    ]
+  },
+  "ucard-comparison": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "crypto-tools",
+        "reason": "按实际用途查交易所、钱包与支付工具，不需要依次开通所有产品。"
+      },
+      {
+        "id": "chatgpt-subscribe",
+        "reason": "按选卡、付款与订阅状态查问题，服务资格和支付资格分别核对。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "chatgpt-which-card",
+        "label": "目标是 AI 订阅",
+        "reason": "按服务地区、已有卡片和付款用途缩小选择。"
+      },
+      {
+        "id": "Gate-vcard",
+        "label": "想核具体账单",
+        "reason": "对照原消费记录，区分处理中金额与最终结算费用。"
+      },
+      {
+        "id": "bybit-vcard",
+        "label": "查 Bybit 卡余额",
+        "reason": "按居住国版本与资金账户核对扣款来源。"
+      },
+      {
+        "id": "MP-vcard",
+        "label": "需要绑支付时",
+        "reason": "分清现行卡种、钱包余额与可消费余额。"
+      }
+    ]
+  },
+  "predict": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "补齐资产、交易、转账与保管基础，按当前问题找到对应课程。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "按实际用途查交易所、钱包与支付工具，不需要依次开通所有产品。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "crypto-cost-and-profit",
+        "label": "算净结果",
+        "reason": "将合约兑付、投入和费用分开，不把猜中方向当作净利润。"
+      },
+      {
+        "id": "crypto-wallet-permissions",
+        "label": "连接前检查",
+        "reason": "读清钱包授权与签名的对象，拒绝与目的不符的请求。"
+      },
+      {
+        "id": "crypto-transfer-basics",
+        "label": "确需充值时",
+        "reason": "核两端网络、收款地址和预计到账量。"
+      },
+      {
+        "id": "crypto-spot-futures",
+        "label": "辨认另一类合约",
+        "reason": "比较保证金价格仓位与事件结果合约，避免混用规则。"
+      }
+    ]
+  },
+  "MP-vcard": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "crypto-tools",
+        "reason": "按实际用途查交易所、钱包与支付工具，不需要依次开通所有产品。"
+      },
+      {
+        "id": "chatgpt-subscribe",
+        "reason": "按选卡、付款与订阅状态查问题，服务资格和支付资格分别核对。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "ucard-subscribe-chatgpt",
+        "label": "用卡订阅时",
+        "reason": "从可消费余额到官网付款，逐步核查原订单结果。"
+      },
+      {
+        "id": "ucard-comparison",
+        "label": "核总使用成本",
+        "reason": "把固定费、兑换、消费收费与已到账奖励分别计算。"
+      },
+      {
+        "id": "crypto-transfer-basics",
+        "label": "充值前检查",
+        "reason": "卡片余额与链上收款不同，先核本次收款网络和地址。"
+      },
+      {
+        "id": "claude-how-to-subscribe",
+        "label": "目标是 Claude",
+        "reason": "按套餐、账单资料与原购买渠道核对订阅。"
+      }
+    ]
+  },
+  "Gate-vcard": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "crypto-tools",
+        "reason": "按实际用途查交易所、钱包与支付工具，不需要依次开通所有产品。"
+      },
+      {
+        "id": "chatgpt-subscribe",
+        "reason": "按选卡、付款与订阅状态查问题，服务资格和支付资格分别核对。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "ucard-comparison",
+        "label": "比较账单成本",
+        "reason": "用相同订单预算比较各卡费用，不只看返现比例。"
+      },
+      {
+        "id": "chatgpt-how-to-subscribe",
+        "label": "卡已可用后",
+        "reason": "进入官网核账单地址、扣款渠道和订阅状态。"
+      },
+      {
+        "id": "crypto-transfer-basics",
+        "label": "需要链上充值",
+        "reason": "先从本人收款页核网络、地址和最低到账额。"
+      },
+      {
+        "id": "gate-fee",
+        "label": "另查交易所费用",
+        "reason": "交易手续费返还与卡片消费费用各自对账。"
+      }
+    ]
+  },
+  "bitget-vcard": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "crypto-tools",
+        "reason": "按实际用途查交易所、钱包与支付工具，不需要依次开通所有产品。"
+      },
+      {
+        "id": "crypto-basics",
+        "reason": "补齐资产、交易、转账与保管基础，按当前问题找到对应课程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "ucard-comparison",
+        "label": "仍在选卡时",
+        "reason": "按本人申请资格与实际支付场景比较，不照旧图申请。"
+      },
+      {
+        "id": "crypto-wallet-permissions",
+        "label": "钱包授权检查",
+        "reason": "卡片操作涉及签名时，先识别请求对象和资产权限。"
+      },
+      {
+        "id": "bitget-proof-of-address",
+        "label": "通知来自交易所时",
+        "reason": "交易所地址材料有独立入口，不能与钱包卡审核互换。"
+      },
+      {
+        "id": "chatgpt-which-card",
+        "label": "需要支付 AI 订阅",
+        "reason": "先核服务与卡片适用条件，再看已有卡的付款路径。"
+      }
+    ]
+  },
+  "biyapay": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "按实际用途查交易所、钱包与支付工具，不需要依次开通所有产品。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "us-stock-platform-comparison",
+        "label": "选择股票路径",
+        "reason": "先比较登记股票、平台账户与代币的权利差异。"
+      },
+      {
+        "id": "crypto-transfer-basics",
+        "label": "核链上转出",
+        "reason": "用本人的收款网络、地址和原笔记录确认资金去向。"
+      },
+      {
+        "id": "bank-fx-transfer-cost",
+        "label": "转入银行时",
+        "reason": "分别核换汇、汇出和收款费用，计算实际净收。"
+      },
+      {
+        "id": "ucard-comparison",
+        "label": "只需要支付卡时",
+        "reason": "按消费用途比较费用，不为用卡同时开通股票功能。"
+      }
+    ]
+  },
+  "StockCoin": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "hk-stock-funding",
+        "reason": "按真实开户条件、银行账户和券商入金顺序查阅。"
+      },
+      {
+        "id": "crypto-basics",
+        "reason": "补齐资产、交易、转账与保管基础，按当前问题找到对应课程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "hk-sg-broker-comparison",
+        "label": "比较证券路径",
+        "reason": "先核传统券商资格与账户权利，再决定产品类型。"
+      },
+      {
+        "id": "crypto-stablecoin-basics",
+        "label": "参与收益产品前",
+        "reason": "理解稳定币、平台托管和收益安排分别增加的条件。"
+      },
+      {
+        "id": "crypto-explorer-reading",
+        "label": "查资金记录",
+        "reason": "用实际 TxID 核链上接收方，平台份额与赎回另查订单。"
+      },
+      {
+        "id": "stablestock",
+        "label": "比较另一产品时",
+        "reason": "先读其已披露警示与待核协议，不能把相似入口当作同类保障。"
+      }
+    ]
+  },
+  "UUWallet-vcard": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "crypto-tools",
+        "reason": "按实际用途查交易所、钱包与支付工具，不需要依次开通所有产品。"
+      },
+      {
+        "id": "chatgpt-subscribe",
+        "reason": "按选卡、付款与订阅状态查问题，服务资格和支付资格分别核对。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "ucard-comparison",
+        "label": "核消费与返现",
+        "reason": "把开卡返还、日常手续费与真正到账奖励分开。"
+      },
+      {
+        "id": "ucard-subscribe-chatgpt",
+        "label": "用于 AI 订阅时",
+        "reason": "按开卡、充值、商户付款三步查失败发生在哪里。"
+      },
+      {
+        "id": "crypto-transfer-basics",
+        "label": "充值前检查",
+        "reason": "核对本人充值地址、支持网络与净收数量。"
+      },
+      {
+        "id": "chatgpt-how-to-subscribe",
+        "label": "已准备好卡片",
+        "reason": "从原购买渠道确认订阅归属、续费与取消状态。"
+      }
+    ]
+  },
+  "Benpay-vcard": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "crypto-tools",
+        "reason": "按实际用途查交易所、钱包与支付工具，不需要依次开通所有产品。"
+      },
+      {
+        "id": "chatgpt-subscribe",
+        "reason": "按选卡、付款与订阅状态查问题，服务资格和支付资格分别核对。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "ucard-comparison",
+        "label": "先比较可用产品",
+        "reason": "排除不符合本人地区的卡种，再比较固定费与消费成本。"
+      },
+      {
+        "id": "crypto-transfer-basics",
+        "label": "已有账户充值时",
+        "reason": "先核充值网络与净到账，不套用另一卡种的地址。"
+      },
+      {
+        "id": "ucard-subscribe-chatgpt",
+        "label": "已持卡且可用时",
+        "reason": "用完整支付流程定位卡余额、商户受理和订阅状态。"
+      },
+      {
+        "id": "chatgpt-which-card",
+        "label": "还在选择支付方式",
+        "reason": "分别核服务地区、发卡条件与已有卡的实际用途。"
+      }
+    ]
+  },
+  "stablestock": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "hk-stock-funding",
+        "reason": "按真实开户条件、银行账户和券商入金顺序查阅。"
+      },
+      {
+        "id": "crypto-basics",
+        "reason": "补齐资产、交易、转账与保管基础，按当前问题找到对应课程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "crypto-explorer-reading",
+        "label": "整理已有转账",
+        "reason": "沿原哈希核对网络、接收地址和资金数量，不追加验证款。"
+      },
+      {
+        "id": "crypto-cost-and-profit",
+        "label": "整理原账目",
+        "reason": "区分本金转入、成交损益与退出费用，留存可复算记录。"
+      },
+      {
+        "id": "hk-sg-broker-comparison",
+        "label": "需要比较证券账户",
+        "reason": "核券商实体、资格和账户安排，不能由稳定币入口推定证券权利。"
+      },
+      {
+        "id": "crypto-wallet-permissions",
+        "label": "曾连接过钱包时",
+        "reason": "检查已授予的代币额度，断开网站不等于撤销权限。"
+      }
+    ]
+  },
+  "safepal-vcard": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "crypto-tools",
+        "reason": "按实际用途查交易所、钱包与支付工具，不需要依次开通所有产品。"
+      },
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "safepal-bank-remittance",
+        "label": "需要银行汇款时",
+        "reason": "沿 Fiat24 付款与本人银行入账核对同笔记录。"
+      },
+      {
+        "id": "safepal-za-ibkr-funding",
+        "label": "需要入金盈透时",
+        "reason": "先核双方账户与通道条件，再查入金通知和实际入账。"
+      },
+      {
+        "id": "crypto-wallet-permissions",
+        "label": "钱包交互前",
+        "reason": "分清账户开通、签名与代币授权，核对权限对象。"
+      },
+      {
+        "id": "ucard-comparison",
+        "label": "比较支付用途",
+        "reason": "将充值、消费费用和活动礼品分开衡量。"
+      }
+    ]
+  },
+  "bybit-vcard": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "crypto-tools",
+        "reason": "按实际用途查交易所、钱包与支付工具，不需要依次开通所有产品。"
+      },
+      {
+        "id": "chatgpt-subscribe",
+        "reason": "按选卡、付款与订阅状态查问题，服务资格和支付资格分别核对。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "ucard-comparison",
+        "label": "核账单与返现",
+        "reason": "用同样消费金额比较真实扣费，不将积分面值当现金。"
+      },
+      {
+        "id": "bitget-bybit-uta-balances",
+        "label": "交易账户有钱却付不了",
+        "reason": "区分资金账户、UTA 和当前可转余额，避免重复充值。"
+      },
+      {
+        "id": "chatgpt-how-to-subscribe",
+        "label": "确需订阅时",
+        "reason": "卡与服务均可用后，核原付款渠道和账号权益。"
+      },
+      {
+        "id": "bybit-fee",
+        "label": "另有交易记录时",
+        "reason": "交易手续费与卡片消费各自记账，不混算奖励。"
+      }
+    ]
+  },
+  "indexStock": {
+    "mode": "course",
+    "series": [
+      {
+        "id": "investment-foundations",
+        "reason": "先分清资产权利、基金结构和购买方式，建立后续比较的基础。"
+      },
+      {
+        "id": "nasdaq-investing",
+        "reason": "从指数与产品选择，接到购买、费用和长期持有检查。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "idifferentIndex",
+        "label": "分清购买方式",
+        "reason": "比较场内市价买卖与场外净值申赎。"
+      },
+      {
+        "id": "etf-how-it-works",
+        "label": "理解基金份额",
+        "reason": "继续看二级市场与申购赎回怎样连接。"
+      },
+      {
+        "id": "etf-nasdaq-vs-sp500",
+        "label": "比较两种指数",
+        "reason": "从选股规则和持仓重叠理解纳指与标普。"
+      },
+      {
+        "id": "web-guide",
+        "label": "寻找学习工具",
+        "reason": "按投资学习、基金查询与账户需求找到主站入口。"
+      }
+    ]
+  },
+  "idifferentIndex": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "nasdaq-investing",
+        "reason": "从指数与产品选择，接到购买、费用和长期持有检查。"
+      },
+      {
+        "id": "investment-foundations",
+        "reason": "先分清资产权利、基金结构和购买方式，建立后续比较的基础。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "index-guide",
+        "label": "选择具体产品",
+        "reason": "用渠道、费用、溢价和跟踪表现形成比较记录。"
+      },
+      {
+        "id": "index-practice",
+        "label": "选择场外渠道时",
+        "reason": "对照支付宝的份额选择、申请确认和赎回。"
+      },
+      {
+        "id": "galaxy-etf-guide",
+        "label": "选择境内场内时",
+        "reason": "核资格、渠道条件和交割单中的实际佣金。"
+      },
+      {
+        "id": "etf-premium-nav",
+        "label": "市价高于净值时",
+        "reason": "先分清净值时间与报价口径，再理解溢价回落。"
+      }
+    ]
+  },
+  "etf-how-it-works": {
+    "mode": "course",
+    "series": [
+      {
+        "id": "nasdaq-investing",
+        "reason": "从指数与产品选择，接到购买、费用和长期持有检查。"
+      },
+      {
+        "id": "investment-foundations",
+        "reason": "先分清资产权利、基金结构和购买方式，建立后续比较的基础。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "etf-nasdaq-vs-sp500",
+        "label": "继续看跟踪对象",
+        "reason": "比较指数规则和权重，而不只看 ETF 名称。"
+      },
+      {
+        "id": "etf-premium-nav",
+        "label": "价格为何偏离",
+        "reason": "把申赎机制接到跨境时差、限购与溢价。"
+      },
+      {
+        "id": "idifferentIndex",
+        "label": "区分两种成交方式",
+        "reason": "比较市价交易和净值申赎的价格及到账时间。"
+      },
+      {
+        "id": "etf-understand-returns",
+        "label": "核自己的收益",
+        "reason": "将分红、币种、费用与投入时点统一后再比较。"
+      }
+    ]
+  },
+  "etf-nasdaq-vs-sp500": {
+    "mode": "course",
+    "series": [
+      {
+        "id": "nasdaq-investing",
+        "reason": "从指数与产品选择，接到购买、费用和长期持有检查。"
+      },
+      {
+        "id": "investment-foundations",
+        "reason": "先分清资产权利、基金结构和购买方式，建立后续比较的基础。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "idifferentIndex",
+        "label": "选择购买方式",
+        "reason": "指数确定后，再比较场内外成交与到账机制。"
+      },
+      {
+        "id": "magnificent-seven-holdings",
+        "label": "继续拆权重",
+        "reason": "把七巨头等权目标与 QQQ 当日持仓放在一起看。"
+      },
+      {
+        "id": "etf-historical-drawdowns",
+        "label": "检查承受范围",
+        "reason": "把历史跌幅与恢复时间换成自己的资金压力。"
+      },
+      {
+        "id": "etf-major-products",
+        "label": "扩大产品比较",
+        "reason": "对照 SPY、QQQ、VTI 等不同覆盖范围。"
+      }
+    ]
+  },
+  "etf-major-products": {
+    "mode": "course",
+    "series": [
+      {
+        "id": "nasdaq-investing",
+        "reason": "从指数与产品选择，接到购买、费用和长期持有检查。"
+      },
+      {
+        "id": "investment-foundations",
+        "reason": "先分清资产权利、基金结构和购买方式，建立后续比较的基础。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "etf-understand-returns",
+        "label": "先统一回报口径",
+        "reason": "比较产品前，分清价格收益、分红与币种。"
+      },
+      {
+        "id": "etf-nasdaq-vs-sp500",
+        "label": "重点比较两类指数",
+        "reason": "拆开行业权重、选股规则与重叠暴露。"
+      },
+      {
+        "id": "magnificent-seven-holdings",
+        "label": "关注七巨头时",
+        "reason": "继续核 MAGS 与 QQQ 的持仓和实际敞口。"
+      },
+      {
+        "id": "index-guide",
+        "label": "形成购买候选",
+        "reason": "将产品基准、渠道费用和溢价一起记下来。"
+      }
+    ]
+  },
+  "etf-understand-returns": {
+    "mode": "course",
+    "series": [
+      {
+        "id": "nasdaq-investing",
+        "reason": "从指数与产品选择，接到购买、费用和长期持有检查。"
+      },
+      {
+        "id": "investment-foundations",
+        "reason": "先分清资产权利、基金结构和购买方式，建立后续比较的基础。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "etf-historical-drawdowns",
+        "label": "补上途中风险",
+        "reason": "终点回报之外，还要看跌幅与等待时间。"
+      },
+      {
+        "id": "etf-premium-nav",
+        "label": "收益差来自价格时",
+        "reason": "核买入溢价、净值时差和后续收敛。"
+      },
+      {
+        "id": "nasdaq-fund-company-earnings",
+        "label": "向底层公司追溯",
+        "reason": "理解持仓涨跌、汇率怎样传到基金回报。"
+      },
+      {
+        "id": "index-qa-2",
+        "label": "回到账户计划",
+        "reason": "按真实投入、资金用途与组合变化做持有检查。"
+      }
+    ]
+  },
+  "etf-historical-drawdowns": {
+    "mode": "course",
+    "series": [
+      {
+        "id": "nasdaq-investing",
+        "reason": "从指数与产品选择，接到购买、费用和长期持有检查。"
+      },
+      {
+        "id": "investment-foundations",
+        "reason": "先分清资产权利、基金结构和购买方式，建立后续比较的基础。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "etf-premium-nav",
+        "label": "再看买入价格风险",
+        "reason": "历史指数跌幅之外，场内溢价也会影响持有结果。"
+      },
+      {
+        "id": "index-qa-2",
+        "label": "做承受力检查",
+        "reason": "把用钱时间、回撤压力和调整依据写进计划。"
+      },
+      {
+        "id": "passive-millionaire",
+        "label": "修正复利想象",
+        "reason": "对照不同投入和回报情景，补回通胀与回撤约束。"
+      },
+      {
+        "id": "index-qa-1",
+        "label": "决定投入节奏",
+        "reason": "区分工资定投和手中资金分批投入。"
+      }
+    ]
+  },
+  "etf-premium-nav": {
+    "mode": "course",
+    "series": [
+      {
+        "id": "nasdaq-investing",
+        "reason": "从指数与产品选择，接到购买、费用和长期持有检查。"
+      },
+      {
+        "id": "investment-foundations",
+        "reason": "先分清资产权利、基金结构和购买方式，建立后续比较的基础。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "index-guide",
+        "label": "继续筛产品",
+        "reason": "将限购、溢价、流动性与跟踪表现一并比较。"
+      },
+      {
+        "id": "etf-how-it-works",
+        "label": "回查形成机制",
+        "reason": "用基金申赎与二级市场关系解释偏离。"
+      },
+      {
+        "id": "etf-understand-returns",
+        "label": "核持有结果",
+        "reason": "统一净值、成交价、分红和币种后对账。"
+      },
+      {
+        "id": "web-guide",
+        "label": "需要查询入口",
+        "reason": "找到 WiseETF 的额度与溢价工具，再回官方资料确认。"
+      }
+    ]
+  },
+  "index-guide": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "nasdaq-investing",
+        "reason": "从指数与产品选择，接到购买、费用和长期持有检查。"
+      },
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "nasdaq-investment-guide",
+        "label": "选择实际渠道",
+        "reason": "从人民币基金、券商和其他产品中按权利与资金路径筛选。"
+      },
+      {
+        "id": "etf-premium-nav",
+        "label": "下单前看价格",
+        "reason": "确认净值日期、报价与限购，避免只盯管理费。"
+      },
+      {
+        "id": "etf-understand-returns",
+        "label": "比较历史表现",
+        "reason": "统一收益时间、分红和币种，不混用统计口径。"
+      },
+      {
+        "id": "qqq-buying-walkthrough",
+        "label": "路径明确后操作",
+        "reason": "按选定渠道查开户、入金、下单与结果检查。"
+      }
+    ]
+  },
+  "nasdaq-investment-guide": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "nasdaq-investing",
+        "reason": "从指数与产品选择，接到购买、费用和长期持有检查。"
+      },
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "qqq-buying-walkthrough",
+        "label": "进入具体图解",
+        "reason": "选择路径后再看对应资金与购买步骤。"
+      },
+      {
+        "id": "tokenized-us-stocks",
+        "label": "选择链上入口前",
+        "reason": "分清代币价格敞口和证券账户登记股份。"
+      },
+      {
+        "id": "galaxy-etf-guide",
+        "label": "使用境内证券账户",
+        "reason": "核申请资格、渠道佣金与交割单结果。"
+      },
+      {
+        "id": "bank-fx-transfer-cost",
+        "label": "选择境外券商时",
+        "reason": "将换汇和跨境转款成本纳入每次投入预算。"
+      }
+    ]
+  },
+  "qqq-buying-walkthrough": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "nasdaq-investing",
+        "reason": "从指数与产品选择，接到购买、费用和长期持有检查。"
+      },
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "index-qa-2",
+        "label": "完成购买以后",
+        "reason": "回到资金用途、投入节奏与持有检查。"
+      },
+      {
+        "id": "us-stock-first-order",
+        "label": "使用海外券商时",
+        "reason": "再核报价、限价、有效期和实际成交记录。"
+      },
+      {
+        "id": "etf-premium-nav",
+        "label": "使用场内基金时",
+        "reason": "核成交价与净值口径，理解溢价成本。"
+      },
+      {
+        "id": "etf-understand-returns",
+        "label": "持有后对账",
+        "reason": "把份额、分红、费用和人民币结果连起来。"
+      }
+    ]
+  },
+  "galaxy-etf-guide": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "nasdaq-investing",
+        "reason": "从指数与产品选择，接到购买、费用和长期持有检查。"
+      },
+      {
+        "id": "investment-foundations",
+        "reason": "先分清资产权利、基金结构和购买方式，建立后续比较的基础。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "etf-premium-nav",
+        "label": "下单前核价格",
+        "reason": "费率确认后，仍需检查所买基金的溢价与成交价格。"
+      },
+      {
+        "id": "index-guide",
+        "label": "选择具体基金",
+        "reason": "按跟踪标的、流动性和综合费用比较候选。"
+      },
+      {
+        "id": "index-qa-2",
+        "label": "已经买入后",
+        "reason": "记录资金用途、退出需求和回撤应对，不只关注佣金。"
+      },
+      {
+        "id": "idifferentIndex",
+        "label": "仍在比较渠道",
+        "reason": "将场内与场外费用和到账机制放在一起看。"
+      }
+    ]
+  },
+  "index-practice": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "nasdaq-investing",
+        "reason": "从指数与产品选择，接到购买、费用和长期持有检查。"
+      },
+      {
+        "id": "investment-foundations",
+        "reason": "先分清资产权利、基金结构和购买方式，建立后续比较的基础。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "index-qa-2",
+        "label": "确认份额之后",
+        "reason": "检查定投执行、用钱安排和持有计划。"
+      },
+      {
+        "id": "etf-understand-returns",
+        "label": "回报对不上时",
+        "reason": "分清确认时点、分红、币种和个人现金流。"
+      },
+      {
+        "id": "etf-premium-nav",
+        "label": "遇到限购时",
+        "reason": "先核具体份额与渠道，不直接换成高溢价场内产品。"
+      },
+      {
+        "id": "idifferentIndex",
+        "label": "考虑换渠道时",
+        "reason": "比较申赎与市价交易的费用和时间差。"
+      }
+    ]
+  },
+  "index-qa-1": {
+    "mode": "course",
+    "series": [
+      {
+        "id": "nasdaq-investing",
+        "reason": "从指数与产品选择，接到购买、费用和长期持有检查。"
+      },
+      {
+        "id": "investment-foundations",
+        "reason": "先分清资产权利、基金结构和购买方式，建立后续比较的基础。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "nasdaq-investment-guide",
+        "label": "把计划接到渠道",
+        "reason": "根据资金起点与产品权利选择可执行路径。"
+      },
+      {
+        "id": "passive-millionaire",
+        "label": "倒推投入目标",
+        "reason": "用不同回报情景计算本金与时间要求。"
+      },
+      {
+        "id": "etf-historical-drawdowns",
+        "label": "核回撤承受力",
+        "reason": "把历史跌幅和修复时间换成真实账户压力。"
+      },
+      {
+        "id": "index-qa-2",
+        "label": "建仓后继续检查",
+        "reason": "从买入决定转向用钱、持有与调整依据。"
+      }
+    ]
+  },
+  "passive-millionaire": {
+    "mode": "course",
+    "series": [
+      {
+        "id": "nasdaq-investing",
+        "reason": "从指数与产品选择，接到购买、费用和长期持有检查。"
+      },
+      {
+        "id": "investment-foundations",
+        "reason": "先分清资产权利、基金结构和购买方式，建立后续比较的基础。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "index-qa-1",
+        "label": "落到执行规则",
+        "reason": "分清未来工资投入与现有资金的投入节奏。"
+      },
+      {
+        "id": "etf-historical-drawdowns",
+        "label": "补上路径风险",
+        "reason": "复利曲线之外，检查途中跌幅与等待时间。"
+      },
+      {
+        "id": "etf-understand-returns",
+        "label": "核实际年化",
+        "reason": "统一现金流、时间和币种再比较结果。"
+      },
+      {
+        "id": "index-qa-2",
+        "label": "检验计划可持续性",
+        "reason": "将生活用钱、退出和回撤处理写清楚。"
+      }
+    ]
+  },
+  "index-qa-2": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "nasdaq-investing",
+        "reason": "从指数与产品选择，接到购买、费用和长期持有检查。"
+      },
+      {
+        "id": "investment-foundations",
+        "reason": "先分清资产权利、基金结构和购买方式，建立后续比较的基础。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "etf-understand-returns",
+        "label": "先把账户算清",
+        "reason": "将个人现金流和基金基准回报分开核对。"
+      },
+      {
+        "id": "etf-historical-drawdowns",
+        "label": "重看压力情景",
+        "reason": "同时考虑跌多少和多久需要用钱。"
+      },
+      {
+        "id": "etf-nasdaq-vs-sp500",
+        "label": "检查持仓重叠",
+        "reason": "组合比例变化时，核两只基金背后的公司暴露。"
+      },
+      {
+        "id": "passive-millionaire",
+        "label": "调整长期目标",
+        "reason": "用本金、投入次数与回报情景检验目标要求。"
+      }
+    ]
+  },
+  "sp500-midterm-strategy": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "nasdaq-investing",
+        "reason": "从指数与产品选择，接到购买、费用和长期持有检查。"
+      },
+      {
+        "id": "investment-foundations",
+        "reason": "先分清资产权利、基金结构和购买方式，建立后续比较的基础。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "etf-historical-drawdowns",
+        "label": "补查窗口内回撤",
+        "reason": "历史胜率之外，核途中损失与等待时间。"
+      },
+      {
+        "id": "index-qa-2",
+        "label": "写执行与退出计划",
+        "reason": "将观察窗口落到资金用途、持有检查和退出条件。"
+      },
+      {
+        "id": "etf-nasdaq-vs-sp500",
+        "label": "核选定指数",
+        "reason": "避免把标普历史统计直接套给纳指。"
+      },
+      {
+        "id": "nasdaq-investment-guide",
+        "label": "需要购买入口时",
+        "reason": "按产品权利和资金路径选渠道，不照搬历史买入价。"
+      }
+    ]
+  },
+  "magnificent-seven-holdings": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "nasdaq-investing",
+        "reason": "从指数与产品选择，接到购买、费用和长期持有检查。"
+      },
+      {
+        "id": "investment-foundations",
+        "reason": "先分清资产权利、基金结构和购买方式，建立后续比较的基础。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "etf-nasdaq-vs-sp500",
+        "label": "继续查组合重叠",
+        "reason": "把七巨头暴露放回纳指、标普的权重结构。"
+      },
+      {
+        "id": "etf-major-products",
+        "label": "比较产品范围",
+        "reason": "等权集中产品与全市场 ETF 承担的暴露不同。"
+      },
+      {
+        "id": "nasdaq-fund-company-earnings",
+        "label": "从持仓走到经营",
+        "reason": "看公司业绩、股价与汇率怎样影响基金结果。"
+      },
+      {
+        "id": "etf-how-it-works",
+        "label": "回查持仓结构",
+        "reason": "理解基金份额、底层资产与衍生品敞口的区别。"
+      }
+    ]
+  },
+  "nasdaq-fund-company-earnings": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "nasdaq-investing",
+        "reason": "从指数与产品选择，接到购买、费用和长期持有检查。"
+      },
+      {
+        "id": "investment-foundations",
+        "reason": "先分清资产权利、基金结构和购买方式，建立后续比较的基础。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "us-earnings-reading",
+        "label": "读底层公司报表",
+        "reason": "从收入、利润到现金流核对经营变化。"
+      },
+      {
+        "id": "microsoft-ai-earnings",
+        "label": "看云与软件样本",
+        "reason": "拆开收费、折旧和现金投入，不把 AI 支出当盈利。"
+      },
+      {
+        "id": "nvidia-business-earnings",
+        "label": "看供应商样本",
+        "reason": "核对计算网络收入、毛利与实际现金回款。"
+      },
+      {
+        "id": "etf-nasdaq-vs-sp500",
+        "label": "回到持仓比例",
+        "reason": "将公司判断与指数权重、重复持仓联系起来。"
+      }
+    ]
+  },
+  "nasdaq-sp500-bluebook-guide": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "nasdaq-investing",
+        "reason": "从指数与产品选择，接到购买、费用和长期持有检查。"
+      },
+      {
+        "id": "investment-foundations",
+        "reason": "先分清资产权利、基金结构和购买方式，建立后续比较的基础。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "indexStock",
+        "label": "从资产关系开始",
+        "reason": "先分清股票、债券、基金与指数各代表什么。"
+      },
+      {
+        "id": "etf-nasdaq-vs-sp500",
+        "label": "比较两条指数主线",
+        "reason": "比较两只指数的选股规则、权重和重复持仓。"
+      },
+      {
+        "id": "etf-historical-drawdowns",
+        "label": "理解长期的代价",
+        "reason": "同时看历史下跌深度和恢复时间。"
+      },
+      {
+        "id": "index-qa-1",
+        "label": "写自己的投入计划",
+        "reason": "分清工资定投与现有资金，结合用钱和渠道安排。"
+      }
+    ]
+  },
+  "gemini-membership": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "ai-reading",
+        "reason": "将账号准备、双语阅读和 AI 订阅接成可核对的使用流程。"
+      },
+      {
+        "id": "chatgpt-subscribe",
+        "reason": "按选卡、付款与订阅状态查问题，服务资格和支付资格分别核对。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "immersive-translate-guide",
+        "label": "用于外文阅读",
+        "reason": "将双语原文核对加入工作流，不只依赖生成答案。"
+      },
+      {
+        "id": "google-id",
+        "label": "权益属于哪个账号",
+        "reason": "先核 Google 账号与登录恢复，再查个人或家庭成员权益。"
+      },
+      {
+        "id": "gamsgo-guide",
+        "label": "比较第三方交付时",
+        "reason": "区分共享、独立交付与官方账号自己的续费安排。"
+      },
+      {
+        "id": "chatgpt-how-to-subscribe",
+        "label": "还在比较 AI 服务",
+        "reason": "了解另一服务的付款与账号归属，不能混用套餐权益。"
+      }
+    ]
+  },
+  "ucard-subscribe-chatgpt": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "chatgpt-subscribe",
+        "reason": "按选卡、付款与订阅状态查问题，服务资格和支付资格分别核对。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "按实际用途查交易所、钱包与支付工具，不需要依次开通所有产品。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "chatgpt-how-to-subscribe",
+        "label": "付款与升级核对",
+        "reason": "卡片已可消费后，从原购买渠道确认订阅和续费。"
+      },
+      {
+        "id": "chatgpt-which-card",
+        "label": "卡还没选定",
+        "reason": "先核服务地区、发卡条件和实际付款需求。"
+      },
+      {
+        "id": "ucard-comparison",
+        "label": "复算长期成本",
+        "reason": "把开卡、充值、消费与固定费用放在一起。"
+      },
+      {
+        "id": "crypto-transfer-basics",
+        "label": "充值没到账",
+        "reason": "回查实际网络、收款地址和原笔交易，不重复充值。"
+      }
+    ]
+  },
+  "chatgpt-which-card": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "chatgpt-subscribe",
+        "reason": "按选卡、付款与订阅状态查问题，服务资格和支付资格分别核对。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "按实际用途查交易所、钱包与支付工具，不需要依次开通所有产品。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "chatgpt-how-to-subscribe",
+        "label": "卡准备好以后",
+        "reason": "按官网付款入口、账单资料与账号权益完成核对。"
+      },
+      {
+        "id": "ucard-subscribe-chatgpt",
+        "label": "需要补齐充值步骤",
+        "reason": "将开卡、可消费余额和商户付款串成一条链。"
+      },
+      {
+        "id": "ucard-comparison",
+        "label": "比较总费用",
+        "reason": "将固定费和兑换成本算进订阅预算。"
+      },
+      {
+        "id": "claude-how-to-subscribe",
+        "label": "目标是 Claude",
+        "reason": "进入对应服务的套餐与账单流程，地区资格另核。"
+      }
+    ]
+  },
+  "chatgpt-how-to-subscribe": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "chatgpt-subscribe",
+        "reason": "按选卡、付款与订阅状态查问题，服务资格和支付资格分别核对。"
+      },
+      {
+        "id": "ai-reading",
+        "reason": "将账号准备、双语阅读和 AI 订阅接成可核对的使用流程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "immersive-translate-guide",
+        "label": "用于日常阅读",
+        "reason": "保留双语原文，独立核对数字、术语和引用。"
+      },
+      {
+        "id": "chatgpt-which-card",
+        "label": "付款方式有问题时",
+        "reason": "核已有卡与服务条件，避免重复提交未明确的订单。"
+      },
+      {
+        "id": "ucard-subscribe-chatgpt",
+        "label": "怀疑余额未到卡里",
+        "reason": "逐步核开卡、充值与可扣款余额。"
+      },
+      {
+        "id": "ucard-comparison",
+        "label": "需要算续费成本",
+        "reason": "订阅价格之外，核兑换和卡片固定费。"
+      }
+    ]
+  },
+  "claude-how-to-subscribe": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "chatgpt-subscribe",
+        "reason": "按选卡、付款与订阅状态查问题，服务资格和支付资格分别核对。"
+      },
+      {
+        "id": "ai-reading",
+        "reason": "将账号准备、双语阅读和 AI 订阅接成可核对的使用流程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "chatgpt-which-card",
+        "label": "先查支付条件",
+        "reason": "按本人已有卡与服务地区判断付款准备是否齐全。"
+      },
+      {
+        "id": "ucard-comparison",
+        "label": "核卡片总成本",
+        "reason": "月付年付之外，另算卡片和兑换费用。"
+      },
+      {
+        "id": "chatgpt-how-to-subscribe",
+        "label": "比较另一服务时",
+        "reason": "了解 ChatGPT 的原渠道订阅与权益核对方法。"
+      },
+      {
+        "id": "immersive-translate-guide",
+        "label": "配合外文工作流",
+        "reason": "用双语阅读检查引用资料和专业术语。"
+      }
+    ]
+  },
+  "easyclaw-ai-research-system": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "ai-reading",
+        "reason": "将账号准备、双语阅读和 AI 订阅接成可核对的使用流程。"
+      },
+      {
+        "id": "investment-foundations",
+        "reason": "先分清资产权利、基金结构和购买方式，建立后续比较的基础。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "quarterly-company-checklist",
+        "label": "建立人工核验记录",
+        "reason": "把工具结论写成能被下一季数据检验的判断。"
+      },
+      {
+        "id": "us-earnings-reading",
+        "label": "核对原始报表",
+        "reason": "从收入到现金流验证 AI 摘要中的数字和口径。"
+      },
+      {
+        "id": "micron-business-earnings",
+        "label": "对照美光案例",
+        "reason": "检查产品、产能、毛利和资本开支是否支持分析。"
+      },
+      {
+        "id": "immersive-translate-guide",
+        "label": "阅读英文来源",
+        "reason": "保留原文与译文，对照数据、日期和术语。"
+      }
+    ]
+  },
+  "immersive-translate-guide": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "ai-reading",
+        "reason": "将账号准备、双语阅读和 AI 订阅接成可核对的使用流程。"
+      },
+      {
+        "id": "overseas",
+        "reason": "补齐海外账号、手机号与工具准备，按需要选择入口。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "google-id",
+        "label": "需要账号准备时",
+        "reason": "核对官方登录与恢复方式，不把翻译扩展当账户服务。"
+      },
+      {
+        "id": "us-earnings-reading",
+        "label": "用财报练习核对",
+        "reason": "在真实英文资料中检查收入、利润和现金流口径。"
+      },
+      {
+        "id": "easyclaw-ai-research-system",
+        "label": "进一步做投研整理",
+        "reason": "把双语核对接到资料归纳与持续跟踪。"
+      },
+      {
+        "id": "gamsgo-guide",
+        "label": "考虑付费渠道时",
+        "reason": "先区别官方订阅与第三方交付、续费和售后。"
+      }
+    ]
+  },
+  "memory-hbm-dram-nand": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "micron-business-earnings",
+        "label": "继续研究",
+        "reason": "连接产品、产能取舍与部门毛利，再检验资本开支后的现金。"
+      },
+      {
+        "id": "sk-hynix-history",
+        "label": "补充阅读",
+        "reason": "沿公司发展、资本投入和技术转折理解业务位置与风险。"
+      },
+      {
+        "id": "ai-capex-chain-map",
+        "label": "补充阅读",
+        "reason": "跟随资本开支串起计算、存储、网络与电力，检查各环节约束。"
+      },
+      {
+        "id": "quarterly-company-checklist",
+        "label": "补充阅读",
+        "reason": "保留事实与原判断，再用实际结果逐项验证和修正。"
+      }
+    ],
+    "series": [
+      {
+        "id": "investment-foundations",
+        "reason": "需要补充投资概念时，回到股票、债券和基金的权利与收益基础。"
+      },
+      {
+        "id": "nasdaq-investing",
+        "reason": "想把公司研究放回基金持仓时，继续了解指数权重、组合重叠与持有检查。"
+      }
+    ]
+  },
+  "gpu-asic-industry": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "broadcom-business-earnings",
+        "label": "继续研究",
+        "reason": "连起定制计算、网络与软件业务，再核对收入和现金流。"
+      },
+      {
+        "id": "nvidia-business-earnings",
+        "label": "补充阅读",
+        "reason": "串起计算、网络和系统价值，再对照毛利与现金回款。"
+      },
+      {
+        "id": "cloud-capex-supplier-revenue",
+        "label": "补充阅读",
+        "reason": "跟一笔订单从预付到验收，拆开预算、交付和收入确认的时间差。"
+      },
+      {
+        "id": "ai-capex-chain-map",
+        "label": "补充阅读",
+        "reason": "跟随资本开支串起计算、存储、网络与电力，检查各环节约束。"
+      }
+    ],
+    "series": [
+      {
+        "id": "investment-foundations",
+        "reason": "需要补充投资概念时，回到股票、债券和基金的权利与收益基础。"
+      },
+      {
+        "id": "nasdaq-investing",
+        "reason": "想把公司研究放回基金持仓时，继续了解指数权重、组合重叠与持有检查。"
+      }
+    ]
+  },
+  "cloud-capex-supplier-revenue": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "us-earnings-reading",
+        "label": "继续研究",
+        "reason": "通过真实季度和简化生意，连起收入、各层利润与现金流。"
+      },
+      {
+        "id": "microsoft-ai-earnings",
+        "label": "补充阅读",
+        "reason": "从云与软件账单出发，核对收费、折旧和现金投入。"
+      },
+      {
+        "id": "nvidia-business-earnings",
+        "label": "补充阅读",
+        "reason": "串起计算、网络和系统价值，再对照毛利与现金回款。"
+      },
+      {
+        "id": "ai-capex-chain-map",
+        "label": "补充阅读",
+        "reason": "跟随资本开支串起计算、存储、网络与电力，检查各环节约束。"
+      }
+    ],
+    "series": [
+      {
+        "id": "investment-foundations",
+        "reason": "需要补充投资概念时，回到股票、债券和基金的权利与收益基础。"
+      },
+      {
+        "id": "nasdaq-investing",
+        "reason": "想把公司研究放回基金持仓时，继续了解指数权重、组合重叠与持有检查。"
+      }
+    ]
+  },
+  "tesla-business-earnings": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "quarterly-company-checklist",
+        "label": "继续研究",
+        "reason": "保留事实与原判断，再用实际结果逐项验证和修正。"
+      },
+      {
+        "id": "us-earnings-reading",
+        "label": "补充阅读",
+        "reason": "通过真实季度和简化生意，连起收入、各层利润与现金流。"
+      },
+      {
+        "id": "earnings-expectations-guide",
+        "label": "补充阅读",
+        "reason": "把实际业绩、一致预期和前后两期指引放在同一口径比较。"
+      },
+      {
+        "id": "ai-capex-chain-map",
+        "label": "补充阅读",
+        "reason": "跟随资本开支串起计算、存储、网络与电力，检查各环节约束。"
+      }
+    ],
+    "series": [
+      {
+        "id": "investment-foundations",
+        "reason": "需要补充投资概念时，回到股票、债券和基金的权利与收益基础。"
+      },
+      {
+        "id": "nasdaq-investing",
+        "reason": "想把公司研究放回基金持仓时，继续了解指数权重、组合重叠与持有检查。"
+      }
+    ]
+  },
+  "meta-business-earnings": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "quarterly-company-checklist",
+        "label": "继续研究",
+        "reason": "保留事实与原判断，再用实际结果逐项验证和修正。"
+      },
+      {
+        "id": "alphabet-business-earnings",
+        "label": "补充阅读",
+        "reason": "拆开点击量、单价与分成，再分别核对搜索和云业务利润。"
+      },
+      {
+        "id": "cloud-capex-supplier-revenue",
+        "label": "补充阅读",
+        "reason": "跟一笔订单从预付到验收，拆开预算、交付和收入确认的时间差。"
+      },
+      {
+        "id": "us-earnings-reading",
+        "label": "补充阅读",
+        "reason": "通过真实季度和简化生意，连起收入、各层利润与现金流。"
+      }
+    ],
+    "series": [
+      {
+        "id": "investment-foundations",
+        "reason": "需要补充投资概念时，回到股票、债券和基金的权利与收益基础。"
+      },
+      {
+        "id": "nasdaq-investing",
+        "reason": "想把公司研究放回基金持仓时，继续了解指数权重、组合重叠与持有检查。"
+      }
+    ]
+  },
+  "costco-business-earnings": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "us-earnings-reading",
+        "label": "继续研究",
+        "reason": "通过真实季度和简化生意，连起收入、各层利润与现金流。"
+      },
+      {
+        "id": "buffett-florida-1998-speech",
+        "label": "补充阅读",
+        "reason": "按演讲问答阅读他的判断过程，再回到自己的研究问题。"
+      },
+      {
+        "id": "quarterly-company-checklist",
+        "label": "补充阅读",
+        "reason": "保留事实与原判断，再用实际结果逐项验证和修正。"
+      },
+      {
+        "id": "earnings-expectations-guide",
+        "label": "补充阅读",
+        "reason": "把实际业绩、一致预期和前后两期指引放在同一口径比较。"
+      }
+    ],
+    "series": [
+      {
+        "id": "investment-foundations",
+        "reason": "需要补充投资概念时，回到股票、债券和基金的权利与收益基础。"
+      },
+      {
+        "id": "nasdaq-investing",
+        "reason": "想把公司研究放回基金持仓时，继续了解指数权重、组合重叠与持有检查。"
+      }
+    ]
+  },
+  "apple-business-earnings": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "us-earnings-reading",
+        "label": "继续研究",
+        "reason": "通过真实季度和简化生意，连起收入、各层利润与现金流。"
+      },
+      {
+        "id": "earnings-expectations-guide",
+        "label": "补充阅读",
+        "reason": "把实际业绩、一致预期和前后两期指引放在同一口径比较。"
+      },
+      {
+        "id": "quarterly-company-checklist",
+        "label": "补充阅读",
+        "reason": "保留事实与原判断，再用实际结果逐项验证和修正。"
+      },
+      {
+        "id": "magnificent-seven-holdings",
+        "label": "补充阅读",
+        "reason": "把 MAGS 和 QQQ 的持仓摊开比权重和集中度。"
+      }
+    ],
+    "series": [
+      {
+        "id": "investment-foundations",
+        "reason": "需要补充投资概念时，回到股票、债券和基金的权利与收益基础。"
+      },
+      {
+        "id": "nasdaq-investing",
+        "reason": "想把公司研究放回基金持仓时，继续了解指数权重、组合重叠与持有检查。"
+      }
+    ]
+  },
+  "amazon-business-earnings": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "cloud-capex-supplier-revenue",
+        "label": "继续研究",
+        "reason": "跟一笔订单从预付到验收，拆开预算、交付和收入确认的时间差。"
+      },
+      {
+        "id": "us-earnings-reading",
+        "label": "补充阅读",
+        "reason": "通过真实季度和简化生意，连起收入、各层利润与现金流。"
+      },
+      {
+        "id": "microsoft-ai-earnings",
+        "label": "补充阅读",
+        "reason": "从云与软件账单出发，核对收费、折旧和现金投入。"
+      },
+      {
+        "id": "quarterly-company-checklist",
+        "label": "补充阅读",
+        "reason": "保留事实与原判断，再用实际结果逐项验证和修正。"
+      }
+    ],
+    "series": [
+      {
+        "id": "investment-foundations",
+        "reason": "需要补充投资概念时，回到股票、债券和基金的权利与收益基础。"
+      },
+      {
+        "id": "nasdaq-investing",
+        "reason": "想把公司研究放回基金持仓时，继续了解指数权重、组合重叠与持有检查。"
+      }
+    ]
+  },
+  "alphabet-business-earnings": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "quarterly-company-checklist",
+        "label": "继续研究",
+        "reason": "保留事实与原判断，再用实际结果逐项验证和修正。"
+      },
+      {
+        "id": "meta-business-earnings",
+        "label": "补充阅读",
+        "reason": "拆开广告量价，再检查各业务、折旧与资本支出的影响。"
+      },
+      {
+        "id": "cloud-capex-supplier-revenue",
+        "label": "补充阅读",
+        "reason": "跟一笔订单从预付到验收，拆开预算、交付和收入确认的时间差。"
+      },
+      {
+        "id": "us-earnings-reading",
+        "label": "补充阅读",
+        "reason": "通过真实季度和简化生意，连起收入、各层利润与现金流。"
+      }
+    ],
+    "series": [
+      {
+        "id": "investment-foundations",
+        "reason": "需要补充投资概念时，回到股票、债券和基金的权利与收益基础。"
+      },
+      {
+        "id": "nasdaq-investing",
+        "reason": "想把公司研究放回基金持仓时，继续了解指数权重、组合重叠与持有检查。"
+      }
+    ]
+  },
+  "adobe-business-earnings": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "microsoft-ai-earnings",
+        "label": "继续研究",
+        "reason": "从云与软件账单出发，核对收费、折旧和现金投入。"
+      },
+      {
+        "id": "earnings-expectations-guide",
+        "label": "补充阅读",
+        "reason": "把实际业绩、一致预期和前后两期指引放在同一口径比较。"
+      },
+      {
+        "id": "quarterly-company-checklist",
+        "label": "补充阅读",
+        "reason": "保留事实与原判断，再用实际结果逐项验证和修正。"
+      },
+      {
+        "id": "us-earnings-reading",
+        "label": "补充阅读",
+        "reason": "通过真实季度和简化生意，连起收入、各层利润与现金流。"
+      }
+    ],
+    "series": [
+      {
+        "id": "investment-foundations",
+        "reason": "需要补充投资概念时，回到股票、债券和基金的权利与收益基础。"
+      },
+      {
+        "id": "nasdaq-investing",
+        "reason": "想把公司研究放回基金持仓时，继续了解指数权重、组合重叠与持有检查。"
+      }
+    ]
+  },
+  "us-earnings-reading": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "quarterly-company-checklist",
+        "label": "继续研究",
+        "reason": "保留事实与原判断，再用实际结果逐项验证和修正。"
+      },
+      {
+        "id": "earnings-expectations-guide",
+        "label": "补充阅读",
+        "reason": "把实际业绩、一致预期和前后两期指引放在同一口径比较。"
+      },
+      {
+        "id": "microsoft-ai-earnings",
+        "label": "补充阅读",
+        "reason": "从云与软件账单出发，核对收费、折旧和现金投入。"
+      },
+      {
+        "id": "amazon-business-earnings",
+        "label": "补充阅读",
+        "reason": "从经营分部走到资本开支，区分利润份额与现金留存。"
+      }
+    ],
+    "series": [
+      {
+        "id": "investment-foundations",
+        "reason": "需要补充投资概念时，回到股票、债券和基金的权利与收益基础。"
+      },
+      {
+        "id": "nasdaq-investing",
+        "reason": "想把公司研究放回基金持仓时，继续了解指数权重、组合重叠与持有检查。"
+      }
+    ]
+  },
+  "quarterly-company-checklist": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "earnings-expectations-guide",
+        "label": "继续研究",
+        "reason": "把实际业绩、一致预期和前后两期指引放在同一口径比较。"
+      },
+      {
+        "id": "micron-business-earnings",
+        "label": "补充阅读",
+        "reason": "连接产品、产能取舍与部门毛利，再检验资本开支后的现金。"
+      },
+      {
+        "id": "easyclaw-ai-research-system",
+        "label": "补充阅读",
+        "reason": "了解选股、公司分析和自动监控如何配合，明确人工核验的环节。"
+      },
+      {
+        "id": "nasdaq-fund-company-earnings",
+        "label": "补充阅读",
+        "reason": "从持仓权重走到公司业绩，计算收入变化如何传到组合回报。"
+      }
+    ],
+    "series": [
+      {
+        "id": "investment-foundations",
+        "reason": "需要补充投资概念时，回到股票、债券和基金的权利与收益基础。"
+      },
+      {
+        "id": "nasdaq-investing",
+        "reason": "想把公司研究放回基金持仓时，继续了解指数权重、组合重叠与持有检查。"
+      }
+    ]
+  },
+  "earnings-expectations-guide": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "us-earnings-reading",
+        "label": "继续研究",
+        "reason": "通过真实季度和简化生意，连起收入、各层利润与现金流。"
+      },
+      {
+        "id": "quarterly-company-checklist",
+        "label": "补充阅读",
+        "reason": "保留事实与原判断，再用实际结果逐项验证和修正。"
+      },
+      {
+        "id": "microsoft-ai-earnings",
+        "label": "补充阅读",
+        "reason": "从云与软件账单出发，核对收费、折旧和现金投入。"
+      },
+      {
+        "id": "micron-business-earnings",
+        "label": "补充阅读",
+        "reason": "连接产品、产能取舍与部门毛利，再检验资本开支后的现金。"
+      }
+    ],
+    "series": [
+      {
+        "id": "investment-foundations",
+        "reason": "需要补充投资概念时，回到股票、债券和基金的权利与收益基础。"
+      },
+      {
+        "id": "nasdaq-investing",
+        "reason": "想把公司研究放回基金持仓时，继续了解指数权重、组合重叠与持有检查。"
+      }
+    ]
+  },
+  "nvidia-business-earnings": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "gpu-asic-industry",
+        "label": "继续研究",
+        "reason": "把开发费、有效请求量和任务寿命放进同一笔成本计算。"
+      },
+      {
+        "id": "cloud-capex-supplier-revenue",
+        "label": "补充阅读",
+        "reason": "跟一笔订单从预付到验收，拆开预算、交付和收入确认的时间差。"
+      },
+      {
+        "id": "quarterly-company-checklist",
+        "label": "补充阅读",
+        "reason": "保留事实与原判断，再用实际结果逐项验证和修正。"
+      },
+      {
+        "id": "memory-hbm-dram-nand",
+        "label": "补充阅读",
+        "reason": "从晶圆用途和产能取舍入手，再核对能够验证变化的销售数据。"
+      }
+    ],
+    "series": [
+      {
+        "id": "investment-foundations",
+        "reason": "需要补充投资概念时，回到股票、债券和基金的权利与收益基础。"
+      },
+      {
+        "id": "nasdaq-investing",
+        "reason": "想把公司研究放回基金持仓时，继续了解指数权重、组合重叠与持有检查。"
+      }
+    ]
+  },
+  "microsoft-ai-earnings": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "cloud-capex-supplier-revenue",
+        "label": "继续研究",
+        "reason": "跟一笔订单从预付到验收，拆开预算、交付和收入确认的时间差。"
+      },
+      {
+        "id": "adobe-business-earnings",
+        "label": "补充阅读",
+        "reason": "沿套餐、席位与额外用量，核对 AI 指标和数字媒体 ARR。"
+      },
+      {
+        "id": "quarterly-company-checklist",
+        "label": "补充阅读",
+        "reason": "保留事实与原判断，再用实际结果逐项验证和修正。"
+      },
+      {
+        "id": "amazon-business-earnings",
+        "label": "补充阅读",
+        "reason": "从经营分部走到资本开支，区分利润份额与现金留存。"
+      }
+    ],
+    "series": [
+      {
+        "id": "investment-foundations",
+        "reason": "需要补充投资概念时，回到股票、债券和基金的权利与收益基础。"
+      },
+      {
+        "id": "nasdaq-investing",
+        "reason": "想把公司研究放回基金持仓时，继续了解指数权重、组合重叠与持有检查。"
+      }
+    ]
+  },
+  "micron-business-earnings": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "quarterly-company-checklist",
+        "label": "继续研究",
+        "reason": "保留事实与原判断，再用实际结果逐项验证和修正。"
+      },
+      {
+        "id": "memory-hbm-dram-nand",
+        "label": "补充阅读",
+        "reason": "从晶圆用途和产能取舍入手，再核对能够验证变化的销售数据。"
+      },
+      {
+        "id": "sk-hynix-history",
+        "label": "补充阅读",
+        "reason": "沿公司发展、资本投入和技术转折理解业务位置与风险。"
+      },
+      {
+        "id": "earnings-expectations-guide",
+        "label": "补充阅读",
+        "reason": "把实际业绩、一致预期和前后两期指引放在同一口径比较。"
+      }
+    ],
+    "series": [
+      {
+        "id": "investment-foundations",
+        "reason": "需要补充投资概念时，回到股票、债券和基金的权利与收益基础。"
+      },
+      {
+        "id": "nasdaq-investing",
+        "reason": "想把公司研究放回基金持仓时，继续了解指数权重、组合重叠与持有检查。"
+      }
+    ]
+  },
+  "broadcom-business-earnings": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "cloud-capex-supplier-revenue",
+        "label": "继续研究",
+        "reason": "跟一笔订单从预付到验收，拆开预算、交付和收入确认的时间差。"
+      },
+      {
+        "id": "gpu-asic-industry",
+        "label": "补充阅读",
+        "reason": "把开发费、有效请求量和任务寿命放进同一笔成本计算。"
+      },
+      {
+        "id": "nvidia-business-earnings",
+        "label": "补充阅读",
+        "reason": "串起计算、网络和系统价值，再对照毛利与现金回款。"
+      },
+      {
+        "id": "quarterly-company-checklist",
+        "label": "补充阅读",
+        "reason": "保留事实与原判断，再用实际结果逐项验证和修正。"
+      }
+    ],
+    "series": [
+      {
+        "id": "investment-foundations",
+        "reason": "需要补充投资概念时，回到股票、债券和基金的权利与收益基础。"
+      },
+      {
+        "id": "nasdaq-investing",
+        "reason": "想把公司研究放回基金持仓时，继续了解指数权重、组合重叠与持有检查。"
+      }
+    ]
+  },
+  "ai-bubble-45-days": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "quarterly-company-checklist",
+        "label": "继续研究",
+        "reason": "保留事实与原判断，再用实际结果逐项验证和修正。"
+      },
+      {
+        "id": "VIP001",
+        "label": "补充阅读",
+        "reason": "按这期手记的分析时点，梳理美债、油价和风险资产的观察逻辑。"
+      },
+      {
+        "id": "ai-capex-chain-map",
+        "label": "补充阅读",
+        "reason": "跟随资本开支串起计算、存储、网络与电力，检查各环节约束。"
+      },
+      {
+        "id": "VIP002",
+        "label": "补充阅读",
+        "reason": "沿利率传导和历史周期，理解不同资产的观察线索。"
+      }
+    ],
+    "series": [
+      {
+        "id": "investment-foundations",
+        "reason": "需要补充投资概念时，回到股票、债券和基金的权利与收益基础。"
+      },
+      {
+        "id": "nasdaq-investing",
+        "reason": "想把公司研究放回基金持仓时，继续了解指数权重、组合重叠与持有检查。"
+      }
+    ]
+  },
+  "VIP002": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "earnings-expectations-guide",
+        "label": "继续研究",
+        "reason": "把实际业绩、一致预期和前后两期指引放在同一口径比较。"
+      },
+      {
+        "id": "VIP001",
+        "label": "补充阅读",
+        "reason": "按这期手记的分析时点，梳理美债、油价和风险资产的观察逻辑。"
+      },
+      {
+        "id": "etf-historical-drawdowns",
+        "label": "补充阅读",
+        "reason": "同时看历史跌幅与恢复时间，再换算成自己的资金压力。"
+      },
+      {
+        "id": "ai-bubble-45-days",
+        "label": "补充阅读",
+        "reason": "对照回调复盘与经营线索，分开已经反映和仍待验证的判断。"
+      }
+    ],
+    "series": [
+      {
+        "id": "investment-foundations",
+        "reason": "需要补充投资概念时，回到股票、债券和基金的权利与收益基础。"
+      },
+      {
+        "id": "nasdaq-investing",
+        "reason": "想把公司研究放回基金持仓时，继续了解指数权重、组合重叠与持有检查。"
+      }
+    ]
+  },
+  "VIP001": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "ai-bubble-45-days",
+        "label": "继续研究",
+        "reason": "对照回调复盘与经营线索，分开已经反映和仍待验证的判断。"
+      },
+      {
+        "id": "VIP002",
+        "label": "补充阅读",
+        "reason": "沿利率传导和历史周期，理解不同资产的观察线索。"
+      },
+      {
+        "id": "quarterly-company-checklist",
+        "label": "补充阅读",
+        "reason": "保留事实与原判断，再用实际结果逐项验证和修正。"
+      },
+      {
+        "id": "etf-historical-drawdowns",
+        "label": "补充阅读",
+        "reason": "同时看历史跌幅与恢复时间，再换算成自己的资金压力。"
+      }
+    ],
+    "series": [
+      {
+        "id": "investment-foundations",
+        "reason": "需要补充投资概念时，回到股票、债券和基金的权利与收益基础。"
+      },
+      {
+        "id": "nasdaq-investing",
+        "reason": "想把公司研究放回基金持仓时，继续了解指数权重、组合重叠与持有检查。"
+      }
+    ]
+  },
+  "ai-capex-chain-map": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "cloud-capex-supplier-revenue",
+        "label": "继续研究",
+        "reason": "跟一笔订单从预付到验收，拆开预算、交付和收入确认的时间差。"
+      },
+      {
+        "id": "gpu-asic-industry",
+        "label": "补充阅读",
+        "reason": "把开发费、有效请求量和任务寿命放进同一笔成本计算。"
+      },
+      {
+        "id": "memory-hbm-dram-nand",
+        "label": "补充阅读",
+        "reason": "从晶圆用途和产能取舍入手，再核对能够验证变化的销售数据。"
+      },
+      {
+        "id": "microsoft-ai-earnings",
+        "label": "补充阅读",
+        "reason": "从云与软件账单出发，核对收费、折旧和现金投入。"
+      }
+    ],
+    "series": [
+      {
+        "id": "investment-foundations",
+        "reason": "需要补充投资概念时，回到股票、债券和基金的权利与收益基础。"
+      },
+      {
+        "id": "nasdaq-investing",
+        "reason": "想把公司研究放回基金持仓时，继续了解指数权重、组合重叠与持有检查。"
+      }
+    ]
+  },
+  "sk-hynix-history": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "memory-hbm-dram-nand",
+        "label": "继续研究",
+        "reason": "从晶圆用途和产能取舍入手，再核对能够验证变化的销售数据。"
+      },
+      {
+        "id": "micron-business-earnings",
+        "label": "补充阅读",
+        "reason": "连接产品、产能取舍与部门毛利，再检验资本开支后的现金。"
+      },
+      {
+        "id": "quarterly-company-checklist",
+        "label": "补充阅读",
+        "reason": "保留事实与原判断，再用实际结果逐项验证和修正。"
+      },
+      {
+        "id": "ai-capex-chain-map",
+        "label": "补充阅读",
+        "reason": "跟随资本开支串起计算、存储、网络与电力，检查各环节约束。"
+      }
+    ],
+    "series": [
+      {
+        "id": "investment-foundations",
+        "reason": "需要补充投资概念时，回到股票、债券和基金的权利与收益基础。"
+      },
+      {
+        "id": "nasdaq-investing",
+        "reason": "想把公司研究放回基金持仓时，继续了解指数权重、组合重叠与持有检查。"
+      }
+    ]
+  },
+  "space-industry-top10-2026": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "quarterly-company-checklist",
+        "label": "继续研究",
+        "reason": "保留事实与原判断，再用实际结果逐项验证和修正。"
+      },
+      {
+        "id": "spacex-how-to-buy",
+        "label": "补充阅读",
+        "reason": "先辨认账户交易权限和产品权利，再对应具体渠道。"
+      },
+      {
+        "id": "us-earnings-reading",
+        "label": "补充阅读",
+        "reason": "通过真实季度和简化生意，连起收入、各层利润与现金流。"
+      },
+      {
+        "id": "earnings-expectations-guide",
+        "label": "补充阅读",
+        "reason": "把实际业绩、一致预期和前后两期指引放在同一口径比较。"
+      }
+    ],
+    "series": [
+      {
+        "id": "investment-foundations",
+        "reason": "需要补充投资概念时，回到股票、债券和基金的权利与收益基础。"
+      },
+      {
+        "id": "nasdaq-investing",
+        "reason": "想把公司研究放回基金持仓时，继续了解指数权重、组合重叠与持有检查。"
+      }
+    ]
+  },
+  "buffett-florida-1998-speech": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "costco-business-earnings",
+        "label": "继续研究",
+        "reason": "从商品周转与低价看会员价值，再核对客流和续费率。"
+      },
+      {
+        "id": "us-earnings-reading",
+        "label": "补充阅读",
+        "reason": "通过真实季度和简化生意，连起收入、各层利润与现金流。"
+      },
+      {
+        "id": "quarterly-company-checklist",
+        "label": "补充阅读",
+        "reason": "保留事实与原判断，再用实际结果逐项验证和修正。"
+      },
+      {
+        "id": "broadcom-business-earnings",
+        "label": "补充阅读",
+        "reason": "连起定制计算、网络与软件业务，再核对收入和现金流。"
+      }
+    ],
+    "series": [
+      {
+        "id": "investment-foundations",
+        "reason": "需要补充投资概念时，回到股票、债券和基金的权利与收益基础。"
+      },
+      {
+        "id": "nasdaq-investing",
+        "reason": "想把公司研究放回基金持仓时，继续了解指数权重、组合重叠与持有检查。"
+      }
+    ]
+  },
+  "spacex-how-to-buy": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "us-stock-zero-to-one",
+        "reason": "按账户准备、交易和资金状态理解美股操作，不把开户当成投资判断。"
+      },
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "us-stock-first-order",
+        "label": "账户与产品确认后",
+        "reason": "按报价、数量、时段和成交记录核对第一笔订单。"
+      },
+      {
+        "id": "us-stock-platform-comparison",
+        "label": "仍未选定账户",
+        "reason": "比较资金路径与实际持有权利，开户仍按本人资格。"
+      },
+      {
+        "id": "tokenized-us-stocks",
+        "label": "看到同名代币时",
+        "reason": "分清股份、基金份额与代币价格敞口。"
+      },
+      {
+        "id": "space-industry-top10-2026",
+        "label": "继续了解公司业务",
+        "reason": "从发射、通信和数据用途理解航天行业的不同生意。"
+      }
+    ]
+  },
+  "anthropic-how-to-buy": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "us-stock-zero-to-one",
+        "reason": "按账户准备、交易和资金状态理解美股操作，不把开户当成投资判断。"
+      },
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "us-stock-first-order",
+        "label": "已确认证券权限",
+        "reason": "核代码、交易时段、数量与实际成交状态。"
+      },
+      {
+        "id": "tokenized-us-stocks",
+        "label": "比较 xANT 或 rANT 时",
+        "reason": "区分代币产品与普通股份，资格和退出规则分别核对。"
+      },
+      {
+        "id": "anthropic-ipo",
+        "label": "回看发行阶段",
+        "reason": "理解发行价、估值与募资规模，公开轮按历史复盘阅读。"
+      },
+      {
+        "id": "us-stock-platform-comparison",
+        "label": "还没有合适账户",
+        "reason": "按资产权利与资金路径选择本人可用入口。"
+      }
+    ]
+  },
+  "anthropic-ipo": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "us-stock-zero-to-one",
+        "reason": "按账户准备、交易和资金状态理解美股操作，不把开户当成投资判断。"
+      },
+      {
+        "id": "investment-foundations",
+        "reason": "先分清资产权利、基金结构和购买方式，建立后续比较的基础。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "anthropic-how-to-buy",
+        "label": "发行结束后看路径",
+        "reason": "分清证券股份和代币入口，不沿用历史认购窗口。"
+      },
+      {
+        "id": "earnings-expectations-guide",
+        "label": "判断估值预期",
+        "reason": "把实际收入、公司指引与价格隐含预期分开。"
+      },
+      {
+        "id": "tokenized-us-stocks",
+        "label": "辨认产品权利",
+        "reason": "同名产品不自动拥有投票权和股息权利。"
+      },
+      {
+        "id": "quarterly-company-checklist",
+        "label": "留下后续检查点",
+        "reason": "将发行时的判断保存，等真实经营数据逐项核验。"
+      }
+    ]
+  },
+  "us-stock-start": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "us-stock-zero-to-one",
+        "reason": "按账户准备、交易和资金状态理解美股操作，不把开户当成投资判断。"
+      },
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "us-stock-platform-comparison",
+        "label": "先选账户路径",
+        "reason": "按已有资金、本人资格和想持有的资产权利比较。"
+      },
+      {
+        "id": "bank-account-preparation",
+        "label": "准备银行资料",
+        "reason": "核真实身份、同名账户与汇款所需材料。"
+      },
+      {
+        "id": "us-stock-account-basics",
+        "label": "已有账户时",
+        "reason": "分清总资产、现金与购买力，再决定是否下单。"
+      },
+      {
+        "id": "us-stock-money-status",
+        "label": "资金已经汇出时",
+        "reason": "从银行回单追到券商记账与可用状态。"
+      }
+    ]
+  },
+  "us-stock-account-basics": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "us-stock-zero-to-one",
+        "reason": "按账户准备、交易和资金状态理解美股操作，不把开户当成投资判断。"
+      },
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "us-stock-first-order",
+        "label": "资金确认后",
+        "reason": "用一笔限价买单核报价、数量和实际成交。"
+      },
+      {
+        "id": "us-stock-money-status",
+        "label": "钱仍不能用时",
+        "reason": "区分汇入、记账、结算与可提现状态。"
+      },
+      {
+        "id": "bank-broker-funding-details",
+        "label": "入金还未匹配",
+        "reason": "对照同名关系、币种与附言，查原笔回单。"
+      },
+      {
+        "id": "indexStock",
+        "label": "需要辨认资产时",
+        "reason": "分清股票、基金份额与指数，避免在错误产品下单。"
+      }
+    ]
+  },
+  "us-stock-first-order": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "us-stock-zero-to-one",
+        "reason": "按账户准备、交易和资金状态理解美股操作，不把开户当成投资判断。"
+      },
+      {
+        "id": "investment-foundations",
+        "reason": "先分清资产权利、基金结构和购买方式，建立后续比较的基础。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "us-stock-money-status",
+        "label": "成交以后",
+        "reason": "继续核结算、可提现资金与银行回款。"
+      },
+      {
+        "id": "us-stock-account-basics",
+        "label": "提示资金不足时",
+        "reason": "回查现金币种、占用和是否形成借款。"
+      },
+      {
+        "id": "us-earnings-reading",
+        "label": "持有公司后",
+        "reason": "从真实财报建立经营判断，不只跟踪价格。"
+      },
+      {
+        "id": "index-qa-2",
+        "label": "持有的是指数基金",
+        "reason": "按资金用途、组合比例和用钱时间做检查。"
+      }
+    ]
+  },
+  "us-stock-money-status": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "us-stock-zero-to-one",
+        "reason": "按账户准备、交易和资金状态理解美股操作，不把开户当成投资判断。"
+      },
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "us-stock-account-basics",
+        "label": "已记账但不能用",
+        "reason": "核现金币种、购买力、结算和借款状态。"
+      },
+      {
+        "id": "bank-broker-funding-details",
+        "label": "查原笔汇款",
+        "reason": "按收款资料、附言和回单定位券商未匹配款项。"
+      },
+      {
+        "id": "us-stock-first-order",
+        "label": "资金可用后",
+        "reason": "按订单状态核成交，提交成功并不代表已经买入。"
+      },
+      {
+        "id": "bank-fx-transfer-cost",
+        "label": "净收到金额不同",
+        "reason": "把换汇、汇出、中间行和收款费用分开。"
+      }
+    ]
+  },
+  "bank-account-preparation": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "hk-stock-funding",
+        "reason": "按真实开户条件、银行账户和券商入金顺序查阅。"
+      },
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "hk-bank-comparison",
+        "label": "用途和材料明确后",
+        "reason": "按申请方式、维护成本和收付款需求比较具体银行。"
+      },
+      {
+        "id": "bank-fx-transfer-cost",
+        "label": "算全程成本",
+        "reason": "开户月费之外，另算换汇、汇出与收款费用。"
+      },
+      {
+        "id": "wise-witness-guide",
+        "label": "不方便出境时",
+        "reason": "核不同见证方案的材料、留存和服务条件。"
+      },
+      {
+        "id": "bank-broker-funding-details",
+        "label": "打算入金券商时",
+        "reason": "先读收款方要求，再确定银行与通道是否匹配。"
+      }
+    ]
+  },
+  "bank-fx-transfer-cost": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      },
+      {
+        "id": "hk-stock-funding",
+        "reason": "按真实开户条件、银行账户和券商入金顺序查阅。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "bank-broker-funding-details",
+        "label": "准备实际汇款",
+        "reason": "算清报价后，核币种、收款主体、账户与附言。"
+      },
+      {
+        "id": "hk-bank-home-remittance",
+        "label": "计划汇回内地时",
+        "reason": "按两家银行的实际受理范围核对净入账。"
+      },
+      {
+        "id": "us-stock-money-status",
+        "label": "已汇出但不能交易",
+        "reason": "从银行回单查到券商记账和结算状态。"
+      },
+      {
+        "id": "hsbc-fee",
+        "label": "也有账户维护费时",
+        "reason": "将长期持有账户的费用与单次汇款成本分开。"
+      }
+    ]
+  },
+  "bank-broker-funding-details": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      },
+      {
+        "id": "hk-stock-funding",
+        "reason": "按真实开户条件、银行账户和券商入金顺序查阅。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "us-stock-money-status",
+        "label": "已经汇出后",
+        "reason": "沿回单、券商记账和可交易余额确认原笔进度。"
+      },
+      {
+        "id": "bank-fx-transfer-cost",
+        "label": "净收金额不同",
+        "reason": "分开核汇率价差、途中扣费与收款费用。"
+      },
+      {
+        "id": "safepal-za-ibkr-funding",
+        "label": "使用众安或 Fiat24 时",
+        "reason": "本人两端条件确认后，对照盈透的 EUR 或 USD 入金记录。"
+      },
+      {
+        "id": "ifas-fuxing",
+        "label": "使用复星账户时",
+        "reason": "对照众安 eDDA 或 iFAST 汇款，其他券商不能照抄字段。"
+      }
+    ]
+  },
+  "us-stock-platform-comparison": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "us-stock-zero-to-one",
+        "reason": "按账户准备、交易和资金状态理解美股操作，不把开户当成投资判断。"
+      },
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "bbae-schwab-ibkr-comparison",
+        "label": "比较美资券商",
+        "reason": "将具体实体、资格、产品与入出金成本放在一起。"
+      },
+      {
+        "id": "hk-sg-broker-comparison",
+        "label": "比较港新券商",
+        "reason": "按真实开户条件与资金通道缩小候选。"
+      },
+      {
+        "id": "bit-comparison",
+        "label": "考虑 BIT 时",
+        "reason": "先核证券账户结构，再比较稳定币与银行资金路径。"
+      },
+      {
+        "id": "nasdaq-investment-guide",
+        "label": "只需指数基金时",
+        "reason": "比较人民币与境外基金入口，不必先增加多个账户。"
+      }
+    ]
+  },
+  "bbae-schwab-ibkr-comparison": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      },
+      {
+        "id": "us-stock-zero-to-one",
+        "reason": "按账户准备、交易和资金状态理解美股操作，不把开户当成投资判断。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "bank-broker-funding-details",
+        "label": "先核资金能否衔接",
+        "reason": "比较结束后，确认候选券商接受的币种、来源与附言。"
+      },
+      {
+        "id": "BBAE",
+        "label": "选定 BBAE 时",
+        "reason": "按本人资格进入开户和同名入金流程。"
+      },
+      {
+        "id": "jiaxin",
+        "label": "选定嘉信时",
+        "reason": "准备身份、地址与税务资料，再跟进审核。"
+      },
+      {
+        "id": "IBKR",
+        "label": "选定 IBKR 时",
+        "reason": "分别确认申请获批、存款通知和真实到账。"
+      }
+    ]
+  },
+  "hk-sg-broker-comparison": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "hk-stock-funding",
+        "reason": "按真实开户条件、银行账户和券商入金顺序查阅。"
+      },
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "bank-broker-funding-details",
+        "label": "先核入金条件",
+        "reason": "比较候选后检查本人银行与券商是否接受同一通道。"
+      },
+      {
+        "id": "futu-broker",
+        "label": "选择复星时",
+        "reason": "按材料与权限提交申请，再衔接入金教程。"
+      },
+      {
+        "id": "zhifu",
+        "label": "选择致富时",
+        "reason": "区分开户、佣金政策与奖励审核。"
+      },
+      {
+        "id": "usmart-sg",
+        "label": "选择盈立新加坡时",
+        "reason": "确认是 SG 实体和 App，再核证件与地址材料。"
+      }
+    ]
+  },
+  "hk-bank-comparison": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "hk-stock-funding",
+        "reason": "按真实开户条件、银行账户和券商入金顺序查阅。"
+      },
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "huifeng-register",
+        "label": "考虑汇丰时",
+        "reason": "先理解维护费用，再对照真实申请资料。"
+      },
+      {
+        "id": "bank-account-preparation",
+        "label": "缩小候选之前",
+        "reason": "核签约实体、用途、材料与获批后的启用条件。"
+      },
+      {
+        "id": "zhongan-register",
+        "label": "考虑众安时",
+        "reason": "核访港材料、本人银行卡验证与补件流程。"
+      },
+      {
+        "id": "wise-witness-guide",
+        "label": "需要见证申请时",
+        "reason": "分别核银行资格、网点、资产留存与渠道服务费。"
+      }
+    ]
+  },
+  "wise-witness-guide": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "hk-stock-funding",
+        "reason": "按真实开户条件、银行账户和券商入金顺序查阅。"
+      },
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "bank-account-preparation",
+        "label": "联系办理前",
+        "reason": "先整理真实用途、身份与地址材料，分清签约主体。"
+      },
+      {
+        "id": "jianzheng",
+        "label": "比较方案条款",
+        "reason": "逐项核资料、资金门槛、费用与激活，不混用报价。"
+      },
+      {
+        "id": "zhongying-register",
+        "label": "目标是中银香港时",
+        "reason": "对照账户与本人申请资料，访港流程不等于见证流程。"
+      },
+      {
+        "id": "bank-fx-transfer-cost",
+        "label": "评估后续使用",
+        "reason": "将维护成本与未来换汇、转账费用一起考虑。"
+      }
+    ]
+  },
+  "jianzheng": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "hk-stock-funding",
+        "reason": "按真实开户条件、银行账户和券商入金顺序查阅。"
+      },
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "wise-witness-guide",
+        "label": "进入方案核对",
+        "reason": "查银行、办理入口和各项留存与服务条件。"
+      },
+      {
+        "id": "bank-account-preparation",
+        "label": "准备提交材料",
+        "reason": "如实说明身份、地址和账户用途，委托不能替代本人审核。"
+      },
+      {
+        "id": "hk-bank-comparison",
+        "label": "仍在选银行",
+        "reason": "按真实开户用途与长期维护成本缩小银行候选。"
+      },
+      {
+        "id": "hsbc-fee",
+        "label": "涉及汇丰方案时",
+        "reason": "开户成本之外，单独核低结存费的适用身份与计算周期。"
+      }
+    ]
+  },
+  "huifeng-register": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "hk-stock-funding",
+        "reason": "按真实开户条件、银行账户和券商入金顺序查阅。"
+      },
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "hsbc-fee",
+        "label": "开户后核维护成本",
+        "reason": "按本人身份和三个月平均总值核月费，而不只看某日余额。"
+      },
+      {
+        "id": "hk-bank-home-remittance",
+        "label": "需要汇回内地时",
+        "reason": "先核两行渠道，再把汇出与入账记录对齐。"
+      },
+      {
+        "id": "bank-broker-funding-details",
+        "label": "需要入金券商时",
+        "reason": "按目标券商的实时收款指引核同名、币种与附言。"
+      },
+      {
+        "id": "bank-fx-transfer-cost",
+        "label": "比较汇款报价",
+        "reason": "将汇率和所有扣费合到同一笔预算。"
+      }
+    ]
+  },
+  "hsbc-fee": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "hk-stock-funding",
+        "reason": "按真实开户条件、银行账户和券商入金顺序查阅。"
+      },
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "bank-fx-transfer-cost",
+        "label": "继续算使用成本",
+        "reason": "将低结存费与换汇、汇款的单次费用分别预算。"
+      },
+      {
+        "id": "huifeng-register",
+        "label": "回查账户身份",
+        "reason": "核实际账户与申请身份，避免套用另一类客户费表。"
+      },
+      {
+        "id": "hk-bank-comparison",
+        "label": "需要比较账户时",
+        "reason": "按用途和总维护成本比较，不只看开户奖励。"
+      },
+      {
+        "id": "hk-bank-home-remittance",
+        "label": "准备转出资金时",
+        "reason": "先核受理用途、收款信息和两端净额。"
+      }
+    ]
+  },
+  "hk-bank-home-remittance": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "hk-stock-funding",
+        "reason": "按真实开户条件、银行账户和券商入金顺序查阅。"
+      },
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "bank-fx-transfer-cost",
+        "label": "收到后算总成本",
+        "reason": "用两端回单核净收与实际汇率，费用不重复扣。"
+      },
+      {
+        "id": "bank-account-preparation",
+        "label": "需要补材料时",
+        "reason": "核账户主体、真实用途与提交给银行的资料。"
+      },
+      {
+        "id": "jianhang",
+        "label": "所用渠道是建行亚洲时",
+        "reason": "核 e 账户启用与具体转账通道，不混同内地建行。"
+      },
+      {
+        "id": "safepal-bank-remittance",
+        "label": "原资金来自 Fiat24 时",
+        "reason": "参照另一条历史路径识别链上、支付账户与银行结汇的分界。"
+      }
+    ]
+  },
+  "safepal-za-ibkr-funding": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "按实际用途查交易所、钱包与支付工具，不需要依次开通所有产品。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "us-stock-account-basics",
+        "label": "盈透已记账后",
+        "reason": "先核币种、现金与购买力，避免无意借款。"
+      },
+      {
+        "id": "us-stock-money-status",
+        "label": "尚未可交易时",
+        "reason": "沿银行、券商记账和结算状态定位原笔资金。"
+      },
+      {
+        "id": "bank-broker-funding-details",
+        "label": "收款字段拿不准",
+        "reason": "回查存款通知、虚拟账户与附言的不同作用。"
+      },
+      {
+        "id": "bank-fx-transfer-cost",
+        "label": "复算真实成本",
+        "reason": "将充值、兑换与汇款实际费用逐笔对齐。"
+      }
+    ]
+  },
+  "safepal-bank-remittance": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "按实际用途查交易所、钱包与支付工具，不需要依次开通所有产品。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "bank-fx-transfer-cost",
+        "label": "对齐最终净收",
+        "reason": "把链上充值、兑换、银行转款与结汇分开计算。"
+      },
+      {
+        "id": "crypto-explorer-reading",
+        "label": "卡在链上转入时",
+        "reason": "用原 TxID 核网络、接收方和实际数量。"
+      },
+      {
+        "id": "hk-bank-home-remittance",
+        "label": "另走香港银行回程时",
+        "reason": "核该通道独立的用途与受理条件，不套 Fiat24 流程。"
+      },
+      {
+        "id": "safepal-vcard",
+        "label": "回查账户准备",
+        "reason": "区分钱包、Fiat24 支付账户和卡片，各自确认可用状态。"
+      }
+    ]
+  },
+  "bit-comparison": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      },
+      {
+        "id": "crypto-basics",
+        "reason": "补齐资产、交易、转账与保管基础，按当前问题找到对应课程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "us-stock-account-basics",
+        "label": "账户已开好时",
+        "reason": "先分清余额、购买力和借款，再提交订单。"
+      },
+      {
+        "id": "bit-account-guide",
+        "label": "决定申请之前",
+        "reason": "按本人资格核产品与开户资料，银行和稳定币入金分别检查。"
+      },
+      {
+        "id": "bbae-schwab-ibkr-comparison",
+        "label": "比较传统券商",
+        "reason": "用相同订单与资金路径核费用和服务差异。"
+      },
+      {
+        "id": "tokenized-us-stocks",
+        "label": "辨认同名股票产品",
+        "reason": "证券股份与交易所代币的权利不能混用。"
+      }
+    ]
+  },
+  "bit-account-guide": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      },
+      {
+        "id": "crypto-basics",
+        "reason": "补齐资产、交易、转账与保管基础，按当前问题找到对应课程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "bit-comparison",
+        "label": "第二篇 · 比较账户",
+        "reason": "核 BIT 与传统券商的费用、资金路径和持有权益。"
+      },
+      {
+        "id": "us-stock-account-basics",
+        "label": "已到账以后",
+        "reason": "分清钱包余额、证券可用现金和购买力。"
+      },
+      {
+        "id": "us-stock-first-order",
+        "label": "准备第一笔订单",
+        "reason": "核代码、报价、数量和累计成交结果。"
+      },
+      {
+        "id": "crypto-explorer-reading",
+        "label": "稳定币未入账时",
+        "reason": "沿原笔 TxID 核链上接收与平台记账，不追加验证转账。"
+      }
+    ]
+  },
+  "IBKR": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      },
+      {
+        "id": "us-stock-zero-to-one",
+        "reason": "按账户准备、交易和资金状态理解美股操作，不把开户当成投资判断。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "bank-broker-funding-details",
+        "label": "申请获批后",
+        "reason": "先从盈透取得本人的币种与收款指引，再发起汇款。"
+      },
+      {
+        "id": "safepal-za-ibkr-funding",
+        "label": "使用对应银行时",
+        "reason": "核双方可用条件后，对照众安或 Fiat24 的历史入金流程。"
+      },
+      {
+        "id": "us-stock-account-basics",
+        "label": "余额显示后",
+        "reason": "区分现金币种、结算和购买力，确认订单是否会借款。"
+      },
+      {
+        "id": "w8ben-investor",
+        "label": "填写税务表时",
+        "reason": "对照身份、税号与协定字段，不能照抄他人资格。"
+      }
+    ]
+  },
+  "BBAE": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      },
+      {
+        "id": "us-stock-zero-to-one",
+        "reason": "按账户准备、交易和资金状态理解美股操作，不把开户当成投资判断。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "bank-broker-funding-details",
+        "label": "准备电汇时",
+        "reason": "从本人券商账户取收款资料，核同名与附言。"
+      },
+      {
+        "id": "us-stock-money-status",
+        "label": "电汇或转仓已提交",
+        "reason": "按原记录区分处理中、记账与可用资产。"
+      },
+      {
+        "id": "us-stock-account-basics",
+        "label": "准备下单前",
+        "reason": "核实际现金币种与购买力，不把资产总额当现金。"
+      },
+      {
+        "id": "w8ben-investor",
+        "label": "税务表需要更新",
+        "reason": "按真实身份和收入类型检查认证字段与更新条件。"
+      }
+    ]
+  },
+  "jiaxin": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      },
+      {
+        "id": "us-stock-zero-to-one",
+        "reason": "按账户准备、交易和资金状态理解美股操作，不把开户当成投资判断。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "bank-broker-funding-details",
+        "label": "账户获批后",
+        "reason": "按嘉信提供的收款资料核电汇与附言。"
+      },
+      {
+        "id": "w8ben-investor",
+        "label": "核税务表",
+        "reason": "逐栏区分居住地址、税号和协定资格。"
+      },
+      {
+        "id": "us-stock-account-basics",
+        "label": "到账以后",
+        "reason": "看已结算现金与购买力，按需要申请权限。"
+      },
+      {
+        "id": "us-stock-first-order",
+        "label": "开始交易前",
+        "reason": "核产品、报价和订单状态，不把提交当成交。"
+      }
+    ]
+  },
+  "diyi": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      },
+      {
+        "id": "us-stock-zero-to-one",
+        "reason": "按账户准备、交易和资金状态理解美股操作，不把开户当成投资判断。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "bank-broker-funding-details",
+        "label": "准备首次入金",
+        "reason": "核券商当前接受的来源、币种和收款字段。"
+      },
+      {
+        "id": "w8ben-investor",
+        "label": "提交税务资料时",
+        "reason": "按本人身份填写税号与认证，不照抄示例。"
+      },
+      {
+        "id": "us-stock-account-basics",
+        "label": "账户有余额时",
+        "reason": "分清总资产、现金与可交易金额。"
+      },
+      {
+        "id": "us-stock-first-order",
+        "label": "准备第一笔交易",
+        "reason": "按订单数量、价格、有效期和成交记录核结果。"
+      }
+    ]
+  },
+  "futu-broker": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "hk-stock-funding",
+        "reason": "按真实开户条件、银行账户和券商入金顺序查阅。"
+      },
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "ifas-fuxing",
+        "label": "账户获批后入金",
+        "reason": "按众安或 iFAST 选择复星对应步骤，并核原笔入账。"
+      },
+      {
+        "id": "bank-broker-funding-details",
+        "label": "使用其他银行时",
+        "reason": "先核复星的实际收款指引和同名条件。"
+      },
+      {
+        "id": "us-stock-account-basics",
+        "label": "资金已经到账",
+        "reason": "区分现金、购买力与借款，再选所需权限。"
+      },
+      {
+        "id": "hk-sg-broker-comparison",
+        "label": "还在比较账户",
+        "reason": "把佣金、平台费和奖励条件分别看，不重复开户领券。"
+      }
+    ]
+  },
+  "tengda-broker": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "hk-stock-funding",
+        "reason": "按真实开户条件、银行账户和券商入金顺序查阅。"
+      },
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "bank-broker-funding-details",
+        "label": "账户申请通过后",
+        "reason": "按腾达收款指引核 eDDA 或汇款字段。"
+      },
+      {
+        "id": "us-stock-money-status",
+        "label": "款已扣但余额未变",
+        "reason": "沿原回单、记账与可交易状态查资金。"
+      },
+      {
+        "id": "us-stock-first-order",
+        "label": "确认资金可用后",
+        "reason": "从一笔订单核报价、数量和实际成交。"
+      },
+      {
+        "id": "hk-sg-broker-comparison",
+        "label": "核费用与渠道差异",
+        "reason": "分别比较平台费、佣金和奖励，不以活动替代用途。"
+      }
+    ]
+  },
+  "zhifu": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "hk-stock-funding",
+        "reason": "按真实开户条件、银行账户和券商入金顺序查阅。"
+      },
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "bank-broker-funding-details",
+        "label": "准备入金",
+        "reason": "按致富实际收款资料核同名、币种和附言。"
+      },
+      {
+        "id": "us-stock-account-basics",
+        "label": "资金到账后",
+        "reason": "核现金、购买力与账户权限，避免无意借款。"
+      },
+      {
+        "id": "us-stock-first-order",
+        "label": "提交订单前",
+        "reason": "读报价、数量与委托条件，成交后看明细。"
+      },
+      {
+        "id": "hk-sg-broker-comparison",
+        "label": "仍要比较费用",
+        "reason": "用同样订单比较最低收费与第三方费。"
+      }
+    ]
+  },
+  "usmart-sg": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "hk-stock-funding",
+        "reason": "按真实开户条件、银行账户和券商入金顺序查阅。"
+      },
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "bank-broker-funding-details",
+        "label": "审核通过后",
+        "reason": "以 SG 实体的本人指引核收款信息与同名条件。"
+      },
+      {
+        "id": "us-stock-account-basics",
+        "label": "余额出现后",
+        "reason": "核资金币种和购买力，不能将其他实体规则套入。"
+      },
+      {
+        "id": "w8ben-investor",
+        "label": "需核税务文件时",
+        "reason": "分清真实税务身份、税号与协定声明。"
+      },
+      {
+        "id": "hk-sg-broker-comparison",
+        "label": "仍在选券商",
+        "reason": "比较签约实体、费用与资金路径，不只看品牌。"
+      }
+    ]
+  },
+  "w8ben-investor": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      },
+      {
+        "id": "us-stock-zero-to-one",
+        "reason": "按账户准备、交易和资金状态理解美股操作，不把开户当成投资判断。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "bank-account-preparation",
+        "label": "核身份资料",
+        "reason": "将税务表与开户证件、居住地址和账户主体对齐。"
+      },
+      {
+        "id": "us-stock-account-basics",
+        "label": "账户启用后",
+        "reason": "区分税务认证、交易权限与实际可用资金。"
+      },
+      {
+        "id": "jiaxin",
+        "label": "表来自嘉信时",
+        "reason": "回对应申请流程找材料与审核位置，不泛化资格。"
+      },
+      {
+        "id": "IBKR",
+        "label": "表来自盈透时",
+        "reason": "回本人申请流程核账户资料与待补事项。"
+      }
+    ]
+  },
+  "zhongan-register": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "hk-stock-funding",
+        "reason": "按真实开户条件、银行账户和券商入金顺序查阅。"
+      },
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "zhongan-intro",
+        "label": "申请通过后",
+        "reason": "分别核银行账户、ZA Card 与投资功能，不把开户成功当全部可用。"
+      },
+      {
+        "id": "hk-bank-comparison",
+        "label": "申请仍不适配时",
+        "reason": "按真实材料和用途比较银行，不照搬别人的获批条件。"
+      },
+      {
+        "id": "bank-account-preparation",
+        "label": "通知要求补件",
+        "reason": "核身份、地址、用途与原申请的一致性。"
+      },
+      {
+        "id": "safepal-za-ibkr-funding",
+        "label": "已有账户且要入金盈透",
+        "reason": "先核双方资格，再按众安美元路径查存款通知与回单。"
+      }
+    ]
+  },
+  "zhongan-intro": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "hk-stock-funding",
+        "reason": "按真实开户条件、银行账户和券商入金顺序查阅。"
+      },
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "safepal-za-ibkr-funding",
+        "label": "需要入金盈透时",
+        "reason": "对照众安美元转账与盈透入账，其他路径分别核实。"
+      },
+      {
+        "id": "ifas-fuxing",
+        "label": "需要入金复星时",
+        "reason": "按众安 eDDA 的授权与扣款记录确认原笔结果。"
+      },
+      {
+        "id": "hk-bank-home-remittance",
+        "label": "需要汇回内地时",
+        "reason": "先核银行受理的用途和通道，再填本人收款资料。"
+      },
+      {
+        "id": "us-stock-account-basics",
+        "label": "需要股票交易时",
+        "reason": "先分清现金、购买力与保证金，再开所需权限。"
+      }
+    ]
+  },
+  "zhongying-register": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "hk-stock-funding",
+        "reason": "按真实开户条件、银行账户和券商入金顺序查阅。"
+      },
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "hk-bank-home-remittance",
+        "label": "账户可用后",
+        "reason": "需要汇回本人账户时，核两端受理条件和回单。"
+      },
+      {
+        "id": "bank-broker-funding-details",
+        "label": "准备转款给券商",
+        "reason": "按目标券商的本人收款指引核币种、同名和附言。"
+      },
+      {
+        "id": "bank-fx-transfer-cost",
+        "label": "转账前比较成本",
+        "reason": "将换汇报价与汇出、中转、收款费统一计算。"
+      },
+      {
+        "id": "wise-witness-guide",
+        "label": "询问见证路径时",
+        "reason": "见证与访港申请条件分别核对，不能混用办理要求。"
+      }
+    ]
+  },
+  "xianggangmayi-register": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "hk-stock-funding",
+        "reason": "按真实开户条件、银行账户和券商入金顺序查阅。"
+      },
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "bank-fx-transfer-cost",
+        "label": "获批后算使用成本",
+        "reason": "先核自己可用的换汇与转账报价，再估净收。"
+      },
+      {
+        "id": "bank-broker-funding-details",
+        "label": "确需入金券商",
+        "reason": "收款方接受条件与银行转账功能分别确认。"
+      },
+      {
+        "id": "hk-bank-home-remittance",
+        "label": "需要回程汇款",
+        "reason": "按两行本人账户与真实用途查通道。"
+      },
+      {
+        "id": "aomenmayi-register",
+        "label": "原本要找澳门实体",
+        "reason": "澳门与香港账户分开申请，不把相似品牌当同一账户。"
+      }
+    ]
+  },
+  "aomenmayi-register": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "hk-stock-funding",
+        "reason": "按真实开户条件、银行账户和券商入金顺序查阅。"
+      },
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "bank-account-preparation",
+        "label": "开户结果核对",
+        "reason": "分清银行账户、证券服务和奖励，各自确认启用条件。"
+      },
+      {
+        "id": "bank-fx-transfer-cost",
+        "label": "准备跨境转款",
+        "reason": "按本人账户的真实报价计算总成本。"
+      },
+      {
+        "id": "us-stock-account-basics",
+        "label": "开通证券功能时",
+        "reason": "先核现金、币种和交易权限，不把银行余额当证券购买力。"
+      },
+      {
+        "id": "xianggangmayi-register",
+        "label": "需要香港实体时",
+        "reason": "另查香港银行的条件，澳门申请材料不能直接替代。"
+      }
+    ]
+  },
+  "huili": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "hk-stock-funding",
+        "reason": "按真实开户条件、银行账户和券商入金顺序查阅。"
+      },
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "bank-fx-transfer-cost",
+        "label": "准备换汇汇款",
+        "reason": "将真实到账与全部费用放到同一预算比较。"
+      },
+      {
+        "id": "bank-broker-funding-details",
+        "label": "要入金券商时",
+        "reason": "FPS 可用不代表券商接受该通道，先核两端要求。"
+      },
+      {
+        "id": "hk-bank-home-remittance",
+        "label": "需要汇回内地",
+        "reason": "按真实用途和银行受理渠道逐项核信息。"
+      },
+      {
+        "id": "indexStock",
+        "label": "考虑投资服务时",
+        "reason": "先区分存款、股票与基金，投资风险另行理解。"
+      }
+    ]
+  },
+  "jianhang": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "hk-stock-funding",
+        "reason": "按真实开户条件、银行账户和券商入金顺序查阅。"
+      },
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "hk-bank-home-remittance",
+        "label": "账户启用后汇款",
+        "reason": "核同集团、跨境支付通与电汇各自适用条件。"
+      },
+      {
+        "id": "bank-fx-transfer-cost",
+        "label": "到账金额不同",
+        "reason": "分开核换汇、途中扣费和收款费。"
+      },
+      {
+        "id": "bank-broker-funding-details",
+        "label": "用于券商入金时",
+        "reason": "先取得目标券商收款资料，不沿用内地建行模板。"
+      },
+      {
+        "id": "bank-account-preparation",
+        "label": "仍未启用时",
+        "reason": "核账户主体、补件和功能状态，账号生成不等于可转账。"
+      }
+    ]
+  },
+  "pingan": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "hk-stock-funding",
+        "reason": "按真实开户条件、银行账户和券商入金顺序查阅。"
+      },
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "indexStock",
+        "label": "申请投资功能前",
+        "reason": "分清存款、股票和基金的权利与风险。"
+      },
+      {
+        "id": "bank-fx-transfer-cost",
+        "label": "开始收付款前",
+        "reason": "核换汇和转账的实际净额，不只看宣传费率。"
+      },
+      {
+        "id": "bank-broker-funding-details",
+        "label": "转款至外部券商时",
+        "reason": "确认同名、币种和受理渠道后再提交。"
+      },
+      {
+        "id": "hk-bank-comparison",
+        "label": "仍在选银行",
+        "reason": "按用途和维护成本比较，不为活动一次开全。"
+      }
+    ]
+  },
+  "tianxing-register": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "hk-stock-funding",
+        "reason": "按真实开户条件、银行账户和券商入金顺序查阅。"
+      },
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "bank-account-preparation",
+        "label": "检查审核结果",
+        "reason": "核补件通知与账户启用状态，申请提交不等于可用。"
+      },
+      {
+        "id": "bank-fx-transfer-cost",
+        "label": "转账前算净收",
+        "reason": "用本人报价分别计入汇率与各环节费用。"
+      },
+      {
+        "id": "hk-bank-home-remittance",
+        "label": "需要汇回内地时",
+        "reason": "核该银行和收款行的渠道、用途与资料要求。"
+      },
+      {
+        "id": "bank-broker-funding-details",
+        "label": "需要证券入金时",
+        "reason": "以目标券商当前收款指引检查同名和附言。"
+      }
+    ]
+  },
+  "wise-register": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      },
+      {
+        "id": "starryblu-guide",
+        "reason": "先分清产品身份、认证与账户功能，再查对应使用步骤。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "bank-broker-funding-details",
+        "label": "用于券商入金时",
+        "reason": "先核官方集成或接受范围，再取本人的收款资料。"
+      },
+      {
+        "id": "bank-fx-transfer-cost",
+        "label": "比较真实报价",
+        "reason": "将价差与固定费用放进同一总预算。"
+      },
+      {
+        "id": "starryblu-vs-wise",
+        "label": "仍在选支付账户",
+        "reason": "按收付款、卡片和资料门槛对比，不当成同一银行账户。"
+      },
+      {
+        "id": "bank-account-preparation",
+        "label": "功能还未开通",
+        "reason": "分清账户、余额与收款资料，核本人可用功能。"
+      }
+    ]
+  },
+  "ifast-guide": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      },
+      {
+        "id": "hk-stock-funding",
+        "reason": "按真实开户条件、银行账户和券商入金顺序查阅。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "bank-fx-transfer-cost",
+        "label": "首次汇款后对账",
+        "reason": "比较汇出额与净收到金额，拆开各环节费用。"
+      },
+      {
+        "id": "bank-broker-funding-details",
+        "label": "准备转入券商",
+        "reason": "先核券商接受范围与原账户收款指引。"
+      },
+      {
+        "id": "ifas-fuxing",
+        "label": "需要转入复星时",
+        "reason": "对照 iFAST 的收款字段、附言和入账证据。"
+      },
+      {
+        "id": "us-stock-money-status",
+        "label": "款已汇出却不能用",
+        "reason": "按原回单查券商记账、结算与购买力。"
+      }
+    ]
+  },
+  "SGB-register": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      },
+      {
+        "id": "crypto-basics",
+        "reason": "补齐资产、交易、转账与保管基础，按当前问题找到对应课程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "bank-account-preparation",
+        "label": "账户获批后",
+        "reason": "分别核身份资料、银行主体与实际开放功能。"
+      },
+      {
+        "id": "bank-fx-transfer-cost",
+        "label": "核入出金成本",
+        "reason": "将账户费、汇率和真实转款费用分别计算。"
+      },
+      {
+        "id": "kraken-bank-withdrawal",
+        "label": "涉及 Kraken 银行收款时",
+        "reason": "先确认双方实体与通道接受条件，再核原笔记录。"
+      },
+      {
+        "id": "crypto-explorer-reading",
+        "label": "涉及链上转入时",
+        "reason": "只按实际 TxID 查网络和接收方，银行入账另核。"
+      }
+    ]
+  },
+  "starryblu-is-ucard": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "starryblu-guide",
+        "reason": "先分清产品身份、认证与账户功能，再查对应使用步骤。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "按实际用途查交易所、钱包与支付工具，不需要依次开通所有产品。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "starryblu-vs-wise",
+        "label": "比较支付账户",
+        "reason": "以资金来源和收付款用途对比两者，不当香港银行存款。"
+      },
+      {
+        "id": "ucard-comparison",
+        "label": "需求其实是 U 卡",
+        "reason": "按稳定币充值与消费成本进入另一类产品比较。"
+      },
+      {
+        "id": "starryblu-passport-kyc",
+        "label": "需要申请时",
+        "reason": "核本人的身份与地址材料，不能互相替代。"
+      },
+      {
+        "id": "bank-account-preparation",
+        "label": "再查账户性质",
+        "reason": "分清签约主体、保管安排与可用服务。"
+      }
+    ]
+  },
+  "starryblu-vs-wise": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "starryblu-guide",
+        "reason": "先分清产品身份、认证与账户功能，再查对应使用步骤。"
+      },
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "starryblu-passport-kyc",
+        "label": "考虑 StarryBlu 时",
+        "reason": "先核材料与本人适用的认证要求。"
+      },
+      {
+        "id": "wise-register",
+        "label": "选择 Wise 时",
+        "reason": "按账户、余额和收款资料逐步确认可用功能。"
+      },
+      {
+        "id": "bank-fx-transfer-cost",
+        "label": "比较实际使用成本",
+        "reason": "两条路线用同预算净收比较，费用不只看一项。"
+      },
+      {
+        "id": "bank-broker-funding-details",
+        "label": "目的是入金券商",
+        "reason": "以收款方接受条件筛选路径，不凭品牌推定支持。"
+      }
+    ]
+  },
+  "starryblu-passport-kyc": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "starryblu-guide",
+        "reason": "先分清产品身份、认证与账户功能，再查对应使用步骤。"
+      },
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "StarryBlu-vcard",
+        "label": "核验通过以后",
+        "reason": "继续确认收款、转出与卡片分别可用。"
+      },
+      {
+        "id": "bank-account-preparation",
+        "label": "材料需要补充",
+        "reason": "对照签约主体、真实地址和账户用途整理资料。"
+      },
+      {
+        "id": "starryblu-vs-wise",
+        "label": "尚未确定产品",
+        "reason": "比较多币种账户用途，别只看能否提交证件。"
+      },
+      {
+        "id": "starryblu-is-ucard",
+        "label": "误把它当 U 卡时",
+        "reason": "先分清法币支付账户与稳定币卡片路径。"
+      }
+    ]
+  },
+  "StarryBlu-vcard": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "starryblu-guide",
+        "reason": "先分清产品身份、认证与账户功能，再查对应使用步骤。"
+      },
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "bank-fx-transfer-cost",
+        "label": "使用后核净额",
+        "reason": "按收款、兑换和转出记录计算成本，优惠券另记。"
+      },
+      {
+        "id": "bank-broker-funding-details",
+        "label": "准备给券商入金",
+        "reason": "先核券商是否接受该来源，再填本人收款指引。"
+      },
+      {
+        "id": "starryblu-passport-kyc",
+        "label": "身份审核仍未完成",
+        "reason": "回查本次身份与地址材料，不靠充值测试权限。"
+      },
+      {
+        "id": "starryblu-vs-wise",
+        "label": "需要比较替代路径",
+        "reason": "按实际收付款用途与费用比较两类支付账户。"
+      }
+    ]
+  },
+  "ifas-fuxing": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "hk-stock-funding",
+        "reason": "按真实开户条件、银行账户和券商入金顺序查阅。"
+      },
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "us-stock-account-basics",
+        "label": "复星已入账后",
+        "reason": "核币种、现金与购买力，再确定可下单资金。"
+      },
+      {
+        "id": "us-stock-money-status",
+        "label": "未见可用余额",
+        "reason": "区分扣款、券商记账与可交易状态，保留原笔回单。"
+      },
+      {
+        "id": "bank-fx-transfer-cost",
+        "label": "实际费用不一致",
+        "reason": "将汇率和扣费逐项算清，不拿活动回赠抵销未知费用。"
+      },
+      {
+        "id": "futu-broker",
+        "label": "账户还没获批",
+        "reason": "先完成复星申请与权限确认，再学习入金。"
+      }
+    ]
+  },
+  "us-guide": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "us-stock-zero-to-one",
+        "reason": "按账户准备、交易和资金状态理解美股操作，不把开户当成投资判断。"
+      },
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "us-stock-first-order",
+        "label": "已完成入金",
+        "reason": "核产品代码、报价和委托状态，按实际成交判断结果。"
+      },
+      {
+        "id": "us-stock-money-status",
+        "label": "资金状态有疑问",
+        "reason": "把银行汇出、券商记账、结算与提现逐段区分。"
+      },
+      {
+        "id": "us-stock-platform-comparison",
+        "label": "仍在选择路径",
+        "reason": "按本人资格与持有权利比较基金、券商和数字产品。"
+      },
+      {
+        "id": "bank-broker-funding-details",
+        "label": "还在准备汇款",
+        "reason": "先按收款方要求核同名、币种与附言。"
+      }
+    ]
+  },
+  "domestic-hk-us-guide": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "us-stock-zero-to-one",
+        "reason": "按账户准备、交易和资金状态理解美股操作，不把开户当成投资判断。"
+      },
+      {
+        "id": "hk-stock-funding",
+        "reason": "按真实开户条件、银行账户和券商入金顺序查阅。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "us-stock-platform-comparison",
+        "label": "具体选哪条路",
+        "reason": "按资金币种、资产权利和开户条件缩小候选。"
+      },
+      {
+        "id": "hk-bank-comparison",
+        "label": "需要香港银行时",
+        "reason": "按开户方式、维护费与收付款用途比较。"
+      },
+      {
+        "id": "bank-account-preparation",
+        "label": "准备申请材料",
+        "reason": "核真实身份、地址与资金用途，不照抄示例。"
+      },
+      {
+        "id": "nasdaq-investment-guide",
+        "label": "只需指数投资时",
+        "reason": "先比较人民币基金与境外 ETF 的可用路径。"
+      }
+    ]
+  },
+  "overseas-start": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "overseas",
+        "reason": "补齐海外账号、手机号与工具准备，按需要选择入口。"
+      },
+      {
+        "id": "ai-reading",
+        "reason": "将账号准备、双语阅读和 AI 订阅接成可核对的使用流程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "google-id",
+        "label": "需要邮箱与账号",
+        "reason": "从官方注册、验证与恢复方式开始。"
+      },
+      {
+        "id": "AppleID",
+        "label": "需要下载应用",
+        "reason": "区分新建账号与更改地区，先处理原有订阅和余额。"
+      },
+      {
+        "id": "overseas-mobile-basics",
+        "label": "需要号码或上网",
+        "reason": "分清长期手机号、工具卡与旅行流量。"
+      },
+      {
+        "id": "immersive-translate-guide",
+        "label": "开始外文阅读",
+        "reason": "保留双语原文核数字和术语，按需启用翻译。"
+      }
+    ]
+  },
+  "overseas-mobile-basics": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "overseas",
+        "reason": "补齐海外账号、手机号与工具准备，按需要选择入口。"
+      },
+      {
+        "id": "ai-reading",
+        "reason": "将账号准备、双语阅读和 AI 订阅接成可核对的使用流程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "giffgaff-guide",
+        "label": "需要英国号码",
+        "reason": "按激活、充值、漫游与长期维护核对。"
+      },
+      {
+        "id": "hk-phone-number",
+        "label": "需要香港收信号码",
+        "reason": "分别核号码有效期、漫游短信与目标服务验证码。"
+      },
+      {
+        "id": "xesim-guide",
+        "label": "需要工具卡时",
+        "reason": "先核设备兼容，再查绑定、下载和迁移限制。"
+      },
+      {
+        "id": "beesim-guide",
+        "label": "需要旅行流量",
+        "reason": "按目的地、套餐与设备支持确认购买和启用。"
+      }
+    ]
+  },
+  "hk-phone-number": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "overseas",
+        "reason": "补齐海外账号、手机号与工具准备，按需要选择入口。"
+      },
+      {
+        "id": "ai-reading",
+        "reason": "将账号准备、双语阅读和 AI 订阅接成可核对的使用流程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "overseas-mobile-basics",
+        "label": "确认产品类型",
+        "reason": "号码、流量包与 SIM 载体分别判断，不把流量当收信能力。"
+      },
+      {
+        "id": "giffgaff-guide",
+        "label": "需要英国号码时",
+        "reason": "比较另一号码的激活与维护要求，不保证目标服务验证码可用。"
+      },
+      {
+        "id": "google-id",
+        "label": "短信用于 Google 验证",
+        "reason": "按具体失败提示区分发送、接收与号码限制。"
+      },
+      {
+        "id": "AppleID",
+        "label": "用于 Apple 账号时",
+        "reason": "核受信号码与原账号恢复，更改商店地区另走流程。"
+      }
+    ]
+  },
+  "giffgaff-guide": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "overseas",
+        "reason": "补齐海外账号、手机号与工具准备，按需要选择入口。"
+      },
+      {
+        "id": "ai-reading",
+        "reason": "将账号准备、双语阅读和 AI 订阅接成可核对的使用流程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "hk-phone-number",
+        "label": "目标是香港号码时",
+        "reason": "英国号码与香港银行验证码适配不能互相推断。"
+      },
+      {
+        "id": "overseas-mobile-basics",
+        "label": "重新核需求",
+        "reason": "区分保号、验证码与旅行上网，再决定套餐。"
+      },
+      {
+        "id": "google-id",
+        "label": "用于账号验证时",
+        "reason": "依原错误提示查接收和号码限制，换号码不保证通过。"
+      },
+      {
+        "id": "beesim-guide",
+        "label": "另需旅行流量时",
+        "reason": "手机号保号与目的地数据套餐分开选择。"
+      }
+    ]
+  },
+  "xesim-guide": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "overseas",
+        "reason": "补齐海外账号、手机号与工具准备，按需要选择入口。"
+      },
+      {
+        "id": "ai-reading",
+        "reason": "将账号准备、双语阅读和 AI 订阅接成可核对的使用流程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "beesim-guide",
+        "label": "准备旅行套餐",
+        "reason": "核目的地、套餐与安装启用，工具卡本身不是流量。"
+      },
+      {
+        "id": "overseas-mobile-basics",
+        "label": "兼容性拿不准",
+        "reason": "分清设备、SIM 载体和套餐各自条件。"
+      },
+      {
+        "id": "hk-phone-number",
+        "label": "实际需求是收短信",
+        "reason": "先确认买到的是否为号码，而不是只有数据流量。"
+      },
+      {
+        "id": "AppleID",
+        "label": "下载管理应用时",
+        "reason": "按真实地区和已有账号状态选择应用商店设置。"
+      }
+    ]
+  },
+  "beesim-guide": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "overseas",
+        "reason": "补齐海外账号、手机号与工具准备，按需要选择入口。"
+      },
+      {
+        "id": "ai-reading",
+        "reason": "将账号准备、双语阅读和 AI 订阅接成可核对的使用流程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "overseas-mobile-basics",
+        "label": "购买前核条件",
+        "reason": "分清设备支持、工具卡与目的地套餐。"
+      },
+      {
+        "id": "xesim-guide",
+        "label": "使用 XeSIM 载体时",
+        "reason": "对照绑定、下载与配置迁移限制。"
+      },
+      {
+        "id": "hk-phone-number",
+        "label": "还需要长期号码",
+        "reason": "旅行流量与验证码收信是不同需求。"
+      },
+      {
+        "id": "giffgaff-guide",
+        "label": "需要英国号码",
+        "reason": "另查激活和保号，不把数据套餐当电话账户。"
+      }
+    ]
+  },
+  "google-id": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "overseas",
+        "reason": "补齐海外账号、手机号与工具准备，按需要选择入口。"
+      },
+      {
+        "id": "ai-reading",
+        "reason": "将账号准备、双语阅读和 AI 订阅接成可核对的使用流程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "gemini-membership",
+        "label": "需要 Gemini 时",
+        "reason": "从自己的账号核套餐、付款归属与家庭成员权益。"
+      },
+      {
+        "id": "immersive-translate-guide",
+        "label": "开始外文阅读",
+        "reason": "安装后分别核网页、字幕与输入框翻译。"
+      },
+      {
+        "id": "overseas-mobile-basics",
+        "label": "需要长期收信号码",
+        "reason": "先分清号码和流量，再核目标验证服务接受条件。"
+      },
+      {
+        "id": "AppleID",
+        "label": "另需 Apple 应用",
+        "reason": "Apple 账号与 Google 登录分开准备，保护原订阅和数据。"
+      }
+    ]
+  },
+  "AppleID": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "overseas",
+        "reason": "补齐海外账号、手机号与工具准备，按需要选择入口。"
+      },
+      {
+        "id": "ai-reading",
+        "reason": "将账号准备、双语阅读和 AI 订阅接成可核对的使用流程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "overseas-mobile-basics",
+        "label": "需要手机号或 eSIM",
+        "reason": "商店地区与手机硬件兼容不是一回事。"
+      },
+      {
+        "id": "google-id",
+        "label": "另需 Google 账号",
+        "reason": "按官方流程设置独立恢复和安全方式。"
+      },
+      {
+        "id": "chatgpt-how-to-subscribe",
+        "label": "用于 ChatGPT 订阅",
+        "reason": "从原购买渠道核扣款与权益，网页和商店账单分开。"
+      },
+      {
+        "id": "overseas-start",
+        "label": "回查准备顺序",
+        "reason": "按应用、账号和通信需求确定下一步，不重复更改地区。"
+      }
+    ]
+  },
+  "gamsgo-guide": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "ai-reading",
+        "reason": "将账号准备、双语阅读和 AI 订阅接成可核对的使用流程。"
+      },
+      {
+        "id": "chatgpt-subscribe",
+        "reason": "按选卡、付款与订阅状态查问题，服务资格和支付资格分别核对。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "chatgpt-how-to-subscribe",
+        "label": "比较官方订阅",
+        "reason": "核本人账号权益、续费与取消，与第三方交付分别看。"
+      },
+      {
+        "id": "gemini-membership",
+        "label": "购买 Gemini 服务",
+        "reason": "区分个人账号与家庭共享成员的实际权益。"
+      },
+      {
+        "id": "claude-how-to-subscribe",
+        "label": "购买 Claude 服务",
+        "reason": "核官方套餐、账单与账号归属，不能沿用其他服务规则。"
+      },
+      {
+        "id": "immersive-translate-guide",
+        "label": "用于外文阅读",
+        "reason": "先了解免费功能和实际工作流，再决定是否付费。"
+      }
+    ]
+  },
+  "kraken-december-2026": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "补齐资产、交易、转账与保管基础，按当前问题找到对应课程。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "按实际用途查交易所、钱包与支付工具，不需要依次开通所有产品。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "crypto-spot-futures",
+        "label": "参加前读懂产品",
+        "reason": "分清普通现货、保证金仓位与强平，不用奖励大小替代风险判断。"
+      },
+      {
+        "id": "kraken-fee",
+        "label": "核交易成本",
+        "reason": "按本人产品与实际费率算扣费，返还另看到账记录。"
+      },
+      {
+        "id": "kraken-guide",
+        "label": "核账户与功能",
+        "reason": "先确认本人服务资格和已开放功能，再定位 Kraken Pro 入口。"
+      },
+      {
+        "id": "crypto-cost-and-profit",
+        "label": "活动结束后对账",
+        "reason": "分别记录真实交易损益、费用和已到账奖励。"
+      }
+    ]
+  },
+  "december-2026-account-rewards": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "hk-stock-funding",
+        "reason": "按真实开户条件、银行账户和券商入金顺序查阅。"
+      },
+      {
+        "id": "us-stock-funding",
+        "reason": "需要证券账户时，先核资格和资金路径，再找对应券商教程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "hk-sg-broker-comparison",
+        "label": "先选实际会用的账户",
+        "reason": "把实体、费用与资金路径放在奖励之前比较。"
+      },
+      {
+        "id": "zhifu",
+        "label": "准备申请致富",
+        "reason": "回长期教程核资料与入金，活动资格另按本期记录。"
+      },
+      {
+        "id": "futu-broker",
+        "label": "准备申请复星",
+        "reason": "分别确认账户权限、入金和奖励任务。"
+      },
+      {
+        "id": "kraken-guide",
+        "label": "选择海妖渠道时",
+        "reason": "与券商奖励分开，先核所需功能和本人账户资格。"
+      }
+    ]
+  },
+  "collective-ipo-guide": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "investment-foundations",
+        "reason": "先分清资产权利、基金结构和购买方式，建立后续比较的基础。"
+      },
+      {
+        "id": "nasdaq-investing",
+        "reason": "从指数与产品选择，接到购买、费用和长期持有检查。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "indexStock",
+        "label": "先分清持有权益",
+        "reason": "股票、基金与现金对应的权利不同，不能混算申购市值。"
+      },
+      {
+        "id": "galaxy-etf-guide",
+        "label": "查询证券账户费用",
+        "reason": "核真实交易成本与渠道条件，ETF 费率不等于打新资格。"
+      },
+      {
+        "id": "index-qa-2",
+        "label": "安排持仓与用钱",
+        "reason": "把长期持仓、缴款需求与退出安排写清楚。"
+      },
+      {
+        "id": "web-guide",
+        "label": "需要打新查询工具",
+        "reason": "按 WiseIPO 的分工找资料，再回发行文件和项目协议核对。"
+      }
+    ]
+  },
+  "VIP": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "investment-foundations",
+        "reason": "先分清资产权利、基金结构和购买方式，建立后续比较的基础。"
+      },
+      {
+        "id": "nasdaq-investing",
+        "reason": "从指数与产品选择，接到购买、费用和长期持有检查。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "web-guide",
+        "label": "先了解内容与工具",
+        "reason": "按学习、研究和账户需求找到可用入口。"
+      },
+      {
+        "id": "nasdaq-sp500-bluebook-guide",
+        "label": "想系统学习基金",
+        "reason": "从五条阅读主线选择自己的起点。"
+      },
+      {
+        "id": "us-earnings-reading",
+        "label": "想学习公司研究",
+        "reason": "用真实报表理解营收、利润与现金流。"
+      },
+      {
+        "id": "crypto-first-steps",
+        "label": "想学习加密基础",
+        "reason": "先分清资产、交易所账户和自管钱包。"
+      }
+    ]
+  },
+  "web-guide": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "investment-foundations",
+        "reason": "先分清资产权利、基金结构和购买方式，建立后续比较的基础。"
+      },
+      {
+        "id": "nasdaq-investing",
+        "reason": "从指数与产品选择，接到购买、费用和长期持有检查。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "etf-premium-nav",
+        "label": "查询 ETF 时",
+        "reason": "先理解净值、报价和限购口径，再使用工具筛选。"
+      },
+      {
+        "id": "quarterly-company-checklist",
+        "label": "跟踪公司时",
+        "reason": "将数据整理成有时间和核验条件的研究记录。"
+      },
+      {
+        "id": "wise-witness-guide",
+        "label": "需要见证开户时",
+        "reason": "核银行、网点、材料与服务条件，按用途选方案。"
+      },
+      {
+        "id": "overseas-mobile-basics",
+        "label": "需要境外通信时",
+        "reason": "先分清收信号码、工具卡和旅行流量。"
+      }
+    ]
+  },
+  "naval-leverage": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "investment-foundations",
+        "reason": "先分清资产权利、基金结构和购买方式，建立后续比较的基础。"
+      },
+      {
+        "id": "ai-reading",
+        "reason": "将账号准备、双语阅读和 AI 订阅接成可核对的使用流程。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "buffett-florida-1998-speech",
+        "label": "补充判断方法",
+        "reason": "从能力圈与好生意的问答理解可复用的决策过程。"
+      },
+      {
+        "id": "easyclaw-ai-research-system",
+        "label": "看工具如何复用劳动",
+        "reason": "把资料整理与持续跟踪交给工具，结论仍保留人工核验。"
+      },
+      {
+        "id": "indexStock",
+        "label": "使用资本前",
+        "reason": "先分清资产权利与收益来源，不把杠杆概念当借贷指令。"
+      },
+      {
+        "id": "passive-millionaire",
+        "label": "核长期积累条件",
+        "reason": "把本金、投入时点与回报情景算清楚，不把复利当承诺。"
+      }
+    ]
+  }
+}

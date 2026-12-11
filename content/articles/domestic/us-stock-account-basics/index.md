@@ -127,8 +127,8 @@ readTime: 12
 
 下一篇把报价、股数、价格条件和成交状态放到同一个案例里；资金尚未到账或准备出金时，则看后面的资金状态篇。
 
-[第一笔美股订单](/articles/how-to-place-your-first-us-stock-order){card}
-[资金入账与结算](/articles/brokerage-deposits-settlement-and-withdrawals){card}
+[第一笔美股订单](/articles/us-stocks/first-order){card}
+[资金入账与结算](/articles/us-stocks/settlement-and-withdrawal){card}
 
 还没有确定账户与资金路线，可以回到系列总入口，按已有条件选择教程。
 

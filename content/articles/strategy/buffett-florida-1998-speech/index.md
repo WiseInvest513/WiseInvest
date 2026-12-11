@@ -467,3 +467,7 @@ Q：为什么要整篇放上官网？
 ## 二十四、下一步
 
 读完之后，不妨自己做一遍开场那个「买入同学 10% 人生收入」的练习，把左右两列品质写下来——比背诵金句更有用。
+
+[纳瓦尔说的杠杆是什么？劳动力、产品与资本](/articles/extended-reading/naval-ravikant-leverage){card}
+[股票、债券、基金和指数是什么？先分清这四个](/articles/etf/stocks-bonds-funds-indexes){card}
+[长期定投能积累多少？把本金、复利与时间算清楚](/articles/etf/dca-compounding){card}

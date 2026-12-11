@@ -2,12 +2,13 @@
 id: costco-business-earnings
 slug: costco-membership-renewal
 seoTitle: Costco 靠什么赚钱？会员费、续费率与同店销售分析
-title: Costco 会员费涨了，顾客为什么还愿意回来？
+title: 2026 Costco 会员费涨了，顾客为什么还愿意回来？
 categoryId: companies
 articleType: research
 authoringVersion: 1
 summary: 用一箱商品在仓库店里的周转解释 Costco 的低价，再看 FY2025 顾客来了多少次、涨价贡献了多少会费，以及续费率为何回落。
 date: 2026-12-07
+updated: 2026-12-11
 guideAudience: 想弄清 Costco 靠卖货还是靠收会费赚钱的读者 | 看到会费上涨、续费率回落，想判断会员生意有没有变差的人
 guideOutcomes: 用商品毛利、会费和费用还原营业利润 | 从老店销售增长里区分到店频次与客单变化 | 对照提价贡献、付费账户和续费统计窗口解释三个指标的方向
 guidePrepare: 可以从 Costco FY2025 年报的 Net Sales 和 Membership Fees 两段开始，两段都列出了上一财年供对照。
@@ -53,5 +54,5 @@ Costco 给出了实际结果。FY2025 全球会费收入从 48.28 亿增到 53.2
 
 所以，这份财报能提供一个有分寸的答案：顾客整体来得更勤，付费账户也在增加，仓库店的吸引力在交易记录里看得见。至于多收的那 5 美元有没有劝退部分原来的会员，要等经历过新价格的会员陆续进入续费统计。届时值得一起对照两件事：账单上还有多少人愿意续，收银台前还有多少人愿意再来。
 
-[对照亚马逊怎样从一笔零售订单赚钱](/articles/amazon-aws-profits-and-free-cash-flow){card}
-[把下一季要验证的问题记下来](/articles/quarterly-earnings-tracking-checklist){card}
+[对照亚马逊怎样从一笔零售订单赚钱](/articles/us-stocks/aws-profit-amazon-cash-flow){card}
+[把下一季要验证的问题记下来](/articles/us-stocks/quarterly-earnings-checklist){card}

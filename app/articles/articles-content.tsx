@@ -9,7 +9,7 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   BookOpen, Clock, Calendar,
   ArrowRight, Menu, CheckCircle2, ShieldCheck, LockKeyhole,
-  Bookmark, BookmarkCheck,
+  Bookmark, BookmarkCheck, Compass, Layers3,
   ArrowUpRight, ClipboardList, Info, ListTree,
 } from "lucide-react";
 import { categories, subcategories, type Article } from "@/lib/articles-data";
@@ -38,18 +38,21 @@ import { ArticleVipFooter } from "@/components/article-vip-footer";
 import { getArticleVipInvitation, getArticleVipReferences } from "@/lib/article-vip-invitation";
 import { ArticleReleaseCountdown, type ArticleLimitedRelease } from "@/components/article-release-countdown";
 import { ArticleDirectory } from "./article-directory";
+import { accountRecommendationsHref } from "@/app/account/account-model";
 import { ArticleLibrary, type ArticleLibraryView } from "./article-library";
 import styles from "./article-library.module.css";
 import readingStyles from "./article-reading.module.css";
-import { getArticleSeries, getSeriesReadingState, resolveSeriesResource, addSeriesReturnContext, type SeriesReturnContext } from "@/lib/article-series";
+import { getArticleSeries, getSeriesOverviewHref, getSeriesReadingState, resolveSeriesResource, addSeriesReturnContext, type SeriesReturnContext } from "@/lib/article-series";
 import { getArticleBreadcrumb, getArticleTaxonomy, getTaxonomyCounts, getTaxonomyNode, getCategoryHref, getLegacyCategoryEntry } from "@/lib/article-taxonomy";
 import { articleSeries } from "@/lib/article-library";
 import { LearningPathLinks, SeriesOverview, SeriesPagination } from "./series-reader";
 
 type ArticleItem = ArticleListItem & { content?: string };
+const articleSaveId = "article-save";
 
 interface ArticlesPageProps {
   initialSeriesId?: string;
+  initialSeriesExplicit?: boolean;
   initialMapRouteId?: string;
   initialSeriesContext?: SeriesReturnContext;
   initialArticles?: ArticleItem[];
@@ -229,6 +232,7 @@ function useActiveToc(toc: { id: string }[], enabled: boolean, contentRef: { cur
 // ─── Main Component ────────────────────────────────────────
 export function ArticlesContent({
   initialSeriesId,
+  initialSeriesExplicit = true,
   initialMapRouteId,
   initialSeriesContext,
   initialArticles,
@@ -254,6 +258,7 @@ export function ArticlesContent({
   }, [router]);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [favoriteHrefs, setFavoriteHrefs] = useState<Set<string>>(() => new Set());
+  const [loadedFavoriteScope, setLoadedFavoriteScope] = useState<string>();
   const [favoriteBusy, setFavoriteBusy] = useState(false);
   const favoriteRevision = useRef(0);
   const [expiredReleaseKey, setExpiredReleaseKey] = useState<string | null>(null);
@@ -432,8 +437,8 @@ export function ArticlesContent({
     return () => { observer.disconnect(); window.removeEventListener("resize", update); };
   }, [isClippedPreview, sidebarOpen, visibleNavigationToc]);
   const readingNextStep = useMemo(() => selectedArticle
-    ? getArticleReadingNextStep(selectedArticle, allArticles, initialSeriesId, initialMapRouteId)
-    : null, [selectedArticle, allArticles, initialSeriesId, initialMapRouteId]);
+    ? getArticleReadingNextStep(selectedArticle, allArticles, initialSeriesExplicit ? initialSeriesId : undefined, initialMapRouteId)
+    : null, [selectedArticle, allArticles, initialSeriesId, initialSeriesExplicit, initialMapRouteId]);
   const vipInvitation = effectiveLockedContent ? null : getArticleVipInvitation(selectedArticle);
   const vipReferences = useMemo(() => effectiveLockedContent
     ? [] : getArticleVipReferences(selectedContent ?? "", allArticles).filter(reference => reference.invitation.platform !== vipInvitation?.platform),
@@ -482,22 +487,35 @@ export function ArticlesContent({
   }, [effectiveLockedContent, selectedArticle, selectedArticleHref]);
 
   const nextFavoriteHref = readingNextStep?.next ? getArticleHref(readingNextStep.next) : undefined;
+  const seriesFavoriteHref = activeSeries && !effectiveLockedContent ? getSeriesOverviewHref(activeSeries.id) : undefined;
+  const seriesFavorited = seriesFavoriteHref !== undefined && favoriteHrefs.has(seriesFavoriteHref.split("?")[0]);
+  const favoriteScope = [selectedArticleHref, nextFavoriteHref, seriesFavoriteHref].join("\n");
+  const favoritePending = favoriteBusy || loadedFavoriteScope !== favoriteScope;
   useEffect(() => {
     if (!selectedArticleHref) return;
     const controller = new AbortController();
     const revision = favoriteRevision.current;
     // Query actual items by stable storage identity, not the account's eight-item preview.
-    void getArticleFavoriteHrefs([selectedArticleHref, nextFavoriteHref].filter((href): href is string => Boolean(href)), fetch, controller.signal)
+    void getArticleFavoriteHrefs([selectedArticleHref, nextFavoriteHref, seriesFavoriteHref].filter((href): href is string => Boolean(href)), fetch, controller.signal)
       .then(hrefs => {
-        if (!controller.signal.aborted && favoriteRevision.current === revision) setFavoriteHrefs(hrefs);
+        if (!controller.signal.aborted && favoriteRevision.current === revision) {
+          setFavoriteHrefs(hrefs);
+          setLoadedFavoriteScope(favoriteScope);
+        }
       });
     return () => controller.abort();
-  }, [selectedArticleHref, nextFavoriteHref]);
+  }, [favoriteScope, selectedArticleHref, nextFavoriteHref, seriesFavoriteHref]);
 
-  const toggleFavorite = async (article = selectedArticle) => {
-    if (!article || favoriteBusy) return;
-    const href = getArticleHref(article);
-    const favorited = favoriteHrefs.has(href);
+  const toggleSavedContent = async (
+    href: string,
+    title: string,
+    summary: string,
+    metadata: Record<string, string>,
+    returnHash?: string,
+  ) => {
+    if (favoritePending) return;
+    const favoriteKey = href.split("?")[0];
+    const favorited = favoriteHrefs.has(favoriteKey);
     favoriteRevision.current += 1;
     setFavoriteBusy(true);
     try {
@@ -507,20 +525,23 @@ export function ArticlesContent({
         body: JSON.stringify({
           eventType: favorited ? "FAVORITE_REMOVE" : "FAVORITE_ADD",
           href,
-          title: article.title,
-          summary: article.summary,
-          metadata: { categoryId: article.categoryId },
+          title,
+          summary,
+          metadata,
         }),
       });
       if (response.status === 401) {
-        router.push(`/login?callbackUrl=${encodeURIComponent(window.location.pathname + window.location.search + window.location.hash)}`);
+        const { pathname, search, hash } = window.location;
+        router.push(`/login?callbackUrl=${encodeURIComponent(pathname + search + (returnHash ?? hash))}`);
         return;
       }
       if (!response.ok) throw new Error("收藏暂时未保存，请稍后重试。");
+      const result = await response.json();
+      if (typeof result.favorited !== "boolean") throw new Error("收藏状态无效。");
       setFavoriteHrefs(prev => {
         const next = new Set(prev);
-        if (favorited) next.delete(href);
-        else next.add(href);
+        if (result.favorited) next.add(favoriteKey);
+        else next.delete(favoriteKey);
         return next;
       });
     } catch {
@@ -528,6 +549,10 @@ export function ArticlesContent({
     } finally {
       setFavoriteBusy(false);
     }
+  };
+
+  const toggleFavorite = (article = selectedArticle, returnHash?: string) => {
+    if (article) return toggleSavedContent(getArticleHref(article), article.title, article.summary, { categoryId: article.categoryId }, returnHash);
   };
 
   useEffect(() => {
@@ -649,7 +674,7 @@ export function ArticlesContent({
                     <button
                       type="button"
                       onClick={() => void toggleFavorite()}
-                      disabled={favoriteBusy}
+                      disabled={favoritePending}
                       aria-pressed={favoriteHrefs.has(selectedArticleHref)}
                       className={cn(
                         mobileReadingStyles.favorite,
@@ -827,7 +852,7 @@ export function ArticlesContent({
 
               {!effectiveLockedContent && <ArticleCompletion key={selectedArticle.id} articleId={selectedArticle.id} bodyRef={readingBodyRef} paneRef={contentRef} />}
               {showNextStep && readingNextStep && (
-                <ArticleNextStep step={readingNextStep} mapHref={mapSeriesLink} favoriteHrefs={favoriteHrefs} favoriteBusy={favoriteBusy}
+                <ArticleNextStep step={readingNextStep} mapHref={mapSeriesLink} favoriteHrefs={favoriteHrefs} favoriteBusy={favoritePending}
                   onToggleFavorite={article => { void toggleFavorite(allArticles.find(item => item.id === article.id)); }} />
               )}
               {topicLinks.length > 0 && (
@@ -835,6 +860,42 @@ export function ArticlesContent({
                   <span className="text-slate-500 dark:text-slate-400">相关工具</span>
                   {topicLinks.map(link => <ProtectedContentLink key={link.href} href={link.href} className="inline-flex items-center gap-1 text-amber-800 hover:underline dark:text-amber-300">{link.title}<ArrowUpRight size={12} aria-hidden="true" /></ProtectedContentLink>)}
                 </nav>
+              )}
+              {!effectiveLockedContent && (
+                <section id={articleSaveId} data-reading-chrome aria-labelledby={`${articleSaveId}-title`} className={readingStyles.savePrompt}>
+                  <h2 id={`${articleSaveId}-title`}>觉得这篇有用？</h2>
+                  <div className={readingStyles.savePromptOptions}>
+                    <div className={readingStyles.savePromptOption}>
+                      <span className={readingStyles.savePromptIcon} aria-hidden="true"><Bookmark size={18} /></span>
+                      <h3>存进我的收藏</h3>
+                      <p>下次想复习或查细节，到个人中心的<Link href="/account?tab=favorites" prefetch={false}>「我的收藏」</Link>就能找回本文。</p>
+                      {activeSeries && <p className={readingStyles.savePromptSeries}>所属系列 · {activeSeries.title}</p>}
+                      <div className={readingStyles.savePromptActions} aria-busy={favoritePending}>
+                        <button type="button" data-primary="true" aria-pressed={favoriteHrefs.has(selectedArticleHref)} disabled={favoritePending}
+                          onClick={() => void toggleFavorite(selectedArticle, `#${articleSaveId}`)}>
+                          {favoriteHrefs.has(selectedArticleHref) ? <BookmarkCheck size={16} aria-hidden="true" /> : <Bookmark size={16} aria-hidden="true" />}
+                          {favoriteHrefs.has(selectedArticleHref) ? "已收藏本文" : "收藏本文"}
+                        </button>
+                        {activeSeries && seriesFavoriteHref && (
+                          <button type="button" aria-pressed={seriesFavorited} disabled={favoritePending} onClick={() => void toggleSavedContent(
+                            seriesFavoriteHref, activeSeries.title, activeSeries.description, { seriesId: activeSeries.id, kind: "series" }, `#${articleSaveId}`,
+                          )}>
+                            {seriesFavorited ? <BookmarkCheck size={16} aria-hidden="true" /> : <Layers3 size={16} aria-hidden="true" />}
+                            {seriesFavorited ? "已收藏系列" : "收藏系列"}
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                    <div className={readingStyles.savePromptOption} data-recommendation="true">
+                      <span className={readingStyles.savePromptIcon} aria-hidden="true"><Compass size={18} /></span>
+                      <h3>按兴趣接着学</h3>
+                      <p>我们会参考你近期读完的文章和收藏内容，推荐相关教程。你也可以自己选想学的主题。</p>
+                      <div className={readingStyles.savePromptActions}>
+                        <Link href={accountRecommendationsHref} prefetch={false}>查看学习推荐<ArrowRight size={15} aria-hidden="true" /></Link>
+                      </div>
+                    </div>
+                  </div>
+                </section>
               )}
               <div data-reading-chrome><ArticleVipFooter /></div>
             </article>

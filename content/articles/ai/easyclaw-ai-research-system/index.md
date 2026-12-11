@@ -2,9 +2,10 @@
 id: easyclaw-ai-research-system
 seoTitle: EasyClaw 投研教程：AI 选股、美光分析与自动盯盘
 slug: easyclaw-stock-research
-title: EasyClaw 是什么？一套会选股、盯盘、追踪逻辑的 AI 投研系统
+title: 2026 EasyClaw 是什么？一套会选股、盯盘、追踪逻辑的 AI 投研系统
 categoryId: ai
 date: 2026-07-15
+updated: 2026-12-11
 readTime: 14
 tocDepth: 2
 articleType: research
@@ -121,7 +122,8 @@ AI真正能够提高效率的地方，也不是帮我们看到更多内容，而
 ![EasyClaw 界面配图 11](./11-figure.jpg)
 
 ![EasyClaw 界面配图 19](./19-figure.jpg)
-[美光靠什么赚钱？从 DRAM、NAND 到 HBM，怎样读懂它的财报](/articles/micron-dram-nand-hbm-and-earnings){card}
+[美光靠什么赚钱？从 DRAM、NAND 到 HBM，怎样读懂它的财报](/articles/us-stocks/micron-memory-business){card}
+[2026 Costco 会员费涨了，顾客为什么还愿意回来？](/articles/us-stocks/costco-membership-renewal){card}
 
 聊完定时任务之后，我们来聊一聊他对于具体某些产品的分析能力如何，我觉得也是非常棒的。
 我选择美光，不是随便找了一只股票来演示。美光其实非常适合用来判断一个AI的分析能力。

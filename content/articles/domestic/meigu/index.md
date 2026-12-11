@@ -37,7 +37,7 @@ summary: 把银行开户、资金转入、港资与美资券商、BIT 和交易�
 
 如果你只想用人民币配置纳指或标普指数，**不一定需要先开境外银行和证券账户**。支付宝场外基金、国内券商场内 ETF，是另外一条完整的基金投资路径；买到的是相应基金份额，不能和直接持有美国上市股票混为一谈。关于这些入口，我们已经单独整理：
 
-[纳指购买渠道与配套实操](/articles/nasdaq-100-investment-options){card}
+[纳指购买渠道与配套实操](/articles/etf/nasdaq-100-investment-options){card}
 
 ### 先画自己的路线，再决定开哪些账户
 
@@ -47,7 +47,7 @@ summary: 把银行开户、资金转入、港资与美资券商、BIT 和交易�
 
 有关资产权利、平台成本和长期持有的差异，可以接着看这篇比较文；本文后面重点讲操作怎样衔接。
 
-[美股投资平台比较](/articles/us-stock-investing-platforms-for-chinese-investors){card}
+[美股投资平台比较](/articles/cross-border/us-stock-access-from-china){card}
 
 ## 二、准备账户：银行卡、支付工具与资金入账
 
@@ -59,9 +59,9 @@ summary: 把银行开户、资金转入、港资与美资券商、BIT 和交易�
 
 如果确实需要香港银行账户，汇丰、中银香港、众安这几篇可以作为主要入口。它们的材料、申请渠道和资格并不相同，先看自己符合哪条路径：
 
-[汇丰开户](/articles/hsbc-one-account-opening-and-fees){card}
-[中银香港开户](/articles/bank-of-china-hong-kong-account-opening){card}
-[众安开户](/articles/za-bank-account-opening){card}
+[汇丰开户](/articles/cross-border/hsbc-account){card}
+[中银香港开户](/articles/cross-border/bochk-account){card}
+[众安开户](/articles/cross-border/za-bank-account){card}
 
 已有其他账户的朋友，不必为了跟着教程再开一套。下面保留其他银行的入口，按需查阅即可；**教程存在，不代表当前接受每一种身份申请，也不代表任意券商都接受它汇款**。
 
@@ -73,20 +73,20 @@ summary: 把银行开户、资金转入、港资与美资券商、BIT 和交易�
 | 汇立银行 | 见下方开户教程 |
 | 平安数字银行 | 见下方开户教程 |
 
-[建行亚洲开户](/articles/ccb-asia-account-opening){card}
-[蚂蚁银行开户](/articles/ant-bank-hong-kong-account-opening){card}
-[大象／原天星开户](/articles/elebank-account-opening){card}
-[汇立开户](/articles/welab-bank-account-opening){card}
-[平安数字银行开户](/articles/ping-an-digital-bank-account-opening){card}
+[建行亚洲开户](/articles/cross-border/ccb-asia-e-account){card}
+[蚂蚁银行开户](/articles/cross-border/ant-bank-hk-account){card}
+[大象／原天星开户](/articles/cross-border/elebank-account){card}
+[汇立开户](/articles/cross-border/welab-bank-account){card}
+[平安数字银行开户](/articles/cross-border/ping-an-digital-bank-account){card}
 
 Wise 与 iFAST 则要单独理解：**Wise 是支付服务，iFAST Global Bank 对应英国银行账户**。收款资料、可用币种、汇款对象和资金保障不同；不要因为都能转账，就统称为“万能中转卡”。先确认券商接受的具体通道，再看自己的账户能否按要求汇出。
 
-[Wise 账户准备](/articles/wise-account-opening-guide){card}
-[iFAST 开户与使用](/articles/ifast-global-bank-account-opening){card}
+[Wise 账户准备](/articles/cross-border/wise-account){card}
+[iFAST 开户与使用](/articles/cross-border/ifast-account){card}
 
 如果考虑见证开户，先了解资产要求、办理地区与长期维护成本。见证服务解决的是申请方式，不自动解决券商资格和资金用途。
 
-[见证开户教程](/articles/overseas-bank-account-opening-without-travel){card}
+[见证开户教程](/articles/cross-border/account-opening-by-attestation){card}
 
 ### 钱怎样先进入银行，再进入券商
 
@@ -112,11 +112,11 @@ Wise 与 iFAST 则要单独理解：**Wise 是支付服务，iFAST Global Bank �
 | 消费与支付卡 | 消费卡功能与券商入金资格分别核对；教程见下方 |
 | 境外号码与保号 | 先确认平台是否接受、号码能否由本人持续维护；教程见下方 |
 
-[Bitget Wallet 开卡](/articles/bitget-wallet-card-eligibility-and-application){card}
-[SafePal 开卡](/articles/safepal-fiat24-card-guide){card}
-[Bybit Card 开卡](/articles/bybit-card-eligibility-and-application){card}
-[XeSIM 使用](/articles/xesim-x2-pro-setup){card}
-[giffgaff 使用](/articles/giffgaff-activation-roaming-and-number-retention){card}
+[Bitget Wallet 开卡](/articles/crypto/bitget-wallet-card){card}
+[SafePal 开卡](/articles/crypto/safepal-fiat24-card){card}
+[Bybit Card 开卡](/articles/crypto/bybit-card){card}
+[XeSIM 使用](/articles/cross-border/xesim-x2-pro-setup){card}
+[giffgaff 使用](/articles/cross-border/giffgaff-sim-activation){card}
 
 ## 三、港资券商：从香港银行到美股账户
 
@@ -132,8 +132,8 @@ Wise 与 iFAST 则要单独理解：**Wise 是支付服务，iFAST Global Bank �
 
 先开户，再按自己的银行进入入金步骤。站内这篇入金教程包含众安、iFAST 的操作示例；使用时仍从本人账户取得本次收款资料，不照抄旧图，也不把示例银行推广成全部银行都支持。
 
-[复星开户](/articles/fosun-securities-account-opening){card}
-[众安与 iFAST 入金复星](/articles/fund-fosun-securities-with-za-bank-and-ifast){card}
+[复星开户](/articles/cross-border/fosun-securities-account){card}
+[众安与 iFAST 入金复星](/articles/cross-border/fosun-deposit-za-ifast){card}
 
 资金到账之后，重点做三件事：
 
@@ -147,12 +147,12 @@ Wise 与 iFAST 则要单独理解：**Wise 是支付服务，iFAST Global Bank �
 
 比较致富和腾达时，继续沿用同一顺序：**资格与账户 → 入金方式 → 美股权限 → 全部成本**。对应教程保留了各自的开户与渠道条件，按自己选定的一家继续，不必为了完成路线而全部开通。
 
-[致富开户](/articles/chief-securities-account-opening){card}
-[腾达开户](/articles/gigamoney-account-opening-and-funding){card}
+[致富开户](/articles/cross-border/chief-securities-account){card}
+[腾达开户](/articles/cross-border/tengda-account){card}
 
 如果你已经有众安等银行账户，也可以研究其证券服务，比较银行内资金衔接是否适合自己的使用习惯。**持有银行账户和开通证券服务仍是两个环节**。
 
-[众安港美股功能介绍](/articles/za-bank-transfers-cards-and-investing){card}
+[众安港美股功能介绍](/articles/cross-border/za-bank-features){card}
 
 需要把银行准备和券商步骤一起看，可以进入这条系列路线：
 
@@ -168,10 +168,10 @@ Wise 与 iFAST 则要单独理解：**Wise 是支付服务，iFAST Global Bank �
 
 下面四篇都是具体开户入口，BBAE 也放在美股账户这一组：
 
-[盈透开户](/articles/interactive-brokers-account-opening){card}
-[BBAE 开户与入金](/articles/bbae-account-opening-and-funding){card}
-[嘉信开户](/articles/charles-schwab-account-opening){card}
-[第一证券开户](/articles/firstrade-account-opening){card}
+[盈透开户](/articles/cross-border/ibkr-account){card}
+[BBAE 开户与入金](/articles/cross-border/bbae-account){card}
+[嘉信开户](/articles/cross-border/schwab-international-account){card}
+[第一证券开户](/articles/cross-border/firstrade-account){card}
 
 ### 以 BBAE 为例：注册、汇款、确认资金
 
@@ -207,8 +207,8 @@ BIT 值得单独讲，是因为它把银行资金和稳定币入口连接到证�
 
 > [注册 BIT 账户](https://invest.matrixport.com/newRegister/cn?invite_code=WISE666) · 邀请码：**WISE666** · 福利：同步最新政策
 
-[BIT 开户与入金图解](/articles/bit-stock-account-opening-and-funding){card}
-[BIT 产品比较与活动条件](/articles/bit-stock-trading-review-and-comparison){card}
+[BIT 开户与入金图解](/articles/cross-border/bit-stock-account){card}
+[BIT 产品比较与活动条件](/articles/cross-border/bit-stock-account-review){card}
 
 ### 银行电汇：汇出以后还要提交入金通知
 
@@ -261,7 +261,7 @@ BIT 值得单独讲，是因为它把银行资金和稳定币入口连接到证�
 
 这里以及下方 OKX、Bitget 卡片的 **20% 是已确认的交易所邀请渠道返佣规则**。股票相关产品，包括证券、代币化股票和合约，其收费、活动及返佣适用范围需分别核对；不能由这张注册卡推导每一类股票相关交易都返佣 20%。
 
-[币安注册与基础使用](/articles/how-to-buy-crypto-on-binance){card}
+[币安注册与基础使用](/articles/crypto/binance-register){card}
 
 ### Bitget：Stock+ 要完成独立证券开户
 
@@ -276,7 +276,7 @@ Bitget 的[Stock+ 官方教程](https://www.bitget.com/support/articles/12560603
 
 > [注册 Bitget 账户](https://partner.bitget.cafe/bg/8ax9wf4r) · 邀请码：**wise5130** · 福利：同步最新政策
 
-[Bitget 注册与基础使用](/articles/bitget-registration-and-funding){card}
+[Bitget 注册与基础使用](/articles/crypto/bitget-register){card}
 
 ### OKX：先理解代币化股票，再选择交易方式
 
@@ -286,11 +286,11 @@ OKX 的[Unified Tokenized Stocks 说明](https://www.okx.com/help/unified-tokeni
 
 > [注册 OKX 欧易 账户](https://www.vmutkhamuut.com/join/WISE6666) · 邀请码：**WISE6666** · 福利：同步最新政策
 
-[OKX 注册与基础使用](/articles/how-to-buy-crypto-on-okx){card}
+[OKX 注册与基础使用](/articles/crypto/okx-register){card}
 
 站内也有 Bybit 基础教程，可用于学习其账户和资金操作。本文没有把它列成已经核实的股票购买流程，选其他交易所时也应重复“产品类型 → 本人资格 → 资金账户 → 订单”的检查。
 
-[Bybit 注册与基础使用](/articles/bybit-registration-and-eligibility){card}
+[Bybit 注册与基础使用](/articles/crypto/bybit-register){card}
 
 ## 七、第一笔订单：从搜索代码到确认成交
 
@@ -338,8 +338,8 @@ BBAE 的交易说明明确，已经执行的订单不能再撤销。不要因为
 
 余额与购买力还没理清，或想进一步看懂报价、交易时段和部分成交，可以接着读这两篇基础课：
 
-[账户余额与购买力](/articles/brokerage-cash-buying-power-and-margin){card}
-[第一笔美股订单](/articles/how-to-place-your-first-us-stock-order){card}
+[账户余额与购买力](/articles/us-stocks/buying-power){card}
+[第一笔美股订单](/articles/us-stocks/first-order){card}
 
 ## 八、卖出与出金：把资金回程也走通
 
@@ -364,7 +364,7 @@ BBAE 的交易说明明确，已经执行的订单不能再撤销。不要因为
 
 如果不确定钱停在哪一步，下面的基础课用资金账本与排查表，把银行汇出、券商入账、交易结算和银行实收分开说明：
 
-[资金入账与结算](/articles/brokerage-deposits-settlement-and-withdrawals){card}
+[资金入账与结算](/articles/us-stocks/settlement-and-withdrawal){card}
 
 ### 把成本算完整，不只看“零佣金”
 

@@ -6,6 +6,7 @@ import { getCategoryHref } from "@/lib/article-taxonomy";
 import { getAllArticles } from "@/lib/articles";
 import { siteConfig } from "@/lib/config";
 import { getTicksHref } from "@/lib/home-journeys";
+import { getTopicLearning } from "@/lib/topic-learning";
 import { HomeDiscovery } from "./home-discovery";
 import { HomeBenefits } from "./home-benefits";
 import { HomeCompanyResearch, HomeMarketBoard } from "./home-market-board";
@@ -56,9 +57,9 @@ export default function Home() {
   return (
     <div className={styles.home}>
       <h1 className="sr-only">Wise Invest 投资文章与教程</h1>
-      <nav className={styles.topics} aria-label="按主题找文章">
+      <nav className={styles.topics} aria-label="按主题学习">
         {topics.map((topic) => (
-          <Link key={topic.id} className={styles.topic} href={getCategoryHref(topic.id)} prefetch={false} data-sample-tone={topic.tone}>
+          <Link key={topic.id} className={styles.topic} href={getTopicLearning(topic.id)?.href ?? getCategoryHref(topic.id)} prefetch={false} data-sample-tone={topic.tone}>
             <span className={styles.topicIcon} aria-hidden="true">
               <Image
                 src={`/images/articles/category-icons/${topic.icon}-ivory.webp`}

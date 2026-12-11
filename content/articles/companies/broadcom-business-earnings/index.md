@@ -1,12 +1,13 @@
 ---
 id: broadcom-business-earnings
 slug: broadcom-business-model
-title: 博通靠什么赚钱？定制芯片、网络与软件业务怎么拆开看
+title: 2026 博通靠什么赚钱？定制芯片、网络与软件业务怎么拆开看
 categoryId: companies
 articleType: research
 authoringVersion: 1
 summary: 解释云客户自研为何仍需要博通，从定制计算的规模经济、网络芯片与 VMware 切换成本，走到项目收入确认、两分部增长和自由现金流的真实代价。
 date: 2026-12-06
+updated: 2026-12-11
 guideAudience: 知道博通做定制芯片，却不了解客户分工和软件业务的人 | 想分清项目获选、收入确认与现金回收的投资者
 guideOutcomes: 理解 GPU 与定制方案的经济取舍，以及博通的工程和网络位置 | 识别 NRE、芯片、软件授权与服务的不同收入节奏 | 复算两分部增长贡献，并把低资本开支与并购、股权和债务成本分开
 guidePrepare: 阅读 FY2025 年报时同时打开分部表和收入政策；文中以虚构开发成本算例解释规模门槛。
@@ -123,5 +124,5 @@ Q4 公告对 FY2026 Q1 的收入指引为 **191 亿美元**，其中管理层预
 
 从[博通 IR](https://investors.broadcom.com/)找季度公告，再到监管文件核对分类与合同政策。只要把项目进展、会计确认和现金回收分开，博通就不再只是一个“定制芯片概念”，而是一组能拆开检验的企业生意。
 
-[英伟达：另一种计算系统与网络生意](/articles/nvidia-earnings-analysis){card}
-[微软：客户为什么持续投入云基础设施](/articles/microsoft-ai-capex-and-azure-growth){card}
+[英伟达：另一种计算系统与网络生意](/articles/us-stocks/nvidia-earnings-analysis){card}
+[微软：客户为什么持续投入云基础设施](/articles/us-stocks/microsoft-ai-capex){card}

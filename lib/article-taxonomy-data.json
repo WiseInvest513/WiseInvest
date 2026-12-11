@@ -31,7 +31,7 @@
       "navigationGroup": "primary",
       "order": 3,
       "entryPath": "/articles/categories/crypto",
-      "primaryArticleCount": 38,
+      "primaryArticleCount": 52,
       "iconKey": "crypto"
     },
     {
@@ -316,7 +316,7 @@
       ],
       "standalonePage": true,
       "navigationVisible": true,
-      "primaryArticleCount": 9,
+      "primaryArticleCount": 23,
       "relatedArticleCount": 3,
       "entryPath": "/articles/categories/crypto/exchanges",
       "indexingProposal": "index-after-editorial-and-route-validation",
@@ -828,6 +828,357 @@
     },
     {
       "articleId": "binance-referral",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "binance-referral-code",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "okx-referral-code",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "bitget-referral-code",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "bybit-referral-code",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "gate-referral-code",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "kraken-referral-code",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "binance-fee",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "kraken-fee",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "binance-review",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "okx-review",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "bitget-review",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "bybit-review",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "gate-review",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "kraken-review",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "okx-fee",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "bitget-fee",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "bybit-fee",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "exchange-yield-mechanics",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "kraken-bank-withdrawal",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "okx-to-bitget-usdt",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "bitget-vs-bybit-uta",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "bybit-deposit-eligibility",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "binance-p2p-payment-appeal",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "okx-bybit-missing-referral-code",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "binance-mainland-eligibility",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "bitget-bybit-uta-balances",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "binance-first-deposit",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "bitget-proof-of-address",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "okx-mainland-eligibility",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "bitget-signup-reward-status",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "okx-c2c-buy-usdt",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "binance-deposit-fee-breakdown",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "usdt-transfer-fees",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "hk-bank-home-remittance",
+      "domainId": "cross-border",
+      "topicId": "cross-border-transfers",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "cross-border",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "w8ben-investor",
+      "domainId": "cross-border",
+      "topicId": "cross-border-preparation",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "cross-border",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "gemini-membership",
+      "domainId": "ai",
+      "topicId": "ai-subscriptions",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "ai",
+      "routeCategory": "ai",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "hk-phone-number",
+      "domainId": "cross-border",
+      "topicId": "cross-border-preparation",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "cross-border",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "magnificent-seven-holdings",
+      "domainId": "etf",
+      "topicId": "etf-selection",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "etf",
+      "routeCategory": "etf",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "gate-fee",
       "domainId": "crypto",
       "topicId": "crypto-exchanges",
       "secondaryTopicIds": [],
@@ -2195,6 +2546,26 @@
     },
     {
       "articleId": "zhongying-register",
+      "domainId": "cross-border",
+      "topicId": "cross-border-banks",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "banking",
+      "routeCategory": "cross-border",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "kyc-failed",
+      "domainId": "crypto",
+      "topicId": "crypto-security",
+      "secondaryTopicIds": [
+        "crypto-exchanges"
+      ],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "hsbc-fee",
       "domainId": "cross-border",
       "topicId": "cross-border-banks",
       "secondaryTopicIds": [],

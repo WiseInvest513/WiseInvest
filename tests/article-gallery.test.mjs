@@ -145,7 +145,7 @@ test('explicitly coverless articles keep text metadata without using body images
 test('the five reported missing covers are repaired with canonical URLs', () => {
   const routes = {
     'us-guide': '/articles/cross-border/us-stock-investing',
-    'bybit-guide': '/articles/crypto/bybit-signup-requirements',
+    'bybit-guide': '/articles/crypto/bybit-register',
     biyapay: '/articles/crypto/biyapay-stocks-remittance',
     StockCoin: '/articles/crypto/stockcoin-ipo',
     stablestock: '/articles/crypto/stablestock-hong-kong-stocks',

@@ -76,7 +76,8 @@ PS：全文略长，注意先收藏，后续可以抽空慢慢学习了！
 
 ![SK海力士配图](./03-figure.jpg)
 
-[美光靠什么赚钱？从 DRAM、NAND 到 HBM，怎样读懂它的财报](/articles/micron-dram-nand-hbm-and-earnings){card}
+[美光靠什么赚钱？从 DRAM、NAND 到 HBM，怎样读懂它的财报](/articles/us-stocks/micron-memory-business){card}
+[多生产一份 HBM，会少多少普通 DRAM？](/articles/us-stocks/hbm-dram-capacity){card}
 
 2013年，SK海力士在全球首次研发出基于TSV，也就是硅通孔技术的HBM。站在当时看，这还是一个很小众的产品，远没有今天这么耀眼。
 那时的市场并不知道，十年后，大模型和AI服务器会把HBM推到整个半导体产业链的中心。

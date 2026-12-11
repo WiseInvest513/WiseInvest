@@ -61,7 +61,7 @@ XeSIM 提供用于承载 eSIM 的工具卡。本站现有文章主要讲 **X2 Pr
 
 XeSIM 官方也把工具卡与套餐分开说明：卡片不等于套餐，eSIM 需要另外购买并下载。不要把辅助下载使用的连接能力，理解成已经拥有可供日常上网的不限量流量。[XeSIM 官方使用指南](https://help.xesim.net/userguide)
 
-[XeSIM X2 Pro 购买、绑定与使用](/articles/xesim-x2-pro-setup?series=overseas){card}
+[XeSIM X2 Pro 购买、绑定与使用](/articles/cross-border/xesim-x2-pro-setup?series=overseas){card}
 
 ### BeeSIM：工具卡与流量商城是两部分
 
@@ -69,7 +69,7 @@ BeeSIM 工具卡用于承载 eSIM。官方指南展示了通过蓝牙连接卡�
 
 BeeSIM 的商城同时出售工具卡和旅行 eSIM。可以先核对自己的设备是否需要工具卡，再决定只买流量，还是购买工具卡后搭配流量。已有其他工具卡，也应先确认套餐是否允许对应的安装方式。
 
-[BeeSIM 工具卡、注册优惠与流量购买](/articles/beesim-travel-esim-guide?series=overseas){card}
+[BeeSIM 工具卡、注册优惠与流量购买](/articles/cross-border/beesim-travel-esim?series=overseas){card}
 
 ## 五、在 BeeSIM 购买旅行流量，怎样搭配使用
 
@@ -97,7 +97,7 @@ BeeSIM 的商城同时出售工具卡和旅行 eSIM。可以先核对自己的�
 
 **这条路径适合先了解英国号码与日常维护的人。** 如果你只是想出游时上网，应另行比较目的地流量套餐，不用因为教程提到英国卡就默认购买它。
 
-[giffgaff 注册、激活与保号教程](/articles/giffgaff-activation-roaming-and-number-retention?series=overseas){card}
+[giffgaff 注册、激活与保号教程](/articles/cross-border/giffgaff-sim-activation?series=overseas){card}
 
 ## 七、下单前把这几项查清楚
 
@@ -105,5 +105,5 @@ BeeSIM 的商城同时出售工具卡和旅行 eSIM。可以先核对自己的�
 
 需要长期收短信，就把号码、漫游和保号条件查清；需要旅行流量，就把目的地、用量、计时和安装条件查清；只有设备无法直接承载所选 eSIM 时，再核对工具卡方案。账号还没有准备好，可以回到第一阶段，先完成邮箱和应用下载的准备。
 
-[出海准备总览](/articles/overseas-accounts-apps-and-phone-setup?series=overseas){card}
+[出海准备总览](/articles/cross-border/overseas-app-setup?series=overseas){card}
 [出海教程：手机号与旅行上网阶段](/articles/series/overseas#stage-mobile){card}

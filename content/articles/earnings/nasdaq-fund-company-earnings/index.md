@@ -81,6 +81,9 @@ readTime: 18
 
 这也解释了为什么看完财报以后，最有用的动作常常是更新理解：组合对 AI 预算的依赖有没有增加，利润从哪里来，现金压力落在谁身上。单季意外未必值得频繁交易，持续的经营变化才更可能改变长期预期。
 
+[英伟达：计算、网络与现金回收](/articles/us-stocks/nvidia-earnings-analysis){card}
+[微软：云增长怎样覆盖 AI 投入](/articles/us-stocks/microsoft-ai-capex){card}
+
 ## 六、美元资产上涨，人民币 ETF 为什么还可能亏钱
 
 先只看汇率。对一个纯美元资产、忽略费用和对冲的教学组合：
@@ -103,6 +106,8 @@ readTime: 18
 
 真实季报中，159660 该季度净值增长率为 7.94%，业绩比较基准为 8.02%。差异约 0.08 个百分点；这属于整个季度实际净值与基准比较，不是上面股票贡献、汇率和溢价假设的验证。[来源：同份季报的净值表现](https://99fund.com/upload/20251027/202510271761551898422.pdf)
 
+[QDII 限购、溢价与净值](/articles/etf/qdii-premiums){card}
+
 ## 七、把 AI 看成三种情景，组合关系更清楚
 
 第一种，终端使用与付费增加，云厂商容量投入逐步被消化。供应商可能继续获得订单，云厂商也逐渐形成收入与现金回报。这时关键是利润能否保留，而不只是收入规模。
@@ -123,8 +128,5 @@ readTime: 18
 
 读公司财报，最终是为了理解指数背后那批企业怎样赚钱。选产品时，再把费率、申赎、汇率和溢价放回去，两层工作缺一层，都会影响实际持有体验。
 
-[英伟达：计算、网络与现金回收](/articles/nvidia-earnings-analysis){card}
-[微软：云增长怎样覆盖 AI 投入](/articles/microsoft-ai-capex-and-azure-growth){card}
-[纳指和标普 500：重叠持仓后怎么选](/articles/nasdaq-100-vs-sp500){card}
-[QDII 限购、溢价与净值](/articles/qdii-etf-premiums-and-net-asset-value){card}
-[美股 ETF 产品怎么筛选](/articles/spy-voo-qqq-vti-etf-comparison){card}
+[纳指和标普 500：重叠持仓后怎么选](/articles/etf/nasdaq-100-vs-sp500){card}
+[美股 ETF 产品怎么筛选](/articles/etf/us-etf-comparison){card}

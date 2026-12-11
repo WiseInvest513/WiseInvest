@@ -78,6 +78,7 @@ function createHarness(context, tocDepth, articleId = article.id, articleContent
   const requireMock = name => {
     if (name === 'react') return react;
     if (name === 'sonner') return { toast: { error() {} } };
+    if (name === '@/app/account/account-model') return loadTsModule('app/account/account-model.ts');
     if (name === '@/lib/article-routes') return loadTsModule('lib/article-routes.ts');
     if (name === '@/lib/article-favorite-status') return loadTsModule('lib/article-favorite-status.ts');
     if (name === '@/lib/article-lead') return loadTsModule('lib/article-lead.ts');
@@ -149,6 +150,7 @@ function createHarness(context, tocDepth, articleId = article.id, articleContent
 }
 
 const tocLinks = tree => nodes(nodes(tree, node => node.type === 'nav' && node.props['aria-label'] === '本页目录')[0], node => node.type === 'a');
+const articleBody = tree => nodes(tree, node => node.props['data-reading-body'])[0];
 
 test('frontmatter accepts only explicit depths 2, 3, 4 and preserves the default otherwise', () => {
   const values = [undefined, '2', '3', '4', '1', '5', '2x', '2.5', ''];
@@ -173,7 +175,7 @@ test('condensed navigation keeps second and third chapter anchors aligned with r
   const tree = harness.render();
   const links = tocLinks(tree);
   assert.deepEqual(links.map(link => [link.props.children[1], link.props.href]), [['第一章', '#h-0'], ['第二章', '#h-3'], ['第三章', '#h-5']]);
-  assert.deepEqual(nodes(tree, node => /^h[1-4]$/.test(node.type) && node.props.id).map(node => [node.type, node.props.id]), [['h2', 'h-0'], ['h3', 'h-1'], ['h4', 'h-2'], ['h2', 'h-3'], ['h3', 'h-4'], ['h2', 'h-5']]);
+  assert.deepEqual(nodes(articleBody(tree), node => /^h[1-4]$/.test(node.type) && node.props.id).map(node => [node.type, node.props.id]), [['h2', 'h-0'], ['h3', 'h-1'], ['h4', 'h-2'], ['h2', 'h-3'], ['h3', 'h-4'], ['h2', 'h-5']]);
   for (const link of links.slice(1)) link.props.onClick({ preventDefault() {} });
   assert.deepEqual(harness.scrolled, ['h-3', 'h-5']);
 });
@@ -255,7 +257,7 @@ test('chapter rules are deduplicated while in-section rules and mobile table reg
   const markdown = '## 第一章\n\n---\n\n## 第二章\n\n正文\n\n---\n\n补充\n\n| A | B | C |\n| --- | --- | --- |\n| 一 | 二 | 三 |';
   const tree = createHarness(t, undefined, 'formatting', markdown).render();
   assert.equal(nodes(tree, node => node.type === 'hr').length, 1);
-  assert.deepEqual(nodes(tree, node => node.type === 'h2' && node.props.id).map(node => node.props.id), ['h-0', 'h-1']);
+  assert.deepEqual(nodes(articleBody(tree), node => node.type === 'h2' && node.props.id).map(node => node.props.id), ['h-0', 'h-1']);
   const tableRegion = nodes(tree, node => node.props?.role === 'region' && node.props['aria-label'] === '可横向滑动的对比表');
   assert.equal(tableRegion.length, 1);
   assert.equal(tableRegion[0].props.tabIndex, 0);

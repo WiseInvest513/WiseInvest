@@ -1090,13 +1090,34 @@ test("production point auth ignores preview cookies and uses freshly hydrated se
   }
 });
 
-test("development admin cookie bypasses session/DB reads and selects isolated preview", async () => {
-  const harness = repositoryHarness();
-  harness.setCookie("admin");
-  const viewer = await harness.auth.requirePointAdmin();
-  assert.equal(viewer.previewMode, true);
-  assert.equal(viewer.isAdmin, true);
-  assert.deepEqual(harness.counts(), { databaseCalls: 0, providerCalls: 0 });
+test("development admin cookie requires the explicit WISE_DEV_PREVIEW opt-in", async () => {
+  const flag = process.env.WISE_DEV_PREVIEW;
+
+  // 未显式开启时，预览 cookie 必须被忽略——否则任何 NODE_ENV 未设为 production
+  // 的实例都能靠手工设置的 cookie 拿到管理员权限。
+  delete process.env.WISE_DEV_PREVIEW;
+  try {
+    const harness = repositoryHarness();
+    harness.setCookie("admin");
+    await assert.rejects(harness.auth.requirePointAdmin(), /仅管理员/);
+  } finally {
+    if (flag === undefined) delete process.env.WISE_DEV_PREVIEW;
+    else process.env.WISE_DEV_PREVIEW = flag;
+  }
+
+  // 显式开启后，预览 cookie 才生效，且不触发 session/DB 读取。
+  process.env.WISE_DEV_PREVIEW = "1";
+  try {
+    const harness = repositoryHarness();
+    harness.setCookie("admin");
+    const viewer = await harness.auth.requirePointAdmin();
+    assert.equal(viewer.previewMode, true);
+    assert.equal(viewer.isAdmin, true);
+    assert.deepEqual(harness.counts(), { databaseCalls: 0, providerCalls: 0 });
+  } finally {
+    if (flag === undefined) delete process.env.WISE_DEV_PREVIEW;
+    else process.env.WISE_DEV_PREVIEW = flag;
+  }
 });
 
 test("auth failures revoke access rather than trusting cached session privileges", async () => {

@@ -120,8 +120,9 @@ tocDepth: 2
 
 还没确定标的时，先比较产品；已经选好时，把代码与基金公司资料交叉核对。不要因为佣金已经调低，就跳过这一步。
 
-[纳指与标普基金产品筛选指南](/articles/how-to-choose-nasdaq-sp500-funds){card}
-[场内与场外基金怎么选](/articles/exchange-traded-vs-off-exchange-funds){card}
+[纳指与标普基金产品筛选指南](/articles/etf/nasdaq-sp500-fund-selection){card}
+[场内与场外基金怎么选](/articles/etf/on-vs-off-exchange-funds){card}
+[A 股集合打新是什么？已有持仓如何参与，收益又怎么分？](/articles/extended-reading/a-share-pooled-ipo){card}
 
 ### 第三步：看溢价、买卖报价和数量单位
 

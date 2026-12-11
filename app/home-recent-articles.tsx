@@ -6,6 +6,7 @@ import { filterArticleLibrary, getSeriesAvailability } from "@/lib/article-libra
 import { articleUrlRegistry, getArticleRoute } from "@/lib/article-routes";
 import { getArticleSeries, getSeriesOverviewHref } from "@/lib/article-series";
 import type { AnyArticle } from "@/lib/articles";
+import { overseasLearningHref } from "@/lib/topic-learning";
 import { getArticlePreviewTone } from "./articles/article-preview-palette";
 import { HomeFeaturedCarousel } from "./home-featured-carousel";
 import styles from "./home-recent-articles.module.css";
@@ -68,7 +69,10 @@ export function HomeLearningSeries({ articles }: { articles: readonly AnyArticle
     <section className={styles.seriesSection} aria-labelledby="home-series">
       <header className={styles.sectionHeader}>
         <h2 id="home-series"><span data-site-tile="" data-sample-tone="blue"><Layers3 aria-hidden="true" /></span>学习系列</h2>
-        <Link href="/articles?view=series" prefetch={false} className={styles.moreLink}>全部系列 <ArrowRight size={15} aria-hidden="true" /></Link>
+        <div className={styles.seriesHeaderLinks}>
+          <Link href={overseasLearningHref} prefetch={false} className={styles.moreLink}>出海准备 <ArrowRight size={15} aria-hidden="true" /></Link>
+          <Link href="/articles?view=series" prefetch={false} className={styles.moreLink}>全部系列 <ArrowRight size={15} aria-hidden="true" /></Link>
+        </div>
       </header>
       <ul className={styles.series}>
         {series.map(item => (

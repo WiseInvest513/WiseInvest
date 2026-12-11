@@ -19,12 +19,12 @@ summary: SafePal 钱包如何进入 Fiat24 开户和卡片激活？按助记词�
 
 配套实操：钱包里有了 USDC 之后如何汇回国内，或把资金转到盈透：
 
-[SafePal 汇款回国内实操](/articles/safepal-fiat24-remittance-to-china){card}
-[SafePal / 众安入金盈透](/articles/fund-interactive-brokers-with-safepal-and-za-bank){card}
+[SafePal 汇款回国内实操](/articles/cross-border/safepal-remittance-to-china){card}
+[SafePal / 众安入金盈透](/articles/cross-border/ibkr-deposit-safepal-za){card}
 
 最开始我已经有 Bitget 卡也能覆盖部分需求，但 SafePal 在钱包+支付账户拆分上更清晰，所以单独写完整流程。Bitget 卡对照：
 
-[Bitget Wallet Card 申请](/articles/bitget-wallet-card-eligibility-and-application){card}
+[Bitget Wallet Card 申请](/articles/crypto/bitget-wallet-card){card}
 
 ---
 
@@ -79,8 +79,8 @@ summary: SafePal 钱包如何进入 Fiat24 开户和卡片激活？按助记词�
 
 **6、** 这里老样子，我还是用我的**币安交易所**进行转账。还没有币安账户、或需要先核对网络时，见下方两篇。我们打开币安交易所，点击右下角的**资产** → 选择**转出** → 选择**链上提现** → 选择 **ETH** → 把刚才的地址复制进来 → 选择 **ARB one 网络** → 最后确定转账对应的资产即可。
 
-[币安注册与使用](/articles/how-to-buy-crypto-on-binance){card}
-[转账与到账检查](/articles/how-to-transfer-crypto?series=crypto-basics){card}
+[币安注册与使用](/articles/crypto/binance-register){card}
+[转账与到账检查](/articles/crypto/transfer-networks?series=crypto-basics){card}
 
 ![步骤 9](./9.webp)
 

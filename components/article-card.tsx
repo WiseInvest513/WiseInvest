@@ -11,7 +11,15 @@ import { getArticleTopicAppearance } from "@/lib/article-topic-appearance";
 import type { ArticleListItem } from "@/lib/articles";
 import styles from "./article-card.module.css";
 
-export function ArticleCard({ article, priority = false, variant = "default" }: { article: ArticleListItem; priority?: boolean; variant?: "default" | "compact" }) {
+type ArticleCardProps = {
+  article: ArticleListItem;
+  priority?: boolean;
+  variant?: "default" | "compact";
+  href?: string;
+  headingAs?: "h2" | "h3" | "h4";
+};
+
+export function ArticleCard({ article, priority = false, variant = "default", href = getArticleRoute(article), headingAs: Heading = "h2" }: ArticleCardProps) {
   const [imageFailed, setImageFailed] = useState(false);
   const cover = articleCovers[article.id];
   const image = cover?.src ?? article.coverImage;
@@ -56,7 +64,7 @@ export function ArticleCard({ article, priority = false, variant = "default" }: 
   if (compact) {
     return (
       <ProtectedContentLink
-        href={getArticleRoute(article)}
+        href={href}
         prefetch={false}
         className={styles.compactCard}
         aria-label={`阅读：${article.title}`}
@@ -69,7 +77,7 @@ export function ArticleCard({ article, priority = false, variant = "default" }: 
               <span><Calendar size={12} aria-hidden="true" /><time dateTime={article.date}>{article.date}</time></span>
               <span><Clock size={12} aria-hidden="true" />{article.readTime} 分钟阅读</span>
             </div>
-            <h2>{article.title}</h2>
+            <Heading className={styles.compactTitle}>{article.title}</Heading>
           </div>
           <p className={styles.compactSummary}>{article.summary}</p>
           <div className={styles.compactFooter}>
@@ -88,7 +96,7 @@ export function ArticleCard({ article, priority = false, variant = "default" }: 
 
   return (
     <ProtectedContentLink
-      href={getArticleRoute(article)}
+      href={href}
       prefetch={false}
       className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_4px_18px_rgba(15,23,42,0.025)] transition-[border-color,box-shadow] hover:border-amber-300 hover:shadow-[0_12px_32px_rgba(15,23,42,0.07)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-amber-700"
       aria-label={`阅读：${article.title}`}
@@ -101,7 +109,7 @@ export function ArticleCard({ article, priority = false, variant = "default" }: 
           <span className="inline-flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5" /><time dateTime={article.date}>{article.date}</time></span>
           <span className="inline-flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" />{article.readTime} 分钟阅读</span>
         </div>
-        <h2 className="mt-3 line-clamp-3 break-words text-base font-bold leading-6 text-slate-900 [text-wrap:balance] transition-colors group-hover:text-amber-800 dark:text-slate-100 dark:group-hover:text-amber-300">{article.title}</h2>
+        <Heading className="mt-3 line-clamp-3 break-words text-base font-bold leading-6 text-slate-900 [text-wrap:balance] transition-colors group-hover:text-amber-800 dark:text-slate-100 dark:group-hover:text-amber-300">{article.title}</Heading>
         <p className="mt-2 line-clamp-3 text-sm leading-6 text-slate-500 dark:text-slate-400">{article.summary}</p>
         <div className="mt-4 flex flex-wrap gap-2">
           {(cover?.topics ?? [subcategory?.name ?? category?.name ?? "文章"]).map((topic) => {

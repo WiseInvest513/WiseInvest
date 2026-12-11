@@ -2,6 +2,7 @@
 
 import { useMemo, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import Link from "next/link";
 import {
   BadgeCheck,
   Banknote,
@@ -445,7 +446,7 @@ function CardComparisonTable({
   );
 }
 
-export default function CardPageClient() {
+export default function CardPageClient({ comparisonHref }: { comparisonHref: string }) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<FilterKey>("all");
   const [activeFeeCard, setActiveFeeCard] = useState<VirtualCardProduct | null>(null);
@@ -486,7 +487,8 @@ export default function CardPageClient() {
                 虚拟 U 卡（U卡）资料库
               </h1>
               <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600 dark:text-slate-300">
-                人在大陆先核自己能不能申请，再比开卡成本、消费／换汇费率和 Apple Pay / Google Pay、支付宝、微信的绑定情况。点进对应卡片看各自的教程就行。
+                先按申请地区和常用支付方式筛选，再核对开卡费、换汇费和消费手续费。想知道同一笔订单会扣多少钱，可以
+                <Link href={comparisonHref} prefetch={false} className="font-medium underline underline-offset-4">对照七款卡支付 20 美元和 200 美元的算例</Link>。
               </p>
             </div>
 

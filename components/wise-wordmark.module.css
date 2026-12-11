@@ -1,6 +1,6 @@
 .wordmark { display: block; width: 150px; height: auto; flex: none; }
 :global(.dark) .wordmark { content: url("/images/brand/wise-invest-wordmark-dark.svg?v=orbit-c2"); }
 
-@media (max-width: 360px) {
+@media (max-width: 420px) {
   :global(nav) .wordmark { width: 116px; }
 }

@@ -35,7 +35,7 @@ readTime: 10
 
 **只有境内人民币，还没有境外账户**
 
-[境内基金等购买渠道](/articles/nasdaq-100-investment-options){card}
+[境内基金等购买渠道](/articles/etf/nasdaq-100-investment-options){card}
 [美股从 0～1 · 账户准备](/articles/series/us-stock-zero-to-one#stage-accounts){card}
 
 **已经有港卡**
@@ -49,12 +49,13 @@ readTime: 10
 
 **已经持有 USDT、USDC 等稳定币**
 
-[BIT 开户与入金](/articles/bit-stock-account-opening-and-funding){card}
-[产品与账户区别](/articles/bit-stock-trading-review-and-comparison){card}
+[BIT 开户与入金](/articles/cross-border/bit-stock-account){card}
+[产品与账户区别](/articles/cross-border/bit-stock-account-review){card}
 
 **已经有券商账户，准备入金或下单**
 
-[美股投资全流程](/articles/how-to-invest-in-us-stocks){card}
+[美股投资全流程](/articles/cross-border/us-stock-investing){card}
+[A 股集合打新是什么？已有持仓如何参与，收益又怎么分？](/articles/extended-reading/a-share-pooled-ipo){card}
 
 表格帮你选阅读入口，具体能否开户、汇款和交易，需要在对应教程与本人账户中分别确认。
 

@@ -2,12 +2,13 @@
 id: alphabet-business-earnings
 slug: google-ai-search-ads
 seoTitle: 谷歌 AI 搜索赚钱吗？广告收入、TAC 与云业务财报分析
-title: 谷歌多赚的搜索广告费，能证明 AI 搜索赚钱吗？
+title: 2026 谷歌多赚的搜索广告费，能证明 AI 搜索赚钱吗？
 categoryId: companies
 articleType: research
 authoringVersion: 1
 summary: 从付费点击、点击单价和分成看搜索增收，再用谷歌云分部利润说明两类 AI 生意能分别核实到哪一步。
 date: 2026-12-07
+updated: 2026-12-11
 guideAudience: 想区分搜索热度与广告收入的读者 | 想判断谷歌云的盈利能否用来估算 AI 搜索回报的人
 guideOutcomes: 核算搜索付费点击与单价的共同变化 | 解释 TAC 比例下降、金额上升为何并存 | 区分云分部利润和集团共享投入
 guidePrepare: 翻到 Alphabet 年报的 Monetization Metrics、Cost of Revenues 与 Segment Information。
@@ -24,6 +25,8 @@ readTime: 5
 这 6% 说的是有人点了广告。用户读完 AI 摘要直接关闭页面，和用户点进店铺下单，在使用统计里都可能算一次成功搜索，对广告收费的影响却很不同。反过来，若更准确的答案把少数真正要买鞋的人带到店里，店主可能愿意出更高的点击价，即使总查询量增长不快，广告收入也可能上去。
 
 同一家公司的广告还有一个反例。2025 年 Google Network 合作网站等渠道的展示量少了 7%，平均每次展示价格涨了 7%。直觉上两项刚好抵消，实际 0.93 × 1.07 ≈ 0.995，年报中这项渠道收入确实小幅下降。搜索付费点击与联盟广告展示的分母不同，两个方向也可以不同，不能把一种广告的强弱推到整个谷歌上。[Alphabet 年报，Google Network 与搜索收入](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm)
+
+[对照 Meta 的展示量与广告均价](/articles/us-stocks/meta-ads-ai-capex){card}
 
 ## 二、分成比例下降，为什么付给伙伴的钱反而更多
 
@@ -52,5 +55,5 @@ Google Cloud 的收入从 432.29 亿升至 587.05 亿美元，经营利润从 61
 
 因此，2025 年有两项事实值得放在一起：搜索广告获得了更多付费点击，也卖出了更高的平均点击价；企业云的分部盈利能力明显改善。至于给那位跑鞋顾客生成答案究竟赚多少钱，还缺同类查询的广告收入、分发成本和推理成本。一个出色的云季度并不能替搜索回答这三个问题。
 
-[对照亚马逊的 AWS 利润与集团现金流](/articles/amazon-aws-profits-and-free-cash-flow){card}
-[对照 Meta 的展示量与广告均价](/articles/meta-ad-revenue-and-ai-capex){card}
+[对照亚马逊的 AWS 利润与集团现金流](/articles/us-stocks/aws-profit-amazon-cash-flow){card}
+[2026 设计师用了 Firefly，Adobe 就能多收一份钱吗？](/articles/us-stocks/adobe-ai-revenue){card}

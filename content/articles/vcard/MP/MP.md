@@ -22,10 +22,10 @@ summary: mpcard 怎么开：注册、KYC、把 USDT/USDC 充进 MP Pay，以及�
 
 AI 订阅／低门槛认证、交易所一体开卡，以及充值选网络，可对照：
 
-[BenPay Delta Card](/articles/benpay-delta-card-guide){card}
-[Gate Card](/articles/gate-card-application-and-payments){card}
-[Bitget Wallet Card](/articles/bitget-wallet-card-eligibility-and-application){card}
-[转账与到账检查](/articles/how-to-transfer-crypto?series=crypto-basics){card}
+[BenPay Delta Card](/articles/crypto/benpay-delta-card){card}
+[Gate Card](/articles/crypto/gate-card){card}
+[Bitget Wallet Card](/articles/crypto/bitget-wallet-card){card}
+[转账与到账检查](/articles/crypto/transfer-networks?series=crypto-basics){card}
 
 ---
 

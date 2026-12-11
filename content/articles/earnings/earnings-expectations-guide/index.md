@@ -122,5 +122,5 @@ EPS 的超出幅度明显大于收入，说明只看营收会遗漏利润层面�
 
 财报不是一张只有及格和不及格的试卷。我们真正要分辨的，是某个偏差有没有改变未来的收入、利润和现金，以及改变有多大、能维持多久。
 
-[把三张报表连起来读](/articles/how-to-read-earnings-reports){card}
-[用美光两个季度更新跟踪清单](/articles/quarterly-earnings-tracking-checklist){card}
+[把三张报表连起来读](/articles/us-stocks/read-earnings-reports){card}
+[用美光两个季度更新跟踪清单](/articles/us-stocks/quarterly-earnings-checklist){card}

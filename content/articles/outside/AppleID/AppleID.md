@@ -105,3 +105,6 @@ Apple 账号（原 Apple ID）用于登录 App Store、iCloud 等服务。商店
 ## 五、总结：账号自己掌握，地区资料与实际情况一致
 
 没有账号，先创建并完成验证；需要更改商店地区，再检查余额、订阅和新地区资料。下载应用后，其服务资格仍需单独核对。把账号和恢复方式长期维护好，比一次性下载成功更重要。
+
+[Google 账号注册教程：验证、恢复与安全设置](/articles/cross-border/google-account-signup){card}
+[出海准备从哪里开始：账号、应用下载与手机号](/articles/cross-border/overseas-app-setup){card}

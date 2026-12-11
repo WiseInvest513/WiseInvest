@@ -1,0 +1,58 @@
+.referral {
+  min-width: 0;
+  padding: 15px 16px;
+  scroll-margin-top: 84px;
+}
+
+.referral h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 740;
+}
+
+.referral h3 svg { color: var(--sample-blue-ink); flex: none; }
+.referral:target h3 { color: var(--sample-blue-ink); }
+.text { margin: 0; color: var(--sample-muted); font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
+
+.codeBox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 7px 6px 9px;
+  margin: 0 0 7px;
+  border: 1px solid var(--sample-blue-line);
+  border-radius: 8px;
+  background: var(--sample-soft);
+}
+
+.codeField { display: grid; min-width: 0; flex: 1; color: var(--sample-muted); font-size: 11px; font-weight: 650; }
+.codeField input { width: 100%; min-width: 0; padding: 0; border: 0; border-radius: 3px; background: transparent; color: var(--sample-ink); font-family: ui-monospace, monospace; font-size: 16px; font-weight: 740; line-height: 1.35; }
+.codeField input:focus-visible { outline: 2px solid var(--sample-blue-ink); outline-offset: 1px; }
+.codeBox .copyButton { flex: none; gap: 5px; min-height: 34px; padding: 4px 7px; border-color: var(--sample-blue-line); border-radius: 6px; background: var(--sample-paper); color: var(--sample-blue-ink); font-size: 12px; }
+.codeBox .copyButton:hover { background: var(--sample-blue-tint); }
+
+.benefits { margin-top: 10px; padding: 9px 10px; border-radius: 8px; background: color-mix(in srgb, var(--sample-blue-tint) 55%, var(--sample-paper)); }
+.benefitHeading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin-bottom: 5px; }
+.benefitHeading h4 { margin: 0; font-size: 13px; font-weight: 730; }
+.period { color: var(--sample-muted); font-size: 11px; }
+.highlight { display: block; margin-bottom: 3px; color: var(--sample-blue-ink); font-size: 20px; line-height: 1.25; }
+.benefitList { display: grid; gap: 6px; padding: 0; margin: 0; list-style: none; }
+.benefitList + .text { margin-top: 5px; }
+.benefitLabel { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; margin: 0 0 3px; font-size: 12px; font-weight: 690; }
+.benefitLabel strong { color: var(--sample-blue-ink); font-size: 17px; line-height: 1.25; }
+.sources { display: flex; flex-wrap: wrap; gap: 1px 12px; margin-top: 4px; }
+.sources a { display: inline-flex; align-items: center; gap: 3px; color: var(--sample-blue-ink); font-size: 12px; font-weight: 650; line-height: 1.8; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0 11px; margin-top: 9px; }
+.primary, .link, .vipLink { display: inline-flex; align-items: center; gap: 5px; min-height: 38px; max-width: 100%; font-size: 12px; font-weight: 690; line-height: 1.45; }
+.primary svg, .link svg, .vipLink svg { flex: none; }
+.primary { justify-content: center; border-radius: 7px; padding: 6px 9px; background: #2d4bae; color: #fff; }
+.primary:hover { background: #253f99; }
+.link, .vipLink { color: var(--sample-blue-ink); }
+.link:hover, .vipLink:hover, .sources a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.vip { margin-top: 10px; padding-top: 3px; border-top: 1px solid var(--sample-line); }
+.vipLink { font-size: 13px; }
+.vipLink svg:first-child { color: var(--sample-orange-ink); }

@@ -2,12 +2,13 @@
 id: tesla-business-earnings
 slug: tesla-auto-energy-margins
 seoTitle: 特斯拉汽车与储能利润怎么看？毛利率与业务对比
-title: 特斯拉少赚的汽车毛利，储能补上了多少？
+title: 2026 特斯拉少赚的汽车毛利，储能补上了多少？
 categoryId: companies
 articleType: research
 authoringVersion: 1
 summary: 用 2025 年报对齐汽车、服务和发电及储能业务的毛利变化，再查制造抵免和工厂成本，解释电池降价时盈利为何仍能改善。
 date: 2026-12-07
+updated: 2026-12-11
 guideAudience: 看完特斯拉交付公告，想判断储能是否已经撑起利润的读者 | 想分清汽车监管积分、储能制造抵免与卖产品所得的读者
 guideOutcomes: 从汽车销售、租赁和积分中找出收入下滑的主要来源 | 用三行业务毛利解释集团少赚的 3.56 亿美元 | 估算制造抵免增加对发电及储能毛利改善的影响
 guidePrepare: 打开特斯拉年报管理层讨论中的 Revenues 和 Cost of Revenues and Gross Margin 两张表，表内原始单位为百万美元。
@@ -62,5 +63,5 @@ readTime: 6
 
 在这份年报里，发电及储能有可核对的收入、成本和毛利，Robotaxi 尚无独立披露的车队利润。评价特斯拉 2025 年的业务变化，我会把分量放在前者：汽车承压时，发电及储能已实际补上约六成毛利缺口。自动驾驶服务能否承担类似的角色，要等车队运营也交出一份算得过来的账。
 
-[市场预期怎样与已实现的财报分开](/articles/earnings-beats-expectations-and-guidance){card}
-[建立下季核验清单](/articles/quarterly-earnings-tracking-checklist){card}
+[市场预期怎样与已实现的财报分开](/articles/us-stocks/earnings-expectations){card}
+[建立下季核验清单](/articles/us-stocks/quarterly-earnings-checklist){card}

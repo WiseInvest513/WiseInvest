@@ -140,6 +140,7 @@ export async function renderArticlePage(
       <ArticlesContent
         key={`${article.id}:${series?.id ?? "article"}`}
         initialSeriesId={series?.id}
+        initialSeriesExplicit={Boolean(series && query?.series === series.id)}
         initialSeriesContext={seriesContext}
         initialMapRouteId={mapRouteId}
         initialArticle={readingLocked ? { ...article, content: createMeteredArticlePreview(article.content) } : article}

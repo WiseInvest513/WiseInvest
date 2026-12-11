@@ -167,3 +167,7 @@ Wise 目前介绍的集合打新方案，将相关收益划为三部分：
 
 - [深交所：主板新股申购规则与额度计算](https://investor.szse.cn/institute/rules/t20230601_600765.html)
 - [上交所：新股网上发行问答，含市值范围与缴款流程](https://www.sse.com.cn/ipo/home/qa/inline/c/5463456.shtml)
+
+[国内用户如何开始投资港美股：账户、资金与顺序](/articles/cross-border/hk-us-stock-preparation){card}
+[如何投资美股：从银行卡到传统券商与交易所](/articles/cross-border/us-stock-investing){card}
+[开始投资美股前：先把账户、资金和交易流程理清](/articles/us-stocks/accounts-and-funding){card}

@@ -6,9 +6,10 @@ guideAudience: 想阅读英文财报、海外网站或视频访谈的人 | 已�
 guideOutcomes: 上手网页双语、视频字幕和输入框翻译 | 学会核对数字与术语，并控制上传材料的隐私风险
 guidePrepare: 准备兼容浏览器和一篇公开外文材料；先用不含私人信息的网页测试所选翻译服务。
 guideStatus: 字幕来源、语音识别和免费额度因服务而异；译文流畅不代表事实正确，关键结论仍要对照原文。
-title: 沉浸式翻译使用教程：网页、视频字幕与输入框翻译
+title: 2026 沉浸式翻译使用教程：网页、视频字幕与输入框翻译
 categoryId: ai
 date: 2026-07-07
+updated: 2026-12-11
 readTime: 8
 summary: 沉浸式翻译从安装到实际使用：开启网页双语、YouTube 字幕和输入框翻译，再核对文档功能、快捷键、免费额度与译文中的数字和术语。
 ---
@@ -130,3 +131,7 @@ summary: 沉浸式翻译从安装到实际使用：开启网页双语、YouTube 
 ## 八、总结：让双语阅读成为核对工具
 
 先安装并设置语言，再分别试一次网页、字幕和输入框翻译。真正值得保留的习惯，是读译文理解意思、看原文核对关键事实，而不是把英文页面翻完就当作已经完成研究。
+
+[开完卡怎么订阅 ChatGPT？账单地址怎么填](/articles/ai/chatgpt-subscription){card}
+[怎么订阅 Claude？用哪些卡付、账单地址怎么填](/articles/ai/claude-subscription){card}
+[GamsGo 订阅购买指南：套餐区别与交付检查](/articles/cross-border/gamsgo-subscriptions){card}

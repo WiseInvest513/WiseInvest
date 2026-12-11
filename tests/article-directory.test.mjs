@@ -52,6 +52,7 @@ function createHarness() {
     if (name === './overseas-readiness-map') return { OverseasReadinessMap: 'OverseasReadinessMap' };
     if (name === '@/components/vip-discovery-card') return { VipDiscoveryCard: 'VipDiscoveryCard' };
     if (name === './series-progress') return { SeriesProgressPanel: 'SeriesProgressPanel', useReadableSeriesProgress: () => ({ readIds: [], isRead: () => false, snapshot: { readCount: 0, totalCount: 0, percentage: 0 } }) };
+    if (name === './saved-content-favorite-button') return { SavedContentFavoriteButton: 'SavedContentFavoriteButton' };
     if (name === '@radix-ui/react-dialog') return Object.fromEntries(['Root', 'Portal', 'Overlay', 'Content', 'Title', 'Close'].map(key => [key, `Dialog.${key}`]));
     if (name === '@radix-ui/react-tabs') return Object.fromEntries(['Root', 'List', 'Trigger', 'Content'].map(key => [key, `Tabs.${key}`]));
     if (name === 'lucide-react') return new Proxy({}, { get: (_, key) => `Icon.${String(key)}` });

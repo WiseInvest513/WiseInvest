@@ -140,15 +140,15 @@ export const articleCovers: Record<string, { src: string; alt: string; topics: s
     alt: "手机号与 eSIM 怎么选：收短信、旅行流量与工具卡",
     topics: ["手机号", "SIM", "eSIM", "XeSIM", "BeeSIM", "giffgaff", "旅行流量"],
   },
-  "kraken-december-2026": {
-    src: "/images/articles/covers/kraken-december-2026.webp",
-    alt: "海妖 Kraken 12 月活动：考试号、节日抽奖与亚太交易赛",
-    topics: ["Kraken", "海妖", "12月福利", "考试号", "抽奖", "交易赛"],
-  },
   "kraken-guide": {
     src: "/images/articles/covers/kraken-guide.webp",
     alt: "Kraken 海妖交易所：从注册到交易，开户认证、加密入金、法币出金、理财与 IPO 教程",
     topics: ["Kraken", "海妖", "交易所", "USDC", "入金", "出金", "iFAST", "众安", "返佣"],
+  },
+  "kraken-december-2026": {
+    src: "/images/articles/covers/kraken-december-2026.webp",
+    alt: "海妖 Kraken 12 月活动：考试号、节日抽奖与亚太交易赛",
+    topics: ["Kraken", "海妖", "12月福利", "考试号", "抽奖", "交易赛"],
   },
   "bbae-schwab-ibkr-comparison": {
     src: "/images/articles/covers/bbae-schwab-ibkr-comparison.webp",
@@ -686,6 +686,213 @@ export const articleCovers: Record<string, { src: string; alt: string; topics: s
     src: "/images/articles/covers/anthropic-ipo.webp",
     alt: "Anthropic IPO 估值怎么看？招股书与计算器呼应发行定价和公开轮复盘",
     topics: ["Anthropic", "IPO", "ANT", "Claude", "Bitget", "估值"],
+  },
+
+  // 交易所专题、跨境账户及本轮新增教程的独立封面。
+  "binance-review": {
+    src: "/images/articles/covers/binance-review.webp",
+    alt: "币安是什么：一个账户的多种功能。交易 · 钱包 · 账户",
+    topics: ["币安", "交易所", "钱包"],
+  },
+  "bitget-review": {
+    src: "/images/articles/covers/bitget-review.webp",
+    alt: "认识 Bitget：跟单与合约。现货 · 跟单 · 合约",
+    topics: ["Bitget", "跟单", "合约"],
+  },
+  "bybit-review": {
+    src: "/images/articles/covers/bybit-review.webp",
+    alt: "认识 Bybit：产品与账户安全。产品分区 · 账户安全",
+    topics: ["Bybit", "交易所", "账户安全"],
+  },
+  "gate-review": {
+    src: "/images/articles/covers/gate-review.webp",
+    alt: "认识 Gate：三条产品线。交易所 · 链上 · 支付",
+    topics: ["Gate", "交易所", "产品"],
+  },
+  "kraken-review": {
+    src: "/images/articles/covers/kraken-review.webp",
+    alt: "认识 Kraken：加密与银行通道。账户 · 交易 · 法币进出",
+    topics: ["Kraken", "法币通道", "交易所"],
+  },
+  "okx-review": {
+    src: "/images/articles/covers/okx-review.webp",
+    alt: "认识 OKX 欧易：交易所与钱包。交易所与 Web3 分开看",
+    topics: ["OKX", "交易所", "Web3 钱包"],
+  },
+  "binance-referral-code": {
+    src: "/images/articles/covers/binance-referral-code.webp",
+    alt: "币安邀请码：在哪填，怎么查。填写位置 · 生效核对",
+    topics: ["币安", "邀请码", "返佣"],
+  },
+  "bitget-referral-code": {
+    src: "/images/articles/covers/bitget-referral-code.webp",
+    alt: "Bitget 邀请码：大小写与返佣。邀请码的填法与账户权益",
+    topics: ["Bitget", "邀请码", "返佣"],
+  },
+  "bybit-referral-code": {
+    src: "/images/articles/covers/bybit-referral-code.webp",
+    alt: "Bybit 邀请码：返佣与新手任务。邀请码与活动分开看",
+    topics: ["Bybit", "邀请码", "新手任务"],
+  },
+  "gate-referral-code": {
+    src: "/images/articles/covers/gate-referral-code.webp",
+    alt: "Gate 邀请码：返佣与老账户补填。新账户与老账户分开看",
+    topics: ["Gate", "邀请码", "补填"],
+  },
+  "kraken-referral-code": {
+    src: "/images/articles/covers/kraken-referral-code.webp",
+    alt: "海妖邀请码：注册权益怎么分。注册入口 · 权益核对",
+    topics: ["Kraken", "邀请码", "注册权益"],
+  },
+  "okx-referral-code": {
+    src: "/images/articles/covers/okx-referral-code.webp",
+    alt: "欧易邀请码：自动带入怎么确认。注册字段 · 确认绑定",
+    topics: ["OKX", "邀请码", "返佣"],
+  },
+  "okx-bybit-missing-referral-code": {
+    src: "/images/articles/covers/okx-bybit-missing-referral-code.webp",
+    alt: "欧易和 Bybit：忘填邀请码怎么办。新旧账户分别核对",
+    topics: ["OKX", "Bybit", "邀请码补填"],
+  },
+  "binance-fee": {
+    src: "/images/articles/covers/binance-fee.webp",
+    alt: "币安手续费：挂单、吃单与返佣。交易量分档 · 实际扣费",
+    topics: ["币安", "手续费", "Maker/Taker"],
+  },
+  "bitget-fee": {
+    src: "/images/articles/covers/bitget-fee.webp",
+    alt: "Bitget 手续费：等级与挂单吃单。费率等级 · 成交记录",
+    topics: ["Bitget", "手续费", "Maker/Taker"],
+  },
+  "bybit-fee": {
+    src: "/images/articles/covers/bybit-fee.webp",
+    alt: "Bybit 手续费：现货和合约分开算。挂单、吃单和合约成本",
+    topics: ["Bybit", "手续费", "现货与合约"],
+  },
+  "gate-fee": {
+    src: "/images/articles/covers/gate-fee.webp",
+    alt: "Gate 手续费：等级与返佣对账。成交单 · 返佣记录",
+    topics: ["Gate", "手续费", "返佣"],
+  },
+  "kraken-fee": {
+    src: "/images/articles/covers/kraken-fee.webp",
+    alt: "海妖手续费：费率和出金成本。交易费率 · 法币提现",
+    topics: ["Kraken", "手续费", "出金"],
+  },
+  "okx-fee": {
+    src: "/images/articles/covers/okx-fee.webp",
+    alt: "欧易手续费：等级与返佣。账户等级 · 费率核对",
+    topics: ["OKX", "手续费", "交易量"],
+  },
+  "binance-deposit-fee-breakdown": {
+    src: "/images/articles/covers/binance-deposit-fee-breakdown.webp",
+    alt: "币安入金费用：同样预算到账多少。银行卡与链上，两条路线",
+    topics: ["币安", "入金", "费用"],
+  },
+  "usdt-transfer-fees": {
+    src: "/images/articles/covers/usdt-transfer-fees.webp",
+    alt: "转账 100 USDT：提币费和 Gas。平台扣费 · 钱包网络费",
+    topics: ["USDT", "提币费", "Gas"],
+  },
+  "binance-mainland-eligibility": {
+    src: "/images/articles/covers/binance-mainland-eligibility.webp",
+    alt: "币安大陆还能用吗：居住地与功能权限。真实居住地 · 账户可用范围",
+    topics: ["币安", "居住地", "资格"],
+  },
+  "bitget-proof-of-address": {
+    src: "/images/articles/covers/bitget-proof-of-address.webp",
+    alt: "Bitget 地址证明：账单上传与补件。姓名 · 地址 · 日期",
+    topics: ["Bitget", "地址证明", "补件"],
+  },
+  "bybit-deposit-eligibility": {
+    src: "/images/articles/covers/bybit-deposit-eligibility.webp",
+    alt: "Bybit 能否入金：先看账户资格。先确认资格，再核对网络",
+    topics: ["Bybit", "入金", "账户资格"],
+  },
+  "kyc-failed": {
+    src: "/images/articles/covers/kyc-failed.webp",
+    alt: "交易所实名认证：失败卡在哪一步。证件 · 人脸 · 地址",
+    topics: ["KYC", "实名认证", "账户"],
+  },
+  "okx-mainland-eligibility": {
+    src: "/images/articles/covers/okx-mainland-eligibility.webp",
+    alt: "欧易大陆能注册吗：开户、补件与迁居。材料 · 账户与地区要求",
+    topics: ["OKX", "居住地", "资格"],
+  },
+  "binance-first-deposit": {
+    src: "/images/articles/covers/binance-first-deposit.webp",
+    alt: "币安首次入金：你的钱从哪转入。银行卡 · C2C · 链上转入",
+    topics: ["币安", "首次入金", "链上转入"],
+  },
+  "binance-p2p-payment-appeal": {
+    src: "/images/articles/covers/binance-p2p-payment-appeal.webp",
+    alt: "币安 C2C 已付款：没放币怎么申诉。订单状态 · 付款凭证",
+    topics: ["币安", "C2C", "申诉"],
+  },
+  "kraken-bank-withdrawal": {
+    src: "/images/articles/covers/kraken-bank-withdrawal.webp",
+    alt: "海妖提现到银行：众安与 iFAST。SWIFT 电汇 · SEPA 转账",
+    topics: ["Kraken", "银行卡提现", "SWIFT 与 SEPA"],
+  },
+  "okx-c2c-buy-usdt": {
+    src: "/images/articles/covers/okx-c2c-buy-usdt.webp",
+    alt: "欧易 C2C 买 USDT：一笔订单看到账。付款 · 放币 · 资金账户",
+    topics: ["OKX", "C2C", "USDT"],
+  },
+  "okx-to-bitget-usdt": {
+    src: "/images/articles/covers/okx-to-bitget-usdt.webp",
+    alt: "欧易转到 Bitget：USDT 怎样到账。充值网络 · 地址 · 状态",
+    topics: ["OKX", "Bitget", "USDT 转账"],
+  },
+  "bitget-bybit-uta-balances": {
+    src: "/images/articles/covers/bitget-bybit-uta-balances.webp",
+    alt: "Bitget 与 Bybit：可用与可转余额。总额、可用与可转出",
+    topics: ["Bitget", "Bybit", "统一交易账户"],
+  },
+  "bitget-signup-reward-status": {
+    src: "/images/articles/covers/bitget-signup-reward-status.webp",
+    alt: "Bitget 注册奖励：任务、领取与到账。区分完成任务与领取",
+    topics: ["Bitget", "注册任务", "奖励状态"],
+  },
+  "bitget-vs-bybit-uta": {
+    src: "/images/articles/covers/bitget-vs-bybit-uta.webp",
+    alt: "统一交易账户：保证金怎么比。比较抵押与保证金",
+    topics: ["Bitget", "Bybit", "保证金"],
+  },
+  "exchange-yield-mechanics": {
+    src: "/images/articles/covers/exchange-yield-mechanics.webp",
+    alt: "币安赚币怎么用：申购、计息与赎回。活期与定期的资金路径",
+    topics: ["币安", "赚币", "申购赎回"],
+  },
+  "hk-bank-home-remittance": {
+    src: "/images/articles/covers/hk-bank-home-remittance.webp",
+    alt: "香港银行卡汇内地：从汇出到入账。收款信息 · 到账与费用",
+    topics: ["香港银行", "跨境汇款", "入账"],
+  },
+  "hsbc-fee": {
+    src: "/images/articles/covers/hsbc-fee.webp",
+    alt: "汇丰 One 月费：三个月平均怎么算。全面理财总值 · 低结存费",
+    topics: ["汇丰", "月费", "低结存"],
+  },
+  "w8ben-investor": {
+    src: "/images/articles/covers/w8ben-investor.webp",
+    alt: "美股 W-8BEN：个人账户逐栏填。身份 · 税号 · 协定",
+    topics: ["美股", "W-8BEN", "税务表格"],
+  },
+  "hk-phone-number": {
+    src: "/images/articles/covers/hk-phone-number.webp",
+    alt: "香港手机卡保号：在内地怎么收短信。有效期 · 漫游 · 验证码",
+    topics: ["香港手机卡", "保号", "漫游"],
+  },
+  "magnificent-seven-holdings": {
+    src: "/images/articles/covers/magnificent-seven-holdings.webp",
+    alt: "美股七巨头 ETF：MAGS 和 QQQ。近似等权与市值加权",
+    topics: ["美股七巨头", "MAGS", "QQQ"],
+  },
+  "gemini-membership": {
+    src: "/images/articles/covers/gemini-membership.webp",
+    alt: "Gemini 怎么订阅：家庭共享与续费。Google AI 方案与账单",
+    topics: ["Gemini", "Google AI", "家庭共享"],
   },
 };
 

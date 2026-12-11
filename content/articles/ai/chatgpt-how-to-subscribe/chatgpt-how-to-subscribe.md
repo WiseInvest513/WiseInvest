@@ -6,7 +6,7 @@ guideAudience: 已准备好支付卡，想用本人账户订阅 ChatGPT Plus 或
 guideOutcomes: 分清个人 Plus、Pro 与 API 计费，找到同账户升级入口 | 按卡方资料填写结账字段，区分拒付、验证失败和扣款后未升级 | 从原购买渠道查看续费与取消状态
 guidePrepare: 准备本人 ChatGPT 账号、可用卡片余额、卡号信息和真实账单资料；先确认服务地区与发卡地区符合官方条件。
 guideStatus: 2026-12-08 核对官方个人套餐与取消帮助，12-09 复核付款报错和扣款未升级的处理边界。图示为 Plus 教学流程，非本人交易截图；Pro 档位、界面和税费以结账页为准。地址生成器只用于识别字段，不能作为本人账单资料。
-title: 开完卡怎么订阅 ChatGPT？账单地址怎么填
+title: 2026 开完卡怎么订阅 ChatGPT？账单地址怎么填
 categoryId: ai
 date: 2026-11-14
 updated: 2026-12-09
@@ -43,7 +43,9 @@ Wise 近期使用 Bybit、Gate 和 MP 的卡成功订阅过 AI 产品。如果�
 
 还没卡，或者不知道账户里的资金如何变成卡片余额，可以先看选卡篇及对应开卡教程：
 
-[ChatGPT、Claude 订阅选卡与资金准备](/articles/cards-for-chatgpt-subscription){card}
+[ChatGPT、Claude 订阅选卡与资金准备](/articles/ai/chatgpt-payment-cards){card}
+[GamsGo 第三方购买方式与交付区别](/articles/cross-border/gamsgo-subscriptions){card}
+[AI 工具订阅指南](/articles/series/chatgpt-subscribe){card}
 
 ## 三、进入官网，按这个顺序选择 Plus
 
@@ -160,6 +162,6 @@ Wise 近期使用 Bybit、Gate 和 MP 的卡成功订阅过 AI 产品。如果�
 
 如果接下来要订阅 Claude，入口和计费周期有所不同，按另一篇继续：
 
-[Claude 套餐、选卡与网页订阅教程](/articles/how-to-subscribe-to-claude){card}
-[GamsGo 第三方购买方式与交付区别](/articles/gamsgo-subscription-guide){card}
-[AI 工具订阅指南](/articles/series/chatgpt-subscribe){card}
+[Claude 套餐、选卡与网页订阅教程](/articles/ai/claude-subscription){card}
+[2026 如何订阅 Gemini？个人开通、家庭共享和续费怎么查](/articles/ai/gemini-subscription){card}
+[2026 沉浸式翻译使用教程：网页、视频字幕与输入框翻译](/articles/ai/immersive-translate-guide){card}

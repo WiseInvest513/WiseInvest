@@ -2,12 +2,13 @@
 id: microsoft-ai-earnings
 seoTitle: 微软 AI 投入怎样赚钱？Azure 增长、资本开支与现金流
 slug: microsoft-ai-capex
-title: 微软的 AI 投入怎样变成收入？Azure、软件订阅与资本开支怎么读
+title: 2026 微软的 AI 投入怎样变成收入？Azure、软件订阅与资本开支怎么读
 categoryId: companies
 articleType: research
 authoringVersion: 1
 summary: 以微软 FY2026 Q1 为历史案例，从 Azure 用量与软件订阅两张账单出发，拆解 AI 收费、折旧、融资租赁和现金资本开支，检验收入增长能否覆盖新成本。
 date: 2026-12-06
+updated: 2026-12-11
 guideAudience: 看到微软巨额投入，想判断钱怎样赚回来的读者 | 希望分清 Azure、Microsoft Cloud 和软件订阅经济结构的人
 guideOutcomes: 识别三分部与交叉云指标，分开客户使用和软件升级的收入来源 | 用透明算例计算资本化、折旧和利用率对利润现金的不同影响 | 核对融资租赁、现金资本开支与 OpenAI 投资损益，形成回报验证条件
 guidePrepare: 准备 FY2026 Q1 公告、现金流和电话会；教学设备算例会明确给出年限与假设，不需要会计背景。
@@ -97,6 +98,8 @@ Microsoft Cloud 则是跨产品的云业务汇总，本季约 **491 亿美元**�
 
 融资租赁让部分资产取得与现金支付分开，并不让成本消失。后续租赁义务和相关融资成本，仍需放进多年现金分析。观察投资强度时，两种资本开支口径都值得保留，分别回答“新增了多少资源”和“这季付出多少现金”。
 
+[从供应商一侧看英伟达的系统交付](/articles/us-stocks/nvidia-earnings-analysis){card}
+
 ## 七、增长和利润率压力，可以同时发生
 
 本季 Microsoft Cloud 收入约 491 亿美元，毛利率为 **68%**。管理层将同比毛利率压力与 AI 投入联系起来，也提到效率改善带来的抵消作用。下一季当时预计该口径毛利率约 **66%**；两者属于不同期间，后一项是预测。[来源：当季电话会](https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q1)
@@ -123,6 +126,5 @@ OpenAI 投资则在另一层。本季 GAAP 稀释 EPS 为 **3.72 美元**，排�
 
 从[微软季度业绩入口](https://www.microsoft.com/en-us/investor/earnings)取得公告、分部表、现金流和电话会。最终要回答的，是客户为哪些新能力持续付钱，以及这些钱能否覆盖微软为此建立的资产和服务成本。
 
-[从供应商一侧看英伟达的系统交付](/articles/nvidia-earnings-analysis){card}
-[买纳指基金，怎样理解这条产业链的共同风险](/articles/company-earnings-and-nasdaq-funds){card}
-[把财报判断留下来，下一季真正复核](/articles/quarterly-earnings-tracking-checklist){card}
+[买纳指基金，怎样理解这条产业链的共同风险](/articles/etf/nasdaq-holdings-earnings){card}
+[把财报判断留下来，下一季真正复核](/articles/us-stocks/quarterly-earnings-checklist){card}

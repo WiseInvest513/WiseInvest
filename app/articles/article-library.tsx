@@ -16,6 +16,7 @@ import { articleLibraryIcons as libraryArtwork } from "@/lib/article-icons";
 import { getSeriesArticleHref, getSeriesReadingState } from "@/lib/article-series";
 import { articleSeries, getRecommendedArticles, searchArticleSeries, type ArticleSeries } from "@/lib/article-library";
 import { filterArticleLibrary, getSeriesAvailability, type ArticleLibraryFilters, type ArticleLibrarySort } from "@/lib/article-library-filters";
+import { getTopicLearning } from "@/lib/topic-learning";
 import { ProtectedContentLink } from "@/components/content-access-gate";
 import { ArticleCard } from "@/components/article-card";
 import { VipDiscoveryCard } from "@/components/vip-discovery-card";
@@ -103,6 +104,9 @@ export function ArticleLibrary({ articles, view, categoryId, taxonomyId, subcate
   const subcategory = subcategories.find(item => item.id === subcategoryId && (taxonomyNode || item.categoryId === categoryId));
   const query = searchQuery.trim().toLowerCase();
   const isSearching = query.length > 0;
+  const topicLearning = !isSearching && !subcategoryId && !filterTopic && !sortOrder
+    ? getTopicLearning(taxonomyNode?.id)
+    : undefined;
   const isHome = view === "recommended" && !category && !isSearching;
   const guide = !taxonomyNode && !isSearching ? getCategoryGuide(categoryId, subcategory?.id) : undefined;
   const headingArtwork = !isSearching && !category ? libraryArtwork[view] : undefined;
@@ -162,6 +166,9 @@ export function ArticleLibrary({ articles, view, categoryId, taxonomyId, subcate
         <Link href="/articles">文章中心</Link><span aria-hidden="true">/</span>
         {taxonomyDomain && taxonomyDomain.id !== taxonomyNode.id ? <><Link href={getCategoryHref(taxonomyDomain.id)}>{taxonomyDomain.title}</Link><span aria-hidden="true">/</span></> : null}
         <span>{taxonomyNode.title}</span>
+        {topicLearning && <Link href={topicLearning.href} className={styles.topicLearningLink} prefetch={false}>
+          {topicLearning.label}<ArrowRight size={14} aria-hidden="true" />
+        </Link>}
       </nav>}
       <header className={`${styles.pageHeader} ${!isHome && (guide || headingGlyph || (taxonomyNode && !isSearching)) ? styles.categoryHeader : ""}`} data-library-search={isSearching || undefined}>
         {isHome ? <h1 className="sr-only">{title}</h1> : taxonomyNode && !isSearching ? <div className={styles.categoryIntro}>

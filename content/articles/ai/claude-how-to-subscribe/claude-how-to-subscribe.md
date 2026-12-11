@@ -6,9 +6,10 @@ guideAudience: 想用 Claude 写作、阅读资料或编程，准备开通个人
 guideOutcomes: 按使用需求理解 Free、Pro、Max 和 Ultra，分清月付与年付 | 从 Settings 和 Billing 找到升级入口，逐项填写卡片及账单信息后完成订阅
 guidePrepare: 准备本人 Claude 账号、符合支持地区政策的使用资格、可用支付卡及真实账单资料；按所选计费周期准备足够余额。
 guideStatus: 套餐、地区与网页付款说明于 2026-11-16 核对。Wise 对 Bybit、Gate 和 MP 的反馈是近期 AI 订阅实付记录，尚未拆分为逐卡种的 Claude 测试；文中配图是教学示意，不是支付成功凭证。
-title: 怎么订阅 Claude？用哪些卡付、账单地址怎么填
+title: 2026 怎么订阅 Claude？用哪些卡付、账单地址怎么填
 categoryId: ai
 date: 2026-11-16
+updated: 2026-12-11
 readTime: 10
 summary: 先了解 Claude 的用途和个人套餐，再结合已有 Bybit、Gate、MP 卡选择付款路径。按 Settings、Billing、Upgrade plan 找到入口，选清月付或年付，填写卡片和账单资料后提交订阅。
 ---
@@ -20,6 +21,8 @@ Claude 是 Anthropic 提供的 AI 助手，可以在网页、桌面或手机端�
 付费主要解决**使用额度和功能访问**。经常长时间写作、处理文件或编程的人，可能需要比免费版更多的用量；偶尔问几个问题，则不必仅因为看到“更高套餐”就一次买满一年。各套餐仍有用量边界，不等于无限使用。
 
 这篇讲的是**在自己的 Claude 账户里购买个人套餐**，重点演示 Pro。第三方共享、代订以及开发者 API 账单属于另外的购买关系，先不要混到同一笔付款里。
+
+[GamsGo 第三方订阅与交付检查](/articles/cross-border/gamsgo-subscriptions){card}
 
 ## 二、先选套餐，再决定按月还是按年付款
 
@@ -53,7 +56,7 @@ Pro 年付页面显示的“约 17 美元／月”，是 **200 美元一年摊�
 
 材料、充值和各张卡的教程，集中放在选卡篇，避免你在多个产品之间来回找：
 
-[AI 订阅选卡：近期实付记录、申请条件与充值准备](/articles/cards-for-chatgpt-subscription){card}
+[AI 订阅选卡：近期实付记录、申请条件与充值准备](/articles/ai/chatgpt-payment-cards){card}
 
 **卡片能支付与 Claude 对你提供服务，仍需分别满足。** Anthropic 当前政策未将中国大陆列为支持地区；Pro 开通帮助要求用户身处支持地点，注册还需要支持地点的电话号码。大陆身份证持有人若在支持地区生活，应按真实情况核对；人在不支持地点时，持有境外卡也不会改变服务资格。[支持地区政策](https://www.anthropic.com/legal/supported-regions)、[Pro 注册条件](https://support.claude.com/en/articles/8325609-how-do-i-sign-up-for-the-pro-plan)
 
@@ -124,6 +127,8 @@ Google Play 是 Android 应用商店的订阅渠道；Google Pay 是支付工具
 
 **3DS 是银行卡的支付身份验证**，可能要求接收一次性验证码，或在银行 App 中确认。它不是让你提供账户密码，也不是把 CVV 发给客服。需要验证时保持结账页，按卡方提示完成。[Claude 拒付与验证说明](https://support.claude.com/en/articles/9402418-why-was-my-card-declined)
 
+[ChatGPT 官网升级与付款教程](/articles/ai/chatgpt-subscription){card}
+
 ## 六、提交付款后，开通就完成了
 
 最后核对套餐、周期、金额和资料，点击 Subscribe 并完成必要验证。**付款成功，账户显示所选套餐后，就可以回到 Claude 开始使用。** 收据留存即可，不需要额外激活操作。
@@ -142,6 +147,6 @@ Google Play 是 Android 应用商店的订阅渠道；Google Pay 是支付工具
 
 这套操作里，最重要的就是把三件事接上：选好适合自己的套餐，准备能用的卡和真实账单资料，再从账户内 Billing 完成付款。需要对照另一个产品时，继续看：
 
-[ChatGPT 官网升级与付款教程](/articles/how-to-subscribe-to-chatgpt-plus){card}
-[GamsGo 第三方订阅与交付检查](/articles/gamsgo-subscription-guide){card}
 [AI 工具订阅指南](/articles/series/chatgpt-subscribe){card}
+[2026 如何订阅 Gemini？个人开通、家庭共享和续费怎么查](/articles/ai/gemini-subscription){card}
+[2026 沉浸式翻译使用教程：网页、视频字幕与输入框翻译](/articles/ai/immersive-translate-guide){card}

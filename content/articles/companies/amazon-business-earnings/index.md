@@ -2,12 +2,13 @@
 id: amazon-business-earnings
 slug: aws-profit-amazon-cash-flow
 seoTitle: 亚马逊财报怎么看？AWS 利润与自由现金流为什么不同步
-title: AWS 贡献了亚马逊过半经营利润，自由现金流为什么还在降？
+title: 2026 AWS 贡献了亚马逊过半经营利润，自由现金流为什么还在降？
 categoryId: companies
 articleType: research
 authoringVersion: 1
 summary: 从商城卖家的账单读到三个经营分部，区分 AWS 的利润份额与增长贡献，再对上集团少留下的 270.25 亿美元现金。
 date: 2026-12-07
+updated: 2026-12-11
 guideAudience: 看到 AWS 利润上升却发现亚马逊自由现金流下降的人 | 想区分广告销售额和零售经营利润的读者
 guideOutcomes: 算清北美、国际和 AWS 各自增加的利润 | 用经营收现和设备净投入解释自由现金流降幅
 guidePrepare: 在亚马逊年报找到分部利润表与 Free Cash Flow 调节表，金额都换算为亿美元。
@@ -40,6 +41,8 @@ AWS 只占集团收入约 18%，却赚了 456.06 亿美元经营利润，占 57%
 
 AWS 的利润额上升，还有一个容易看反的地方：它的经营利润率从约 37.0% 降到 35.4%。云客户付的是计算、存储和软件服务的钱，而机房得先备好容量。当收入规模扩大时，即便每一美元留下的利润略少，利润总额仍可增长。分部利润率告诉我们当年提供这批服务的经济结果，单凭这一行看不到新增机器的利用率。
 
+[谷歌云的分部利润能说明什么](/articles/us-stocks/google-ai-search-ads){card}
+
 ## 三、现金缺口究竟有多大
 
 按亚马逊披露的口径，把经营活动产生的现金减去购置物业设备的现金净额，得到自由现金流。这里的净额已计入相关资产出售所得和激励。经营现金包括零售的回款和应付款变动，也包括云等其他业务，是集团层面的账。
@@ -62,5 +65,5 @@ AWS 的利润额上升，还有一个容易看反的地方：它的经营利润�
 
 公开的这两张表足以说明亚马逊在加大投入、商城和云都在增加利润，却不足以把 270.25 亿的现金差额全算到 AWS 身上。判断这轮投入的回报，要看机器投入使用后 AWS 的收入和经营利润能否持续增长，也要看物流设施投用后北美与国际业务能否留下更多利润。忽略后两项，就会把近一半的新增经营利润排除在问题之外。
 
-[云厂商的采购何时变成供应商收入](/articles/cloud-capex-and-supplier-revenue-recognition){card}
-[谷歌云的分部利润能说明什么](/articles/google-ai-search-advertising-revenue){card}
+[云厂商的采购何时变成供应商收入](/articles/us-stocks/cloud-capex-supplier-revenue){card}
+[2026 特斯拉少赚的汽车毛利，储能补上了多少？](/articles/us-stocks/tesla-auto-energy-margins){card}

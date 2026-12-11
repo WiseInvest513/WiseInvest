@@ -202,9 +202,9 @@ export async function getCurrentWiseUser() {
   };
 }
 
-export async function requireWiseUser() {
+export async function requireWiseUser(callbackUrl?: string) {
   const user = await getCurrentWiseUser();
-  if (!user) redirect("/login?callbackUrl=/account");
+  if (!user) redirect(`/login?callbackUrl=${callbackUrl ? encodeURIComponent(callbackUrl) : "/account"}`);
   return user;
 }
 

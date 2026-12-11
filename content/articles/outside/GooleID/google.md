@@ -18,7 +18,7 @@ summary: 从 Google 官方入口创建账号，区分手机发短信失败、接
 
 这篇进入「出海教程」的账号注册阶段，讲解 **Google 账号** 的创建、验证与恢复设置。如果还不清楚邮箱、应用下载和手机号码分别用来做什么，可以先看准备总览。
 
-[出海准备总览](/articles/overseas-accounts-apps-and-phone-setup?series=overseas){card}
+[出海准备总览](/articles/cross-border/overseas-app-setup?series=overseas){card}
 
 拥有 Google 账号的用途非常多：
 

@@ -18,8 +18,8 @@ summary: UU Wallet 钱包与支付卡怎么申请：护照认证、虚拟卡或�
 
 若你还在比较同类卡，可对照下面两篇：认证材料、实体卡／虚拟卡能力和费用结构都不一样。
 
-[BenPay Delta Card](/articles/benpay-delta-card-guide){card}
-[MPCard 怎么选](/articles/mpcard-application-and-mobile-payments){card}
+[BenPay Delta Card](/articles/crypto/benpay-delta-card){card}
+[MPCard 怎么选](/articles/crypto/mpcard){card}
 
 ---
 

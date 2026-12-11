@@ -2,12 +2,13 @@
 id: adobe-business-earnings
 slug: adobe-ai-revenue
 seoTitle: Adobe AI 如何变成收入？Firefly 付费与 ARR 财报分析
-title: 设计师用了 Firefly，Adobe 就能多收一份钱吗？
+title: 2026 设计师用了 Firefly，Adobe 就能多收一份钱吗？
 categoryId: companies
 articleType: research
 authoringVersion: 1
 summary: 跟着设计团队的一次续约辨认套餐、席位与额外用量，并用 Adobe 两年公告对齐 AI 相关指标和数字媒体 ARR。
 date: 2026-12-07
+updated: 2026-12-11
 guideAudience: 想知道 AI 使用量能否转成 Adobe 收入的读者 | 容易把期末 ARR、年度收入和收款混在一起的人
 guideOutcomes: 重算席位缩减后需要的续约单价 | 复核 FY2025 数字媒体 ARR 同比增幅 | 区分独立 AI 产品与包含 AI 功能的套餐
 guidePrepare: 使用 Adobe FY2024 年报、FY2025 全年公告和当季电话会，注意每个 ARR 数字的产品范围。
@@ -49,5 +50,5 @@ Adobe 在 FY2025 第一季度电话会上给过一个较窄的口径：包括 Ac
 
 回到那家工作室，Adobe 在这个历史窗口已经能证明两点：有客户为独立 AI 产品或附加服务付费，数字媒体的整体经常性业务也在增长。还缺的是两者之间的精确归因：有多少客户因为 AI 多付了钱、少退了席位，以及提供额外生成服务花了多少成本。续约时那张账单，比设计师一下午生成的二十张图片，更靠近投资者要找的答案。
 
-[微软的软件订阅与云用量怎样收费](/articles/microsoft-ai-capex-and-azure-growth){card}
-[把使用证据和付费证据分别跟踪](/articles/quarterly-earnings-tracking-checklist){card}
+[微软的软件订阅与云用量怎样收费](/articles/us-stocks/microsoft-ai-capex){card}
+[把使用证据和付费证据分别跟踪](/articles/us-stocks/quarterly-earnings-checklist){card}

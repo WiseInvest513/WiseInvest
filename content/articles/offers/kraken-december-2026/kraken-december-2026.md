@@ -31,7 +31,7 @@ readTime: 10
 
 注册卡住了，或者想先弄清 USDT、USDC 充值和美元、欧元银行提现怎么走，直接看我们之前的完整实拍教程。
 
-[海妖 Kraken Pro 注册、认证、入金与出金教程](/articles/crypto/kraken-pro-guide){card}
+[海妖 Kraken Pro 注册、认证、入金与出金教程](/articles/crypto/kraken-register){card}
 
 ## 二、考试号怎么买？先看懂回撤
 

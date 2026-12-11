@@ -19,7 +19,7 @@ export function parseArticleGuideProfile(meta: Record<string, string>): ArticleG
 }
 
 /** Parse frontmatter from a markdown file */
-function parseFrontmatter(raw: string): { meta: Record<string, string>; content: string } {
+export function parseFrontmatter(raw: string): { meta: Record<string, string>; content: string } {
   if (!raw.startsWith("---")) return { meta: {}, content: raw };
   const end = raw.indexOf("\n---", 3);
   if (end === -1) return { meta: {}, content: raw };

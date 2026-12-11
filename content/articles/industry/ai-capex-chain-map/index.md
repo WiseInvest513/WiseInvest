@@ -569,11 +569,13 @@ ROI下降 → CAPEX放缓 → 订单下降 → 产能过剩 → 定价权下降 
 什么事情发生以后，我应该承认原来的判断已经错了？
 当这三个问题能够回答出来以后，这些股票才算真正从“代码”变成了我们理解的一门生意。
 
-[英伟达财报怎么看？从计算、网络到毛利率与现金回款](/articles/nvidia-earnings-analysis){card}
+[英伟达财报怎么看？从计算、网络到毛利率与现金回款](/articles/us-stocks/nvidia-earnings-analysis){card}
 
-[美光靠什么赚钱？从 DRAM、NAND 到 HBM，怎样读懂它的财报](/articles/micron-dram-nand-hbm-and-earnings){card}
+[美光靠什么赚钱？从 DRAM、NAND 到 HBM，怎样读懂它的财报](/articles/us-stocks/micron-memory-business){card}
 
-[AI泡沫破了吗？45天蒸发6万亿美元的复盘与思考](/articles/ai-stock-selloff-november-2026){card}
+[AI泡沫破了吗？45天蒸发6万亿美元的复盘与思考](/articles/us-stocks/ai-selloff-november-2026){card}
+[多生产一份 HBM，会少多少普通 DRAM？](/articles/us-stocks/hbm-dram-capacity){card}
+[SK海力士是怎么成为AI内存之王的？四十年简史](/articles/us-stocks/sk-hynix-hbm-history){card}
 
 ## 二十七、写在最后：真正值得学的，不是 93 个股票代码，而是这条不断迁移的产业链
 

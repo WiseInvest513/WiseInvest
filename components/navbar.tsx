@@ -135,7 +135,7 @@ export function Navbar() {
         <div className="pointer-events-auto flex h-12 w-full max-w-[1400px] items-center rounded-2xl border border-slate-200/70 bg-slate-50/95 px-3 shadow-md shadow-slate-300/30 backdrop-blur-xl dark:border-slate-700/60 dark:bg-slate-800/95 dark:shadow-slate-950/60">
 
           {/* Logo */}
-          <Link href="/" aria-label="Wise Invest 首页" prefetch={true} className="flex items-center gap-2 px-2 shrink-0 max-[360px]:gap-1.5 max-[360px]:px-0">
+          <Link href="/" aria-label="Wise Invest 首页" prefetch={true} className="flex items-center gap-2 px-2 shrink-0 max-[420px]:gap-1.5 max-[420px]:px-0">
             <img
               src="/wise-invest-icon.svg?v=orbit-c1"
               alt=""

@@ -2,12 +2,13 @@
 id: meta-business-earnings
 slug: meta-ads-ai-capex
 seoTitle: Meta 财报怎么看？广告量价、AI 资本开支与现金流
-title: Meta 的广告多卖了 22%，多赚的钱去了哪里？
+title: 2026 Meta 的广告多卖了 22%，多赚的钱去了哪里？
 categoryId: companies
 articleType: research
 authoringVersion: 1
 summary: 从一次广告竞价算出量价贡献，再核对应用家族、Reality Labs、设备折旧和融资租赁本金怎样影响利润与现金。
 date: 2026-12-07
+updated: 2026-12-11
 guideAudience: 想知道广告推荐改善怎样体现在财报里的人 | 对 Meta 经营利润上升而自由现金流下降感到疑惑的读者
 guideOutcomes: 用展示和单价复算广告收入增长 | 算出应用家族新增利润被 Reality Labs 新增亏损抵去的比例 | 用设备现金投入解释剩余现金减少
 guidePrepare: 对照 Meta 年报的广告经营指标、分部利润与 Free Cash Flow 调节表。
@@ -24,6 +25,8 @@ readTime: 5
 ![以上年为 100，逐步代入广告展示量和均价](/images/articles/earnings-reading/meta-ad-price-volume.webp)
 
 同样是卖出一次展示，在成熟市场的信息流和在较低变现地区的新广告位，收入并不相同。管理层将部分提价能力归因于广告投放与效果衡量的改善，同时指出低变现地区和版位的增长拉低了平均价格。年报可以支持「展示更多，全球平均单价也更高」。至于鞋店具体多卖了几双鞋，单看这个全球均价回答不了。若要把价格变化完全归功于某套 AI 模型，还需要能隔离地区、版位和竞价需求的对照。
+
+[比较搜索广告与信息流广告的收费方式](/articles/us-stocks/google-ai-search-ads){card}
 
 ## 二、应用家族多赚 154 亿，集团拿到多少
 
@@ -51,5 +54,5 @@ Reality Labs **比上年多亏的 14.64 亿**，抵掉应用家族新增经营�
 
 把这笔账带回那家鞋店，2025 年平台卖出了更多广告，平均每次展示也收到了更高的价钱，应用家族也实际增加了经营利润。集团留下的自由现金流回落，直接原因是设备等现金投入增长得更快。判断这些机器买得值不值，要等它们投用后，看广告主是否继续为更好的投放付钱，以及这些收入能否覆盖设备使用期间的成本。单凭这一年的折旧减少，没法替新机房算出投资回报。
 
-[比较搜索广告与信息流广告的收费方式](/articles/google-ai-search-advertising-revenue){card}
-[季度跟踪清单](/articles/quarterly-earnings-tracking-checklist){card}
+[季度跟踪清单](/articles/us-stocks/quarterly-earnings-checklist){card}
+[2026 设计师用了 Firefly，Adobe 就能多收一份钱吗？](/articles/us-stocks/adobe-ai-revenue){card}

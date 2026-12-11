@@ -23,9 +23,9 @@ summary: BenPay Delta Card 先看地区资格，再看开卡费、月费、保�
 
 认证更完整的路径，或需要支付宝／微信场景时，可对照：
 
-[Gate Card 怎么开](/articles/gate-card-application-and-payments){card}
-[SafePal 大陆开卡](/articles/safepal-fiat24-card-guide){card}
-[MPCard 怎么选](/articles/mpcard-application-and-mobile-payments){card}
+[Gate Card 怎么开](/articles/crypto/gate-card){card}
+[SafePal 大陆开卡](/articles/crypto/safepal-fiat24-card){card}
+[MPCard 怎么选](/articles/crypto/mpcard){card}
 
 原稿记录的 **Delta Card** 流程未要求完整 KYC，但这是当时操作情况，不是所有地区或未来申请的永久规则。减少验证步骤不等于匿名、资金更安全或以后不会补充材料。
 
@@ -193,7 +193,7 @@ ok，那就跟着我的节奏，我们来走完这个完整的演示流程吧。
 
 已有可用卡后，先核对服务地区、卡片余额和账单资料，再到 [ChatGPT 官网](https://chatgpt.com/)选择套餐并完成付款验证。卡片申请成功不代表商户一定接受；具体字段和失败排查见下面的结账教程。
 
-[ChatGPT 订阅与账单地址](/articles/how-to-subscribe-to-chatgpt-plus){card}
+[ChatGPT 订阅与账单地址](/articles/ai/chatgpt-subscription){card}
 
 ![订阅 ChatGPT](./15.png)
 

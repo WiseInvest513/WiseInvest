@@ -10,28 +10,28 @@ const steps = [
     title: "选卡（先对照资格）",
     body: "人在大陆先核自己能不能申请，再比开卡成本和消费费率。不要只看返现数字。",
     links: [
-      { href: "/articles/crypto-payment-card-comparison", label: "七款 U 卡对照：资格与费用" },
-      { href: "/articles/gate-card-application-and-payments", label: "Gate Card 开卡教程" },
-      { href: "/articles/bitget-wallet-card-eligibility-and-application", label: "Bitget Wallet Card 教程" },
-      { href: "/articles/bybit-card-eligibility-and-application", label: "Bybit Card 资格与申请" },
+      { href: "/articles/crypto/payment-card-comparison", label: "七款 U 卡对照：资格与费用" },
+      { href: "/articles/crypto/gate-card", label: "Gate Card 开卡教程" },
+      { href: "/articles/crypto/bitget-wallet-card", label: "Bitget Wallet Card 教程" },
+      { href: "/articles/crypto/bybit-card", label: "Bybit Card 资格与申请" },
     ],
   },
   {
     title: "KYC / 认证",
     body: "按发卡方要求提交真实居住地与证件。交易所已认证，不等于卡片一定能过。",
     links: [
-      { href: "/articles/gate-card-application-and-payments", label: "Gate：账户与开卡认证怎么分" },
-      { href: "/articles/bybit-card-eligibility-and-application", label: "Bybit：居住国与卡片核验" },
-      { href: "/articles/mpcard-application-and-mobile-payments", label: "MPCard 注册与 KYC" },
+      { href: "/articles/crypto/gate-card", label: "Gate：账户与开卡认证怎么分" },
+      { href: "/articles/crypto/bybit-card", label: "Bybit：居住国与卡片核验" },
+      { href: "/articles/crypto/mpcard", label: "MPCard 注册与 KYC" },
     ],
   },
   {
     title: "充值稳定币",
     body: "把 USDT / USDC 充到卡片能消费的余额里。钱包有币，不代表卡上已有额度。",
     links: [
-      { href: "/articles/gate-card-application-and-payments", label: "Gate 充值与费用核对" },
-      { href: "/articles/bitget-wallet-card-eligibility-and-application", label: "Bitget Wallet 充值路径" },
-      { href: "/articles/how-to-transfer-crypto", label: "转币网络、地址与到账检查" },
+      { href: "/articles/crypto/gate-card", label: "Gate 充值与费用核对" },
+      { href: "/articles/crypto/bitget-wallet-card", label: "Bitget Wallet 充值路径" },
+      { href: "/articles/crypto/transfer-networks", label: "转币网络、地址与到账检查" },
     ],
   },
   {
@@ -39,8 +39,8 @@ const steps = [
     body: "开卡成功后，再绑 Apple Pay / 支付宝等，或去官网订阅。订 ChatGPT 可走完整流程文。",
     links: [
       { href: chatgptFlowHref, label: "怎么用 U 卡订阅 ChatGPT" },
-      { href: "/articles/how-to-subscribe-to-chatgpt-plus", label: "ChatGPT 结账与账单地址" },
-      { href: "/articles/crypto-payment-card-comparison", label: "回对照表再核费率与绑定" },
+      { href: "/articles/ai/chatgpt-subscription", label: "ChatGPT 结账与账单地址" },
+      { href: "/articles/crypto/payment-card-comparison", label: "回对照表再核费率与绑定" },
     ],
   },
 ] as const;

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import styles from "./card.module.css";
 import { siteConfig } from "@/lib/config";
+import { getArticleRoute } from "@/lib/article-routes";
 import { virtualCardProducts } from "./data";
 import CardPageClient from "./card-page-client";
 import { CardSearchAnswer, CardSearchFaq } from "./card-search-answer";
@@ -49,7 +50,7 @@ export default function CardPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(cardJsonLd) }}
       />
       <div className={styles.page}>
-        <CardPageClient />
+        <CardPageClient comparisonHref={getArticleRoute({ id: "ucard-comparison" }) + "#h-4"} />
         <div className="relative z-[1] mx-auto max-w-7xl px-4 pb-2 md:px-6">
           <CardSearchAnswer />
         </div>

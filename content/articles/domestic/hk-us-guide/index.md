@@ -55,7 +55,7 @@ iFAST 是英国银行服务路径，不是香港银行账户；Wise 是支付服
 
 复星的开户步骤与注意事项，可以查阅下面的教程：
 
-[查看复星开户教程](https://www.wise-invest.org/articles/fosun-securities-account-opening){card}
+[查看复星开户教程](https://www.wise-invest.org/articles/cross-border/fosun-securities-account){card}
 
 下图保留的是复星证券 **4 月历史活动**，其中现金券等奖励是否仍开放，请以账户内最新活动为准：
 

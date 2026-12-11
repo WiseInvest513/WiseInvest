@@ -30,9 +30,9 @@ test('failed or unsigned favorite lookups do not fabricate saved status and seri
   assert.deepEqual([...result], [series]);
 });
 
-test('article UI queries current and next favorites and protects status from stale reads', () => {
+test('article UI queries current, next and series favorites and protects status from stale reads', () => {
   const source = fs.readFileSync(new URL('../app/articles/articles-content.tsx', import.meta.url), 'utf8');
-  assert.match(source, /getArticleFavoriteHrefs\(\[selectedArticleHref, nextFavoriteHref\]/);
+  assert.match(source, /getArticleFavoriteHrefs\(\[selectedArticleHref, nextFavoriteHref, seriesFavoriteHref\]/);
   assert.match(source, /favoriteRevision\.current === revision/);
   assert.match(source, /return \(\) => controller\.abort\(\)/);
   assert.doesNotMatch(source, /payload\.favorites\.map/);

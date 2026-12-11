@@ -20,16 +20,16 @@ summary: StarryBlu 支付账户怎么申请、充值、转出和开卡：收款�
 
 若目标是把资金转到美股券商、或需要多币种收款对照，可先打开下面几篇：
 
-[盈透 IBKR 怎么开户入金](/articles/interactive-brokers-account-opening){card}
-[SafePal / 众安入金盈透](/articles/fund-interactive-brokers-with-safepal-and-za-bank){card}
-[Wise 账户怎么注册](/articles/wise-account-opening-guide){card}
+[盈透 IBKR 怎么开户入金](/articles/cross-border/ibkr-account){card}
+[SafePal / 众安入金盈透](/articles/cross-border/ibkr-deposit-safepal-za){card}
+[Wise 账户怎么注册](/articles/cross-border/wise-account){card}
 
 专栏澄清与对比（不算 U 卡、和 Wise 怎么选、护照 KYC）见：
 
 [StarryBlu 专栏：算不算 U 卡、怎么选、开卡材料](/articles/series/starryblu-guide){card}
-[StarryBlu 算不算 U 卡？和 Gate、MPCard 有什么不同](/articles/starryblu-vs-crypto-payment-cards?series=starryblu-guide){card}
-[StarryBlu 和 Wise 怎么选？多币种账户与卡片用途对比](/articles/starryblu-vs-wise?series=starryblu-guide){card}
-[StarryBlu 开卡需要护照吗？身份证能不能做 KYC](/articles/starryblu-passport-and-kyc-requirements?series=starryblu-guide){card}
+[StarryBlu 算不算 U 卡？和 Gate、MPCard 有什么不同](/articles/cross-border/starryblu-vs-crypto-cards?series=starryblu-guide){card}
+[StarryBlu 和 Wise 怎么选？多币种账户与卡片用途对比](/articles/cross-border/starryblu-vs-wise?series=starryblu-guide){card}
+[StarryBlu 开卡需要护照吗？身份证能不能做 KYC](/articles/cross-border/starryblu-passport-kyc?series=starryblu-guide){card}
 
 ## 二、StarryBlu 和银行账户有什么区别？
 

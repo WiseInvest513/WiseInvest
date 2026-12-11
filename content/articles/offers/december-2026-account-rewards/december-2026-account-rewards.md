@@ -95,7 +95,7 @@ readTime: 18
 
 > [注册 致富证券 账户](https://service.chiefgroup.com.hk/account-open/login?PromoCode=HN7787) · 邀请码：**HN7787** · 福利：政策 chief-2026-12
 
-[致富证券开户教程](/articles/chief-securities-account-opening){card}
+[致富证券开户教程](/articles/cross-border/chief-securities-account){card}
 
 完整活动入口：[12 月迎新活动](https://common-h5.chiefgroup.com.hk/orientation-openAccount-new-h5/?from_channel=MKT)；[活动条款](https://chief-deposit.chiefgroup.com.hk/helpCenter/article/welcomeofferaug2026?lang=3)。
 
@@ -154,7 +154,7 @@ readTime: 18
 
 > [注册 复星证券 账户](https://h5.fotechwealth.com/pages/startAccount.html?channel=030005&aeCode=B2&invitationCode=AGVPK3&langType=zhCn) · 邀请码：**AGVPK3** · 福利：政策 fosun-2026-12-boost
 
-[复星证券开户教程](/articles/fosun-securities-account-opening){card}
+[复星证券开户教程](/articles/cross-border/fosun-securities-account){card}
 
 ## 四、腾达证券：赠股分两次领，6% 是合计年化水平
 
@@ -216,7 +216,7 @@ readTime: 18
 
 > [注册 腾达证券 账户](https://gigamoney.app.wbrks.com/session/login?app_id=winner&org_id=1&account_channel=hk_winner&channel=kol&invite-code=XDG74RHG) · 邀请码：**XDG74RHG** · 福利：政策 gigamoney-2026-12
 
-[腾达证券开户与入金教程](/articles/gigamoney-account-opening-and-funding){card}
+[腾达证券开户与入金教程](/articles/cross-border/tengda-account){card}
 
 ## 五、BIT：320 美元礼包，拆成抵扣卡和任务奖励
 
@@ -240,7 +240,7 @@ BIT 官方 12 月新人礼时间为 **2026 年 12 月 1 日至 2027 年 1 月 3 
 
 > [注册 BIT 账户](https://invest.matrixport.com/newRegister/cn?invite_code=WISE666) · 邀请码：**WISE666** · 福利：政策 bit-2026-12
 
-[BIT 证券开户与入金教程](/articles/bit-stock-account-opening-and-funding){card}
+[BIT 证券开户与入金教程](/articles/cross-border/bit-stock-account){card}
 
 ## 六、BBAE 必贝：按本次渠道更新，入金等值 1 万港币领 20 美元
 
@@ -254,7 +254,7 @@ BBAE 这次先写 Wise 渠道已经提供的核心权益：**注册时填写邀�
 
 > 注册 BBAE 账户 · 邀请码：**stiibsmu3** · 福利：政策 bbae-2026-12-channel
 
-[必贝 BBAE 开户与入金教程](/articles/bbae-account-opening-and-funding){card}
+[必贝 BBAE 开户与入金教程](/articles/cross-border/bbae-account){card}
 
 ## 七、Kraken 海妖：充值 100 USDC，交易 100 USDC，奖励 10 USDC
 
@@ -275,7 +275,7 @@ BBAE 这次先写 Wise 渠道已经提供的核心权益：**注册时填写邀�
 
 > [注册 Kraken 海妖 账户](https://proinvite.kraken.com/rrru/4qmk2mx6) · 邀请码：**htsqfhfq** · 福利：政策 kraken-channel-2026-12
 
-[Kraken 海妖注册、入金与交易教程](/articles/kraken-registration-deposit-withdrawal-guide){card}
+[Kraken 海妖注册、入金与交易教程](/articles/crypto/kraken-register){card}
 
 ## 八、准备参加之前，把钱、时间和领券动作安排好
 

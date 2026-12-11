@@ -78,7 +78,7 @@ EPS 还有一个分母：稀释后加权平均股数。本季为 74.66 亿股，
 
 对回购力度更大的公司，净利润不变而股数减少，EPS 也会增加。对股份支付较多的公司，股数增加则可能摊薄每股结果。所以，“EPS 增长了多少”与“业务赚的钱增长了多少”，最好分别写。
 
-[用苹果回购案例复算每股收益](/articles/research/apple-stock-buybacks-and-eps){card}
+[用苹果回购案例复算每股收益](/articles/us-stocks/apple-buybacks-eps){card}
 
 ## 五、用一笔简单生意，把三张表连起来
 
@@ -144,6 +144,6 @@ EPS 还有一个分母：稀释后加权平均股数。本季为 74.66 亿股，
 
 换一家公司时，保留同样的阅读顺序：客户为何付钱，收入如何增长，利润留在哪一层，钱停在哪里，未来什么结果会改变判断。报表里的数字，才会成为对一门生意的认识。
 
-[实际业绩、市场预期和公司指引怎样比较](/articles/earnings-beats-expectations-and-guidance){card}
-[用两个真实季度完成一次判断复核](/articles/quarterly-earnings-tracking-checklist){card}
-[继续拆微软的 AI 投资回报](/articles/microsoft-ai-capex-and-azure-growth){card}
+[实际业绩、市场预期和公司指引怎样比较](/articles/us-stocks/earnings-expectations){card}
+[用两个真实季度完成一次判断复核](/articles/us-stocks/quarterly-earnings-checklist){card}
+[继续拆微软的 AI 投资回报](/articles/us-stocks/microsoft-ai-capex){card}

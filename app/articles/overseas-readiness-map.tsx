@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import { ArrowUpRight, Check, Download, Mail, MessageSquareText, Plane, Smartphone, Wifi } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Download, Mail, MessageSquareText, Plane, Smartphone, Wifi } from "lucide-react";
 import type { SeriesReadingState } from "@/lib/article-series";
+import { overseasLearningHref } from "@/lib/topic-learning";
 import styles from "./overseas-readiness-map.module.css";
 
 const routes = [
@@ -93,7 +94,9 @@ export function OverseasReadinessMap({ reading }: { reading: SeriesReadingState 
   return <section ref={sectionRef} className={styles.section} aria-labelledby={headingId} data-overseas-readiness>
     <div className={styles.heading}>
       <h2 id={headingId}>从你的需求出发</h2>
-      <p>选一个需求，看看需要准备什么。点击产品节点，进入对应教程。</p>
+      <p>选一个需求，看看需要准备什么。点击产品节点，进入对应教程。{" "}
+        <Link href={overseasLearningHref} className={styles.headingLink} prefetch={false}>查看出海准备指南<ArrowRight size={13} aria-hidden="true" /></Link>
+      </p>
     </div>
     <div className={styles.canvas}>
       <div className={styles.columnHeadings} aria-hidden="true">

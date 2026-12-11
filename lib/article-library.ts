@@ -85,11 +85,11 @@ export const articleSeries: ArticleSeries[] = [
     status: "updating",
     stages: [
       { id: "start", title: "认识资产与账户准备", description: "分清币、价格与稳定币规则，确认购买入口，在入金前做好登录保护和恢复准备。", resources: [
-        { title: "第一次注册币安：开户与实名实拍", href: "/articles/how-to-buy-crypto-on-binance#h-1" },
-        { title: "已经注册，想查询或补填邀请关系", href: "/articles/add-binance-referral-code-after-registration" },
+        { title: "第一次注册币安：开户与实名实拍", href: "/articles/crypto/binance-register#h-1" },
+        { title: "已经注册，想查询或补填邀请关系", href: "/articles/crypto/binance-referral-code-changes" },
       ] },
       { id: "trade", title: "入金、现货与算账", description: "从 C2C 收币到现货买卖，用连续例子核对挂单、撤单、成交成本和实际盈亏。", resources: [
-        { title: "怎么买比特币：银行卡直购或使用已有 USDT", href: "/articles/how-to-buy-bitcoin" },
+        { title: "怎么买比特币：银行卡直购或使用已有 USDT", href: "/articles/crypto/buy-bitcoin" },
       ] },
       { id: "exit", title: "卖出与法币回款", description: "区别稳定币余额、平台法币与银行收款，在投入前了解本人可用的退出路径。" },
       { id: "transfer", title: "转账与钱包保管", description: "读懂链上交易记录，核对实际收款，再学习钱包备份与恢复、Gas 和授权判断。" },
@@ -295,14 +295,19 @@ export const articleSeries: ArticleSeries[] = [
   {
     id: "crypto-tools",
     title: "交易所与钱包支付工具",
-    description: "按平台查阅交易所、钱包卡与支付教程。",
-    introduction: "这里整理现有的平台实操文章，并非完整的加密基础课程。交易所与钱包卡是不同产品，各平台按需选择；注册前先核对服务地区、身份验证、安全与费用要求。",
+    description: "找官方 App、注册交易所，或比较钱包卡的实际支付成本。",
+    introduction: "准备注册，先在对应平台的教程里核对官方入口、服务地区和身份要求。已经有账户，可以直接看安全设置和入金。准备用钱包卡付款，从七款卡的费用对比开始，再看自己那张卡怎么开、怎么绑。",
     kind: "path", status: "updating", artwork: "/images/articles/category-icons/crypto-ivory.webp",
     cardArtwork: "/images/articles/covers/series-crypto-tools-title-v2.webp",
     mapRouteIds: ["crypto-u-card-consume", "hk-card-u-card-consume"],
     stages: [
-      { id: "exchanges", title: "了解交易所", description: "按平台选择注册、认证与使用教程。" },
-      { id: "wallets", title: "了解钱包与支付卡", description: "先用对比枢纽筛选，再按用途进入各卡开卡教程；不要求与上阶段平台一一对应。" },
+      { id: "exchanges", title: "找官方 App 与交易所注册教程", description: "选平台看下载与注册步骤。已有账号，先确认能安全登录，再看付款后如何核对收币记录。", resources: [
+        { title: "已有账号：设置双重验证与恢复方式", href: "/articles/crypto/exchange-account-security?series=crypto-basics" },
+        { title: "已能登录：第一次用 C2C 买 USDT", href: "/articles/crypto/buy-usdt-p2p?series=crypto-basics" },
+      ] },
+      { id: "wallets", title: "算支付成本，选钱包卡", description: "先看同一笔订单在不同卡上各扣多少，再按自己常用的支付方式找对应卡片。", resources: [
+        { title: "按申请地区和支付方式查 U 卡", href: "/card" },
+      ] },
     ],
     chapters: [
       { title: "币安注册", articleId: "biance-guide", stageId: "exchanges" },

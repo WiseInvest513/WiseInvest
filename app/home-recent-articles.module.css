@@ -28,6 +28,8 @@
   flex: none;
 }
 .moreLink:hover { text-decoration: underline; text-underline-offset: 3px; }
+.seriesHeaderLinks { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 2px 12px; }
+.seriesHeaderLinks .moreLink { min-height: 28px; white-space: nowrap; }
 
 .sectionHeader h2 { scroll-margin-top: 84px; }
 .featureFrame {
@@ -232,6 +234,9 @@
   .featureHeader h2 > span { width: 30px; height: 30px; }
   .featureHeader .moreLink { font-size: 12px; gap: 3px; }
   .featureHeader .moreLink svg { width: 13px; }
+  .seriesHeaderLinks { column-gap: 8px; }
+  .seriesHeaderLinks .moreLink { font-size: 12px; gap: 3px; }
+  .seriesHeaderLinks .moreLink svg { width: 13px; }
   .featureFooter { padding-inline: 9px; }
   .featureControls { gap: 3px; }
   .featureControls button { width: 30px; }

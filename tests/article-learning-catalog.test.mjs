@@ -30,7 +30,7 @@ test('recommendations offer problems and solutions without bodies or expired off
     const result = getArticleReadingNextStep(current, articles);
     const candidates = [result.next, ...result.supporting].filter(Boolean);
     assert.ok(candidates.length > 0, `No next reading: ${current.id}`);
-    assert.ok(candidates.length <= 3);
+    assert.ok(candidates.length <= 4);
     assert.equal(new Set(candidates.map(item => item.id)).size, candidates.length);
     for (const item of candidates) {
       assert.notEqual(item.id, current.id);
@@ -44,7 +44,7 @@ test('recommendations offer problems and solutions without bodies or expired off
 
 test('explicit questions connect payment steps and research methods, not only recent articles', () => {
   const next = id => getArticleReadingNextStep(articles.find(article => article.id === id), articles);
-  assert.deepEqual([next('ucard-subscribe-chatgpt').next, ...next('ucard-subscribe-chatgpt').supporting].map(item => item.id), ['chatgpt-how-to-subscribe','chatgpt-which-card','ucard-comparison']);
+  assert.deepEqual([next('ucard-subscribe-chatgpt').next, ...next('ucard-subscribe-chatgpt').supporting].map(item => item.id), ['chatgpt-how-to-subscribe','chatgpt-which-card','ucard-comparison','crypto-transfer-basics']);
   assert.equal(next('nvidia-business-earnings').next.id, 'gpu-asic-industry');
   assert.equal(next('costco-business-earnings').next.id, 'us-earnings-reading');
   assert.equal(getArticleTagSimilarity('bank-account-preparation', 'nvidia-business-earnings'), 0);

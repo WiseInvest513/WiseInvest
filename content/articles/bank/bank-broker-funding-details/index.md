@@ -2,7 +2,7 @@
 id: bank-broker-funding-details
 seoTitle: 券商入金资料怎么填？同名、收款人、银行账号与附言
 slug: broker-deposit-details
-title: 第一次给券商入金：同名、收款资料与汇款附言怎么核对
+title: 2026 第一次给券商入金：同名、收款资料与汇款附言怎么核对
 categoryId: bank
 articleType: tutorial
 authoringVersion: 1
@@ -22,59 +22,50 @@ updated: 2026-12-09
 
 ## 一、先看券商接受什么，再选择银行的按钮
 
+
 顺序从接收端开始：在本人券商的入金页面选择准备发送的币种，查看可用方式、收款资料和付款账户要求，再去银行找匹配的功能。
 
-不要先在银行随便选“转账”，然后想办法把券商的资料塞进去。收款行在哪里、使用什么币种、采用本地转账还是跨境电汇，会影响需要填写的字段。
+在银行随便点“转账”、再想办法把券商资料塞进去，这条路通常走不通。收款行在哪里、使用什么币种、采用本地转账还是跨境电汇，会影响需要填写的字段。
 
-例如香港 FPS 支持港元和人民币，并以全天候方式运行；不能因为账户内有美元，就推断同一个 FPS 入口也可以发送美元。券商支持何种币种和方式，还要看其本人入金指引。[金管局 FPS 说明](https://www.hkma.gov.hk/eng/key-functions/international-financial-centre/financial-market-infrastructure/faster-payment-system-fps/)
+例如香港 FPS 支持港元和人民币，并以全天候方式运行；账户内有美元，也推不出同一个 FPS 入口能发美元。券商支持何种币种和方式，还要看其本人入金指引。[金管局 FPS 说明](https://www.hkma.gov.hk/eng/key-functions/international-financial-centre/financial-market-infrastructure/faster-payment-system-fps/)
 
-同样，eDDA 授权、FPS 转账和电汇不是三个可以随意替换的按钮。授权建立了怎样的扣款关系、是否需要另外发起入金，都应依相应服务流程核对；看到授权成功，不要自己推定资金已转走。
+同样，eDDA 授权、FPS 转账和电汇不是三个可以随意替换的按钮。授权建立了怎样的扣款关系、是否需要另外发起入金，都应依相应服务流程核对；看到授权成功，自行推定资金已转走，是最常见的误判。
 
 **Wise、iFAST、港卡能不能给美股券商入金，要按组合查。** 下表于 **2026-12-09** 复核公开资料；“官方提供这种方式”和“你这两个账户当前可用”仍是两次确认。
 
 | 发送机构 | 券商与币种 | 两端证据及当前可判断的范围 |
 | --- | --- | --- |
-| Wise | IBKR；本人门户允许的目标币种，如 USD、EUR | [IBKR Wise 指引](https://www.interactivebrokers.com/support/faq/content/deposit-withdraw-funds-via-wise-418894543)及 [Wise 合作说明](https://wise.com/us/blog/wise-platform-and-interactive-brokers-team-up)证实官方集成。仍需核对本人 IBKR 实体、Wise 地区功能与门户报价，不能解释成任何 Wise 账户都适用 |
-| iFAST Global Bank | IBKR；先确定实际发送币种 | IBKR 能生成电汇指引，不等于已确认 iFAST 接受当次收款主体、币种和用途。须取得 iFAST 发送端确认及本人 IBKR 对应指令；本文没有两端当前受理确认，不列为已验证路线 |
-| iFAST Global Bank | 嘉信证券国际账户；此处查 USD 国际电汇 | [嘉信官方说明](https://international.schwab.com/content/how-to-fund-your-account)提供美元收款流程；仍缺 iFAST 对本笔发送方式、FFC 字段及收款安排的确认，不能由单端指引推断整条路线可用 |
-| 具体香港银行，例如本人众安账户 | IBKR；现有示例为 USD | [站内历史图解](/articles/cross-border/ibkr-deposit-safepal-za)留有 2026 年 1 月众安汇出 50 美元及 IBKR 可用记录。它证明该次操作，不代表所有港卡、现时费率或账户均适用 |
+| Wise | IBKR；本人门户允许的目标币种，如 USD、EUR | [IBKR Wise 指引](https://www.interactivebrokers.com/support/faq/content/deposit-withdraw-funds-via-wise-418894543)及 [Wise 合作说明](https://wise.com/us/blog/wise-platform-and-interactive-brokers-team-up)证实官方集成。仍需核对本人 IBKR 实体、Wise 地区功能与门户报价，这条集成并不覆盖任意 Wise 账户 |
+| iFAST Global Bank | IBKR；先确定实际发送币种 | IBKR 能生成电汇指引，离确认 iFAST 接受当次收款主体、币种和用途还有一步。须取得 iFAST 发送端确认及本人 IBKR 对应指令；本文没有两端当前受理确认，不列为已验证路线 |
+| iFAST Global Bank | 嘉信证券国际账户；此处查 USD 国际电汇 | [嘉信官方说明](https://international.schwab.com/content/how-to-fund-your-account)提供美元收款流程；仍缺 iFAST 对本笔发送方式、FFC 字段及收款安排的确认，单端指引推不出整条路线可用 |
+| 具体香港银行，例如本人众安账户 | IBKR；现有示例为 USD | [站内历史图解](/articles/cross-border/ibkr-deposit-safepal-za)留有 2026 年 1 月众安汇出 50 美元及 IBKR 可用记录。它证明的是该次操作，港卡、费率或账户换一个就要重新看 |
 | 具体香港银行 | 嘉信证券国际账户；此处查 USD 国际电汇 | 先从嘉信取得本人 USD 指令，再请具体银行确认国际电汇、收款主体和 FFC 是否可完整传递；“有港卡”本身不足以判断，本篇不列当前已实汇银行名单 |
 
-iFAST 的[个人帮助入口](https://www.ifastgb.com/en/home/help/faq/personal)可用于进一步查询支付服务，但本文没有取得覆盖上述券商组合的完整受理证明。**未确认不等于一定不支持；在拿到两端条件前，不按“已跑通”安排资金。**
+iFAST 的[个人帮助入口](https://www.ifastgb.com/en/home/help/faq/personal)可用于进一步查询支付服务，但本文没有取得覆盖上述券商组合的完整受理证明。**未确认只是还没有结论，并非一定不支持；在拿到两端条件前，这笔资金先别按“已跑通”安排。**
 
-**Wise 官方集成也有明确边界。** 本次核对的 IBKR FAQ 列出适用个人及企业客户实体为 IBLLC、IB-UK、IBIE、IB-HK、IB-AU 与 IB-SG；列示目标币种为 EUR、USD、GBP、AUD、HUF、CHF、SGD、NZD，其中 IBIE 不支持 SGD，IBIE 与 IB-SG 不支持 NZD。不要只凭品牌名判断，先看自己的签约实体，再看该实体门户实际给出的方式和报价；Wise 账户所在地区的功能限制仍需另核。[IBKR Wise 支持范围](https://www.interactivebrokers.com/support/faq/content/deposit-withdraw-funds-via-wise-418894543)
+**Wise 官方集成也有明确边界。** 本次核对的 IBKR FAQ 列出适用个人及企业客户实体为 IBLLC、IB-UK、IBIE、IB-HK、IB-AU 与 IB-SG；列示目标币种为 EUR、USD、GBP、AUD、HUF、CHF、SGD、NZD，其中 IBIE 不支持 SGD，IBIE 与 IB-SG 不支持 NZD。凭品牌名判断会漏掉实体差异，先看自己的签约实体，再看该实体门户实际给出的方式和报价；Wise 账户所在地区的功能限制仍需另核。[IBKR Wise 支持范围](https://www.interactivebrokers.com/support/faq/content/deposit-withdraw-funds-via-wise-418894543)
 
-使用 Wise 与 IBKR 官方绑定时，还要区分 **Bank Transfer via Wise** 与 **Transfer from Wise balance**：前者当前官方说明列有 RON、MYR、IDR 从本地银行经 Wise 转换，后者从已关联的 Wise 余额发起；这三种来源币种不是全部 Wise 余额币种，也不能套到任意电汇入口。确认页应分别查看来源金额、目标金额、汇率和费用；不能套用普通电汇“建通知后再汇一次”的顺序，造成重复付款。Wise 的[美元汇款说明](https://wise.com/zh-cn/help/articles/2932150/美元汇款指南)也区分 ACH 与电汇资料，不能因为都是美元就混用路由号码。
+使用 Wise 与 IBKR 官方绑定时，还要区分 **Bank Transfer via Wise** 与 **Transfer from Wise balance**：前者当前官方说明列有 RON、MYR、IDR 从本地银行经 Wise 转换，后者从已关联的 Wise 余额发起；这三种来源币种只覆盖部分 Wise 余额币种，挪到任意电汇入口就对不上。确认页应分别查看来源金额、目标金额、汇率和费用；普通电汇“建通知后再汇一次”的顺序套到这里，容易造成重复付款。Wise 的[美元汇款说明](https://wise.com/zh-cn/help/articles/2932150/美元汇款指南)也区分 ACH 与电汇资料，同是美元，路由号码仍各用各的。
 
-[众安美元与 SafePal 欧元入金 IBKR 的历史图解](/articles/cross-border/ibkr-deposit-safepal-za){card}
-
-[已有众安或 iFAST 账户，查看复星的实际入金图解](/articles/fund-fosun-securities-with-za-bank-and-ifast?series=hk-stock-funding){card}
+[2026 港卡怎么选？众安、汇丰、中银与见证开户有什么区别](/articles/cross-border/hk-bank-comparison){card}
 
 ## 二、同名要求，核对的是哪两个人
 
 看一组**虚构角色**：
-
 | 角色 | 教学代号 | 负责什么 |
 | --- | --- | --- |
 | 付款银行账户持有人 | 用户甲 | 从这个账户实际汇出资金 |
 | 收款银行 | 银行乙 | 按指令处理收款 |
 | 指引指定的银行收款人 | 券商丙公司 | 可能是券商用于收取客户资金的主体 |
 | 最终证券账户持有人 | 用户甲，证券账户代号丁 | 资金最后应记入的客户账户 |
-
-“同名”在这里主要核对付款账户持有人与最终证券账户持有人是否符合券商要求。**银行收款人未必是个人姓名**：如果本人指引明确列的是券商公司，就不能为了看起来“同名”而把收款人改成自己。
-
-这只是其中一种收款结构。某些指引可能提供专属或虚拟账号，实际账户名称与附言要求也可能不同。以 IBKR 的港币说明为例，其流程可能要求使用指定的虚拟账户号；不能把另一种方式的账号照搬过来。[IBKR 港币入出金说明](https://www.interactivebrokers.com/support/faq/content/hkd-deposits-withdrawals-1146099335)
-
+“同名”在这里主要核对付款账户持有人与最终证券账户持有人是否符合券商要求。**银行收款人未必是个人姓名**：如果本人指引明确列的是券商公司，为了看起来“同名”把收款人改成自己，反而会与原指引不符。
+这只是其中一种收款结构。某些指引可能提供专属或虚拟账号，实际账户名称与附言要求也可能不同。以 IBKR 的港币说明为例，其流程可能要求使用指定的虚拟账户号；把另一种方式的账号照搬过来，通常对不上。[IBKR 港币入出金说明](https://www.interactivebrokers.com/support/faq/content/hkd-deposits-withdrawals-1146099335)
 IBKR 的官方问答说明，可以建立多家银行的入金资料，但银行账户应与 IBKR 账户持有人同名，并仍受相应限制。[IBKR 多家银行入金要求](https://www.interactivebrokers.com/support/faq/content/deposit-funds-more-than-one-32653177)
-
-嘉信的美元国际电汇示例将银行受益人列为 **Charles Schwab Co. Inc.**，本人姓名和嘉信账号放在最终入账资料（For Further Credit／FFC）中。先登录 **Transfer & Pay → Wire Transfer → Receive a wire**，选择自己的证券账户取得当次指令；不要为了“同名”把银行受益人改成自己，也不要从本文抄固定收款账号。[嘉信国际电汇教程](https://international.schwab.com/content/how-to-fund-your-account)
-
-朋友代付、公司账户汇给个人证券账户、联名账户或支付机构代汇，各自涉及不同身份关系，不能仅凭附言写了自己的名字就当作已满足条件。先核对本人账户适用规则；信息不清楚时，把具体账户关系向机构说明后再决定。
-
+嘉信的美元国际电汇示例将银行受益人列为 **Charles Schwab Co. Inc.**，本人姓名和嘉信账号放在最终入账资料（For Further Credit／FFC）中。先登录 **Transfer & Pay → Wire Transfer → Receive a wire**，选择自己的证券账户取得当次指令；为了“同名”把银行受益人改成自己，会与嘉信给的指令不符；本文不列固定收款账号，账号请从当次指令里取。[嘉信国际电汇教程](https://international.schwab.com/content/how-to-fund-your-account)
+朋友代付、公司账户汇给个人证券账户、联名账户或支付机构代汇，各自涉及不同身份关系，附言里写了自己的名字，也说明不了这些身份关系已经满足条件。先核对本人账户适用规则；信息不清楚时，把具体账户关系向机构说明后再决定。
 ## 三、把收款指引分成六组信息
 
-不同银行的表单名称可能不同。不要只按字段所在位置照抄，应先理解它要识别哪个对象。
-
+不同银行的表单名称可能不同。只按字段所在位置照抄容易出错，先理解它要识别哪个对象。
 | 信息组 | 从本人指引取得什么 | 常见误填 |
 | --- | --- | --- |
 | 资金与方式 | 发送币种、入金方式、金额条件 | 用港币指引发美元，或把本地资料用于另一种通道 |
@@ -83,67 +74,52 @@ IBKR 的官方问答说明，可以建立多家银行的入金资料，但银行
 | 收款账号 | 该方式对应的账号或其他收款标识 | 把证券账户编号填进银行账号栏 |
 | 客户识别资料 | 指引要求的附言、参考信息或最终入账资料 | 漏填、截断，或照抄朋友的编号 |
 | 付款资料与费用 | 实际付款账户信息、费用承担、总扣款与预计净额 | 用本人名字描述实际由他人付款的账户 |
+银行代码、SWIFT/BIC、IBAN、路由号码等标识服务于不同结构，长得像一串字符，互换就会填错。银行页面要求的字段与指引对不上时，先查银行对应通道的填法，不编造代码或地址凑满表单。
+附言也不是随便写一句“投资”。它可能承担客户识别作用。IBKR 的官方说明以其电汇指引为例，介绍了包含证券账户编号及账户名称的 Payment Reference；字符长度不足时有自己的处理要求。这种缩写办法只适用于该机构说明的情形，换一家券商要重新看。[IBKR 附言长度限制说明](https://www.interactivebrokers.com/support/faq/content/payment-reference-field-limited-character-77828941)
+如果本人的指引提供专属账号并有另一套要求，通用附言模板在这里也套不上。完整核对这一次指引，比记住一套固定收款资料更可靠。
 
-银行代码、SWIFT/BIC、IBAN、路由号码等标识服务于不同结构，不能因为都是一串字符就互换。银行页面要求的字段与指引对不上时，先查银行对应通道的填法，不编造代码或地址凑满表单。
-
-附言也不是随便写一句“投资”。它可能承担客户识别作用。IBKR 的官方说明以其电汇指引为例，介绍了包含证券账户编号及账户名称的 Payment Reference；字符长度不足时有自己的处理要求。这种缩写办法只适用于该机构说明的情形，不能自动套给所有券商。[IBKR 附言长度限制说明](https://www.interactivebrokers.com/support/faq/content/payment-reference-field-limited-character-77828941)
-
-如果本人的指引提供专属账号并有另一套要求，也不能反过来强加某种通用附言模板。完整核对这一次指引，比记住一套固定收款资料更可靠。
+[2026 零手续费就便宜吗？换汇、汇款与到账总成本怎么算](/articles/cross-border/fx-transfer-costs){card}
 
 ## 四、通知券商与让银行付款，是两次动作
 
 以 IBKR 的普通电汇入金通知为例，创建通知不会自动移动资金；仍要安排银行实际付款。[IBKR 电汇入金通知说明](https://www.ibkrguides.com/clientportal/transferandpay/enterdeposits.htm)
-
 可以把首次填写过程分成三次检查：
-
-**第一次，取得指引。** 在本人券商内选定币种与方式，按要求登记预计入金信息，保存当前指引及生成时间。不要从群聊或搜索结果复制收款账号。
-
-**第二次，填写银行。** 将六组信息逐项对照，确认真实付款账户、收款主体、银行账号与必要附言。银行的收款人昵称可能只是自己便于识别的标签，不等于真实收款账户名称。
-
-**第三次，审阅确认页。** 再核对币种、总扣款、预计净到账、费用承担和实际发送资料。如果页面省略了关键字段，应返回详情确认，不能因为前一页填过就假定没有变化。
-
+**第一次，取得指引。** 在本人券商内选定币种与方式，按要求登记预计入金信息，保存当前指引及生成时间。群聊或搜索结果里来的收款账号，一律回到本人指引核对。
+**第二次，填写银行。** 将六组信息逐项对照，确认真实付款账户、收款主体、银行账号与必要附言。银行的收款人昵称可能只是自己便于识别的标签，和真实收款账户名称是两回事。
+**第三次，审阅确认页。** 再核对币种、总扣款、预计净到账、费用承担和实际发送资料。如果页面省略了关键字段，应返回详情确认，前一页填过，也不代表这一页没变。
 确认后保存银行交易编号与回单。若银行要求补充真实用途或材料，沿该笔申请处理，不通过换付款人、改写用途或重复提交去试探。
-
 “小额测试”也要符合双方门槛和费用条件。太小可能低于接收要求，固定费用也可能占去明显比例；测试金额应由实际规则决定，不照抄别人的数字。
 
-[先比较整笔汇款的总成本](/articles/currency-exchange-and-transfer-costs?series=hk-stock-funding){card}
+[众安美元与 SafePal 欧元入金 IBKR 的历史图解](/articles/cross-border/ibkr-deposit-safepal-za){card}
+[已有众安或 iFAST 账户，查看复星的实际入金图解](/articles/cross-border/fosun-deposit-za-ifast?series=hk-stock-funding){card}
 
 ## 五、从汇出到可用，保留三段证据
 
-银行扣款只回答付款端发生了什么。券商收到并匹配、余额可交易或可提取，需要分别核对。
-
-| 证据 | 记录内容 | 不能替代什么 |
+银行扣款只回答付款端发生了什么。券商收到并匹配、余额可交易或可提取，是三段独立的核对。
+| 证据 | 记录内容 | 这一段记录不了什么 |
 | --- | --- | --- |
-| 银行付款记录 | 发送币种、金额、交易编号、收款资料及状态 | 不能替券商证明已记入本人账户 |
-| 券商资金记录 | 对应入金、币种、实际金额、待处理或完成状态 | 不能单凭总资产证明所有款项已可用 |
-| 可用状态 | 下单或提现所需的余额、币种与适用限制 | 交易可用不代表可立即提走 |
-
+| 银行付款记录 | 发送币种、金额、交易编号、收款资料及状态 | 只覆盖付款端，替不了券商的入账证明 |
+| 券商资金记录 | 对应入金、币种、实际金额、待处理或完成状态 | 总资产数字反映不出每笔款项是否已可用 |
+| 可用状态 | 下单或提现所需的余额、币种与适用限制 | 交易可用，离能立即提走还有距离 |
 如果券商实收少于银行汇出金额，先检查兑换、途中与收款费用；如果根本没有匹配记录，整理银行编号、日期时区、币种金额和指引信息，再通过官方渠道查款。
-
 重复发一笔，不会自动修正前一笔漏填的附言。联系支持时，应围绕原交易提供证据，问清还缺哪项信息、由哪一端处理。
 
-[更完整的资金状态与到账排查](/articles/brokerage-deposits-settlement-and-withdrawals?series=us-stock-zero-to-one){card}
+[2026 香港银行卡怎样转账到内地本人账户？从汇出到入账逐步核对](/articles/cross-border/hong-kong-mainland-remittance){card}
+
+[更完整的资金状态与到账排查](/articles/us-stocks/settlement-and-withdrawal?series=us-stock-zero-to-one){card}
 
 ## 六、三种填错场景，应该停在哪一步
 
 **场景一：**用户甲的证券账户，准备由朋友乙的银行账户付款，附言写甲的证券账号。
-
-附言没有改变实际付款人。先查这种付款关系是否被接受；不能因为能够填写甲的账号，就判断满足同名要求。
-
+附言没有改变实际付款人。先查这种付款关系是否被接受；能填写甲的账号，也说明不了同名要求已经满足。
 **场景二：**本人指引写收款人为券商丙公司，用户把它改成自己的名字，认为这样才叫同名。
-
-应停在确认前，重新对照指引。付款人、指定银行收款人与最终客户是不同角色，不能为了名字一致擅改收款主体。
-
+应停在确认前，重新对照指引。付款人、指定银行收款人与最终客户是不同角色，为了名字一致擅改收款主体，反而与指引不符。
 **场景三：**创建入金通知成功，但银行没有任何付款记录；用户却反复催问券商何时到账。
-
-先检查是否真的发起银行付款。如果采用的是本文说明的普通电汇通知，它本身并没有转钱。若实际选择的是带扣款授权的其他方式，则应查看该方式的执行记录，不能把两种流程混用。
-
-若错误在付款后才发现，保存原指令并立即通过银行或券商官方渠道询问可采取的措施。是否能修改、撤回或退回，取决于实际处理状态，不能承诺一定追回或免收费用。
-
+先检查是否真的发起银行付款。如果采用的是本文说明的普通电汇通知，它本身并没有转钱。若实际选择的是带扣款授权的其他方式，则应查看该方式的执行记录；两种流程的执行方式不同。
+若错误在付款后才发现，保存原指令并立即通过银行或券商官方渠道询问可采取的措施。是否能修改、撤回或退回，取决于实际处理状态，也没有一定能追回或免收费用的保证。
 ## 七、下单前留一张入金核对单
 
-这张表自己保存即可，不要把完整银行账户与证件资料公开分享。
-
+这张表自己保存即可，完整银行账户与证件资料留在自己手里。
 | 项目 | 自己应该填出的答案 |
 | --- | --- |
 | 起点 | 实际付款机构、账户持有人与发送币种 |
@@ -152,9 +128,8 @@ IBKR 的官方问答说明，可以建立多家银行的入金资料，但银行
 | 识别 | 指定银行、收款人、账号和必要附言分别是什么 |
 | 成本 | 总扣款、预计净到账、已知费用及未知项 |
 | 结果 | 银行编号、券商入账、实际金额和当前可用状态 |
-
 完整说明这些信息后，再进入平台图解，会更容易判断哪个字段能照着找位置、哪个内容必须换成本人的资料。
 
 [香港银行与券商的入金图解](/articles/series/hk-stock-funding#stage-transfers){card}
 [美资券商账户与资金路径](/articles/series/us-stock-funding){card}
-[账户余额与购买力](/articles/brokerage-cash-buying-power-and-margin?series=us-stock-zero-to-one){card}
+[账户余额与购买力](/articles/us-stocks/buying-power?series=us-stock-zero-to-one){card}
