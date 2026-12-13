@@ -1,0 +1,138 @@
+.page {
+  width: 100%;
+  margin: 0 auto;
+  padding: 10px 0 20px;
+  color: var(--sample-ink);
+}
+
+.header, .heading, .tools, .tools > *, .toolbar, .filters, .filters button,
+.hint, .logo, .condition, .detailHead, .choices, .links, .links a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header, .toolbar, .detailHead, .links { justify-content: space-between; }
+.header { margin-bottom: 19px; }
+.heading { gap: 12px; }
+.heading h1 { font-size: 27px; font-weight: 750; letter-spacing: -.025em; }
+.logo {
+  width: 42px;
+  height: 42px;
+  justify-content: center;
+  background: var(--sample-blue-tint);
+  color: var(--sample-blue-ink);
+  border: 1px solid var(--sample-blue-line);
+  border-radius: 12px;
+}
+
+.tools { gap: 20px; }
+.tools > * { gap: 6px; font-weight: 600; font-size: 13px; }
+.tools a, .links a { color: var(--sample-link); }
+.tools a:hover, .links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.tools button {
+  padding: 9px 15px;
+  background: var(--site-action);
+  color: white;
+  border-radius: 9px;
+}
+.tools button:hover { background: var(--site-action-hover); }
+.tools button:disabled { opacity: .7; }
+
+.panel { overflow: hidden; scroll-margin-top: 75px; }
+.toolbar { border-bottom: 1px solid var(--sample-line); padding: 12px 20px; }
+.filters, .choices { flex-wrap: wrap; gap: 5px; }
+.filters button, .choices button {
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  border-radius: 9px;
+  transition: background .15s;
+}
+.filters button:hover, .choices button:hover { background: var(--sample-soft); }
+.filters button[aria-pressed="true"], .choices button[aria-pressed="true"] {
+  color: var(--sample-blue-ink);
+  background: var(--sample-blue-tint);
+}
+.filters i { width: 9px; height: 9px; border-radius: 50%; }
+.hint, .foot { font-size: 13px; color: var(--sample-muted); }
+.foot { margin: 13px 5px; line-height: 1.8; }
+
+.diagram > svg { display: block; width: 100%; height: auto; }
+.diagram g[role="button"] { cursor: pointer; }
+.diagram g[role="button"] > rect { transition: opacity .14s ease; }
+.diagram g[role="button"]:hover > rect, .diagram g[role="button"]:focus-visible > rect { opacity: 1; }
+.diagram g[role="button"]:focus-visible { outline: none; }
+.diagram g[role="button"]:focus-visible > rect { stroke-width: 2.5; }
+.diagram text { user-select: none; }
+.mobileNode, .nextStep, .mobileList { display: none; }
+
+.details { border-top: 1px solid var(--sample-line); padding: 22px 26px; }
+.detailHead h2 { font-size: 18px; font-weight: 700; }
+.condition {
+  align-items: flex-start;
+  background: var(--sample-soft);
+  margin: 16px 0 22px;
+  padding: 12px 16px;
+  border-radius: 9px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.condition svg { margin-top: 2px; flex-shrink: 0; color: var(--sample-blue-ink); }
+.checks { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); }
+.checks li { padding: 0 22px; border-left: 1px solid var(--sample-line); }
+.checks li:first-child { padding-left: 0; border: none; }
+.checks li:last-child { padding-right: 0; }
+.stage { font-size: 14px; font-weight: 700; }
+.checks p { color: var(--sample-ink); font-size: 14px; line-height: 1.85; margin-top: 7px; overflow-wrap: anywhere; }
+.links { flex-wrap: wrap; margin-top: 23px; border-top: 1px solid var(--sample-line); padding-top: 18px; }
+.links a { font-size: 14px; font-weight: 600; gap: 5px; }
+
+@media (max-width: 1099px) {
+  .page { width: 100%; }
+  .diagram, .hint { display: none; }
+  .toolbar { padding: 12px; }
+  .mobileList { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 18px; column-gap: 20px; }
+  .mobileList section { padding: 17px 0 6px; }
+  .mobileList h2, .mobileNode, .nextStep, .mobileList button { display: flex; align-items: center; gap: 8px; }
+  .mobileList h2 { font-weight: 700; font-size: 15px; margin-bottom: 3px; }
+  .mobileList button { width: 100%; justify-content: space-between; text-align: left; padding: 13px 0; }
+  .mobileList button + button { border-top: 1px solid var(--sample-line); }
+  .mobileList button svg { flex-shrink: 0; color: var(--sample-link); }
+  .mobileList strong { font-size: 15px; font-weight: 600; }
+  .mobileList small, .mobileList p { display: block; margin-top: 5px; font-size: 13px; line-height: 1.7; color: var(--sample-muted); }
+  .mobileList p { border-top: 1px solid var(--sample-line); padding-top: 12px; margin: 0 0 16px; }
+  .details { border: none; padding: 16px 18px; }
+  .checks { display: block; }
+  .checks li, .checks li:first-child { padding: 0 0 0 22px; border: none; position: relative; }
+  .checks li::before { content: ""; position: absolute; top: 9px; left: 0; height: 10px; width: 10px; background: currentColor; border-radius: 50%; }
+  .checks li:not(:last-child)::after { content: ""; position: absolute; top: 22px; left: 4px; width: 2px; height: calc(100% - 16px); background: var(--sample-blue-line); }
+  .mobileNode { margin-top: 7px; font-size: 17px; font-weight: 700; color: var(--sample-ink); }
+  .mobileNode svg { border-radius: 7px; }
+  .nextStep { font-size: 13px; font-weight: 600; padding: 10px 0 16px; }
+  .links { row-gap: 12px; }
+}
+
+@media (max-width: 680px) {
+  .page { width: 100%; padding-top: 5px; }
+  .header { margin: 0 2px 14px; }
+  .heading { gap: 8px; }
+  .logo { width: 34px; height: 34px; border-radius: 9px; }
+  .logo svg { width: 20px; }
+  .heading h1 { font-size: 21px; }
+  .tools a { display: none; }
+  .tools button { padding: 8px 10px; }
+  .toolbar { padding: 10px 6px; }
+  .filters { width: 100%; justify-content: space-around; gap: 0; }
+  .filters button { flex-direction: column; justify-content: center; gap: 6px; padding: 7px 5px; font-size: clamp(11px,3.22vw,14px); min-width: 15%; }
+  .filters button svg { width: 12px; height: 12px; }
+  .mobileList { display: block; padding: 0 15px; }
+  .mobileList section + section { border-top: 1px solid var(--sample-line); }
+  .mobileList p { border: none; padding-top: 0; }
+  .detailHead { flex-wrap: wrap; }
+  .detailHead h2 { font-size: 16px; }
+  .choices button { font-size: 13px; padding: 8px 10px; text-align: left; }
+  .condition { margin: 12px 0; padding: 11px; font-size: 13px; }
+  .foot { font-size: 12px; }
+}

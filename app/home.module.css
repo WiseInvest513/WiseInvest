@@ -21,6 +21,11 @@
 
 .home > *, .columns > * { min-width: 0; }
 
+@media (min-width: 761px) {
+  .marketLead > :first-child { grid-area: 1 / 2; }
+  .marketLead > :last-child { grid-area: 1 / 1; }
+}
+
 .topics {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));

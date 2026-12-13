@@ -16,7 +16,9 @@ import { HomeWeeklyMarket } from "./home-weekly-market";
 import styles from "./home.module.css";
 
 const title = "ETF、美股与跨境投资教程 | Wise Invest";
-const description = "在 Wise Invest 学习 ETF 与指数基金、美股研究、加密资产和跨境投资，查阅专题文章、系列教程、开户与入金指南。";
+const description = "在 Wise Invest 学习 ETF 与指数基金、美股研究、加密资产和跨境投资，查阅每周市场大事、经济数据与美股财报日历，以及专题文章和系列教程。";
+
+export const revalidate = 900;
 
 export const metadata: Metadata = {
   title,
@@ -75,15 +77,17 @@ export default function Home() {
       </nav>
 
       <div className={styles.lead}>
-        <div className={styles.columns}>
+        <div className={`${styles.columns} ${styles.marketLead}`}>
+          <HomeWeeklyMarket />
           <HomeRecentArticles articles={articles} />
-          <HomeMarketBoard />
         </div>
         <div className={styles.columns}>
           <HomeLearningSeries articles={articles} />
           <HomeCompanyResearch />
         </div>
       </div>
+
+      <HomeMarketBoard />
 
       <section className={styles.tools} aria-labelledby="home-tools">
         <div className={styles.toolsHeading}>
@@ -99,7 +103,6 @@ export default function Home() {
         ))}
       </section>
       <HomeDiscovery articles={articles} />
-      <HomeWeeklyMarket />
       <HomeBenefits />
       <HomeSites />
     </div>

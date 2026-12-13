@@ -42,7 +42,10 @@ export function AccountUpdatesPanel({ copyHref }: { copyHref: string }) {
     <section className={styles.panel} aria-labelledby="site-updates-heading">
       <header className={styles.header}>
         <div className={styles.heading}><Megaphone size={18} aria-hidden="true" /><h2 id="site-updates-heading">网站动态</h2></div>
-        <Link href={copyHref} className={styles.headingLink}><Copy size={14} aria-hidden="true" />复制更新文案</Link>
+        <div className={styles.headingActions}>
+          <Link href="/changelog" className={styles.headingLink} prefetch={false}>查看更新历史<ArrowRight size={14} aria-hidden="true" /></Link>
+          <Link href={copyHref} className={styles.headingLink}><Copy size={14} aria-hidden="true" />复制更新文案</Link>
+        </div>
       </header>
       <div className={styles.columns}>
         {published.length > 0 && <ul aria-label="最近发布与更新">{published.map(item => <UpdateLink key={item.href} item={item} />)}</ul>}

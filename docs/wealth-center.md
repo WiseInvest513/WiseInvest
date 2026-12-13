@@ -1,10 +1,16 @@
 # 财富中心的内容怎么加
 
-导航默认进入 [财富方式](/wealth)，[财富思维](/wealth/mindset) 收录长期文章和作者随笔。两个栏目和每个活动或项目的独立详情页都提供标题、摘要、规范网址和站点地图条目。带 `q`、`sort` 或 `topic` 的筛选页可以分享，标记为不索引。
+导航默认进入 [财富方式](/wealth)，[财富思维](/wealth/mindset) 收录长期文章和作者随笔。两个栏目和每个活动或项目的独立详情页都提供标题、摘要、规范网址和站点地图条目。带 `q`、`sort`、`topic` 或 `term` 的筛选页可以分享，标记为不索引。
+
+## 产品卡片
+
+- 财富方式每期一张卡，整张卡进入该期详情。优先提供专属产品主图 `artwork`，建议横向 2:1，避开左上角分类标签。没有专属图时用产品的 `image` 品牌图标，配网站已有的玻璃场景。渠道活动的图标来自渠道配置，专属主图可在该期 `wealth.artwork` 中指定。项目图标取自 [Superteam Earn](https://superteam.fun/earn/) 和 [以太坊品牌素材](https://ethereum.org/assets/)，存于 `public/images/wealth/`。
+- `topic` 对应分类，`term` 选择短线（`short`）、长线（`long`）或项目制（`project`）。`mode` 写实际参与方式，如入金留存、累计交易、提交作品。手机可用 `cardTitle` 简写活动名，详情仍展示全名。
+- `condition` 写一句关键条件。`reward` 和 `rewardNote` 合起来说明个人可获得的金额、单位和奖励形式。券面值、抽奖金额及排名上限不能当作净利润。后续加入空投、积分或 AI 项目时，先核验参与规则和奖励依据，未公布兑换比例的积分不折算成现金。
 
 ## 增加内容
 
-- **交易所和券商的限时渠道活动**沿用 `lib/registration-channels.ts` 与 `lib/registration-benefits.ts`。在对应平台维护已核实的 `startsOn`、`endsOn`、`benefits.summaryText` 和 `benefits.detailsHref`，列表自动读取。`wealth` 中维护门槛、个人奖励、档位及计算说明，`feature.tier` 对应精选卡展示的档位序号（从 0 起）。没有明确截止日的常规返佣继续放在福利中心。
+- **交易所和券商的限时渠道活动**沿用 `lib/registration-channels.ts` 与 `lib/registration-benefits.ts`。在对应平台维护已核实的 `startsOn`、`endsOn`、`benefits.summaryText` 和 `benefits.detailsHref`，卡片自动读取。`wealth` 中维护参与类型、方式、门槛、个人奖励、档位及计算说明。没有明确截止日的常规返佣继续放在福利中心。
 - **独立交易赛、抽奖**写入 `lib/wealth-methods.ts` 的 `wealthMethods`。同一篇文章中的两个活动分别录入，使用 `getArticleRoute({ id })` 加对应的章节锚点，保留官方条款来源。填写北京时间，精确到秒的活动用 `YYYY-MM-DDTHH:mm:ss`。只有日期时包含截止日全天。已结束的条目归档后仍可搜索。
 - **Web3 项目**按读者要做的事选择 `participate` 或 `build`。悬赏、翻译、贡献任务放在前者，建设自己的项目、申请资助放在后者。链接到已有教程，或在 `source` 标注外部主办方并给出官方网址。写清谁能参加、需要交付什么、怎样确认奖励。`publishedOn` 填本站指南首次发布日期，不代替项目截止时间。
 - **财富思维**在 `lib/wealth-catalog.ts` 的 `mindsetIds` 增加已发布文章 ID，标题、导读摘要、封面和网址会跟随原文章。作者随笔用 `lib/data.ts` 已有的推文 ID 和一句导读。底部的相关阅读由 `guideIds` 分主题维护。

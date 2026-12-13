@@ -50,7 +50,7 @@ for (const [section, path, label] of routes) {
   });
 
   test(label + " keeps queries out of the index without blocking their links", async () => {
-    for (const params of [{ q: "海妖" }, { topic: "broker" }, { q: ["a", "b"] }, { topic: "" }, { sort: "new" }]) {
+    for (const params of [{ q: "海妖" }, { topic: "broker" }, { q: ["a", "b"] }, { topic: "" }, { sort: "new" }, { term: "long" }]) {
       const searchParams = Promise.resolve(params);
       const meta = await generateMetadata({ searchParams });
       assert.deepEqual(meta.robots, { index: false, follow: true });

@@ -5,7 +5,8 @@
     "title": "美国5月ISM服务业PMI",
     "category": "经济数据",
     "impact": "medium",
-    "description": "关注价格分项与就业指数"
+    "description": "关注价格分项与就业指数",
+    "dailyTopic": "ism-services-pmi"
   },
   {
     "date": "2026-07-08",
@@ -13,7 +14,8 @@
     "title": "美联储6月FOMC会议纪要",
     "category": "宏观",
     "impact": "high",
-    "description": "披露内部对就业/通胀/降息路径分歧"
+    "description": "披露内部对就业/通胀/降息路径分歧",
+    "dailyTopic": "fomc-minutes"
   },
   {
     "date": "2026-07-09",
@@ -21,7 +23,8 @@
     "title": "美国初请失业金人数",
     "category": "经济数据",
     "impact": "medium",
-    "description": "就业市场及时温度计"
+    "description": "就业市场及时温度计",
+    "dailyTopic": "us-jobless-claims"
   },
   {
     "date": "2026-07-14",
@@ -29,7 +32,8 @@
     "title": "美联储主席Warsh众议院听证会",
     "category": "宏观",
     "impact": "high",
-    "description": "首次半年度货币政策报告"
+    "description": "首次半年度货币政策报告",
+    "dailyTopic": "us-cpi-fed-testimony"
   },
   {
     "date": "2026-07-14",
@@ -45,7 +49,8 @@
     "title": "美联储主席Warsh参议院听证会",
     "category": "宏观",
     "impact": "high",
-    "description": "继续观察鹰鸽表态"
+    "description": "继续观察鹰鸽表态",
+    "dailyTopic": "fed-senate-testimony"
   },
   {
     "date": "2026-07-16",
@@ -53,7 +58,8 @@
     "title": "台积电（TSM）Q2财报",
     "category": "美股财报",
     "impact": "high",
-    "description": "AI芯片晴雨表，关注CoWoS产能与全年CapEx"
+    "description": "AI芯片晴雨表，关注CoWoS产能与全年CapEx",
+    "dailyTopic": "tsmc-earnings"
   },
   {
     "date": "2026-07-20",
@@ -61,7 +67,8 @@
     "title": "Conference Board领先经济指数（LEI）",
     "category": "经济数据",
     "impact": "medium",
-    "description": "前瞻指标，看是否扩散到实体订单/就业"
+    "description": "前瞻指标，看是否扩散到实体订单/就业",
+    "dailyTopic": "us-leading-economic-index"
   },
   {
     "date": "2026-07-21",
@@ -69,7 +76,8 @@
     "title": "3M（MMM）财报",
     "category": "美股财报",
     "impact": "medium",
-    "description": "工业与电子/数据中心需求温度"
+    "description": "工业与电子/数据中心需求温度",
+    "dailyTopic": "3m-gm-earnings"
   },
   {
     "date": "2026-07-21",
@@ -85,7 +93,8 @@
     "title": "特斯拉（TSLA）Q2财报",
     "category": "美股财报",
     "impact": "high",
-    "description": "毛利率19.5% + 自由现金流 + Robotaxi规模"
+    "description": "毛利率19.5% + 自由现金流 + Robotaxi规模",
+    "dailyTopic": "tesla-alphabet-earnings"
   },
   {
     "date": "2026-07-22",
@@ -101,7 +110,8 @@
     "title": "美国初请失业金人数",
     "category": "经济数据",
     "impact": "medium",
-    "description": "就业温和降温最佳"
+    "description": "就业温和降温最佳",
+    "dailyTopic": "intel-earnings-jobless-claims"
   },
   {
     "date": "2026-07-23",
@@ -117,7 +127,8 @@
     "title": "美国7月Flash制造业/服务业/综合PMI",
     "category": "经济数据",
     "impact": "medium",
-    "description": "新订单、就业、价格分项"
+    "description": "新订单、就业、价格分项",
+    "dailyTopic": "us-flash-pmi"
   },
   {
     "date": "2026-07-27",
@@ -125,7 +136,8 @@
     "title": "美国6月耐用品订单",
     "category": "经济数据",
     "impact": "medium",
-    "description": "核心资本品订单反映企业投资意愿"
+    "description": "核心资本品订单反映企业投资意愿",
+    "dailyTopic": "us-durable-goods-orders"
   },
   {
     "date": "2026-07-28",
@@ -133,7 +145,8 @@
     "title": "美联储7月FOMC会议开始",
     "category": "宏观",
     "impact": "high",
-    "description": "两日会议"
+    "description": "两日会议",
+    "dailyTopic": "fomc-meeting-consumer-confidence"
   },
   {
     "date": "2026-07-28",
@@ -165,7 +178,8 @@
     "title": "美联储利率决议 + 沃什新闻发布会",
     "category": "宏观",
     "impact": "high",
-    "description": "维持3.50%-3.75%，关注9月加息信号"
+    "description": "维持3.50%-3.75%，关注9月加息信号",
+    "dailyTopic": "fed-rates-microsoft-earnings"
   },
   {
     "date": "2026-07-29",
@@ -189,7 +203,8 @@
     "title": "美国6月PCE物价指数（含核心PCE）",
     "category": "经济数据",
     "impact": "high",
-    "description": "美联储最关注的通胀指标"
+    "description": "美联储最关注的通胀指标",
+    "dailyTopic": "us-pce-gdp"
   },
   {
     "date": "2026-07-30",
@@ -229,7 +244,8 @@
     "title": "埃克森美孚（XOM）财报",
     "category": "美股财报",
     "impact": "medium",
-    "description": "油价持续性"
+    "description": "油价持续性",
+    "dailyTopic": "exxon-chevron-earnings"
   },
   {
     "date": "2026-07-31",
@@ -261,7 +277,8 @@
     "title": "美国7月ISM制造业PMI",
     "category": "经济数据",
     "impact": "medium",
-    "description": "重点看价格指数"
+    "description": "重点看价格指数",
+    "dailyTopic": "ism-manufacturing-pmi-palantir-earnings"
   },
   {
     "date": "2026-08-03",
@@ -277,7 +294,8 @@
     "title": "美联储SLOOS银行高级信贷员调查",
     "category": "宏观",
     "impact": "medium",
-    "description": "信贷标准与贷款需求"
+    "description": "信贷标准与贷款需求",
+    "dailyTopic": "amd-spacex-earnings"
   },
   {
     "date": "2026-08-04",
@@ -309,7 +327,8 @@
     "title": "美国7月ISM服务业PMI",
     "category": "经济数据",
     "impact": "medium",
-    "description": "价格与就业分项"
+    "description": "价格与就业分项",
+    "dailyTopic": "ism-services-pmi-disney-earnings"
   },
   {
     "date": "2026-08-05",
@@ -341,7 +360,8 @@
     "title": "美联储理事Lisa Cook讲话",
     "category": "宏观",
     "impact": "medium",
-    "description": "经济前景表态"
+    "description": "经济前景表态",
+    "dailyTopic": "fed-cook-us-productivity"
   },
   {
     "date": "2026-08-06",
@@ -357,7 +377,8 @@
     "title": "美国7月非农就业报告",
     "category": "经济数据",
     "impact": "high",
-    "description": "新增7-10万为最佳“不冷不热”区间"
+    "description": "新增7-10万为最佳“不冷不热”区间",
+    "dailyTopic": "us-nonfarm-payrolls"
   },
   {
     "date": "2026-08-11",
@@ -365,7 +386,8 @@
     "title": "CoreWeave（CRWV）财报",
     "category": "美股财报",
     "impact": "high",
-    "description": "AI算力需求与资本回报压力测试"
+    "description": "AI算力需求与资本回报压力测试",
+    "dailyTopic": "coreweave-earnings"
   },
   {
     "date": "2026-08-12",
@@ -373,7 +395,8 @@
     "title": "美国7月CPI",
     "category": "经济数据",
     "impact": "high",
-    "description": "核心CPI环比0.3%为关键线"
+    "description": "核心CPI环比0.3%为关键线",
+    "dailyTopic": "us-cpi-cisco-earnings"
   },
   {
     "date": "2026-08-12",
@@ -389,7 +412,8 @@
     "title": "美国7月PPI",
     "category": "经济数据",
     "impact": "medium",
-    "description": "企业端成本压力确认"
+    "description": "企业端成本压力确认",
+    "dailyTopic": "us-ppi-applied-materials-earnings"
   },
   {
     "date": "2026-08-13",
@@ -405,7 +429,8 @@
     "title": "美国7月零售销售",
     "category": "经济数据",
     "impact": "high",
-    "description": "消费者是否被高利率拖累"
+    "description": "消费者是否被高利率拖累",
+    "dailyTopic": "us-retail-sales-consumer-sentiment"
   },
   {
     "date": "2026-08-14",
@@ -421,7 +446,8 @@
     "title": "Home Depot（HD）Q2 2026财报",
     "category": "美股财报",
     "impact": "high",
-    "description": "关注同店销售、大额家装需求和全年指引，验证住房与家装消费链条是否企稳。"
+    "description": "关注同店销售、大额家装需求和全年指引，验证住房与家装消费链条是否企稳。",
+    "dailyTopic": "home-depot-earnings-housing-starts"
   },
   {
     "date": "2026-08-18",
@@ -445,7 +471,8 @@
     "title": "Analog Devices（ADI）FY2026 Q3财报",
     "category": "美股财报",
     "impact": "medium",
-    "description": "关注工业、汽车和模拟芯片需求，判断半导体复苏是否从AI向更广泛终端扩散。"
+    "description": "关注工业、汽车和模拟芯片需求，判断半导体复苏是否从AI向更广泛终端扩散。",
+    "dailyTopic": "lowes-target-earnings"
   },
   {
     "date": "2026-08-19",
@@ -469,7 +496,8 @@
     "title": "FOMC 7月会议纪要",
     "category": "宏观",
     "impact": "high",
-    "description": "关注美联储内部对通胀、就业和增长的分歧，判断9月政策风险是否升温。"
+    "description": "关注美联储内部对通胀、就业和增长的分歧，判断9月政策风险是否升温。",
+    "dailyTopic": "fomc-minutes-walmart-earnings"
   },
   {
     "date": "2026-08-20",
@@ -485,7 +513,8 @@
     "title": "美国8月S&P Global Flash PMI",
     "category": "经济数据",
     "impact": "medium",
-    "description": "关注新订单和价格分项，判断三季度企业活动是否放缓以及价格压力是否继续降温。"
+    "description": "关注新订单和价格分项，判断三季度企业活动是否放缓以及价格压力是否继续降温。",
+    "dailyTopic": "us-flash-pmi"
   },
   {
     "date": "2026-08-25",
@@ -493,7 +522,8 @@
     "title": "美国7月新屋销售",
     "category": "经济数据",
     "impact": "medium",
-    "description": "关注销量、库存月数和价格变化，判断高利率环境下住房需求与建筑链条压力"
+    "description": "关注销量、库存月数和价格变化，判断高利率环境下住房需求与建筑链条压力",
+    "dailyTopic": "us-new-home-sales-consumer-confidence"
   },
   {
     "date": "2026-08-25",
@@ -517,7 +547,8 @@
     "title": "美国7月耐用品订单",
     "category": "经济数据",
     "impact": "medium",
-    "description": "关注核心资本品订单和出货，判断企业投资、制造业需求与工业股盈利预期"
+    "description": "关注核心资本品订单和出货，判断企业投资、制造业需求与工业股盈利预期",
+    "dailyTopic": "us-pce-nvidia-earnings"
   },
   {
     "date": "2026-08-26",
@@ -565,7 +596,8 @@
     "title": "杰克逊霍尔全球央行年会开幕",
     "category": "宏观",
     "impact": "high",
-    "description": "关注会议论文和央行官员对通胀、金融创新及政策框架的表态，影响美债收益率与风险偏好"
+    "description": "关注会议论文和央行官员对通胀、金融创新及政策框架的表态，影响美债收益率与风险偏好",
+    "dailyTopic": "jackson-hole-marvell-earnings"
   },
   {
     "date": "2026-08-27",
@@ -605,7 +637,8 @@
     "title": "密歇根大学8月消费者信心终值",
     "category": "经济数据",
     "impact": "medium",
-    "description": "关注长期通胀预期和消费者预期分项，辅助判断通胀预期是否继续锚定"
+    "description": "关注长期通胀预期和消费者预期分项，辅助判断通胀预期是否继续锚定",
+    "dailyTopic": "us-payrolls-revision"
   },
   {
     "date": "2026-08-28",
@@ -621,7 +654,8 @@
     "title": "Medtronic（MDT）Q1 FY27财报",
     "category": "美股财报",
     "impact": "medium",
-    "description": "关注心血管、糖尿病和手术业务增速、毛利率及全年指引，观察大型医疗器械需求与汇率压力"
+    "description": "关注心血管、糖尿病和手术业务增速、毛利率及全年指引，观察大型医疗器械需求与汇率压力",
+    "dailyTopic": "jolts-ism-manufacturing-pmi"
   },
   {
     "date": "2026-09-01",
@@ -693,7 +727,8 @@
     "title": "美国8月ADP就业人数",
     "category": "经济数据",
     "impact": "medium",
-    "description": "关注私营部门就业和薪资变化，作为周五非农前的辅助信号，重点看是否与官方就业数据方向一致"
+    "description": "关注私营部门就业和薪资变化，作为周五非农前的辅助信号，重点看是否与官方就业数据方向一致",
+    "dailyTopic": "broadcom-snowflake-earnings"
   },
   {
     "date": "2026-09-02",
@@ -733,7 +768,8 @@
     "title": "美联储Beige Book",
     "category": "宏观",
     "impact": "high",
-    "description": "关注地区经济、就业、工资和价格压力描述，是9月FOMC前评估软着陆与通胀黏性的关键材料"
+    "description": "关注地区经济、就业、工资和价格压力描述，是9月FOMC前评估软着陆与通胀黏性的关键材料",
+    "dailyTopic": "fed-beige-book-ism-services-pmi"
   },
   {
     "date": "2026-09-03",
@@ -805,7 +841,8 @@
     "title": "美国8月非农就业报告",
     "category": "经济数据",
     "impact": "high",
-    "description": "关注新增非农、失业率、劳动参与率、时薪和前值修正，是9月FOMC前影响利率预期的最重要就业数据"
+    "description": "关注新增非农、失业率、劳动参与率、时薪和前值修正，是9月FOMC前影响利率预期的最重要就业数据",
+    "dailyTopic": "us-nonfarm-payrolls"
   },
   {
     "date": "2026-09-07",
@@ -813,7 +850,8 @@
     "title": "美国劳动节，美股休市",
     "category": "宏观",
     "impact": "low",
-    "description": "美股、期权和多项美国市场服务休市，关注假期后流动性与订单顺延"
+    "description": "美股、期权和多项美国市场服务休市，关注假期后流动性与订单顺延",
+    "dailyTopic": "us-labor-day-market-holiday"
   },
   {
     "date": "2026-09-08",
@@ -821,7 +859,8 @@
     "title": "纽约联储8月消费者预期调查",
     "category": "经济数据",
     "impact": "medium",
-    "description": "关注一年和三年通胀预期、就业担忧与信贷可得性对利率预期的影响"
+    "description": "关注一年和三年通胀预期、就业担忧与信贷可得性对利率预期的影响",
+    "dailyTopic": "ny-fed-consumer-expectations"
   },
   {
     "date": "2026-09-08",
@@ -853,7 +892,8 @@
     "title": "美国财政部3年期国债拍卖",
     "category": "宏观",
     "impact": "medium",
-    "description": "关注投标倍数、尾部利差和间接买家需求对前端利率预期的反馈"
+    "description": "关注投标倍数、尾部利差和间接买家需求对前端利率预期的反馈",
+    "dailyTopic": "us-treasury-auction-chewy-earnings"
   },
   {
     "date": "2026-09-09",
@@ -877,7 +917,8 @@
     "title": "美国财政部10年期国债再发行拍卖",
     "category": "宏观",
     "impact": "medium",
-    "description": "关注期限溢价、海外买盘和尾部利差对长端收益率的传导"
+    "description": "关注期限溢价、海外买盘和尾部利差对长端收益率的传导",
+    "dailyTopic": "us-ppi-adobe-earnings"
   },
   {
     "date": "2026-09-10",
@@ -925,7 +966,8 @@
     "title": "美国财政部30年期国债再发行拍卖",
     "category": "宏观",
     "impact": "medium",
-    "description": "关注超长期需求、直接和间接买家占比以及拍卖尾部对久期资产的影响"
+    "description": "关注超长期需求、直接和间接买家占比以及拍卖尾部对久期资产的影响",
+    "dailyTopic": "us-cpi-treasury-auction"
   },
   {
     "date": "2026-09-11",
@@ -957,7 +999,8 @@
     "title": "美国8月财政预算月报",
     "category": "宏观",
     "impact": "low",
-    "description": "关注赤字、利息支出和融资需求变化，对美债供给预期有边际影响"
+    "description": "关注赤字、利息支出和融资需求变化，对美债供给预期有边际影响",
+    "dailyTopic": "us-budget-statement"
   },
   {
     "date": "2026-09-15",
@@ -965,7 +1008,8 @@
     "title": "美联储9月FOMC会议开始",
     "category": "宏观",
     "impact": "high",
-    "description": "关注会前利率定价、通胀韧性和就业降温如何影响会议声明与点阵图预期"
+    "description": "关注会前利率定价、通胀韧性和就业降温如何影响会议声明与点阵图预期",
+    "dailyTopic": "fomc-meeting-empire-state-index"
   },
   {
     "date": "2026-09-15",
@@ -989,7 +1033,8 @@
     "title": "美国8月进口和出口价格指数",
     "category": "经济数据",
     "impact": "medium",
-    "description": "关注进口燃料、非燃料进口和出口农产品价格，评估外部价格对通胀的传导"
+    "description": "关注进口燃料、非燃料进口和出口农产品价格，评估外部价格对通胀的传导",
+    "dailyTopic": "us-retail-sales-import-prices"
   },
   {
     "date": "2026-09-16",
@@ -1029,7 +1074,8 @@
     "title": "美联储9月利率决议和新闻发布会",
     "category": "宏观",
     "impact": "high",
-    "description": "关注利率决定、声明措辞、点阵图和主席问答对未来降息或加息路径的重新定价"
+    "description": "关注利率决定、声明措辞、点阵图和主席问答对未来降息或加息路径的重新定价",
+    "dailyTopic": "fed-rate-decision"
   },
   {
     "date": "2026-09-17",
@@ -1069,7 +1115,8 @@
     "title": "美国8月工业产出和产能利用率",
     "category": "经济数据",
     "impact": "medium",
-    "description": "关注制造业产出、矿业和公用事业分项，判断实体需求与能源扰动对经济增长的影响"
+    "description": "关注制造业产出、矿业和公用事业分项，判断实体需求与能源扰动对经济增长的影响",
+    "dailyTopic": "us-industrial-production-fed-bowman"
   },
   {
     "date": "2026-09-18",
@@ -1085,7 +1132,8 @@
     "title": "纽约联储SCE家庭支出调查",
     "category": "经济数据",
     "impact": "low",
-    "description": "关注家庭支出增速、收入预期和信用压力，辅助判断消费韧性是否继续支撑软着陆叙事"
+    "description": "关注家庭支出增速、收入预期和信用压力，辅助判断消费韧性是否继续支撑软着陆叙事",
+    "dailyTopic": "ny-fed-household-spending"
   },
   {
     "date": "2026-09-22",
@@ -1093,7 +1141,8 @@
     "title": "AutoZone（AZO）Q4 FY2026财报",
     "category": "美股财报",
     "impact": "medium",
-    "description": "关注同店销售、商用业务、毛利率和回购节奏，判断汽配防御性需求能否抵消消费放缓"
+    "description": "关注同店销售、商用业务、毛利率和回购节奏，判断汽配防御性需求能否抵消消费放缓",
+    "dailyTopic": "autozone-earnings-richmond-fed"
   },
   {
     "date": "2026-09-22",
@@ -1125,7 +1174,8 @@
     "title": "Cintas（CTAS）Q1 FY2027财报",
     "category": "美股财报",
     "impact": "medium",
-    "description": "关注有机收入增长、毛利率和服务需求，作为企业用工、外包服务和中小企业景气的观察窗口"
+    "description": "关注有机收入增长、毛利率和服务需求，作为企业用工、外包服务和中小企业景气的观察窗口",
+    "dailyTopic": "us-flash-pmi-cintas-earnings"
   },
   {
     "date": "2026-09-23",
@@ -1157,7 +1207,8 @@
     "title": "Darden Restaurants（DRI）Q1 FY2027财报",
     "category": "美股财报",
     "impact": "medium",
-    "description": "关注同店销售、客流和食品人工成本，判断中高端餐饮消费是否出现更明显分层"
+    "description": "关注同店销售、客流和食品人工成本，判断中高端餐饮消费是否出现更明显分层",
+    "dailyTopic": "costco-darden-earnings"
   },
   {
     "date": "2026-09-24",
@@ -1197,7 +1248,8 @@
     "title": "美国8月耐用品订单初值",
     "category": "经济数据",
     "impact": "medium",
-    "description": "关注核心资本品订单和出货，判断企业资本开支是否继续支撑制造业与工业股预期"
+    "description": "关注核心资本品订单和出货，判断企业资本开支是否继续支撑制造业与工业股预期",
+    "dailyTopic": "us-durable-goods-consumer-sentiment"
   },
   {
     "date": "2026-09-25",
@@ -1213,7 +1265,8 @@
     "title": "达拉斯联储9月制造业调查",
     "category": "经济数据",
     "impact": "medium",
-    "description": "关注产出、新订单、就业和价格分项，判断能源与制造业权重较高地区的需求和成本压力"
+    "description": "关注产出、新订单、就业和价格分项，判断能源与制造业权重较高地区的需求和成本压力",
+    "dailyTopic": "dallas-fed-manufacturing"
   },
   {
     "date": "2026-09-29",
@@ -1221,7 +1274,8 @@
     "title": "嘉年华（CCL）Q3 FY2026财报",
     "category": "美股财报",
     "impact": "medium",
-    "description": "关注净收益率、预订价格、船上消费、燃油成本和债务下降，验证旅游需求与消费者可选支出韧性"
+    "description": "关注净收益率、预订价格、船上消费、燃油成本和债务下降，验证旅游需求与消费者可选支出韧性",
+    "dailyTopic": "jolts-carnival-earnings"
   },
   {
     "date": "2026-09-29",
@@ -1253,7 +1307,8 @@
     "title": "Jabil（JBL）Q4 FY2026财报",
     "category": "美股财报",
     "impact": "medium",
-    "description": "关注AI基础设施相关收入、订单、利润率和FY2027指引，验证数据中心硬件制造链的需求强度"
+    "description": "关注AI基础设施相关收入、订单、利润率和FY2027指引，验证数据中心硬件制造链的需求强度",
+    "dailyTopic": "us-pce-micron-earnings"
   },
   {
     "date": "2026-09-30",
@@ -1301,7 +1356,8 @@
     "title": "埃森哲（ACN）Q4 FY2026财报",
     "category": "美股财报",
     "impact": "medium",
-    "description": "关注新签订单、生成式AI收入、咨询与托管服务增速、利润率和FY2027指引，判断企业IT预算方向"
+    "description": "关注新签订单、生成式AI收入、咨询与托管服务增速、利润率和FY2027指引，判断企业IT预算方向",
+    "dailyTopic": "ism-manufacturing-pmi-accenture-earnings"
   },
   {
     "date": "2026-10-01",
@@ -1341,7 +1397,8 @@
     "title": "美国9月非农就业报告",
     "category": "经济数据",
     "impact": "high",
-    "description": "关注新增非农、失业率、劳动参与率、时薪和前值修正，是影响利率路径与风险资产定价的核心就业数据"
+    "description": "关注新增非农、失业率、劳动参与率、时薪和前值修正，是影响利率路径与风险资产定价的核心就业数据",
+    "dailyTopic": "us-nonfarm-payrolls-factory-orders"
   },
   {
     "date": "2026-10-02",
@@ -1357,7 +1414,8 @@
     "title": "美国9月ISM服务业PMI",
     "category": "经济数据",
     "impact": "high",
-    "description": "关注商业活动、新订单、就业和价格分项，服务业通胀黏性会直接影响利率路径预期"
+    "description": "关注商业活动、新订单、就业和价格分项，服务业通胀黏性会直接影响利率路径预期",
+    "dailyTopic": "ism-services-pmi"
   },
   {
     "date": "2026-10-06",
@@ -1365,7 +1423,8 @@
     "title": "美国8月贸易帐",
     "category": "经济数据",
     "impact": "medium",
-    "description": "关注进口需求、出口动能和贸易逆差变化，用来校验消费韧性与GDP净出口拖累"
+    "description": "关注进口需求、出口动能和贸易逆差变化，用来校验消费韧性与GDP净出口拖累",
+    "dailyTopic": "us-trade-balance"
   },
   {
     "date": "2026-10-06",
@@ -1381,7 +1440,8 @@
     "title": "纽约联储9月消费者预期调查",
     "category": "经济数据",
     "impact": "medium",
-    "description": "关注一年与三年通胀预期、就业风险和家庭财务预期，辅助判断通胀预期是否脱锚"
+    "description": "关注一年与三年通胀预期、就业风险和家庭财务预期，辅助判断通胀预期是否脱锚",
+    "dailyTopic": "ny-fed-consumer-expectations"
   },
   {
     "date": "2026-10-08",
@@ -1389,7 +1449,8 @@
     "title": "美联储9月FOMC会议纪要",
     "category": "宏观",
     "impact": "high",
-    "description": "关注委员对通胀、就业和10月会议政策路径的分歧，影响利率和成长股估值"
+    "description": "关注委员对通胀、就业和10月会议政策路径的分歧，影响利率和成长股估值",
+    "dailyTopic": "fomc-minutes-pepsico-earnings"
   },
   {
     "date": "2026-10-08",
@@ -1437,7 +1498,8 @@
     "title": "达美航空（DAL）Q3财报",
     "category": "美股财报",
     "impact": "medium",
-    "description": "关注单位收入、燃油成本、利润率和四季度需求指引，验证出行消费和航空板块景气"
+    "description": "关注单位收入、燃油成本、利润率和四季度需求指引，验证出行消费和航空板块景气",
+    "dailyTopic": "delta-earnings-consumer-sentiment"
   },
   {
     "date": "2026-10-09",
@@ -1453,7 +1515,8 @@
     "title": "富国银行（WFC）Q3财报",
     "category": "美股财报",
     "impact": "medium",
-    "description": "关注净息差、存款成本、贷款需求和费用控制是否支撑盈利质量"
+    "description": "关注净息差、存款成本、贷款需求和费用控制是否支撑盈利质量",
+    "dailyTopic": "unitedhealth-jpmorgan-earnings"
   },
   {
     "date": "2026-10-13",
@@ -1509,7 +1572,8 @@
     "title": "贝莱德（BLK）Q3财报",
     "category": "美股财报",
     "impact": "medium",
-    "description": "关注长期资金流、ETF需求、费率压力和私募市场业务增长"
+    "description": "关注长期资金流、ETF需求、费率压力和私募市场业务增长",
+    "dailyTopic": "us-cpi-asml-earnings"
   },
   {
     "date": "2026-10-14",
@@ -1549,7 +1613,8 @@
     "title": "美联储褐皮书",
     "category": "宏观",
     "impact": "medium",
-    "description": "关注各地区对价格、工资、消费和企业投资的描述是否改变政策路径预期"
+    "description": "关注各地区对价格、工资、消费和企业投资的描述是否改变政策路径预期",
+    "dailyTopic": "us-ppi-tsmc-earnings"
   },
   {
     "date": "2026-10-15",
@@ -1605,7 +1670,8 @@
     "title": "美联储主席Warsh与IMF总裁对话",
     "category": "宏观",
     "impact": "medium",
-    "description": "关注其对通胀、金融条件和全球风险的措辞是否改变利率路径预期"
+    "description": "关注其对通胀、金融条件和全球风险的措辞是否改变利率路径预期",
+    "dailyTopic": "fed-imf-import-prices"
   },
   {
     "date": "2026-10-16",
@@ -1629,7 +1695,8 @@
     "title": "10月FOMC会前静默期开始",
     "category": "宏观",
     "impact": "low",
-    "description": "关注官员公开表态减少后，CPI和财报数据对利率预期的主导作用"
+    "description": "关注官员公开表态减少后，CPI和财报数据对利率预期的主导作用",
+    "dailyTopic": "us-tic-flows-fed-blackout"
   },
   {
     "date": "2026-10-17",
@@ -1645,7 +1712,8 @@
     "title": "美国10月NAHB住房市场指数",
     "category": "经济数据",
     "impact": "medium",
-    "description": "关注建筑商对当前销售、未来销售和看房客流的判断，衡量高利率环境下住宅需求与新屋供给压力"
+    "description": "关注建筑商对当前销售、未来销售和看房客流的判断，衡量高利率环境下住宅需求与新屋供给压力",
+    "dailyTopic": "nahb-housing-index"
   },
   {
     "date": "2026-10-20",
@@ -1653,7 +1721,8 @@
     "title": "通用汽车（GM）Q3财报",
     "category": "美股财报",
     "impact": "medium",
-    "description": "关注北美定价与利润率、中国业务、关税成本以及全年指引对汽车产业链的影响"
+    "description": "关注北美定价与利润率、中国业务、关税成本以及全年指引对汽车产业链的影响",
+    "dailyTopic": "gm-earnings-housing-starts"
   },
   {
     "date": "2026-10-20",
@@ -1677,7 +1746,8 @@
     "title": "AT&T（T）Q3财报",
     "category": "美股财报",
     "impact": "medium",
-    "description": "关注无线净增用户、后付费ARPU、光纤用户和自由现金流，评估通信板块的增长与资本开支节奏"
+    "description": "关注无线净增用户、后付费ARPU、光纤用户和自由现金流，评估通信板块的增长与资本开支节奏",
+    "dailyTopic": "netflix-att-earnings"
   },
   {
     "date": "2026-10-21",
@@ -1693,7 +1763,8 @@
     "title": "美国航空（AAL）Q3财报",
     "category": "美股财报",
     "impact": "medium",
-    "description": "关注单位收入、运力、燃油成本和盈利指引，观察航空需求与消费者出行韧性"
+    "description": "关注单位收入、运力、燃油成本和盈利指引，观察航空需求与消费者出行韧性",
+    "dailyTopic": "tesla-texas-instruments-earnings"
   },
   {
     "date": "2026-10-22",
@@ -1725,7 +1796,8 @@
     "title": "斯伦贝谢（SLB）Q3财报",
     "category": "美股财报",
     "impact": "medium",
-    "description": "关注国际与北美油服需求、设备利用率和资本回报，作为全球上游投资周期的观察窗口"
+    "description": "关注国际与北美油服需求、设备利用率和资本回报，作为全球上游投资周期的观察窗口",
+    "dailyTopic": "us-flash-pmi-slb-earnings"
   },
   {
     "date": "2026-10-23",
@@ -1749,7 +1821,8 @@
     "title": "美国9月耐用品订单",
     "category": "经济数据",
     "impact": "medium",
-    "description": "关注核心资本品订单及运输设备波动，判断企业投资与制造业需求的后续动能"
+    "description": "关注核心资本品订单及运输设备波动，判断企业投资与制造业需求的后续动能",
+    "dailyTopic": "durable-goods-new-home-sales"
   },
   {
     "date": "2026-10-27",
@@ -1765,7 +1838,8 @@
     "title": "美国9月先进经济指标报告",
     "category": "经济数据",
     "impact": "medium",
-    "description": "关注商品贸易、零售和批发库存的初值，评估其对季度增长与企业库存周期的影响"
+    "description": "关注商品贸易、零售和批发库存的初值，评估其对季度增长与企业库存周期的影响",
+    "dailyTopic": "us-advance-indicators-visa-earnings"
   },
   {
     "date": "2026-10-28",
@@ -1781,7 +1855,8 @@
     "title": "美联储利率决议与新闻发布会",
     "category": "宏观",
     "impact": "high",
-    "description": "关注政策利率、声明措辞、投票分歧及主席对通胀、就业和后续路径的表述"
+    "description": "关注政策利率、声明措辞、投票分歧及主席对通胀、就业和后续路径的表述",
+    "dailyTopic": "fed-rates-us-pce"
   },
   {
     "date": "2026-10-29",
@@ -1821,7 +1896,8 @@
     "title": "美国Q3就业成本指数（ECI）",
     "category": "经济数据",
     "impact": "high",
-    "description": "关注工资与福利成本增速，判断劳动力成本压力及其对服务通胀和货币政策的含义"
+    "description": "关注工资与福利成本增速，判断劳动力成本压力及其对服务通胀和货币政策的含义",
+    "dailyTopic": "us-employment-cost-index"
   },
   {
     "date": "2026-11-09",
@@ -1829,7 +1905,8 @@
     "title": "Constellation Energy（CEG）2026 Q3财报电话会",
     "category": "美股财报",
     "impact": "high",
-    "description": "美东11月9日盘前；关注核电利用率、电力合同、数据中心用电需求及资本开支，评估AI电力供给与盈利兑现。"
+    "description": "美东11月9日盘前；关注核电利用率、电力合同、数据中心用电需求及资本开支，评估AI电力供给与盈利兑现。",
+    "dailyTopic": "constellation-energy-kkr-earnings"
   },
   {
     "date": "2026-11-09",
@@ -1869,7 +1946,8 @@
     "title": "纽约联储消费者预期调查",
     "category": "经济数据",
     "impact": "medium",
-    "description": "关注短中长期通胀预期、就业与家庭财务预期，观察通胀预期是否稳定及消费承压程度。"
+    "description": "关注短中长期通胀预期、就业与家庭财务预期，观察通胀预期是否稳定及消费承压程度。",
+    "dailyTopic": "us-cpi-fed-waller"
   },
   {
     "date": "2026-11-10",
@@ -1989,7 +2067,8 @@
     "title": "美国10年期国债拍卖",
     "category": "宏观",
     "impact": "high",
-    "description": "关注得标收益率相对发行前交易的偏离、投标倍数与海外需求，评估长端融资成本及股票估值折现率压力。"
+    "description": "关注得标收益率相对发行前交易的偏离、投标倍数与海外需求，评估长端融资成本及股票估值折现率压力。",
+    "dailyTopic": "us-treasury-auction-fed-bowman"
   },
   {
     "date": "2026-11-11",
@@ -2037,7 +2116,8 @@
     "title": "Brookfield Corporation（BN）2026 Q3财报",
     "category": "美股财报",
     "impact": "medium",
-    "description": "美东11月12日盘前；关注可分配收益、资产出售回款、基础设施投资与资本配置，评估资产管理及长期投资的现金回报。"
+    "description": "美东11月12日盘前；关注可分配收益、资产出售回款、基础设施投资与资本配置，评估资产管理及长期投资的现金回报。",
+    "dailyTopic": "nebius-brookfield-earnings"
   },
   {
     "date": "2026-11-12",
@@ -2069,7 +2149,8 @@
     "title": "美国30年期国债拍卖",
     "category": "宏观",
     "impact": "high",
-    "description": "关注长期资金承接、投标倍数及得标收益率，观察期限溢价与长久期资产估值面临的利率环境。"
+    "description": "关注长期资金承接、投标倍数及得标收益率，观察期限溢价与长久期资产估值面临的利率环境。",
+    "dailyTopic": "us-ppi-treasury-auction"
   },
   {
     "date": "2026-11-13",
@@ -2109,7 +2190,8 @@
     "title": "美联储杰斐逊谈生产率与宏观经济",
     "category": "宏观",
     "impact": "medium",
-    "description": "关注新技术如何影响生产率、潜在增长和通胀，理解AI投资与长期利率判断之间的联系。"
+    "description": "关注新技术如何影响生产率、潜在增长和通胀，理解AI投资与长期利率判断之间的联系。",
+    "dailyTopic": "fed-jefferson-productivity"
   },
   {
     "date": "2026-11-16",
@@ -2117,7 +2199,8 @@
     "title": "百度（BIDU）2026 Q3财报",
     "category": "美股财报",
     "impact": "medium",
-    "description": "美东11月16日盘前；关注AI云收入、广告需求、AI投入及利润率，判断新业务增长能否支撑盈利质量。"
+    "description": "美东11月16日盘前；关注AI云收入、广告需求、AI投入及利润率，判断新业务增长能否支撑盈利质量。",
+    "dailyTopic": "baidu-beke-earnings"
   },
   {
     "date": "2026-11-16",
@@ -2173,7 +2256,8 @@
     "title": "美联储主席沃什在生产率与就业会议致辞",
     "category": "宏观",
     "impact": "high",
-    "description": "关注生产率、就业和技术投资的政策表述，以及是否涉及经济前景或利率判断。"
+    "description": "关注生产率、就业和技术投资的政策表述，以及是否涉及经济前景或利率判断。",
+    "dailyTopic": "us-retail-sales-disney-earnings"
   },
   {
     "date": "2026-11-17",
@@ -2277,7 +2361,8 @@
     "title": "劳氏（LOW）2026 Q3财报电话会",
     "category": "美股财报",
     "impact": "medium",
-    "description": "美东11月18日盘前；关注同店销售、专业客户与DIY需求、利润率和指引，与家得宝对照判断家居装修行业景气。"
+    "description": "美东11月18日盘前；关注同店销售、专业客户与DIY需求、利润率和指引，与家得宝对照判断家居装修行业景气。",
+    "dailyTopic": "nvidia-earnings"
   },
   {
     "date": "2026-11-18",
@@ -2349,7 +2434,8 @@
     "title": "美联储10月27—28日FOMC会议纪要",
     "category": "宏观",
     "impact": "high",
-    "description": "关注委员对通胀与就业风险的分歧、政策调整条件及金融环境判断，评估后续利率路径。"
+    "description": "关注委员对通胀与就业风险的分歧、政策调整条件及金融环境判断，评估后续利率路径。",
+    "dailyTopic": "fomc-minutes-alibaba-earnings"
   },
   {
     "date": "2026-11-19",
@@ -2429,7 +2515,8 @@
     "title": "美国11月密歇根大学消费者信心终值",
     "category": "经济数据",
     "impact": "high",
-    "description": "关注信心修正及一年和长期通胀预期，评估生活成本压力、消费意愿及通胀预期稳定性。"
+    "description": "关注信心修正及一年和长期通胀预期，评估生活成本压力、消费意愿及通胀预期稳定性。",
+    "dailyTopic": "michigan-consumer-sentiment"
   },
   {
     "date": "2026-11-20",
@@ -2469,7 +2556,8 @@
     "title": "美联储库克谈全球背景下的美国经济",
     "category": "宏观",
     "impact": "medium",
-    "description": "关注全球需求、金融环境与美国通胀就业的联系，观察政策风险判断是否出现变化。"
+    "description": "关注全球需求、金融环境与美国通胀就业的联系，观察政策风险判断是否出现变化。",
+    "dailyTopic": "fed-cook-economic-outlook"
   },
   {
     "date": "2026-11-23",
@@ -2477,7 +2565,8 @@
     "title": "美国11月S&P Global制造业、服务业及综合PMI初值",
     "category": "经济数据",
     "impact": "high",
-    "description": "关注新订单、就业与投入及销售价格分项，判断四季度增长动能和企业价格压力是否同步变化。"
+    "description": "关注新订单、就业与投入及销售价格分项，判断四季度增长动能和企业价格压力是否同步变化。",
+    "dailyTopic": "us-flash-pmi"
   },
   {
     "date": "2026-11-24",
@@ -2485,7 +2574,8 @@
     "title": "纽约联储主席威廉姆斯谈经济前景与货币政策",
     "category": "宏观",
     "impact": "high",
-    "description": "关注对通胀、就业和政策风险平衡的评价，以及问答中对利率路径的表述，为判断后续政策取向提供线索。"
+    "description": "关注对通胀、就业和政策风险平衡的评价，以及问答中对利率路径的表述，为判断后续政策取向提供线索。",
+    "dailyTopic": "ny-fed-williams-adi-earnings"
   },
   {
     "date": "2026-11-24",
@@ -2653,7 +2743,8 @@
     "title": "迪尔（DE）2026财年第四季度及全年财报",
     "category": "美股财报",
     "impact": "medium",
-    "description": "美东11月25日盘前；关注农业机械订单、经销商库存、生产计划、信贷表现和新财年指引，判断农业设备周期与资本开支意愿。"
+    "description": "美东11月25日盘前；关注农业机械订单、经销商库存、生产计划、信贷表现和新财年指引，判断农业设备周期与资本开支意愿。",
+    "dailyTopic": "us-pce-gdp"
   },
   {
     "date": "2026-11-25",
@@ -2773,7 +2864,8 @@
     "title": "美股感恩节休市",
     "category": "宏观",
     "impact": "medium",
-    "description": "美东11月26日美股休市；关注假期前后成交量、订单执行与资金结算安排，跨市场持仓需留意交易时段错配。"
+    "description": "美东11月26日美股休市；关注假期前后成交量、订单执行与资金结算安排，跨市场持仓需留意交易时段错配。",
+    "dailyTopic": "thanksgiving-fed-beige-book"
   },
   {
     "date": "2026-11-26",
@@ -2789,7 +2881,8 @@
     "title": "美国10月商品贸易及批发、零售库存初值",
     "category": "经济数据",
     "impact": "medium",
-    "description": "关注商品贸易缺口及批发、零售库存变化，评估净出口与库存对四季度GDP的潜在贡献及库存积压情况。"
+    "description": "关注商品贸易缺口及批发、零售库存变化，评估净出口与库存对四季度GDP的潜在贡献及库存积压情况。",
+    "dailyTopic": "us-goods-trade-inventories"
   },
   {
     "date": "2026-11-28",
@@ -2797,7 +2890,8 @@
     "title": "美股感恩节后提前收市",
     "category": "宏观",
     "impact": "medium",
-    "description": "美东11月27日股票常规交易于13:00结束，对应北京时间11月28日02:00；关注缩短交易时段下的流动性与订单执行。"
+    "description": "美东11月27日股票常规交易于13:00结束，对应北京时间11月28日02:00；关注缩短交易时段下的流动性与订单执行。",
+    "dailyTopic": "us-stock-market-early-close"
   },
   {
     "date": "2026-11-30",
@@ -2805,7 +2899,8 @@
     "title": "美国11月达拉斯联储制造业调查",
     "category": "经济数据",
     "impact": "medium",
-    "description": "关注产出、新订单、就业与投入价格，观察制造业需求和成本压力是否同步变化。"
+    "description": "关注产出、新订单、就业与投入价格，观察制造业需求和成本压力是否同步变化。",
+    "dailyTopic": "dallas-fed-manufacturing"
   },
   {
     "date": "2026-12-01",
@@ -2813,7 +2908,8 @@
     "title": "蔚来（NIO）2026年第三季度财报",
     "category": "美股财报",
     "impact": "medium",
-    "description": "关注汽车毛利率、交付与车型结构、费用及现金储备，判断多品牌扩张的盈利和资金压力。"
+    "description": "关注汽车毛利率、交付与车型结构、费用及现金储备，判断多品牌扩张的盈利和资金压力。",
+    "dailyTopic": "jolts-ism-manufacturing-pmi"
   },
   {
     "date": "2026-12-01",
@@ -2861,7 +2957,8 @@
     "title": "丰业银行（BNS）2026财年第四季度财报",
     "category": "美股财报",
     "impact": "medium",
-    "description": "关注贷款与存款增长、净息差、信贷拨备和资本回报，观察北美业务调整对盈利质量的影响。"
+    "description": "关注贷款与存款增长、净息差、信贷拨备和资本回报，观察北美业务调整对盈利质量的影响。",
+    "dailyTopic": "credo-marvell-earnings"
   },
   {
     "date": "2026-12-02",
@@ -2965,7 +3062,8 @@
     "title": "阿特斯（CSIQ）2026年第三季度业绩电话会",
     "category": "美股财报",
     "impact": "medium",
-    "description": "电话会为北京时间12月3日21:00。关注光伏组件价格、储能订单及交付、毛利率和现金流，判断新能源供应链盈利压力。"
+    "description": "电话会为北京时间12月3日21:00。关注光伏组件价格、储能订单及交付、毛利率和现金流，判断新能源供应链盈利压力。",
+    "dailyTopic": "ism-services-pmi-salesforce-earnings"
   },
   {
     "date": "2026-12-03",
@@ -3101,7 +3199,8 @@
     "title": "美国11月非农就业报告",
     "category": "经济数据",
     "impact": "high",
-    "description": "关注新增非农、失业率、劳动参与率、平均时薪及前值修正，综合判断劳动力供需与利率政策空间。"
+    "description": "关注新增非农、失业率、劳动参与率、平均时薪及前值修正，综合判断劳动力供需与利率政策空间。",
+    "dailyTopic": "us-nonfarm-payrolls-consumer-sentiment"
   },
   {
     "date": "2026-12-04",
@@ -3181,7 +3280,8 @@
     "title": "纽约联储11月消费者预期调查",
     "category": "经济数据",
     "impact": "medium",
-    "description": "关注一年期与中长期通胀预期、失业担忧及家庭财务状况，观察通胀预期是否稳定以及居民消费承受能力。"
+    "description": "关注一年期与中长期通胀预期、失业担忧及家庭财务状况，观察通胀预期是否稳定以及居民消费承受能力。",
+    "dailyTopic": "ny-fed-consumer-expectations"
   },
   {
     "date": "2026-12-08",
@@ -3293,7 +3393,8 @@
     "title": "美国10年期国债续发拍卖",
     "category": "宏观",
     "impact": "high",
-    "description": "关注中标收益率与发行前交易收益率之差、投标倍数和一级交易商承接比例，评估长端利率及股票估值贴现率面临的供需压力。"
+    "description": "关注中标收益率与发行前交易收益率之差、投标倍数和一级交易商承接比例，评估长端利率及股票估值贴现率面临的供需压力。",
+    "dailyTopic": "us-treasury-auction-synopsys-earnings"
   },
   {
     "date": "2026-12-09",
@@ -3405,7 +3506,8 @@
     "title": "美联储利率决议与经济预测摘要",
     "category": "宏观",
     "impact": "high",
-    "description": "关注联邦基金利率决定、声明措辞、利率点阵图及通胀和增长预测，比较政策路径与市场定价的差异。"
+    "description": "关注联邦基金利率决定、声明措辞、利率点阵图及通胀和增长预测，比较政策路径与市场定价的差异。",
+    "dailyTopic": "us-cpi-fed-rates"
   },
   {
     "date": "2026-12-10",
@@ -3485,7 +3587,8 @@
     "title": "美国30年期国债续发拍卖",
     "category": "宏观",
     "impact": "high",
-    "description": "关注长债中标收益率、投标倍数和间接投标需求，观察议息与CPI公布后期限溢价和久期需求变化对成长股及利率敏感板块的影响。"
+    "description": "关注长债中标收益率、投标倍数和间接投标需求，观察议息与CPI公布后期限溢价和久期需求变化对成长股及利率敏感板块的影响。",
+    "dailyTopic": "us-treasury-auction-costco-earnings"
   },
   {
     "date": "2026-12-11",
@@ -3525,7 +3628,8 @@
     "title": "美联储理事沃勒参加支付体系讨论",
     "category": "宏观",
     "impact": "medium",
-    "description": "官方主题为支付；关注支付基础设施与创新的政策表述，评估对银行和支付服务商竞争格局的含义，区分支付议题与货币政策信号。"
+    "description": "官方主题为支付；关注支付基础设施与创新的政策表述，评估对银行和支付服务商竞争格局的含义，区分支付议题与货币政策信号。",
+    "dailyTopic": "fed-waller-cook"
   },
   {
     "date": "2026-12-12",
@@ -3541,7 +3645,8 @@
     "title": "美国11月PPI与核心PPI",
     "category": "经济数据",
     "impact": "high",
-    "description": "关注核心服务、商品价格及前值修订，评估上游成本向消费通胀的传导与利率预期。"
+    "description": "关注核心服务、商品价格及前值修订，评估上游成本向消费通胀的传导与利率预期。",
+    "dailyTopic": "us-ppi-oracle-earnings"
   },
   {
     "date": "2026-12-15",
@@ -3589,7 +3694,8 @@
     "title": "捷普（JBL）2027财年第一季度财报",
     "category": "美股财报",
     "impact": "high",
-    "description": "美国12月16日盘前发布。关注云与数据中心制造需求、业务结构、利润率及年度指引，验证AI硬件供应链订单兑现。"
+    "description": "美国12月16日盘前发布。关注云与数据中心制造需求、业务结构、利润率及年度指引，验证AI硬件供应链订单兑现。",
+    "dailyTopic": "us-retail-sales-jabil-earnings"
   },
   {
     "date": "2026-12-16",
@@ -3685,7 +3791,8 @@
     "title": "埃森哲（ACN）2027财年第一季度财报",
     "category": "美股财报",
     "impact": "high",
-    "description": "美国12月17日盘前发布。关注咨询与外包订单、AI项目收入转化和全年指引，评估企业IT预算与服务需求。"
+    "description": "美国12月17日盘前发布。关注咨询与外包订单、AI项目收入转化和全年指引，评估企业IT预算与服务需求。",
+    "dailyTopic": "accenture-earnings"
   },
   {
     "date": "2026-12-17",
@@ -3797,7 +3904,8 @@
     "title": "美联储交易商融资条款调查（SCOOS）",
     "category": "经济数据",
     "impact": "medium",
-    "description": "关注证券融资条款、保证金及对冲基金杠杆需求，评估金融市场流动性与风险承担。"
+    "description": "关注证券融资条款、保证金及对冲基金杠杆需求，评估金融市场流动性与风险承担。",
+    "dailyTopic": "michigan-consumer-sentiment-micron-earnings"
   },
   {
     "date": "2026-12-18",

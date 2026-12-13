@@ -4,9 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
-import { ArrowRight, ArrowUpRight, Bell, CalendarDays, Calculator, ChevronRight, CircleDollarSign, Clock3, RotateCcw, Search, Trophy, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Bell, Calculator, ChevronRight, CircleDollarSign, Clock3, RotateCcw, Search, X } from "lucide-react";
 import { ProtectedContentLink } from "@/components/content-access-gate";
-import { selectWealthItems, wealthHref, wealthStatus, wealthTopics, type WealthItem, type WealthSection } from "@/lib/wealth";
+import { selectWealthItems, wealthHref, wealthStatus, wealthTerms, wealthTopics, type WealthItem, type WealthSection } from "@/lib/wealth";
 import type { wealthGuides } from "@/lib/wealth-catalog";
 import styles from "./wealth.module.css";
 
@@ -16,47 +16,44 @@ function EntryLink({ item, children, className }: { item: WealthItem; children: 
     : <a href={item.href} target="_blank" rel="noopener noreferrer" className={className}>{children}</a>;
 }
 
-
 function Deadline({ item, now }: { item: WealthItem; now: number }) {
-  if (!item.deadline) return <span className={styles.deadline}><CalendarDays size={14} />按项目查看</span>;
-  const [day, hour] = item.deadline.split(" ");
   const status = wealthStatus(item, now);
-  return <span className={styles.date} data-urgent={status === "active" && item.end! - now < 3 * 86400000}>
-    <time className={styles.deadline} dateTime={hour ? day + "T" + hour + "+08:00" : day}>
-      <Clock3 size={14} />{day.replaceAll("-", ".")}
-    </time>
-    <small>{status === "ended" ? "已结束" : status === "upcoming" ? "尚未开始" : (hour ?? "活动") + " 截止"}</small>
-  </span>;
+  if (!item.deadline) return <span>按项目开放</span>;
+  if (status === "ended") return <span>已结束</span>;
+  const date = status === "upcoming" ? item.startsOn! : item.deadline;
+  const [day, time] = date.split(" ");
+  const label = status === "upcoming" ? "开始" : "截止";
+  return <time dateTime={time ? day + "T" + time + "+08:00" : day}
+    title={date + " " + label + "（北京时间）"} data-urgent={status === "active" && item.end! - now < 3 * 86400000}>
+    <Clock3 size={13} /><span>{day.slice(5).replace("-", ".")}</span>{time && <span>{time.slice(0, 5)}</span>}{label}
+  </time>;
 }
 
-function Featured({ items }: { items: WealthItem[] }) {
-  const features = [
-    items.find(item => item.id === "chief-2026-12") ?? items.find(item => item.topic === "broker"),
-    items.find(item => item.id === "kraken-apac-2026-12") ?? items.find(item => item.topic === "exchange"),
-  ].filter((item): item is WealthItem => Boolean(item));
-  if (!features.length) return null;
-  return <section className={styles.heroes} aria-label="本期精选">
-    {features.map(item => {
-      const [brand, title] = item.title.split(" · ");
-      const chief = item.feature;
-      const race = item.id === "kraken-apac-2026-12";
-      return <Link key={item.id} href={wealthHref(item)} className={styles.hero} data-market={item.topic}>
-        {item.topic === "broker" ? <Image className={styles.art} src="/images/perks/overview/broker-studio.webp"
-          alt="" width={680} height={330} priority /> : <Trophy className={styles.trophy} aria-hidden="true" />}
-        <div className={styles.brand}><Image src={item.image} alt="" width={28} height={28} unoptimized />{brand}
-          <span>{race ? "按排名分奖" : title}</span></div>
-        <h2>{chief?.heading ?? title}</h2>
-        <div className={styles.heroValue}>{chief?.value ?? (race ? "35 USDG" : item.reward)}
-          <small>{chief?.label ?? (race ? "第 21–50 名每人" : item.rewardNote)}</small>
-        </div>
-        <p>{chief?.note ?? (race ? item.condition + "，交易可能亏损" : item.condition)}</p>
-        <div className={styles.heroFoot}>
-          <strong>{chief ? "比较奖励档位" : race ? "看各名次奖励" : "查看活动详情"} <ArrowRight size={16} /></strong>
-          <span><Clock3 size={14} />{item.deadline?.replaceAll("-", ".")} 截止</span>
-        </div>
-      </Link>;
-    })}
-  </section>;
+function ProductCard({ item, now }: { item: WealthItem; now: number }) {
+  const sector = wealthTopics.find(t => t.id === item.topic)?.sector;
+  const status = wealthStatus(item, now);
+  return <Link href={wealthHref(item)} className={styles.card} data-status={status}
+    data-brand={item.channel ?? item.id} data-opportunity={item.id}>
+    <div className={styles.visual}>
+      {item.artwork
+        ? <Image src={item.artwork} alt="" fill sizes="(min-width: 960px) 390px, 50vw" className={styles.photo} />
+        : <span className={styles.mark}><Image src={item.image} alt="" width={120} height={120} unoptimized /></span>}
+      <span className={styles.sector}>{sector}{item.term && <span>{wealthTerms[item.term]}</span>}</span>
+    </div>
+    <div className={styles.body}>
+      <h3>
+        <span className={styles.fullTitle}>{item.title}</span>
+        <span className={styles.shortTitle}>{item.cardTitle ?? item.title}</span>
+        <ArrowRight size={16} aria-hidden="true" />
+      </h3>
+      <p>{item.condition ?? item.description}</p>
+      <div className={styles.payout}>
+        <strong>{item.reward}</strong>
+        {status !== "guide" && <small>{item.rewardNote}</small>}
+      </div>
+      <div className={styles.meta}><span>{item.mode}</span><Deadline item={item} now={now} /></div>
+    </div>
+  </Link>;
 }
 
 function Entry({ item, now }: { item: WealthItem; now: number }) {
@@ -67,16 +64,7 @@ function Entry({ item, now }: { item: WealthItem; now: number }) {
       {item.source ? <ArrowUpRight size={18} /> : <ChevronRight size={18} />}
     </EntryLink>
   </li>;
-  return <li>
-    <Link href={wealthHref(item)} className={styles.row}>
-      <span className={styles.subject}><Image src={item.image} alt="" width={40} height={40} unoptimized />
-        <span><b>{item.title}</b><small>{wealthTopics.find(t => t.id === item.topic)?.name}</small></span>
-      </span>
-      <span className={styles.condition}>{item.condition ?? item.description}</span>
-      <span className={styles.reward}><b data-reward={Boolean(item.deadline)}>{item.reward}</b><small>{item.rewardNote}</small></span>
-      <Deadline item={item} now={now} /><ChevronRight size={16} />
-    </Link>
-  </li>;
+  return <li><ProductCard item={item} now={now} /></li>;
 }
 
 function RewardCalculator() {
@@ -107,7 +95,6 @@ function RewardCalculator() {
   );
 }
 
-
 export function WealthBrowser({ section, items, now, guides }: {
   section: WealthSection; items: WealthItem[]; now: number; guides?: typeof wealthGuides;
 }) {
@@ -115,6 +102,7 @@ export function WealthBrowser({ section, items, now, guides }: {
   const pathname = methods ? "/wealth" : "/wealth/mindset";
   const params = useSearchParams();
   const topic = methods ? wealthTopics.find(opt => opt.id === params?.get("topic"))?.id ?? "" : "";
+  const term = methods ? Object.keys(wealthTerms).find(key => key === params?.get("term")) ?? "" : "";
   const [query, setQuery] = useState(params?.get("q") ?? "");
   const [clock, setClock] = useState(now);
 
@@ -142,26 +130,26 @@ export function WealthBrowser({ section, items, now, guides }: {
     };
   }, [methods, items]);
 
-
   const newest = methods && params?.get("sort") === "new";
-  function change(nextTopic: string, value: string, recent = newest) {
+  function change(nextTopic: string, value: string, recent = newest, nextTerm = term) {
     setQuery(value);
     const next = new URLSearchParams();
     if (nextTopic) next.set("topic", nextTopic);
+    if (nextTerm) next.set("term", nextTerm);
     if (value.trim()) next.set("q", value.trim());
     if (recent) next.set("sort", "new");
     const href = pathname + (next.size ? "?" + next : "");
-    if (nextTopic === topic && recent === newest) window.history.replaceState(null, "", href);
+    if (nextTopic === topic && recent === newest && nextTerm === term) window.history.replaceState(null, "", href);
     else window.history.pushState(null, "", href);
   }
 
-  const results = selectWealthItems(items, topic, query, clock);
+  const results = selectWealthItems(items, topic, query, clock, term);
   const current = results.filter(item => wealthStatus(item, clock) !== "ended");
   const ended = results.slice(current.length);
   if (newest) current.sort((a,b) => (b.start ?? 0) - (a.start ?? 0));
   const focus = topic || (results.length && results.every(item => item.topic === results[0].topic) ? results[0].topic : "all");
   const guideKey = focus === "broker" || focus === "exchange" ? focus : focus === "participate" || focus === "build" ? "web3" : "all";
-  const list = (entries: WealthItem[]) => <ul>{entries.map(item => <Entry item={item} now={clock} key={item.id} />)}</ul>;
+  const list = (entries: WealthItem[]) => <ul className={methods ? styles.grid : styles.essays}>{entries.map(item => <Entry item={item} now={clock} key={item.id} />)}</ul>;
   return <div className={styles.page} data-site-canvas="">
     <div className={styles.container}>
       <h1 className="sr-only">{methods ? "财富中心 · 财富方式" : "财富思维"}</h1>
@@ -170,10 +158,16 @@ export function WealthBrowser({ section, items, now, guides }: {
         <Link href="/wealth/mindset" aria-current={!methods ? "page" : undefined}>财富思维</Link>
         <Link href="/account?panel=following" prefetch={false} className={styles.follow}><Bell size={15} />关注更新</Link>
       </nav>
-      {methods && !topic && !query && <Featured items={current.filter(item => wealthStatus(item,clock) === "active")} />}
-      <section className={styles.directory} data-site-panel="">
+      <section className={methods ? styles.board : styles.directory} data-site-panel={methods ? undefined : ""}>
         <div className={styles.toolbar}>
-          <h2>{methods ? "本期机会" : "文章与随笔"}</h2>
+          {methods ? <>
+            <h2 className="sr-only">本期机会</h2>
+            <div className={styles.filters} role="group" aria-label="按财富方式筛选">
+              {[{ id: "", name: "全部" }, ...wealthTopics].map(opt =>
+                <button type="button" key={opt.id} aria-pressed={topic === opt.id}
+                  onClick={() => change(opt.id, query)}>{opt.name}</button>)}
+            </div>
+          </> : <h2>文章与随笔</h2>}
           <form className={styles.controls} role="search" action={pathname} onSubmit={e => e.preventDefault()}>
             <label className={styles.search}><Search size={16} />
               <input type="search" aria-label={methods ? "搜索财富方式" : "搜索财富思维"} name="q" value={query}
@@ -181,25 +175,22 @@ export function WealthBrowser({ section, items, now, guides }: {
                 onChange={e => change(topic, e.target.value)} maxLength={100} />
               {query && <button type="button" aria-label="清空搜索" onClick={() => change(topic, "")}><X size={15} /></button>}
             </label>
+            {methods && <select aria-label="参与类型" value={term} onChange={e => change(topic, query, newest, e.target.value)}>
+              <option value="">全部类型</option>
+              {Object.entries(wealthTerms).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+            </select>}
             {methods && <select aria-label="排序方式" value={newest ? "new" : "end"} onChange={e => change(topic, query, e.target.value === "new")}>
               <option value="end">即将截止</option><option value="new">最新开始</option>
             </select>}
           </form>
         </div>
-        {methods && <div className={styles.filters} role="group" aria-label="按财富方式筛选">
-          {[{ id: "", name: "全部" }, ...wealthTopics].map(opt =>
-            <button key={opt.id} aria-pressed={topic === opt.id} onClick={() => change(opt.id, query)}>{opt.name}</button>)}
-          <span role="status">{current.length} 条</span>
-        </div>}
-        {methods && current.length > 0 && <div className={styles.columnNames}>
-          <span>平台与活动</span><span>参与条件</span><span>个人可获奖励</span><span>截止时间 · 北京</span>
-        </div>}
+        {methods && <span role="status" className="sr-only">{current.length} 条</span>}
         {list(current)}
-        {ended.length > 0 && <details key={query + topic} open={Boolean(query || !current.length)}>
+        {ended.length > 0 && <details key={query + topic + term} open={Boolean(query || !current.length)}>
           <summary>已结束的活动（{ended.length}）</summary>{list(ended)}
         </details>}
         {!results.length && <div className={styles.empty}><CircleDollarSign size={30} /><h3>没有匹配的内容</h3>
-          <button onClick={() => change("", "")}>清除筛选，查看全部</button></div>}
+          <button onClick={() => change("", "", newest, "")}>清除筛选，查看全部</button></div>}
         {methods && <p className={styles.note}>时间均为北京时间。开户或报名截止后，个人入金、留存和领奖期限可能不同，详情见各期规则。</p>}
       </section>
       {methods ? <>

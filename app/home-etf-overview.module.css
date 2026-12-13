@@ -30,6 +30,16 @@
   border: 1px solid var(--sample-line);
   border-radius: 15px;
 }
+.marketsGrid {
+  grid-template-rows: auto;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: start;
+}
+
+@media (max-width: 760px) {
+  .marketsGrid { grid-template-columns: minmax(0, 1fr); }
+}
+
 .panelHeading {
   min-height: 38px;
   display: flex;

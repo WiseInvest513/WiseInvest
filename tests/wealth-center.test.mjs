@@ -5,7 +5,7 @@ import { loadTsModule as load } from "./helpers/load-ts-module.mjs";
 
 const { wealthMethods, getWealthSearchLinks } = load("lib/wealth-methods.ts");
 const { wealthMindset, wealthGuides } = load("lib/wealth-catalog.ts");
-const { wealthStatus, selectWealthItems } = load("lib/wealth.ts");
+const { wealthStatus, selectWealthItems, wealthTerms, wealthTopics } = load("lib/wealth.ts");
 const { getSearchResults } = load("lib/site-search.ts");
 const { channelBenefitPolicies } = load("lib/registration-benefits.ts");
 const { getAllArticles, getArticleRoute } = load("lib/articles.ts");
@@ -59,6 +59,26 @@ test("global search and local filters handle joined brand names, tasks, Chinese 
   assert.ok(search("Web3项目").some(item => item.topic === "participate"));
   assert.equal(selectWealthItems(wealthMindset, "", "交易成本", now)[0].id, "crypto-cost-and-profit");
   assert.equal(getSearchResults(getWealthSearchLinks("财富思维"), "财富思维").items[0].href, "/wealth/mindset");
+});
+
+test("product cards have branded visuals, a category, a term, participation requirements and a reward", () => {
+  for (const item of wealthMethods) {
+    const picture = item.artwork ?? item.image;
+    assert.ok(existsSync("public" + picture), picture);
+    assert.ok(!picture.startsWith("/images/articles/covers/"), item.id);
+    assert.ok(wealthTopics.find(topic => topic.id === item.topic)?.sector, item.id);
+    assert.ok(Object.hasOwn(wealthTerms, item.term), item.id);
+    assert.ok(item.mode && item.condition && item.reward && item.rewardNote, item.id);
+  }
+});
+
+test("card filters combine search, sector and term, including on joined queries", () => {
+  const ids = (topic, term, q) => selectWealthItems(wealthMethods, topic, q, now, term).map(item => item.id);
+  assert.deepEqual(ids("broker", "short", "复星 现金券"), ["fosun-2026-12-boost"]);
+  assert.deepEqual(ids("broker", "long", "复星"), []);
+  assert.deepEqual(ids("", "", "加密短线 累计交易"), [contest.id]);
+  assert.deepEqual(ids("participate", "project", "Web3 悬赏"), ["superteam-earn"]);
+  assert.deepEqual(ids("participate", "long", "持续贡献"), ["ethereum-contributing"]);
 });
 
 test("directory links use real covers and public article routes, including valid heading anchors", () => {

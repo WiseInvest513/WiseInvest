@@ -3,6 +3,7 @@
 import { readFile, rename, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { suggestMarketDayTopic } from "./market-day-topic.mjs";
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const canonicalPath = process.env.CALENDAR_EVENTS_PATH
@@ -25,6 +26,7 @@ const allowedEventKeys = new Set([
   "category",
   "impact",
   "description",
+  "dailyTopic",
 ]);
 
 const fail = (message) => {
@@ -123,6 +125,11 @@ const validateEvent = (event, index, range) => {
   if (event.description.length > 240) {
     fail(`${label}.description 超过 240 个字符`);
   }
+  if (event.dailyTopic !== undefined &&
+      (typeof event.dailyTopic !== "string" || event.dailyTopic.length > 60 ||
+        !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(event.dailyTopic))) {
+    fail(`${label}.dailyTopic 必须使用小写英文、数字和连字符，最多 60 个字符`);
+  }
 
   return {
     date: event.date,
@@ -131,6 +138,7 @@ const validateEvent = (event, index, range) => {
     category: event.category,
     impact: event.impact,
     description: event.description.trim(),
+    ...(event.dailyTopic ? { dailyTopic: event.dailyTopic } : {}),
   };
 };
 
@@ -149,6 +157,23 @@ const validateEvents = (value, range) => {
 
   return sortEvents(events);
 };
+
+// Keep one permanent URL topic per day inside the existing single-file weekly import.
+// Reordering, replacing or revising the first event must not change a shared link.
+function withDailyTopics(events, previous = []) {
+  const frozen = new Map(previous.filter(e => e.dailyTopic).map(e => [e.date, e.dailyTopic]));
+  const days = new Map();
+  for (const event of events) {
+    if (!days.has(event.date)) days.set(event.date, []);
+    days.get(event.date).push(event);
+  }
+  return [...days].flatMap(([date, day]) => {
+    const provided = day.filter(e => e.dailyTopic);
+    if (provided.length > 1) fail(`${date} 只能设置一个日报主题`);
+    const dailyTopic = frozen.get(date) ?? provided[0]?.dailyTopic ?? suggestMarketDayTopic(day);
+    return day.map(({ dailyTopic: _topic, ...event }, index) => index ? event : { ...event, dailyTopic });
+  });
+}
 
 const validateEnvelope = (value) => {
   if (!isPlainObject(value)) fail("周数据顶层必须是对象");
@@ -199,14 +224,15 @@ const readJson = async (path, label) => {
 const validateCanonical = async () => {
   const raw = await readJson(canonicalPath, "日历数据文件");
   const events = validateEvents(raw);
-  const isSorted = JSON.stringify(raw) === JSON.stringify(events);
-  if (!isSorted) fail("日历数据未按日期、时间和标题稳定排序");
+  if (JSON.stringify(raw) !== JSON.stringify(withDailyTopics(events))) {
+    fail("日程顺序或日报主题缺失，请运行 npm run calendar:format 并复核");
+  }
   return events;
 };
 
 const formatCanonical = async () => {
   const raw = await readJson(canonicalPath, "日历数据文件");
-  const events = validateEvents(raw);
+  const events = withDailyTopics(validateEvents(raw));
   const temporaryPath = `${canonicalPath}.tmp`;
   await writeFile(temporaryPath, `${JSON.stringify(events, null, 2)}\n`, "utf8");
   await rename(temporaryPath, canonicalPath);
@@ -228,11 +254,15 @@ const importWeekly = async (inputPath, shouldWrite) => {
   const preserved = canonical.filter(
     (event) => event.date < envelope.range.start || event.date > envelope.range.end
   );
-  const merged = validateEvents([...preserved, ...envelope.events]);
+  const merged = withDailyTopics(validateEvents([...preserved, ...envelope.events]), canonical);
+  const mergedDates = new Set(merged.map(event => event.date));
 
   const summary = {
     range: envelope.range,
     incoming: envelope.events.length,
+    removedDates: [...new Set(canonical.map(event => event.date))].filter(date => !mergedDates.has(date)),
+    dailyTopics: merged.filter(e => e.dailyTopic && e.date >= envelope.range.start && e.date <= envelope.range.end)
+      .map(e => ({ date: e.date, topic: e.dailyTopic })),
     replaced: canonical.length - preserved.length,
     total: merged.length,
     mode: shouldWrite ? "write" : "dry-run",

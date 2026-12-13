@@ -201,8 +201,8 @@ function EventInsightCard({
       </h5>
 
       <div className={cn("mt-3 grid gap-2.5", compact && "md:grid-cols-2")}>
-        <div className="rounded-xl bg-amber-50/80 p-3">
-          <div className="mb-1 flex items-center gap-1.5 text-xs font-bold text-amber-800">
+        <div className="rounded-xl bg-indigo-50/80 p-3">
+          <div className="mb-1 flex items-center gap-1.5 text-xs font-bold text-indigo-800">
             <Sparkles className="h-3.5 w-3.5" />
             重点关注
           </div>
@@ -238,11 +238,12 @@ function EventInsightCard({
 interface EventCalendarProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  initialDate?: string;
   showTodayReminder?: boolean;
   onCloseAutoFocus?: (event: Event) => void;
 }
 
-export function EventCalendar({ open, onOpenChange, showTodayReminder = true, onCloseAutoFocus }: EventCalendarProps) {
+export function EventCalendar({ open, onOpenChange, initialDate, showTodayReminder = true, onCloseAutoFocus }: EventCalendarProps) {
   const [todayKey, setTodayKey] = useState(() => getBeijingTodayKey());
   const todayMonthKey = todayKey.slice(0, 7);
   const focusWeekRange = useMemo(() => getFocusWeekRange(todayKey), [todayKey]);
@@ -263,8 +264,8 @@ export function EventCalendar({ open, onOpenChange, showTodayReminder = true, on
     []
   );
 
-  const [currentMonthKey, setCurrentMonthKey] = useState(todayMonthKey);
-  const [scopeFilter, setScopeFilter] = useState<ScopeFilter>("week");
+  const [currentMonthKey, setCurrentMonthKey] = useState(() => initialDate?.slice(0, 7) ?? todayMonthKey);
+  const [scopeFilter, setScopeFilter] = useState<ScopeFilter>(initialDate ? "month" : "week");
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>("all");
   const [themeFilter, setThemeFilter] = useState<ThemeFilter>("all");
   const [impactFilter, setImpactFilter] = useState<ImpactFilter>("all");
@@ -278,8 +279,8 @@ export function EventCalendar({ open, onOpenChange, showTodayReminder = true, on
     if (open) {
       const currentTodayKey = getBeijingTodayKey();
       setTodayKey(currentTodayKey);
-      setCurrentMonthKey(currentTodayKey.slice(0, 7));
-      setScopeFilter("week");
+      setCurrentMonthKey((initialDate ?? currentTodayKey).slice(0, 7));
+      setScopeFilter(initialDate ? "month" : "week");
       setCategoryFilter("all");
       setThemeFilter("all");
       setImpactFilter("all");
@@ -289,7 +290,7 @@ export function EventCalendar({ open, onOpenChange, showTodayReminder = true, on
     } else {
       setTodayReminderOpen(false);
     }
-  }, [open]);
+  }, [open, initialDate]);
 
   useEffect(() => {
     if (!open || !showTodayReminder || todayEvents.length === 0) return;
@@ -499,13 +500,13 @@ export function EventCalendar({ open, onOpenChange, showTodayReminder = true, on
       <DialogContent onCloseAutoFocus={onCloseAutoFocus} className="max-h-[96dvh] w-[calc(100%-0.5rem)] max-w-6xl overflow-y-auto bg-white p-3 text-slate-900 [&>button]:z-50 [&>button]:bg-white [&>button]:text-slate-500 [&>button]:opacity-100 [&>button]:hover:bg-slate-100 sm:w-[calc(100%-1rem)] sm:p-6">
         <DialogHeader>
           <div className="flex flex-wrap items-center gap-2 pr-8">
-            <Calendar className="h-5 w-5 text-amber-600" />
+            <Calendar className="h-5 w-5 text-indigo-600" />
             <DialogTitle className="text-xl font-bold text-slate-950 sm:text-2xl">市场关注日历</DialogTitle>
             <span
               className={cn(
                 "inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-medium",
                 dataIsStale
-                  ? "border-amber-200 bg-amber-50 text-amber-700"
+                  ? "border-indigo-200 bg-indigo-50 text-indigo-700"
                   : "border-emerald-200 bg-emerald-50 text-emerald-700"
               )}
             >
@@ -616,10 +617,10 @@ export function EventCalendar({ open, onOpenChange, showTodayReminder = true, on
                     aria-pressed={isSelected}
                     aria-label={`${formatDateLabel(dateKey, true)}，${dayEvents.length} 项事件${isToday ? "，今天" : ""}`}
                     className={cn(
-                      "relative min-h-[72px] border-[0.5px] border-slate-100 p-1.5 text-left transition hover:z-10 hover:bg-amber-50/60 focus:z-20 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-amber-400 sm:min-h-[112px] sm:p-2",
+                      "relative min-h-[72px] border-[0.5px] border-slate-100 p-1.5 text-left transition hover:z-10 hover:bg-indigo-50/60 focus:z-20 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-400 sm:min-h-[112px] sm:p-2",
                       !isCurrentMonth && "bg-slate-50/50 text-slate-400",
-                      isFocusWeek && "bg-amber-50/35",
-                      isSelected && "z-10 bg-amber-50 ring-2 ring-inset ring-amber-400"
+                      isFocusWeek && "bg-indigo-50/35",
+                      isSelected && "z-10 bg-indigo-50 ring-2 ring-inset ring-indigo-400"
                     )}
                   >
                     <span
@@ -627,7 +628,7 @@ export function EventCalendar({ open, onOpenChange, showTodayReminder = true, on
                       className={cn(
                         "flex h-6 w-6 items-center justify-center rounded-lg text-xs font-bold sm:h-7 sm:w-7 sm:text-sm",
                         isToday
-                          ? "bg-orange-500 text-white shadow-sm"
+                          ? "bg-indigo-600 text-white shadow-sm"
                           : isSelected
                             ? "bg-slate-900 text-white"
                             : isCurrentMonth
@@ -691,7 +692,7 @@ export function EventCalendar({ open, onOpenChange, showTodayReminder = true, on
             <section
               ref={selectedDayRef}
               aria-labelledby="selected-day-heading"
-              className="rounded-2xl border border-amber-200 bg-amber-50/40 p-3 sm:p-4"
+              className="rounded-2xl border border-indigo-200 bg-indigo-50/40 p-3 sm:p-4"
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
@@ -729,7 +730,7 @@ export function EventCalendar({ open, onOpenChange, showTodayReminder = true, on
                   ))}
                 </div>
               ) : (
-                <div className="mt-3 rounded-xl border border-dashed border-amber-200 bg-white/80 px-4 py-7 text-center">
+                <div className="mt-3 rounded-xl border border-dashed border-indigo-200 bg-white/80 px-4 py-7 text-center">
                   <Database className="mx-auto h-6 w-6 text-slate-300" />
                   <p className="mt-2 text-sm font-semibold text-slate-800">
                     {selectedRawDayEvents.length > 0
@@ -740,7 +741,7 @@ export function EventCalendar({ open, onOpenChange, showTodayReminder = true, on
                     <button
                       type="button"
                       onClick={resetFilters}
-                      className="mt-2 text-xs font-semibold text-amber-700 hover:text-amber-800"
+                      className="mt-2 text-xs font-semibold text-indigo-700 hover:text-indigo-800"
                     >
                       清除筛选，查看当天 {selectedRawDayEvents.length} 项事件
                     </button>
@@ -774,7 +775,7 @@ export function EventCalendar({ open, onOpenChange, showTodayReminder = true, on
                       setShowAllInsights(false);
                     }}
                     placeholder="搜索公司、指标或关键词"
-                    className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-amber-300 focus:bg-white focus:ring-2 focus:ring-amber-100"
+                    className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-indigo-300 focus:bg-white focus:ring-2 focus:ring-indigo-100"
                   />
                 </label>
               </div>
@@ -791,7 +792,7 @@ export function EventCalendar({ open, onOpenChange, showTodayReminder = true, on
                   className={cn(
                     "min-h-11 rounded-xl border px-3 py-1.5 text-left transition",
                     scopeFilter === "week"
-                      ? "border-amber-300 bg-amber-50 text-amber-900"
+                      ? "border-indigo-300 bg-indigo-50 text-indigo-900"
                       : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
                   )}
                 >
@@ -812,7 +813,7 @@ export function EventCalendar({ open, onOpenChange, showTodayReminder = true, on
                   className={cn(
                     "min-h-11 rounded-xl border px-3 py-1.5 text-left transition",
                     scopeFilter === "month"
-                      ? "border-amber-300 bg-amber-50 text-amber-900"
+                      ? "border-indigo-300 bg-indigo-50 text-indigo-900"
                       : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
                   )}
                 >
@@ -885,7 +886,7 @@ export function EventCalendar({ open, onOpenChange, showTodayReminder = true, on
                     className={cn(
                       "min-h-9 rounded-full border px-3 text-xs font-semibold transition",
                       themeFilter === option.value
-                        ? "border-amber-300 bg-amber-50 text-amber-800"
+                        ? "border-indigo-300 bg-indigo-50 text-indigo-800"
                         : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50",
                       option.value !== "all" &&
                         themeCounts[option.value] === 0 &&
@@ -1011,7 +1012,7 @@ export function EventCalendar({ open, onOpenChange, showTodayReminder = true, on
             <aside
               aria-labelledby="today-reminder-title"
               aria-live="assertive"
-              className="pointer-events-auto relative w-full max-w-lg rounded-2xl border border-amber-200 bg-white p-4 shadow-2xl ring-1 ring-amber-100 sm:p-5"
+              className="pointer-events-auto relative w-full max-w-lg rounded-2xl border border-indigo-200 bg-white p-4 shadow-2xl ring-1 ring-indigo-100 sm:p-5"
             >
               <button
                 type="button"
@@ -1022,7 +1023,7 @@ export function EventCalendar({ open, onOpenChange, showTodayReminder = true, on
                 <X className="h-4 w-4" />
               </button>
               <div className="pr-10">
-                <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-700">
+                <span className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-bold text-indigo-700">
                   <Sparkles className="h-3.5 w-3.5" />
                   今日重点提醒
                 </span>
@@ -1057,7 +1058,7 @@ export function EventCalendar({ open, onOpenChange, showTodayReminder = true, on
                 <Button variant="ghost" onClick={dismissTodayReminder}>
                   知道了
                 </Button>
-                <Button onClick={showTodayDetails} className="bg-amber-500 text-white hover:bg-amber-600">
+                <Button onClick={showTodayDetails} className="bg-indigo-600 text-white hover:bg-indigo-700">
                   查看今日详情
                 </Button>
               </div>

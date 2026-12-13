@@ -5,7 +5,7 @@ export function EditorialSurface({
   section,
   children,
 }: {
-  section: "articles" | "perks";
+  section: "articles" | "perks" | "changelog";
   children: ReactNode;
 }) {
   return (

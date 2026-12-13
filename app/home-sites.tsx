@@ -1,8 +1,9 @@
-import { ArrowRight, ArrowUpRight, Globe2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Globe2, History } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { articleCategoryIcons } from "@/lib/article-icons";
 import { getArticleRoute } from "@/lib/article-routes";
+import { changelogEntries, getChangelogPath } from "@/lib/changelog";
 import { wiseSites } from "@/lib/wise-sites";
 import styles from "./home-links.module.css";
 
@@ -29,6 +30,7 @@ const featuredLinks = [
 ];
 
 export function HomeSites() {
+  const latestUpdate = changelogEntries[0];
   return (
     <section className={styles.section} aria-labelledby="home-sites">
       <header className={styles.heading}>
@@ -68,6 +70,13 @@ export function HomeSites() {
           );
         })}
       </ul>
+      {latestUpdate && (
+        <Link href={getChangelogPath(latestUpdate.slug)} prefetch={false} className={styles.siteUpdate}>
+          <History size={14} aria-hidden="true" />
+          <span>主站更新 · v{latestUpdate.version} {latestUpdate.navigationTitle}</span>
+          <ArrowRight size={13} aria-hidden="true" />
+        </Link>
+      )}
     </section>
   );
 }

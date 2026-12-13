@@ -15,6 +15,7 @@ import { ArticlesContent } from "@/app/articles/articles-content";
 import { resolveArticleSeries } from "@/lib/article-series";
 import { requiresReadingRegistration } from "@/lib/article-reading-meter-server";
 import { createMeteredArticlePreview } from "@/lib/article-preview";
+import { getArticleMarketLinks } from "@/lib/market-article-links";
 
 // Anonymous browsers get a metered trial; signed-in readers get the full article.
 
@@ -153,6 +154,7 @@ export async function renderArticlePage(
         initialArticles={allArticles.map(toArticleListItem)}
         initialCategoryId={article.categoryId}
         initialFaqs={articleFaqs}
+        initialMarketLinks={getArticleMarketLinks(article.id)}
       />
     </>
   );

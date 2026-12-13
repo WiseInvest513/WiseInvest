@@ -52,6 +52,11 @@ export const vipArticleAccessRules: ArticleAccessRuleConfig[] = [];
 
 export const publicRoadmapDetailAccessRules: RoadmapAccessRuleConfig[] = [
   {
+    id: "fund-flow",
+    access: "PUBLIC",
+    reason: "公开资金出入地图",
+  },
+  {
     id: "crypto-trading",
     access: "PUBLIC",
     reason: "公开学习路线",

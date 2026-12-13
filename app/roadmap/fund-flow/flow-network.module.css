@@ -1,0 +1,89 @@
+.network {
+  color: var(--sample-ink);
+  line-height: 1.6;
+  font-size: 14px;
+  --inset: clamp(16px, 2cqi, 26px);
+}
+.frame, .more {
+  border: 1px solid var(--sample-line);
+  border-radius: 16px;
+  background: var(--sample-paper);
+  box-shadow: var(--sample-shadow);
+  overflow: hidden;
+}
+.network a, .header button, .more button { color: var(--sample-blue-ink); }
+.network a:hover, .more button:hover { text-decoration: underline; }
+.network button, .target { cursor: pointer; }
+.network :is(a, button, .target):focus-visible { outline: 2px solid var(--sample-blue-signal); outline-offset: 2px; }
+.header, .header h1, .header button, .tabs, .legend, .legend span, .detailTop, .sources, .sources a,
+.more h2, .more div, .more button, .more a, .mobile span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.header { justify-content: space-between; padding: 15px var(--inset) 8px; }
+.header h1 { font-size: 21px; letter-spacing: -.02em; font-weight: 760; }
+.header h1 svg, .more h2 svg { color: var(--sample-blue-ink); }
+.header button, .more button, .more a {
+  border-radius: 9px; padding: 7px 12px; font-weight: 600; font-size: 13px;
+  border: 1px solid var(--sample-blue-line); background: var(--sample-blue-tint);
+}
+.header button:hover { border-color: var(--sample-blue-ink); }
+.tabs { padding-inline: var(--inset); border-bottom: 1px solid var(--sample-line); flex-wrap: wrap; gap: 0 clamp(13px, 2.3cqi, 32px); }
+.tabs a {
+  font-weight: 550; color: var(--sample-muted); padding: 10px 0;
+  border-bottom: 2px solid transparent; white-space: nowrap; font-size: 14px;
+}
+.tabs a[aria-current], .tabs a:hover { color: var(--sample-blue-ink); border-color: currentColor; text-decoration: none; }
+.tabs a[aria-current] { font-weight: 750; }
+.intro { padding: 15px var(--inset); }
+.intro h2, .detailTop h2 { font-size: 17px; font-weight: 700; }
+.intro p { color: var(--sample-muted); font-size: 13px; margin-top: 4px; }
+.intro a { white-space: nowrap; }
+.pan { overflow-x: auto; overscroll-behavior-inline: contain; }
+.pan > svg { width: 100%; height: auto; display: block; }
+.target:hover rect:last-of-type, .target:focus-visible rect:last-of-type { stroke-width: 2; stroke-opacity: 1; stroke: var(--sample-blue-ink); }
+.legend {
+  flex-wrap: wrap; color: var(--sample-muted); font-size: 12px;
+  gap: 5px 16px; padding: 12px var(--inset); border-block: 1px solid var(--sample-line);
+}
+.legend i { width: 8px; height: 8px; border-radius: 50%; }
+.legend span:last-child { margin-left: auto; }
+.detail { padding: 16px var(--inset) 19px; }
+.detailTop, .sources, .more div { flex-wrap: wrap; }
+.detailTop strong { font-size: 13px; padding-left: 5px; }
+.detail p { margin: 7px 0 10px; line-height: 1.8; }
+.sources { gap: 8px 24px; }
+.sources a { font-weight: 600; font-size: 13px; gap: 5px; }
+.sources svg { flex-shrink: 0; }
+.more { margin-top: 12px; padding: 15px var(--inset) 18px; }
+.more h2 { font-weight: 700; font-size: 15px; margin-bottom: 11px; }
+.more button, .more a { color: var(--sample-ink); background: var(--sample-paper); border-color: var(--sample-line); text-align: left; }
+.more svg { color: var(--sample-blue-ink); flex: none; }
+.mobile, .toggle { display: none; }
+@container (max-width: 899px) {
+  .network[data-diagram="false"] .desktop { display: none; }
+  .network[data-diagram="false"] .mobile { display: block; }
+  .toggle {
+    display: flex; align-items: center; gap: 6px; width: 100%;
+    padding: 11px var(--inset); color: var(--sample-blue-ink);
+    font-size: 13px; font-weight: 650; border-top: 1px solid var(--sample-line);
+  }
+  .toggle small { font-size: 12px; font-weight: 400; color: var(--sample-muted); margin-left: auto; }
+  .pan > svg { min-width: 960px; }
+  .legend { gap: 5px 12px; }
+  .legend span:last-child { display: none; }
+  .mobile button { padding: 14px var(--inset); width: 100%; border-top: 1px solid var(--sample-line); text-align: left; }
+  .mobile button[aria-expanded="true"] { background: var(--sample-blue-tint); }
+  .mobile span { font-size: 15px; font-weight: 700; gap: 5px; }
+  .mobile small { display: block; margin-top: 3px; font-size: 13px; }
+  .mobile .detail { padding-top: 8px; background: var(--sample-blue-tint); }
+  .mobile .detailTop { display: none; }
+  .mobile button[aria-expanded="true"] { padding-bottom: 0; }
+  .header h1 { font-size: 18px; }
+  .header button { padding: 7px 9px; }
+  .tabs { gap: 0 14px; }
+  .tabs a { font-size: 13px; padding: 7px 0; }
+  .intro h2 { font-size: 16px; }
+}
+.network, .mobile button { scroll-margin-top: 76px; }

@@ -1,8 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { fundHref, fundMapPath, fundMenu, fundSelection } from "@/lib/fund-flow-menu";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   Banknote,
   ChevronDown,
@@ -1124,18 +1126,20 @@ function RouteLines({ route }: { route: RoutePreset }) {
 }
 
 type CapitalFlowMapProps = {
+  fundMap?: ReactNode;
   mode?: "full" | "visual";
   articles?: SeriesArticle[];
 };
 
 const noArticles: SeriesArticle[] = [];
 
-export default function CapitalFlowMap({ mode = "full", articles = noArticles }: CapitalFlowMapProps) {
+export default function CapitalFlowMap({ fundMap, mode = "full", articles = noArticles }: CapitalFlowMapProps) {
   const pathname = usePathname() ?? "/roadmap";
   const router = useRouter();
   const searchParams = useSearchParams();
   const visualOnly = mode === "visual";
-  const requestedRouteId = searchParams?.get("route") ?? null;
+  const activeFund = fundMap ? fundSelection(searchParams) : null;
+  const requestedRouteId = activeFund ? null : searchParams?.get("route") ?? null;
   const [selectedRouteId, setSelectedRouteId] = useState(() => resolveRouteId(requestedRouteId));
   const [routeMenuOpen, setRouteMenuOpen] = useState(false);
   const routeMenuRef = useRef<HTMLDivElement>(null);
@@ -1195,7 +1199,7 @@ export default function CapitalFlowMap({ mode = "full", articles = noArticles }:
   const selectRoute = async (routeId: string) => {
     if (checkingHref) return;
     setRouteMenuOpen(false);
-    if (routeId === selectedRouteId) return;
+    if (!activeFund && routeId === selectedRouteId) return;
     const targetHref = routeId === "overview" ? "/roadmap" : `/roadmap?route=${routeId}`;
     const allowed = await guardHref(targetHref);
     if (!allowed) {
@@ -1203,6 +1207,10 @@ export default function CapitalFlowMap({ mode = "full", articles = noArticles }:
       return;
     }
 
+    if (activeFund) {
+      router.push(targetHref);
+      return;
+    }
     setSelectedRouteId(routeId);
     setRouteMenuOpen(false);
 
@@ -1260,6 +1268,11 @@ export default function CapitalFlowMap({ mode = "full", articles = noArticles }:
           visualOnly ? styles.visualLayout : styles.layout
         )}
       >
+        {fundMap ? (
+          <section key={activeFund?.id} aria-label="资金周转图" className={cn(styles.map, styles.expandedMap)}>
+            {fundMap}
+          </section>
+        ) : (
         <section aria-label="资金路径地图" className={cn("relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[var(--sample-line)] bg-[var(--sample-paper)] shadow-[var(--sample-shadow)]", styles.map)}>
           {!visualOnly ? (
             <div className={styles.vipOrb} data-map-overlay>
@@ -1331,11 +1344,17 @@ export default function CapitalFlowMap({ mode = "full", articles = noArticles }:
           </div>
           </div>
         </section>
+        )}
 
         {!visualOnly && (
         <aside className={styles.sidebar}>
           <div className={cn(styles.routePicker, "rounded-xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-3 shadow-[var(--sample-shadow)]")}>
-            <label className="mb-1.5 block text-xs font-semibold text-slate-600 dark:text-slate-300">选择资金路线</label>
+            <div className="mb-1.5 flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-300">
+              <span>选择资金路线</span>
+              <Link href={activeFund ? "/roadmap" : fundMapPath} className="text-[var(--sample-blue-ink)] hover:underline">
+                {activeFund ? "环形总览" : "资金周转图"} ↗
+              </Link>
+            </div>
             <div ref={routeMenuRef} className="relative z-50">
               <button
                 type="button"
@@ -1346,7 +1365,7 @@ export default function CapitalFlowMap({ mode = "full", articles = noArticles }:
                 onClick={() => setRouteMenuOpen((open) => !open)}
                 className="flex h-10 w-full items-center justify-between rounded-xl border border-blue-200 bg-blue-50 px-3 text-left text-xs font-black text-blue-800 outline-none transition-colors hover:border-blue-300 focus:border-blue-400 focus-visible:ring-2 focus-visible:ring-blue-300 dark:border-blue-800/60 dark:bg-blue-900/20 dark:text-blue-300"
               >
-                <span className="truncate">{checkingHref ? "正在加载路线…" : selectedRoute.label}</span>
+                <span className="truncate">{checkingHref ? "正在加载路线…" : activeFund?.label ?? selectedRoute.label}</span>
                 {checkingHref ? <Loader2 className="ml-2 h-4 w-4 shrink-0 animate-spin motion-reduce:animate-none" aria-hidden="true" /> : <ChevronDown className={cn("ml-2 h-4 w-4 shrink-0 text-blue-700 transition-transform dark:text-blue-300", routeMenuOpen && "rotate-180")} />}
               </button>
 
@@ -1365,7 +1384,7 @@ export default function CapitalFlowMap({ mode = "full", articles = noArticles }:
                         <div className="px-2 pb-1 pt-1 text-[10px] font-black text-slate-400">{category.label}</div>
                         <div className="space-y-1">
                           {categoryRoutes.map((route) => {
-                            const selected = route.id === selectedRouteId;
+                            const selected = !activeFund && route.id === selectedRouteId;
                             const lockedHint = getLockedContentHint(route.id === "overview" ? "/roadmap" : `/roadmap?route=${route.id}`);
                             return (
                               <button
@@ -1398,6 +1417,27 @@ export default function CapitalFlowMap({ mode = "full", articles = noArticles }:
                             );
                           })}
                         </div>
+                        {category.id === "overview" && (
+                          <div className="mt-1.5 space-y-1">
+                            <div className="px-2 pt-1 text-[10px] font-black text-slate-400">资金周转 · 分段查看</div>
+                            {fundMenu.map(entry => {
+                              const selected = activeFund?.id === entry.id;
+                              return (
+                                <button key={entry.id} type="button" role="option" aria-selected={selected}
+                                  onClick={() => {
+                                    setRouteMenuOpen(false);
+                                    router.push(fundHref(entry.id));
+                                  }}
+                                  className={cn("flex w-full items-center gap-2 rounded-xl px-2.5 py-2 text-left text-[11px] font-black transition-colors",
+                                    selected ? "bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-200"
+                                      : "text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-900")}>
+                                  <Route size={13} aria-hidden className="shrink-0 text-[var(--sample-blue-ink)]" />
+                                  {entry.label}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        )}
                       </div>
                     );
                   })}

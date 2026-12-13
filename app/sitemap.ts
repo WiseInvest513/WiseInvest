@@ -1,6 +1,3 @@
-import { wealthMethods } from "@/lib/wealth-methods";
-import { wealthHref } from "@/lib/wealth";
-import { wealthSections } from "@/lib/wealth-seo";
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/config";
 import { tools } from "@/lib/data";
@@ -13,6 +10,11 @@ import { requiresLoginForContent } from "@/lib/content-access";
 import { articleTags, articleHasTag, getArticleTagHref } from "@/lib/article-learning-catalog";
 import { platforms, getPlatformHref } from "@/lib/platforms";
 import { topicLearningPages } from "@/lib/topic-learning";
+import { wealthMethods } from "@/lib/wealth-methods";
+import { wealthHref } from "@/lib/wealth";
+import { wealthSections } from "@/lib/wealth-seo";
+import { getMarketCalendar, getMarketCalendarWeekPath, getMarketDayPath, marketDays, MARKET_CALENDAR_PATH } from "@/lib/market-calendar";
+import { CHANGELOG_PATH, changelogEntries, getChangelogPath } from "@/lib/changelog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.baseUrl;
@@ -20,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 静态页面
   const staticPages = [
     { url: baseUrl, priority: 1.0, changeFrequency: "daily" as const },
+    { url: siteConfig.url(MARKET_CALENDAR_PATH) },
     { url: `${baseUrl}/articles`, priority: 0.9, changeFrequency: "weekly" as const },
     { url: siteConfig.url("/articles/categories"), priority: 0.85, changeFrequency: "weekly" as const },
     ...topicLearningPages.map(({ href }) => ({ url: siteConfig.url(href) })),
@@ -31,6 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/anthology`, priority: 0.8, changeFrequency: "weekly" as const },
     { url: `${baseUrl}/book/nasdaq`, priority: 0.88, changeFrequency: "monthly" as const },
     { url: `${baseUrl}/roadmap`, priority: 0.7, changeFrequency: "weekly" as const },
+    { url: siteConfig.url("/roadmap/fund-flow"), priority: 0.7, changeFrequency: "monthly" as const },
     { url: `${baseUrl}/resources`, priority: 0.7, changeFrequency: "weekly" as const },
     { url: `${baseUrl}/practice/dca-investment`, priority: 0.86, changeFrequency: "weekly" as const },
     { url: `${baseUrl}/practice/binance-dca`, priority: 0.76, changeFrequency: "weekly" as const },
@@ -38,7 +42,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/aboutme`, priority: 0.6, changeFrequency: "monthly" as const },
     { url: `${baseUrl}/perk`, priority: 0.6, changeFrequency: "monthly" as const },
     ...wealthMethods.map(item => ({ url: siteConfig.url(wealthHref(item)), priority: 0.65, changeFrequency: "weekly" as const })),
-    ...Object.values(wealthSections).map(({ path, priority, changeFrequency }) => ({ url: siteConfig.url(path), priority, changeFrequency })),
+    ...Object.values(wealthSections).map(({ path, priority, changeFrequency }) => ({
+      url: siteConfig.url(path), priority, changeFrequency,
+    })),
     { url: `${baseUrl}/card`, priority: 0.6, changeFrequency: "monthly" as const },
   ];
 
@@ -97,6 +103,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...staticPages,
+    { url: siteConfig.url(CHANGELOG_PATH) },
+    ...changelogEntries.map(entry => ({ url: siteConfig.url(getChangelogPath(entry.slug)) })),
+    ...getMarketCalendar().weeks.map(({ start }) => ({
+      url: siteConfig.url(getMarketCalendarWeekPath(start)),
+    })),
+    ...marketDays.map(date => ({ url: siteConfig.url(getMarketDayPath(date)) })),
     ...platforms.map(platform => ({ url: siteConfig.url(getPlatformHref(platform.slug)), priority: 0.85, changeFrequency: "weekly" as const })),
     ...toolPages,
     ...roadmapPages,

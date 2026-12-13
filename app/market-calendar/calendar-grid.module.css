@@ -1,0 +1,121 @@
+.month {
+  grid-area: month;
+  min-width: 0;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  border-radius: 16px;
+  border: 1px solid var(--sample-line);
+  background: var(--sample-paper);
+  box-shadow: var(--sample-shadow);
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.toolbar, .legend, .pager, .foot, .number {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.toolbar { padding: 16px 18px; gap: 10px; flex-wrap: wrap; }
+.pager { gap: 8px; }
+.pager h2 { min-width: 110px; text-align: center; font-weight: 800; font-size: 19px; }
+.pager button {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--sample-line);
+  border-radius: 8px;
+  padding-inline: 5px;
+  height: 32px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.pager button:last-child { padding-inline: 10px; color: var(--sample-link); background: var(--sample-blue-tint); border-color: transparent; }
+.pager button:hover { background: var(--sample-soft); }
+.legend { margin-left: auto; margin-right: 8px; gap: 14px; color: var(--sample-muted); font-size: 12px; }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.legend span::before, .chip[data-high]::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--kind);
+}
+.weekdays, .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.weekdays {
+  background: var(--sample-canvas);
+  color: var(--sample-muted);
+  text-align: center;
+  font-size: 12px;
+  padding-block: 8px;
+  font-weight: 650;
+}
+.grid { gap: 1px; grid-auto-rows: minmax(90px, 1fr); background: var(--sample-line); border-block: 1px solid var(--sample-line); }
+.cell {
+  display: flex;
+  align-items: stretch;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 6px;
+  background: var(--sample-paper);
+}
+.cell[data-outside] { background: var(--sample-canvas); color: var(--sample-muted); }
+.cell[data-week] { background: color-mix(in srgb, var(--sample-blue-tint) 42%, var(--sample-paper)); }
+.cell[data-today] { background: var(--sample-blue-tint); box-shadow: inset 0 0 0 2px #4f73ed; }
+a.cell:hover, a.cell:focus-visible { background: var(--sample-blue-tint); outline: 2px solid #5474db; outline-offset: -2px; }
+.number { padding-right: 3px; }
+.number time { display: grid; place-items: center; height: 25px; width: 25px; font-size: 14px; font-weight: 750; border-radius: 8px; }
+.number time[aria-current] { background: #325bdb; color: white; }
+.number small { color: var(--sample-muted); font-size: 10.5px; }
+.chip {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 20px;
+  padding-inline: 5px;
+  border-left: 2px solid var(--kind);
+  border-radius: 4px;
+  background: var(--kind-bg);
+  color: var(--kind-ink);
+}
+.chip[data-high]::before { width: 6px; height: 6px; margin-right: 4px; background: var(--important); vertical-align: 1px; }
+.foot { padding: 10px 18px; color: var(--sample-muted); font-size: 12px; }
+.foot button { color: var(--sample-link); font-weight: 650; }
+
+@container (max-width: 660px) {
+  .legend { width: 100%; order: 3; margin: 0; justify-content: flex-start; }
+  .grid { grid-auto-rows: minmax(78px, 1fr); }
+  .cell { padding: 3px; }
+  .number small { font-size: 10px; }
+  .chip { font-size: 10px; padding-inline: 3px; }
+}
+
+@container (max-width: 520px) {
+  .toolbar { padding: 12px; gap: 10px 5px; }
+  .pager { gap: 4px; }
+  .pager h2 { min-width: 90px; font-size: 15px; }
+  .pager button { height: 29px; padding-inline: 3px; }
+  .pager button:last-child { padding-inline: 6px; }
+  .toolbar > button { font-size: 11px; gap: 4px; padding: 4px 6px; min-height: 29px; }
+  .grid { grid-auto-rows: minmax(52px, 1fr); }
+  .cell { flex-direction: row; flex-wrap: wrap; align-content: flex-start; justify-content: center; gap: 5px; }
+  .number { width: 100%; justify-content: center; padding: 0; }
+  .number time { font-size: 13px; }
+  .number small { display: none; }
+  .chip { padding: 0; width: 7px; height: 7px; background: var(--kind); border: 0; font-size: 0; }
+  .chip[data-high] { box-shadow: 0 0 0 1.5px var(--important); }
+  .chip[data-high]::before { display: none; }
+  .foot { font-size: 11px; padding: 9px 12px; }
+  .legend { font-size: 11px; gap: 11px; }
+}
+@container (max-width: 325px) {
+  .pager { width: 100%; }
+  .legend { width: auto; order: 0; gap: 7px; }
+  .legend span { gap: 3px; }
+  .toolbar > button svg { display: none; }
+}

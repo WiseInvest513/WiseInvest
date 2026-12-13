@@ -183,19 +183,43 @@ test('navbar panels are deferred until requested and retain state after closing'
   assert.equal(nodes(tree).some(node => deferred.includes(node.type)), false);
   assert.equal(panels.has('DailyRecommendation'), false, 'the navbar does not load a duplicate recommendation panel');
   assert.equal(nodes(tree).some(node => node.props?.title === '今日精选'), false);
-  for (const [name, title] of [['SearchCommand', '搜索全站'], ['EventCalendar', '重要事件日历']]) {
-    const deferredPanel = panels.get(name);
-    assert.ok(deferredPanel, `${name} must remain a deferred module`);
-    assert.equal(typeof deferredPanel.options.loading, 'function', `${name} retains its loading feedback`);
-    assert.equal(nodes(tree).some(node => node.type === deferredPanel.component), false, `${name} is absent before its first request`);
-    nodes(tree).find(node => node.props?.title === title).props.onClick();
-    tree = render();
-    const panel = nodes(tree).find(node => node.type === deferredPanel.component);
-    assert.equal(panel.props.open, true);
-    panel.props.onOpenChange(false);
-    tree = render();
-    assert.equal(nodes(tree).find(node => node.type === deferredPanel.component).props.open, false);
-  }
+  assert.equal(panels.has('EventCalendar'), false, 'the market calendar no longer loads from the global navigation');
+  assert.equal(nodes(tree).some(node => node.props?.title === '重要事件日历'), false);
+
+  const search = panels.get('SearchCommand');
+  assert.ok(search);
+  assert.equal(typeof search.options.loading, 'function');
+  nodes(tree).find(node => node.props?.title === '搜索全站').props.onClick();
+  tree = render();
+  const panel = nodes(tree).find(node => node.type === search.component);
+  assert.equal(panel.props.open, true);
+  panel.props.onOpenChange(false);
+  tree = render();
+  assert.equal(nodes(tree).find(node => node.type === search.component).props.open, false);
+});
+
+test('the market page loads the interactive month only when opened', () => {
+  let open = false;
+  const calendar = () => null;
+  const { MonthView } = load('app/market-calendar/month-view.tsx', {
+    react: { useState: () => [open, (value) => { open = value; }], useRef: () => ({ current: null }) },
+    'next/dynamic': { __esModule: true, default: (loader, options) => {
+      assert.match(loader.toString(), /EventCalendar/);
+      assert.equal(options.ssr, false);
+      return calendar;
+    } },
+  });
+  const weekStart = '2026-12-14';
+  let month = nodes(MonthView({ weekStart }));
+  assert.equal(month.some(node => node.type === calendar), false);
+  month.find(node => node.type === 'button').props.onClick();
+  month = nodes(MonthView({ weekStart }));
+  const opened = month.find(node => node.type === calendar);
+  assert.equal(opened.props.open, true);
+  assert.equal(opened.props.initialDate, weekStart);
+  assert.equal(opened.props.showTodayReminder, false);
+  opened.props.onOpenChange(false);
+  assert.equal(nodes(MonthView({ weekStart })).some(node => node.type === calendar), false);
 });
 
 test('automatic recommendations do not load on home or admin pages but remain enabled elsewhere', () => {

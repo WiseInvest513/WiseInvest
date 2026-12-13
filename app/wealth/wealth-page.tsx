@@ -9,7 +9,7 @@ import { WealthBrowser } from "./wealth-browser";
 export type WealthPageProps = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
 function isFiltered(params: Awaited<WealthPageProps["searchParams"]>) {
-  return params.q !== undefined || params.topic !== undefined || params.sort !== undefined;
+  return params.q !== undefined || params.topic !== undefined || params.sort !== undefined || params.term !== undefined;
 }
 
 export async function wealthMetadata(section: WealthSection, params: WealthPageProps["searchParams"]): Promise<Metadata> {

@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
-import { Twitter, Youtube, Video, Instagram, MessageCircle, ArrowUpRight, TrendingUp, BookOpen, Crown, Send, Globe2, type LucideIcon } from "lucide-react";
+import { Twitter, Youtube, Video, Instagram, MessageCircle, ArrowRight, ArrowUpRight, TrendingUp, BookOpen, Crown, Send, Globe2, History, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { WiseSiteLinks } from "@/components/wise-site-links";
 import { WiseWordmark } from "@/components/wise-wordmark";
 import siteStyles from "@/components/wise-sites.module.css";
 import vipEntry from "@/components/vip-entry.module.css";
 import { getSafeExternalUrl } from "@/lib/security/external-links";
+import { changelogEntries, formatChangelogDate, getChangelogPath } from "@/lib/changelog";
 import {
   Dialog,
   DialogContent,
@@ -49,6 +50,7 @@ const socialCounts = {
 } as const;
 
 const totalFollowersDisplay = "10W+";
+const latestSiteMilestone = changelogEntries.find(entry => entry.track === "main" && entry.kind !== "launch");
 
 // ─── 社媒增长数据（从 25年8月 开始） ──────────────────────
 const growthData = [
@@ -373,6 +375,27 @@ export default function AboutMe() {
             <Link href="/website" className={siteStyles.sectionMore}>查看全部网站<ArrowUpRight size={15} aria-hidden="true" /></Link>
           </div>
           <WiseSiteLinks />
+          {latestSiteMilestone && (
+            <Link
+              href={getChangelogPath(latestSiteMilestone.slug)}
+              prefetch={false}
+              className="group mt-4 flex items-center gap-3 rounded-xl border border-[var(--sample-line)] bg-[var(--sample-paper)] px-3 py-2.5 transition-colors hover:border-[var(--sample-blue-line)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sample-blue-signal)] sm:px-4"
+            >
+              <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[var(--sample-blue-tint)] text-[var(--sample-blue-ink)]">
+                <History size={17} aria-hidden="true" />
+              </span>
+              <span className="grid min-w-0 flex-1 gap-0.5">
+                <span className="flex flex-wrap items-baseline gap-x-2 text-xs text-[var(--sample-muted)]">
+                  <time dateTime={latestSiteMilestone.date}>{formatChangelogDate(latestSiteMilestone.date, false)}</time>
+                  <span className="font-semibold text-[var(--sample-blue-ink)]">v{latestSiteMilestone.version}</span>
+                </span>
+                <span className="text-sm font-semibold leading-snug text-[var(--sample-ink)]">{latestSiteMilestone.title}</span>
+              </span>
+              <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-semibold text-[var(--sample-link)] group-hover:underline sm:gap-1.5">
+                更新历史<ArrowRight size={13} aria-hidden="true" />
+              </span>
+            </Link>
+          )}
         </div>
       </section>
 

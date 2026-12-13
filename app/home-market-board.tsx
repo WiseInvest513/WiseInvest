@@ -102,7 +102,7 @@ export function HomeMarketBoard() {
         <h2 id="home-market"><span data-site-tile="" data-sample-tone="blue"><ChartNoAxesColumnIncreasing aria-hidden="true" /></span>关键数据</h2>
         <a className={styles.more} href={getTicksHref("/")}>WiseTicks<ArrowUpRight size={14} aria-hidden="true" /></a>
       </header>
-      <div className={styles.board}>
+      <div className={`${styles.board} ${styles.marketsGrid}`}>
         <HomeEtfOverview />
         <Suspense fallback={<CryptoRows overview={homeCryptoFallback} />}>
           <CurrentCryptoRows />

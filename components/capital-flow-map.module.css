@@ -38,3 +38,12 @@
   .vipOrb { display: block; }
   .vipInline { display: none; }
 }
+
+.map.expandedMap {
+  min-width: 0;
+  height: auto;
+  container-type: inline-size;
+}
+@media (min-width: 1024px) {
+  .map.expandedMap { overflow: auto; overscroll-behavior: contain; }
+}

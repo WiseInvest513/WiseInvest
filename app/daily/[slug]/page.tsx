@@ -1,0 +1,155 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Newspaper, Star } from "lucide-react";
+import { getBeijingTodayKey, getEventMarketImpact } from "@/lib/calendar-events";
+import { siteConfig } from "@/lib/config";
+import {
+  getDayPriorities, getMarketCalendarWeekPath, getMarketCalendarWeekStart, getMarketDayEvents,
+  getMarketDayPath, getMarketDayForSlug, getMarketDaySlug, getMarketEventLabel, marketDays, MARKET_CALENDAR_PATH,
+} from "@/lib/market-calendar";
+import { marketReleases } from "@/lib/market-releases";
+import { previousPriceReport } from "@/lib/market-history";
+import { EventList, shortDate, weekday } from "../../market-calendar/event-list";
+import calendarStyles from "../../market-calendar/market-calendar.module.css";
+import { DailyRelated } from "./related";
+import styles from "./daily.module.css";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export const revalidate = 900;
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return marketDays.map(date => ({ slug: getMarketDaySlug(date) }));
+}
+
+function getBrief(slug: string) {
+  const date = getMarketDayForSlug(slug);
+  if (!date) notFound();
+  const events = getMarketDayEvents(date);
+  const priorities = getDayPriorities(events);
+  const lead = priorities[0];
+  const releases = marketReleases.filter(item => item.date === date);
+  const topics = priorities.slice(0, 2).map(event => {
+    if (event.category !== "美股财报") return event.title;
+    const type = event.title.includes("电话会") ? "业绩电话会" : "财报";
+    return getMarketEventLabel(event) + type;
+  });
+  const label = date.replace("-", "年").replace("-", "月") + "日";
+  const headline = releases.length ? releases.map(item => item.title).join("，") : topics.join("、");
+  const title = headline + "｜" + label + "市场日报";
+  const description = releases[0]?.summary ?? `${label}重点关注${headline}。当日共收录${events.length}项市场日程。${lead.description}`;
+  return { date, events, priorities, releases, label, title, headline, description };
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { date, title, description } = getBrief((await params).slug);
+  const url = siteConfig.url(getMarketDayPath(date));
+  return {
+    title, description, alternates: { canonical: url },
+    openGraph: { type: "website", title, description, url, locale: "zh_CN", siteName: siteConfig.name },
+  };
+}
+
+export default async function MarketDaily({ params }: Props) {
+  const { date, events, priorities, releases, label, title, headline, description } = getBrief((await params).slug);
+  const today = getBeijingTodayKey();
+  const position = marketDays.indexOf(date);
+  const older = marketDays[position + 1];
+  const newer = marketDays[position - 1];
+  const high = events.filter(event => event.impact === "high").length;
+  const hasMacro = events.some(event => event.category !== "美股财报");
+  const hasEarnings = events.some(event => event.category === "美股财报");
+  const url = siteConfig.url(getMarketDayPath(date));
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: title, url, description, inLanguage: "zh-CN",
+    isPartOf: { "@type": "CollectionPage", name: "市场关注日历", url: siteConfig.url(MARKET_CALENDAR_PATH) },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: events.length,
+      itemListElement: events.map((event, index) => ({
+        "@type": "ListItem", position: index + 1, name: event.title, description: event.description,
+      })),
+    },
+    citation: releases.map(release => release.url),
+  };
+  return (
+    <article className={calendarStyles.page + " " + styles.daily}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
+      <nav className={styles.breadcrumb} aria-label="返回日历">
+        <Link href={MARKET_CALENDAR_PATH}><ChevronLeft size={15} />市场关注日历</Link>
+        <Link href={getMarketCalendarWeekPath(getMarketCalendarWeekStart(date))}>所在周历<ChevronRight size={15} /></Link>
+      </nav>
+      <div className={styles.columns}>
+        <div className={styles.story}>
+          <header className={styles.masthead}>
+            <div className={styles.dateline}>
+              <Newspaper size={18} aria-hidden /> 市场日报 <span>·</span> <time dateTime={date}>{label} {weekday(date)}</time>
+            </div>
+            <h1>{headline}</h1>
+            <div className={styles.meta}>
+              {date < today ? "历史记录" : date === today ? "今日关注" : "日程前瞻"} · 北京时间 · 共 {events.length} 项
+              {high > 0 && <span><Star size={13} fill="currentColor" aria-hidden />{high} 项重点</span>}
+            </div>
+            <nav className={styles.shortcuts} aria-label="日报导览">
+              {hasMacro && <a href="#indicators">数据解读 <ChevronRight size={13} /></a>}
+              {hasEarnings && <a href="#earnings">财报研究 <ChevronRight size={13} /></a>}
+              {events.length > 3 && <a href="#schedule">完整日程 <ChevronRight size={13} /></a>}
+            </nav>
+          </header>
+          {releases.length > 0 && (
+            <section className={styles.releases}>
+              <h2>公布结果</h2>
+              {releases.map(item => (
+                <div key={item.url}>
+                  <h3>{item.title}</h3>
+                  <p>{item.summary}</p>
+                  <p>{item.detail}</p>
+                  <a href={item.url}>{item.source}原文 <ArrowUpRight size={14} /></a>
+                </div>
+              ))}
+            </section>
+          )}
+          <section className={styles.focus}>
+            <h2>{date < today ? "当天关注了什么" : "值得关注的细节"}</h2>
+            {priorities.slice(0, 3).map(event => {
+              const previous = previousPriceReport(event);
+              return (
+                <div key={event.id} data-kind={event.category}>
+                  <div className={styles.eventMeta}>
+                    <span>{event.time}</span>{event.category}
+                    {event.impact === "high" && <strong>重点</strong>}
+                  </div>
+                  <h3>{event.title}</h3>
+                  <p>{event.description}</p>
+                  {events.length === 1 && <p>{getEventMarketImpact(event)}</p>}
+                  {previous && (
+                    <Link href={getMarketDayPath(previous.date)}>
+                      往期对照 · {previous.title} <ChevronRight size={14} />
+                    </Link>
+                  )}
+                </div>
+              );
+            })}
+          </section>
+          {events.length > 3 && (
+            <section id="schedule" className={styles.schedule}>
+              <h2>完整日程 <small>共 {events.length} 项</small></h2>
+              <EventList events={events} />
+            </section>
+          )}
+          <p className={calendarStyles.muted}>日程来自 Wise Invest 市场日历。盘前、盘后按美股交易时段标注，历史关注点保留当时的观察角度。</p>
+          <nav className={styles.adjacent} aria-label="相邻日报">
+            {older && <Link href={getMarketDayPath(older)}><ChevronLeft size={15} />{shortDate(older)} 上一期</Link>}
+            <Link href={MARKET_CALENDAR_PATH + "#market-history"}>历史回顾</Link>
+            {newer && <Link href={getMarketDayPath(newer)}>下一期 {shortDate(newer)}<ChevronRight size={15} /></Link>}
+          </nav>
+        </div>
+        <DailyRelated priorities={priorities} />
+      </div>
+    </article>
+  );
+}

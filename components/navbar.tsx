@@ -33,7 +33,6 @@ function NavLinkPending() {
 const CommunityDialog = dynamic(() => import("@/components/business/community-dialog").then(module => module.CommunityDialog), { ssr: false });
 
 const SearchCommand = dynamic(() => import("@/components/search-command").then((module) => module.SearchCommand), { ssr: false, loading: NavPanelLoading });
-const EventCalendar = dynamic(() => import("@/components/EventCalendar").then((module) => module.EventCalendar), { ssr: false, loading: NavPanelLoading });
 const CompoundInterestCalc = dynamic(() => import("@/components/tools/CompoundInterestCalc").then((module) => module.CompoundInterestCalc), { ssr: false, loading: NavPanelLoading });
 
 const navItemsBefore = [
@@ -57,12 +56,10 @@ export function Navbar() {
     setCommunityOpen(true);
   };
 
-  const [eventCalendarOpen, setEventCalendarOpen] = useState(false);
-  const [weeklyCalendarTrigger, setWeeklyCalendarTrigger] = useState<HTMLButtonElement | null>(null);
   const [selectedTool, setSelectedTool] = useState<Tool | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [requestedPanels, setRequestedPanels] = useState({ search: false, calendar: false });
+  const [hasRequestedSearch, setHasRequestedSearch] = useState(false);
   const [accountUser, setAccountUser] = useState<NonNullable<NavSession>["user"] | null>(null);
   const pathname = usePathname() ?? "";
   const isPointAdmin = pathname === "/admin/point" || pathname.startsWith("/admin/point/");
@@ -78,26 +75,9 @@ export function Navbar() {
   }, [pathname]);
 
   useEffect(() => {
-    if (pathname !== "/") return;
-    const openWeeklyCalendar = (event: MouseEvent) => {
-      if (!(event.target instanceof Element)) return;
-      const trigger = event.target.closest<HTMLButtonElement>("button[data-wise-weekly-calendar]");
-      if (!trigger) return;
-      setWeeklyCalendarTrigger(trigger);
-      setEventCalendarOpen(true);
-    };
-    window.addEventListener("click", openWeeklyCalendar);
-    return () => window.removeEventListener("click", openWeeklyCalendar);
-  }, [pathname]);
-
-  useEffect(() => {
-    if (!searchOpen && !eventCalendarOpen) return;
-    // Keep opened panels mounted so closing them does not discard search data.
-    setRequestedPanels((previous) => ({
-      search: previous.search || searchOpen,
-      calendar: previous.calendar || eventCalendarOpen,
-    }));
-  }, [searchOpen, eventCalendarOpen]);
+    // Keep the search panel mounted after its first use to retain search state.
+    if (searchOpen) setHasRequestedSearch(true);
+  }, [searchOpen]);
 
   useEffect(() => {
     const handler = (event: KeyboardEvent) => {
@@ -239,9 +219,6 @@ export function Navbar() {
             <button onClick={() => setSearchOpen(true)} className="hidden p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors sm:inline-flex xl:hidden" title="搜索全站">
               <Search className="h-4 w-4 text-amber-600 dark:text-amber-400" />
             </button>
-            <button onClick={() => setEventCalendarOpen(true)} className="hidden xl:inline-flex p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" title="重要事件日历">
-              <CalendarIcon className="h-4 w-4 text-amber-600 dark:text-amber-400" />
-            </button>
             {accountUser ? <AccountMenu user={accountUser} onOpen={() => setMobileMenuOpen(false)} /> : (
               <Link href="/account" prefetch={false} aria-label="个人中心" title="个人中心"
                 className="flex h-9 w-9 items-center justify-center rounded-xl transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 max-[360px]:w-8">
@@ -300,9 +277,9 @@ export function Navbar() {
               <button className="flex items-center gap-3 w-full px-5 py-3 text-sm text-slate-700 dark:text-slate-300 sm:hidden" onClick={() => { setMobileMenuOpen(false); setSearchOpen(true); }}>
                 <Search className="h-4 w-4" />搜索全站
               </button>
-              <button className="flex items-center gap-3 w-full px-5 py-3 text-sm text-slate-700 dark:text-slate-300" onClick={() => { setMobileMenuOpen(false); setEventCalendarOpen(true); }}>
-                <CalendarIcon className="h-4 w-4" />重要事件日历
-              </button>
+              <Link href="/market-calendar" className="flex w-full items-center gap-3 px-5 py-3 text-sm text-slate-700 dark:text-slate-300" onClick={() => setMobileMenuOpen(false)} aria-current={isActive("/market-calendar") ? "page" : undefined}>
+                <CalendarIcon className="h-4 w-4" aria-hidden="true" />市场关注日历
+              </Link>
               <div className="flex items-center justify-between px-5 py-2 text-sm text-slate-700 dark:text-slate-300 sm:hidden">
                 <span>切换主题</span><ThemeToggle />
               </div>
@@ -312,22 +289,7 @@ export function Navbar() {
       )}
 
       {communityOpen && <CommunityDialog open={communityOpen} onOpenChange={setCommunityOpen} />}
-      {(searchOpen || requestedPanels.search) && <SearchCommand open={searchOpen} onOpenChange={setSearchOpen} />}
-      {(eventCalendarOpen || requestedPanels.calendar) && (
-        <EventCalendar
-          open={eventCalendarOpen}
-          onOpenChange={setEventCalendarOpen}
-          showTodayReminder={!weeklyCalendarTrigger}
-          onCloseAutoFocus={weeklyCalendarTrigger ? (event) => {
-            if (weeklyCalendarTrigger.isConnected) {
-              event.preventDefault();
-              weeklyCalendarTrigger.focus({ preventScroll: true });
-            }
-            setWeeklyCalendarTrigger(null);
-          } : undefined}
-        />
-      )}
-
+      {(searchOpen || hasRequestedSearch) && <SearchCommand open={searchOpen} onOpenChange={setSearchOpen} />}
       <Dialog open={selectedTool !== null} onOpenChange={(open) => !open && setSelectedTool(null)}>
         <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>

@@ -43,6 +43,22 @@
   text-underline-offset: 4px;
 }
 
+.siteUpdate {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  max-width: 100%;
+  margin-top: 6px;
+  color: var(--sample-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.siteUpdate svg { flex: none; }
+.siteUpdate:hover { color: var(--sample-link); text-decoration: underline; text-underline-offset: 3px; }
+.siteUpdate:focus-visible { outline: 2px solid var(--sample-link); outline-offset: 3px; border-radius: 3px; }
+
 .benefitsGrid,
 .sitesGrid {
   display: grid;

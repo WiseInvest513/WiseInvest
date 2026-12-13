@@ -64,6 +64,7 @@ interface ArticlesPageProps {
   showAllArticles?: boolean;
   showSeries?: boolean;
   initialFaqs?: ArticleFaqItem[];
+  initialMarketLinks?: { title: string; href: string }[];
   limitedRelease?: ArticleLimitedRelease;
   lockedContent?: {
     reason: string;
@@ -244,6 +245,7 @@ export function ArticlesContent({
   showAllArticles = false,
   showSeries = false,
   initialFaqs,
+  initialMarketLinks,
   lockedContent,
   limitedRelease,
 }: ArticlesPageProps = {}) {
@@ -444,10 +446,11 @@ export function ArticlesContent({
     ? [] : getArticleVipReferences(selectedContent ?? "", allArticles).filter(reference => reference.invitation.platform !== vipInvitation?.platform),
   [effectiveLockedContent, vipInvitation, selectedContent, allArticles]);
   const showNextStep = Boolean(readingNextStep && !effectiveLockedContent);
-  const topicLinks = useMemo(
-    () => selectedArticle ? getTopicLinks(selectedArticle) : [],
-    [selectedArticle]
-  );
+  const topicLinks = useMemo(() => {
+    if (!selectedArticle) return [];
+    const links = getTopicLinks(selectedArticle);
+    return initialMarketLinks && initialArticleId === selectedArticle.id ? [...initialMarketLinks, ...links] : links;
+  }, [selectedArticle, initialArticleId, initialMarketLinks]);
   const guideProfile = selectedArticle?.guideProfile;
   const visibleFaqs = useMemo(
     () => getVisibleArticleFaqs(selectedArticle, selectedArticle?.id === initialArticleId ? initialFaqs : undefined),

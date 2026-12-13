@@ -1,0 +1,22 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 32px;
+  max-width: 100%;
+  padding: 5px 9px;
+  color: var(--sample-link);
+  background: var(--sample-paper);
+  border: 1px solid var(--sample-blue-line);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 680;
+  cursor: pointer;
+}
+
+.button:hover { background: var(--sample-blue-tint); }
+.button:focus-visible {
+  outline: 2px solid var(--sample-blue-ink);
+  outline-offset: 2px;
+}

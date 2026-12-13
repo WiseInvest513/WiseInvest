@@ -28,6 +28,7 @@ function loadModule(relativePath) {
     },
   }).outputText;
   const requireMock = (name) => {
+    if (name === '@/lib/calendar-events.json') return JSON.parse(fs.readFileSync(path.join(root, 'lib/calendar-events.json'), 'utf8'));
     if (name.endsWith('article-url-registry.json')) return { __esModule: true, default: JSON.parse(fs.readFileSync(new URL('../lib/article-url-registry.json', import.meta.url), 'utf8')) };
     if (name.endsWith('article-taxonomy-data.json')) return { __esModule: true, default: JSON.parse(fs.readFileSync(new URL('../lib/article-taxonomy-data.json', import.meta.url), 'utf8')) };
     if (name.endsWith('content-plans.json')) return { __esModule: true, default: JSON.parse(fs.readFileSync(new URL('../lib/content-plans.json', import.meta.url), 'utf8')) };

@@ -1,3 +1,5 @@
+import type { WealthTerm } from "./wealth";
+
 export type RegistrationBenefits = {
   kind?: "invitation";
   updatedAt?: string;
@@ -192,7 +194,15 @@ export const exchangeBenefits: RegistrationBenefits = {
 // not deadlines for existing participants' retention or redemption tasks.
 export type WealthTier = { label: string; value: string; detail: string };
 export type ChannelBenefitPolicy = {
-  wealth?: { condition: string; reward: string; rewardNote: string; feature?: { heading: string; tier: number; label: string; note: string }; tiers: WealthTier[] };
+  wealth?: {
+    term: WealthTerm;
+    mode: string;
+    artwork?: string;
+    condition: string;
+    reward: string;
+    rewardNote: string;
+    tiers: WealthTier[];
+  };
   id: string;
   updatedAt: string;
   startsOn: string;
@@ -209,8 +219,9 @@ export const channelBenefitPolicies: Record<string, ChannelBenefitPolicy[]> = {
   "致富证券": [{
     id: "chief-2026-12", updatedAt: "2026-12-06", startsOn: "2026-12-01", endsOn: "2026-12-31",
     wealth: {
-      feature: { heading: "净入金 1 万港币，留存 30 天", tier: 1, label: "三项券面值合计", note: "合资格新客 · 开户后 30 天内完成净入金" },
-      condition: "开户后 30 天内净入金，留存 30 天", reward: "约 HK$388 / 1,288", rewardNote: "1 万 / 10 万港币档券面值",
+      term: "short", mode: "入金留存",
+      condition: "开户后 30 天内净入金 1 万或 10 万港币，留存 30 天",
+      reward: "约 HK$388 / 1,288", rewardNote: "券面值",
       tiers: [
         { label: "仅开户", value: "约 HK$100", detail: "活动期内符合条件的个人新客成功开户，获得一张约 100 港币的股票券。" },
         { label: "净入金 1 万港币", value: "约 HK$388", detail: "开户股票券约 100 港币，加上 88 港币入金券和 200 港币留存券。须留存 30 天。" },
@@ -230,7 +241,9 @@ export const channelBenefitPolicies: Record<string, ChannelBenefitPolicy[]> = {
   "腾达证券": [{
     id: "gigamoney-2026-12", updatedAt: "2026-12-03", startsOn: "2026-12-01", endsOn: "2026-12-31",
     wealth: {
-      condition: "净入资 2 万港币起，分期留存", reward: "1 / 2 / 4 股 ANT.US", rewardNote: "30 天和 90 天各发一半",
+      term: "short", mode: "分期领取",
+      condition: "净入资 2 万港币起，留存满 30 天、90 天各领一半",
+      reward: "1 / 2 / 4 股 ANT.US", rewardNote: "赠股",
       tiers: [
         { label: "2 万港币", value: "合计 1 股", detail: "满 30 天领取 0.5 股，满 90 天再领 0.5 股。" },
         { label: "10 万港币", value: "合计 2 股", detail: "满 30 天领取 1 股，满 90 天再领 1 股。" },
@@ -263,7 +276,9 @@ export const channelBenefitPolicies: Record<string, ChannelBenefitPolicy[]> = {
   }, {
     id: "fosun-2026-12-boost", updatedAt: "2026-12-06", startsOn: "2026-12-04", endsOn: "2026-12-20",
     wealth: {
-      condition: "新客净入资 1 万港币", reward: "HK$188 现金券", rewardNote: "连续留存 5 个工作日",
+      term: "short", mode: "入金留存",
+      condition: "新客净入资 1 万港币，连续留存 5 个工作日",
+      reward: "HK$188", rewardNote: "现金券",
       tiers: [{ label: "限时加码", value: "HK$188 现金券", detail: "活动期内开户并净入资 1 万港币，连续留存 5 个工作日。其他交易任务的券单独核算。" }],
     },
     sourceLabel: "Wise 渠道确认的复星限时加码", sourceHref: `${decemberArticle}#h-8`,
@@ -277,7 +292,9 @@ export const channelBenefitPolicies: Record<string, ChannelBenefitPolicy[]> = {
   BIT: [{
     id: "bit-2026-12", updatedAt: "2026-12-03", startsOn: "2026-12-01", endsOn: "2027-01-03",
     wealth: {
-      condition: "净入金 1,500 美元起，留存 30 天", reward: "$50 / $100 / $200", rewardNote: "股票现金卡，取最高档",
+      term: "short", mode: "入金留存",
+      condition: "净入金 1,500 美元起，留存 30 天，奖励取最高档",
+      reward: "$50 / $100 / $200", rewardNote: "股票现金卡",
       tiers: [
         { label: "$1,500", value: "$50", detail: "净入金达到 1,500 美元并完成留存，可得 50 美元股票现金卡。" },
         { label: "$3,000", value: "$100", detail: "净入金达到 3,000 美元并完成留存，按此档领取，不再叠加 50 美元档。" },

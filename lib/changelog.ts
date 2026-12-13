@@ -1,0 +1,238 @@
+export const CHANGELOG_PATH = "/changelog";
+
+// origin/main at 91dfbb1. First-parent, non-merge commits since 2026-01-01 in Beijing time.
+export const changelogCommitSnapshot = { count: 348, through: "2026-12-14" };
+
+export const changelogLabels = {
+  site: "主站改版",
+  learning: "学习与工具",
+  account: "账户与会员",
+  launch: "首次上线",
+};
+
+export type ChangelogKind = keyof typeof changelogLabels;
+
+export const changelogTypes = {
+  release: "版本迭代",
+  feature: "功能新增",
+  improvement: "功能优化",
+  polish: "细节优化",
+  fix: "问题修复",
+  removal: "功能移除",
+};
+
+export type ChangelogType = keyof typeof changelogTypes;
+
+export const changelogTracks = {
+  main: "主线版本",
+  maintenance: "日常维护",
+};
+
+export type ChangelogTrack = keyof typeof changelogTracks;
+
+type ChangelogEntry = {
+  slug: string;
+  date: string;
+  kind: ChangelogKind;
+  title: string;
+  navigationTitle: string;
+  version: string;
+  track: ChangelogTrack;
+  summary: string;
+  changes: { type: ChangelogType; title: string; description: string; link?: { href: string; label: string } }[];
+};
+
+export function getChangelogPath(slug: string) {
+  return `${CHANGELOG_PATH}/${slug}`;
+}
+
+export function formatChangelogDate(date: string, includeYear = true) {
+  const [year, month, day] = date.split("-");
+  return `${includeYear ? `${year} 年 ` : ""}${Number(month)} 月${day ? ` ${Number(day)} 日` : ""}`;
+}
+
+// The January launch is v1.0.0. The other display versions organize the public changelog.
+// Increment the minor number for a selected milestone and the patch number for a maintenance release.
+// Keep records in reverse date order. Dates and commits describe the work, not deployment timestamps.
+export const changelogEntries: readonly ChangelogEntry[] = [
+  // 91dfbb1 and the market, fund-flow and changelog additions in this release.
+  {
+    slug: "2026-12-14-wealth-and-inbox",
+    date: "2026-12-14",
+    kind: "site",
+    title: "首页市场日历改版，新增市场日报、资金周转图和站内信",
+    navigationTitle: "市场日历、资金周转图与站内信",
+    version: "1.9.0",
+    track: "main",
+    summary: "从首页可快速查看本周市场安排，再按日期读日报。资金周转图集中展示银行、券商和交易所之间的常见路线，财富中心和个人中心也补齐了活动筛选与更新提醒。",
+    changes: [
+      { type: "release", title: "首页按周展示市场日程", description: "在首页查看本周经济数据和美股财报。打开完整日历可切换周或月，回看已记录的日程，也可下载周历海报或导入日历提醒。", link: { href: "/market-calendar", label: "查看市场日历" } },
+      { type: "feature", title: "按日期读市场日报", description: "从日历点开具体日期，查看当天重点与已公布的数据，再沿相关教程读懂指标或财报。关联的文章也提供返回日报的入口。" },
+      { type: "feature", title: "用资金周转图核对账户之间的路线", description: "在同一张图查看银行、券商和交易所之间的资金方向，逐段核对币种、适用条件和操作指引。路线会区分官方规则、历史案例与仍待核实的连接。", link: { href: "/roadmap/fund-flow", label: "打开资金周转图" } },
+      { type: "improvement", title: "财富中心按周期筛选，活动有独立详情", description: "可以筛选短线、长线和项目制机会。在活动详情里核对参与条件、时间和规则，结束后仍可回查。长期文章和作者随笔可在「财富思维」阅读。", link: { href: "/wealth", label: "打开财富中心" } },
+      { type: "feature", title: "个人中心加入站内信和头像快捷入口", description: "登录后，在站内信查看关注和收藏的近期更新。可标记已读或关闭提醒，也可从右上角头像直接前往站内信、收藏和学习进度。", link: { href: "/account?panel=inbox", label: "打开站内信" } },
+      { type: "feature", title: "新增主站更新历史", description: "从首页「其他网站」下方、「关于我」或个人中心的「网站动态」进入更新历史，按版本回看主要改版和日常维护。" },
+    ],
+  },
+  // 41ce996, ca1d83f, 2d62958, 6902228
+  {
+    slug: "2026-12-13-site-maintenance",
+    date: "2026-12-13",
+    kind: "learning",
+    title: "更新市场日历，修正文章链接和分类计数",
+    navigationTitle: "市场日历与阅读细节",
+    version: "1.8.1",
+    track: "maintenance",
+    summary: "汇总 12 月 11 日至 13 日的维护记录，涵盖市场日历、文章链接和阅读界面。",
+    changes: [
+      { type: "improvement", title: "补充下一周的市场日历", description: "更新站内日历中 12 月 14 日至 20 日的安排。", link: { href: "/market-calendar", label: "打开市场日历" } },
+      { type: "fix", title: "修正文章链接与分类计数", description: "修复部分文章链接及分类文章数量显示，并更新对应的测试。" },
+      { type: "polish", title: "收紧导航、目录选中态和正文排版", description: "调整导航和正文的文字样式，缩小文章目录中当前分类的高亮范围。" },
+    ],
+  },
+  // ae2a621, 7770ff9, 50bdae8
+  {
+    slug: "2026-12-11-account-and-reading",
+    date: "2026-12-11",
+    kind: "account",
+    title: "新版个人中心，收藏和学习进度有了固定入口",
+    navigationTitle: "个人中心、收藏与学习进度",
+    version: "1.8.0",
+    track: "main",
+    summary: "登录后，可以找回收藏的文章、系列和分类，回到上次读到的小节，也能在同一处查看关注更新和会员待办。",
+    changes: [
+      { type: "release", title: "个人中心首页改版", description: "登录后从个人中心首页管理个人资料和账户安全，也能一眼看到最近读到哪里、关注了哪些内容，以及会员申请有没有待办。", link: { href: "/account", label: "打开个人中心" } },
+      { type: "feature", title: "统一管理文章、系列和分类收藏", description: "有用的资料可以存入同一个收藏夹，再按文章、系列或分类筛选。个人中心会参考近期读完与收藏的内容推荐相关教程，也可以自己选学习主题。", link: { href: "/account?tab=favorites", label: "登录查看我的收藏" } },
+      { type: "improvement", title: "继续读到上次的小节", description: "个人中心首页可直接跳回最近一次读到的小节。学习进度页会显示最近的阅读记录，以及系列和分类各学完了多少。", link: { href: "/account?tab=progress", label: "登录查看学习进度" } },
+      { type: "feature", title: "关注更新和会员状态集中查看", description: "关注某个学习主题后，可以在个人中心看到对应的内容更新。会员待办会提示申请进度和待补资料，邀请记录和奖励也有专门入口。" },
+      { type: "polish", title: "改进教程截图查看", description: "文中操作截图可以点开放大。遇到长截图时，可以在查看器里从上到下核对步骤，保留正文里的阅读位置。" },
+    ],
+  },
+  // f506b55, 3f178e9, 98fb848
+  {
+    slug: "2026-12-09-site-redesign",
+    date: "2026-12-09",
+    kind: "site",
+    title: "主站重构，首页、文章中心和平台专题重新设计",
+    navigationTitle: "主站与平台专题重构",
+    version: "1.7.0",
+    track: "main",
+    summary: "按学习任务组织主站入口，首页集中展示教程、市场信息与常用工具。文章中心和产品平台也有了各自清晰的查找路径。",
+    changes: [
+      { type: "release", title: "首页重新组织学习入口和市场信息", description: "首页把精选阅读、学习系列、本周市场大事与常用工具放在容易找到的位置。想先查经济数据或美股财报时，可以从日历入口继续。", link: { href: "/", label: "打开主站首页" } },
+      { type: "improvement", title: "文章中心按领域和问题找内容", description: "ETF、美股、加密资产、跨境投资和 AI 工具各有分类入口。可以从问题出发查看专题文章，也可以沿系列顺序完成学习。", link: { href: "/articles/categories", label: "浏览文章分类" } },
+      { type: "feature", title: "产品专题按使用阶段组织教程", description: "产品平台汇集常用券商、交易所、银行和支付工具。打开具体品牌，可以按当前的问题找到注册、入金、费用或转账相关的教程。", link: { href: "/platforms", label: "查看产品平台" } },
+      { type: "polish", title: "减少手机打开首页时的等待", description: "这一阶段也调整了移动端首屏的加载顺序，让用户更早看到首页主要内容和入口。" },
+      { type: "removal", title: "取消 U 卡页的自动推荐弹窗", description: "打开 U 卡页时可以直接浏览，首屏保留简短说明，卡片和教程按需点开。", link: { href: "/card", label: "查看 U 卡资料" } },
+    ],
+  },
+  // cf51839, 8fe5efc
+  {
+    slug: "2026-12-07-article-links-and-research",
+    date: "2026-12-07",
+    kind: "learning",
+    title: "文章网址更新，研究内容更容易查找和分享",
+    navigationTitle: "文章网址与研究分类",
+    version: "1.6.0",
+    track: "main",
+    summary: "文章逐步改用易辨认的英文短网址，同时保留历史入口。主题分类和研究内容有了更清楚的查找方式。",
+    changes: [
+      { type: "improvement", title: "文章使用易读英文网址", description: "文章的地址包含领域和简短主题。旧网址及既有短链会跳到对应的新地址，已有收藏和分享链接仍能找到原文。", link: { href: "/articles/us-stocks/first-order", label: "查看美股首单教程示例" } },
+      { type: "improvement", title: "按主题找到美股研究和体系化教程", description: "美股板块把入门交易、公司研究和财报阅读放入对应的内容入口。进入文章后，也可以从原话题继续找相关教程。", link: { href: "/articles/categories/us-stocks", label: "浏览美股投资文章" } },
+      { type: "fix", title: "不存在的文章网址正确返回 404", description: "无效的文章网址会明确提示未找到，搜索引擎也能通过 404 状态识别该地址。" },
+    ],
+  },
+  // 21f15dc
+  {
+    slug: "2026-11-05-article-library-redesign",
+    date: "2026-11-05",
+    kind: "learning",
+    title: "文章中心改版，分类、系列和正文阅读更连贯",
+    navigationTitle: "文章中心与系列阅读改版",
+    version: "1.5.0",
+    track: "main",
+    summary: "重整文章目录和教程卡片，读者在打开正文前就能看出文章主题，读到一半也更容易找到章节和相关内容。",
+    changes: [
+      { type: "release", title: "重整分类目录与文章列表", description: "文章中心把按类别查找、系列学习和文章列表区分开来。卡片展示封面、摘要和阅读时间，方便在几个相近教程之间做选择。", link: { href: "/articles", label: "浏览文章中心" } },
+      { type: "improvement", title: "按系列组织连续的阅读任务", description: "系列教程从单独的列表逐步形成连贯的学习入口。可以先看整套系列覆盖哪些内容，再打开当前要解决问题的文章。", link: { href: "/articles/series/nasdaq-investing", label: "查看纳指与标普系列" } },
+      { type: "polish", title: "整理教程中的邀请与合作说明", description: "将合作入口、适用条件和相关教程放进清楚的说明卡片，读者可以在需要时再核对。" },
+    ],
+  },
+  // 7ce5343
+  {
+    slug: "2026-10-11-site-and-navigation",
+    date: "2026-10-11",
+    kind: "site",
+    title: "首页和全站导航改版，学习与服务入口重新布局",
+    navigationTitle: "首页和全站导航改版",
+    version: "1.4.0",
+    track: "main",
+    summary: "重新整理首页、网站导航、福利页和站点介绍。这次改版把学习内容和站点服务放入更容易识别的页面结构。",
+    changes: [
+      { type: "release", title: "重做首页与导航的页面结构", description: "首页用投资学习和站点服务两类内容来组织入口，顶部导航和页脚也同步调整，方便从不同页面回到主要栏目。", link: { href: "/start", label: "查看现在的新手入口" } },
+      { type: "improvement", title: "更新福利页与站点介绍", description: "把平台福利集中到福利页，并重新梳理关于我和网站介绍，让首次到访者能了解每个入口对应的内容。", link: { href: "/perk", label: "打开福利中心" } },
+      { type: "polish", title: "统一封面和主要页面的加载体验", description: "一些文章封面改为专用缩略图，首页和文章列表同时调整了资源加载，让读者先看到真正需要浏览的内容。" },
+    ],
+  },
+  // 8f3c0b8
+  {
+    slug: "2026-08-29-wise-id-and-vip",
+    date: "2026-08-29",
+    kind: "account",
+    title: "Wise ID 上线，个人账户和 VIP 申请有了固定入口",
+    navigationTitle: "Wise ID 与 VIP 申请上线",
+    version: "1.3.0",
+    track: "main",
+    summary: "主站加入注册、登录、密码找回和个人账户，并建立会员身份与合作账户核验流程。",
+    changes: [
+      { type: "feature", title: "引入统一的 Wise ID", description: "读者可以建立自己的账号，登录后从统一入口查看身份和账户信息。邮件注册、登录及密码找回有了各自的页面。", link: { href: "/register", label: "查看 Wise ID 注册入口" } },
+      { type: "feature", title: "建立会员申请与审核记录", description: "需要申请 Wise VIP 的用户可以查看权益和申请条件，再提交合作账户信息供核验。申请和会员身份会关联到个人账户。", link: { href: "/vip", label: "了解当前的 Wise VIP" } },
+    ],
+  },
+  // cdc71be
+  {
+    slug: "2026-08-16-dca-tools",
+    date: "2026-08-16",
+    kind: "learning",
+    title: "新增定投工具，实践记录重新整理",
+    navigationTitle: "定投工具与实践记录",
+    version: "1.2.0",
+    track: "main",
+    summary: "定投有了独立的工具入口，站内的公开实践页也重新梳理了记录和展示。",
+    changes: [
+      { type: "feature", title: "从站内工具找到定投计算入口", description: "将定投相关的计算与数据放到工具页面，读者可以在查阅教程之后继续计算，了解投入条件和结果之间的关系。", link: { href: "/tools", label: "打开投资工具" } },
+      { type: "improvement", title: "实践页重新展示实际投入记录", description: "重整定投实践的记录结构与页面布局，方便回看历史投入及收益变化。", link: { href: "/practice/dca-investment", label: "查看定投实践记录" } },
+    ],
+  },
+  // 4fb9349, ee3aa3e, a0e2637
+  {
+    slug: "2026-04-05-article-system-and-discovery",
+    date: "2026-04-05",
+    kind: "learning",
+    title: "文章系统第一次大改，陆续加入分类、图片放大和 RSS",
+    navigationTitle: "文章系统改版与 RSS",
+    version: "1.1.0",
+    track: "main",
+    summary: "4 月初重做文章系统，增加国内投资内容和正文图片查看。站点同时建立了公共页面索引和文章订阅入口。",
+    changes: [
+      { type: "release", title: "扩充投资内容与分类入口", description: "把国内投资内容纳入网站，整理文章的归类与页面链接，让读者能根据自己关注的领域浏览教程。", link: { href: "/articles/categories", label: "浏览现在的文章分类" } },
+      { type: "feature", title: "正文图片可以放大核对", description: "教程图片支持灯箱查看，遇到字小的操作截图时，可以在当前页面展开阅读。" },
+      { type: "feature", title: "提供 RSS 订阅和站点地图", description: "RSS 方便使用订阅阅读器追踪文章，站点地图则为搜索引擎提供公开页面的发现入口。", link: { href: "/feed.xml", label: "查看 RSS 订阅地址" } },
+    ],
+  },
+  // First public launch month from the site's operating history. Early repository evidence: 4954347, 9457f49, e3df3a9.
+  {
+    slug: "2026-01-first-launch",
+    date: "2026-01",
+    kind: "launch",
+    title: "Wise Invest 主站首次上线",
+    navigationTitle: "Wise Invest 主站首次上线",
+    version: "1.0.0",
+    track: "main",
+    summary: "第一版主站从投资内容、经典文集和常用工具起步。随后，站内陆续加入日历和全屏阅读功能。",
+    changes: [
+      { type: "release", title: "建立第一批阅读与工具入口", description: "早期主站集中展示投资学习资料、经典内容和常用工具，读者可以从一个网站进入这些资源。", link: { href: "/articles", label: "浏览现在的学习文章" } },
+      { type: "feature", title: "加入事件日历与全屏阅读", description: "上线初期开始支持在站内查看重要事件，并可以切到全屏阅读文集。日历后来逐步发展为今天的市场日历。", link: { href: "/market-calendar", label: "查看现在的市场日历" } },
+    ],
+  },
+];
