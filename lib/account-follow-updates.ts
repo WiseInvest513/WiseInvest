@@ -22,7 +22,16 @@ export const accountFollowTopics: readonly AccountFollowTopic[] = primaryArticle
   ({ id, title, entryPath, iconKey }) => ({ id, title, href: entryPath, icon: articleCategoryIcons[iconKey as keyof typeof articleCategoryIcons] }),
 );
 
-const topicIds = new Set(accountFollowTopics.map(topic => topic.id));
+export const inboxTopics: readonly AccountFollowTopic[] = [
+  ...accountFollowTopics,
+  { id: "wealth-exchange", title: "交易所活动", href: "/wealth?topic=exchange", icon: articleCategoryIcons.crypto },
+  { id: "wealth-broker", title: "券商奖励", href: "/wealth?topic=broker", icon: articleCategoryIcons.broker },
+  { id: "wealth-participate", title: "Web3 参与", href: "/wealth?topic=participate", icon: articleCategoryIcons.onchain },
+  { id: "wealth-build", title: "项目建设", href: "/wealth?topic=build", icon: articleCategoryIcons.crypto },
+  { id: "wealth-mindset", title: "财富思维", href: "/wealth/mindset", icon: articleCategoryIcons.strategy },
+];
+
+const topicIds = new Set(inboxTopics.map(topic => topic.id));
 const updatesLimit = 3;
 
 export function isAccountFollowTopic(topicId: unknown): topicId is string {

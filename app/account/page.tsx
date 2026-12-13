@@ -14,11 +14,15 @@ export const metadata: Metadata = {
 };
 
 export default async function AccountPage(props: {
-  searchParams?: Promise<{ tab?: string | string[]; focus?: string | string[] }>;
+  searchParams?: Promise<{ tab?: string | string[]; panel?: string | string[]; focus?: string | string[] }>;
 }) {
   const params = await props?.searchParams;
   const section = getAccountSection(params?.tab);
-  const user = await requireWiseUser(section === "favorites" && params?.focus === "recommendations" ? accountRecommendationsHref : undefined);
+  const panel = params?.panel;
+  const destination = section === "profile" && (panel === "inbox" || panel === "following")
+    ? "/account?panel=" + panel
+    : section === "favorites" && params?.focus === "recommendations" ? accountRecommendationsHref : undefined;
+  const user = await requireWiseUser(destination);
   const contact = section === "profile" && (user.membershipTier === "VIP" || user.membershipTier === "VIP_PLUS") ? (
     <details className={styles.contact}>
       <summary>{user.wechatId && user.wechatCity ? "修改会员联系信息" : "完善会员联系信息"}</summary>

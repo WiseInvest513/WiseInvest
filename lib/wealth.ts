@@ -1,0 +1,73 @@
+export const wealthTopics = [
+  { id: "exchange", name: "交易所活动", description: "交易赛的报名资格、合格成交量和手续费", keywords: "交易所短期活动 短期活动 交易所奖励" },
+  { id: "broker", name: "券商奖励", description: "核对开户返现、入金门槛与资金留存期", keywords: "券商返现 券商开户奖励 券商入金 券商活动 入金奖励 开户礼 入金返现 入资 港美股 港股券商" },
+  { id: "participate", name: "Web3 参与", description: "从内容悬赏、翻译和社区任务开始参与项目", keywords: "Web3 项目 Web3项目 参与项目 项目参与 参与 Web3 项目 Web3赚钱" },
+  { id: "build", name: "项目建设", description: "寻找适合自己项目的 Web3 开发资助", keywords: "Web3 项目 Web3项目 建设项目 Web3 建设 开发者 grant grants 以太坊 Ethereum" },
+] as const;
+
+export type WealthSection = "methods" | "mindset";
+export type WealthTopic = (typeof wealthTopics)[number]["id"];
+export type WealthItem = {
+  id: string;
+  topic: WealthTopic | "mindset";
+  title: string;
+  description: string;
+  keywords: string;
+  image: string;
+  href: string;
+  source?: string;
+  publishedOn?: string;
+  feature?: { heading: string; value: string; label: string; note: string };
+  startsOn?: string;
+  channel?: string;
+  condition?: string;
+  reward?: string;
+  rewardNote?: string;
+  start?: number;
+  end?: number;
+  deadline?: string;
+};
+
+export function wealthHref(item: WealthItem) {
+  return item.topic === "mindset" ? item.href : "/wealth/" + item.id;
+}
+
+export function wealthShareText(item: WealthItem, now: number) {
+  const status = wealthStatus(item, now);
+  const time = item.deadline
+    ? [status === "ended" ? "本期已结束" : status === "upcoming" ? "即将开始" : "活动进行中",
+      "开始时间　" + item.startsOn, "截止时间　" + item.deadline + "（北京时间）"]
+    : ["各项目单独规定截止日期和参与条件。"];
+  return [item.title, ...time, item.description].join("\n");
+}
+
+function normalize(text: string) {
+  return text.normalize("NFKC").toLowerCase().replace(/[\s,，]/g, "");
+}
+
+export function matchesWealthItem(item: WealthItem, query: string) {
+  const topic = wealthTopics.find(entry => entry.id === item.topic);
+  const tags = topic ? topic.name + " " + topic.keywords + " 财富方式 赚钱方法 怎么赚钱 如何赚钱" : "财富思维 赚钱思维";
+  const text = normalize([item.title, item.description, item.keywords, item.source, item.deadline, tags].join(" "));
+  // Separate the task from the platform even when written together, e.g. 复星返现.
+  const parts = query.normalize("NFKC").split(/\s+|(Web3|券商|开户|入金|返现|奖励|刷交易量|交易量|成交量|交易赛|抽奖|悬赏|项目|资助|活动)/i);
+  return parts.filter(Boolean).every(term => text.includes(normalize(term)));
+}
+
+export function wealthStatus(item: WealthItem, now: number) {
+  if (item.start !== undefined && now < item.start) return "upcoming";
+  if (item.end !== undefined && now > item.end) return "ended";
+  return item.end === undefined ? "guide" : "active";
+}
+
+export function selectWealthItems(items: WealthItem[], topic: string, query: string, now: number) {
+  return items.filter(item => (!topic || topic === item.topic) && matchesWealthItem(item, query))
+    .sort((a, b) => {
+      const rank = { active: 0, guide: 1, upcoming: 2, ended: 3 };
+      const status = wealthStatus(a, now);
+      const order = rank[status] - rank[wealthStatus(b, now)];
+      if (order) return order;
+      if (status === "upcoming") return (a.start ?? 0) - (b.start ?? 0);
+      return ((a.end ?? 0) - (b.end ?? 0)) * (status === "ended" ? -1 : 1);
+    });
+}

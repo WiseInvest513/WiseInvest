@@ -11,7 +11,7 @@ import vipEntry from "./vip-entry.module.css";
 const navigation = [
   { title: "学习与工具", links: [
     ["新手入门", "/start"], ["学习路线", "/roadmap"], ["文章目录", "/articles"], ["产品平台", "/platforms"],
-    ["投资工具", "/tools"], ["产品福利指南", "/get"], ["福利中心", "/perk"], ["VIP 中心", "/vip"],
+    ["投资工具", "/tools"], ["产品福利指南", "/get"], ["福利中心", "/perk"], ["财富中心", "/wealth"], ["VIP 中心", "/vip"],
   ] },
   { title: "热门教程", links: [
     ["指数投资", "/articles/index"], ["港美股券商开户", "/articles/broker"],

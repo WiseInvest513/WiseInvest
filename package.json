@@ -14,7 +14,7 @@
     "prebuild": "npm run article:validate && npm run article:images && npm run calendar:validate",
     "article:draft": "node scripts/article-draft.mjs",
     "article:validate": "node scripts/validate-articles.mjs && node scripts/sync-article-routes.mjs --check && npm run article:discovery-check",
-    "article:discovery-check": "node --test tests/article-learning-catalog.test.mjs tests/article-reading-recommendations.test.mjs",
+    "article:discovery-check": "node --test tests/article-learning-catalog.test.mjs tests/article-reading-recommendations.test.mjs tests/wealth-seo.test.mjs",
     "article:images": "node scripts/generate-article-image-metadata.mjs",
     "article:audit": "node scripts/audit-article-list-metadata.mjs",
     "build": "next build",

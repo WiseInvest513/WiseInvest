@@ -134,6 +134,8 @@ model User {
   contentEvents         ContentEvent[]
   contentItems          UserContentItem[]
   topicFollows          UserTopicFollow[]
+  inboxReads            UserInboxRead[]
+  inboxPreference       UserInboxPreference?
   articleProgress       UserArticleProgress[]
   seriesProgress        UserSeriesProgress[]
   vipExchangeRecords    VipExchangeRecord[]
@@ -399,6 +401,26 @@ model UserTopicFollow {
 
   @@id([userId, topicId])
   @@map("user_topic_follows")
+}
+
+model UserInboxRead {
+  userId     String   @map("user_id")
+  messageKey String   @map("message_key")
+  readAt     DateTime @default(now()) @map("read_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, messageKey])
+  @@map("user_inbox_reads")
+}
+
+model UserInboxPreference {
+  userId String  @id @map("user_id")
+  muted  Boolean @default(false)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_inbox_preferences")
 }
 
 model UserArticleProgress {

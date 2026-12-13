@@ -1,3 +1,6 @@
+import { wealthMethods } from "@/lib/wealth-methods";
+import { wealthHref } from "@/lib/wealth";
+import { wealthSections } from "@/lib/wealth-seo";
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/config";
 import { tools } from "@/lib/data";
@@ -34,6 +37,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/ipo`, priority: 0.75, changeFrequency: "weekly" as const },
     { url: `${baseUrl}/aboutme`, priority: 0.6, changeFrequency: "monthly" as const },
     { url: `${baseUrl}/perk`, priority: 0.6, changeFrequency: "monthly" as const },
+    ...wealthMethods.map(item => ({ url: siteConfig.url(wealthHref(item)), priority: 0.65, changeFrequency: "weekly" as const })),
+    ...Object.values(wealthSections).map(({ path, priority, changeFrequency }) => ({ url: siteConfig.url(path), priority, changeFrequency })),
     { url: `${baseUrl}/card`, priority: 0.6, changeFrequency: "monthly" as const },
   ];
 

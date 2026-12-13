@@ -5,6 +5,7 @@ import Link, { useLinkStatus } from "next/link";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { Sparkles, Calendar as CalendarIcon, Menu, X, Search, UserCircle, Crown } from "lucide-react";
+import { AccountMenu } from "@/components/account-menu";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { WiseWordmark } from "@/components/wise-wordmark";
 import { type Tool } from "@/lib/data";
@@ -43,6 +44,7 @@ const navItemsBefore = [
 
 const navItemsAfter = [
   { label: "福利中心", href: "/perk" },
+  { label: "财富中心", href: "/wealth" },
   { label: "关于我", href: "/aboutme" },
 ];
 
@@ -240,24 +242,12 @@ export function Navbar() {
             <button onClick={() => setEventCalendarOpen(true)} className="hidden xl:inline-flex p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" title="重要事件日历">
               <CalendarIcon className="h-4 w-4 text-amber-600 dark:text-amber-400" />
             </button>
-            <Link
-              href="/account"
-              prefetch={false}
-              className="flex h-9 w-9 items-center justify-center rounded-xl transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 max-[360px]:w-8"
-              title={accountUser?.name ? `个人中心 · ${accountUser.name}` : "个人中心"}
-              aria-label="个人中心"
-            >
-              {accountUser?.image ? (
-                <img
-                  src={accountUser.image}
-                  alt=""
-                  referrerPolicy="no-referrer"
-                  className="h-6 w-6 rounded-full object-cover ring-1 ring-slate-200 dark:ring-slate-700"
-                />
-              ) : (
+            {accountUser ? <AccountMenu user={accountUser} onOpen={() => setMobileMenuOpen(false)} /> : (
+              <Link href="/account" prefetch={false} aria-label="个人中心" title="个人中心"
+                className="flex h-9 w-9 items-center justify-center rounded-xl transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 max-[360px]:w-8">
                 <UserCircle className="h-4 w-4 text-slate-600 dark:text-slate-300" />
-              )}
-            </Link>
+              </Link>
+            )}
             <div className="hidden sm:block"><ThemeToggle /></div>
           </div>
         </div>

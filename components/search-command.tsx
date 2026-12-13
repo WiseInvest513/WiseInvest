@@ -33,6 +33,7 @@ import { getArticleRoute } from "@/lib/article-routes";
 import { articleCategoryIcons } from "@/lib/article-icons";
 import { platforms, getPlatformHref, getPlatformCategory } from "@/lib/platforms";
 import { getSearchResults, type SearchEntry, type SearchGroup } from "@/lib/site-search";
+import { getWealthSearchLinks } from "@/lib/wealth-methods";
 import { quickAnswerItems, starterPaths } from "@/lib/get-started";
 import { getSafeExternalUrl } from "@/lib/security/external-links";
 import {
@@ -62,6 +63,7 @@ const categoryNames = new Map(categories.map(category => [category.id, category.
 const groupTones: Record<SearchGroup, string> = {
   "常用入口": "blue",
   "产品专题": "blue",
+  "财富中心": "orange",
   "新手问题": "green",
   "文章教程": "blue",
   "福利产品": "orange",
@@ -372,7 +374,12 @@ export function SearchCommand({
   }, [articles]);
 
   const { items: filteredItems, highlightTerms, groups: resultGroups, articleCount } = useMemo(
-    () => getSearchResults(searchItems, search, { expandedGroups }), [searchItems, search, expandedGroups],
+    () => {
+      const wealthItems: SearchItem[] = getWealthSearchLinks(search).map(item => ({
+        ...item, icon: item.id === "wealth-mindset" ? BookOpen : Coins,
+      }));
+      return getSearchResults([...searchItems, ...wealthItems], search, { expandedGroups });
+    }, [searchItems, search, expandedGroups],
   );
 
   const query = search.trim();

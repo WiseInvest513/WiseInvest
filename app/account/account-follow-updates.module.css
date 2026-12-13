@@ -147,3 +147,21 @@
   .panel { padding: 14px; }
   .manage, .topicChoice, .topicLink, .error button { min-height: 44px; }
 }
+
+.inbox, .more, .actions, .actions button, .close { display:flex; align-items:center; gap:7px; }
+.count { padding:2px 6px; border-radius:16px; color:white; background:#c3394a; font-size:12px; }
+.dot { width:7px; height:7px; background:#dc4653; border-radius:50%; }
+.more, .actions button { font-weight:620; color:var(--sample-blue-ink); font-size:13px; min-height:36px; }
+.more { margin-top:9px; }
+.dialog { margin:auto; width:min(460px,calc(100vw - 30px)); max-height:82dvh; background:var(--sample-paper); border-radius:17px; color:var(--sample-ink); border:1px solid var(--sample-line); padding:0; box-shadow:0 18px 60px #13204945; overscroll-behavior:contain; }
+.dialog::backdrop { background:#11204077; backdrop-filter:blur(3px); }
+:global(body):has(.dialog[open]) { overflow:hidden; }
+.dialogBody { padding:0 19px 16px; }
+.dialog .header { position:sticky; top:0; padding-block:13px; background:var(--sample-paper); border-bottom:1px solid var(--sample-line); margin-bottom:8px; }
+.dialog .topicChoice { min-height:40px; font-size:13px; }
+.dialog .item { padding-block:13px; }
+.close { justify-content:center; width:34px; height:36px; border-radius:8px; }
+.close:hover { background:var(--sample-soft); }
+.actions { justify-content:space-between; color:var(--sample-muted); font-size:13px; }
+.panel button:disabled { opacity:.56; cursor:default; }
+@media(max-width:380px){ .header { gap:5px; } .header h2 { font-size:14px; } .manage { padding:4px 7px; } }

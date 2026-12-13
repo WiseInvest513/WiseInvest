@@ -1,23 +1,19 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Bell, Check, Plus, SlidersHorizontal } from "lucide-react";
-import type {
-  AccountFollowSnapshot,
-  AccountFollowTopic,
-} from "@/lib/account-follow-updates";
+import { ArrowRight, Bell, BellOff, Check, CheckCheck, Mail, Plus, SlidersHorizontal, X } from "lucide-react";
+import type { AccountFollowSnapshot, AccountFollowTopic } from "@/lib/account-follow-updates";
+import type { InboxMessage, InboxSnapshot } from "@/lib/account-inbox";
 import styles from "./account-follow-updates.module.css";
 
-const endpoint = "/api/account/follow-updates";
-
-async function readFollowSnapshot(response: Response): Promise<AccountFollowSnapshot> {
-  const data = await response.json().catch(() => null) as AccountFollowSnapshot | null;
-  if (!response.ok || !Array.isArray(data?.followedTopicIds) || !Array.isArray(data.updates)) {
-    throw new Error("Invalid follow updates response");
-  }
-  return data;
+const endpoint = "/api/account/inbox";
+async function snapshotRequest(options: RequestInit) {
+  const response = await fetch(endpoint, { cache: "no-store", ...options });
+  if (!response.ok) throw new Error("Inbox request failed");
+  return await response.json() as InboxSnapshot;
 }
 
 export function AccountFollowUpdatesPanel({ topics, previewData }: {
@@ -25,134 +21,147 @@ export function AccountFollowUpdatesPanel({ topics, previewData }: {
   previewData?: AccountFollowSnapshot;
 }) {
   const headingId = useId();
-  const optionsId = useId();
-  const [snapshot, setSnapshot] = useState<AccountFollowSnapshot | null>(previewData ?? null);
+  const params = useSearchParams();
+  const requested = params?.get("panel");
+  const dialog = useRef<HTMLDialogElement>(null);
   const [editing, setEditing] = useState(false);
   const [retry, setRetry] = useState(0);
-  const [pendingTopic, setPendingTopic] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
+  const [snapshot, setSnapshot] = useState<InboxSnapshot | null>(() => {
+    if (!previewData) return null;
+    const messages: InboxMessage[] = previewData.updates.filter(u => previewData.followedTopicIds.includes(u.topicId))
+      .map((u, index) => ({ ...u, key: u.href, read: index > 0, kind: u.kind === "updated" ? "有更新" : "新发布",
+        source: topics.find(topic => topic.id === u.topicId)?.title ?? "" }));
+    return { followedTopicIds: previewData.followedTopicIds, muted: false, unread: Math.min(messages.length, 1), messages };
+  });
+
+  function show(manage: boolean) {
+    setEditing(manage);
+    if (!dialog.current?.open) dialog.current?.showModal();
+  }
+  useEffect(() => {
+    if (requested === "inbox" || requested === "following") show(requested === "following");
+    else dialog.current?.close();
+  }, [requested]);
 
   useEffect(() => {
     if (previewData) return;
     const controller = new AbortController();
-    fetch(endpoint, { cache: "no-store", signal: controller.signal })
-      .then(readFollowSnapshot)
-      .then(data => {
-        if (!controller.signal.aborted) setSnapshot(data);
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) setError("暂时无法读取关注，请稍后重试。");
-      });
+    snapshotRequest({ signal: controller.signal })
+      .then(data => { if (!controller.signal.aborted) setSnapshot(data); })
+      .catch(() => { if (!controller.signal.aborted) setError("暂时无法读取消息，请稍后重试。"); });
     return () => controller.abort();
   }, [previewData, retry]);
 
   const selected = snapshot?.followedTopicIds ?? [];
-  const followed = topics.filter(topic => selected.includes(topic.id));
-  const updates = (snapshot?.updates ?? []).filter(update => selected.includes(update.topicId)).slice(0, 3);
+  const followed = topics.filter(t => selected.includes(t.id));
+  const messages = snapshot?.messages ?? [];
+  const unread = messages.filter(m => !m.read);
+  const count = snapshot?.unread ?? 0;
 
-  async function toggleTopic(topicId: string) {
-    if (!snapshot || pendingTopic) return;
-    const isFollowed = selected.includes(topicId);
-    setEditing(true);
+  async function change(command: { read: string[] } | { muted: boolean } | { topicId: string; followed: boolean }) {
+    if (!snapshot || (pending && !("read" in command))) return;
     setError("");
     if (previewData) {
-      setSnapshot({
-        ...snapshot,
-        followedTopicIds: isFollowed ? selected.filter(id => id !== topicId) : [...selected, topicId],
-      });
+      const changed = messages.map(m => "read" in command && command.read.includes(m.key) ? { ...m, read: true } : m);
+      const muted = "muted" in command ? command.muted : snapshot.muted;
+      const ids = "followed" in command ? command.followed ? [...selected, command.topicId] : selected.filter(id => id !== command.topicId) : selected;
+      setSnapshot({ muted, followedTopicIds: ids, messages: changed, unread: muted ? 0 : changed.filter(m => !m.read).length });
       return;
     }
-
-    setPendingTopic(topicId);
+    setPending(true);
+    const options = { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(command), keepalive: true };
     try {
-      const response = await fetch(endpoint, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ topicId, followed: !isFollowed }),
-      });
-      setSnapshot(await readFollowSnapshot(response));
+      if ("topicId" in command) {
+        const response = await fetch("/api/account/follow-updates", options);
+        if (!response.ok) throw new Error("Follow update failed");
+        setSnapshot(await snapshotRequest({}));
+      } else {
+        setSnapshot(await snapshotRequest(options));
+      }
+      window.dispatchEvent(new Event("wise-inbox-change"));
     } catch {
-      setError("暂时无法更新关注，请稍后重试。");
+      setError("未能保存，请重试。");
     } finally {
-      setPendingTopic(null);
+      setPending(false);
     }
   }
+  const choices = <div className={styles.topicList}>
+    {topics.map(topic => {
+      const on = selected.includes(topic.id);
+      return <button type="button" className={styles.topicChoice} key={topic.id} aria-pressed={on} disabled={pending}
+        onClick={() => void change({ topicId: topic.id, followed: !on })}>
+        {topic.icon && <Image src={topic.icon} alt="" width={18} height={18} unoptimized />}
+        {topic.title}{on ? <Check size={13} /> : <Plus size={13} />}
+      </button>;
+    })}
+  </div>;
+  const notice = error ? <div className={styles.error} role="alert">{error}
+    <button type="button" onClick={() => { setError(""); setRetry(v => v + 1); }}>重试</button></div>
+    : !snapshot ? <p className={styles.empty} role="status">正在读取关注的更新…</p> : null;
+  const list = (items: InboxMessage[]) => items.length ? <ul className={styles.updates}>
+    {items.map(m => <li key={m.key}>
+      <Link href={m.href} prefetch={false} className={styles.item}
+        onClick={() => { if (!m.read) void change({ read: [m.key] }); }}>
+        <span className={styles.itemBody}>
+          <span className={styles.itemMeta}>
+            {!m.read && <span className={styles.dot} aria-label="未读" />}
+            <span className={styles.kind} data-kind={m.kind === "有更新" ? "updated" : ""}>{m.kind}</span>
+            {m.source}<time dateTime={m.date}>{m.date.slice(5).replace("-", "/")}</time>
+          </span>
+          <strong>{m.title}</strong>
+        </span><ArrowRight size={15} className={styles.arrow} />
+      </Link>
+    </li>)}
+  </ul> : <p className={styles.empty}>{followed.length ? "关注的主题近 30 天没有新发布或有更新的文章，也没有进行中的活动。" : "关注感兴趣的主题，或收藏文章、系列与分类，有更新时在这里查看。"}</p>;
 
-  return (
-    <section className={styles.panel} aria-labelledby={headingId} aria-busy={(!snapshot && !error) || Boolean(pendingTopic)}>
-      <header className={styles.header}>
-        <span className={styles.headingIcon}><Bell size={18} aria-hidden="true" /></span>
-        <h2 id={headingId}>我关注的更新</h2>
-        {snapshot && followed.length > 0 && (
-          <button className={styles.manage} type="button" aria-expanded={editing} aria-controls={optionsId}
-            onClick={() => setEditing(value => !value)}>
-            {editing ? <Check size={15} aria-hidden="true" /> : <SlidersHorizontal size={15} aria-hidden="true" />}
-            {editing ? "完成" : "管理关注"}
+  return <section className={styles.panel} aria-labelledby={headingId}>
+    <header className={styles.header}>
+      <h2 id={headingId}><button type="button" className={styles.inbox} onClick={() => show(false)}>
+        <span className={styles.headingIcon}><Mail size={18} /></span>站内信
+        {count > 0 && <span className={styles.count} aria-label={count + " 条未读"}>{count}</span>}
+      </button></h2>
+      <button type="button" className={styles.manage} onClick={() => show(true)}><SlidersHorizontal size={15} />管理关注</button>
+    </header>
+    {notice}
+    {snapshot && <>
+      {followed.length ? <div className={styles.topicList}>{followed.map(t =>
+        <Link className={styles.topicLink} key={t.id} href={t.href}>{t.title}</Link>)}</div> : choices}
+      {list(messages.slice(0, 3))}
+      {messages.length > 0 && <button className={styles.more} type="button" onClick={() => show(false)}>查看全部站内信 <ArrowRight size={14} /></button>}
+    </>}
+    <dialog ref={dialog} className={styles.dialog} aria-label={editing ? "关注管理" : "站内信"}
+      onClick={e => { if (e.target === e.currentTarget) dialog.current?.close(); }}
+      onClose={() => {
+        const url = new URL(window.location.href);
+        if (url.searchParams.has("panel")) {
+          url.searchParams.delete("panel");
+          window.history.replaceState(null, "", url);
+        }
+      }}>
+      <div className={styles.dialogBody}>
+        <header className={styles.header}>
+          <h2>{editing ? "关注管理" : "站内信"}</h2>
+          <button className={styles.manage} type="button" onClick={() => setEditing(!editing)}>
+            {editing ? "返回站内信" : "管理关注"}</button>
+          <button className={styles.close} type="button" aria-label="关闭" onClick={() => dialog.current?.close()}><X size={18} /></button>
+        </header>
+        {notice}
+        {snapshot && (editing ? <>
+          <p className={styles.empty}>选择想跟进的主题。已收藏的分类、系列和文章也会自动提醒，重复内容只显示一次。</p>
+          {choices}
+          <button type="button" className={styles.more} disabled={pending} onClick={() => void change({ muted: !snapshot.muted })}>
+            {snapshot.muted ? <><Bell size={15} />开启未读提醒</> : <><BellOff size={15} />关闭未读提醒</>}
           </button>
-        )}
-      </header>
-
-      {error && (
-        <div className={styles.error} role="alert">
-          <span>{error}</span>
-          {!snapshot && <button type="button" onClick={() => { setError(""); setRetry(value => value + 1); }}>重试</button>}
-        </div>
-      )}
-      {!snapshot && !error && <p className={styles.empty} role="status">正在读取关注的更新…</p>}
-
-      {snapshot && (
-        <>
-          {followed.length === 0 && <p className={styles.empty}>选几个关注的主题，有新文章或文章更新时就能在这里看到。</p>}
-          <fieldset id={optionsId} className={styles.options} hidden={!editing && followed.length > 0} disabled={Boolean(pendingTopic)}>
-            <legend className="sr-only">选择关注主题</legend>
-            <div className={styles.topicList}>
-              {topics.map(topic => {
-                const isFollowed = selected.includes(topic.id);
-                return (
-                  <button className={styles.topicChoice} type="button" key={topic.id} aria-pressed={isFollowed}
-                    onClick={() => void toggleTopic(topic.id)}>
-                    {topic.icon && <Image src={topic.icon} alt="" width={16} height={16} unoptimized />}
-                    {topic.title}
-                    {isFollowed ? <Check size={12} aria-hidden="true" /> : <Plus size={12} aria-hidden="true" />}
-                  </button>
-                );
-              })}
-            </div>
-          </fieldset>
-          {!editing && followed.length > 0 && (
-            <ul className={styles.topicList} aria-label="已关注的主题">
-              {followed.map(topic => (
-                <li key={topic.id}>
-                  <Link href={topic.href} prefetch={false} className={styles.topicLink}>
-                    {topic.icon && <Image src={topic.icon} alt="" width={16} height={16} unoptimized />}{topic.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-          {updates.length > 0 ? (
-            <ul className={styles.updates}>
-              {updates.map(update => (
-                <li key={update.href}>
-                  <Link href={update.href} prefetch={false} className={styles.item}>
-                    <span className={styles.itemBody}>
-                      <span className={styles.itemMeta}>
-                        <span className={styles.kind} data-kind={update.kind}>
-                          {update.kind === "updated" ? "有更新" : "新发布"}
-                        </span>
-                        <span>{topics.find(topic => topic.id === update.topicId)?.title}</span>
-                        <time dateTime={update.date}>{update.date.slice(5).replace("-", "/")}</time>
-                      </span>
-                      <strong>{update.title}</strong>
-                    </span>
-                    <ArrowRight size={15} className={styles.arrow} aria-hidden="true" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          ) : followed.length > 0 ? <p className={styles.empty}>关注的主题近 30 天没有新发布或有更新的文章。</p> : null}
-        </>
-      )}
-    </section>
-  );
+        </> : <>
+          <div className={styles.actions}><span>{snapshot.muted ? "未读提醒已关闭" : unread.length + " 条未读"}</span>
+            <button type="button" disabled={!unread.length || pending} onClick={() => void change({ read: unread.map(m => m.key) })}>
+              <CheckCheck size={15} />全部已读</button>
+          </div>
+          {list(messages)}
+        </>)}
+      </div>
+    </dialog>
+  </section>;
 }

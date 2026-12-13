@@ -1,6 +1,6 @@
 import { platforms, type Platform } from "./platforms";
 
-export type SearchGroup = "常用入口" | "产品专题" | "新手问题" | "文章教程" | "福利产品" | "虚拟 U 卡" | "工具";
+export type SearchGroup = "常用入口" | "产品专题" | "财富中心" | "新手问题" | "文章教程" | "福利产品" | "虚拟 U 卡" | "工具";
 
 export type SearchEntry = {
   id: string;
@@ -13,10 +13,10 @@ export type SearchEntry = {
   articleId?: string;
 };
 
-const defaultGroups: SearchGroup[] = ["常用入口", "产品专题", "新手问题", "文章教程", "福利产品", "虚拟 U 卡", "工具"];
-const productGroups: SearchGroup[] = ["产品专题", "文章教程", "福利产品", "虚拟 U 卡", "新手问题", "工具", "常用入口"];
+const defaultGroups: SearchGroup[] = ["常用入口", "产品专题", "财富中心", "新手问题", "文章教程", "福利产品", "虚拟 U 卡", "工具"];
+const productGroups: SearchGroup[] = ["产品专题", "财富中心", "文章教程", "福利产品", "虚拟 U 卡", "新手问题", "工具", "常用入口"];
 const genericAliases = new Set(["冷钱包", "钱包卡"]);
-const previewLimits: Record<SearchGroup, number> = { "产品专题": 3, "文章教程": 5, "福利产品": 2, "虚拟 U 卡": 2, "新手问题": 2, "工具": 3, "常用入口": 2 };
+const previewLimits: Record<SearchGroup, number> = { "产品专题": 3, "财富中心": 2, "文章教程": 5, "福利产品": 2, "虚拟 U 卡": 2, "新手问题": 2, "工具": 3, "常用入口": 2 };
 type SearchOptions = { preview?: boolean; expandedGroups?: SearchGroup[] };
 const normalize = (value: string) => value.normalize("NFKC").trim().toLowerCase().replace(/\s+/g, " ");
 const escapePattern = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -72,6 +72,7 @@ const actionTerms = [
   ["出金", "提现", "转出", "withdraw"],
   ["邀请码", "推荐码", "返佣", "福利", "referral"],
   ["手续费", "费率", "费用", "fee"],
+  ["交易量", "刷量", "成交额", "交易赛", "交易大赛", "抽奖大赛"],
   ["对比", "比较", "区别", "vs"],
 ];
 

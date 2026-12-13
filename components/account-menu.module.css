@@ -1,0 +1,24 @@
+.root { position:relative; flex:none; color:var(--sample-ink); }
+.trigger { position:relative; display:grid; place-items:center; width:36px; height:36px; border-radius:50%; }
+.trigger:hover, .trigger[aria-expanded=true] { background:var(--sample-blue-tint); box-shadow:0 0 0 2px var(--sample-blue-line); }
+.trigger img, .identity img { width:25px; height:25px; border-radius:50%; object-fit:cover; }
+.badge { display:inline-grid; place-items:center; color:white; background:#ca3346; border-radius:16px; min-width:17px; padding:1px 5px; font-size:11px; line-height:15px; font-weight:700; }
+.trigger .badge { position:absolute; right:-4px; top:-3px; box-shadow:0 0 0 2px var(--sample-paper); }
+.flyout { position:absolute; top:100%; right:-5px; padding-top:11px; width:min(248px,calc(100vw - 80px)); z-index:2; }
+.menu { background:var(--sample-paper); padding:7px; border-radius:15px; border:1px solid var(--sample-line); box-shadow:0 14px 44px #14244a26,0 1px 5px #1121440d; max-height:calc(100dvh - 82px); overflow:auto; overscroll-behavior:contain; }
+.identity, .link { display:flex; align-items:center; gap:11px; padding:0 12px; font-size:14px; }
+.identity { padding-block:10px 14px; margin-bottom:6px; border-bottom:1px solid var(--sample-line); }
+.identity strong { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.identity img { flex:none; width:33px; height:33px; }
+.link { min-height:38px; border-radius:9px; font-weight:530; color:var(--sample-ink); }
+.link:hover,.link:focus-visible { color:var(--sample-blue-ink); background:var(--sample-blue-tint); }
+.link svg:first-child { color:var(--sample-blue-ink); }
+.link:nth-of-type(4) svg:first-child,.link:nth-of-type(7) svg:first-child { color:var(--sample-yellow-ink); }
+.link:nth-of-type(5) svg:first-child { color:var(--sample-green-ink); }
+.link svg:last-child { color:var(--sample-muted); opacity:.55; }
+.link > :last-child { margin-left:auto; }
+.exit { margin-top:6px; border-top:1px solid var(--sample-line); padding-top:6px; }
+.exit button { width:100%; justify-content:flex-start; border:none; border-radius:9px; padding:0 12px; color:var(--sample-red-ink); box-shadow:none; }
+.exit button:hover { background:var(--sample-red-tint); }
+@media(max-width:640px){ .link, .exit button { min-height:44px; } }
+@media(max-width:360px){ .trigger { width:32px; height:32px; } }
