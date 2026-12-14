@@ -6,6 +6,7 @@ import { fundHref, fundMapPath, fundMenu, fundSelection } from "@/lib/fund-flow-
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
+  ArrowUpRight,
   Banknote,
   ChevronDown,
   CreditCard,
@@ -23,7 +24,9 @@ import {
 import { cn } from "@/lib/utils";
 import { ProtectedContentLink, useContentAccessGate } from "@/components/content-access-gate";
 import { getLockedContentHint } from "@/lib/content-access";
-import { getMapArticleSeries, getSeriesReadingState, type SeriesArticle } from "@/lib/article-series";
+import type { SeriesArticle } from "@/lib/article-series";
+import { getArticleRoute } from "@/lib/article-routes";
+import { getPlatformHref, getRoadmapPlatform } from "@/lib/platforms";
 import { getRegistrationChannel, type ChannelId } from "@/lib/registration-channels";
 import { RoadmapLearning } from "@/components/roadmap-learning";
 import { VipDiscoveryCard } from "@/components/vip-discovery-card";
@@ -36,6 +39,7 @@ type NodeKind =
   | "us-bank"
   | "us-broker"
   | "hk-broker"
+  | "sg-broker"
   | "a-broker"
   | "onchain-broker"
   | "exchange"
@@ -100,30 +104,6 @@ const graphWidth = 1200;
 const graphHeight = 760;
 const overviewSize = 1290;
 
-const articleHref = {
-  wise: "/articles/wise-account-opening-guide",
-  ifast: "/articles/ifast-global-bank-account-opening",
-  starryblu: "/articles/starryblu-account-and-card-guide",
-  hsbcHk: "/articles/hsbc-one-account-opening-and-fees",
-  bochk: "/articles/bank-of-china-hong-kong-account-opening",
-  zaBank: "/articles/za-bank-transfers-cards-and-investing",
-  airstar: "/articles/elebank-account-opening",
-  ibkr: "/articles/interactive-brokers-account-opening",
-  schwab: "/articles/charles-schwab-account-opening",
-  firstrade: "/articles/firstrade-account-opening",
-  fosun: "/articles/fosun-securities-account-opening",
-  chief: "/articles/chief-securities-account-opening",
-  tengda: "/articles/gigamoney-account-opening-and-funding",
-  binance: "/articles/how-to-buy-crypto-on-binance",
-  okx: "/articles/how-to-buy-crypto-on-okx",
-  bitgetExchange: "/articles/bitget-registration-and-funding",
-  bybit: "/articles/bybit-registration-and-eligibility",
-  bitgetWallet: "/articles/bitget-wallet-card-eligibility-and-application",
-  safepal: "/articles/safepal-fiat24-card-guide",
-  biyapay: "/articles/biyapay-stock-trading-and-remittance",
-  stockcoin: "/articles/stockcoin-hong-kong-ipo-guide",
-} as const;
-
 const nodeKinds: Record<
   NodeKind,
   { label: string; color: string; bg: string; dot: string; icon: LucideIcon }
@@ -165,6 +145,13 @@ const nodeKinds: Record<
   },
   "hk-broker": {
     label: "港资券商",
+    color: "text-teal-700",
+    bg: "bg-teal-50 border-teal-200",
+    dot: "#14b8a6",
+    icon: Banknote,
+  },
+  "sg-broker": {
+    label: "新加坡券商",
     color: "text-teal-700",
     bg: "bg-teal-50 border-teal-200",
     dot: "#14b8a6",
@@ -236,7 +223,7 @@ const routeCategories: { id: RouteCategoryId; label: string; description: string
 
 function channelNode(channelId: ChannelId, node: Omit<FlowNode, "label" | "icon" | "href">): FlowNode {
   const channel = getRegistrationChannel(channelId);
-  return { ...node, label: channel.name, icon: channel.iconSrc, href: channel.tutorial };
+  return { ...node, label: channel.name, icon: channel.iconSrc };
 }
 
 const nodes: FlowNode[] = [
@@ -245,45 +232,45 @@ const nodes: FlowNode[] = [
   { id: "ccb", label: "建行", subtitle: "承接", kind: "domestic-bank", icon: `${iconBase}/ccb.jpeg`, x: 190, y: 500 },
   { id: "cmb", label: "招商", subtitle: "承接", kind: "domestic-bank", icon: `${iconBase}/cmb.jpeg`, x: 280, y: 620 },
 
-  { id: "ifast", label: "iFast", subtitle: "中转", kind: "transfer-card", icon: `${iconBase}/ifast.jpeg`, href: articleHref.ifast, x: 420, y: 125 },
-  { id: "wise", label: "Wise", subtitle: "中转", kind: "transfer-card", icon: `${iconBase}/wise.jpeg`, href: articleHref.wise, x: 560, y: 95 },
-  { id: "starryblu", label: "StarryBlu", subtitle: "中转 / U 卡", kind: "transfer-card", icon: `${iconBase}/starryblu.jpeg`, href: articleHref.starryblu, x: 700, y: 125 },
+  { id: "ifast", label: "iFast", subtitle: "中转", kind: "transfer-card", icon: `${iconBase}/ifast.jpeg`, x: 420, y: 125 },
+  { id: "wise", label: "Wise", subtitle: "中转", kind: "transfer-card", icon: `${iconBase}/wise.jpeg`, x: 560, y: 95 },
+  { id: "starryblu", label: "StarryBlu", subtitle: "中转 / U 卡", kind: "transfer-card", icon: `${iconBase}/starryblu.jpeg`, x: 700, y: 125 },
 
-  { id: "hsbc-hk", label: "汇丰香港", subtitle: "港卡", kind: "hk-bank", icon: `${iconBase}/hsbc-hk.jpeg`, href: articleHref.hsbcHk, x: 380, y: 260 },
-  { id: "bochk", label: "中银香港", subtitle: "港卡", kind: "hk-bank", icon: `${iconBase}/bochk.jpeg`, href: articleHref.bochk, x: 505, y: 285 },
-  { id: "za-bank", label: "众安", subtitle: "微信支付", kind: "hk-bank", icon: `${iconBase}/za-bank.jpeg`, href: articleHref.zaBank, x: 630, y: 285 },
-  { id: "airstar", label: "天星", subtitle: "港卡", kind: "hk-bank", icon: `${iconBase}/airstar.jpeg`, href: articleHref.airstar, x: 755, y: 260 },
+  { id: "hsbc-hk", label: "汇丰香港", subtitle: "港卡", kind: "hk-bank", icon: `${iconBase}/hsbc-hk.jpeg`, x: 380, y: 260 },
+  { id: "bochk", label: "中银香港", subtitle: "港卡", kind: "hk-bank", icon: `${iconBase}/bochk.jpeg`, x: 505, y: 285 },
+  { id: "za-bank", label: "众安", subtitle: "微信支付", kind: "hk-bank", icon: `${iconBase}/za-bank.jpeg`, x: 630, y: 285 },
+  { id: "airstar", label: "大象银行", subtitle: "原天星银行", kind: "hk-bank", icon: `${iconBase}/airstar.jpeg`, x: 755, y: 260 },
 
   { id: "east-west", label: "华美", subtitle: "美卡", kind: "us-bank", icon: `${iconBase}/east-west.jpeg`, x: 870, y: 125 },
   { id: "hsbc-us", label: "汇丰美国", subtitle: "美卡", kind: "us-bank", icon: `${iconBase}/hsbc-us.jpeg`, x: 1010, y: 190 },
 
-  { id: "ibkr", label: "盈透", subtitle: "美资券商", kind: "us-broker", icon: `${iconBase}/ibkr.jpeg`, href: articleHref.ibkr, x: 930, y: 335 },
-  { id: "schwab", label: "嘉信", subtitle: "美资券商", kind: "us-broker", icon: `${iconBase}/schwab.jpeg`, href: articleHref.schwab, x: 1040, y: 420 },
-  { id: "firstrade", label: "第一", subtitle: "美资券商", kind: "us-broker", icon: `${iconBase}/firstrade.jpeg`, href: articleHref.firstrade, x: 930, y: 505 },
+  { id: "ibkr", label: "盈透", subtitle: "美资券商", kind: "us-broker", icon: `${iconBase}/ibkr.jpeg`, x: 930, y: 335 },
+  { id: "schwab", label: "嘉信", subtitle: "美资券商", kind: "us-broker", icon: `${iconBase}/schwab.jpeg`, x: 1040, y: 420 },
+  { id: "firstrade", label: "第一", subtitle: "美资券商", kind: "us-broker", icon: `${iconBase}/firstrade.jpeg`, x: 930, y: 505 },
   channelNode("bbae", { id: "bbae", subtitle: "美资券商", kind: "us-broker", x: 1050, y: 505 }),
 
   { id: "tiger", label: "老虎", subtitle: "港资券商", kind: "hk-broker", icon: `${iconBase}/tiger.jpeg`, x: 810, y: 365 },
   { id: "futu", label: "富途", subtitle: "港资券商", kind: "hk-broker", icon: `${iconBase}/futu.jpeg`, x: 860, y: 470 },
   { id: "longbridge", label: "长桥", subtitle: "港资券商", kind: "hk-broker", icon: `${iconBase}/longbridge.jpeg`, x: 790, y: 575 },
-  { id: "fosun", label: "复星", subtitle: "港资券商", kind: "hk-broker", icon: `${iconBase}/fosun.jpeg`, href: articleHref.fosun, x: 670, y: 650 },
-  { id: "chief", label: "致富", subtitle: "港资券商", kind: "hk-broker", icon: `${iconBase}/chief.jpeg`, href: articleHref.chief, x: 540, y: 670 },
-  { id: "tengda", label: "腾达", subtitle: "港资券商", kind: "hk-broker", icon: `${iconBase}/tengda.jpeg`, href: articleHref.tengda, x: 410, y: 650 },
-  { id: "usmart", label: "盈立", subtitle: "港资券商", kind: "hk-broker", icon: `${iconBase}/usmart.jpeg`, x: 330, y: 560 },
+  { id: "fosun", label: "复星", subtitle: "港资券商", kind: "hk-broker", icon: `${iconBase}/fosun.jpeg`, x: 670, y: 650 },
+  { id: "chief", label: "致富", subtitle: "港资券商", kind: "hk-broker", icon: `${iconBase}/chief.jpeg`, x: 540, y: 670 },
+  { id: "tengda", label: "腾达", subtitle: "港资券商", kind: "hk-broker", icon: `${iconBase}/tengda.jpeg`, x: 410, y: 650 },
+  { id: "usmart", label: "盈立", subtitle: "新加坡券商", kind: "sg-broker", icon: "/images/registration/usmart-sg.png", x: 330, y: 560 },
 
-  { id: "binance", label: "币安", subtitle: "交易所", kind: "exchange", icon: `${iconBase}/binance.jpeg`, href: articleHref.binance, x: 305, y: 670 },
-  { id: "okx", label: "欧易", subtitle: "交易所", kind: "exchange", icon: `${iconBase}/okx.jpeg`, href: articleHref.okx, x: 445, y: 690 },
-  { id: "bitget-exchange", label: "Bitget", subtitle: "交易所", kind: "exchange", icon: `${iconBase}/bitget.jpeg`, href: articleHref.bitgetExchange, x: 585, y: 690 },
-  { id: "bybit", label: "Bybit", subtitle: "交易所", kind: "exchange", icon: `${iconBase}/bybit.jpeg`, href: articleHref.bybit, x: 725, y: 670 },
+  { id: "binance", label: "币安", subtitle: "交易所", kind: "exchange", icon: `${iconBase}/binance.jpeg`, x: 305, y: 670 },
+  { id: "okx", label: "欧易", subtitle: "交易所", kind: "exchange", icon: `${iconBase}/okx.jpeg`, x: 445, y: 690 },
+  { id: "bitget-exchange", label: "Bitget", subtitle: "交易所", kind: "exchange", icon: `${iconBase}/bitget.jpeg`, x: 585, y: 690 },
+  { id: "bybit", label: "Bybit", subtitle: "交易所", kind: "exchange", icon: `${iconBase}/bybit.jpeg`, x: 725, y: 670 },
   channelNode("kraken", { id: "kraken", subtitle: "交易所", kind: "exchange", x: 870, y: 670 }),
   channelNode("gate", { id: "gate", subtitle: "交易所", kind: "exchange", x: 1015, y: 670 }),
 
-  { id: "binance-stock", label: "币安", subtitle: "链上美股", kind: "onchain-broker", icon: `${iconBase}/binance.jpeg`, href: articleHref.binance, x: 760, y: 615, showInOverview: false },
+  { id: "binance-stock", label: "币安", subtitle: "链上美股", kind: "onchain-broker", icon: `${iconBase}/binance.jpeg`, x: 760, y: 615, showInOverview: false },
   channelNode("bit", { id: "bit", subtitle: "美股账户", kind: "onchain-broker", x: 805, y: 665 }),
-  { id: "biyapay", label: "BiyaPay", subtitle: "链上美股", kind: "onchain-broker", icon: `${iconBase}/biyapay.jpeg`, href: articleHref.biyapay, x: 865, y: 695 },
-  { id: "stockcoin", label: "StockCoin", subtitle: "链上美股 / 打新", kind: "onchain-broker", icon: `${iconBase}/stockcoin.jpeg`, href: articleHref.stockcoin, x: 925, y: 675 },
+  { id: "biyapay", label: "BiyaPay", subtitle: "链上美股", kind: "onchain-broker", icon: `${iconBase}/biyapay.jpeg`, x: 865, y: 695 },
+  { id: "stockcoin", label: "StockCoin", subtitle: "链上美股 / 打新", kind: "onchain-broker", icon: `${iconBase}/stockcoin.jpeg`, x: 925, y: 675 },
 
-  { id: "bitget-wallet", label: "Bitget Wallet", subtitle: "虚拟 U 卡", kind: "u-card", icon: `${iconBase}/bitget-wallet.jpeg`, href: articleHref.bitgetWallet, x: 900, y: 620 },
-  { id: "safepal", label: "SafePal", subtitle: "虚拟 U 卡", kind: "u-card", icon: `${iconBase}/safepal.jpeg`, href: articleHref.safepal, x: 1030, y: 585 },
+  { id: "bitget-wallet", label: "Bitget Wallet", subtitle: "虚拟 U 卡", kind: "u-card", icon: `${iconBase}/bitget-wallet.jpeg`, x: 900, y: 620 },
+  { id: "safepal", label: "SafePal", subtitle: "虚拟 U 卡", kind: "u-card", icon: `${iconBase}/safepal.jpeg`, x: 1030, y: 585 },
   { id: "neverless", label: "Neverless", subtitle: "回流工具", kind: "u-card", icon: `${iconBase}/neverless.jpeg`, x: 1090, y: 520 },
 
   { id: "galaxy", label: "银河证券", subtitle: "A 股打新", kind: "a-broker", icon: `${iconBase}/china-galaxy.jpeg`, x: 1035, y: 600 },
@@ -389,12 +376,12 @@ const routes: RoutePreset[] = [
     category: "overview",
     tone: "overview",
     paths: [],
-    steps: ["内圈：加密交易所、钱包与 U 卡", "中圈：常用银行、中转账户与券商", "外圈：补充账户、消费支付与回流工具", "点击产品可阅读教程，选择路线可查看资金链路"],
+    steps: ["内圈：加密交易所、钱包与 U 卡", "中圈：常用银行、中转账户与券商", "外圈：补充账户、消费支付与回流工具", "点击产品进入产品专题，选择路线可查看资金链路"],
   },
   {
     id: "onchain-us-stocks",
     label: "链上美股",
-    description: "支付宝、微信等国内平台资金先进入币安 / 欧易；币安可直接购买链上美股，也可以和欧易一起给 Bitget、Bit、BiyaPay、StockCoin 等产品充值购买美股。",
+    description: "想看美股证券账户，点 BIT。想查交易所收款，点 Bitget。币安的代币化股票、BiyaPay 和 StockCoin 也有各自的教程，先确认账户类型和产品规则。",
     category: "onchain-investment",
     tone: "onchain",
     paths: [
@@ -406,7 +393,7 @@ const routes: RoutePreset[] = [
       ["okx", "stockcoin"],
     ],
     guidePaths: [{ id: "onchain-us-stocks-main", points: [{ x: 210, y: 390 }, { x: 325, y: 390 }, { x: 555, y: 390 }] }],
-    steps: ["支付宝 / 微信作为国内平台起点", "资金先进入币安和欧易", "币安可以直接购买链上美股", "币安 / 欧易也可以给 Bitget、Bit、BiyaPay、StockCoin 充值购买美股"],
+    steps: ["按起点找到对应的资金路线", "在币安或欧易核对转出记录", "若转入 Bitget，查交易所的入账账户", "若转入 BIT，分别核对钱包和美股账户的余额"],
     layout: {
       wechat: { x: 125, y: 330 },
       alipay: { x: 125, y: 460 },
@@ -421,12 +408,12 @@ const routes: RoutePreset[] = [
     groups: [
       { label: "国内平台", x: 55, y: 250, width: 150, height: 280, tone: "payment", variant: "section" },
       { label: "币安 / 欧易", x: 325, y: 250, width: 160, height: 280, tone: "exchange", variant: "section" },
-      { label: "链上美股产品", x: 575, y: 180, width: 330, height: 455, tone: "onchain-broker", variant: "section" },
+      { label: "接收平台与产品", x: 575, y: 180, width: 330, height: 455, tone: "onchain-broker", variant: "section" },
     ],
     stageLabels: [
       { label: "国内平台", x: 125, y: 145 },
       { label: "交易所入口", x: 405, y: 145 },
-      { label: "链上美股", x: 735, y: 145 },
+      { label: "接收账户", x: 735, y: 145 },
     ],
   },
   {
@@ -960,7 +947,6 @@ function FlowNodeCard({
   active,
   dimmed,
   overview,
-  largeOverview,
   index,
   canvasWidth,
   canvasHeight,
@@ -970,12 +956,14 @@ function FlowNodeCard({
   active: boolean;
   dimmed: boolean;
   overview: boolean;
-  largeOverview: boolean;
   index: number;
   canvasWidth: number;
   canvasHeight: number;
 }) {
   const kind = nodeKinds[node.kind];
+  const platform = getRoadmapPlatform(node.id);
+  const href = platform ? getPlatformHref(platform.slug) : node.href;
+  const action = platform ? `查看${platform.name}产品专题` : `打开${node.label}`;
   const content = node.kind === "process" ? (
     <div className="flex min-w-[150px] items-center justify-center gap-2 rounded-2xl border border-blue-300 bg-blue-50/95 px-4 py-3 text-center shadow-[0_10px_24px_rgba(54,84,167,0.13)] ring-1 ring-white/80 backdrop-blur dark:border-blue-700 dark:bg-blue-900/30">
       <Route className="h-4 w-4 shrink-0 text-blue-600 dark:text-blue-300" />
@@ -985,20 +973,20 @@ function FlowNodeCard({
       </div>
     </div>
   ) : (
-    <div className="flex min-w-[78px] flex-col items-center">
+    <div className={cn("flex flex-col items-center", overview ? "min-w-[96px]" : "min-w-[78px]")}>
       <div
         className={cn(
           "relative overflow-hidden rounded-2xl border-2 bg-white shadow-[0_14px_30px_rgba(15,23,42,0.14)] ring-4 ring-white/85 dark:ring-slate-950/75",
           kind.bg,
-          largeOverview ? "h-[84px] w-[84px]" : overview ? "h-[58px] w-[58px]" : "h-[64px] w-[64px]",
+          overview ? "h-[84px] w-[84px]" : "h-[64px] w-[64px]",
           active && !overview && "shadow-[0_14px_30px_rgba(54,84,167,0.19)] ring-blue-200"
         )}
       >
-        {node.icon ? <Image src={node.icon} alt={node.label} fill sizes={largeOverview ? "84px" : "64px"} className="object-cover" /> : null}
+        {node.icon ? <Image src={node.icon} alt={node.label} fill sizes={overview ? "84px" : "64px"} className="object-cover" /> : null}
       </div>
-      <div className={cn("mt-1 rounded-xl bg-white px-1.5 py-0.5 text-center shadow-sm ring-1 ring-slate-100 dark:bg-slate-950 dark:ring-slate-800", largeOverview ? "max-w-[170px]" : "max-w-[112px]")}>
-        <div className={cn("whitespace-nowrap font-black text-slate-950 dark:text-white", largeOverview ? "text-[20px] leading-6" : "truncate text-[11px] leading-4")}>{node.label}</div>
-        <div className={cn("whitespace-nowrap font-bold", largeOverview ? "text-[16px] leading-5" : "truncate text-[9px] leading-3", kind.color)}>{node.subtitle}</div>
+      <div className={cn("mt-1 rounded-xl bg-white px-1.5 py-0.5 text-center shadow-sm ring-1 ring-slate-100 dark:bg-slate-950 dark:ring-slate-800", overview ? "max-w-[170px]" : "max-w-[112px]")}>
+        <div className={cn("whitespace-nowrap font-black text-slate-950 dark:text-white", overview ? "text-[20px] leading-6" : "truncate text-[11px] leading-4")}>{node.label}</div>
+        <div className={cn("whitespace-nowrap font-bold", overview ? "text-[16px] leading-5" : "truncate text-[9px] leading-3", kind.color)}>{node.subtitle}</div>
       </div>
     </div>
   );
@@ -1018,12 +1006,13 @@ function FlowNodeCard({
         animationDelay: `${(index % 9) * 130}ms`,
       }}
     >
-      {node.href ? (
+      {href ? (
         <ProtectedContentLink
-          href={node.href}
+          href={href}
+          prefetch={false}
           tabIndex={dimmed ? -1 : undefined}
-          aria-label={`打开${node.label}教程`}
-          title={`打开${node.label}教程`}
+          aria-label={action}
+          title={action}
           className="block cursor-pointer rounded-2xl transition-transform duration-200 hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
         >
           {content}
@@ -1153,7 +1142,6 @@ export default function CapitalFlowMap({ fundMap, mode = "full", articles = noAr
   const visibleNodes = useMemo(() => {
     return nodes.filter((node) => overview ? node.showInOverview !== false : node.showInOverview !== false || activeNodeIds.has(node.id));
   }, [activeNodeIds, overview]);
-  const largeOverview = overview && viewportSize.width >= 800;
   const canvasWidth = overview ? overviewSize : graphWidth;
   const canvasHeight = overview ? overviewSize : graphHeight;
   const fitScale = viewportSize.width && viewportSize.height
@@ -1182,15 +1170,17 @@ export default function CapitalFlowMap({ fundMap, mode = "full", articles = noAr
     viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2;
     viewport.scrollTop = (viewport.scrollHeight - viewport.clientHeight) / 2;
   }, [canvasScale, canvasWidth, canvasHeight]);
-  const seriesArticleLinks = useMemo(() => {
-    const series = getMapArticleSeries(selectedRoute.id);
-    if (!series) return new Map<string, string>();
-    const reading = getSeriesReadingState(series, articles, undefined, selectedRoute.id);
-    return new Map(reading.chapters.flatMap(chapter => chapter.href ? [[chapter.href.split("?")[0], chapter.href]] : []));
-  }, [articles, selectedRoute.id]);
-  const relatedArticles = useMemo(() => Array.from(new Map(visibleNodes
-    .filter(node => activeNodeIds.has(node.id) && node.href?.startsWith("/articles/"))
-    .map(node => [node.href!, { title: `${node.label}教程`, href: node.href! }])).values()), [activeNodeIds, visibleNodes]);
+  // Keep editorial links in the learning rail separate from product navigation.
+  const relatedArticles = useMemo(() => {
+    const links = new Map<string, { title: string; href: string }>();
+    for (const node of visibleNodes) {
+      if (!activeNodeIds.has(node.id)) continue;
+      const platform = getRoadmapPlatform(node.id);
+      const id = platform?.mainArticleId;
+      if (id) links.set(id, { title: `${node.label}教程`, href: getArticleRoute({ id }) });
+    }
+    return [...links.values()];
+  }, [activeNodeIds, visibleNodes]);
 
   useEffect(() => {
     setSelectedRouteId(resolveRouteId(requestedRouteId));
@@ -1280,7 +1270,10 @@ export default function CapitalFlowMap({ fundMap, mode = "full", articles = noAr
             </div>
           ) : null}
           <div className={cn(styles.toolbar, "border-b border-slate-200/70 dark:border-slate-800")}>
-            <span className="min-w-0 text-[11px] text-slate-500 dark:text-slate-400">{zoom === 1 ? "全图展示 · 可放大查看" : "滑动或滚动查看细节"}</span>
+            <div className="flex min-w-0 items-center gap-3 text-xs">
+              <Link href="/platforms" className="inline-flex items-center gap-1 font-semibold text-[var(--sample-blue-ink)] hover:underline">全部产品专题<ArrowUpRight size={14} aria-hidden="true" /></Link>
+              <span className="hidden text-slate-500 sm:inline dark:text-slate-400">{zoom === 1 ? "点击已收录的产品图标查看专题" : "滑动或滚动查看细节"}</span>
+            </div>
             <div role="group" aria-label="地图缩放" className={styles.zoomControls}>
               <button type="button" aria-label="缩小地图" disabled={zoom <= 1} onClick={() => setZoom(value => Math.max(1, value - 0.5))}><Minus size={16} aria-hidden="true" /></button>
               <button type="button" aria-label="恢复全图" onClick={() => setZoom(1)}><Maximize size={14} aria-hidden="true" /><span>全图</span></button>
@@ -1327,12 +1320,11 @@ export default function CapitalFlowMap({ fundMap, mode = "full", articles = noAr
               return (
                 <FlowNodeCard
                   key={node.id}
-                  node={node.href && seriesArticleLinks.has(node.href) ? { ...node, href: seriesArticleLinks.get(node.href) } : node}
+                  node={node}
                   point={overview ? overviewPositions.get(node.id) ?? getNodePoint(node, selectedRoute) : getNodePoint(node, selectedRoute)}
                   active={!overview && active}
                   dimmed={!overview && !active}
                   overview={overview}
-                  largeOverview={largeOverview}
                   index={index}
                   canvasWidth={canvasWidth}
                   canvasHeight={canvasHeight}

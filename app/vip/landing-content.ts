@@ -1,4 +1,5 @@
 import { getArticleRoute } from "@/lib/article-routes";
+import { VIP_FREE_MEMBERSHIP_NOTE } from "@/lib/vip/membership-copy";
 
 // Public editorial metadata only; no protected article body on this landing page.
 export const featuredArticle = {
@@ -29,9 +30,10 @@ export const joinSteps = [
   ["使用 Wise 渠道", "选择自己需要的券商或交易所，确认合作与邀请关系。"],
   ["完成账户条件", "券商开户、入金并激活。海妖完成渠道邀请任务，其他交易所入金 1000U 并完成 10000U 合约交易。"],
   ["提交核验资料", "填写真实 UID / 账户 ID，以及注册时间；券商需注明名称。"],
-  ["审核通过，加入 VIP", "人工核验通过后升级身份，在账户中心查看权益与进群方式。"],
+  ["通过核验，免费开通", "人工核验通过后升级身份，在账户中心查看权益与进群方式。"],
 ];
 export const faqs = [
+  { question: "加入 Wise VIP 收费吗？", answer: `${VIP_FREE_MEMBERSHIP_NOTE} 开户、入金及交易要求和相关费用以合作平台的规则为准。` },
   { question: "没有加入 VIP，还能使用网站吗？", answer: "可以的，公开教程、学习路线和公开工具仍然可以使用。但后续部分新功能和专属内容只会对 VIP 用户开放，具体以各页面的权限说明为准。" },
   { question: "付费升级 SVIP，需要提交交易所 UID 吗？", answer: "不需要。你可以选择支付 300 美元开通 SVIP，长期有效，无需提交券商或交易所账户资料。请联系 Wise 确认权益与付款方式，完成后由管理员为你的 Wise ID 开通。" },
   { question: "填写 Wise 邀请码，就会自动成为 VIP 吗？", answer: "不会。你的真实账户必须属于 Wise 合作渠道或邀请关系，并完成对应的入金、激活或交易条件。提交资料后还需要人工核验；单独填写邀请码或无关 UID，不能获得 VIP 资格。" },

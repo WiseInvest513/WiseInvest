@@ -4,14 +4,16 @@ import { useState, useEffect } from "react";
 import Link, { useLinkStatus } from "next/link";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
-import { Sparkles, Calendar as CalendarIcon, Menu, X, Search, UserCircle, Crown } from "lucide-react";
+import { Sparkles, Calendar as CalendarIcon, Menu, X, Search, UserCircle, Crown, MessageCircleMore } from "lucide-react";
 import { AccountMenu } from "@/components/account-menu";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { WiseWordmark } from "@/components/wise-wordmark";
 import { type Tool } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { clearNavSession, readNavSession, subscribeNavSession, type NavSession } from "@/lib/auth/nav-session-client";
+import { VIP_JOIN_LABEL } from "@/lib/vip/membership-copy";
 import vipEntry from "@/components/vip-entry.module.css";
+import styles from "./navbar.module.css";
 import {
   Dialog,
   DialogContent,
@@ -117,7 +119,7 @@ export function Navbar() {
         <div className="pointer-events-auto flex h-12 w-full max-w-[1400px] items-center rounded-2xl border border-slate-200/70 bg-slate-50/95 px-3 shadow-md shadow-slate-300/30 backdrop-blur-xl dark:border-slate-700/60 dark:bg-slate-800/95 dark:shadow-slate-950/60">
 
           {/* Logo */}
-          <Link href="/" aria-label="Wise Invest 首页" data-site-brand prefetch={true} className="flex items-center gap-2 px-2 shrink-0 max-[420px]:gap-1.5 max-[420px]:px-0">
+          <Link href="/" aria-label="Wise Invest 首页" data-site-brand prefetch={true} className="flex items-center gap-2 px-2 shrink-0 max-[479px]:gap-1.5 max-[479px]:px-0">
             <img
               src="/wise-invest-icon.svg?v=orbit-c1"
               alt=""
@@ -179,53 +181,43 @@ export function Navbar() {
             })}
           </div>
 
-          {/* Mobile: spacer + hamburger */}
           <div className="flex-1 xl:hidden" />
-          <Link
-            href="/vip/apply"
-            prefetch={false}
-            aria-label="加入 VIP"
-            className={cn(vipEntry.cta, vipEntry.motion, vipEntry.navbar, "mr-1 shrink-0 max-[360px]:mr-0 xl:mr-2")}
-          >
-            <span className={vipEntry.crown} aria-hidden="true"><Crown size={14} /></span>
-            <span className="hidden min-[390px]:inline sm:hidden" aria-hidden="true">VIP</span>
-            <span className="hidden sm:inline">加入 VIP</span>
-          </Link>
-          <button
-            className="mr-1 rounded-xl p-2 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 max-[360px]:mr-0 max-[360px]:px-1.5 xl:hidden"
-            onClick={() => setMobileMenuOpen(v => !v)}
-            aria-label="菜单"
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-navigation"
-          >
-            {mobileMenuOpen
-              ? <X className="h-4 w-4 text-slate-600 dark:text-slate-400" />
-              : <Menu className="h-4 w-4 text-slate-600 dark:text-slate-400" />
-            }
-          </button>
-
-          <div className="hidden xl:block w-px h-5 bg-slate-200 dark:bg-slate-700 mx-1 shrink-0" />
-
-          {/* Right actions */}
-          <div className="hidden lg:flex">
-            <button type="button" data-wise-community="">加入群聊</button>
-          </div>
-          <div className="flex items-center gap-0.5 shrink-0">
-            <button onClick={() => setSearchOpen(true)} className="hidden items-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-bold text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100 xl:inline-flex" title="搜索全站">
-              <Search className="h-4 w-4 text-amber-600 dark:text-amber-400" />
-              <span>搜索</span>
-              <kbd className="rounded-md border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-[10px] text-slate-400 dark:border-slate-700 dark:bg-slate-900">⌘K</kbd>
+          <div className={styles.actions}>
+            <Link
+              href="/vip/apply"
+              prefetch={false}
+              aria-label={VIP_JOIN_LABEL}
+              className={cn(vipEntry.solid, vipEntry.motion, vipEntry.navbar)}
+            >
+              <Crown size={16} aria-hidden="true" />
+              <span>{VIP_JOIN_LABEL}</span>
+            </Link>
+            <div className="hidden lg:flex">
+              <button type="button" className={styles.community} data-wise-community="">
+                <MessageCircleMore size={16} aria-hidden="true" />加入群聊
+              </button>
+            </div>
+            <button
+              className={cn(styles.tool, "inline-flex xl:hidden")}
+              onClick={() => setMobileMenuOpen(v => !v)}
+              aria-label="菜单"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-navigation"
+            >
+              {mobileMenuOpen ? <X size={19} /> : <Menu size={19} />}
             </button>
-            <button onClick={() => setSearchOpen(true)} className="hidden p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors sm:inline-flex xl:hidden" title="搜索全站">
-              <Search className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+            <button onClick={() => setSearchOpen(true)} className={cn(styles.tool, styles.search, "hidden sm:inline-flex")} title="搜索全站" aria-label="搜索全站">
+              <Search size={16} aria-hidden="true" />
+              <span className="hidden xl:inline">搜索</span>
+              <kbd className="hidden xl:inline" aria-hidden="true">⌘K</kbd>
             </button>
             {accountUser ? <AccountMenu user={accountUser} onOpen={() => setMobileMenuOpen(false)} /> : (
               <Link href="/account" prefetch={false} aria-label="个人中心" title="个人中心"
-                className="flex h-9 w-9 items-center justify-center rounded-xl transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 max-[360px]:w-8">
-                <UserCircle className="h-4 w-4 text-slate-600 dark:text-slate-300" />
+                className={cn(styles.tool, styles.account, "inline-flex")}>
+                <UserCircle size={20} aria-hidden="true" />
               </Link>
             )}
-            <div className="hidden sm:block"><ThemeToggle /></div>
+            <div className={cn(styles.theme, "hidden sm:block")}><ThemeToggle /></div>
           </div>
         </div>
       </nav>
@@ -273,7 +265,9 @@ export function Navbar() {
               );
             })}
             <div className="border-t border-slate-200 dark:border-slate-700 mt-2 pt-2">
-              <button type="button" className="flex w-full items-center gap-3 px-5 py-3 text-sm text-slate-700 dark:text-slate-300 lg:hidden" onClick={() => { setMobileMenuOpen(false); openCommunity(); }}>加入群聊</button>
+              <button type="button" className="flex w-full items-center gap-3 px-5 py-3 text-sm text-slate-700 dark:text-slate-300 lg:hidden" onClick={() => { setMobileMenuOpen(false); openCommunity(); }}>
+                <MessageCircleMore size={18} aria-hidden="true" />加入群聊
+              </button>
               <button className="flex items-center gap-3 w-full px-5 py-3 text-sm text-slate-700 dark:text-slate-300 sm:hidden" onClick={() => { setMobileMenuOpen(false); setSearchOpen(true); }}>
                 <Search className="h-4 w-4" />搜索全站
               </button>

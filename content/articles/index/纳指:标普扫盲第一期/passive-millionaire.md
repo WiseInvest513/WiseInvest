@@ -106,7 +106,7 @@ FINRA 的[定期定额投资说明](https://www.finra.org/investors/insights/dol
 
 两类基金的费用与交易方式，可以继续看下面的详细比较。
 
-[场内与场外基金怎么选](/articles/etf/on-vs-off-exchange-funds){card}
+[场内与场外基金怎么选](/articles/etf/etf-vs-feeder-funds){card}
 
 ### 9️⃣、直接买境外 ETF，收益就一定更好吗？
 

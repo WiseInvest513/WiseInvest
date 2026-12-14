@@ -216,7 +216,7 @@ QDII 是合格境内机构投资者。对购买本例人民币份额的人来说
 
 这些词描述不同维度，可以同时出现。QDII-LOF 仍然属于 QDII，“有些基金不是 QDII 而是 LOF”这个说法并不成立。LOF 能场内买卖，新手做套利或高频交易并不合适。
 
-[场内与场外基金怎么选](/articles/etf/on-vs-off-exchange-funds){card}
+[场内与场外基金怎么选](/articles/etf/etf-vs-feeder-funds){card}
 
 ## 八、买完以后，用什么标准继续观察？
 
@@ -229,7 +229,7 @@ QDII 是合格境内机构投资者。对购买本例人民币份额的人来说
 已经完成购买，下一步检查自己的持有计划。如果还想了解场内 ETF 的账户准备，可以先看银河开户与费率，再按需复习场内外基金的区别。下方列出对应教程与完整学习路线；也可以进入[《纳斯达克投资蓝皮书》的计划章节](/book/nasdaq#chapter-11)，把每次下单变成一套能坚持的安排。
 
 [完整学习路线](/articles/series/nasdaq-investing){card}
-[2026 纳斯达克从 0 到 1 购买教程：开户、入金、下单与费用图解](/articles/etf/buy-nasdaq-funds){card}
+[2026 纳斯达克从 0 到 1 购买教程：开户、入金、下单与费用图解](/articles/etf/nasdaq-100-buying-guide){card}
 
 ## 九、支付宝买纳指和标普常见问题
 

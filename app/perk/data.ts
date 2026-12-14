@@ -583,10 +583,10 @@ export const perkSections: Perks2Section[] = [
     slug: "broker",
     index: "03",
     title: "券商",
-    pageTitle: "证券开户福利有哪些？港美股券商优惠怎么进",
+    pageTitle: "证券开户福利对比｜港美股券商的开户资格、入金条件与奖励",
     eyebrow: "Broker",
     description: "美资券商、港资券商、数字券商、链上美股和 A 股券商分开整理。",
-    summary: "港美股等券商的开户福利和邀请入口在这，具体活动和是否还能领，以页里当时的说明为准。",
+    summary: "对比必贝、致富、复星等券商的开户福利，核对新户资格、入金或转仓要求、资金留存期限和奖励领取方式。每家券商都有对应的申请入口或开户教程。",
     subcategories: [
       {
         slug: "us-broker",

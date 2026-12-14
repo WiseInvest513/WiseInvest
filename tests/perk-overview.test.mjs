@@ -10,7 +10,7 @@ const moduleCache = new Map();
 const allowedModules = new Set([
   'app/perk/overview-content.ts', 'app/perk/data.ts', 'app/card/data.ts',
   'app/perk/overview-guides.ts', 'lib/article-vip-invitation.ts', 'lib/channel-products.ts', 'lib/registration-channels.ts', 'lib/registration-benefits.ts',
-  'lib/article-taxonomy.ts', 'lib/article-routes.ts', 'lib/articles-fs.ts', 'lib/article-uid.ts', 'app/vip/landing-content.ts',
+  'lib/article-taxonomy.ts', 'lib/article-routes.ts', 'lib/articles-fs.ts', 'lib/article-uid.ts', 'app/vip/landing-content.ts', 'lib/vip/membership-copy.ts',
 ]);
 
 // Execute the actual catalogue with filesystem-only dependencies. No server,

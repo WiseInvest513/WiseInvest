@@ -18,7 +18,7 @@ const migration = JSON.parse(fs.readFileSync(new URL('../docs/content-upgrade/ur
 
 test('the five focus pillars have the requested order while auxiliary material and frozen article URLs stay separate', () => {
   assert.deepEqual(taxonomy.primaryArticleDomains.map(d=>d.id), ['etf','us-stocks','crypto','cross-border','ai']);
-  assert.deepEqual(taxonomy.primaryArticleDomains.map(d=>d.primaryArticleCount), [20,31,73,53,7]);
+  assert.deepEqual(taxonomy.primaryArticleDomains.map(d=>d.primaryArticleCount), [20,32,74,53,7]);
   assert.deepEqual(taxonomy.auxiliaryArticleDomains.map(d=>d.id), ['offers','site-guides','extended-reading']);
   assert.deepEqual(data.routeMigration, JSON.parse(fs.readFileSync(new URL('../docs/content-upgrade/taxonomy-plan.json', import.meta.url))).routeMigration);
   const approvedById = new Map(migration.articles.map(row => [row.articleId, row]));
@@ -62,7 +62,14 @@ test('SEO work topics can differ from article primary topics without duplicating
 });
 
 test('every real article has one primary topic and preserves identity and series relationships', () => {
-  assert.equal(articles.length, 190);
+  assert.equal(articles.length, 192);
+  assert.deepEqual(articles.map(article => article.id).sort(), Object.keys(registry).sort());
+  const newMemberships = {
+    'binance-referral': ['binance'],
+    'crypto-c2c-funding': ['binance'],
+    'crypto-spot-futures': ['binance'],
+    'gate-exchange-guide': ['crypto-tools'],
+  };
   const byBaselineId = new Map(baseline.articles.map(article => [article.articleId, article]));
   const currentIds = new Set(articles.map(article => article.id));
   for (const id of byBaselineId.keys()) assert.ok(currentIds.has(id), id);
@@ -78,7 +85,7 @@ test('every real article has one primary topic and preserves identity and series
     if (previous) {
       assert.equal(article.categoryId, previous.currentCategoryId, article.id);
       const currentSeries = articleSeries.filter(series => series.existingArticleId === article.id || series.chapters.some(chapter => chapter.articleId === article.id));
-      assert.deepEqual(currentSeries.map(series => series.id).sort(), previous.seriesIds.slice().sort(), article.id);
+      assert.deepEqual(currentSeries.map(series => series.id).sort(), [...previous.seriesIds, ...(newMemberships[article.id] ?? [])].sort(), article.id);
     }
     assert.equal(getArticleTags(article.id)[0].id, `domain-${a.domainId}`);
   }
@@ -108,13 +115,20 @@ test('semantic classification and filters distinguish securities, payment accoun
   const brokerIds = filterArticleLibrary(articles, { taxonomyId: 'cross-border' }).map(a => a.id);
   assert.ok(brokerIds.includes('bank-broker-funding-details'));
   assert.ok(!brokerIds.includes('spacex-how-to-buy'));
-  assert.equal(filterArticleLibrary(articles, { taxonomyId:'crypto' }).length, 73);
+  assert.equal(filterArticleLibrary(articles, { taxonomyId:'crypto' }).length, 74);
   assert.equal(filterArticleLibrary(articles, { taxonomyId:'etf' }).length, 20);
   for (const [id, topicId] of Object.entries({
+    'crypto-exchange-app-download': 'crypto-exchanges',
+    'kobeissi-top-1-percent-thinking': 'us-stocks-market',
     'w8ben-investor': 'cross-border-preparation',
     'hk-bank-home-remittance': 'cross-border-transfers',
     'gemini-membership': 'ai-subscriptions',
   })) assert.equal(taxonomy.getArticleTaxonomy(id).topicId, topicId, id);
+  const download = 'crypto-exchange-app-download';
+  assert.ok(taxonomy.getCategoryRelatedArticles(articles, 'crypto-security').some(a => a.id === download));
+  const registration = articleSeries.find(series => series.id === 'crypto-tools').chapters.filter(c => c.stageId === 'exchanges');
+  assert.equal(registration[0].articleId, download);
+  assert.equal(getArticleRoute({id:download}), '/articles/crypto/crypto-exchange-app-download');
   assert.equal(readArticleLibraryFilters('q=入金&topic=brokers-funding&sort=shortest', []).topic, 'brokers-funding');
   assert.ok(filterArticleLibrary(articles, { query:'入金', topic:'brokers-funding' }).every(a => taxonomy.getArticleTaxonomy(a.id).topicId === 'cross-border-transfers'));
   assert.ok(articleHasTag('wise-register','domain-payments'), 'historical tag remains accessible');
@@ -131,7 +145,10 @@ test('old category destinations retain discoverability without assigning a secon
 });
 
 test('planning identities preserve all legacy slots and never become article routes or progress entries', () => {
-  const plans = data.domains.flatMap(domain => getPublicPlans({domainId:domain.id}));
+  const plans = load('lib/content-plans.json').plans;
+  const pending = data.domains.flatMap(domain => getPublicPlans({domainId:domain.id}));
+  assert.deepEqual(pending.map(item=>item.todoId).sort(), ['seo-alphabet-share-classes','seo-btc-hardware-wallet','seo-eth-purchase']);
+  assert.deepEqual(pending.map(item=>item.todoId).sort(), plans.filter(item=>item.status!=='published').map(item=>item.todoId).sort());
   const editorial = JSON.parse(fs.readFileSync(new URL('../docs/content-upgrade/taxonomy-plan.json', import.meta.url)));
   const seo = JSON.parse(fs.readFileSync(new URL('../docs/content-upgrade/seo-plan.json', import.meta.url)));
   assert.equal(plans.length, 9);
@@ -146,7 +163,13 @@ test('planning identities preserve all legacy slots and never become article rou
     assert.equal(matching.length, migration[0].disposition==='public-new-content-plan' ? 1 : 0, old.sourceKey);
     const series = articleSeries.find(s=>s.id===old.seriesId);
     const chapter = series.chapters.find(c=>c.todoId===migration[0].todoId);
-    assert.equal(Boolean(chapter), Boolean(matching.length));
+    if (matching[0]?.status === 'published') {
+      assert.equal(chapter, undefined, 'published guides must replace their planning slot');
+      assert.equal(matching[0].todoId, 'seo-exchange-yield-mechanics');
+      assert.equal(series.chapters.filter(c => c.articleId === 'exchange-yield-mechanics').length, 1);
+    } else {
+      assert.equal(Boolean(chapter), Boolean(matching.length));
+    }
     if (chapter) assert.equal(chapter.articleId,undefined);
     const reading=getSeriesReadingState(series,articles);
     assert.ok(reading.chapters.filter(c=>!c.articleId).every(c=>!c.href));
@@ -199,4 +222,9 @@ test('category UI filters actual memberships and renders compact cards, real top
   assert.ok(rendered.some(n=>n.type==='h1' && n.props.children==='跨境投资'));
   const crypto=nodes(ArticleLibrary({articles:articles.map(toArticleListItem),view:'recommended',taxonomyId:'crypto',searchQuery:'',onSearchChange:()=>{}}));
   assert.ok(crypto.some(n=>n.type==='details' && n.props['data-content-plans'] && !n.props.open));
+  for (const [domainId, elements] of [['crypto', crypto], ['cross-border', rendered]]) {
+    const pending = getPublicPlans({domainId}).map(plan=>plan.todoId);
+    const visible = elements.filter(n=>n.props['data-todo-id']).map(n=>n.props['data-todo-id']);
+    assert.deepEqual(visible.sort(), pending.sort(), domainId);
+  }
 });

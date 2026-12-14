@@ -88,15 +88,10 @@
       "title": "香港手机卡在内地怎么收短信和保号？",
       "readerQuestion": "我需要长期保留香港号码，旅行流量包可以替代吗？",
       "kind": "new-article",
-      "status": "awaiting-materials",
+      "status": "published",
       "domainId": "cross-border",
       "topicId": "cross-border-preparation",
-      "seriesPlacements": [
-        {
-          "seriesId": "overseas",
-          "stageId": "mobile"
-        }
-      ],
+      "seriesPlacements": [],
       "relatedArticleIds": [
         "overseas-mobile-basics",
         "overseas-start"
@@ -109,15 +104,10 @@
       "title": "想用一只 ETF 持有美股七巨头，MAGS 和 QQQ 差在哪？",
       "readerQuestion": "七巨头 ETF 实际持有哪些公司，和买 QQQ 的敞口差多少？",
       "kind": "new-article",
-      "status": "awaiting-materials",
+      "status": "published",
       "domainId": "etf",
       "topicId": "etf-selection",
-      "seriesPlacements": [
-        {
-          "seriesId": "nasdaq-investing",
-          "stageId": "compare"
-        }
-      ],
+      "seriesPlacements": [],
       "relatedArticleIds": [
         "etf-nasdaq-vs-sp500",
         "etf-major-products",
@@ -131,15 +121,10 @@
       "title": "Gemini 个人订阅和家庭共享怎么选、怎么开？",
       "readerQuestion": "我看到的会员权益是否对所在地区和家庭成员都开放？",
       "kind": "new-article",
-      "status": "awaiting-materials",
+      "status": "published",
       "domainId": "ai",
       "topicId": "ai-subscriptions",
-      "seriesPlacements": [
-        {
-          "seriesId": "ai-reading",
-          "stageId": "subscription"
-        }
-      ],
+      "seriesPlacements": [],
       "relatedArticleIds": [
         "chatgpt-how-to-subscribe",
         "claude-how-to-subscribe",
@@ -172,15 +157,10 @@
       "title": "从香港银行汇回内地本人账户，怎样核对收付款？",
       "readerQuestion": "汇出币种、收款行要求和中间费用应在哪里核对？",
       "kind": "new-article",
-      "status": "awaiting-materials",
+      "status": "published",
       "domainId": "cross-border",
       "topicId": "cross-border-transfers",
-      "seriesPlacements": [
-        {
-          "seriesId": "hk-stock-funding",
-          "stageId": "transfers"
-        }
-      ],
+      "seriesPlacements": [],
       "relatedArticleIds": [
         "bank-fx-transfer-cost",
         "safepal-bank-remittance",

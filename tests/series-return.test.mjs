@@ -135,7 +135,11 @@ test('a configured parent map context survives an existing comprehensive guide; 
   try {
     const binance = getArticleSeries('binance');
     const context = { fromSeries: parent.id, fromStage: 'trade', fromRoute: 'map-selected' };
-    const reading = getSeriesReadingState(binance, [{ id: binance.existingArticleId, categoryId: 'crypto' }], binance.existingArticleId, undefined, context);
+    const guide = { id: 'biance-guide', categoryId: 'crypto' };
+    const chapters = getSeriesReadingState(binance, [guide], guide.id, undefined, context);
+    assert.equal(readUrl(chapters.first.href).searchParams.get('fromRoute'), 'map-selected');
+    const standalone = { ...binance, chapters: [], existingArticleId: guide.id };
+    const reading = getSeriesReadingState(standalone, [guide], guide.id, undefined, context);
     assert.equal(readUrl(reading.existingHref).searchParams.get('fromRoute'), 'map-selected');
     assert.equal(readUrl(reading.returnTo.href).searchParams.get('route'), 'map-selected');
     assert.equal(readUrl(reading.returnTo.href).hash, '#stage-trade');

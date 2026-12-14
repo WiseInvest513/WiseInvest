@@ -1,3 +1,46 @@
+.start {
+  min-width: 0;
+  align-self: stretch;
+  scroll-margin-top: 84px;
+  display: grid;
+  align-content: center;
+  gap: 10px;
+  padding: 22px clamp(18px, 2vw, 26px);
+  background: linear-gradient(125deg, color-mix(in srgb, var(--sample-blue-tint) 44%, var(--sample-paper)), var(--sample-blue-tint));
+  border-left: 1px solid var(--sample-blue-line);
+}
+.codeBox {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 9px 8px 13px;
+  border: 1px solid var(--sample-blue-line);
+  border-radius: 9px;
+  background: var(--sample-paper);
+}
+.codeBox > span { color: var(--sample-muted); font-size: 13px; }
+.codeBox code { min-width: 0; flex: 1; overflow-wrap: anywhere; font: 730 19px/1.35 ui-monospace, monospace; color: var(--sample-blue-ink); user-select: all; }
+.codeBox .copyButton { flex: none; gap: 5px; min-height: 34px; padding: 4px 8px; border-color: var(--sample-blue-line); border-radius: 6px; background: var(--sample-blue-tint); color: var(--sample-blue-ink); font-size: 12px; }
+.codeBox .copyButton:hover { border-color: var(--sample-blue-ink); }
+.audience strong { font-size: 15px; font-weight: 700; }
+.hint, .audience p { margin: 0; color: var(--sample-muted); font-size: 13px; line-height: 1.65; }
+.audience p { margin: 5px 0; }
+.actions { display: flex; gap: 9px; }
+.actions a { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; padding: 7px; border-radius: 8px; font-size: 14px; font-weight: 670; }
+.actions svg { flex: none; }
+.primary { background: #2d4bae; color: #fff; }
+.primary:hover { background: #253f99; }
+.secondary { border: 1px solid var(--sample-blue-line); color: var(--sample-blue-ink); background: var(--sample-paper); }
+.secondary:hover { border-color: currentColor; }
+@media (max-width: 850px) {
+  .start { border-left: none; border-top: 1px solid var(--sample-blue-line); padding: 16px; }
+}
+@media (max-width: 390px) {
+  .actions a { padding-inline: 4px; font-size: 13px; gap: 4px; }
+  .codeBox { gap: 6px; padding-inline: 8px; }
+  .codeBox code { font-size: 16px; }
+  .codeBox .copyButton { padding-inline: 6px; }
+}
 .referral {
   min-width: 0;
   padding: 15px 16px;
@@ -17,23 +60,6 @@
 .referral:target h3 { color: var(--sample-blue-ink); }
 .text { margin: 0; color: var(--sample-muted); font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
 
-.codeBox {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 7px 6px 9px;
-  margin: 0 0 7px;
-  border: 1px solid var(--sample-blue-line);
-  border-radius: 8px;
-  background: var(--sample-soft);
-}
-
-.codeField { display: grid; min-width: 0; flex: 1; color: var(--sample-muted); font-size: 11px; font-weight: 650; }
-.codeField input { width: 100%; min-width: 0; padding: 0; border: 0; border-radius: 3px; background: transparent; color: var(--sample-ink); font-family: ui-monospace, monospace; font-size: 16px; font-weight: 740; line-height: 1.35; }
-.codeField input:focus-visible { outline: 2px solid var(--sample-blue-ink); outline-offset: 1px; }
-.codeBox .copyButton { flex: none; gap: 5px; min-height: 34px; padding: 4px 7px; border-color: var(--sample-blue-line); border-radius: 6px; background: var(--sample-paper); color: var(--sample-blue-ink); font-size: 12px; }
-.codeBox .copyButton:hover { background: var(--sample-blue-tint); }
-
 .benefits { margin-top: 10px; padding: 9px 10px; border-radius: 8px; background: color-mix(in srgb, var(--sample-blue-tint) 55%, var(--sample-paper)); }
 .benefitHeading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin-bottom: 5px; }
 .benefitHeading h4 { margin: 0; font-size: 13px; font-weight: 730; }
@@ -46,13 +72,8 @@
 .sources { display: flex; flex-wrap: wrap; gap: 1px 12px; margin-top: 4px; }
 .sources a { display: inline-flex; align-items: center; gap: 3px; color: var(--sample-blue-ink); font-size: 12px; font-weight: 650; line-height: 1.8; }
 
-.actions { display: flex; flex-wrap: wrap; gap: 0 11px; margin-top: 9px; }
-.primary, .link, .vipLink { display: inline-flex; align-items: center; gap: 5px; min-height: 38px; max-width: 100%; font-size: 12px; font-weight: 690; line-height: 1.45; }
-.primary svg, .link svg, .vipLink svg { flex: none; }
-.primary { justify-content: center; border-radius: 7px; padding: 6px 9px; background: #2d4bae; color: #fff; }
-.primary:hover { background: #253f99; }
-.link, .vipLink { color: var(--sample-blue-ink); }
-.link:hover, .vipLink:hover, .sources a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.vipLink { display: inline-flex; align-items: center; gap: 5px; min-height: 38px; font-weight: 690; color: var(--sample-blue-ink); }
+.vipLink:hover, .sources a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .vip { margin-top: 10px; padding-top: 3px; border-top: 1px solid var(--sample-line); }
 .vipLink { font-size: 13px; }
 .vipLink svg:first-child { color: var(--sample-orange-ink); }

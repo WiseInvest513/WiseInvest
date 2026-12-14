@@ -97,15 +97,14 @@ summary: 币安的手续费分三种——C2C 报价里的价差、现货成交�
 
 **提币网络费。** 同样提 100 USDT，走 TRC20 和 ERC20 差得不少，选错网络还可能直接丢币。
 
-[转 100 USDT 到底能到多少？不同网络的费用怎么算](/articles/crypto/usdt-transfer-fees){card}
-
 **C2C 点差。** 报价里已经包含，看起来「免手续费」，实际成本在汇率里。
 
 **法币出入金。** 银行卡买卖币各有各的计价方式，和交易手续费完全是两套。
 
-[币安入金手续费怎么算？同样预算下各渠道能到账多少](/articles/crypto/binance-deposit-fee-breakdown){card}
+把这四项加上成交手续费，才是真实交易成本。返佣只能抵扣其中一项。下面两篇分别算一笔提币的净到账金额，以及同样预算下不同入金渠道能到账多少。
 
-把这四项加上成交手续费，才是真实交易成本。返佣只能抵扣其中一项。
+[转 100 USDT，对方能收到多少？看懂提币费和钱包 Gas](/articles/crypto/usdt-transfer-fees){card}
+[币安入金手续费怎么算？同样预算能到账多少 USDT](/articles/crypto/binance-deposit-fee-breakdown){card}
 
 ## 八、对账要拿哪几项？
 

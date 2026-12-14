@@ -326,7 +326,8 @@ test('December cards each show one curated reward and a partner-specific VIP app
     assert.equal(benefitItems(card).length, 1, name);
     assert.ok(plainText(benefitSection(card)).includes(reward), name);
     assert.ok(card.includes(`href="/vip/apply?partner=${slug}"`), name);
-    assert.match(card, /达标后可申请加入 Wise VIP 群/);
+    assert.match(card, /账户达标并通过核验后，可免费加入 Wise VIP 群/);
+    assert.match(card, />免费加入VIP <svg/);
   }
   const active = getChannelBenefits('复星证券', new Date('2026-12-20T15:59:59Z'));
   assert.match(active.items[0].condition, /1 万港币.*连续留存 5 个工作日/);

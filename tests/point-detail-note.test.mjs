@@ -5,6 +5,7 @@ import test from "node:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import ts from "typescript";
+import * as membershipCopy from "../lib/vip/membership-copy.ts";
 import * as presentation from "../lib/point/presentation.ts";
 
 const require = createRequire(import.meta.url);
@@ -58,6 +59,7 @@ function loadComponent(filename) {
   const loadedModule = { exports: {} };
   const localRequire = (name) => {
     if (name === "next/link") return { default: "a" };
+    if (name === "@/lib/vip/membership-copy") return membershipCopy;
     if (name === "@/lib/point/presentation") return presentation;
     if (name === "./components") return loadComponent("components.tsx");
     if (name === "./use-point-quotes")

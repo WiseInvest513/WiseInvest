@@ -4,3 +4,7 @@
 @media (max-width: 420px) {
   :global(nav) .wordmark { width: 116px; }
 }
+
+@media (max-width: 359px) {
+  :global(nav) .wordmark { width: 100px; }
+}

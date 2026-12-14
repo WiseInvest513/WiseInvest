@@ -7,6 +7,7 @@ import {
   type InvitationShareCopyOptions,
   type InvitationShareUpdate,
 } from "@/lib/invitations/share-copy";
+import { VIP_JOIN_LABEL } from "@/lib/vip/membership-copy";
 import styles from "./invitation-copy-library.module.css";
 
 const updateLabels = { published: "新发布", updated: "已更新", benefit: "当期活动", vip: "VIP 动态" };
@@ -86,7 +87,7 @@ export function InvitationCopyLibrary({ invitationCode, updates, vipServices }: 
       </header>
       <div className={styles.grid}>
         <CopyCard title="邀请注册" audience="适合第一次接触 Wise Invest 的朋友" options={{ ...invitation, variant: "register" }} />
-        <CopyCard title="申请 VIP" audience="适合想持续参与市场投研交流的朋友" options={{ ...invitation, variant: "vip", services: vipServices }} />
+        <CopyCard title={VIP_JOIN_LABEL} audience="适合想持续参与市场投研交流的朋友" options={{ ...invitation, variant: "vip", services: vipServices }} />
       </div>
       {selected && (
         <section className={styles.updates} aria-labelledby="invitation-updates-heading">

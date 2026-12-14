@@ -1,17 +1,25 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowRightLeft, BookOpen, CreditCard, Database, Landmark, Scale, ShieldCheck, Ticket, UserRound, Wallet } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowRightLeft, BookOpen, CreditCard, Database, Landmark, Scale, ShieldCheck, Ticket, UserRound, Wallet } from "lucide-react";
 import { ArticleCard } from "@/components/article-card";
 import { getArticleRoute } from "@/lib/article-routes";
 import type { ArticleListItem } from "@/lib/articles";
 import { cryptoLearningHref } from "@/lib/crypto-learning";
 import { getPlatformCategory, getPlatformHref, type Platform, type PlatformSection } from "@/lib/platforms";
-import { PlatformReferral } from "./platform-referral";
+import { PlatformTags } from "@/components/platform-tags";
+import type { PlatformInvitation } from "@/lib/platform-invitation";
+import type { PlatformProfile } from "@/lib/platform-profiles";
+import { getPlatformReview } from "@/lib/platform-reviews";
+import { getBrandWallet, getComparisonHref, getParentCollection } from "@/lib/platform-navigation";
+import { PlatformStart, PlatformReferral } from "./platform-referral";
 import styles from "./platform-detail.module.css";
 
 type PlatformDetailProps = {
   platform: Platform;
+  profile: PlatformProfile;
+  siblings: Platform[];
   mainHref: string;
+  invitation?: PlatformInvitation;
   sections: (PlatformSection & { articles: ArticleListItem[] })[];
   related: Platform[];
   seriesHref?: string;
@@ -40,14 +48,10 @@ const launchLabel = {
   banks: "看开户教程",
   "us-brokers": "看开户教程",
   "hk-brokers": "看开户教程",
+  "sg-brokers": "看开户教程",
+  "cn-brokers": "看开户与费率",
+  onchain: "看使用教程",
   transfers: "看账户教程",
-};
-
-const studioArt: Record<string, string> = {
-  binance: "/images/perks/overview/binance-studio.webp",
-  safepal: "/images/perks/overview/safepal-card-studio.webp",
-  "bitget-wallet-card": "/images/perks/overview/bitget-card-studio.webp",
-  "gate-card": "/images/perks/overview/gate-card-studio.webp",
 };
 
 const binanceLessonSummaries: Record<string, string> = {
@@ -68,29 +72,50 @@ function getTaskAppearance(section: PlatformSection, category: Platform["categor
   return taskAppearance[section.id as keyof typeof taskAppearance] ?? { Icon: BookOpen, tone: "blue" };
 }
 
-export function PlatformDetail({ platform, mainHref, sections, related, seriesHref }: PlatformDetailProps) {
+function ProductLink({ item }: { item: Platform }) {
+  return <li>
+    <Link href={getPlatformHref(item.slug)} prefetch={false}>
+      {item.slug === "antbank-hk"
+        ? <span className={styles.relatedMark}><Landmark size={20} strokeWidth={1.7} aria-hidden /></span>
+        : <Image src={item.icon} alt="" width={28} height={28} unoptimized />}
+      <span>{item.name}</span><ArrowRight size={15} aria-hidden className={styles.arrow} />
+    </Link>
+  </li>;
+}
+
+export function PlatformDetail({ platform, profile, mainHref, invitation, sections, siblings, related, seriesHref }: PlatformDetailProps) {
   const isBinance = platform.slug === "binance";
+  const review = getPlatformReview(platform.slug);
   const category = getPlatformCategory(platform.categoryId);
-  const cover = studioArt[platform.slug];
-  const overview = isBinance ? sections.flatMap(section => section.articles).find(article => article.id === "binance-review") : undefined;
+  const benefitSource = platform.channelId ?? (platform.slug === "starryblu" && invitation?.code ? "starryblu" : undefined);
+  const overview = sections.flatMap(section => section.articles).find(article => article.id === platform.slug + "-review");
+  const parent = getParentCollection(platform);
+  const wallet = getBrandWallet(platform);
   const launchHref = isBinance ? `${mainHref}#h-1` : mainHref;
   const noteId = isBinance ? "binance-wallet-note" : "platform-note";
   return <>
     <header className={styles.hero}>
       <div className={styles.heroCopy}>
-        <h1>{platform.name} 教程</h1>
-        <p>{platform.description}</p>
-        <div className={styles.heroActions}>
-          <Link href={launchHref} className={styles.primary} prefetch={false}>{launchLabel[platform.categoryId]}<ArrowRight size={17} aria-hidden="true" /></Link>
-          {platform.channelId && <a href="#platform-referral" className={styles.textLink}>邀请码与福利<ArrowDown size={15} aria-hidden="true" /></a>}
-          {overview ? <Link href={getArticleRoute(overview)} className={styles.textLink} prefetch={false}>币安是什么？<ArrowRight size={16} aria-hidden="true" /></Link> : <a href="#platform-tutorials" className={styles.textLink}>按问题查教程<ArrowRight size={16} aria-hidden="true" /></a>}
+        <div className={styles.identity}>
+          <span className={styles.heroMark}>
+            {platform.slug === "antbank-hk" ? <Landmark size={30} aria-hidden="true" />
+              : <Image src={platform.icon} width={52} height={52} alt="" priority unoptimized />}
+          </span>
+          <h1>{platform.name}</h1>
+          <PlatformTags platform={platform} linked />
+        </div>
+        <p>{profile.description}</p>
+        {invitation && <p className={styles.audience}><strong>适合谁</strong>{profile.audience}</p>}
+        <div className={styles.shortcuts}>
+          {overview && <Link href={getArticleRoute(overview)} prefetch={false}>{isBinance ? "币安是什么？" : "产品详解"}</Link>}
+          {platform.slug === "starryblu" && <Link href={getArticleRoute({ id: "starryblu-vs-wise" })} prefetch={false}>与 Wise 有什么区别？</Link>}
+          {parent && <Link href={getComparisonHref(parent, platform)} prefetch={false}>同类产品对比</Link>}
+          <a href="#platform-tutorials">按问题查教程</a>
+          {benefitSource && <a href="#platform-benefits">查看福利条件</a>}
         </div>
       </div>
-      <div className={styles.heroImage} data-hero={cover ? "studio" : "mark"}>
-        {cover ? <Image src={cover} width={1774} height={887} alt="" priority unoptimized /> : <div className={styles.heroMark}>
-          {platform.slug === "antbank-hk" ? <Landmark size={56} strokeWidth={1.5} aria-hidden="true" /> : <Image src={platform.icon} width={96} height={96} alt="" priority unoptimized />}
-        </div>}
-      </div>
+      <PlatformStart platform={platform} invitation={invitation} tutorialHref={launchHref} audience={profile.audience}
+        tutorialLabel={platform.slug === "starryblu" || platform.slug === "bit" ? "看开户教程" : launchLabel[platform.categoryId]} />
     </header>
 
     <nav className={styles.taskNav} aria-labelledby="reading-route">
@@ -142,7 +167,7 @@ export function PlatformDetail({ platform, mainHref, sections, related, seriesHr
           })}
         </div>
 
-        <aside aria-label={platform.channelId ? "使用说明、邀请福利与相关产品" : "使用说明与相关产品"} className={styles.side}>
+        <aside aria-label={benefitSource ? "使用说明、邀请福利与相关产品" : "使用说明与相关产品"} className={styles.side}>
           <section className={styles.note} aria-labelledby={noteId}>
             <ShieldCheck size={19} aria-hidden="true" />
             <div>
@@ -150,25 +175,40 @@ export function PlatformDetail({ platform, mainHref, sections, related, seriesHr
               <p>{isBinance ? "现货订单和平台余额在交易所查。链上地址与授权在 Web3 钱包查，转账前先确认你要收币的是哪一边。" : platform.note}</p>
             </div>
           </section>
-          {platform.channelId && <PlatformReferral channelId={platform.channelId} />}
+          {benefitSource && <PlatformReferral source={benefitSource} />}
+          {(siblings.length > 0 || wallet) && <section id="same-brand" className={styles.related} aria-labelledby="brand-title">
+            <h3 className={styles.heading} id="brand-title">同品牌产品</h3>
+            <ul className={styles.relatedList}>
+              {siblings.map(item => <ProductLink key={item.slug} item={item} />)}
+              {wallet && <li><Link href={wallet.href} prefetch={false}>
+                <span className={styles.relatedMark}><Wallet size={17} aria-hidden /></span>
+                <span>{wallet.name}</span><ArrowRight size={15} aria-hidden="true" className={styles.arrow} />
+              </Link></li>}
+            </ul>
+          </section>}
           {!!related.length && <section className={styles.related} aria-labelledby="related-platforms">
             <h3 className={styles.heading} id="related-platforms">{isBinance ? "其他交易所" : "相关产品"}</h3>
             <ul className={styles.relatedList}>
-              {related.map(item => <li key={item.slug}>
-                <Link href={getPlatformHref(item.slug)} prefetch={false}>
-                  {item.slug === "antbank-hk" ? <span className={styles.relatedMark}><Landmark size={20} strokeWidth={1.7} aria-hidden="true" /></span> : <Image src={item.icon} alt="" width={32} height={32} unoptimized />}
-                  <span>{item.name}</span>
-                  <ArrowRight size={15} aria-hidden="true" className={styles.arrow} />
-                </Link>
-              </li>)}
+              {related.map(item => <ProductLink key={item.slug} item={item} />)}
             </ul>
           </section>}
+          <section className={styles.faq} aria-labelledby="platform-faq">
+            <h3 id="platform-faq" className={styles.heading}>常见问题</h3>
+            <h4>{profile.question}</h4>
+            <p>{profile.answer}</p>
+            <Link className={styles.textLink} href={`/platforms/questions#product-${platform.slug}`} prefetch={false}>查看产品问答<ArrowRight size={14} aria-hidden /></Link>
+            {review && <div className={styles.review}>
+              <strong>上次核对 · <time dateTime={review.checkedAt}>{review.checkedAt}</time></strong>
+              <p>{review.scope}</p>
+              {review.sources.map(source => <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer">{source.label} ↗</a>)}
+            </div>}
+          </section>
         </aside>
       </div>
     </section>
 
     <nav className={styles.footer} aria-label="专题导航">
-      <Link href={`/platforms#${category.id}`} className={styles.textLink}><ArrowLeft size={15} aria-hidden="true" />返回{category.name}目录</Link>
+      <Link href={parent ? getComparisonHref(parent, platform) : `/platforms#${category.id}`} className={styles.textLink}><ArrowLeft size={15} aria-hidden="true" />{parent ? parent.name + "对比" : "返回" + category.name + "目录"}</Link>
       {platform.categoryId === "exchanges" && <Link href={cryptoLearningHref} className={styles.textLink} prefetch={false}>先了解加密资产<ArrowRight size={15} aria-hidden="true" /></Link>}
     </nav>
   </>;

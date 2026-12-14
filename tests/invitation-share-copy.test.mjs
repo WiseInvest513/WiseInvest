@@ -26,6 +26,7 @@ test("免费注册、会员申请和单条更新生成各自可发送的文案",
   assert.match(registration, /免费注册 Wise ID.*收藏文章、保存学习进度/);
   assert.doesNotMatch(registration, /审核|VIP/);
   assert.match(membership, /已有符合条件.*审核通过后开通会员/);
+  assert.match(membership, /Wise VIP 不收取会员费/);
   assert.match(membership, /https:\/\/www\.wise-invest\.org\/vip\/apply/);
   assert.match(membership, /观察清单和会员社群/);
   assert.doesNotMatch(membership, /刚发布|最近更新/);
@@ -58,7 +59,7 @@ test("首次渲染直接展示两种邀请文案和近期更新的选择列表",
   const html = renderToStaticMarkup(createElement(InvitationCopyLibrary, {
     updates: [update, { title: "另一条更新", date: "2026-12-10" }], vipServices: vip,
   }));
-  for (const text of ["邀请注册", "申请 VIP", "分享近期更新", "2026-12-11", "另一条更新", "第一次创建钱包的读者"]) {
+  for (const text of ["邀请注册", "免费加入VIP", "分享近期更新", "2026-12-11", "另一条更新", "第一次创建钱包的读者"]) {
     assert.ok(html.includes(text), text);
   }
   assert.match(html, /aria-label="复制分享这条更新文案"/);

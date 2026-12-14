@@ -962,9 +962,10 @@
     "storageKey": "/articles/broker/2Uh6hvvZ"
   },
   "idifferentIndex": {
-    "slug": "on-vs-off-exchange-funds",
+    "slug": "etf-vs-feeder-funds",
     "routeCategory": "etf",
     "legacyPaths": [
+      "/articles/etf/on-vs-off-exchange-funds",
       "/articles/exchange-traded-vs-off-exchange-funds",
       "/articles/index/26IkwBvR",
       "/articles/investing/exchange-traded-vs-off-exchange-funds"
@@ -1082,6 +1083,12 @@
       "/articles/charles-schwab-account-opening"
     ],
     "storageKey": "/articles/broker/MWyWMwwN"
+  },
+  "kobeissi-top-1-percent-thinking": {
+    "slug": "top-1-percent-investor-thinking",
+    "routeCategory": "us-stocks",
+    "legacyPaths": [],
+    "storageKey": "/articles/us-stocks/top-1-percent-investor-thinking"
   },
   "kraken-bank-withdrawal": {
     "slug": "kraken-bank-withdrawal",
@@ -1353,9 +1360,10 @@
     "storageKey": "/articles/predict/4mu5Ts1h"
   },
   "qqq-buying-walkthrough": {
-    "slug": "buy-nasdaq-funds",
+    "slug": "nasdaq-100-buying-guide",
     "routeCategory": "etf",
     "legacyPaths": [
+      "/articles/etf/buy-nasdaq-funds",
       "/articles/how-to-buy-nasdaq-funds-step-by-step",
       "/articles/index/sobbWYSr",
       "/articles/investing/how-to-buy-nasdaq-funds-step-by-step",

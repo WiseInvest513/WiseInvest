@@ -20,7 +20,7 @@
       "navigationGroup": "primary",
       "order": 2,
       "entryPath": "/articles/categories/us-stocks",
-      "primaryArticleCount": 31,
+      "primaryArticleCount": 32,
       "iconKey": "companies"
     },
     {
@@ -31,7 +31,7 @@
       "navigationGroup": "primary",
       "order": 3,
       "entryPath": "/articles/categories/crypto",
-      "primaryArticleCount": 73,
+      "primaryArticleCount": 74,
       "iconKey": "crypto"
     },
     {
@@ -274,7 +274,7 @@
       ],
       "standalonePage": true,
       "navigationVisible": true,
-      "primaryArticleCount": 3,
+      "primaryArticleCount": 4,
       "relatedArticleCount": 1,
       "entryPath": "/articles/categories/us-stocks/market",
       "indexingProposal": "index-after-editorial-and-route-validation",
@@ -316,7 +316,7 @@
       ],
       "standalonePage": true,
       "navigationVisible": true,
-      "primaryArticleCount": 43,
+      "primaryArticleCount": 44,
       "relatedArticleCount": 4,
       "entryPath": "/articles/categories/crypto/exchanges",
       "indexingProposal": "index-after-editorial-and-route-validation",
@@ -380,7 +380,7 @@
       "standalonePage": true,
       "navigationVisible": true,
       "primaryArticleCount": 4,
-      "relatedArticleCount": 6,
+      "relatedArticleCount": 7,
       "entryPath": "/articles/categories/crypto/security",
       "indexingProposal": "index-after-editorial-and-route-validation",
       "publicationState": "published"
@@ -2583,6 +2583,14 @@
       "initialRouteCategory": "crypto",
       "routeCategory": "crypto",
       "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "kobeissi-top-1-percent-thinking",
+      "domainId": "us-stocks",
+      "topicId": "us-stocks-market",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "us-stocks",
+      "routeCategory": "us-stocks"
     }
   ],
   "legacyCategoryEntries": [
@@ -2807,7 +2815,8 @@
       "preserveRelatedArticleIds": [
         "ai-bubble-45-days",
         "naval-leverage",
-        "sp500-midterm-strategy"
+        "sp500-midterm-strategy",
+        "kobeissi-top-1-percent-thinking"
       ],
       "reason": "目标主列表与明确标注的相关内容合计须能找到旧入口全部文章，不新增第二主分类。"
     },

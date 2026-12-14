@@ -3,7 +3,7 @@ import test from 'node:test';
 import { loadTsModule as load } from './helpers/load-ts-module.mjs';
 
 const { matchSearchPlatforms, getSearchResults } = load('lib/site-search.ts');
-const { platforms } = load('lib/platforms.ts');
+const { platforms, searchPlatforms, getRoadmapPlatform, getPlatformHref } = load('lib/platforms.ts');
 const slugs = query => matchSearchPlatforms(query).map(item => item.slug);
 const productItems = platforms.map(platform => ({
   id: `platform-${platform.slug}`, platformSlug: platform.slug, label: platform.name,
@@ -41,6 +41,35 @@ test('generic categories and incidental substrings are not mistaken for products
     assert.deepEqual(slugs(query), [], query);
   }
   assert.deepEqual(slugs('Binan'), ['binance']);
+});
+
+test('BIT, Bitget and Bybit stay separate from roadmap through directory, site search and primary tutorial', () => {
+  const cases = [
+    ['bit', 'bit', 'bit-account-guide', ['bit', 'ＢＩＴ', 'BIT 开户', 'BIT美股', 'BIT 钱包']],
+    ['bitget-exchange', 'bitget', 'bitget-exchange', ['Bitget', 'BITGET 注册', 'Bitget交易所']],
+    ['bybit', 'bybit', 'bybit-guide', ['bybit', 'Bybit 注册', 'BYBIT交易所']],
+    ['bitget-wallet', 'bitget-wallet-card', 'bitget-vcard', ['Bitget Wallet', 'Bitget钱包', 'Bitget 卡']],
+    ['bybit-card', 'bybit-card', 'bybit-vcard', ['Bybit Card', 'Bybit卡']],
+  ];
+  const mainIds = new Set(cases.map(([, , id]) => id));
+  const rows = load('lib/articles.ts').getAllArticles().filter(article => mainIds.has(article.id)).map(article => ({
+    articleId: article.id, id: article.id, group: '文章教程', label: article.title, description: article.summary,
+    searchText: '', priority: 70,
+  }));
+  for (const [node, slug, tutorial, queries] of cases) {
+    const product = getRoadmapPlatform(node);
+    assert.equal(getPlatformHref(product.slug), '/platforms/' + slug);
+    assert.equal(product.mainArticleId, tutorial);
+    for (const query of queries) {
+      assert.deepEqual(searchPlatforms(query).map(item => item.slug), [slug], query);
+      assert.deepEqual(slugs(query), [slug], query);
+      const result = getSearchResults([...items, ...rows], query);
+      assert.equal(result.items[0].platformSlug, slug, query);
+      assert.equal(result.items.find(item => item.articleId)?.articleId, tutorial, query);
+    }
+  }
+  assert.deepEqual(new Set(slugs('BIT、Bitget 与 Bybit 对比')), new Set(['bit', 'bitget', 'bybit']));
+  assert.deepEqual(slugs('Bitcoin'), []);
 });
 
 test('brand search puts its hub and canonical tutorial ahead of broad entry points', () => {

@@ -129,14 +129,7 @@ readTime: 14
 
 把三类数字分开：
 
-**平台费率**决定一笔成交收多少交易手续费。Maker／Taker 是成交角色，账户等级、交易对及抵扣方式也可能改变实际费率；看自己的费用页和成交单。具体算法和费率档位可以按平台查。
-
-[币安手续费：挂单、吃单与返佣](/articles/crypto/binance-fee){card}
-[OKX 手续费：账户等级与返佣](/articles/crypto/okx-fee){card}
-[Bitget 手续费：等级、挂单与吃单](/articles/crypto/bitget-fee){card}
-[Bybit 手续费：现货与合约费率](/articles/crypto/bybit-fee){card}
-[Gate 手续费：分档费率与返佣核对](/articles/crypto/gate-fee){card}
-[Kraken 手续费：分档费率与出金成本](/articles/crypto/kraken-fee){card}
+**平台费率**决定一笔成交收多少交易手续费。Maker／Taker 是成交角色，账户等级、交易对及抵扣方式也可能改变实际费率；看自己的费用页和成交单。
 
 **邀请返佣**以符合渠道规则、已经产生的手续费为基数。例如本来产生 1 USDT 手续费，若这一笔确实适用 20% 返佣，对应的是 0.2 USDT；不是投入本金的 20%，也不是免手续费。
 
@@ -144,9 +137,14 @@ readTime: 14
 
 比较两家交易所时，用同一笔金额、同一目标资产，分别估算：法币侧实付 → 得到的稳定币数量 → 现货成交后的目标币数量 → 若提币，再扣网络费。站内教程里的返佣口径一致时，可到 [福利中心 · 加密](/perk/crypto) 核对邀请码，但**返佣补不了提错网络的损失，也补不了资格不符**。
 
-KYC 被拒时，先按该平台认证页给出的原因处理（证件、照片、人脸、地区、重复身份等），别指望一篇「万能过审」教程；币安／欧易 FAQ 见下方卡片。欧易用户也可以查看[官方认证失败说明](https://www.okx.com/help/why-did-my-account-verification-fail)。
+想核对具体费率档位和计算方法，直接选你正在比较的交易所。
 
-[交易所实名认证被拒：常见原因和处理顺序](/articles/crypto/kyc-failed){card}
+[币安手续费怎么算？](/articles/crypto/binance-fee){card}
+[OKX 手续费怎么算？](/articles/crypto/okx-fee){card}
+[Bitget 手续费怎么算？](/articles/crypto/bitget-fee){card}
+[Bybit 手续费怎么算？](/articles/crypto/bybit-fee){card}
+[Gate 手续费怎么算？](/articles/crypto/gate-fee){card}
+[Kraken 手续费怎么算？](/articles/crypto/kraken-fee){card}
 
 
 ## 四、大陆用户还能开哪家？先看资格，再点教程
@@ -180,6 +178,10 @@ KYC 被拒时，先按该平台认证页给出的原因处理（证件、照片�
 如果已经选好一个符合资格的平台，我会把准备工作放在充值前面：从官方渠道核对应用，使用独立密码，设置可用的双重验证，检查登录设备和提现保护。验证器的恢复资料也要妥善保存，别等换手机时才发现自己只留了一张截图。
 
 真实资料按真实情况填写。注册、认证、开通交易权限是不同状态，资料提交了，审核也还没通过；通过了身份验证，也要再看准备使用的那个产品是否开放。
+
+KYC 被拒时，先按平台认证页给出的原因处理，逐项核对证件、照片、人脸、地区或重复身份等问题。欧易用户可以查 [官方被拒说明](https://www.okx.com/help/why-did-my-account-verification-fail)，常见原因和处理顺序见下面这篇。
+
+[交易所实名认证过不去，卡在哪一步？](/articles/crypto/kyc-failed){card}
 
 邀请信息可以在对应平台教程中核对，**提交注册前确认链接和邀请码是否正确带入**。返佣对应的是符合渠道规则的那些交易手续费，跟“存进本金就有收益”毫无关系。活动奖励、理财收益和返佣分开算，别为了领奖励去做不需要的交易。
 

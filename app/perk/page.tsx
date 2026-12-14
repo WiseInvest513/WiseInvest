@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight, FileText, Globe2, Wrench, Building2, Blocks, 
 import { ProtectedContentLink } from "@/components/content-access-gate";
 import vipEntry from "@/components/vip-entry.module.css";
 import { siteConfig } from "@/lib/config";
+import { VIP_FREE_MEMBERSHIP_NOTE, VIP_JOIN_LABEL } from "@/lib/vip/membership-copy";
 import { perkSections } from "./data";
 import { featuredPerks, overviewTopics, perkSearchEntries, type OverviewEntry } from "./overview-content";
 import { PerkSearch, PerkTopicNav } from "./overview-controls";
@@ -169,8 +170,8 @@ export default function PerkPage() {
 
         <section className={styles.vip} aria-labelledby="perk-vip-title">
           <PerkArtwork name="crown" className={styles.vipIcon} />
-          <div className={styles.vipCopy}><h2 id="perk-vip-title">已通过 Wise 合作渠道开户？</h2><p>查看 VIP 申请条件，核验通过后解锁更多服务。</p></div>
-          <Link href="/vip/apply" prefetch={false} className={`${styles.vipAction} ${vipEntry.solid} ${vipEntry.motion}`}>加入 VIP<ArrowRight size={17} aria-hidden="true" /></Link>
+          <div className={styles.vipCopy}><h2 id="perk-vip-title">已通过 Wise 合作渠道开户？</h2><p>{VIP_FREE_MEMBERSHIP_NOTE}</p></div>
+          <Link href="/vip/apply" prefetch={false} className={`${styles.vipAction} ${vipEntry.solid} ${vipEntry.motion}`}>{VIP_JOIN_LABEL}<ArrowRight size={17} aria-hidden="true" /></Link>
         </section>
         <p className={styles.notice}>合作福利与申请条件以各平台页面为准。</p>
         <PerkSearchAnswer />

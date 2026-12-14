@@ -43,15 +43,19 @@ test('first-order has the approved concise address and accepts only its register
   assert.equal(routes.getArticleIdByPath('/articles/crypto/first-order'), undefined);
 });
 
-test('public To Do entries remain the original nine new-article decisions and never become article identities', () => {
+test('the nine original To Do decisions keep their identities after publication', () => {
   const seo = read('docs/content-upgrade/seo-plan.json');
   const plans = read('lib/content-plans.json').plans;
   const approved = seo.todos.filter(todo => todo.kind === 'new-article');
   assert.equal(approved.length, 9);
   assert.deepEqual(plans.map(item => item.todoId).sort(), approved.map(item => item.todoId).sort());
   const articleIds = new Set(getAllArticles().map(article => article.id));
+  assert.equal(plans.filter(item=>item.status==='published').length, 6);
   for (const item of plans) {
     assert(!articleIds.has(item.todoId), item.todoId);
+    const isPublished = articleIds.has(item.todoId.replace(/^seo-/, ''));
+    assert.equal(item.status, isPublished ? 'published' : 'awaiting-materials', item.todoId);
+    if (isPublished) assert.deepEqual(item.seriesPlacements, [], item.todoId);
     for (const field of ['articleId', 'slug', 'href', 'content', 'publishedAt']) {
       assert.equal(item[field], undefined, `${item.todoId}: ${field}`);
     }

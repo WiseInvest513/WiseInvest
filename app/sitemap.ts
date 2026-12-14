@@ -9,6 +9,7 @@ import { articleDomains, articleTopics, getTaxonomyCounts } from "@/lib/article-
 import { requiresLoginForContent } from "@/lib/content-access";
 import { articleTags, articleHasTag, getArticleTagHref } from "@/lib/article-learning-catalog";
 import { platforms, getPlatformHref } from "@/lib/platforms";
+import { platformCollections } from "@/lib/platform-collections";
 import { topicLearningPages } from "@/lib/topic-learning";
 import { wealthMethods } from "@/lib/wealth-methods";
 import { wealthHref } from "@/lib/wealth";
@@ -29,6 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/start`, priority: 0.95, changeFrequency: "weekly" as const },
     { url: `${baseUrl}/get`, priority: 0.92, changeFrequency: "weekly" as const },
     { url: `${baseUrl}/platforms`, priority: 0.9, changeFrequency: "weekly" as const },
+    { url: `${baseUrl}/platforms/questions`, priority: 0.8, changeFrequency: "weekly" as const },
     { url: `${baseUrl}/tools`, priority: 0.9, changeFrequency: "weekly" as const },
     { url: `${baseUrl}/tweets`, priority: 0.8, changeFrequency: "daily" as const },
     { url: `${baseUrl}/anthology`, priority: 0.8, changeFrequency: "weekly" as const },
@@ -41,6 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/ipo`, priority: 0.75, changeFrequency: "weekly" as const },
     { url: `${baseUrl}/aboutme`, priority: 0.6, changeFrequency: "monthly" as const },
     { url: `${baseUrl}/perk`, priority: 0.6, changeFrequency: "monthly" as const },
+    { url: siteConfig.url("/perk/broker") },
     ...wealthMethods.map(item => ({ url: siteConfig.url(wealthHref(item)), priority: 0.65, changeFrequency: "weekly" as const })),
     ...Object.values(wealthSections).map(({ path, priority, changeFrequency }) => ({
       url: siteConfig.url(path), priority, changeFrequency,
@@ -109,7 +112,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: siteConfig.url(getMarketCalendarWeekPath(start)),
     })),
     ...marketDays.map(date => ({ url: siteConfig.url(getMarketDayPath(date)) })),
-    ...platforms.map(platform => ({ url: siteConfig.url(getPlatformHref(platform.slug)), priority: 0.85, changeFrequency: "weekly" as const })),
+    ...[...platformCollections, ...platforms].map(({ slug }) => ({ url: siteConfig.url(getPlatformHref(slug)), priority: 0.85, changeFrequency: "weekly" as const })),
     ...toolPages,
     ...roadmapPages,
     ...articleCategoryPages,

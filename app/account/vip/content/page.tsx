@@ -19,6 +19,7 @@ import { CopyTextButton } from "@/components/copy-text-button";
 import { Button } from "@/components/ui/button";
 import { requireWiseUser } from "@/lib/identity/current-user";
 import { getPublicTierLabel, type PublicMembershipTier } from "@/lib/vip/display";
+import { VIP_FREE_MEMBERSHIP_NOTE, VIP_JOIN_LABEL } from "@/lib/vip/membership-copy";
 
 export const dynamic = "force-dynamic";
 
@@ -148,7 +149,7 @@ export default async function VipContentPage() {
             ) : (
               <Button asChild className="h-12 rounded-xl bg-[var(--site-action)] text-white px-5 hover:bg-[var(--site-action-hover)]">
                 <Link href="/account/vip">
-                  去完成 VIP 核验
+                  {VIP_JOIN_LABEL}
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
@@ -163,9 +164,9 @@ export default async function VipContentPage() {
                 <LockKeyhole className="h-5 w-5" />
               </div>
               <div>
-                <h2 className="text-2xl font-black">先成为 Wise VIP</h2>
+                <h2 className="text-2xl font-black">免费加入 Wise VIP</h2>
                 <p className="mt-2 max-w-2xl text-sm leading-7 text-slate-500 dark:text-slate-400">
-                  VIP 内容不是单纯注册后开放，需要提交 Wise 支持的合作账户并通过核验。通过后，群入口和专属内容会自动显示。
+                  {VIP_FREE_MEMBERSHIP_NOTE} 通过后，群入口和专属内容会自动显示。
                 </p>
                 <Button asChild className="mt-5 h-11 rounded-xl bg-[var(--site-action)] text-white px-5 hover:bg-[var(--site-action-hover)]">
                   <Link href="/account/vip">查看可核验渠道</Link>

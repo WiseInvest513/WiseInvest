@@ -103,7 +103,7 @@
   --vip-surface: linear-gradient(110deg, #263854, #1b2944 68%, #172338);
 }
 
-@container (max-width: 250px) {
+@container (max-width: 265px) {
   .inline .heading { grid-template-columns: auto minmax(0, 1fr); row-gap: 7px; }
   .inline .action { grid-column: 2; justify-self: start; }
 }

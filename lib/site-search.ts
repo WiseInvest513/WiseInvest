@@ -1,3 +1,4 @@
+import { containsName, matchPlatformNames, normalizeSearchTerm as normalize, platformNames } from "./platform-identities";
 import { platforms, type Platform } from "./platforms";
 
 export type SearchGroup = "常用入口" | "产品专题" | "财富中心" | "新手问题" | "文章教程" | "福利产品" | "虚拟 U 卡" | "工具";
@@ -15,48 +16,10 @@ export type SearchEntry = {
 
 const defaultGroups: SearchGroup[] = ["常用入口", "产品专题", "财富中心", "新手问题", "文章教程", "福利产品", "虚拟 U 卡", "工具"];
 const productGroups: SearchGroup[] = ["产品专题", "财富中心", "文章教程", "福利产品", "虚拟 U 卡", "新手问题", "工具", "常用入口"];
-const genericAliases = new Set(["冷钱包", "钱包卡"]);
 const previewLimits: Record<SearchGroup, number> = { "产品专题": 3, "财富中心": 2, "文章教程": 5, "福利产品": 2, "虚拟 U 卡": 2, "新手问题": 2, "工具": 3, "常用入口": 2 };
 type SearchOptions = { preview?: boolean; expandedGroups?: SearchGroup[] };
-const normalize = (value: string) => value.normalize("NFKC").trim().toLowerCase().replace(/\s+/g, " ");
-const escapePattern = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-
-// Product names come from the same directory as the landing pages. Generic
-// category aliases may help directory filtering, but must not identify a brand.
-const identities = platforms.map(platform => ({
-  platform,
-  names: [...new Set([platform.slug.replace(/-/g, " "), platform.name, ...platform.aliases]
-    .map(normalize).filter(name => !genericAliases.has(name)))],
-}));
-
-function namePattern(name: string) {
-  return new RegExp(`(?<![a-z0-9])${escapePattern(name)}(?![a-z0-9])`, "g");
-}
-
-function containsName(text: string, name: string) {
-  return namePattern(name).test(text);
-}
-
 export function matchSearchPlatforms(query: string): Platform[] {
-  const text = normalize(query);
-  if (!text) return [];
-  const matches = identities.flatMap(({ platform, names }) => {
-    // Wise Invest and its other sites are not the Wise transfer account.
-    if (platform.slug === "wise" && /\bwise\s+(invest|vip|etf|ipo|chain|crypto|sim|witness|hold)\b/.test(text)) return [];
-    return names.flatMap(name => [...text.matchAll(namePattern(name))].map(match => ({
-      platform, start: match.index, end: match.index + name.length,
-    })));
-  });
-  // A longer identity at the same position wins: "Bitget Wallet" is a card,
-  // not the exchange. Separate mentions in a comparison still keep both.
-  const specific = matches.filter(match => !matches.some(other =>
-    other.platform.slug !== match.platform.slug && other.start <= match.start && other.end >= match.end
-    && other.end - other.start > match.end - match.start));
-  if (specific.length) return [...new Map(specific.map(match => [match.platform.slug, match.platform])).values()];
-  // Support typing a brand prefix without turning arbitrary substrings such
-  // as "investigate" into Gate or "otherwise" into Wise.
-  if (!/^[a-z0-9]{3,}$/.test(text)) return [];
-  return identities.filter(({ names }) => names.some(name => name.startsWith(text))).map(({ platform }) => platform);
+  return matchPlatformNames(platforms, query, true);
 }
 
 const topicAliases: Record<string, string[]> = {
@@ -80,7 +43,7 @@ export function expandSearchQuery(query: string, matched = matchSearchPlatforms(
   const text = normalize(query);
   if (!text) return [];
   const tokens = text.split(/\s+/);
-  const names = identities.filter(({ platform }) => matched.some(item => item.slug === platform.slug)).flatMap(item => item.names);
+  const names = matched.flatMap(platformNames);
   return [...new Set([text, ...tokens, ...tokens.flatMap(token => topicAliases[token] ?? []), ...names])];
 }
 
@@ -88,7 +51,7 @@ export function getSearchResults<T extends SearchEntry>(items: T[], query: strin
   const text = normalize(query);
   const matchedPlatforms = matchSearchPlatforms(text);
   const highlightTerms = expandSearchQuery(text, matchedPlatforms);
-  const activeNames = identities.filter(({ platform }) => matchedPlatforms.some(item => item.slug === platform.slug)).flatMap(item => item.names);
+  const activeNames = matchedPlatforms.flatMap(platformNames);
   const articleIds = new Set(matchedPlatforms.flatMap(platform => [platform.mainArticleId,
     ...platform.sections.filter(section => !section.shared).flatMap(section => section.articleIds)]));
   const mainArticleIds = new Set(matchedPlatforms.map(platform => platform.mainArticleId));

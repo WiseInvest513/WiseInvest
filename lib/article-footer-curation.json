@@ -6683,5 +6683,40 @@
         "reason": "装好官方 App 之后，想系统了解买币、现货和转账，可以回到基础课。"
       }
     ]
+  },
+  "kobeissi-top-1-percent-thinking": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "earnings-expectations-guide",
+        "label": "练习判断预期差",
+        "reason": "接着文中 Adobe 的例子，比较财报公布前的市场预期、实际业绩和公司新指引。"
+      },
+      {
+        "id": "ai-bubble-45-days",
+        "label": "回看市场波动",
+        "reason": "回到 The Kobeissi Letter 对科技股回调的复盘，看看哪些担忧当时已反映在价格里。"
+      },
+      {
+        "id": "quarterly-company-checklist",
+        "label": "验证原有判断",
+        "reason": "用美光前后两个季度的数据做记录，找出哪些新事实值得修改原来的判断。"
+      },
+      {
+        "id": "etf-historical-drawdowns",
+        "label": "估算仓位风险",
+        "reason": "把标普和纳指的历史跌幅换算成自己的账户损失，再看看等到回本要多久。"
+      }
+    ],
+    "series": [
+      {
+        "id": "investment-foundations",
+        "reason": "想读懂文中的股市与债市信号，先弄清股票、债券和指数各自代表什么。"
+      },
+      {
+        "id": "nasdaq-investing",
+        "reason": "结合标普与纳指的持仓和历史回撤，检查自己的长期投入计划能承受多大波动。"
+      }
+    ]
   }
 }

@@ -16,6 +16,7 @@ const module = { exports: {} };
 new Function("require", "module", "exports", compiled)(name => {
   if (name.endsWith('.module.css')) return { default: new Proxy({}, { get: (_, key) => key }) };
   if (name === '@/lib/article-vip-invitation') return loadTsModule('lib/article-vip-invitation.ts');
+  if (name === '@/lib/vip/membership-copy') return loadTsModule('lib/vip/membership-copy.ts');
   return require(name);
 }, module, module.exports);
 const { ArticleVipInvitation } = module.exports;
@@ -34,7 +35,8 @@ for (const [name, invitation] of [
     assert.match(html, /href="\/vip"/);
     assert.match(html, /target="_blank"/);
     assert.match(html, /rel="noopener noreferrer"/);
-    assert.match(html, />成为 VIP<svg/);
+    assert.match(html, />免费加入VIP<svg/);
+    assert.match(html, /Wise VIP 不收取会员费/);
     for (const benefit of ['社群交流', '市场投研', '专属工具', '申请资格，通过后开通']) assert.ok(html.includes(benefit));
     assert.doesNotMatch(html, /免费群|CommunityDialog|1,?000|10,?000|入金|合约交易/);
     if (invitation) assert.ok(html.includes(invitation.platform));

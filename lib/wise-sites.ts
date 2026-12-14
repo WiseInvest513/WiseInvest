@@ -16,7 +16,7 @@ export const wiseSites: WiseSite[] = [
   {
     name: "Wise VIP",
     url: "https://vip.wise-invest.org/join",
-    desc: "VIP 社群、研究内容与专属工具",
+    desc: "VIP 社群、研究内容与专属工具，符合条件可免费加入",
     eyebrow: "会员中心",
     image: "/images/websites/wise-vip-silver.webp",
     icon: "/images/articles/category-icons/VIP-ivory.webp",

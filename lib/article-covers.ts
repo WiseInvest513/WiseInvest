@@ -894,6 +894,11 @@ export const articleCovers: Record<string, { src: string; alt: string; topics: s
     alt: "Gemini 怎么订阅：家庭共享与续费。Google AI 方案与账单",
     topics: ["Gemini", "Google AI", "家庭共享"],
   },
+  "kobeissi-top-1-percent-thinking": {
+    src: "/images/articles/covers/kobeissi-top-1-percent-thinking.webp",
+    alt: "顶尖 1% 投资者的思考方式：汉化与总结，配一组投资家群像",
+    topics: ["投资思维", "美股", "Kobeissi"],
+  },
   "crypto-exchange-app-download": {
     src: "/images/articles/covers/crypto-exchange-app-download.webp",
     alt: "币安、OKX、Bitget、Bybit、Gate 官方 App 下载与防假对照",

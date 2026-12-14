@@ -39,6 +39,7 @@ import {
   type PublicMembershipTier,
 } from "@/lib/vip/display";
 import { getEnabledVipPartners, getPartnerDisplayConfig } from "@/lib/vip/partners";
+import { VIP_FREE_MEMBERSHIP_NOTE, VIP_JOIN_LABEL } from "@/lib/vip/membership-copy";
 import { partnerTypeLabels } from "@/lib/vip/status";
 
 export const dynamic = "force-dynamic";
@@ -163,7 +164,7 @@ export default async function AccountVipPage({ searchParams }: { searchParams: P
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-500 dark:text-slate-400">
               {currentTier === "MEMBER"
-                ? "完成一个符合条件的 Wise Partner Account 验证，即可升级 Wise VIP。"
+                ? VIP_FREE_MEMBERSHIP_NOTE
                 : currentTier === "VIP_PLUS"
                   ? "你已达到 Wise SVIP 资格，可以使用当前等级对应权益。"
                   : "你已通过符合条件的合作账户完成资格验证，当前可以使用 Wise VIP 权益。"}
@@ -223,7 +224,7 @@ export default async function AccountVipPage({ searchParams }: { searchParams: P
                     ))}
                   </div>
                   <div className="mt-3">
-                    <Button asChild><Link href="/vip/apply">提交合作账户核验</Link></Button>
+                    <Button asChild><Link href="/vip/apply">{VIP_JOIN_LABEL}</Link></Button>
                   </div>
                 </div>
               </div>

@@ -1,5 +1,7 @@
-// Article slugs shortened in the December 11 release after the approved V2 migration.
+// Slug changes after the approved V2 migration. Keep each original ID and alias.
 const shortenedSlugs = new Map([
+  ['idifferentIndex', 'etf-vs-feeder-funds'],
+  ['qqq-buying-walkthrough', 'nasdaq-100-buying-guide'],
   ['biance-guide', 'binance-register'],
   ['binance-referral', 'binance-referral-code-changes'],
   ['bitget-exchange', 'bitget-register'],

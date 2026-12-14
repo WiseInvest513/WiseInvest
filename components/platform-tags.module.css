@@ -1,0 +1,19 @@
+.tags { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.tags > * {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px solid var(--sample-tone-line);
+  border-radius: 6px;
+  background: var(--sample-tone-tint);
+  color: var(--sample-tone-ink);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  white-space: nowrap;
+}
+.tags > a:hover { border-color: currentColor; }
+.tags:not(:has(a)) > span { font-size: 11px; padding: 1px 6px; }
+@media (max-width: 640px) {
+  .tags > * { padding-inline: 6px; font-size: 11px; }
+}

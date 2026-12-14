@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 import ts from 'typescript';
+import { loadTsModule } from './helpers/load-ts-module.mjs';
 
 const source = fs.readFileSync(new URL('../components/article-release-countdown.tsx', import.meta.url), 'utf8');
 const compiled = ts.transpileModule(source, {
@@ -37,6 +38,7 @@ function createHarness(overrides = {}) {
     if (name === 'react/jsx-runtime') return { jsx: (type, props) => ({ type, props }), jsxs: (type, props) => ({ type, props }) };
     if (name === 'next/link') return { default: 'a' };
     if (name === 'lucide-react') return { ArrowRight: 'arrow-icon', Clock: 'clock-icon' };
+    if (name === '@/lib/vip/membership-copy') return loadTsModule('lib/vip/membership-copy.ts');
     throw new Error(`Unexpected module: ${name}`);
   };
   class LocalDate extends Date {
@@ -107,6 +109,7 @@ test('SSR countdown uses the supplied server time and displays the exact Beijing
   assert.match(text(view.initial), /北京时间 2026年9月13日 24:00/);
   assert.match(text(view.initial), /00天00:00:03/);
   assert.match(text(view.initial), /前 30%/);
+  assert.match(text(view.initial), /了解如何免费加入VIP/);
   view.cleanup();
 });
 
@@ -169,5 +172,5 @@ test('resuming before the deadline requests a fresh server baseline', () => {
 test('VIP readers retain the full-reading message after expiry', () => {
   const view = createHarness({ expired: true, canReadAfterExpiry: true, serverNow: deadline + 1 });
   assert.match(text(view.initial), /您的 VIP 权限可继续阅读完整文章/);
-  assert.doesNotMatch(text(view.initial), /了解如何加入 Wise VIP/);
+  assert.doesNotMatch(text(view.initial), /了解如何免费加入VIP/);
 });

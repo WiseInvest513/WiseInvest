@@ -41,14 +41,7 @@
   background: #354fa2;
 }
 
-.cta.navbar { min-height: 32px; padding: 3px 8px; }
 .cta.fullWidth { width: 100%; }
-.navbar .crown { width: 21px; height: 21px; border-radius: 6px; }
-
-@media (max-width: 359px) {
-  .cta.navbar { padding-inline: 5px; }
-  .navbar .crown { width: 19px; height: 19px; }
-}
 
 .solid::after, .crown::after {
   position: absolute;
@@ -89,6 +82,27 @@
 :global(.dark) .solid { border-color: #6178bd; color: #fff; background: #415aaa; }
 :global(.dark) .solid:is(:hover, :focus-visible) { background: #4c66b6; }
 :global(.dark) .motion:focus-visible { outline-color: #a0b7ff; }
+
+.solid.navbar {
+  min-height: var(--nav-control-size, 30px);
+  padding: 3px 9px;
+  gap: 5px;
+  border-radius: 7px;
+  background: var(--site-action, #3654a7);
+  border-color: transparent;
+  font: inherit;
+}
+.solid.navbar:is(:hover, :focus-visible) { background: var(--site-action-hover, #29438e); }
+.navbar > svg { fill: #ffda75; stroke: #ffedab; }
+
+@media (max-width: 479px) {
+  .solid.navbar { padding-inline: 7px; gap: 4px; }
+}
+
+@media (max-width: 379px) {
+  .solid.navbar { padding-inline: 5px; }
+  .navbar > svg { display: none; }
+}
 
 @keyframes vipHighlight {
   from { transform: translateX(-88%); }

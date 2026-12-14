@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { ResourceIcon } from "@/components/ui/resource-icon";
 import { siteConfig } from "@/lib/config";
+import { VIP_JOIN_LABEL } from "@/lib/vip/membership-copy";
 import {
   getPerks2Section,
   perkSections,
@@ -50,9 +51,9 @@ export const dynamic = "force-dynamic";
 
 function ProductVipLink({ product }: { product: Perks2Product }) {
   if (!product.vipApplyHref) return null;
-  return <Link href={product.vipApplyHref} prefetch={false} aria-label={`通过${product.title}申请 Wise VIP`}
+  return <Link href={product.vipApplyHref} prefetch={false} aria-label={`${VIP_JOIN_LABEL}，使用${product.title}账户申请`}
     className={`${styles.vipLink} ${vipEntry.cta} ${vipEntry.motion}`}>
-    <span className={vipEntry.crown} aria-hidden="true"><Crown size={14} /></span>申请 Wise VIP
+    <span className={vipEntry.crown} aria-hidden="true"><Crown size={14} /></span>{VIP_JOIN_LABEL}
   </Link>;
 }
 

@@ -1,0 +1,77 @@
+.actions {
+  --nav-control-size: 30px;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--site-nav-font-size, 13px);
+  font-weight: 500;
+  line-height: 18px;
+}
+
+/* The community popup also injects a generic trigger style. */
+.actions button.community {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: var(--nav-control-size);
+  padding: 3px 9px;
+  font: inherit;
+  border: 1px solid var(--sample-blue-line);
+  border-radius: 7px;
+  color: var(--sample-blue-ink);
+  background: var(--sample-blue-tint);
+}
+
+.actions button.community:hover {
+  border-color: var(--sample-blue);
+  background: var(--sample-blue-line);
+}
+
+.tool, .theme button {
+  align-items: center;
+  justify-content: center;
+  width: var(--nav-control-size);
+  height: var(--nav-control-size);
+  color: var(--sample-ink);
+  background: transparent;
+  border-radius: 7px;
+}
+
+.account, .theme button { border-radius: 50%; }
+.theme button svg { width: 18px; height: 18px; }
+.account { color: var(--sample-blue-ink); }
+
+.tool:is(:hover, [aria-expanded="true"]), .theme button:hover {
+  color: var(--sample-blue-ink);
+  background: var(--sample-blue-tint);
+}
+
+.search {
+  gap: 5px;
+  font: inherit;
+  white-space: nowrap;
+}
+.search kbd {
+  padding: 1px 4px;
+  font-size: 10px;
+  line-height: 14px;
+  color: var(--sample-muted);
+  background: var(--sample-paper);
+  border: 1px solid var(--sample-line);
+  border-radius: 5px;
+}
+.actions :is(a, button):focus-visible {
+  outline: 2px solid var(--sample-link);
+  outline-offset: 2px;
+}
+
+@media (min-width: 1280px) {
+  .search { width: auto; padding: 0 6px; }
+}
+@media (max-width: 1279px) {
+  .actions { --nav-control-size: 34px; gap: 6px; }
+}
+@media (max-width: 359px) {
+  .actions { gap: 4px; }
+}

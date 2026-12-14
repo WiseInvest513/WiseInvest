@@ -4,6 +4,7 @@ import { ArrowUpRight, Crown } from "lucide-react";
 import { CopyTextButton } from "@/components/copy-text-button";
 import { getRegistrationBrand } from "@/lib/registration-brands";
 import { resolveRegistrationBenefits, getRegistrationBenefitSnapshot } from "@/lib/registration-benefits";
+import { VIP_JOIN_LABEL } from "@/lib/vip/membership-copy";
 import { cn } from "@/lib/utils";
 import styles from "./article-registration-card.module.css";
 import vipEntry from "./vip-entry.module.css";
@@ -123,9 +124,9 @@ export function ArticleRegistrationCard({
         ) : null}
       </div>
       {vipHref && <div className={styles.vipRow} data-registration-vip data-reading-chrome>
-        <p className={styles.vipTitle}><Crown size={16} aria-hidden="true" />达标后可申请加入 Wise VIP 群</p>
-        <a href={vipHref} className={cn(styles.vipLink, vipEntry.solid, vipEntry.motion)} aria-label={`用${brand?.name}账户申请 Wise VIP`}>
-          申请 VIP <ArrowUpRight size={15} aria-hidden="true" />
+        <p className={styles.vipTitle}><Crown size={16} aria-hidden="true" />账户达标并通过核验后，可免费加入 Wise VIP 群</p>
+        <a href={vipHref} className={cn(styles.vipLink, vipEntry.solid, vipEntry.motion)} aria-label={`${VIP_JOIN_LABEL}（通过${brand?.name}账户）`}>
+          {VIP_JOIN_LABEL} <ArrowUpRight size={15} aria-hidden="true" />
         </a>
       </div>}
     </aside>

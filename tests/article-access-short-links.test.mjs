@@ -57,6 +57,11 @@ test('each published deterministic short URL reaches its own final article in on
   const { articleUrlRegistry, getArticleRoute } = load('lib/article-routes.ts');
   const { genUid } = load('lib/article-uid.ts');
   const query = '?fromSeries=crypto-basics&tag=a&tag=b';
+  assert.equal(genUid('huifeng-register'), 'WoxUXncV');
+  assert.equal(articleUrlRegistry['huifeng-register'].storageKey, '/articles/bank/WoxUXncV');
+  const hsbc = await shortRequest(GET, 'WoxUXncV', query);
+  assert.equal(hsbc.status, 308);
+  assert.equal(hsbc.headers.get('Location'), base + '/articles/cross-border/hsbc-account' + query);
   for (const id of Object.keys(articleUrlRegistry)) {
     const response = await shortRequest(GET, genUid(id), query);
     assert.equal(response.status, 308, id);

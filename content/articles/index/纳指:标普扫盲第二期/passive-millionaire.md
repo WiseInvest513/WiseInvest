@@ -108,7 +108,7 @@ tocDepth: 3
 
 要换产品，先把旧产品退出费用和新产品进入成本算一遍。一个阶段涨得慢，不一定值得立即切换。下面的场内外基金教程讲解了具体比较方法。
 
-[场内与场外基金怎么选](/articles/etf/on-vs-off-exchange-funds){card}
+[场内与场外基金怎么选](/articles/etf/etf-vs-feeder-funds){card}
 
 ## 四、定期检查时，除了累计盈利还看什么？
 

@@ -7,6 +7,7 @@ import { ArrowRight, ChevronRight, ClipboardCheck, FileText, Layers2, Lightbulb,
 import type { ArticleListItem } from "@/lib/articles";
 import { getArticleRoute } from "@/lib/article-routes";
 import { getPlatformsForArticle, getPlatformHref } from "@/lib/platforms";
+import { getCollectionsForGuide } from "@/lib/platform-collections";
 import { articleHasTag, articleTagLevels, getArticleTag, getArticleTagHref, getArticleTags, getArticleLearningProfile, getArticleTagSimilarity } from "@/lib/article-learning-catalog";
 import styles from "./article-discovery.module.css";
 
@@ -22,15 +23,19 @@ export function ArticleTags({ articleId, articles, mapHref }: {
   const dialogId = useId();
   const tags = getArticleTags(articleId);
   const platforms = getPlatformsForArticle(articleId);
+  const comparisons = getCollectionsForGuide(articleId);
   const active = activeId ? getArticleTag(activeId) : undefined;
   const ActiveIcon = active ? tagIcons[active.level] : Layers2;
   const matching = useMemo(() => activeId ? articles.filter(article => articleHasTag(article.id, activeId)) : [], [articles, activeId]);
   const related = useMemo(() => matching.filter(article => article.id !== articleId)
     .sort((a,b) => getArticleTagSimilarity(articleId,b.id)-getArticleTagSimilarity(articleId,a.id) || a.id.localeCompare(b.id)).slice(0,3), [matching, articleId]);
-  if (!tags.length && !platforms.length) return null;
+  if (!tags.length && !platforms.length && !comparisons.length) return null;
   return (
     <Dialog.Root open={Boolean(active)} onOpenChange={open => { if (!open) setActiveId(null); }}>
-      {!!platforms.length && <nav aria-label="相关产品专题" className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-amber-800 dark:text-amber-300">
+      {(platforms.length > 0 || comparisons.length > 0) && <nav aria-label="相关产品专题" className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-amber-800 dark:text-amber-300">
+        {comparisons.map(collection => <Link href={getPlatformHref(collection.slug)} key={collection.slug} prefetch={false} className="inline-flex items-center gap-1.5 rounded py-1 font-semibold hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-500">
+          {collection.name}对比<ArrowRight size={12} aria-hidden="true" />
+        </Link>)}
         {platforms.map(platform => <Link href={getPlatformHref(platform.slug)} key={platform.slug} prefetch={false} className="inline-flex items-center gap-1.5 rounded py-1 font-semibold hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-500">
           {platform.name}专题<ArrowRight size={12} aria-hidden="true" />
         </Link>)}

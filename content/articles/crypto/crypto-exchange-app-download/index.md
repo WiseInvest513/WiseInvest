@@ -91,7 +91,7 @@ guideStatus: 2026-12-14 核对币安、OKX、Bitget、Bybit 官方下载页可�
 
 没有 Google Play、只看到官网其他安装方式时，仍然只认官网当下给出的官方渠道，**不要去第三方 APK 站、网盘、群文件找安装包**。第三方包被改过一层，账号和资产风险都很高。本文也不提供任何 APK 直链。
 
-华为、小米、OPPO、vivo 等系统有时会提示「未知来源」或「风险应用」——那只说明不是从本机预装商店来的。确认下载页域名无误后再决定；看不懂提示，就先停，换电脑网页版登录，或换一台能走官方商店的设备。
+如果手机提示「未知来源」或「风险应用」，先停止安装，保留系统安全检查。回到官网核对商店链接和开发者信息。仍有风险提示时，请联系官方客服确认。
 
 Bitget 还要多看一眼：交易所 App 和 Bitget Wallet 不是同一个产品。官网下载页要选**交易所**那条；钱包有单独的下载入口，创建钱包不等于交易所账户已注册。
 
@@ -124,7 +124,7 @@ OKX 官网另有渠道验证说明，不确定是不是官方包时，可到 [OK
 
 ### 1️⃣、币安官方下载入口是哪个？
 
-从 [币安官方下载页](https://www.binance.com/en/download) 进入，再选 iOS 或安卓。商店里核对开发者为 **Binance Switzerland AG**。装完回[币安注册教程](/articles/crypto/binance-register)继续。
+从 [币安官方下载页](https://www.binance.com/en/download) 进入，再选 iOS 或安卓。商店里核对开发者为 **Binance Switzerland AG**。
 
 ### 2️⃣、OKX / 欧易 App 怎么下载？
 
@@ -136,7 +136,7 @@ Bitget 走 [bitget.com 下载页](https://www.bitget.com/zh-CN/download)，开�
 
 ### 4️⃣、Gate 官方 App 怎么下载？
 
-从 [Gate 官方 App 下载页](https://www.gate.com/zh/appdownload) 进入，再选 App Store 或 Google Play。按官方下载页给出的商店条目核对：App Store 开发者是 **GATE GLOBAL UAB**，Google Play 显示的开发者为 **Gate.com**，开发者信息里写的是 GATE GLOBAL, UAB。看到 Gate Authenticator、Gate Wallet 这类名字，先确认是不是你要的交易所 App。装完回 [Gate 注册教程](/articles/crypto/gate-register)继续。
+从 [Gate 官方 App 下载页](https://www.gate.com/zh/appdownload) 进入，再选 App Store 或 Google Play。按官方下载页给出的商店条目核对：App Store 开发者是 **GATE GLOBAL UAB**，Google Play 显示的开发者为 **Gate.com**，开发者信息里写的是 GATE GLOBAL, UAB。看到 Gate Authenticator、Gate Wallet 这类名字，先确认是不是你要的交易所 App。
 
 ### 5️⃣、能下载就代表大陆一定能注册成功吗？
 

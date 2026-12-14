@@ -1,4 +1,5 @@
 import { SHARE_SITE_ORIGIN } from "@/lib/auth/acquisition-source";
+import { VIP_JOIN_LABEL } from "@/lib/vip/membership-copy";
 import { buildPersonalInvitationUrl } from "./links";
 
 export type InvitationShareUpdate = {
@@ -55,13 +56,13 @@ export function buildInvitationShareCopy(options: InvitationShareCopyOptions) {
       : "会员可以在群里交流市场问题，跟进每周观察清单，参加月度对谈。";
     paragraphs.push(
       "如果你最近在看财报，想找人一起交流判断、回顾关键市场事件，可以了解一下 Wise VIP。" + benefits,
-      "已有符合条件的 Wise 合作账户，可以提交核验，审核通过后开通会员。\n申请说明 " + vipApplication,
+      `Wise VIP 不收取会员费。已有符合条件的 Wise 合作账户，可以提交核验，审核通过后开通会员。\n${VIP_JOIN_LABEL} ${vipApplication}`,
     );
   } else if (options.variant === "update") {
     paragraphs.push(
       updateParagraph(options.update),
       options.update.kind === "vip"
-        ? "如果这正是你关注的主题，可以先看会员权益和申请条件。\n" + vipApplication
+        ? `如果这正是你关注的主题，可以先看会员权益和免费加入的条件。\n${VIP_JOIN_LABEL} ${vipApplication}`
         : "如果想把这类内容留着慢慢看，可以免费注册 Wise ID，收藏文章并保存学习进度。",
     );
   } else {

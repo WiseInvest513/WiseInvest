@@ -7,9 +7,10 @@ import vipEntry from "@/components/vip-entry.module.css";
 import { BindingForm } from "@/app/account/vip/binding-form";
 import { getCurrentWiseUser } from "@/lib/identity/current-user";
 import { getVipApplicationOptions } from "@/lib/vip/application-options";
+import { VIP_FREE_MEMBERSHIP_NOTE, VIP_JOIN_LABEL } from "@/lib/vip/membership-copy";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "申请 Wise VIP", description: "了解会员权益，使用合作账户提交 Wise VIP 资格核验。" };
+export const metadata: Metadata = { title: "免费加入 Wise VIP", description: VIP_FREE_MEMBERSHIP_NOTE };
 
 const benefits = [
   { icon: MessagesSquare, tone: "blue", title: "社群交流", text: "在会员群讨论财报和市场事件，交流各自的判断与疑问。" },
@@ -26,10 +27,10 @@ export default async function VipApplyPage({ searchParams }: { searchParams: Pro
       <header className={styles.hero}>
         <Image src="/images/websites/wise-vip-silver.webp" alt="" fill priority sizes="(max-width: 700px) 100vw, 680px" className={styles.heroArt} />
         <div className={styles.heroCopy}>
-          <h1>加入 <span>Wise VIP</span></h1>
-          <p>与关注美股和加密市场的朋友一起读研究、看市场、做复盘。已有 Wise 合作账户，就可以从这里申请会员资格。</p>
+          <h1>免费加入 <span>Wise VIP</span></h1>
+          <p>{VIP_FREE_MEMBERSHIP_NOTE}</p>
           <div className={styles.actions}>
-            <a href="#application" className={`${styles.primary} ${vipEntry.solid} ${vipEntry.motion}`}>{selected ? `用${selected.name}申请` : "开始申请"} <ArrowRight size={16} aria-hidden="true" /></a>
+            <a href="#application" className={`${styles.primary} ${vipEntry.solid} ${vipEntry.motion}`} aria-label={selected ? `${VIP_JOIN_LABEL}，使用${selected.name}账户` : undefined}>{VIP_JOIN_LABEL}<ArrowRight size={16} aria-hidden="true" /></a>
             <Link href="/vip" className={styles.secondary}>了解全部权益 <ArrowUpRight size={15} /></Link>
           </div>
         </div>
@@ -43,7 +44,7 @@ export default async function VipApplyPage({ searchParams }: { searchParams: Pro
       <div className={styles.application} id="application">
         <div className={styles.guide}>
           <h2>哪些账户可以申请？</h2>
-          <p>选用你已通过 Wise 合作渠道注册的账户。满足对应条件后，提交资料进行人工核验。</p>
+          <p>选用你已通过 Wise 合作渠道注册的账户。开户、入金及交易要求和相关费用以合作平台的规则为准，满足对应条件后可提交资料进行人工核验。</p>
           <dl>
             <dt>券商账户</dt><dd>通过合作渠道开户，完成入金并激活账户。提交券商账户 ID 和开户时间。</dd>
             <dt>交易所账户</dt><dd>海妖账户完成<Link href="/articles/crypto/kraken-register">渠道邀请任务</Link>后即可提交 UID。其他交易所需绑定 Wise 邀请关系，入金 1000U 并完成 10000U 合约交易。</dd>

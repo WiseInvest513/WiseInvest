@@ -97,11 +97,13 @@ test('article preserves the inviter walkthrough, disclosure and series navigatio
   assert.doesNotMatch(article.content, /TODO|待补截图|bsmkweb/);
   const series = getArticleSeries('exchange-referral', article.id);
   const reading = getSeriesReadingState(series, articles, article.id);
-  assert.equal(reading.publishedCount, 2);
+  assert.equal(reading.publishedCount, 3);
+  assert.equal(reading.previous.articleId, 'binance-referral-code');
+  assert.equal(reading.previous.href, '/articles/crypto/binance-referral-code?series=exchange-referral');
   assert.equal(reading.next.articleId, 'bitget-referral');
   assert.equal(reading.next.href, '/articles/crypto/bitget-referral-code-changes?series=exchange-referral');
   assert.deepEqual(reading.chapters.filter(chapter => chapter.href).map(chapter => chapter.articleId), [
-    'binance-referral', 'bitget-referral',
+    'binance-referral-code', 'binance-referral', 'bitget-referral',
   ]);
 });
 

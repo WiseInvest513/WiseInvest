@@ -109,7 +109,7 @@ ETF 有市场成交价，也有基金净值。溢折价率的基本计算是：
 
 ![操作页面合集：搜索、费用规则、场内交易与估值字段示例；行情和收费均为当时截图](./4.webp)
 
-[两类基金的详细比较](/articles/etf/on-vs-off-exchange-funds){card}
+[两类基金的详细比较](/articles/etf/etf-vs-feeder-funds){card}
 
 ## 四、直接买美股 ETF，账户成本有多少？
 

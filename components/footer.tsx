@@ -8,21 +8,25 @@ import styles from "./footer.module.css";
 import { WiseWordmark } from "./wise-wordmark";
 import vipEntry from "./vip-entry.module.css";
 
-const navigation = [
-  { title: "学习与工具", links: [
+const learningColumns = [
+  [
     ["新手入门", "/start"], ["学习路线", "/roadmap"], ["文章目录", "/articles"], ["市场日历", "/market-calendar"], ["产品平台", "/platforms"],
-    ["投资工具", "/tools"], ["产品福利指南", "/get"], ["福利中心", "/perk"], ["财富中心", "/wealth"], ["VIP 中心", "/vip"], ["更新历史", "/changelog"],
-  ] },
-  { title: "热门教程", links: [
-    ["指数投资", "/articles/index"], ["港美股券商开户", "/articles/broker"],
-    ["境外银行开户", "/articles/bank"], ["交易所注册入金", "/articles/crypto"], ["虚拟 U 卡教程", "/articles/vcard"],
-  ] },
+    ["投资工具", "/tools"],
+  ],
+  [
+    ["产品福利指南", "/get"], ["福利中心", "/perk"], ["财富中心", "/wealth"], ["VIP 中心", "/vip"], ["更新历史", "/changelog"],
+  ],
+] as const;
+
+const popularTutorials = [
+  ["指数投资", "/articles/index"], ["港美股券商开户", "/articles/broker"],
+  ["境外银行开户", "/articles/bank"], ["交易所注册入金", "/articles/crypto"], ["虚拟 U 卡教程", "/articles/vcard"],
 ] as const;
 
 const ecosystem = [
   { name: "WiseTicks", detail: "基金查询、额度与溢价", href: "https://www.wise-etf.com/", icon: "wiseticks-icon.svg" },
   { name: "Wise HOLD", detail: "机构持仓与投资研究", href: "https://www.wise-hold.com/", icon: "wise-hold.svg" },
-  { name: "Wise VIP", detail: "会员权益与加入方式", href: "https://vip.wise-invest.org/join", vip: true },
+  { name: "Wise VIP", detail: "会员权益与免费加入方式", href: "https://vip.wise-invest.org/join", vip: true },
 ];
 
 const social = [
@@ -35,6 +39,12 @@ const social = [
 
 const wechatImage = "/images/footer/qingbian-wechat.png";
 const wechatPreview = "/images/footer/qingbian-wechat-preview.webp";
+
+function FooterLinks({ links }: { links: readonly (readonly [string, string])[] }) {
+  return links.map(([label, href]) => (
+    <li key={href}><Link href={href} prefetch={false} className={styles.link}>{label}</Link></li>
+  ));
+}
 
 export function Footer() {
   const pathname = usePathname();
@@ -51,14 +61,18 @@ export function Footer() {
             </Link>
             <p>从认识指数、读懂美股，到使用加密工具、理清跨境账户与资金路径。</p>
           </div>
-          {navigation.map(({ title, links }) => (
-            <nav aria-label={title} key={title}>
-              <h2>{title}</h2>
-              <ul>{links.map(([label, href]) => (
-                <li key={href}><Link href={href} prefetch={false} className={styles.link}>{label}</Link></li>
-              ))}</ul>
-            </nav>
-          ))}
+          <nav className={styles.learning} aria-labelledby="footer-learning-title">
+            <h2 id="footer-learning-title">学习与工具</h2>
+            <div className={styles.learningLinks}>
+              {learningColumns.map(links => (
+                <ul key={links[0][1]}><FooterLinks links={links} /></ul>
+              ))}
+            </div>
+          </nav>
+          <nav aria-label="热门教程">
+            <h2>热门教程</h2>
+            <ul><FooterLinks links={popularTutorials} /></ul>
+          </nav>
           <nav aria-label="我的生态" className={styles.ecosystem}>
             <h2>我的生态</h2>
             <ul>{ecosystem.map(site => (

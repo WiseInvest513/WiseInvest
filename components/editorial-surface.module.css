@@ -120,6 +120,7 @@
 
 /* Shared navigation for editorial sections. */
 :global(body):has(:is(.surface, .interior)) > :global(nav) {
+  --site-nav-font-size: 13px;
   height: var(--site-nav-height);
   min-height: var(--site-nav-height);
   padding: 0 28px;
@@ -154,7 +155,7 @@
 
   :global(body):has(:is(.surface, .interior)) > :global(nav) [data-site-primary-links] > a {
     padding-inline: 10px;
-    font-size: 13px;
+    font-size: var(--site-nav-font-size);
     line-height: 18px;
   }
 }
@@ -167,35 +168,9 @@
   border-radius: 7px;
 }
 
-:global(body):has(:is(.surface, .interior)) > :global(nav) :global(a[href="/vip/apply"]),
-:global(body):has(:is(.surface, .interior)) > :global(nav) :global([data-wise-community]) {
-  color: var(--sample-muted);
-  border: 1px solid var(--sample-line);
-  border-radius: 7px;
-  background: var(--sample-paper);
-  box-shadow: none;
-  font-weight: 550;
-}
-
-:global(body):has(:is(.surface, .interior)) > :global(nav) :global(a[href="/vip/apply"]):hover,
-:global(body):has(:is(.surface, .interior)) > :global(nav) :global([data-wise-community]):hover {
-  color: var(--sample-link);
-  background: var(--sample-canvas);
-}
-
-:global(body):has(:is(.surface, .interior)) > :global(nav) :global(a[href="/vip/apply"]) svg {
-  color: var(--sample-orange-ink);
-}
-
 :global(body):has(:is(.surface, .interior)) > :global(nav) svg,
 :global(body):has(:is(.surface, .interior)) :global(#mobile-navigation) svg {
   color: inherit;
-}
-
-:global(body):has(:is(.surface, .interior)) > :global(nav) :is(
-  button[title="搜索全站"], button[title="重要事件日历"]
-) {
-  color: var(--sample-muted);
 }
 
 :global(body):has(:is(.surface, .interior)) > :global(nav) :global(a[href="/perk"]) svg,

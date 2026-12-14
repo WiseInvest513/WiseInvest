@@ -135,7 +135,7 @@ QQQ 本身追踪纳斯达克 100 指数，覆盖在纳斯达克上市的 100 家
 
 关于费用、成交价格和确认时效，可以继续读下面这篇场内与场外基金的详细比较。
 
-[场内与场外基金的详细比较](/articles/etf/on-vs-off-exchange-funds){card}
+[场内与场外基金的详细比较](/articles/etf/etf-vs-feeder-funds){card}
 
 ## 五、港资券商离“直接买 QQQ”有多近？
 
@@ -285,7 +285,7 @@ CRS 是否适用、账户资料是否需要申报或交换，要看开户实体�
 
 [买入后的持有检查](/articles/etf/index-portfolio-review){card}
 [学习路线的进阶部分](/articles/series/nasdaq-investing#stage-compare){card}
-[2026 纳斯达克从 0 到 1 购买教程：开户、入金、下单与费用图解](/articles/etf/buy-nasdaq-funds){card}
+[2026 纳斯达克从 0 到 1 购买教程：开户、入金、下单与费用图解](/articles/etf/nasdaq-100-buying-guide){card}
 
 ---
 

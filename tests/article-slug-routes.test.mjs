@@ -43,7 +43,12 @@ test('all historical article paths resolve directly to the final article without
 });
 test('canonicalization preserves reading context and anchors and never rewrites foreign links',()=>{
  const suffix='?series=us-stock-zero-to-one&fromStage=basics&tag=a&tag=b#h-2';
- assert.equal(canonicalArticleHref('/articles/crypto/GaM38JYk'+suffix),'/articles/crypto/binance-register'+suffix);
+ for (const [old, current] of [
+   ['crypto/GaM38JYk', 'crypto/binance-register'],
+   ['crypto/binance-beginners-guide', 'crypto/binance-register'],
+   ['etf/on-vs-off-exchange-funds', 'etf/etf-vs-feeder-funds'],
+   ['etf/buy-nasdaq-funds', 'etf/nasdaq-100-buying-guide'],
+ ]) assert.equal(canonicalArticleHref('/articles/'+old+suffix), '/articles/'+current+suffix);
  for(const p of ['https://evil.example/articles/crypto/GaM38JYk','//evil.example/articles/crypto/GaM38JYk','https://user@www.wise-invest.org/articles/crypto/GaM38JYk','#h-2','/articles/series/crypto-zero-to-one'])assert.equal(canonicalArticleHref(p),p);
  assert.equal(withArticleQuery('/articles/how-to-buy-bitcoin',{series:'crypto-zero-to-one',tag:['a','b'],empty:undefined}),'/articles/how-to-buy-bitcoin?series=crypto-zero-to-one&tag=a&tag=b');
 });

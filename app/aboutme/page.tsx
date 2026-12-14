@@ -8,6 +8,7 @@ import { WiseWordmark } from "@/components/wise-wordmark";
 import siteStyles from "@/components/wise-sites.module.css";
 import vipEntry from "@/components/vip-entry.module.css";
 import { getSafeExternalUrl } from "@/lib/security/external-links";
+import { VIP_JOIN_LABEL } from "@/lib/vip/membership-copy";
 import { changelogEntries, formatChangelogDate, getChangelogPath } from "@/lib/changelog";
 import {
   Dialog,
@@ -360,7 +361,7 @@ export default function AboutMe() {
                   href="/vip/apply"
                   prefetch={false}
                   className={`${vipEntry.cta} ${vipEntry.motion} ${vipEntry.fullWidth} min-h-10 px-4 py-2 md:min-h-11 md:text-sm`}>
-                  <span className={vipEntry.crown} aria-hidden="true"><Crown size={15} /></span> 加入 VIP
+                  <span className={vipEntry.crown} aria-hidden="true"><Crown size={15} /></span>{VIP_JOIN_LABEL}
                 </Link>
               </div>
             </div>

@@ -79,18 +79,44 @@ test('each article opens its own stage and navigation resets when article contex
   }
 });
 
-test('Binance exposes its existing guide before collapsed planning without inventing published chapters', () => {
+test('Binance starts with registration and links its eight published lessons in order', () => {
   const series = getArticleSeries('binance');
+  const articleId = 'biance-guide';
+  const reading = getSeriesReadingState(series, articles, articleId);
+  assert.equal(reading.publishedCount, 8);
+  assert.equal(reading.existingHref, undefined);
+  assert.equal(reading.first.href, '/articles/crypto/binance-register?series=binance');
+  assert.deepEqual(reading.chapters.map(chapter => chapter.articleId), [
+    articleId, 'binance-first-deposit', 'binance-deposit-fee-breakdown', 'crypto-c2c-funding',
+    'binance-referral-code', 'binance-referral', 'crypto-spot-futures', 'exchange-yield-mechanics',
+  ]);
+  for (const Component of [SeriesNavigation, SeriesOverview]) {
+    const html = render(Component, { series, reading, articleId, articles });
+    assert.match(html, /8 篇已发布/);
+    assert.doesNotMatch(html, /综合教程已可读|待补充|<details/);
+    const list = html.match(/<ol class="(?:chapterList|outline)">[\s\S]*?<\/ol>/)?.[0];
+    assert.ok(list);
+    assert.deepEqual([...list.matchAll(/href="([^"]+)"/g)].map(match => match[1]), reading.chapters.map(chapter => chapter.href));
+    if (Component === SeriesNavigation) assert.match(list, /href="\/articles\/crypto\/binance-register\?series=binance"[^>]*aria-current="page"/);
+  }
+});
+
+test('a standalone guide appears before collapsed planning without inventing published chapters', t => {
+  const series = { ...getArticleSeries('binance'), chapters: [], existingArticleId: 'biance-guide' };
+  t.mock.method(loadModule('lib/content-plans.ts'), 'getPublicPlans', () => [{
+    todoId: 'test-future-lesson', title: '规划中的章节', status: 'awaiting-materials', relatedArticleIds: ['biance-guide'],
+  }]);
   const reading = getSeriesReadingState(series, articles, series.existingArticleId);
   assert.equal(reading.publishedCount, 0);
+  assert.equal(reading.existingHref, '/articles/crypto/binance-register?series=binance');
   assert.equal(getSeriesAvailabilityLabel(series, reading), '综合教程已可读 · 1 项待补充');
   for (const Component of [SeriesNavigation, SeriesOverview]) {
     const html = render(Component, { series, reading, articleId: series.existingArticleId, articles });
     assert.match(html, /综合教程已可读 · 1 项待补充/);
-    assert.ok(html.indexOf(`href="${reading.existingHref}"`) < html.indexOf('<details'));
-    assert.doesNotMatch(html, /<details[^>]* open|6 篇已发布/);
+    assert.ok(html.split('<details')[0].includes(`href="${reading.existingHref}"`));
+    assert.doesNotMatch(html, /<details[^>]* open|\d+ 篇已发布/);
     const planned = html.match(/<details[\s\S]*?<\/details>/)?.[0];
-    assert.ok(planned);
+    assert.match(planned, /规划中的章节/);
     for (const [, href] of planned.matchAll(/<a[^>]+href="([^"]+)"/g)) assert.ok(articles.some(article => loadModule('lib/articles.ts').getArticleRoute(article) === href));
   }
   assert.match(render(SeriesNavigation, { series, reading, articleId: series.existingArticleId }), /class="supplement" aria-current="page"/);

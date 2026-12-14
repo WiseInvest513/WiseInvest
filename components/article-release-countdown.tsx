@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Clock } from "lucide-react";
+import { VIP_JOIN_LABEL } from "@/lib/vip/membership-copy";
 
 export type ArticleLimitedRelease = {
   endsAt: string;
@@ -120,7 +121,7 @@ export function ArticleReleaseCountdown({
       </p>
       {!canReadAfterExpiry && (
         <Link href="/vip" className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-amber-800 underline-offset-4 hover:underline dark:text-amber-300">
-          了解如何加入 Wise VIP <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          了解如何{VIP_JOIN_LABEL} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
         </Link>
       )}
     </section>

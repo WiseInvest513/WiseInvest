@@ -31,7 +31,7 @@ import type { ArticleListItem } from "@/lib/articles";
 import { categories } from "@/lib/articles-data";
 import { getArticleRoute } from "@/lib/article-routes";
 import { articleCategoryIcons } from "@/lib/article-icons";
-import { platforms, getPlatformHref, getPlatformCategory } from "@/lib/platforms";
+import { platforms, getPlatformHref, getPlatformCategory, getPlatformSearchText } from "@/lib/platforms";
 import { getSearchResults, type SearchEntry, type SearchGroup } from "@/lib/site-search";
 import { getWealthSearchLinks } from "@/lib/wealth-methods";
 import { quickAnswerItems, starterPaths } from "@/lib/get-started";
@@ -295,7 +295,7 @@ export function SearchCommand({
       id: `platform-${platform.slug}`, label: platform.name, platformSlug: platform.slug,
       href: getPlatformHref(platform.slug), description: platform.description,
       group: "产品专题", icon: Building2, imageSrc: platform.icon, categoryLabel: getPlatformCategory(platform.categoryId).name,
-      searchText: `${platform.name} ${platform.aliases.join(" ")} ${getPlatformCategory(platform.categoryId).name}`,
+      searchText: getPlatformSearchText(platform),
       priority: 92,
     }));
     const starterItems = starterPaths.map((path) => ({

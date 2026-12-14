@@ -3,6 +3,7 @@
 import { useId } from "react";
 import { ArrowRight, ArrowUpRight, Crown, MessagesSquare, ChartNoAxesCombined, PanelsTopLeft } from "lucide-react";
 import { getArticleVipApplyHref, type ArticleVipInvitation as Invitation } from "@/lib/article-vip-invitation";
+import { VIP_JOIN_LABEL } from "@/lib/vip/membership-copy";
 import styles from "./article-vip-invitation.module.css";
 import vipEntry from "./vip-entry.module.css";
 
@@ -19,9 +20,9 @@ export function ArticleVipInvitation({ invitation }: { invitation?: Invitation |
       <div className={styles.copy}>
         <h3 id={titleId} className={styles.title}>
           <span className={`${vipEntry.crown} ${styles.emblem}`}><Crown size={19} strokeWidth={1.6} aria-hidden="true" /></span>
-          <span>{invitation ? `${invitation.kind === "exchange" ? `已注册 ${invitation.platform}` : `已在${invitation.platform}开户`}？申请 Wise VIP` : "加入 Wise VIP，一起交流与研究"}</span>
+          <span>{invitation ? `${invitation.kind === "exchange" ? `已注册 ${invitation.platform}` : `已在${invitation.platform}开户`}？可申请 Wise VIP` : "Wise VIP 学习社群"}</span>
         </h3>
-        <p className={styles.intro}>加入之后，从阅读教程到一起讨论，让研究多一份支持。</p>
+        <p className={styles.intro}>Wise VIP 不收取会员费。</p>
         <ul className={styles.benefits} aria-label="VIP 权益">
           {benefits.map(({ icon: Icon, title, detail }) => <li key={title}>
             <Icon size={16} strokeWidth={1.5} aria-hidden="true" />
@@ -31,7 +32,7 @@ export function ArticleVipInvitation({ invitation }: { invitation?: Invitation |
         <p className={styles.note}>{invitation?.kind === "broker" ? "提交证券账户资料，核验开户渠道与申请资格，通过后开通。" : invitation ? "提交账户 UID，核验邀请关系与申请资格，通过后开通。" : "提交合作账户资料，核验邀请关系与申请资格，通过后开通。"}</p>
       </div>
       <div className={styles.actions}>
-        <a href={getArticleVipApplyHref(invitation)} className={`${styles.primary} ${vipEntry.solid} ${vipEntry.motion}`}>成为 VIP<ArrowRight size={18} aria-hidden="true" /></a>
+        <a href={getArticleVipApplyHref(invitation)} className={`${styles.primary} ${vipEntry.solid} ${vipEntry.motion}`}>{VIP_JOIN_LABEL}<ArrowRight size={18} aria-hidden="true" /></a>
         <a href="/vip" target="_blank" rel="noopener noreferrer" className={styles.secondary}>了解 VIP 权益<ArrowUpRight size={15} aria-hidden="true" /></a>
       </div>
     </aside>
