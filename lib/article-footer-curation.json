@@ -6648,5 +6648,40 @@
         "reason": "把本金、投入时点与回报情景算清楚，不把复利当承诺。"
       }
     ]
+  },
+  "crypto-exchange-app-download": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "biance-guide",
+        "label": "装好币安后 · 继续注册",
+        "reason": "确认下载的是官方币安客户端后，按注册、认证和账户安全继续，不把能下载当成已经能完成认证。"
+      },
+      {
+        "id": "okx-guide",
+        "label": "装好 OKX 后 · 继续注册",
+        "reason": "从官方下载页装好欧易后，回注册和认证步骤核对本人资格与订单记录。"
+      },
+      {
+        "id": "bitget-exchange",
+        "label": "装好 Bitget 后 · 继续注册",
+        "reason": "分清交易所 App 和 Bitget Wallet 之后，再按 Bitget 注册和入金步骤核对到账。"
+      },
+      {
+        "id": "bybit-guide",
+        "label": "装好 Bybit 后 · 先核资格",
+        "reason": "下载只解决客户端入口，Bybit 还能不能注册要按本人居住地对照资格说明。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-tools",
+        "reason": "下载对照挂在找官方 App 这一段，注册和钱包卡再按平台继续看。"
+      },
+      {
+        "id": "crypto-basics",
+        "reason": "装好官方 App 之后，想系统了解买币、现货和转账，可以回到基础课。"
+      }
+    ]
   }
 }
