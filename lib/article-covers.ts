@@ -21,6 +21,11 @@ export const articleCovers: Record<string, { src: string; alt: string; topics: s
     alt: "AI 股回调 45 天复盘，玻璃球与处理器呼应估值、利率和流动性",
     topics: ["AI", "美股", "市场回调"],
   },
+  "kobeissi-top-1-percent-thinking": {
+    src: "/images/articles/covers/kobeissi-top-1-percent-thinking.webp",
+    alt: "顶尖 1% 投资者的思考方式：汉化与总结，配一组投资家群像",
+    topics: ["投资思维", "美股", "Kobeissi"],
+  },
   "gate-exchange-guide": { src: "/images/articles/covers/gate-exchange-guide.webp", alt: "Gate 注册与买币：资格、链上入金与现货交易，账户和资金路径概念图", topics: ["Gate", "注册", "现货"] },
   "ucard-subscribe-chatgpt": { src: "/images/articles/covers/ucard-subscribe-chatgpt.webp", alt: "U 卡订阅 ChatGPT：开卡、充值与官网付款，支付流程概念图", topics: ["U卡", "ChatGPT", "订阅"] },
   "naval-leverage": { src: "/images/articles/covers/naval-leverage.webp", alt: "纳瓦尔所说的杠杆：劳动、产品与资本", topics: ["纳瓦尔", "杠杆"] },

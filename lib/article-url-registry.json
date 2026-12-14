@@ -1795,5 +1795,11 @@
       "/articles/banking/bochk-account"
     ],
     "storageKey": "/articles/bank/AO9Yfph5"
+  },
+  "kobeissi-top-1-percent-thinking": {
+    "slug": "top-1-percent-investor-thinking",
+    "routeCategory": "us-stocks",
+    "legacyPaths": [],
+    "storageKey": "/articles/us-stocks/top-1-percent-investor-thinking"
   }
 }

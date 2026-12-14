@@ -658,6 +658,14 @@
       "routeMigrationId": "five-pillar-url-v2-2026-12-08"
     },
     {
+      "articleId": "kobeissi-top-1-percent-thinking",
+      "domainId": "us-stocks",
+      "topicId": "us-stocks-market",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "us-stocks",
+      "routeCategory": "us-stocks"
+    },
+    {
       "articleId": "ai-capex-chain-map",
       "domainId": "us-stocks",
       "topicId": "us-stocks-industries",
