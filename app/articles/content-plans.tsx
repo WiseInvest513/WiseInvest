@@ -4,7 +4,8 @@ import { getArticleRoute } from "@/lib/article-routes";
 import styles from "./content-plans.module.css";
 
 export function ContentPlans({ scope, articles = [], compact = false }: { scope: ContentPlanScope; articles?: readonly { id: string; title: string }[]; compact?: boolean }) {
-  const plans = getPublicPlans(scope);
+  // Plans whose article has since been published stay in the list for identity checks but are no longer shown as pending.
+  const plans = getPublicPlans(scope).filter(plan => plan.status !== "published");
   if (!plans.length) return null;
   const byId = new Map(articles.map(article => [article.id, article]));
   return <details className={styles.plans} data-compact={compact || undefined} data-content-plans>
