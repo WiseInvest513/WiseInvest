@@ -896,7 +896,7 @@ export const articleCovers: Record<string, { src: string; alt: string; topics: s
   },
   "crypto-exchange-app-download": {
     src: "/images/articles/covers/crypto-exchange-app-download.webp",
-    alt: "币安、OKX、Bitget、Bybit 官方 App 下载与防假对照",
+    alt: "币安、OKX、Bitget、Bybit、Gate 官方 App 下载与防假对照",
     topics: ["官方下载", "防假 App", "交易所"],
   },
 };

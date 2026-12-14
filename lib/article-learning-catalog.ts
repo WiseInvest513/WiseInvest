@@ -107,7 +107,7 @@ const rows = [
   "bybit-review|crypto/bybit/learn/eligibility|想了解 Bybit，在哪里核对地区资格和平台活动？|先读平台受限地区说明，再分开核对手续费返佣、新手任务和券的使用条件。",
   "gate-referral-code|crypto/gate/verify/referrals|填了 Gate 邀请码，去哪查交易所返佣有没有生效？|分别对照账户的邀请关系、成交费用和返佣记录，并区分 Gate Card 推荐码。",
   "gate-review|crypto/gate/learn/accounts|Gate 交易所、钱包和 Gate Card 分别用哪个入口？|根据交易、链上转账或消费用途选产品，再核对各自的账户和邀请规则。",
-  "crypto-exchange-app-download|crypto/exchanges/security/accounts|商店里搜不到币安、OKX、Bitget 或 Bybit，官方 App 从哪下？|从四家官方下载页进入，核对开发者，避开假 App，装完再回各家注册教程。",
+  "crypto-exchange-app-download|crypto/exchanges/security/accounts|商店里搜不到币安、OKX、Bitget、Bybit 或 Gate，官方 App 从哪下？|从各家官方下载页进入，核对开发者，避开假 App，装完再回各家注册教程。",
   "crypto-account-security|crypto/exchanges/security/recovery|入金之前，账户安全准备好了吗？|分别配置登录、提币保护和备用恢复方式，用换机场景检查。",
   "crypto-buying-platforms|crypto/exchanges/compare/costs|第一次买币，怎样选择入口？|按本人资格、资金来源与保管方式筛选，再比较整笔成本。",
   "crypto-c2c-freeze|crypto/stablecoin/verify/freeze|C2C 后银行卡受限，应该找谁核对？|先区分限制类型，再整理订单、付款和官方通知记录。",
