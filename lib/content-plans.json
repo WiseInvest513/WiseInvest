@@ -10,16 +10,7 @@
       "status": "awaiting-materials",
       "domainId": "crypto",
       "topicId": "crypto-trading",
-      "seriesPlacements": [
-        {
-          "seriesId": "binance",
-          "stageId": null
-        },
-        {
-          "seriesId": "crypto-basics",
-          "stageId": "trade"
-        }
-      ],
+      "seriesPlacements": [],
       "relatedArticleIds": [
         "crypto-stablecoin-basics",
         "biance-guide",

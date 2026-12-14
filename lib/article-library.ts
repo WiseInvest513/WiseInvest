@@ -77,7 +77,7 @@ export const articleSeries: ArticleSeries[] = [
     id: "crypto-basics",
     title: "加密货币从 0 到 1：买币、交易与转账入门",
     description: "14 篇主线课覆盖资产与价格、稳定币、买卖算账、出金、链上查账和钱包保管，最后用综合练习复盘；合约和冻卡另设 2 篇按需专题。",
-    introduction: "从 BTC、ETH 与稳定币开始，先读懂价格、市值、供给和赎回，再选购买入口、做好账户安全。用假设交易学会买入、撤单、卖出和算账，接着分清法币回款与链上转账，独立读懂交易哈希和到账记录，再学习钱包备份、恢复、Gas 与授权。14 篇主线课配有核对表和计算例子，最后用综合练习检查理解；2 篇专题按需查阅，认识价格波动、杠杆与账户限制。平台图解放在对应步骤，不需要投入真实资金才能学习。要找官方 App、交易所注册或钱包卡，可转到「交易所与钱包支付工具」系列。",
+    introduction: "从 BTC、ETH 与稳定币开始，先读懂价格、市值、供给和赎回，再选购买入口、做好账户安全。用假设交易学会买入、撤单、卖出和算账，接着分清法币回款与链上转账，独立读懂交易哈希和到账记录，再学习钱包备份、恢复、Gas 与授权。14 篇主线课配有核对表和计算例子，最后用综合练习检查理解；2 篇专题按需查阅，认识价格波动、杠杆与账户限制。平台图解放在对应步骤，不需要投入真实资金才能学习。刚接触、想知道「加密货币怎么玩」的话，咱们先走选交易所、C2C 买 U 和现货这几步。要找官方 App、交易所注册或钱包卡，可转到「交易所与钱包支付工具」系列。",
     kind: "path",
     artwork: "/images/articles/category-icons/crypto-ivory.webp",
     cardArtwork: "/images/articles/covers/series-crypto-basics-title-v2.webp",
@@ -90,6 +90,7 @@ export const articleSeries: ArticleSeries[] = [
       ] },
       { id: "trade", title: "入金、现货与算账", description: "从 C2C 收币到现货买卖，用连续例子核对挂单、撤单、成交成本和实际盈亏。", resources: [
         { title: "怎么买比特币：银行卡直购或使用已有 USDT", href: "/articles/crypto/buy-bitcoin" },
+        { title: "币安赚币怎么用：申购、计息与赎回到账", href: "/articles/crypto/binance-simple-earn" },
       ] },
       { id: "exit", title: "卖出与法币回款", description: "区别稳定币余额、平台法币与银行收款，在投入前了解本人可用的退出路径。" },
       { id: "transfer", title: "转账与钱包保管", description: "读懂链上交易记录，核对实际收款，再学习钱包备份与恢复、Gas 和授权判断。" },
@@ -126,11 +127,13 @@ export const articleSeries: ArticleSeries[] = [
     status: "updating",
     chapters: [
       { title: "币安注册", articleId: "biance-guide", summary: "官方入口、实名认证与账户安全。" },
-      { title: "币安第一次入金", articleId: "binance-first-deposit", summary: "银行卡、外部钱包或资金账户，第一次钱怎么进来。" },
+      { title: "币安第一次入金", articleId: "binance-first-deposit", summary: "怎么入金：钱在银行卡、外部钱包还是资金账户，第一次怎么进到币安。" },
+      { title: "币安入金手续费", articleId: "binance-deposit-fee-breakdown", summary: "入金要花多少：用实付和实收算每枚 USDT 的成本，看费用扣在哪一步。" },
+      { title: "C2C 买 USDT", articleId: "crypto-c2c-funding", summary: "用 C2C 买 U：挑订单、本人付款、等放币，再核对 USDT 到账。" },
       { title: "币安邀请码", articleId: "binance-referral-code", summary: "还没注册时，邀请码填在哪。" },
       { title: "币安邀请码补填", articleId: "binance-referral", summary: "注册后忘了填，怎么核资格和补绑。" },
       { title: "现货与合约区别", articleId: "crypto-spot-futures", summary: "保证金、资金费和强平，下单前先分清。" },
-      { title: "币安赚币", articleId: "exchange-yield-mechanics", summary: "Simple Earn 申购、计息与赎回到账怎么核对。" },
+      { title: "币安赚币", articleId: "exchange-yield-mechanics", summary: "理财和赚币说的是同一件事：Simple Earn 申购、计息与赎回到账怎么核对。" },
     ],
   },
   {
