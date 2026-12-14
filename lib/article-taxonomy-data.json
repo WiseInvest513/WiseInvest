@@ -2572,6 +2572,17 @@
       "initialRouteCategory": "cross-border",
       "routeCategory": "cross-border",
       "routeMigrationId": "five-pillar-url-v2-2026-12-08"
+    },
+    {
+      "articleId": "crypto-exchange-app-download",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [
+        "crypto-security"
+      ],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto",
+      "routeMigrationId": "five-pillar-url-v2-2026-12-08"
     }
   ],
   "legacyCategoryEntries": [

@@ -530,6 +530,12 @@
     ],
     "storageKey": "/articles/crypto/IGa4mDO7"
   },
+  "crypto-exchange-app-download": {
+    "slug": "crypto-exchange-app-download",
+    "routeCategory": "crypto",
+    "legacyPaths": [],
+    "storageKey": "/articles/crypto/crypto-exchange-app-download"
+  },
   "crypto-explorer-reading": {
     "slug": "transfer-not-received",
     "routeCategory": "crypto",

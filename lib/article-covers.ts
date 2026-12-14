@@ -894,6 +894,11 @@ export const articleCovers: Record<string, { src: string; alt: string; topics: s
     alt: "Gemini 怎么订阅：家庭共享与续费。Google AI 方案与账单",
     topics: ["Gemini", "Google AI", "家庭共享"],
   },
+  "crypto-exchange-app-download": {
+    src: "/images/articles/covers/crypto-exchange-app-download.webp",
+    alt: "币安、OKX、Bitget、Bybit 官方 App 下载与防假对照",
+    topics: ["官方下载", "防假 App", "交易所"],
+  },
 };
 
 // Preserve the BIT tutorials' original instructional-image fallbacks.
