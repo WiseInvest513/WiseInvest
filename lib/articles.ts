@@ -72,6 +72,7 @@ export function getArticleSeoKeywords(article: Pick<Article, "title" | "summary"
 
 
 const ARTICLE_FAQ_HEADING = /FAQ|常见问题|高频问题/;
+const ARTICLE_FAQ_END = "<!-- article-faq-end -->";
 
 function stripFrontmatter(content: string): string {
   if (!content.startsWith("---")) return content;
@@ -115,6 +116,12 @@ export function extractArticleBodyFaqs(content: string): ArticleFaqItem[] {
       continue;
     }
     if (!inFaq) continue;
+    // An invisible marker ends the FAQ answers before trailing cards or closing text.
+    if (line.trim() === ARTICLE_FAQ_END) {
+      flush();
+      inFaq = false;
+      continue;
+    }
     if (h3) {
       flush();
       question = h3[1].trim();

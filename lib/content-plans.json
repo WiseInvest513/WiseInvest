@@ -153,15 +153,10 @@
       "title": "美股券商要求 W-8BEN 时，个人如何看懂并填写？",
       "readerQuestion": "不同券商要求提交的 W-8BEN 各字段怎样对应我的身份，何时需要更新？",
       "kind": "new-article",
-      "status": "awaiting-materials",
+      "status": "published",
       "domainId": "cross-border",
       "topicId": "cross-border-brokers",
-      "seriesPlacements": [
-        {
-          "seriesId": "us-stock-funding",
-          "stageId": "accounts"
-        }
-      ],
+      "seriesPlacements": [],
       "relatedArticleIds": [
         "IBKR",
         "jiaxin",

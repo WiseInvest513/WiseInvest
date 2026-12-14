@@ -83,6 +83,11 @@ export function renderMarkdown(content: string, toc: { id: string; text: string;
 
     // Editorial placement after the relevant registration/opening steps.
     // This is optional reading chrome, never an automatic modal or a TOC item.
+    // Invisible boundary used to keep trailing cards out of FAQ structured data.
+    if (trimmed === "<!-- article-faq-end -->") {
+      i++; continue;
+    }
+
     if (trimmed === "<!-- wise-vip-invitation -->") {
       if (vip?.invitation && !vipShown) {
         elements.push(<div key={k++} data-reading-chrome><ArticleVipInvitation invitation={vip.invitation} /></div>);

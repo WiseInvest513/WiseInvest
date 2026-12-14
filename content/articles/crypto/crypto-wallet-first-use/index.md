@@ -114,7 +114,7 @@ MetaMask 现在也提供社交账户等创建方式。它们的恢复依赖各�
 
 举例说，第一次收币用的是同组助记词创建的第二个账户，新安装里暂时只显示第一个时，先按原顺序添加相应账户，再对原来的地址。单独导入或外接硬件的账户有自己的恢复方式。[MetaMask 恢复后查找缺失账户](https://support.metamask.com/configure/accounts/how-to-add-missing-accounts-after-restoring-with-secret-recovery-phrase)
 
-## 八、入金前，这三道题你能答对吗？常见问题
+## 八、入金前，这四道题你能答对吗？常见问题
 
 ### 手机丢失，但记得钱包密码。能否只靠密码在另一台手机恢复？
 
@@ -134,9 +134,11 @@ MetaMask 现在也提供社交账户等创建方式。它们的恢复依赖各�
 
 买到的 BTC 想从交易所转到冷钱包，先确认这台冷钱包明确支持比特币主网，再在冷钱包上生成自己的收款地址。交易所提币时选比特币主网，把地址和冷钱包屏幕上显示的逐段对一遍，先小额试转，到账后再转剩下的。本课演示的是 Ethereum 网络，这里的收款地址不能拿去收比特币主网的 BTC。买完比特币后放在哪、留在交易所和自己保管差在哪，可以看比特币怎么买的第七节。
 
+<!-- article-faq-end -->
+
 [比特币怎么买：银行卡直购与 USDT 现货买入](/articles/crypto/buy-bitcoin#h-11){card}
 [第一次转币：网络、地址怎么选，怎样确认真正到账？](/articles/crypto/transfer-networks){card}
 
-能答清这三题之后，再读连接应用这一课。收发币与授予合约权限是不同动作，下一篇会把弹窗逐项拆开。
+能答清这四题之后，再读连接应用这一课。收发币与授予合约权限是不同动作，下一篇会把弹窗逐项拆开。
 
 [钱包授权、签名与常见骗局](/articles/crypto/wallet-approvals-and-signatures?series=crypto-basics){card}
