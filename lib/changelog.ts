@@ -1,7 +1,9 @@
+import { getArticleRoute } from "./article-routes";
+
 export const CHANGELOG_PATH = "/changelog";
 
-// origin/main at 91dfbb1. First-parent, non-merge commits since 2026-01-01 in Beijing time.
-export const changelogCommitSnapshot = { count: 348, through: "2026-12-14" };
+// Through 23883cb. First-parent, non-merge commits since 2026-01-01 in Beijing time.
+export const changelogCommitSnapshot = { count: 358, through: "2026-12-14" };
 
 export const changelogLabels = {
   site: "主站改版",
@@ -55,6 +57,27 @@ export function formatChangelogDate(date: string, includeYear = true) {
 // Increment the minor number for a selected milestone and the patch number for a maintenance release.
 // Keep records in reverse date order. Dates and commits describe the work, not deployment timestamps.
 export const changelogEntries: readonly ChangelogEntry[] = [
+  {
+    slug: "2026-12-14-product-comparison-and-guides",
+    date: "2026-12-14",
+    kind: "learning",
+    title: "产品页新增同类对比和问答，补充交易所 App 下载指南",
+    navigationTitle: "产品对比、问答与下载指南",
+    version: "1.10.0",
+    track: "main",
+    summary: "选券商、银行或交易所时，可以把两三款产品放在一起比较。遇到开户、转账或用卡问题，可以直接搜品牌和问题，从答案打开对应教程。",
+    changes: [
+      { type: "release", title: "38 个产品按品牌和用途查找", description: "产品页把品牌图标、用途和适用人群放在一起，列出核对过的事项、日期和官方出处。有邀请码的产品可直接复制，注册和学习入口也更容易找到。", link: { href: "/platforms", label: "浏览产品目录" } },
+      { type: "feature", title: "7 类产品支持并排比较", description: "从海妖的产品页进入交易所对比，第一列会保留海妖。可以更换另外一两款产品，逐项对照使用场景和操作条件，再把选好的组合分享给朋友。", link: { href: "/platforms/crypto-exchanges#compare=kraken,binance", label: "对比海妖和币安" } },
+      { type: "feature", title: "产品问答收录 62 个常见问题", description: "海妖和 Kraken Pro 需要分别注册吗？Gate 卡和 Gate U 卡是不是同一种产品？搜品牌或关键词即可查看答案，也可以按类别找教程。", link: { href: "/platforms/questions", label: "查看产品问答" } },
+      { type: "improvement", title: "从资金地图和教程直接进入产品页", description: "在路线中心点击已收录的产品图标，即可打开对应专题。读完一篇教程，也能从文中的产品和分类入口继续对比其他选择。", link: { href: "/roadmap", label: "打开路线中心" } },
+      { type: "feature", title: "交易所 App 从哪里下载？", description: "新教程整理了币安、OKX、Bitget、Bybit 和 Gate 的官方下载入口，说明如何核对开发者、识别仿冒应用，再接着看各家的注册步骤。", link: { href: getArticleRoute({ id: "crypto-exchange-app-download" }), label: "阅读下载与防假指南" } },
+      { type: "improvement", title: "老教程补充实操答疑", description: "补充美股券商开户、纳指基金购买、银行转账、买币和钱包安全等常见问题。合约计算器也解释了保证金、盈亏和强平价，并比较逐仓与全仓的区别。", link: { href: "/tools/contract-calculator", label: "打开合约计算器" } },
+      { type: "feature", title: "新增 Kobeissi 投资文章译文与总结", description: "为什么看对了行情，投资仍可能亏钱？从市场预期、不同情景的概率和盈亏比出发，读懂判断方向与管理仓位的区别。", link: { href: getArticleRoute({ id: "kobeissi-top-1-percent-thinking" }), label: "阅读《如何像顶尖 1% 的投资者那样思考》" } },
+      { type: "fix", title: "更新基金教程网址与分类篇数", description: "两篇基金教程启用更清楚的英文网址，旧链接和阅读进度继续保留。文章分类按实际收录篇数显示，已上线的教程从待补清单中移除。", link: { href: "/articles/categories", label: "浏览文章分类" } },
+      { type: "polish", title: "导航和更新历史更紧凑", description: "调整右上角 VIP、群聊和搜索入口的图标与间距，页脚增加热门教程。更新历史页把首次上线、当前版本和提交次数放到页首，方便切换版本。" },
+    ],
+  },
   // 91dfbb1 and the market, fund-flow and changelog additions in this release.
   {
     slug: "2026-12-14-wealth-and-inbox",

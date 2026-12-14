@@ -44,28 +44,28 @@ export function ChangelogReader({ initialSlug }: { initialSlug?: string }) {
   return (
     <div className={styles.page}>
       <header className={styles.pageHeader}>
-        <span className={styles.pageIcon}><History size={23} aria-hidden="true" /></span>
-        <div>
+        <div className={styles.pageHeading}>
+          <span className={styles.pageIcon}><History size={23} aria-hidden="true" /></span>
           <h1>更新历史</h1>
-          <p>从 2026 年 1 月首次上线至今，记录主站改版、新功能和日常维护。</p>
         </div>
-      </header>
 
-      {firstRelease && <div className={styles.overview} role="group" aria-label="版本沿革">
-        <div className={styles.versionJourney}>
-          <Link href={getChangelogPath(firstRelease.slug)} prefetch={false} className={styles.initialVersion} onNavigate={event => { event.preventDefault(); showVersion(firstRelease.slug); }}>
-            <span>首次上线</span><strong>{`v${firstRelease.version}`}</strong>
-          </Link>
-          <ArrowRight size={16} aria-hidden="true" />
-          <Link href={getChangelogPath(currentRelease.slug)} prefetch={false} className={styles.currentVersion} onNavigate={event => { event.preventDefault(); showVersion(currentRelease.slug); }}>
-            <span>当前版本</span><strong>{`v${currentRelease.version}`}</strong>
-          </Link>
-        </div>
+        {firstRelease && (
+          <div className={styles.versionJourney} role="group" aria-label="版本沿革">
+            <Link href={getChangelogPath(firstRelease.slug)} prefetch={false} onNavigate={event => { event.preventDefault(); showVersion(firstRelease.slug); }}>
+              <span>首次上线</span><strong>{`v${firstRelease.version}`}</strong>
+            </Link>
+            <ArrowRight size={14} aria-hidden="true" />
+            <Link href={getChangelogPath(currentRelease.slug)} prefetch={false} className={styles.currentVersion} onNavigate={event => { event.preventDefault(); showVersion(currentRelease.slug); }}>
+              <span>当前版本</span><strong>{`v${currentRelease.version}`}</strong>
+            </Link>
+          </div>
+        )}
+
         <p className={styles.commitNote}>
           <span><GitCommitHorizontal size={16} aria-hidden="true" />2026 年主分支提交 <strong>{changelogCommitSnapshot.count} 次</strong></span>
           <small>截至 <time dateTime={changelogCommitSnapshot.through}>{formatChangelogDate(changelogCommitSnapshot.through, false)}</time></small>
         </p>
-      </div>}
+      </header>
 
       <div className={styles.filters} role="group" aria-label="按更新类型筛选">
         {filters.map(type => (

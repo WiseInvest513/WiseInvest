@@ -1,45 +1,47 @@
 .page {
   width: min(100%, 1160px);
   margin-inline: auto;
-  padding: 28px 24px 58px;
+  padding: 20px 24px 22px;
 }
 
-.pageHeader { display: flex; align-items: flex-start; gap: 13px; margin: 0 0 16px; }
+.pageHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 6px 18px;
+  margin-bottom: 12px;
+}
+.pageHeading { display: flex; align-items: center; gap: 10px; }
 .pageIcon {
   display: grid;
   place-items: center;
   flex: none;
-  width: 43px;
-  height: 43px;
+  width: 40px;
+  height: 40px;
   border: 1px solid var(--sample-blue-line);
-  border-radius: 11px;
+  border-radius: 10px;
   color: var(--sample-blue-ink);
   background: var(--sample-blue-tint);
 }
-.pageHeader h1 { margin: 0; font-size: clamp(26px, 3vw, 35px); font-weight: 750; line-height: 1.25; letter-spacing: -.035em; }
-.pageHeader p { margin: 4px 0 0; color: var(--sample-muted); font-size: 14px; line-height: 1.7; }
+.pageHeading h1 { margin: 0; font-size: clamp(26px, 3vw, 34px); font-weight: 750; line-height: 1.25; letter-spacing: -.035em; white-space: nowrap; }
 .page :is(a, button, select):focus-visible { outline: 2px solid var(--sample-blue-ink); outline-offset: 3px; }
-.overview {
+.versionJourney {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px 24px;
-  margin: 0 0 14px;
-  padding: 11px 16px;
+  gap: 10px;
+  padding-inline: 11px;
   border: 1px solid var(--sample-blue-line);
-  border-radius: 12px;
-  background: linear-gradient(105deg, var(--sample-blue-tint), var(--sample-paper) 52%);
-  box-shadow: var(--sample-shadow);
+  border-radius: 9px;
+  background: var(--sample-paper);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
-.versionJourney { display: flex; align-items: center; gap: clamp(10px, 2vw, 23px); }
-.versionJourney a { display: grid; gap: 2px; padding: 2px 0; border-radius: 4px; }
+.versionJourney a { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; border-radius: 4px; }
 .versionJourney a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
-.versionJourney span { color: var(--sample-muted); font-size: 12px; line-height: 1.4; }
+.versionJourney span { color: var(--sample-muted); font-size: 11px; }
 .versionJourney svg { flex: none; color: var(--sample-link); }
-.initialVersion strong { color: var(--sample-ink); font-size: 17px; font-weight: 680; line-height: 1.2; }
-.currentVersion strong { color: var(--sample-blue-ink); font-size: clamp(22px, 2.5vw, 27px); font-weight: 740; line-height: 1.1; letter-spacing: -.025em; }
+.versionJourney strong { color: var(--sample-ink); font-size: 14px; font-weight: 650; }
+.currentVersion strong { color: var(--sample-blue-ink); font-size: 17px; font-weight: 740; }
 .commitNote {
   display: flex;
   flex-wrap: wrap;
@@ -49,6 +51,7 @@
   color: var(--sample-muted);
   font-size: 12px;
   line-height: 1.55;
+  font-variant-numeric: tabular-nums;
 }
 .commitNote > span { display: inline-flex; align-items: center; gap: 5px; }
 .commitNote svg { flex: none; color: var(--sample-link); }
@@ -74,8 +77,7 @@
 .reader {
   display: grid;
   grid-template-columns: clamp(225px, 27%, 300px) minmax(0, 1fr);
-  height: min(730px, calc(100dvh - 312px));
-  min-height: 350px;
+  min-height: 0;
   overflow: hidden;
   border: 1px solid var(--sample-line);
   border-radius: 14px;
@@ -153,18 +155,32 @@
 .textLink svg { flex: none; }
 .textLink:hover { text-decoration: underline; text-underline-offset: 3px; }
 
+@media (min-width: 701px) {
+  .page {
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    height: calc(100dvh - var(--site-nav-height, 64px));
+    min-height: 540px;
+  }
+}
+
+@media (max-width: 860px) {
+  .pageHeader { grid-template-columns: minmax(0, 1fr) auto; }
+  .commitNote { grid-column: 1 / -1; justify-self: end; }
+}
+
 @media (max-width: 700px) {
-  .page { padding: 20px 14px 38px; }
-  .pageHeader { gap: 9px; margin-bottom: 12px; }
+  .page { padding: 14px 14px 38px; }
+  .pageHeader { column-gap: 8px; }
+  .pageHeading { gap: 8px; }
+  .pageHeading h1 { font-size: clamp(22px, 6vw, 26px); }
   .pageIcon { width: 34px; height: 34px; border-radius: 8px; }
   .pageIcon svg { width: 19px; height: 19px; }
-  .pageHeader p { font-size: 13px; }
-  .overview { gap: 8px; margin-bottom: 12px; padding: 9px 11px; }
-  .commitNote { width: 100%; padding-top: 7px; border-top: 1px solid var(--sample-line); font-size: 11px; }
-  .commitNote small { padding-left: 0; border-left: 0; }
+  .versionJourney { gap: 7px; padding-inline: 8px; }
+  .commitNote { font-size: 11px; }
   .filters { gap: 6px; }
   .filters button { min-height: 36px; }
-  .reader { display: block; height: auto; min-height: 0; overflow: visible; }
+  .reader { display: block; overflow: visible; }
   .directory { display: none; }
   .mobilePicker { display: grid; gap: 5px; padding: 11px 14px; border-bottom: 1px solid var(--sample-line); color: var(--sample-muted); font-size: 12px; font-weight: 650; }
   .selectField { display: grid; position: relative; min-width: 0; }
@@ -174,4 +190,14 @@
   .detailHeader { border-radius: 0; padding-block: 14px; }
   .change { padding-block: 13px; }
   .textLink { min-height: 32px; margin-top: 1px; }
+}
+
+@media (max-width: 480px) {
+  .versionJourney span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 }
