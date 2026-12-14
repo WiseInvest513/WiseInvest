@@ -37,6 +37,19 @@ test('站点地图加载失败或格式不匹配时不推断整站 404', async (
   await assert.rejects(deployment(['/platforms'], async () => new Response('<html>')), /未识别/);
 });
 
+test('问答中心只检查独立页面，搜索和筛选参数不计入站点地图', async () => {
+  const origin = 'https://www.wise-invest.org';
+  const paths = ['/platforms', '/questions', '/questions/crs', '/questions/c2c'];
+  const report = await deployment(paths, async url => url.endsWith('/sitemap.xml')
+    ? new Response([...paths, '/questions?q=binance'].map(path => '<loc>' + origin + path + '</loc>').join(''))
+    : new Response('<link rel="canonical" href="' + url + '">'));
+  assert.equal(report.官网返回200数量, paths.length);
+  assert.equal(report.官网地图产品相关网址数, 1);
+  assert.equal(report.官网地图问答中心网址数, 3);
+  assert.deepEqual(report.已上线但地图未列, []);
+  assert.deepEqual(report.仅官网地图列出, []);
+});
+
 test('按优先级执行，某项出错时保留错误并继续每日 API 检查和问答验证', async () => {
   const order = [];
   const result = await review({
@@ -44,12 +57,14 @@ test('按优先级执行，某项出错时保留错误并继续每日 API 检查
     test: files => {
       order.push(files[0]);
       if (files[0] === 'platforms') throw Error('目录异常');
+      if (files[0] === 'platform-questions') assert.ok(files.includes('question-directory'));
       return { 通过: 1 };
     },
     checkSite: async paths => {
       order.push('site');
       assert.equal(new Set(paths).size, paths.length);
       assert.ok(paths.includes('/platforms/questions'));
+      for (const path of ['/questions', '/questions/crs', '/questions/c2c']) assert.ok(paths.includes(path));
       return { 官网返回404: [] };
     },
     google: async args => { order.push(...args); return { 数据截止日: '2026-12-12' }; },
@@ -57,6 +72,7 @@ test('按优先级执行，某项出错时保留错误并继续每日 API 检查
   assert.deepEqual(order, ['platforms', 'site', 'platform-reading-links', 'platform-compare',
     'platform-review', 'daily', 'platform-questions']);
   assert.equal(result.步骤[0].异常, '目录异常');
+  assert.deepEqual(result.步骤[1].官网返回404, []);
   assert.equal(result.步骤.at(-2).数据截止日, '2026-12-12');
   assert.equal(result.步骤.at(-1).通过, 1);
 });

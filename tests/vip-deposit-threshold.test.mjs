@@ -84,7 +84,7 @@ test('recorded promotions, card fees, transfer examples and regular investments 
   assert.ok(bybitReward, 'The historical Bybit reward task remains recorded');
   assert.match(bybitReward, /入金 100U、交易量超过 10U/);
   assert.match(bybitReward, /20U 手续费折扣券/);
-  assert.match(bybitReward, /历史例子.*不代表现在仍可领取/);
+  assert.match(bybitReward, /保留为历史例子，现在能否领取要看当期的活动页/);
   const bybitYield = bybit.split('\n').find(line => /555%.*9\.12U/.test(line));
   assert.ok(bybitYield, 'The 300U / two-day historical yield example remains explicit');
   assert.match(bybitYield, /300U.*2 天/);

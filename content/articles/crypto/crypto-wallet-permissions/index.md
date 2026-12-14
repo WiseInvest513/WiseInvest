@@ -46,7 +46,7 @@ readTime: 9
 
 钱包允许修改额度时，可以核对本次所需额度；「省下次费用」的说法出现时，给出去的仍是长期权限。授权也不是质量认证，合约以后出现漏洞或权限被恶意利用，已有权限可能被调用。
 
-## 三、没有 Gas 的签名为什么仍要读懂
+## 三、没有 Gas 的签名为什么仍要读懂？
 
 有些签名只用于证明你控制某地址并登录某域名，有些签名可以形成交易许可、代币支出许可或 NFT 订单。判断它的依据是**签了什么、给谁使用、有效多久**，而钱包有没有扣 Gas 属于另一条线。
 
@@ -58,7 +58,7 @@ readTime: 9
 
 钱包的安全提醒和交易模拟可以提供线索；警告没出现，安全结论仍然缺一块。模拟显示“本次余额不变”，签名在以后被使用的可能仍在。
 
-## 四、断开连接之后，授权还在不在
+## 四、断开连接之后，授权还在不在？
 
 很多人做完兑换就断开网站，觉得权限已经收回。连接许可与链上代币额度是两份不同状态，断开通常不会自动撤销已有的代币授权。
 
@@ -122,7 +122,7 @@ readTime: 9
 
 到这里，试着把每个操作翻译成自己的话：我花了什么，得到了什么，把资产放在哪里，又给了谁什么权限。下一课用新的买卖、转账和授权题目检查理解，答错的部分可以直接回到对应课程。
 
-[下一课：综合练习与复盘](/articles/crypto/trading-exercises?series=crypto-basics){card}
+[学完以后会了吗？买卖、转账与钱包权限综合练习](/articles/crypto/trading-exercises?series=crypto-basics){card}
 
-[返回加密货币从 0 到 1](/articles/series/crypto-basics){card}
-[现货与合约的区别，按需继续了解](/articles/crypto/spot-vs-futures?series=crypto-basics){card}
+[加密货币从 0 到 1：买币、交易与转账入门](/articles/series/crypto-basics){card}
+[买币和开合约有什么区别？现货、杠杆与强平入门](/articles/crypto/spot-vs-futures?series=crypto-basics){card}

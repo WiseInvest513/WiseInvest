@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { ResourceIcon } from "@/components/ui/resource-icon";
 import { siteConfig } from "@/lib/config";
+import { getArticleRoute } from "@/lib/article-routes";
 import { VIP_JOIN_LABEL } from "@/lib/vip/membership-copy";
 import {
   getPerks2Section,
@@ -149,16 +150,16 @@ const witnessSteps = [
   "等待国际快递收卡并激活，无需本人再跑香港或海外。",
 ];
 
-const eastWestAdvantages = [
-  "美国本土银行，不参与 CRS，账户信息不上报中国税务局",
-  "配合盈透证券（IBKR）打造完整美国金融体系",
-  "支持 ACH / 电汇，与 IBKR 资金划转顺畅",
+const eastWestApplicationChecks = [
+  "确认拟申请的账户类型和对应的银行官方入口",
+  "按银行清单核对证件、住址证明和资金资料",
+  "核对开户后可能涉及的账户维护和转账费用",
 ];
 
 const eastWestAudience = [
-  "希望资产合规出海、规避 CRS 申报的投资者",
-  "已持有或计划开设盈透证券账户的用户",
-  "需要美国银行账户 + 美券组合的用户",
+  "正在了解美国银行账户及申请条件的人",
+  "准备开户，想先核对证件和账单要求的人",
+  "想弄清账户维护与日常收付款成本的人",
 ];
 
 export function generateStaticParams() {
@@ -708,6 +709,8 @@ function EastWestBankBlock({
   section: Perks2Section;
   subcategory: Perks2Subcategory;
 }) {
+  const contactNotice = "证件、账单与资金证明请通过华美银行的官方申请入口提交。";
+
   return (
     <section
       id={subcategory.slug}
@@ -727,7 +730,7 @@ function EastWestBankBlock({
           </p>
         </div>
         <span className={`${styles.statusPill} w-fit`}>
-          联系博主协助
+          开户咨询
         </span>
       </div>
 
@@ -754,20 +757,20 @@ function EastWestBankBlock({
                       </span>
                     </div>
                     <p className="mt-1 text-sm leading-6 text-slate-500 dark:text-slate-400">
-                      总部位于加州，专注服务华人社区，适合和盈透证券一起组成美国银行 + 美券账户组合。
+                      申请前可以先核对账户用途、申请条件和相关费用。
                     </p>
                   </div>
                 </div>
                 <div className={`${styles.benefitPanel} w-fit px-4 py-3 text-left sm:text-right`}>
-                  <div className={`${styles.warmText} text-3xl font-extrabold leading-none`}>无 CRS</div>
-                  <div className="mt-1 text-xs font-bold text-slate-500 dark:text-slate-400">核心优势</div>
+                  <div className={`${styles.warmText} text-3xl font-extrabold leading-none`}>材料核对</div>
+                  <div className="mt-1 text-xs font-bold text-slate-500 dark:text-slate-400">申请前准备</div>
                 </div>
               </div>
 
               <div className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-3">
                 {[
                   { label: "银行属性", value: "US Bank", desc: "美国本土银行账户" },
-                  { label: "组合方案", value: "IBKR", desc: "配合盈透资金划转" },
+                  { label: "提交资料", value: "银行入口", desc: "由银行接收材料并审核" },
                   { label: "联系方式", value: "WeChat", desc: "备注华美银行对接" },
                 ].map((item) => (
                   <div
@@ -785,7 +788,7 @@ function EastWestBankBlock({
 
               <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
                 {[
-                  { title: "核心优势", items: eastWestAdvantages },
+                  { title: "可以核对什么", items: eastWestApplicationChecks },
                   { title: "适合人群", items: eastWestAudience },
                 ].map((group) => (
                   <div
@@ -812,11 +815,12 @@ function EastWestBankBlock({
               </div>
               <h3 className="text-2xl font-black tracking-tight">扫码或点击按钮联系博主</h3>
               <p className={`${styles.specialCopy} mt-2 text-sm leading-6`}>
-                华美银行开户需要联系博主协助。添加好友后发送「华美银行」，即可获取开户支持和具体安排。
+                在这里点击「联系我」咨询华美银行申请，先核对账户类型、材料和银行的官方提交方式。证件、账单与资金证明请通过银行官方申请入口提交。
               </p>
 
               <WechatContactButton
                 platform="华美银行"
+                contactNotice={contactNotice}
                 className={`${styles.qrButton} group mt-5 block w-full overflow-hidden p-3 text-left`}
               >
                 <div className="mx-auto max-w-[220px] overflow-hidden rounded-xl border border-slate-200 bg-white">
@@ -830,11 +834,19 @@ function EastWestBankBlock({
 
               <WechatContactButton
                 platform="华美银行"
+                contactNotice={contactNotice}
                 className={`${styles.primaryAction} mt-4 w-full`}
               >
                 <MessageCircle className="h-4 w-4" />
-                联系博主
+                联系我
               </WechatContactButton>
+              <Link
+                href={getArticleRoute({ id: "east-west-bank-guide" })}
+                className={`${styles.secondaryAction} mt-2 w-full`}
+              >
+                <BookOpen className="h-4 w-4" aria-hidden="true" />
+                阅读华美银行开户指南
+              </Link>
             </div>
           </div>
         </div>

@@ -13,15 +13,15 @@ readTime: 12
 summary: 大象银行 EleBank（原天星）怎么开户：访港材料、身份税务申报、补件和收付款信息怎么检查；提交申请不等于账户可用。
 subcategoryId: virtual-bank
 ---
-## 一、先认清银行，再准备访港材料
+## 一、开户前为什么要先认清是哪家银行？
 
 
 **大象银行（原天星）怎么开户？** 旧教程里常写“天星”，下载时又看到“大象”——先把名称认清，才不会拿着一家银行的要求去申请另一家。
 
 同类访港数字银行与开好后的美股账户路线：
 
-[众安银行怎么开户](/articles/cross-border/za-bank-account){card}
-[汇立银行怎么开户转账](/articles/cross-border/welab-bank-account){card}
+[2026 众安银行怎么开户？被拒怎么办、下一步换哪家](/articles/cross-border/za-bank-account){card}
+[2026 汇立银行怎么开户转账？材料、申请与使用检查](/articles/cross-border/welab-bank-account){card}
 
 **本文的天星银行原英文名为 Airstar Bank，现在使用 EleBank 品牌，中文名为大象银行。**它在 2026 年 4 月先更名为象象银行，同年 8 月再调整为大象银行，英文 EleBank 沿用。名称变更可核对[银行公告](https://www.elebank.com/zh-cn/PR_20260423.html)及[官方 App 的版本记录](https://apps.apple.com/cn/app/id1488056130)。
 **Mox 是另一家银行，两家的开户规则各走各的。**其主体为 Mox Bank Limited；本文原截图中的 Airstar App 与 Mox 并不相同，详见 [Mox 官方介绍](https://mox.com/zh/faqs/faq-general/)。
@@ -36,7 +36,7 @@ subcategoryId: virtual-bank
 [2026 港卡怎么选？众安、汇丰、中银与见证开户有什么区别](/articles/cross-border/hk-bank-comparison){card}
 
 [2026 开户前先核对什么？银行主体、申请材料与账户启用](/articles/cross-border/overseas-bank-account-checklist){card}
-## 二、开户申请：按顺序核对资料
+## 二、大象银行的开户申请要按什么顺序核对资料？
 
 > **以下保留的是天星旧版界面。**用它理解资料填写顺序；现在下载应从 EleBank 官网入口进入应用商店，核对名称和开发者，手机界面与旧图无需逐字一致。
 **1、找到正确的 App。**旧图红框是“天星银行 Airstar Bank”；当前官方应用为“大象银行 EleBank（原天星银行）”，开发者为 Ele Bank Limited。
@@ -55,7 +55,7 @@ subcategoryId: virtual-bank
 ![上传出入境证明](./12.webp) ![证明上传完成](./13.png)
 **8、保存提交结果，继续跟进审核。**记录申请编号或提交时间，在 App 中查看进度。出现补件要求时，先读清缺哪份材料、格式有什么要求，再补交对应文件。
 **申请已提交、审核通过、账户可以使用，是三个各自独立的状态。**提交提示只说明表单送达，开户成功要看单独的通知；在账户真正可用之前，也不适合让其他人往这个账户汇款。
-## 三、提交之后：查审核、补件与收付款条件
+## 三、提交之后，怎么查审核结果和收付款条件？
 
 先回到 App 检查开户结果及是否仍有待办事项。看不到明确结果时，可以通过官网列明的客服渠道查询，不必反复创建新申请。
 **大象银行当前开户说明写明没有最低存款要求。**若本人收到额外核验通知，应先向大象银行确认具体要求，再处理自己的申请；其他银行那笔验证金额，套不到这家银行的门槛上。
@@ -70,9 +70,9 @@ subcategoryId: virtual-bank
 
 [2026 第一次给券商入金：同名、收款资料与汇款附言怎么核对](/articles/cross-border/broker-deposit-details){card}
 
-## 四、总结：先确认开户结果，再使用账户
+## 四、大象银行开户的完整顺序是什么？
 
 这篇的顺序是：**认准银行 → 准备本人材料 → 身份核验与资料申报 → 提交和补件 → 确认开户结果 → 检查收付款资料。**原天星截图保留作参考，新名称和申请条件则按当前官方资料理解。
 如果开户是为后续投资做准备，接下来还要查看券商接受的资金通道与同名要求。先把账户关系和资金路径接好，再进入具体转账与交易。
 
-[美股从 0 到 1：账户、资金与投资流程](/articles/series/us-stock-zero-to-one){card}
+[美股从 0~1 投资开户教程](/articles/series/us-stock-zero-to-one){card}

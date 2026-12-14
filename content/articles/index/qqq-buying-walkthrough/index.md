@@ -1,6 +1,6 @@
 ---
 id: qqq-buying-walkthrough
-seoTitle: 纳斯达克基金怎么买？支付宝、券商与 QQQ 购买步骤图解
+seoTitle: 2026 纳斯达克基金怎么买？支付宝、券商与 QQQ 购买步骤图解
 slug: nasdaq-100-buying-guide
 title: 2026 纳斯达克从 0 到 1 购买教程：开户、入金、下单与费用图解
 categoryId: index
@@ -49,7 +49,7 @@ readTime: 42
 
 如果你还在比较几种渠道的账户结构，可以先读已有总览；这一篇重点放在实际操作顺序和截图核对。
 
-[纳指购买渠道总览](/articles/etf/nasdaq-100-investment-options){card}
+[2026 纳斯达克怎么买？支付宝、券商与链上六类入口怎么选](/articles/etf/nasdaq-100-investment-options){card}
 
 ## 二、用支付宝怎么从找基金走到确认份额？
 
@@ -100,7 +100,7 @@ readTime: 42
 
 基金名字、A/C 类和确认规则还不熟悉，可以接着看这一篇：
 
-[支付宝买入实操](/articles/etf/alipay-index-funds){card}
+[2026 支付宝怎么买纳指和标普基金？从搜到下单怎么走](/articles/etf/alipay-index-funds){card}
 
 ## 三、在银河证券怎么用人民币买场内 ETF？
 
@@ -171,7 +171,7 @@ Wise 对接的银河渠道方案是：**ETF / LOF 万 0.5，即 0.005%，每笔 
 
 这里最值得保留的提醒就是：**渠道优惠要申请，并确认已经生效。** 不是下载了 App、注册了账号，就直接拥有了这套费率。想把完整费用例子再看一遍，可以接着读这篇：
 
-[银河开户与费率](/articles/etf/galaxy-etf-commission){card}
+[银河证券 ETF 免五指南：万 0.5、1 毛起，怎么申请、能省多少钱？](/articles/etf/galaxy-etf-commission){card}
 
 对我来说，这条路线的优点，是可以自己控制委托价格，也不会遇到同一只场外基金每天只能申购 10 元的限制。它适合有国内证券账户、希望自主交易的朋友。缺点主要是溢价和成交问题，买的时候要看，卖的时候也要看；为省佣金而在溢价上多付一笔钱，并不划算。
 
@@ -227,8 +227,8 @@ Wise 对接的银河渠道方案是：**ETF / LOF 万 0.5，即 0.005%，每笔 
 
 这两家更完整的开户图解也保留在这里，方便需要时接着看；本篇已经直接展示下载、注册和填码步骤：
 
-[复星开户](/articles/cross-border/fosun-securities-account){card}
-[致富开户](/articles/cross-border/chief-securities-account){card}
+[2026 复星证券怎么开户？材料、权限选择与申请步骤](/articles/cross-border/fosun-securities-account){card}
+[2026 致富证券怎么开户？申请步骤与入金奖励怎么领](/articles/cross-border/chief-securities-account){card}
 
 ### 入金时，把银行和券商两边的信息对上
 
@@ -242,8 +242,8 @@ Wise 对接的银河渠道方案是：**ETF / LOF 万 0.5，即 0.005%，每笔 
 
 银行汇费、中转费和换汇价差都可能影响实际到账。完整的复星入金图解，以及银行账户路线放在下面：
 
-[众安与 iFAST 入金复星](/articles/cross-border/fosun-deposit-za-ifast){card}
-[港卡与港资券商路线](/articles/series/hk-stock-funding#stage-brokers){card}
+[2026 众安与 iFAST 如何入金复星证券：eDDA、汇款与到账核对](/articles/cross-border/fosun-deposit-za-ifast){card}
+[港卡与港股券商开户入金](/articles/series/hk-stock-funding#stage-brokers){card}
 
 ### 进入美股 QQQ，完成一笔证券委托
 
@@ -287,8 +287,8 @@ Wise 对接的银河渠道方案是：**ETF / LOF 万 0.5，即 0.005%，每笔 
 
 账户获批后，在本人账户内获取实时收款资料，确认支持的同名银行汇款方式、币种和附言。发出美元以后，依次核对银行状态、券商入账记录、可用现金；如果选择转仓，则另按可转证券、双方券商与费用处理，不把转仓当现金汇款。
 
-[BBAE 开户与入金](/articles/cross-border/bbae-account){card}
-[美股账户准备与入金路线](/articles/series/us-stock-funding#stage-brokers){card}
+[2026 BBAE 必贝怎么开户入金？平台结构、申请步骤与奖励条件](/articles/cross-border/bbae-account){card}
+[美股账户准备与入金](/articles/series/us-stock-funding#stage-brokers){card}
 
 ### 搜索 QQQ，别误入卖空或期权
 
@@ -324,9 +324,9 @@ BBAE 普通美股 ETF 交易佣金为零，但还有平台费。**数量不少�
 
 已有 USDT 时，先确认资产在哪个账户，再按平台支持的方式划转到可交易账户。还没有稳定币时，不必因为这篇教程就额外绕一圈；如果确实选择并符合相应购买条件，再读 C2C 订单、付款和风控步骤。
 
-[币安注册与使用](/articles/crypto/binance-register){card}
-[Bitget 注册与使用](/articles/crypto/bitget-register){card}
-[C2C 入金与订单核对](/articles/crypto/buy-usdt-p2p){card}
+[2026 币安注册与使用教程：从开户认证、入金到第一次现货买币](/articles/crypto/binance-register){card}
+[2026 Bitget 怎么注册和入金？从身份认证、转入 USDT 到第一笔现货订单](/articles/crypto/bitget-register){card}
+[C2C 怎么买 USDT？币安付款、收币、到账与冻卡注意](/articles/crypto/buy-usdt-p2p){card}
 
 ### 币安：看清 QQQB/USDT 与实际成交方式
 
@@ -416,7 +416,7 @@ BBAE 普通美股 ETF 交易佣金为零，但还有平台费。**数量不少�
 
 提交后记录交易编号。链上显示成功，只说明链上交易的状态；还要看 BIT 是否完成入账，停在转出平台的“已发送”还不够。转账步骤不熟悉时，先读完整教程：
 
-[链上转账与到账核对](/articles/crypto/transfer-networks){card}
+[第一次转币：网络、地址怎么选，怎样确认真正到账？](/articles/crypto/transfer-networks){card}
 
 ### 到账之后，还要走到证券端的美元购买力
 
@@ -432,7 +432,7 @@ BBAE 普通美股 ETF 交易佣金为零，但还有平台费。**数量不少�
 
 **如果看到“现货”和“QQQB/USDT”，就不是本节最后要找的证券 QQQ。** 不把这张图当成交教程，也不把 BIT 证券费率套到 QQQB 现货上。
 
-[BIT 开户与入金图解](/articles/cross-border/bit-stock-account){card}
+[2026 Crypto 用户如何投资真正的美股？BIT 产品介绍、开户与入金指南](/articles/cross-border/bit-stock-account){card}
 
 ### BIT 的费用与优缺点
 
@@ -459,7 +459,7 @@ BBAE 普通美股 ETF 交易佣金为零，但还有平台费。**数量不少�
 
 年费率只是一个维度，交易价差、流动性、可用订单和自己的投入方式也要看。想进一步比较 QQQ、QQQM 等 ETF，可以接着读：
 
-[常见 ETF 产品对比](/articles/etf/us-etf-comparison){card}
+[2026 美股 ETF 怎么选？SPY、QQQ、VTI 等十只产品有什么区别](/articles/etf/us-etf-comparison){card}
 
 ### 港美券商与 BIT：最低收费、整股和碎股分别看
 
@@ -520,7 +520,7 @@ BBAE 普通美股 ETF 交易佣金为零，但还有平台费。**数量不少�
 | 以后怎么卖出取回？ | 赎回或卖出入口、结算与可提取时间、本人回款渠道 |
 | 下次还要继续买吗？ | 自己的投入金额和频率，限购、资金与费用是否允许执行 |
 
-[第一笔美股订单怎么核对](/articles/us-stocks/first-order){card}
+[第一次买美股：从看懂报价到确认订单成交](/articles/us-stocks/first-order){card}
 
 其实我一直觉得，投资很重要的一件事，就是先把自己的资产配置框架建立起来。如果看好美国科技产业的长期发展，又不希望每天花大量时间研究单只股票，纳斯达克 100 是一个可以认真研究的方向。
 
@@ -530,19 +530,19 @@ QQQ 也好，国内纳指 ETF 也好，选择产品只是第一步。更重要�
 
 我是 Wise，前程序员，现在专注于美股、宏观、科技、AI 和数字资产市场的研究。我会继续用最直接的大白话，和大家分享市场行情、投资逻辑和实际操作。觉得这篇对你有帮助，也欢迎关注、收藏。
 
-[买入后的持有检查](/articles/etf/index-portfolio-review){card}
+[2026 纳指与标普进阶问答：资金安排、回撤应对与持有检查](/articles/etf/index-portfolio-review){card}
 [标普 500 中期选举策略：历史胜率、买入窗口与执行方法](/articles/etf/sp500-midterm-election-strategy){card}
 
-## 十、纳指怎么买常见问题
+## 十、买纳指基金和 QQQ 有哪些常见问题？
 
-### 手里只有人民币，纳指怎么买？
+### 1️⃣、手里只有人民币，纳指怎么买？
 
 手里只有人民币，又想先熟悉基金买入，支付宝是比较容易开始的一条路：不用先换美元，也不用为了买境内基金去开海外证券账户。已经有国内证券账户、希望自己决定价格和买入数量的，可以看国内上市的纳指 ETF。这两条买到的都是境内基金产品，不是在美国市场买 QQQ。前者看限购、基金费率与确认时间，后者看佣金、成交和溢价。
 
-### 已经有国内证券账户，纳指怎么买？
+### 2️⃣、已经有国内证券账户，纳指怎么买？
 
 可以看国内上市的纳指 ETF，这里买的是境内交易所上市的基金，仍然不是在美国市场买 QQQ。已有账户先确认对应交易权限，再通过银证转账把人民币转入证券资金账户，到券商端确认资金可用后开始委托。按代码找产品，先核对代码、基金全称与跟踪指数，下单前留意溢价风险提示；委托成功后，再去订单页看成交状态。
 
-### 想直接持有美国上市的 QQQ，走哪条？
+### 3️⃣、想直接持有美国上市的 QQQ，走哪条？
 
 前面无论是支付宝，还是国内场内 ETF，买到的都是境内基金产品。如果希望直接持有美国上市的 QQQ，就要进一步了解海外证券账户，比较常见的是港资、美资券商，它们的开户资格、资金入金方式和收费标准都有区别。已经有合适的香港银行账户和境外资金，可以了解复星、致富等港资券商；希望使用美国证券账户，可以了解 BBAE 等美资券商。希望通过稳定币资金路径购买证券，可以进一步比较 BIT 证券，确认最终持有的是证券端的 QQQ。币安、Bitget 的 QQQB、rQQQ 是代币化产品，和证券份额是两件事。

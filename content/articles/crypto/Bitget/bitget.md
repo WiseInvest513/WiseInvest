@@ -19,13 +19,13 @@ imageLayout: portrait
 
 手上已有账户，可以直接读[链上转入图解](#h-4)。两组历史实拍分别记录币安提交提现和欧易预估净收。要确定某一笔资金已经可用，还需打开 Bitget 充值记录核对。已注册但忘了填邀请码，可从[注册常见问题](#h-10)进入补填专文。
 
-## 一、先看本人能否使用 Bitget 交易所
+## 一、本人现在还能使用 Bitget 交易所吗？
 
 2026 年 12 月 10 日复核，Bitget 的公告说明已停止向中国大陆用户提供服务，全球站条款也将香港列为受限地区。下文注册与交易步骤适用于本人实际居住地、所用服务实体及相关产品均符合要求的读者。旧图里的区号、语言和证件选项属于拍摄当时的界面。如果注册页无法选择实际居住地，先向适用实体的官方客服确认。[Bitget 中国大陆用户服务公告](https://www.bitget.com/asia/support/articles/4413139123353) · [平台使用条款](https://www.bitget.com/support/articles/360014944032-terms-of-use)
 
 本篇中的收款地址来自**交易所的资产页**，到账以后可以在交易所下现货单。如果你打开的是独立的 Bitget Wallet，屏幕会让你创建或导入钱包。两者的账户、地址和邀请关系各自独立。
 
-[Bitget 是什么？交易所、钱包与大陆服务范围](/articles/crypto/bitget-review){card}
+[Bitget 是什么交易所？2026 跟单风险和服务范围怎么看](/articles/crypto/bitget-review){card}
 
 ## 二、注册认证和安全怎么准备？
 ### 使用本人资料完成申请
@@ -46,8 +46,8 @@ imageLayout: portrait
 检查双重验证、登录设备和可用的提币保护，离线保存验证器恢复资料。不要向任何人提供验证码、验证器密钥或助记词；所谓客服让你远程共享屏幕、先转一笔“解冻款”，都应停止并从官方渠道核实。
 <!-- wise-vip-invitation -->
 
-[Bitget 邀请码是什么？20% 返佣、大小写与 VIP 群门槛](/articles/crypto/bitget-referral-code){card}
-[交易所账户安全与换机恢复](/articles/crypto/exchange-account-security){card}
+[2026 Bitget 邀请码在哪填？20% 返佣和 VIP 群有什么条件？](/articles/crypto/bitget-referral-code){card}
+[入金前先做好账户安全：验证器、通行密钥与换手机恢复](/articles/crypto/exchange-account-security){card}
 
 ## 三、怎么从外部交易所或钱包转入？
 本例从本人名下的币安或欧易账户发起**链上充值**。如果你从其他交易所或自己的钱包转出，同样先查两端是否支持该币种和网络，并核对 Bitget 对资金来源的要求。需要熟悉转出端的读者可以看对应教程。
@@ -69,10 +69,10 @@ Bitget 官方充值说明要求在接收端选择币种与网络、取得地址�
 ![欧易资产页点提币](./24.webp) ![选择提取数字货币](./25.webp) ![收款方类型选交易所](./26.webp) ![选择 Arbitrum one 网络](./27.webp) ![填入 100 USDT，查看预计提币额](./28.webp) ![欧易提币确认页：预计 99.902 USDT，尚待确认](./29.webp)
 把这三处对上再下单。欧易提币记录显示已发出时找到 TxID，到 Bitget 充值记录查同一笔交易的资产、网络和实际入账额，最后回现货下单页确认可用 USDT。图 29 的 **99.902 USDT** 只演示怎样从 100 USDT 扣出预计费用，接收端实际结果仍用自己的充值流水核对。
 
-[币安怎么买币](/articles/crypto/binance-register){card}
-[OKX 怎么买币](/articles/crypto/okx-register){card}
-[转账网络与到账检查](/articles/crypto/transfer-networks?series=crypto-basics){card}
-[C2C 怎么买 USDT：付款、收币与冻卡注意](/articles/crypto/buy-usdt-p2p?series=crypto-basics){card}
+[2026 币安注册与使用教程：从开户认证、入金到第一次现货买币](/articles/crypto/binance-register){card}
+[2026 OKX 怎么买币？注册认证、C2C 订单与现货成交](/articles/crypto/okx-register){card}
+[第一次转币：网络、地址怎么选，怎样确认真正到账？](/articles/crypto/transfer-networks?series=crypto-basics){card}
+[C2C 怎么买 USDT？币安付款、收币、到账与冻卡注意](/articles/crypto/buy-usdt-p2p?series=crypto-basics){card}
 
 ## 四、到账后怎么买卖和转出？
 假设你已有可交易的 USDT，想拿其中 **20 USDT** 买 BTC。这里用预算演示填单；实际最低订单金额看该交易对当时的页面。下面这一步可以对照 [Bitget 官方 App 现货图解](https://www.bitget.com/support/articles/12560603820580)。
@@ -85,7 +85,7 @@ Bitget 官方充值说明要求在接收端选择币种与网络、取得地址�
 卖出换回 USDT 后，还要检查可提现余额。准备转出时，先到本人接收平台取得有效地址，核对币种、网络、最低提现额与费用，完成当前要求的安全验证；保存哈希，直到接收端确认到账。卖出、平台内记账与链上提现是三个不同的状态。
 
 [Bitget 手续费怎么算？2026 等级分档、挂单吃单与 20% 返佣](/articles/crypto/bitget-fee){card}
-[比较直购和 USDT 现货买入的实际成本](/articles/crypto/buy-bitcoin#h-10){card}
+[比特币怎么买？银行卡直购与 USDT 现货买入图解](/articles/crypto/buy-bitcoin#h-10){card}
 
 ## 五、Bitget 常见问题 FAQ
 ### 1️⃣、Bitget怎么注册？
@@ -102,10 +102,10 @@ Bitget 在官方公告中明确表示停止向中国大陆用户提供服务。�
 ### 6️⃣、现货和合约怎么分？新手要开合约吗？
 本篇现货核对之后，先读现货与合约的区别，不要一进 App 就开合约。
 
-[Bitget 忘记填邀请码或想换绑怎么办？](/articles/crypto/bitget-referral-code-changes){card}
+[Bitget 忘记填邀请码或想换绑怎么办？先查原账户](/articles/crypto/bitget-referral-code-changes){card}
 [买币和开合约有什么区别？现货、杠杆与强平入门](/articles/crypto/spot-vs-futures){card}
 
-## 六、选读：简单赚币、鲨鱼鳍与打新的历史图解
+## 六、简单赚币、鲨鱼鳍和打新的旧图该怎么看？
 已经完成注册、充值和第一笔现货单的读者，可以在这里结束。下面保留旧版赚币和打新实拍，供想查具体产品的人对照。页面上的历史年化按当时的额度和期限展示。
 **现在注册，奖励去哪里看？** 先区分三件事：上方邀请卡的永久 **20% 交易手续费返佣**属于已确认的 Wise 渠道权益；平台发给本人账户的新手任务另有条件；下面截图中的高年化和活动门槛则是历史记录。不要把三者相加成“注册必得”的现金。
 从本人 Bitget App 首页的“福利／Rewards”进入奖励中心，或按[官方奖励中心说明](https://www.bitget.com/support/articles/12560603821815)进入网页版。先打开自己可参与的任务，逐项读报名资格、完成期限、净入金和有效交易量口径；达标后再看领取期限，以及奖励进入了资产账户还是券中心。**手续费券、合约体验金和仓位券有各自用途，不能按面额当作可提现 USDT。** 可分别查阅[交易体验金说明](https://www.bitget.com/support/articles/12560603821848)和[仓位券说明](https://www.bitget.com/support/articles/12560603821851)。官方介绍页中的旧礼包数字也不能替代本人当前任务页。
@@ -146,5 +146,5 @@ Bitget 在官方公告中明确表示停止向中国大陆用户提供服务。�
 活动结束后，逐笔核对本金是否解锁、奖励是否已经领取、收益扣了什么费用、最终有多少进入可用余额。净结果把奖励价值与投入资产的涨跌加在一起，再减去全部费用。“预计收益”先留作估计，结算后用实际记录更新。
 原教程图片资料保留在[网盘](https://pan.quark.cn/s/d9773159ac4f?pwd=xG45)。
 
-[第一次买币如何选择平台](/articles/crypto/choose-an-exchange?series=crypto-basics){card}
-[Bitget Wallet Card 开卡教程](/articles/crypto/bitget-wallet-card){card}
+[第一次买币去哪？大陆资格、手续费对比与交易所入口怎么选](/articles/crypto/choose-an-exchange?series=crypto-basics){card}
+[Bitget Wallet Card 怎么申请？认证、地址证明与开卡检查](/articles/crypto/bitget-wallet-card){card}

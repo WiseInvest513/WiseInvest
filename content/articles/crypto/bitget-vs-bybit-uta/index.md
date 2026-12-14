@@ -8,10 +8,10 @@ articleType: comparison
 authoringVersion: 1
 summary: 对照 Bitget 和 Bybit 的逐仓、全仓及其他保证金模式，查清哪些资产正在用于抵押、哪笔订单留下负债，以及平仓还款后有多少余额可以划出。
 date: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-14
 readTime: 8
 guideAudience: 已在本人地区合资格使用 Bitget 或 Bybit，看到统一账户和资金账户却分不清余额位置的读者 | 准备比较两所的保证金风险，或在平仓后想查借币、利息及实际可划转余额的读者
-guideOutcomes: 按实际账户模式区分独立仓位保证金、稳定币池和多币种抵押 | 看懂抵押折算和借币如何分别改变保证金、可用余额与应还金额 | 对照两所的负债、账单及划转窗口，确认仓位和欠款是否都已处理
+guideOutcomes: 根据抵押开关判断其他币种下跌会不会影响已有仓位 | 分清钱包余额、折算后的保证金与结算币负债，核对平仓后的还款记录
 guidePrepare: 在适用于真实居住地的官网或 App 打开本人的资产页，确认服务实体、账户模式及产品权限。可以只查看设置和记录完成比较。
 guideStatus: 以 2026 年 12 月 10 日核对的 Bitget 和 Bybit 公开帮助为依据。算例使用假定价格、折算比例和负债记录，具体模式、费率及还款按本人页面核对。
 ---
@@ -32,10 +32,10 @@ guideStatus: 以 2026 年 12 月 10 日核对的 Bitget 和 Bybit 公开帮助�
 
 ![统一交易账户余额教学算例：100 USDT 已入账而下单页只显示 20 USDT 可用，待从资金账户、挂单占用或负债排查剩下的 80 USDT。](/images/articles/crypto-reading-diagrams/g2-uta-available-balance.webp)
 
-[Bitget 注册、到账和现货教程](/articles/crypto/bitget-signup-and-funding){card}
-[Bybit 账户资格与入金核对](/articles/crypto/bybit-signup-requirements){card}
+[2026 Bitget 怎么注册和入金？从身份认证、转入 USDT 到第一笔现货订单](/articles/crypto/bitget-register){card}
+[2026 Bybit 还能注册吗？资格、入金与活动规则怎么核对](/articles/crypto/bybit-register){card}
 
-## 二、两家的「逐仓」与「全仓」各指什么
+## 二、两家的「逐仓」与「全仓」各指什么？
 
 | 你要比较的事 | Bitget 统一账户 | Bybit 统一交易账户 |
 | --- | --- | --- |
@@ -49,7 +49,11 @@ guideStatus: 以 2026 年 12 月 10 日核对的 Bitget 和 Bybit 公开帮助�
 
 ![保证金范围教学示意：逐仓看单仓分配金额，Bitget 稳定币模式核查 USDT 和 USDC 共享池，跨币种全仓看已启用抵押品的折算。](/images/articles/crypto-reading-diagrams/g2-uta-margin-pools.webp)
 
-## 三、同一份 BTC 和 USDT，为什么能算出两个余额
+### 只持有一种合约，另一个币种跌价也有影响吗？
+
+把两个账户都想成只有一笔相同的合约，区别是一个账户还把 BTC 作为共享抵押品，另一个没有。假设合约本身的价格没变，BTC 却跌了，前一个账户可计入的抵押价值就可能减少。回看资产历史时，把同一时点的标记价格、抵押开关和维持保证金率放在一起，才能解释「仓位没亏，为什么账户风险变高了」。
+
+## 三、同一份 BTC 和 USDT，为什么能算出两个余额？
 
 ![保证金教学算例：账户持有 100 USDT 和 BTC。BTC 不计入时约 100 美元，可按 80% 折算时约 500 美元，BTC 市值降至 400 美元时约 420 美元。](/images/articles/crypto-reading-diagrams/bitget-vs-bybit-uta.webp)
 
@@ -61,7 +65,7 @@ BTC 市值 500 美元，加上 100 USDT，账户资产估值合计约 600 美元
 
 再假设你平仓后，负债页仍显示 **30 USDT 本金和 0.2 USDT 待还利息**。此时「仓位为 0」只说明仓位结束。先读清这 30.2 USDT 归在哪类欠款，再看后续到账是否用于还债。下面这一步，两个平台的判断方法不同。
 
-## 四、平仓以后，从哪里确认欠款还清
+## 四、平仓以后，从哪里确认欠款已经还清？
 
 **在 Bitget，先看还债模式。** 打开统一账户的「资产」和「借币数据」，选 USDT 核对总借币、计息金额和下一次扣息时间。设为「自动还债」时，符合条件的新到账同币种会先用于还债；多币种模式可开放「手动借币/还债」，该设置下到账后要主动查看还款选项。需要用其他币还时，核对预览的兑换数量。处理后到「统一账户记录 → 财务记录」对照扣息及还债流水，再回「借币数据」看余额。[Bitget 借币、利息与还债](https://www.bitget.com/zh-CN/support/articles/12560603822305)
 
@@ -71,4 +75,4 @@ BTC 市值 500 美元，加上 100 USDT，账户资产估值合计约 600 美元
 
 最后重新打开「划转」，选实际币种与转出账户，以弹窗显示的可划数量为准。若已平仓、负债显示零，仍有一部分转不出，就检查挂单、其他未结束仓位、冻结资金和所选币种。**交易结束看持仓页，还款完成看负债和账单，能转多少看划转确认。** 要回到基本操作，可接着看对应的入金和现货教程。
 
-[现货、杠杆与合约的区别](/articles/crypto/spot-vs-futures){card}
+[买币和开合约有什么区别？现货、杠杆与强平入门](/articles/crypto/spot-vs-futures){card}

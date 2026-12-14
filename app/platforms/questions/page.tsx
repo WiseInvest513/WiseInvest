@@ -83,7 +83,7 @@ export default async function PlatformQuestionsPage({ searchParams }: Props) {
           <span><MessagesSquare size={20} aria-hidden /></span><h1>产品问答</h1>
           <p>{platforms.length} 个产品 · {questionCount} 个问题</p>
         </div>
-        <p>查开户、转账、买币和用卡问题，展开答案就能找到对应教程。</p>
+        <p>查开户、转账、买币和用卡问题，展开答案就能找到对应教程。 <Link href="/questions" className={styles.more}>进入问答中心</Link></p>
       </div>
       <form key={questionsHref(q, active?.id)} role="search" aria-label="搜索产品问答" action={questionsPath} method="get" className={styles.search}>
         <label>

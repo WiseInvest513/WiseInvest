@@ -14,7 +14,8 @@ const learningColumns = [
     ["投资工具", "/tools"],
   ],
   [
-    ["产品福利指南", "/get"], ["福利中心", "/perk"], ["财富中心", "/wealth"], ["VIP 中心", "/vip"], ["更新历史", "/changelog"],
+    ["产品福利指南", "/get"], ["福利中心", "/perk"], ["财富中心", "/wealth"], ["VIP 中心", "/vip"],
+    ["问答中心", "/questions"], ["更新历史", "/changelog"],
   ],
 ] as const;
 

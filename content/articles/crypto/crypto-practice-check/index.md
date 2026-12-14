@@ -32,7 +32,7 @@ readTime: 10
 
 仓位比例因人而异。入金前能说清资金用途与承受范围，才有条件判断后面每一步是否符合自己的需要。
 
-## 二、练习一：部分卖出以后，余额与利润怎么算
+## 二、练习一：部分卖出以后，余额与利润怎么算？
 
 假设起始只有 **100 USDT、0 BTC**，没有借款、其他资金流或挂单。所有买卖费率为 0.1%，费用另从 USDT 扣除。
 
@@ -68,9 +68,9 @@ readTime: 10
 
 两者合计 4.942，与账户估值变化一致。这里的 77.942 是可用 USDT 余额，里面包含没有投入的本金和卖出回款，利润只是其中一块。
 
-[回看：成本、费用与部分卖出](/articles/crypto/trading-costs-and-profit?series=crypto-basics){card}
+[买币到底赚了多少？成交均价、手续费与实际盈亏怎么算](/articles/crypto/trading-costs-and-profit?series=crypto-basics){card}
 
-## 三、练习二：价格又跌了，已经赚到的钱会变吗
+## 三、练习二：价格又跌了，已经赚到的钱会变吗？
 
 承接第一题。假设你什么都没做，BTC 报价从 90,000 变为 40,000。
 
@@ -82,9 +82,9 @@ USDT 余额仍是 77.942，BTC 仍是 0.0003。剩余持仓估值变为 12 USDT�
 
 再检查一个常见误算：一笔资产从 100 跌到 50，是下跌 50%；从 50 回到 100，需要上涨 100%。百分比的分母变了，“跌的幅度”和“涨回本所需的幅度”因此不是同一个数。
 
-[回看：价格、估值与实际成交](/articles/crypto/market-cap-fdv?series=crypto-basics){card}
+[币价低就是便宜吗？市值、流通量与成交深度怎么看](/articles/crypto/market-cap-fdv?series=crypto-basics){card}
 
-## 四、练习三：小额测试为什么也会不入账
+## 四、练习三：小额测试为什么也会不入账？
 
 这是独立题目，与前两题的 BTC 持仓无关。
 
@@ -102,7 +102,7 @@ USDT 余额仍是 77.942，BTC 仍是 0.0003。剩余持仓估值变为 12 USDT�
 
 仍然不行。金额计算正确，网络不匹配的问题还在原地。先确认双方共同支持的网络和代币版本；没有共同路径时停下，用一次普通提币去尝试跨链解决不了它。
 
-[回看：净到账、网络与最低额](/articles/crypto/transfer-networks?series=crypto-basics){card}
+[第一次转币：网络、地址怎么选，怎样确认真正到账？](/articles/crypto/transfer-networks?series=crypto-basics){card}
 
 ## 五、练习四：一张「成功」记录能证明谁收到了钱？
 
@@ -132,9 +132,9 @@ USDT 余额仍是 77.942，BTC 仍是 0.0003。剩余持仓估值变为 12 USDT�
 
 教学示意：成功状态描述这笔交易的执行结果；是否转给了自己，要继续对完整地址、网络和代币身份。
 
-[回看：区块浏览器查账](/articles/crypto/transfer-not-received?series=crypto-basics){card}
+[链上显示成功，币在哪里？用区块浏览器核对一笔转账](/articles/crypto/transfer-not-received?series=crypto-basics){card}
 
-## 六、练习五：登录、授权与收款能否混在一起
+## 六、练习五：登录、授权与收款能否混在一起？
 
 **场景 A：**只想登录一个网站，钱包却要求批准某稳定币的无限额度。
 
@@ -152,8 +152,8 @@ USDT 余额仍是 77.942，BTC 仍是 0.0003。剩余持仓估值变为 12 USDT�
 
 收到某个代币，和它有可靠价值是两件事；处理收款也不需要提交助记词。陌生备注指向的那一步，交出去的是账户控制权。
 
-[回看：连接、授权与签名](/articles/crypto/wallet-approvals-and-signatures?series=crypto-basics){card}
-[回看：卖币收款与放币](/articles/crypto/sell-and-cash-out?series=crypto-basics){card}
+[连接钱包以后发生了什么？授权、签名与常见骗局](/articles/crypto/wallet-approvals-and-signatures?series=crypto-basics){card}
+[卖币以后钱怎么回来？现货卖出、法币出金与到账核对](/articles/crypto/sell-and-cash-out?series=crypto-basics){card}
 
 ## 七、错题怎么回看，操作记录怎么留？
 
@@ -161,7 +161,7 @@ USDT 余额仍是 77.942，BTC 仍是 0.0003。剩余持仓估值变为 12 USDT�
 
 **数字算错**，先回第二、三节，把成交额、费用、剩余数量重新算一遍；若不知道订单花出什么、收到什么，再补第一笔现货。
 
-[回看：第一笔现货买卖](/articles/crypto/bitcoin-spot-orders?series=crypto-basics){card}
+[第一笔现货买卖：从 100 USDT 到买入、撤单与卖出](/articles/crypto/bitcoin-spot-orders?series=crypto-basics){card}
 
 **字段认错**，回第五节，对着记录找交易状态、收款地址与代币转移；**条件未确认**，回第四、六节，先补齐网络、最低额或授权对象。各节后的课程入口已经对应这些缺口，不必把所有教程重读一次。
 
@@ -171,5 +171,5 @@ USDT 余额仍是 77.942，BTC 仍是 0.0003。剩余持仓估值变为 12 USDT�
 
 主线到这里完成一次复盘。现货与合约的区别、C2C 账户限制可以继续按需查阅；不需要为了把目录读完而开通所有产品。
 
-[按需了解现货与合约区别](/articles/crypto/spot-vs-futures?series=crypto-basics){card}
-[按需排查 C2C 账户限制](/articles/crypto/p2p-bank-account-freeze?series=crypto-basics){card}
+[买币和开合约有什么区别？现货、杠杆与强平入门](/articles/crypto/spot-vs-futures?series=crypto-basics){card}
+[C2C 买 U 冻卡怎么办？银行风控与司法冻结怎么分](/articles/crypto/p2p-bank-account-freeze?series=crypto-basics){card}

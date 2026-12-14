@@ -28,6 +28,8 @@
 .title h1 { font-size: clamp(25px, 2.4vw, 32px); font-weight: 760; line-height: 1.35; }
 .title p, .result, .heading h2 span { font-size: 13px; color: var(--sample-muted); font-weight: 500; }
 .intro > div > p { margin-top: 8px; color: var(--sample-muted); font-size: 14px; line-height: 1.75; }
+.intro .more { display: inline-block; color: var(--sample-blue-ink); font-weight: 600; }
+.intro .more:hover { text-decoration: underline; text-underline-offset: 4px; }
 .search { margin-left: auto; width: min(42%, 440px); }
 .search label, .search select {
   background: var(--sample-paper);

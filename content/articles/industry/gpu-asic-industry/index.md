@@ -17,7 +17,7 @@ readTime: 5
 
 假设你要为云平台买一批机器。研究团队下周可能换模型，最关心的是新代码能不能明天就跑；线上推荐团队每天处理相似的请求，最关心的是用户等不等得起、每一百万次请求花多少钱。给这两支团队报同一个「最快芯片」的名字，很可能两边都不满意。
 
-## 一、用户等得起多久，决定工程师该测什么
+## 一、用户等得起多久，为什么决定了工程师该测什么？
 
 Google 第一代 TPU 提供了一个真实的采购背景。这颗定制加速器自 2015 年起部署在数据中心，主要承担神经网络推理。Google 后来的论文拿它与同期部署的 Intel Haswell CPU、NVIDIA K80 GPU 比较，使用的生产应用覆盖了当时约 95% 的数据中心神经网络推理需求。作者特别关注第 99 百分位响应时间，也就是绝大多数请求都必须在多长时间内得到结果。[Google 第一代 TPU 数据中心评测](https://research.google/pubs/in-datacenter-performance-analysis-of-a-tensor-processing-unit/)
 
@@ -27,7 +27,9 @@ Google 第一代 TPU 提供了一个真实的采购背景。这颗定制加速�
 
 GPU 平台的一个现实优势，是软件团队可以改动模型并复用已有工具。这里所说的 ASIC 是为特定用途设计的集成电路。云厂商定制的加速器也可以编程，但其矩阵单元、内存与数据通路按特定目标设计。如果某个常用步骤无法在新架构上高效执行，搬回主机或跨设备传输的时间就可能吃掉芯片上的节省。采购测试因此要固定输出质量和响应时限，数的是**按时完成的合格请求**。[Google Cloud TPU 架构](https://docs.cloud.google.com/tpu/docs/system-architecture-tpu-vm) · [NVIDIA CUDA 编程模型](https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/writing-cuda-kernels.html)
 
-## 二、芯片每次运行都更便宜，项目仍可能回不了本
+[多生产一份 HBM，会少多少普通 DRAM？](/articles/us-stocks/hbm-dram-capacity){card}
+
+## 二、芯片每次运行都更便宜，项目为什么仍可能回不了本？
 
 假设两套方案都能按时给出同质量的答案。每处理一百万次请求，通用方案可变成本 100 元，定制方案 70 元；为了完成定制开发和适配，还需先花 300 万元。以下金额只为教学，不代表 Google、英伟达或博通的报价。
 
@@ -43,6 +45,8 @@ GPU 平台的一个现实优势，是软件团队可以改动模型并复用已�
 
 这个例子没有给通用平台单列定制开发费，也没计资金成本、开发失败和残值。现实采购中，最有价值的追问是「哪些服务真的能搬过去，能跑多久？」假若大客户把快速变化的训练任务留给 GPU，只把稳定的线上推理迁走，两种芯片完全可以出现在同一个预算里。
 
+[AI产业链怎么看？从一美元 CAPEX 看懂 GPU、HBM、光模块到电力](/articles/us-stocks/ai-infrastructure-supply-chain){card}
+
 ## 三、云厂商选了定制，供应商何时能确认收入？
 
 客户决定立项，首先意味着它愿意付出工程资源。样片通过验证，说明设计更接近可用；能否覆盖那笔开发成本，还取决于后续采购和部署规模。芯片、网络设备和开发服务也可能分别签约，设计成功本身没有给出当季能卖多少货。
@@ -51,9 +55,8 @@ GPU 平台的一个现实优势，是软件团队可以改动模型并复用已�
 
 ![设计服务与芯片交付可能在不同时间履约](/images/articles/earnings-reading/broadcom-revenue-timing.webp)
 
+[2026 博通靠什么赚钱？定制芯片、网络与软件业务怎么拆开看](/articles/us-stocks/broadcom-business-model){card}
+
 读到「云厂商又自研了一颗芯片」时，最有用的数字常常还没写进新闻：有多少按时完成的请求可以摊开发费。对买方，这决定项目是否回本；对卖方，还隔着量产、交付和结款。把这两本账分开，既能理解客户为什么自研，也能理解它为什么可能继续增购 GPU。
 
-[博通怎样从定制芯片和网络设备收钱](/articles/us-stocks/broadcom-business-model){card}
-[云厂商的预算怎样落到供应商收入](/articles/us-stocks/cloud-capex-supplier-revenue){card}
-[AI产业链怎么看？从一美元 CAPEX 看懂 GPU、HBM、光模块到电力](/articles/us-stocks/ai-infrastructure-supply-chain){card}
-[多生产一份 HBM，会少多少普通 DRAM？](/articles/us-stocks/hbm-dram-capacity){card}
+[云厂商花 10 亿元建机房，芯片厂当季能记多少收入？](/articles/us-stocks/cloud-capex-supplier-revenue){card}

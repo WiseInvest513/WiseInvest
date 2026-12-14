@@ -14,7 +14,7 @@ tocDepth: 2
 summary: 把银行开户、资金转入、港资与美资券商、BIT 和交易所产品串成一条操作路线，再用首笔订单与卖出出金示例补齐实操，每一步接上对应教程。
 ---
 
-想投资美股，最容易卡住的，往往不是“买哪家公司”，而是前面的几个问题：我要先开香港银行卡吗？有了银行卡，钱怎样到券商？已经有 USDT，还要不要再绕一圈银行？币安里的股票，和 BBAE、BIT 里的股票又是不是一回事？
+想投资美股，最容易卡住的，往往不是“买哪家公司”，而是前面的几个问题：我要先开香港银行卡吗？有了银行卡，钱怎样到券商？已经有 USDT，还要不要再绕一圈银行？币安里的股票，和 BBAE、BIT 里的股票，区别又在哪里？
 
 我们之前分别写过银行、券商和交易所教程，但分开看，很容易把每个产品都研究了一遍，还是没有接成一条能实际执行的路线。
 
@@ -22,7 +22,7 @@ summary: 把银行开户、资金转入、港资与美资券商、BIT 和交易�
 
 > **开户只是其中一步。**一条可以长期使用的投资路径，要同时回答：我买到什么、钱从哪里来、怎样成交、将来怎样把资金转回来。
 
-## 一、先选路线：你买到的究竟是什么
+## 一、港资、美资、BIT 和交易所，该选哪条路线？
 
 ### 四条路线，解决的是不同起点的问题
 
@@ -37,7 +37,7 @@ summary: 把银行开户、资金转入、港资与美资券商、BIT 和交易�
 
 如果你只想用人民币配置纳指或标普指数，**不一定需要先开境外银行和证券账户**。支付宝场外基金、国内券商场内 ETF，是另外一条完整的基金投资路径；买到的是相应基金份额，不能和直接持有美国上市股票混为一谈。关于这些入口，我们已经单独整理：
 
-[纳指购买渠道与配套实操](/articles/etf/nasdaq-100-investment-options){card}
+[2026 纳斯达克怎么买？支付宝、券商与链上六类入口怎么选](/articles/etf/nasdaq-100-investment-options){card}
 
 ### 先画自己的路线，再决定开哪些账户
 
@@ -47,23 +47,23 @@ summary: 把银行开户、资金转入、港资与美资券商、BIT 和交易�
 
 有关资产权利、平台成本和长期持有的差异，可以接着看这篇比较文；本文后面重点讲操作怎样衔接。
 
-[美股投资平台比较](/articles/cross-border/us-stock-access-from-china){card}
+[2026 大陆用户买美股还能开哪家？路径怎么选（基金／港美券商／数字证券）](/articles/cross-border/us-stock-access-from-china){card}
 
-## 二、准备账户：银行卡、支付工具与资金入账
+## 二、银行卡、支付工具和资金入账，先准备哪个？
 
 ### 银行账户负责转账，卡片负责什么要另看
 
-这里先分清三个东西：**银行账户、支付账户、消费卡**。拿到一张 Visa 或 Mastercard，不等于拿到了券商接受的银行汇款账户；支持美元余额，也不代表可以给任何证券账户入金。
+这里先分清三个东西：**银行账户、支付账户、消费卡**。拿到一张 Visa 或 Mastercard，离“券商接受的银行汇款账户”还隔着一步；支持美元余额，也要另看该证券账户是否接受这种入金方式。
 
 例如，BBAE 的[官方入金说明](https://www.bbae.com/faq/account-funding/)要求电汇来自与证券账户同名的银行账户，并明确不接受信用卡入金。因此，选卡之前先看所选券商支持什么，再找能完成这项转账的账户。
 
 如果确实需要香港银行账户，汇丰、中银香港、众安这几篇可以作为主要入口。它们的材料、申请渠道和资格并不相同，先看自己符合哪条路径：
 
-[汇丰开户](/articles/cross-border/hsbc-account){card}
-[中银香港开户](/articles/cross-border/bochk-account){card}
-[众安开户](/articles/cross-border/za-bank-account){card}
+[汇丰香港 HSBC One 怎么开？2026 月费与低结存怎么算](/articles/cross-border/hsbc-account){card}
+[2026 中银香港怎么开户？访港申请、资料填写与手机银行启用](/articles/cross-border/bochk-account){card}
+[2026 众安银行怎么开户？被拒怎么办、下一步换哪家](/articles/cross-border/za-bank-account){card}
 
-已有其他账户的朋友，不必为了跟着教程再开一套。下面保留其他银行的入口，按需查阅即可；**教程存在，不代表当前接受每一种身份申请，也不代表任意券商都接受它汇款**。
+已有其他账户的朋友，不必为了跟着教程再开一套。下面保留其他银行的入口，按需查阅即可；**教程存在只说明这条路径被写过，当前是否接受你的身份、券商是否接受它汇款，都要回到实际页面核对**。
 
 | 你正在了解的账户 | 说明 |
 | --- | --- |
@@ -73,20 +73,20 @@ summary: 把银行开户、资金转入、港资与美资券商、BIT 和交易�
 | 汇立银行 | 见下方开户教程 |
 | 平安数字银行 | 见下方开户教程 |
 
-[建行亚洲开户](/articles/cross-border/ccb-asia-e-account){card}
-[蚂蚁银行开户](/articles/cross-border/ant-bank-hk-account){card}
-[大象／原天星开户](/articles/cross-border/elebank-account){card}
-[汇立开户](/articles/cross-border/welab-bank-account){card}
-[平安数字银行开户](/articles/cross-border/ping-an-digital-bank-account){card}
+[2026 建行亚洲 e 账户怎么开？启用状态与跨境转账](/articles/cross-border/ccb-asia-e-account){card}
+[2026 蚂蚁银行（香港）怎么开户？访港申请与提交后检查](/articles/cross-border/ant-bank-hk-account){card}
+[2026 大象银行（原天星）怎么开户？访港准备与账户检查](/articles/cross-border/elebank-account){card}
+[2026 汇立银行怎么开户转账？材料、申请与使用检查](/articles/cross-border/welab-bank-account){card}
+[2026 平安数字银行怎么开户？银行账户与投资申请要注意什么](/articles/cross-border/ping-an-digital-bank-account){card}
 
-Wise 与 iFAST 则要单独理解：**Wise 是支付服务，iFAST Global Bank 对应英国银行账户**。收款资料、可用币种、汇款对象和资金保障不同；不要因为都能转账，就统称为“万能中转卡”。先确认券商接受的具体通道，再看自己的账户能否按要求汇出。
+Wise 与 iFAST 则要单独理解：**Wise 是支付服务，iFAST Global Bank 对应英国银行账户**。收款资料、可用币种、汇款对象和资金保障不同；都能转账，但这几样互相替代不了，统称“万能中转卡”会把差别盖住。先确认券商接受的具体通道，再看自己的账户能否按要求汇出。
 
-[Wise 账户准备](/articles/cross-border/wise-account){card}
-[iFAST 开户与使用](/articles/cross-border/ifast-account){card}
+[2026 Wise 账户怎么注册？多币种余额、验证与收款资料](/articles/cross-border/wise-account){card}
+[2026 iFAST 怎么开户入金？资料准备与汇款核对](/articles/cross-border/ifast-account){card}
 
 如果考虑见证开户，先了解资产要求、办理地区与长期维护成本。见证服务解决的是申请方式，不自动解决券商资格和资金用途。
 
-[见证开户教程](/articles/cross-border/account-opening-by-attestation){card}
+[2026 境外银行见证开户怎么办理？平台比较与材料核对](/articles/cross-border/account-opening-by-attestation){card}
 
 ### 钱怎样先进入银行，再进入券商
 
@@ -101,7 +101,7 @@ Wise 与 iFAST 则要单独理解：**Wise 是支付服务，iFAST Global Bank �
 3. **回本人银行发起汇款。**选择对应通道，填真实用途，检查汇率、手续费、预计到账和附言。
 4. **保存回单，再回券商核对。**需要上传凭证的及时提交；查看的是证券账户入账记录及可用资金，不只是银行“已汇出”的提示。
 
-> **先确认两端，再转钱。**银行支持某个币种，不代表券商接受同币种的所有汇款方式；手机截图中的账号与附言也不能直接照抄。
+> **先确认两端，再转钱。**银行支持某个币种，券商收不收同币种的所有汇款方式要另看；手机截图中的账号与附言只对应截图那一次。
 
 ### 支付卡、手机卡是补充工具
 
@@ -112,13 +112,13 @@ Wise 与 iFAST 则要单独理解：**Wise 是支付服务，iFAST Global Bank �
 | 消费与支付卡 | 消费卡功能与券商入金资格分别核对；教程见下方 |
 | 境外号码与保号 | 先确认平台是否接受、号码能否由本人持续维护；教程见下方 |
 
-[Bitget Wallet 开卡](/articles/crypto/bitget-wallet-card){card}
-[SafePal 开卡](/articles/crypto/safepal-fiat24-card){card}
-[Bybit Card 开卡](/articles/crypto/bybit-card){card}
-[XeSIM 使用](/articles/cross-border/xesim-x2-pro-setup){card}
-[giffgaff 使用](/articles/cross-border/giffgaff-sim-activation){card}
+[Bitget Wallet Card 怎么申请？认证、地址证明与开卡检查](/articles/crypto/bitget-wallet-card){card}
+[SafePal Fiat24 开卡怎么走？认证、充值激活与冷钱包领取](/articles/crypto/safepal-fiat24-card){card}
+[Bybit Card 大陆还能开吗？资格、申请与返现怎么核对](/articles/crypto/bybit-card){card}
+[XeSIM X2 Pro 使用教程：购买、绑定与 eSIM 下载](/articles/cross-border/xesim-x2-pro-setup){card}
+[giffgaff 英国手机卡教程：注册激活、漫游与保号](/articles/cross-border/giffgaff-sim-activation){card}
 
-## 三、港资券商：从香港银行到美股账户
+## 三、港资券商怎样从香港银行账户入金？
 
 ### 以复星为例，把开户与入金接起来
 
@@ -126,14 +126,14 @@ Wise 与 iFAST 则要单独理解：**Wise 是支付服务，iFAST Global Bank �
 
 首先准备真实的证件、地址、税务居民及财务资料，申请证券账户，并确认所需的美股交易权限。复星使用星财富入口；账户申请通过以后，再进行资金操作，不把平台注册成功当作证券开户成功。
 
-使用 Wise 渠道申请复星时，在注册阶段确认邀请关系。已确认的渠道权益是：**入金等值 10,000 港币，解锁免佣**。这里的免佣指对应佣金项目，不能理解为换汇、平台费和全部交易费用都取消。
+使用 Wise 渠道申请复星时，在注册阶段确认邀请关系。已确认的渠道权益是：**入金等值 10,000 港币，解锁免佣**。这里的免佣只指对应佣金项目，换汇、平台费和全部交易费用照常收取。
 
 > [注册 复星证券 账户](https://h5.fotechwealth.com/pages/startAccount.html?channel=030005&aeCode=B2&invitationCode=AGVPK3&langType=zhCn) · 邀请码：**AGVPK3** · 福利：同步最新政策
 
 先开户，再按自己的银行进入入金步骤。站内这篇入金教程包含众安、iFAST 的操作示例；使用时仍从本人账户取得本次收款资料，不照抄旧图，也不把示例银行推广成全部银行都支持。
 
-[复星开户](/articles/cross-border/fosun-securities-account){card}
-[众安与 iFAST 入金复星](/articles/cross-border/fosun-deposit-za-ifast){card}
+[2026 复星证券怎么开户？材料、权限选择与申请步骤](/articles/cross-border/fosun-securities-account){card}
+[2026 众安与 iFAST 如何入金复星证券：eDDA、汇款与到账核对](/articles/cross-border/fosun-deposit-za-ifast){card}
 
 资金到账之后，重点做三件事：
 
@@ -147,31 +147,31 @@ Wise 与 iFAST 则要单独理解：**Wise 是支付服务，iFAST Global Bank �
 
 比较致富和腾达时，继续沿用同一顺序：**资格与账户 → 入金方式 → 美股权限 → 全部成本**。对应教程保留了各自的开户与渠道条件，按自己选定的一家继续，不必为了完成路线而全部开通。
 
-[致富开户](/articles/cross-border/chief-securities-account){card}
-[腾达开户](/articles/cross-border/tengda-account){card}
+[2026 致富证券怎么开户？申请步骤与入金奖励怎么领](/articles/cross-border/chief-securities-account){card}
+[2026 腾达证券怎么开户入金？操作步骤与奖励条件](/articles/cross-border/tengda-account){card}
 
 如果你已经有众安等银行账户，也可以研究其证券服务，比较银行内资金衔接是否适合自己的使用习惯。**持有银行账户和开通证券服务仍是两个环节**。
 
-[众安港美股功能介绍](/articles/cross-border/za-bank-features){card}
+[2026 众安银行怎么用？开户、转账、卡片与投资功能有什么区别](/articles/cross-border/za-bank-features){card}
 
 需要把银行准备和券商步骤一起看，可以进入这条系列路线：
 
-[港资券商开户与入金路线](/articles/series/hk-stock-funding){card}
+[港卡与港股券商开户入金](/articles/series/hk-stock-funding){card}
 
-## 四、美资券商：盈透、BBAE、嘉信与第一证券
+## 四、美资券商怎么选，入金时要注意什么？
 
 ### 先选账户，再按该账户的指引准备资金
 
-美资券商这一条，核心仍然是**本人银行账户 → 券商接受的资金通道 → 证券账户 → 股票或 ETF**。品牌来自哪里，不等于每位用户都签约同一个实体；例如盈透的实际服务主体要看开户协议。
+美资券商这一条，核心仍然是**本人银行账户 → 券商接受的资金通道 → 证券账户 → 股票或 ETF**。品牌来自哪里，与每位用户签的是哪个实体是两件事；例如盈透的实际服务主体要看开户协议。
 
 选券商时，至少把这四项放在一起看：是否接受本人的真实居住地和资料、是否支持所需证券与交易功能、自己的银行能否按要求汇款、长期费用是否适合自己的交易金额。
 
 下面四篇都是具体开户入口，BBAE 也放在美股账户这一组：
 
-[盈透开户](/articles/cross-border/ibkr-account){card}
-[BBAE 开户与入金](/articles/cross-border/bbae-account){card}
-[嘉信开户](/articles/cross-border/schwab-international-account){card}
-[第一证券开户](/articles/cross-border/firstrade-account){card}
+[2026 盈透 IBKR 怎么开户入金？资料准备、审核与汇款核对](/articles/cross-border/ibkr-account){card}
+[2026 BBAE 必贝怎么开户入金？平台结构、申请步骤与奖励条件](/articles/cross-border/bbae-account){card}
+[2026 嘉信 Schwab 怎么开户？材料、税务表格与申请流程](/articles/cross-border/schwab-international-account){card}
+[2026 第一证券 Firstrade 怎么开户？材料准备与申请流程](/articles/cross-border/firstrade-account){card}
 
 ### 以 BBAE 为例：注册、汇款、确认资金
 
@@ -181,7 +181,7 @@ BBAE 的教程把平台、经纪商与清算机构的分工一起讲了。决定
 
 上方注册卡同步展示 Wise 当前确认的入金门槛、奖励与适用条件。奖励不是投资收益，也不应为了达到活动门槛，转入超出自己原定计划的金额。
 
-账户获批后，在 BBAE 资金页面选择自己的实际入金方式。使用国际电汇，就从当前页面获取银行资料及本人账户识别信息，通过同名银行账户汇出；提交以后，等待券商入账并检查可用现金。ACH 则要满足相应银行与绑定条件，不能把任意境外银行账号都填成美国 ACH 账户。
+账户获批后，在 BBAE 资金页面选择自己的实际入金方式。使用国际电汇，就从当前页面获取银行资料及本人账户识别信息，通过同名银行账户汇出；提交以后，等待券商入账并检查可用现金。ACH 则要满足相应银行与绑定条件，境外银行账号填进 ACH 栏位也不会因此变成美国 ACH 账户。
 
 **已有其他券商资产时，“转仓”和“银行入金”也要分开。**转仓可能涉及证券持仓、现金、资产支持范围及转出费用，不是给银行卡换一个收款账号。BBAE 的[入金 FAQ](https://www.bbae.com/faq/account-funding/)分别说明了这些方式。
 
@@ -193,9 +193,9 @@ BBAE 的教程把平台、经纪商与清算机构的分工一起讲了。决定
 
 开户、银行准备和现有转账教程集中在下面的路线中，可以顺着当前阶段继续：
 
-[美股账户准备与入金路线](/articles/series/us-stock-funding){card}
+[美股账户准备与入金](/articles/series/us-stock-funding){card}
 
-## 五、BIT：银行资金与稳定币怎样进入证券账户
+## 五、BIT 的银行资金和稳定币怎样进入证券账户？
 
 ### 先开证券账户，不只注册主账户
 
@@ -207,14 +207,14 @@ BIT 值得单独讲，是因为它把银行资金和稳定币入口连接到证�
 
 > [注册 BIT 账户](https://invest.matrixport.com/newRegister/cn?invite_code=WISE666) · 邀请码：**WISE666** · 福利：同步最新政策
 
-[BIT 开户与入金图解](/articles/cross-border/bit-stock-account){card}
-[BIT 产品比较与活动条件](/articles/cross-border/bit-stock-account-review){card}
+[2026 Crypto 用户如何投资真正的美股？BIT 产品介绍、开户与入金指南](/articles/cross-border/bit-stock-account){card}
+[2026 BIT 值不值得用？链上美股、港资券商、美资券商全面对比](/articles/cross-border/bit-stock-account-review){card}
 
 ### 银行电汇：汇出以后还要提交入金通知
 
 按照 BIT 的[电汇入金指南](https://www.bit.com/helpcenter/articles/13972419)，从 **Stocks／美股 → Portfolio／资产 → Fund Transfer／资金划转 → Bank Wire／银行电汇**取得本次收款资料；通过本人银行汇出后，返回绑定或选择汇款银行，上传回单并提交入金通知。
 
-下面沿用已有教程的操作图，帮助你找入口。**图中收款账号、银行信息、附言与时间只是截图示例，汇款必须复制本人当次页面的信息**；不要把图里的资料直接存成长期收款模板。
+下面沿用已有教程的操作图，帮助你找入口。**图中收款账号、银行信息、附言与时间只是截图示例，实际汇款要填本人当次页面上的信息**；图里的资料存成长期模板，下次多半用不了。
 
 ![BIT 电汇入金操作示例：获取资料、银行汇款、绑定汇出账户并上传回单](/content/articles/broker/BIT/04-usd-wire.webp)
 
@@ -233,11 +233,11 @@ BIT 值得单独讲，是因为它把银行资金和稳定币入口连接到证�
 
 到实际买入时，在证券产品页核对股票或 ETF，再填写订单；市价与限价的区别放在第七部分统一演示。BIT 的[订单说明](https://www.bit.com/helpcenter/articles/15899464)也分别解释这两种方式，不能从稳定币充值流程推导股票订单会自动完成。
 
-## 六、交易所：先认产品，再看怎么买
+## 六、交易所里的“美股”有哪几种，各自怎么买？
 
 ### 同一个平台，可以有三种完全不同的“美股”
 
-这一部分最容易误会。不能笼统地说“币安买到的都是股票代币”，也不能说“交易所里搜到苹果，就等于持有苹果股票”。**先看具体产品名称和协议，再看平台名字。**
+这一部分最容易误会。“币安买到的都是股票代币”说得太笼统，“交易所里搜到苹果就等于持有苹果股票”也对不上具体产品。**先看具体产品名称和协议，再看平台名字。**
 
 | 具体入口 | 需要怎样理解 |
 | --- | --- |
@@ -251,7 +251,7 @@ BIT 值得单独讲，是因为它把银行资金和稳定币入口连接到证�
 
 ### 币安：证券入口与 bStocks 分开
 
-**先检查资格，再准备资金。**币安证券产品条款列出了包括中国大陆、香港、美国和欧盟在内的可能受限地区；因此，不能把“成功注册币安”理解为“已经能使用证券交易”。具体见[证券产品条款第 1(e) 项](https://bin.bnbstatic.com/static/cms/cg08ou2ak0tn7mcplvfg/file/a8e4b8942516837b632c47eb3a362e146db21cbdb7ff937cac4b7ea3d4219993.pdf)。
+**先检查资格，再准备资金。**币安证券产品条款列出了包括中国大陆、香港、美国和欧盟在内的可能受限地区；因此，“成功注册币安”只解决账户，“已经能使用证券交易”还要看产品条款。具体见[证券产品条款第 1(e) 项](https://bin.bnbstatic.com/static/cms/cg08ou2ak0tn7mcplvfg/file/a8e4b8942516837b632c47eb3a362e146db21cbdb7ff937cac4b7ea3d4219993.pdf)。
 
 对于符合条件、已获产品权限的账户，官方证券教程给出的流程是：**Trade／交易 → Stocks／股票 → 搜索证券 → 设置买入订单 → 预览 → 提交并查订单**。按本人页面准备支持的资金资产，确认资金所在账户、转换结果、交易时段、费用和有效期；不要误进 bStocks 或股票合约。
 
@@ -259,9 +259,9 @@ BIT 值得单独讲，是因为它把银行资金和稳定币入口连接到证�
 
 > [注册 币安 账户](https://www.bsmkweb.cc/register?ref=WISEBNB1) · 邀请码：**WISEBNB1** · 福利：同步最新政策
 
-这里以及下方 OKX、Bitget 卡片的 **20% 是已确认的交易所邀请渠道返佣规则**。股票相关产品，包括证券、代币化股票和合约，其收费、活动及返佣适用范围需分别核对；不能由这张注册卡推导每一类股票相关交易都返佣 20%。
+这里以及下方 OKX、Bitget 卡片的 **20% 是已确认的交易所邀请渠道返佣规则**。股票相关产品，包括证券、代币化股票和合约，其收费、活动及返佣适用范围要分开看；这张注册卡讲的是交易所邀请返佣，推不到每一类股票相关交易。
 
-[币安注册与基础使用](/articles/crypto/binance-register){card}
+[2026 币安注册与使用教程：从开户认证、入金到第一次现货买币](/articles/crypto/binance-register){card}
 
 ### Bitget：Stock+ 要完成独立证券开户
 
@@ -272,11 +272,11 @@ Bitget 的[Stock+ 官方教程](https://www.bitget.com/support/articles/12560603
 3. 搜索证券代码，核对名称与产品，进入买入或卖出页面。
 4. 确认数量、订单类型、价格及费用后提交，再到资产页查看持仓和订单记录。
 
-**交易所充值余额和证券账户余额需要分别看。**不要进入股票合约后，套用 Stock+ 的真实持股说明；也不要把某个限时费率活动当成长期费率。
+**交易所充值余额和证券账户余额是两本账。**股票合约属于另一种产品，套用 Stock+ 的真实持股说明会得出错误结论；某个限时费率活动，也只在那段时间成立。
 
 > [注册 Bitget 账户](https://partner.bitget.cafe/bg/8ax9wf4r) · 邀请码：**wise5130** · 福利：同步最新政策
 
-[Bitget 注册与基础使用](/articles/crypto/bitget-register){card}
+[2026 Bitget 怎么注册和入金？从身份认证、转入 USDT 到第一笔现货订单](/articles/crypto/bitget-register){card}
 
 ### OKX：先理解代币化股票，再选择交易方式
 
@@ -286,13 +286,13 @@ OKX 的[Unified Tokenized Stocks 说明](https://www.okx.com/help/unified-tokeni
 
 > [注册 OKX 欧易 账户](https://www.vmutkhamuut.com/join/WISE6666) · 邀请码：**WISE6666** · 福利：同步最新政策
 
-[OKX 注册与基础使用](/articles/crypto/okx-register){card}
+[2026 OKX 怎么买币？注册认证、C2C 订单与现货成交](/articles/crypto/okx-register){card}
 
 站内也有 Bybit 基础教程，可用于学习其账户和资金操作。本文没有把它列成已经核实的股票购买流程，选其他交易所时也应重复“产品类型 → 本人资格 → 资金账户 → 订单”的检查。
 
-[Bybit 注册与基础使用](/articles/crypto/bybit-register){card}
+[2026 Bybit 还能注册吗？资格、入金与活动规则怎么核对](/articles/crypto/bybit-register){card}
 
-## 七、第一笔订单：从搜索代码到确认成交
+## 七、第一笔订单从搜索代码到确认成交要做什么？
 
 ### 用一笔限价买单，走完证券交易流程
 
@@ -321,7 +321,7 @@ OKX 的[Unified Tokenized Stocks 说明](https://www.okx.com/help/unified-tokeni
 | 有效期与时段 | 检查 DAY／当日等选项，并确认是否仅在常规交易时段执行 |
 | 提交前预览 | 再看一遍证券、方向、数量、金额与费用 |
 
-这笔买单只接受 **100 美元或更低**的成交价，但不保证成交，也可能只成交一部分。市价单则不锁定最终价格，看到的最新成交价不等于你的实际买入价。两者的核心区别见 [Investor.gov 订单类型说明](https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/types-orders)。
+这笔买单只接受 **100 美元或更低**的成交价，但不保证成交，也可能只成交一部分。市价单则不锁定最终价格，看到的最新成交价是别处的成交，你的实际买入价要等成交回报。两者的核心区别见 [Investor.gov 订单类型说明](https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/types-orders)。
 
 ### 提交以后，必须再看订单结果
 
@@ -330,18 +330,18 @@ OKX 的[Unified Tokenized Stocks 说明](https://www.okx.com/help/unified-tokeni
 - **待成交或已接受**：仍在等待执行，不代表已经持仓。
 - **部分成交**：记录实际成交股数与均价，剩余部分可能还在等待。
 - **全部成交**：核对成交数量、平均价格、费用与持仓增加是否一致。
-- **拒绝或取消**：先看原因；申请撤单以后，也要确认最终状态，不能把“撤单申请已发出”当作已经撤掉。
+- **拒绝或取消**：先看原因；申请撤单以后，也要确认最终状态，“撤单申请已发出”只说明申请到了平台。
 
-BBAE 的交易说明明确，已经执行的订单不能再撤销。不要因为页面刷新慢就重复点击买入；先查看订单号、成交记录和持仓，避免把同一笔计划下成两单。
+BBAE 的交易说明明确，已经执行的订单不能再撤销。页面刷新慢时反复点击买入，同一笔计划容易变成两单；先查看订单号、成交记录和持仓，再决定下一步。
 
 > **第一次操作的验收结果，是你能解释清楚这张订单。**买的是什么、花了多少、成交多少、还剩多少现金，比只看到一条“提交成功”更重要。
 
 余额与购买力还没理清，或想进一步看懂报价、交易时段和部分成交，可以接着读这两篇基础课：
 
-[账户余额与购买力](/articles/us-stocks/buying-power){card}
-[第一笔美股订单](/articles/us-stocks/first-order){card}
+[账户里有钱，为什么还买不了美股？现金、购买力与保证金入门](/articles/us-stocks/buying-power){card}
+[第一次买美股：从看懂报价到确认订单成交](/articles/us-stocks/first-order){card}
 
-## 八、卖出与出金：把资金回程也走通
+## 八、卖出以后，资金怎样回到银行账户？
 
 ### 卖出成交、资金结算、银行到账是三个时点
 
@@ -364,7 +364,7 @@ BBAE 的交易说明明确，已经执行的订单不能再撤销。不要因为
 
 如果不确定钱停在哪一步，下面的基础课用资金账本与排查表，把银行汇出、券商入账、交易结算和银行实收分开说明：
 
-[资金入账与结算](/articles/us-stocks/settlement-and-withdrawal){card}
+[钱汇出了，为什么还不能交易或取走？美股资金状态入门](/articles/us-stocks/settlement-and-withdrawal){card}
 
 ### 把成本算完整，不只看“零佣金”
 

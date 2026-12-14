@@ -8,10 +8,10 @@ articleType: tutorial
 authoringVersion: 1
 summary: 先确认是否扣款，再按待放币、已取消或已完成找到原订单提交材料；用真实资金记录核对最终放币或退款。
 date: 2026-12-10
-updated: 2026-12-10
-readTime: 5
+updated: 2026-12-14
+readTime: 8
 guideAudience: 币安买方已经付款、订单还在等卖家放币的人 | 已付款后原单超时或消失、准备提交材料和核对退款的人
-guideOutcomes: 为待放币和已取消两种状态找到不同的订单求助入口 | 整理同笔付款与沟通证据，核实退款和币到账两种结果
+guideOutcomes: 按待放币、已取消和已完成三种状态找回原订单 | 用时间与收款资料区分同额付款，查证最后放币或退款是否到账
 guidePrepare: 保留本人原单、电子回单和官方订单聊天记录。公开发布时的隐私处理与向官方递交原证据分开。
 guideStatus: 原有订单正常放币。申诉步骤来自官方，英文处理规则仅用于非人民币交易。没有同笔申诉实拍。
 ---
@@ -32,7 +32,7 @@ guideStatus: 原有订单正常放币。申诉步骤来自官方，英文处理�
 
 ![币安历史正常单截图：支付 1,000 元和收取 140.44 USDT 是两个状态。](/images/articles/crypto-reading-diagrams/binance-p2p-payment-appeal-paid-vs-released.webp)
 
-[对照历史订单中的付款、等待与放币三屏](/articles/crypto/binance-beginners-guide#h-3){card}
+[2026 币安注册与使用教程：从开户认证、入金到第一次现货买币](/articles/crypto/binance-register#h-3){card}
 
 ## 二、订单还在等放币，还是已经被取消了？
 
@@ -43,6 +43,12 @@ guideStatus: 原有订单正常放币。申诉步骤来自官方，英文处理�
 ![按币安原单状态找入口：待放币从帮助申诉，已取消从已结束订单找回原单。](/images/articles/crypto-reading-diagrams/binance-p2p-payment-appeal-where-to-appeal.webp)
 
 币安英文申诉处理规则开头注明**只适用于非人民币交易（non-CNY）**。其中对付款后已取消的情形写的是客服会尽力联系卖方退款。另一份交易政策描述的是用户适用范围，提到 verified non-CN users。一个条件指交易币种，另一个涉及用户身份，两个条件别混着用。处理自己那笔订单时，查该币种、该账户适用的当期规则。历史人民币图证明不了客服会在多少分钟内强制放币或赔付。[币安申诉处理规则](https://www.binance.com/en/support/faq/detail/360041839052) [币安 P2P 交易政策](https://www.binance.com/en/support/faq/detail/360041066751)。
+
+### 同一个人、同一个金额，怎么证明付的是这一单？
+
+假设上午和下午各有一笔金额相同的付款。上午那笔交易已经完成，下午那笔还在等放币。只截一张当日支出汇总，很难看出争议对应哪笔。先把下午订单的创建时间、收款资料和订单编号列在左边，再把支付端的扣款时间、收款人、交易流水号放在右边。两边的编号由不同系统生成，核实的是这两条记录能否对应到同一次付款。
+
+如果付款端后来又有一笔同额入账，点开详情看付款方、附言和原路退回标记。确认是否已退款后，再把新的状态补充到原工单里，方便客服跟上最后一次资金变化。
 
 ## 三、申诉时要交哪些证据？
 
@@ -68,4 +74,4 @@ guideStatus: 原有订单正常放币。申诉步骤来自官方，英文处理�
 
 这套核对方法也适用于银行随后限制账户的情形。把「平台有没有放币」和「付款账户为什么受限」分开记，各自联系能处理这件事的一方。等到本人确实收到原单的币或实际退款，核清数量，再按官方提示关闭已解决的申诉。
 
-[银行卡也受限时，从哪里查限制原因](/articles/crypto/p2p-bank-account-freeze){card}
+[C2C 买 U 冻卡怎么办？银行风控与司法冻结怎么分](/articles/crypto/p2p-bank-account-freeze){card}

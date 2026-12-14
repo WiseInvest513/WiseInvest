@@ -14,7 +14,7 @@ readTime: 6
 summary: 中银香港怎么访港开户：证件和入境记录核验、真实资料申报与保安设置；开户用途和收入不能照抄示例。
 subcategoryId: physical-bank
 ---
-## 一、中银香港是什么，开户前先确认条件
+## 一、中银香港是什么，开户前要确认哪些条件？
 
 
 **中银香港怎么开户？** 对准备港币收付款或跨境使用的读者，第一步是区分香港账户与中国银行内地账户：两者不能当成同一个账户直接使用。
@@ -32,8 +32,8 @@ subcategoryId: physical-bank
 
 [2026 开户前先核对什么？银行主体、申请材料与账户启用](/articles/cross-border/overseas-bank-account-checklist){card}
 
-[汇丰香港 HSBC One](/articles/cross-border/hsbc-account){card}
-[众安银行开户](/articles/cross-border/za-bank-account){card}
+[汇丰香港 HSBC One 怎么开？2026 月费与低结存怎么算](/articles/cross-border/hsbc-account){card}
+[2026 众安银行怎么开户？被拒怎么办、下一步换哪家](/articles/cross-border/za-bank-account){card}
 
 ## 二、中银香港开户流程怎么走？
 
@@ -61,7 +61,7 @@ subcategoryId: physical-bank
 **11、** 验证自己的身份证件，最后就是把其流程走完，回到最开始的界面，即成功登录，完成开卡。
 ![验证身份证件](./30.webp) ![成功登录界面](./31.png)
 ---
-## 三、注意事项：信息一致与保安设置
+## 三、资料一致和保安设置要注意什么？
 
 开户通过后，确认手机银行可正常登录、账户状态可用，并妥善保管登录信息与保安编码。不要把验证码、密码或保安编码发送给他人。
 | 注意事项 | 说明 |
@@ -70,9 +70,9 @@ subcategoryId: physical-bank
 | **用途填写** | 按真实用途和经验申报，不照抄截图中的投资选项 |
 | **保安编码** | 六位数，务必记录下来 |
 | **人脸验证** | 按照流程正常操作，确保光线充足 |
-## 四、总结：材料准确，申请结果也要确认
+## 四、中银香港开户的主线是什么？
 
 中银香港的开户主线是检查访港申请条件、验证身份与入境记录、如实填写资料、启用手机银行。完成后再检查账户费用和转账权限，后续收付款使用本人账户资料。
 
 [2026 第一次给券商入金：同名、收款资料与汇款附言怎么核对](/articles/cross-border/broker-deposit-details){card}
-[港卡与港股券商开户入金系列](/articles/series/hk-stock-funding){card}
+[港卡与港股券商开户入金](/articles/series/hk-stock-funding){card}

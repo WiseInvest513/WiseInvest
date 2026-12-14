@@ -32,13 +32,13 @@ OK，大家最关心的几件事，我先直接说：
 
 本文按「账户准备 → 开卡申请 → **费用磨损怎么核 → 绑支付与 Apple Pay → 账单核对**」走完一遍。若还在比较「大陆现在还能办哪张」，或想对照其他卡材料门槛，先看下面几篇：
 
-[虚拟 U 卡怎么选／大陆还能办哪张](/articles/crypto/payment-card-comparison?series=crypto-tools){card}
-[SafePal 怎么开卡](/articles/crypto/safepal-fiat24-card){card}
-[BenPay Delta Card 怎么开](/articles/crypto/benpay-delta-card){card}
+[虚拟 U 卡深度对比：Bitget、Bybit、Gate 等七款卡，开卡费、消费成本、返现与支付绑定](/articles/crypto/payment-card-comparison?series=crypto-tools){card}
+[SafePal Fiat24 开卡怎么走？认证、充值激活与冷钱包领取](/articles/crypto/safepal-fiat24-card){card}
+[BenPay Delta Card 怎么开？充值、开卡与订阅前要检查什么](/articles/crypto/benpay-delta-card){card}
 
 链上充值前，建议先看清网络、地址与到账检查，网络选错是最常见的一步：
 
-[网络、地址与到账检查](/articles/crypto/transfer-networks?series=crypto-basics){card}
+[第一次转币：网络、地址怎么选，怎样确认真正到账？](/articles/crypto/transfer-networks?series=crypto-basics){card}
 
 ## 二、Gate 和 Gate Card 有什么区别？
 
@@ -58,9 +58,9 @@ Gate 一直在持续公布 Proof of Reserves，也就是储备金证明。根据
 第二，注册完成以后，怎么申请 Gate Card，并**核对费用、绑支付与账单**。
 OK，交易所的基本情况我们介绍完了，接下来就不再讲理论了，我们直接进入实际操作，先从 Gate 的注册开户开始。若你更熟悉 Bitget 体系，也可以对照材料与审核差异：
 
-[Bitget Wallet Card 申请流程](/articles/crypto/bitget-wallet-card){card}
+[Bitget Wallet Card 怎么申请？认证、地址证明与开卡检查](/articles/crypto/bitget-wallet-card){card}
 
-## 三、开户
+## 三、Gate 交易所账户怎么注册和入金？
 
 下面保留作者当时的操作图：从官方渠道获取 Gate App，进入注册。图中的国家选项属于旧记录；实际居住地如实填写，先按开篇的服务限制判断本人是否有资格；照着截图选国家，选项与资格对不上。
 
@@ -100,11 +100,11 @@ OK，交易所的基本情况我们介绍完了，接下来就不再讲理论了
 现在对于 Gate 来说，也可以正常交易美股，大家按照流程开通美股账户即可。
 Gate 美股的产品权利和交易规则不在本篇范围内。若你要完成交易所充值和首次现货买币，可以继续看独立教程：
 
-[Gate 注册、链上入金与现货教程](/articles/crypto/gate-register){card}
+[2026 Gate 怎么注册和买币？从账户资格、链上入金到现货成交](/articles/crypto/gate-register){card}
 
 <!-- wise-vip-invitation -->
 
-## 四、Gate卡申请：按真实居住地核对资格
+## 四、申请 Gate Card 要按真实居住地核对什么？
 
 OK，我们在聊完了这个交易所注册之后，我们就来聊一聊 gate 这个卡。
 那整体的开通也比较简单，我们首先进入首页。
@@ -241,7 +241,7 @@ OK，我们在聊完了这个交易所注册之后，我们就来聊一聊 gate 
 
 三种口径各不相同。交易所交易返佣、卡片积分抵扣与消费返现（若有）口径不同；积分能否当现金、何时到期，看卡片规则页。
 
-## 十、总结：开卡成功后，先验证费用与支付
+## 十、开卡成功后，为什么先验证费用和支付？
 
 Gate 账户、Gate Card、消费积分和交易所返佣是不同安排。按本人资格如实申请后，先小额测试：**充值净到账 → 绑支付／Apple Pay 是否可用 → 账单与商户实付是否一致**，再决定是否作为常用支付工具。开卡时按页面提示填写邀请码 **WISEGGGG**（字样照申请页显示）。还在选卡阶段，回对比枢纽：
 

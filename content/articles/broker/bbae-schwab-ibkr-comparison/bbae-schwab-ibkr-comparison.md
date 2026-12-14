@@ -155,6 +155,8 @@ IBKR 的免费次数按月合并计算，不是每种出金方式各送两次。
 
 另外，IBKR 已为部分符合条件的 **IBLLC** 客户提供经 Zero Hash 处理的稳定币入金并兑换美元的路径。这条路径只对部分符合条件的账户开放，也不接收任意 USDT。是否可用、支持币种、链和费用，从本人账户的入金入口确认。[IBKR 稳定币入金介绍](https://www.interactivebrokers.com/en/trading/stablecoin.php)
 
+[美股账户准备与入金](/articles/series/us-stock-funding){card}
+
 ## 六、没买股票的钱放着，会有费用吗？
 
 佣金只在交易时明显出现。资金长期放在账户里，还需要看闲置现金怎样处理。
@@ -181,15 +183,14 @@ IBKR 的免费次数按月合并计算，不是每种出金方式各送两次。
 
 如果你已经有一个满足这些需求的账户，也不用因为另一家出现开户奖励就马上换。先算出一年能省多少，再扣掉转仓、出金和重新整理资料的成本。奖励有自己的条件，放回各家的教程里核对即可。
 
+[2026 复星、致富、盈立、腾达怎么选？背景、费用与入出金完整对比](/articles/cross-border/hk-sg-broker-comparison){card}
+
 ## 八、选定之后，去哪看对应开户教程？
 
 这篇负责把三家的差别讲清楚。准备实际操作时，再看对应教程里的申请资料、账户页面和入金步骤：
 
-[BBAE 开户与入金教程](/articles/cross-border/bbae-account){card}
-[嘉信理财开户教程](/articles/cross-border/schwab-international-account){card}
-[盈透 IBKR 开户与入金教程](/articles/cross-border/ibkr-account){card}
+[2026 BBAE 必贝怎么开户入金？平台结构、申请步骤与奖励条件](/articles/cross-border/bbae-account){card}
+[2026 嘉信 Schwab 怎么开户？材料、税务表格与申请流程](/articles/cross-border/schwab-international-account){card}
+[2026 盈透 IBKR 怎么开户入金？资料准备、审核与汇款核对](/articles/cross-border/ibkr-account){card}
 
 如果还在港美券商与这三家之间犹豫，可以把上一篇一起看；银行和资金路径尚未准备好的读者，则从美股账户系列继续往下查。
-
-[复星、致富、盈立与腾达对比](/articles/cross-border/hk-sg-broker-comparison){card}
-[美股账户准备与入金](/articles/series/us-stock-funding){card}

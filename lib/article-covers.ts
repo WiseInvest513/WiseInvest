@@ -447,6 +447,31 @@ export const articleCovers: Record<string, { src: string; alt: string; topics: s
     alt: "开户前先核对：银行主体、申请材料与账户启用",
     topics: ["银行开户", "支付账户", "开户材料", "账户启用"],
   },
+  "east-west-bank-overview": {
+    src: "/images/articles/covers/east-west-bank-overview.webp",
+    alt: "华美银行是什么？East West Bank 与 Velo",
+    topics: ["华美银行", "Velo", "华美中国", "美国银行"],
+  },
+  "east-west-bank-guide": {
+    src: "/images/articles/covers/east-west-bank-opening.webp",
+    alt: "华美银行开户，材料与费用",
+    topics: ["华美银行", "Velo", "银行开户", "地址证明"],
+  },
+  "us-accounts-crs": {
+    src: "/images/articles/covers/us-brokerage-crs.webp",
+    alt: "美股账户与 CRS，账户信息与税务居民",
+    topics: ["CRS", "FATCA", "美国银行", "美股账户"],
+  },
+  "us-stock-bank-routes": {
+    src: "/images/articles/covers/us-brokerage-accounts-crs.webp",
+    alt: "美国券商有 CRS 吗？BBAE、嘉信和盈透",
+    topics: ["CRS", "香港银行卡", "券商账户", "BBAE", "嘉信", "盈透"],
+  },
+  "foreign-stock-income-records": {
+    src: "/images/articles/covers/overseas-stock-income-reporting.webp",
+    alt: "境外股票所得申报，股息与交易所得",
+    topics: ["境外所得", "股息", "交易记录", "个税申报"],
+  },
   "bank-fx-transfer-cost": {
     src: "/images/articles/covers/bank-fx-transfer-cost.webp",
     alt: "换汇汇款算总账：汇率、扣费与净到账",

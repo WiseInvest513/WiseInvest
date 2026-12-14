@@ -34,11 +34,9 @@ readTime: 9
 
 ![卖出 BTC 后的三种记录示意：BTC/USDT 成交得到的是 USDT，兑换后才有法币余额，提现后仍要有本人银行的入账记录。](/images/articles/crypto-reading-diagrams/crypto-selling-and-cashout-balances.webp)
 
-![卖出 BTC 后的三种记录示意：BTC/USDT 成交得到的是 USDT，兑换后才有法币余额，提现后仍要有本人银行的入账记录。](/images/articles/crypto-reading-diagrams/crypto-selling-and-cashout-balances.webp)
-
 如果还不会检查现货成交，可以先完成这一课：
 
-[第一笔现货买卖](/articles/crypto/bitcoin-spot-orders?series=crypto-basics){card}
+[第一笔现货买卖：从 100 USDT 到买入、撤单与卖出](/articles/crypto/bitcoin-spot-orders?series=crypto-basics){card}
 
 ## 二、怎么在投钱之前就确认能取出来？
 
@@ -72,8 +70,8 @@ readTime: 9
 
 资产还在自己钱包的，先确认平台支持哪个代币、哪条网络，把链上入金做完，再进上面的法币环节。链上地址填不进银行账户栏；网络没确认支持就发出去，币会丢。
 
-[链上转账与到账检查](/articles/crypto/transfer-networks?series=crypto-basics){card}
-[Kraken 注册与资金使用教程](/articles/crypto/kraken-register){card}
+[第一次转币：网络、地址怎么选，怎样确认真正到账？](/articles/crypto/transfer-networks?series=crypto-basics){card}
+[2026 海妖 Kraken Pro 教程：注册认证、入金出金、理财与交易](/articles/crypto/kraken-register){card}
 
 ## 四、P2P 卖币，怎么分清收到钱和该放币？
 
@@ -93,7 +91,7 @@ P2P 里法币由交易对手付，平台按规则处理托管中的加密资产�
 
 出争议就存好原订单和收款记录，按平台规则处理。重复收款、拆分交易、换卡、编个备注，只会把小问题做成大问题。
 
-[C2C 相关账户限制怎样核对](/articles/crypto/p2p-bank-account-freeze?series=crypto-basics){card}
+[C2C 买 U 冻卡怎么办？银行风控与司法冻结怎么分](/articles/crypto/p2p-bank-account-freeze?series=crypto-basics){card}
 
 ## 五、净回款怎么算，少了的那块卡在哪一步？
 
@@ -127,7 +125,7 @@ P2P 里法币由交易对手付，平台按规则处理托管中的加密资产�
 
 税务上的记录同样留着，交给所在地规则判断。钱还躺在交易所，不代表没有申报义务——具体怎么报，看你作为税务居民适用的规定，这里给不了一刀切的答案。
 
-[买币成本与实际盈亏](/articles/crypto/trading-costs-and-profit?series=crypto-basics){card}
+[买币到底赚了多少？成交均价、手续费与实际盈亏怎么算](/articles/crypto/trading-costs-and-profit?series=crypto-basics){card}
 
 ## 七、碰上这三种情况，下一步查哪？
 

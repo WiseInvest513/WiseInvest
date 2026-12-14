@@ -37,7 +37,7 @@ test('the opening date note, core framework and final disclaimer are intact sing
   assert.equal(quotes.length, 3);
   assert.equal(quotes[0], '本文数据截至2026年9月12日。涉及本次议息会议的判断属于会前分析，政策预期和市场价格仍会变化。');
   assert.match(quotes[1], /会前看预期如何变化，会议看实际信息与预期的差别，会后看经济和盈利如何兑现/);
-  assert.equal(quotes[2], '本文用于投资研究与交流。文中的情景推演不构成收益保证，历史表现也不能保证未来结果。');
+  assert.equal(quotes[2], '本文用于投资研究与交流。文中的情景推演不构成收益保证，历史表现也不保证未来结果。');
 });
 
 test('selective emphasis uses balanced renderable Markdown, without shortening the full article', () => {

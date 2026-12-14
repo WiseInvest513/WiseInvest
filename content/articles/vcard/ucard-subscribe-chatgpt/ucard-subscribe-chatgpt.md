@@ -18,7 +18,7 @@ summary: 用 U 卡订阅 ChatGPT，先核对发卡与服务地区，再完成开
 
 核对口径：**2026-12-07（Asia/Shanghai）**。卡种资格、费率和 ChatGPT 套餐都会变，看申请页和官网当日的说法。
 
-## 一、先分清三件事，再动手
+## 一、开卡、充值和付款，要先分清哪三件事？
 
 | 你在核对的事 | 谁说了算 | 常见误会 |
 | --- | --- | --- |
@@ -30,13 +30,13 @@ OpenAI 公开的支持地区名单未列中国大陆，付款卡也有发卡地�
 
 还在比较哪张卡更适合订 AI，先回对照文：
 
-[大陆现在还能办哪张 U 卡？资格、条款与随用随充怎么核](/articles/crypto/payment-card-comparison){card}
+[虚拟 U 卡深度对比：Bitget、Bybit、Gate 等七款卡，开卡费、消费成本、返现与支付绑定](/articles/crypto/payment-card-comparison){card}
 
-[ChatGPT 订阅可以用哪些卡？大陆怎么选、怎么开](/articles/ai/chatgpt-payment-cards){card}
+[2026 ChatGPT 订阅可以用哪些卡？大陆怎么选、怎么开](/articles/ai/chatgpt-payment-cards){card}
 
 也可以打开[虚拟 U 卡资料库](/card)快速对照入口。
 
-## 二、开卡：按你选中的卡走教程，步骤分开走
+## 二、U 卡怎么开，开卡时要核对什么？
 
 选卡原则只有一句：**先看申请页接不接受你的真实居住地和材料，再谈开卡费和返现。**
 
@@ -44,11 +44,11 @@ OpenAI 公开的支持地区名单未列中国大陆，付款卡也有发卡地�
 
 [Gate卡怎么申请？费用、绑支付与 Apple Pay 怎么核对](/articles/crypto/gate-card){card}
 
-[Bitget Wallet Card 申请流程](/articles/crypto/bitget-wallet-card){card}
+[Bitget Wallet Card 怎么申请？认证、地址证明与开卡检查](/articles/crypto/bitget-wallet-card){card}
 
 [Bybit Card 大陆还能开吗？资格、申请与返现怎么核对](/articles/crypto/bybit-card){card}
 
-[MPCard 开卡、充值与卡片使用教程](/articles/crypto/mpcard){card}
+[MPCard 怎么开？大陆用户绑定 Apple Pay、支付宝与微信](/articles/crypto/mpcard){card}
 
 开卡时注意：
 
@@ -56,7 +56,7 @@ OpenAI 公开的支持地区名单未列中国大陆，付款卡也有发卡地�
 2. **卡片 KYC 和交易所 KYC 分开看。** 教程里写「先注册交易所再申请卡」时，两步都得过，跳不过去。
 3. **开卡费／冻结保证金先问清楚。** 页面写「准备 10U」可能是费用、余额或保证金，含义不同，对照文第二节有拆法。
 
-## 三、入金／充值：充到「卡片能扣」的余额
+## 三、钱要充到哪里，卡片才能扣款？
 
 目标不是「交易所里有资产」，而是**卡片详情里显示可消费余额足够覆盖本次订阅和可能的卡方费用**。
 
@@ -68,7 +68,7 @@ OpenAI 公开的支持地区名单未列中国大陆，付款卡也有发卡地�
 
 网络和到账检查可以看：
 
-[转币时的网络、地址和到账检查](/articles/crypto/transfer-networks){card}
+[第一次转币：网络、地址怎么选，怎样确认真正到账？](/articles/crypto/transfer-networks){card}
 
 还没有稳定币时，先补买币与 C2C 基础，再回来充卡；余额不足时反复撞 ChatGPT 付款，往往只是多攒几条失败记录。
 
@@ -76,7 +76,7 @@ Wise 近期有用 Bybit、Gate、MP 的卡成功订阅 AI 的反馈，但这是�
 
 这份反馈没有逐张拆分发卡地区、卡版本、付款日期和所订 AI 产品，因此它当不了“某一版 Bybit Card 已实测订阅 ChatGPT”的证明。判断自己的卡是否可用，要核对该卡的申请实体、商户受理、周期扣款和验证要求；Visa／Mastercard 标识本身说明不了这一笔订阅必定成功。[OpenAI 官方付款条件](https://help.openai.com/en/articles/7232916-why-was-my-credit-card-declined)
 
-## 四、在 ChatGPT 绑卡订阅
+## 四、在 ChatGPT 官网怎么绑卡订阅？
 
 卡号、有效期、安全码能完整显示，且卡片余额够了，再打开 [chatgpt.com](https://chatgpt.com/) 登录**以后要长期用的账号**，按官网路径升级：
 
@@ -84,7 +84,7 @@ Wise 近期有用 Bybit、Gate、MP 的卡成功订阅 AI 的反馈，但这是�
 
 卡号、账单地址和付款失败提示的具体核对方法，继续看结账教程：
 
-[开完卡怎么订阅 ChatGPT？账单地址怎么填](/articles/ai/chatgpt-subscription){card}
+[2026 开完卡怎么订阅 ChatGPT？账单地址怎么填](/articles/ai/chatgpt-subscription){card}
 
 付款前提醒：
 
@@ -92,7 +92,7 @@ Wise 近期有用 Bybit、Gate、MP 的卡成功订阅 AI 的反馈，但这是�
 - 账单地址用这张卡对应的真实资料；为了过审临时编一组国外地址，更容易触发拒付。
 - 若提示地区不支持或发卡行拒绝，先停，回到资格与卡片状态排查；改 IP、改地址都算不上解决办法。
 
-## 五、整条链路怎么自检
+## 五、整条链路怎么自检，怎么判断是否成功？
 
 | 步骤 | 过关标准 | 过不去时怎么办 |
 | --- | --- | --- |

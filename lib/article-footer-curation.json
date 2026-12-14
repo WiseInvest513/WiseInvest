@@ -6718,5 +6718,180 @@
         "reason": "结合标普与纳指的持仓和历史回撤，检查自己的长期投入计划能承受多大波动。"
       }
     ]
+  },
+  "east-west-bank-overview": {
+    "mode": "course",
+    "series": [
+      {
+        "id": "crs-us-accounts",
+        "reason": "了解华美银行后，接着按开户、券商账户与股息申报的顺序查对应材料。"
+      },
+      {
+        "id": "us-stock-funding",
+        "reason": "从银行账户的签约主体出发，再核对交易前要准备的券商与资金资料。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "east-west-bank-guide",
+        "label": "下一步 · 联系开户",
+        "reason": "准备四项国内资料，算清拟开账户费用，再进入福利页的联系入口。"
+      },
+      {
+        "id": "bank-account-preparation",
+        "label": "通用资料 · 开户清单",
+        "reason": "按账户用途、身份证件和本人地址把各类境外银行的申请材料理清。"
+      },
+      {
+        "id": "us-stock-bank-routes",
+        "label": "比对账户 · 美国券商",
+        "reason": "从不同券商的实际协议和结单核对主体，区分银行与证券账户的规则。"
+      },
+      {
+        "id": "bank-fx-transfer-cost",
+        "label": "核算费用 · 跨境汇款",
+        "reason": "把报价、汇出费用、中间扣费和最终入账额放在同一笔预算里比较。"
+      }
+    ]
+  },
+  "east-west-bank-guide": {
+    "mode": "course",
+    "series": [
+      {
+        "id": "crs-us-accounts",
+        "reason": "分别核对美国账户主体、财务信息交换和个人申报材料，再明确自己目前需要解决的环节。"
+      },
+      {
+        "id": "us-stock-funding",
+        "reason": "需要了解账户和资金资料时，按本人资格、资金用途和不同机构的合同依次核对。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "us-stock-bank-routes",
+        "label": "继续核对 · 美国券商与 CRS",
+        "reason": "读过华美的产品条款后，用三家美国券商的协议核对实际开户主体。"
+      },
+      {
+        "id": "bank-account-preparation",
+        "label": "开户前 · 账户和资料检查",
+        "reason": "按账户用途、证件与地址文件做通用预检，再确认需要银行补充说明的材料。"
+      },
+      {
+        "id": "bank-fx-transfer-cost",
+        "label": "比较成本 · 换汇和汇款",
+        "reason": "把实际汇率、汇出费、中间费和到账金额放在同一张表上核对。"
+      },
+      {
+        "id": "foreign-stock-income-records",
+        "label": "已经投资 · 整理申报材料",
+        "reason": "如已有境外股票所得，按股息、交易与预扣税分别收集原始券商和银行文件。"
+      }
+    ]
+  },
+  "us-accounts-crs": {
+    "mode": "course",
+    "series": [
+      {
+        "id": "crs-us-accounts",
+        "reason": "分别核对美国账户主体、财务信息交换和个人申报材料，再明确自己目前需要解决的环节。"
+      },
+      {
+        "id": "us-stock-zero-to-one",
+        "reason": "从资金状态和账户分工理解证券结单，读懂交易记录后再查看对应的操作方法。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "us-stock-bank-routes",
+        "label": "查看案例 · 美国券商与 CRS",
+        "reason": "把共同申报规则落到华美银行、BBAE、嘉信和盈透各自的账户文件。"
+      },
+      {
+        "id": "east-west-bank-guide",
+        "label": "查看银行案例 · 华美银行",
+        "reason": "按开户主体区分 Velo 与其他华美产品，再核对真实的申请材料与账户费用。"
+      },
+      {
+        "id": "w8ben-investor",
+        "label": "理解税表 · W-8BEN",
+        "reason": "分清税表记录的非美国身份和付款人扣缴所需字段，并核对原表的适用条件。"
+      },
+      {
+        "id": "bank-account-preparation",
+        "label": "核对账户 · 通用准备清单",
+        "reason": "按账户用途、签约主体与申请材料整理手头信息，再找出需要向银行确认的事项。"
+      }
+    ]
+  },
+  "us-stock-bank-routes": {
+    "mode": "course",
+    "series": [
+      {
+        "id": "crs-us-accounts",
+        "reason": "从华美开户与美国账户信息规则继续看投资路径和境外所得凭证。"
+      },
+      {
+        "id": "us-stock-funding",
+        "reason": "按需要分开理解账户资格、收付款费用和券商账单，不将银行开户等同投资授权。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "foreign-stock-income-records",
+        "label": "继续核对 · 境外股票所得",
+        "reason": "若已发生交易，按股息、卖出和境外预扣归档税务年度和原始凭证。"
+      },
+      {
+        "id": "us-accounts-crs",
+        "label": "查账户 · 报送与税务居民",
+        "reason": "用银行条款、券商协议和结单确认主体，再分清账户信息交换与个人申报。"
+      },
+      {
+        "id": "east-west-bank-guide",
+        "label": "看银行 · 华美申请与费用",
+        "reason": "分清具体华美产品与 Velo 后，再核对地址材料、首存和账户维护费用。"
+      },
+      {
+        "id": "index-guide",
+        "label": "看境内产品 · 纳指与标普",
+        "reason": "如果目标是指数敞口，可以先核对境内产品的指数、份额和可用渠道。"
+      }
+    ]
+  },
+  "foreign-stock-income-records": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "crs-us-accounts",
+        "reason": "分别核对美国账户主体、财务信息交换和个人申报材料，再明确自己目前需要解决的环节。"
+      },
+      {
+        "id": "us-stock-zero-to-one",
+        "reason": "从资金状态和账户分工理解证券结单，读懂交易记录后再查看对应的操作方法。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "us-accounts-crs",
+        "label": "回看制度 · 报送与税表",
+        "reason": "分清 CRS 报送字段、美国税表与本人申报资料，再查两份文件为何金额不同。"
+      },
+      {
+        "id": "w8ben-investor",
+        "label": "查税表 · W-8BEN",
+        "reason": "对照表格说明核对外国身份及机构预扣所需字段，避免把税表用途与所得申报混淆。"
+      },
+      {
+        "id": "us-stock-money-status",
+        "label": "对账前 · 分清结算与转账",
+        "reason": "沿银行、证券账户与结算时间查记录，帮助识别不同账本之间的同一笔款项。"
+      },
+      {
+        "id": "bank-account-preparation",
+        "label": "补凭证 · 核对银行账户",
+        "reason": "先确认银行及券商的签约实体和结单名称，再从本人账户调取真实凭证。"
+      }
+    ]
   }
 }

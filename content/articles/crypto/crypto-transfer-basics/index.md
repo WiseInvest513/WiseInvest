@@ -20,7 +20,7 @@ USDT 提币页面列了好几条网络，该选哪条？**先打开收款端的 
 
 如果转账已经发出，直接从提币记录找 TxID，跟着第五节对到收款记录。手里还是法币、目的是第一次买 USDT，可以先看购买入口。
 
-[按资金起点选择购买入口](/articles/crypto/choose-an-exchange?series=crypto-basics){card}
+[第一次买币去哪？大陆资格、手续费对比与交易所入口怎么选](/articles/crypto/choose-an-exchange?series=crypto-basics){card}
 
 ## 一、你是在划转，还是在提币？
 
@@ -83,7 +83,7 @@ App 里好几个功能都像是在“转钱”，实际发生的事却不同。
 
 平台内部发送、代付 Gas 或其他特殊功能可能有不同安排。照着自己实际使用的功能核对，别把一种模式的收费方法套到所有钱包。要在两家交易所之间转入 USDT，可以对照下面的 Bitget 操作。
 
-[Bitget 链上入金](/articles/crypto/bitget-register){card}
+[2026 Bitget 怎么注册和入金？从身份认证、转入 USDT 到第一笔现货订单](/articles/crypto/bitget-register){card}
 
 ## 四、手续费怎么扣，小额测试转多少才够？
 
@@ -134,6 +134,8 @@ App 里好几个功能都像是在“转钱”，实际发生的事却不同。
 
 把发送订单、链上记录、接收记录放在一起，你至少知道卡在哪一段。问题没查清之前，别往同一条路径再追加一笔，指望它“顺便把前一笔带过来”。
 
+[链上显示成功，币在哪里？用区块浏览器核对一笔转账](/articles/crypto/transfer-not-received?series=crypto-basics){card}
+
 ## 六、选错网络或漏了 Memo，还能找回来吗？
 
 先保存实际发送的网络、币种、数量、时间、地址和 TxID。接下来分两种情况。**转进交易所**，由收款平台核查是否控制该地址、能否处理误充，漏填 Memo 时还需要它把交易与本人账户匹配。**转进自己控制的兼容 EVM 地址**，先在实际发送网络的浏览器查该地址的代币余额，再核实自己的钱包能否显示对应网络和代币。切换钱包显示的网络不会移动资产。[MetaMask 误转网络说明](https://support.metamask.com/manage-crypto/move-crypto/send/funds-sent-on-wrong-network/)
@@ -141,6 +143,8 @@ App 里好几个功能都像是在“转钱”，实际发生的事却不同。
 能不能处理，看资产去了哪里、接收方是否控制那个地址、是否支持恢复；“地址看着像我的”说明不了这些。某些平台对漏填 Memo 提供找回申请，但有资格条件、费用和处理限制。[币安标签恢复说明](https://www.binance.com/en/support/faq/detail/40b87335db904481888ef406b105442b)
 
 发到了不受自己控制的地址，就撤不回来了——链上交易不是未成交的委托单。陌生人私信说“付笔手续费，百分之百帮你追回”，第二笔钱别交，助记词和私钥更别给。
+
+[第一次使用自管钱包：创建、备份、恢复与收发币](/articles/crypto/metamask-setup?series=crypto-basics){card}
 
 ## 七、转进自己的钱包，谁来负责保管？
 
@@ -152,9 +156,6 @@ App 里好几个功能都像是在“转钱”，实际发生的事却不同。
 
 到这里，你已经知道要比对哪三段记录。下一课实际读一张交易详情，分清交互合约、代币接收方、Value 与网络费。若准备接收到自己的钱包，再继续完成创建、备份和恢复的准备，随后学习授权与签名。
 
-[下一课：用区块浏览器核对交易](/articles/crypto/transfer-not-received?series=crypto-basics){card}
+[连接钱包以后发生了什么？授权、签名与常见骗局](/articles/crypto/wallet-approvals-and-signatures?series=crypto-basics){card}
 
-[第一次使用自管钱包](/articles/crypto/metamask-setup?series=crypto-basics){card}
-[钱包授权与常见骗局](/articles/crypto/wallet-approvals-and-signatures?series=crypto-basics){card}
-
-[返回加密货币从 0 到 1 系列](/articles/series/crypto-basics){card}
+[加密货币从 0 到 1：买币、交易与转账入门](/articles/series/crypto-basics){card}

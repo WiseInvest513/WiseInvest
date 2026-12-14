@@ -110,6 +110,19 @@ test('new articles require continuous numbered chapters and no empty placeholder
   assert.deepEqual(validate(markdown(meta, body + '\n```markdown\n# 示例标题\n## 任意序号\nTODO\n```\n')), []);
 });
 
+test('v2 requires a fullwidth question mark on each H2 outside code fences', t => {
+  const { validate } = fixture(t);
+  const versioned = { ...meta, authoringVersion: '2' };
+  const invalidBody = body.replace('## 二、核对操作结果', '  ## 二、怎样核对操作结果?');
+  const headings = validate(markdown(versioned, invalidBody)).filter(item => item.code === 'body.headingQuestion');
+  assert.equal(headings.length, 2);
+  assert(headings.every(item => item.severity === 'error'));
+
+  const questionBody = body.replace('认识账户', '开户前要确认什么？').replace('核对操作结果', '怎样核对操作结果？  ');
+  const extra = '\n### 账户核验清单\n\n```markdown\n## 不属于文章目录的示例\n```\n';
+  assert.deepEqual(validate(markdown(versioned, questionBody + extra)), []);
+});
+
 test('unconfigured missing cover blocks, and oversize covers are strict errors or legacy warnings', t => {
   const { validate, config, root, cover } = fixture(t);
   assert(codes(validate(undefined, { config: { ...config, covers: {} } })).includes('cover.required'));
@@ -200,6 +213,10 @@ test('workflow-created articles retain strict rules during ordinary repository b
   assert.equal(validateRepository(root).errors.length, 0);
   fs.writeFileSync(file, markdown({ ...meta, authoringVersion: '1' }, unnumbered));
   assert(codes(validateRepository(root).errors).includes('body.headingSequence'));
+  fs.writeFileSync(file, markdown({ ...meta, authoringVersion: '1' }));
+  assert.deepEqual(validateRepository(root).errors, []);
+  fs.writeFileSync(file, markdown({ ...meta, authoringVersion: '2' }));
+  assert(codes(validateRepository(root).errors).includes('body.headingQuestion'));
 });
 
 test('current published guides pass hard requirements without silently removing articles', () => {

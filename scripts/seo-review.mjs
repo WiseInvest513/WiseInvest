@@ -18,7 +18,7 @@ export async function deployment(paths, request = fetch) {
   const sitemap = await get('/sitemap.xml');
   if (!sitemap.ok) throw Error('官网站点地图 HTTP ' + sitemap.status);
   const xml = await sitemap.text();
-  const listed = new Set([...xml.matchAll(/<loc>\s*(https:\/\/www\.wise-invest\.org\/platforms(?:\/[a-z0-9-]+)?)\s*<\/loc>/g)].map(m => m[1].slice(origin.length)));
+  const listed = new Set([...xml.matchAll(/<loc>\s*(https:\/\/www\.wise-invest\.org\/(?:platforms|questions)(?:\/[a-z0-9-]+)?)\s*<\/loc>/g)].map(m => m[1].slice(origin.length)));
   if (!listed.has('/platforms')) throw Error('站点地图中未识别到产品目录，暂停对比');
   // A sitemap entry can still lead to an error page or a different canonical.
   const results = {};
@@ -41,7 +41,8 @@ export async function deployment(paths, request = fetch) {
     }));
   }
   return {
-    官网地图产品相关网址数: listed.size,
+    官网地图产品相关网址数: [...listed].filter(path => path.startsWith('/platforms')).length,
+    官网地图问答中心网址数: [...listed].filter(path => path.startsWith('/questions')).length,
     官网返回200数量: paths.filter(path => results[path] === 200).length,
     已上线但地图未列: paths.filter(path => !listed.has(path) && results[path] === 200),
     官网返回404: paths.filter(path => results[path] === 404),
@@ -68,10 +69,12 @@ export async function review({live, test = testGroup, checkSite = deployment, go
   const { platforms, getPlatformHref, getPlatformArticleIds, getPlatformsForArticle } = load('lib/platforms.ts');
   const { platformCollections } = load('lib/platform-collections.ts');
   const { questionGroups, questionsPath } = load('lib/platform-questions.ts');
+  const { questionTopics } = load('lib/question-topics.ts');
   const guides = platformCollections.flatMap(c => c.guides);
   const articles = new Set(platforms.flatMap(getPlatformArticleIds));
   const backlinks = [...articles].map(id => getPlatformsForArticle(id).length).filter(Boolean);
   const paths = ['/platforms', ...[...platforms, ...platformCollections].map(p => getPlatformHref(p.slug)), questionsPath];
+  const questionPaths = ['/questions', ...questionTopics.map(t => '/questions/' + t.slug)];
   const asOf = beijingDate();
   const steps = [];
   // Keep collecting independent evidence on failure. The first failure retains priority.
@@ -83,7 +86,7 @@ export async function review({live, test = testGroup, checkSite = deployment, go
     ...test(['platforms', 'site-search', 'platform-invitation', 'perk-overview', 'article-taxonomy']),
     品牌: platforms.length, 分类对比页: platformCollections.length, 含目录和问答: paths.length,
   }));
-  if (live) await step('P0 官网与本地差异', () => checkSite(paths));
+  if (live) await step('P0 官网与本地差异', () => checkSite([...paths, ...questionPaths]));
   await step('P0 历史文章内链', () => ({
     ...test(['platform-reading-links', 'article-link-card', 'article-inline-links', 'article-access-short-links',
       'article-slug-routes', 'article-route-dispatch', 'content-upgrade-v2']),
@@ -99,7 +102,8 @@ export async function review({live, test = testGroup, checkSite = deployment, go
   });
   await step('P1 Search Console', () => live ? google(['daily']) : { 状态: '离线模式，未读取 Google' });
   await step('P2 产品问答', () => ({
-    ...test(['platform-questions']), 问答数: questionGroups.reduce((n,g) => n + g.entries.length, 0),
+    ...test(['platform-questions', 'question-directory']), 问答数: questionGroups.reduce((n,g) => n + g.entries.length, 0),
+    独立问答专题: questionTopics.length,
   }));
   return { 北京日期: asOf, 步骤: steps };
 }

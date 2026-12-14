@@ -12,8 +12,8 @@ const jsx = (type, props) => ({ type, props });
 function loadModule(relativePath) {
   const filename = path.join(root, relativePath);
   if (modules.has(filename)) return modules.get(filename).exports;
-  const module = { exports: {} };
-  modules.set(filename, module);
+  const loadedModule = { exports: {} };
+  modules.set(filename, loadedModule);
   const compiled = ts.transpileModule(fs.readFileSync(filename, 'utf8'), {
     compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true },
   }).outputText;
@@ -36,8 +36,8 @@ function loadModule(relativePath) {
     if (file) return loadModule(path.relative(root, file));
     throw new Error(`Unexpected dependency: ${name}`);
   };
-  new Function('require', 'module', 'exports', compiled)(requireMock, module, module.exports);
-  return module.exports;
+  new Function('require', 'module', 'exports', compiled)(requireMock, loadedModule, loadedModule.exports);
+  return loadedModule.exports;
 }
 
 const { articleSeries, getRecommendedArticles, searchArticleSeries } = loadModule('lib/article-library.ts');
@@ -167,7 +167,8 @@ test('series search covers titles, descriptions and published chapter titles', (
   assert.deepEqual(ids('Google'), ['overseas', 'ai-reading']);
   assert.deepEqual(ids('  BINANCE  '), ['binance']);
   assert.deepEqual(ids('加密货币'), ['crypto-basics', 'crypto-tools']);
-  assert.deepEqual(ids('开户'), ['binance', 'investment-foundations', 'nasdaq-investing', 'us-stock-funding', 'hk-stock-funding', 'us-stock-zero-to-one', 'starryblu-guide']);
+  assert.deepEqual(ids('开户'), ['binance', 'investment-foundations', 'nasdaq-investing', 'us-stock-funding', 'crs-us-accounts', 'hk-stock-funding', 'us-stock-zero-to-one', 'starryblu-guide']);
+  assert.deepEqual(ids('CRS'), ['crs-us-accounts']);
   assert.deepEqual(ids('波动'), ['crypto-basics']);
   assert.deepEqual(ids('钱包'), ['crypto-basics', 'binance', 'crypto-tools']);
   assert.deepEqual(ids('不存在的系列'), []);
@@ -402,7 +403,7 @@ test('the independent US investing curriculum starts with the new introduction a
   assert.deepEqual(reading.stages.map(stage => stage.id), ['start', 'accounts', 'banks', 'brokers', 'exchanges', 'practice']);
   assert.equal(reading.first.articleId, 'us-stock-start');
   assert.equal(reading.chapters.at(-1).articleId, 'us-guide');
-  assert.equal(reading.publishedCount, 28);
+  assert.equal(reading.publishedCount, 29);
   assert.equal(reading.existingHref, undefined, 'the concluding comprehensive guide must not replace the starting lesson');
   assert.deepEqual(reading.stages.at(-1).chapters.map(chapter => chapter.articleId), ['us-stock-account-basics', 'us-stock-first-order', 'us-stock-money-status', 'ifas-fuxing', 'us-guide']);
   for (const chapter of reading.chapters.filter(chapter => chapter.href)) {
@@ -415,18 +416,22 @@ test('the independent US investing curriculum starts with the new introduction a
   assert.equal(getMapArticleSeries('hk-card-to-hk-broker').id, 'hk-stock-funding');
 });
 
-test('the East West Bank research candidate is absent from public planning and reading navigation', () => {
+test('the published East West Bank guide is available in the bank stage and CRS series', () => {
   const series = getArticleSeries('us-stock-zero-to-one');
-  const reading = getSeriesReadingState(series, listItems, 'tianxing-register');
-  const placeholder = reading.chapters.find(chapter => chapter.title === '华美银行开户');
-  assert.equal(placeholder, undefined);
+  const reading = getSeriesReadingState(series, listItems, 'east-west-bank-guide');
+  const guide = reading.chapters.find(chapter => chapter.articleId === 'east-west-bank-guide');
+  assert.equal(guide.href, '/articles/cross-border/east-west-bank-account?series=us-stock-zero-to-one');
+  assert.equal(reading.stages[reading.currentStageIndex].id, 'banks');
   assert.equal(reading.chapters.filter(chapter => !chapter.href).length, 0);
-  assert.equal(reading.next.articleId, 'bbae-schwab-ibkr-comparison');
   const overview = renderedNodes(SeriesOverview({ series, reading, articles: listItems }));
   const planning = overview.find(node => node?.props?.['data-todo-id'] === 'seo-east-west-bank-account');
   assert.equal(planning, undefined);
-  assert.doesNotMatch(series.stages.find(stage => stage.id === 'banks').description, /华美|待写/);
-  assert.ok(!articles.some(article => /华美银行/.test(article.title)), 'the series placeholder must not publish an empty bank article');
+  assert.equal(getSeriesReadingState(series, listItems, 'tianxing-register').next.articleId, 'bbae-schwab-ibkr-comparison');
+  assert.equal(getSeriesReadingState(getArticleSeries('us-stock-funding'), listItems, 'east-west-bank-guide').next.articleId, 'ifast-guide');
+  const crs = getSeriesReadingState(getArticleSeries('crs-us-accounts'), listItems, 'east-west-bank-guide');
+  assert.deepEqual(crs.chapters.map(chapter => chapter.articleId), ['east-west-bank-overview', 'east-west-bank-guide', 'us-stock-bank-routes', 'foreign-stock-income-records']);
+  assert.equal(crs.chapters[0].href, '/articles/cross-border/east-west-bank?series=crs-us-accounts');
+  assert.equal(crs.next.href, '/articles/cross-border/us-stock-bank-routes?series=crs-us-accounts');
 });
 
 test('a series overview opens its first stage instead of matching a planned chapter with no article ID', () => {

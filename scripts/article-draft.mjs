@@ -89,7 +89,7 @@ function singleLine(value, name) {
 function planMeta(plan) {
   return {
     id: plan.id, slug: plan.slug, ...(plan.seoTitle ? { seoTitle: plan.seoTitle } : {}), title: plan.title, categoryId: plan.categoryId, ...(plan.subcategoryId ? { subcategoryId: plan.subcategoryId } : {}),
-    articleType: plan.type, authoringVersion: 1, summary: plan.summary, date: plan.date,
+    articleType: plan.type, authoringVersion: 2, summary: plan.summary, date: plan.date,
     guideAudience: plan.guide.audience.join(' | '), guideOutcomes: plan.guide.outcomes.join(' | '),
     guidePrepare: plan.guide.prepare, guideStatus: plan.guide.status,
   };
@@ -111,7 +111,11 @@ function validatePlan(input, root) {
   if (input.subcategoryId && !subcategories.some(item => item.id === input.subcategoryId && item.categoryId === plan.categoryId)) fail('subcategoryId 与分类不匹配');
   if (input.readTime !== undefined && (!Number.isInteger(input.readTime) || input.readTime < 1)) fail('readTime 必须为正整数');
   if (!Array.isArray(input.outline) || input.outline.length === 0) fail('必须先生成非空 outline，再撰写正文');
-  plan.outline = input.outline.map(item => singleLine(item, 'outline'));
+  plan.outline = input.outline.map((item, index) => {
+    const heading = singleLine(item, `outline[${index}]`);
+    if (!heading.endsWith('？')) fail(`提纲第 ${index + 1} 节「${heading}」应写成读者会问的问题，以全角问号「？」结尾。请修改提纲后重新 prepare。`);
+    return heading;
+  });
   plan.guide = {};
   for (const field of ['audience', 'outcomes']) {
     if (!Array.isArray(input.guide[field]) || !input.guide[field].length) fail(`必须先生成 guide.${field}`);
@@ -178,7 +182,7 @@ export function normalizeArticleBody(body, title) {
       return line;
     }
     if (fence) return line;
-    const heading = line.match(/^##\s+(.+)$/);
+    const heading = line.match(/^[ \t]*##[ \t]+(\S.*)$/);
     if (!heading) return line;
     // A decimal/year at the beginning is content, not a list marker (0.5%, 2026.11).
     // Arabic dotted markers require whitespace; ambiguous prefixes are preserved.
@@ -222,7 +226,7 @@ export function checkDraft({ root = projectRoot, id }) {
   if (receipt.articleSha256 !== articleSha256) fail('正文已改变，请重新 compose 后复核，不能复用旧稿凭据');
   const target = targetPath(root, plan.target);
   if (fs.existsSync(target)) fail(`目标文件已存在，不允许覆盖：${plan.target}`);
-  const issues = validateArticle({ raw, file: target, root, peers: published(root), strict: true });
+  const issues = validateArticle({ raw, file: target, root, peers: published(root), strict: true, requireQuestionHeadings: true });
   const load = configLoader(root);
   // A draft has no public route yet. Use the same base rule as the article
   // dispatcher without pretending an unpublished or legacy URL is readable.

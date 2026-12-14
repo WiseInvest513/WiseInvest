@@ -194,7 +194,7 @@ export const perkSections: Perks2Section[] = [
       {
         slug: "east-west-bank",
         title: "华美银行",
-        description: "美国本土银行开户协助，适合搭配盈透证券构建美国银行 + 美券组合。",
+        description: "华美银行开户咨询，可核对银行申请入口、材料清单和账户费用。",
         slots: 1,
       },
       {

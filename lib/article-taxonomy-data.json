@@ -42,7 +42,7 @@
       "navigationGroup": "primary",
       "order": 4,
       "entryPath": "/articles/categories/cross-border",
-      "primaryArticleCount": 53,
+      "primaryArticleCount": 58,
       "iconKey": "bank"
     },
     {
@@ -442,8 +442,8 @@
       ],
       "standalonePage": true,
       "navigationVisible": true,
-      "primaryArticleCount": 17,
-      "relatedArticleCount": 3,
+      "primaryArticleCount": 19,
+      "relatedArticleCount": 5,
       "entryPath": "/articles/categories/cross-border/banks",
       "indexingProposal": "index-after-editorial-and-route-validation",
       "publicationState": "published"
@@ -463,8 +463,8 @@
       ],
       "standalonePage": true,
       "navigationVisible": true,
-      "primaryArticleCount": 13,
-      "relatedArticleCount": 10,
+      "primaryArticleCount": 15,
+      "relatedArticleCount": 11,
       "entryPath": "/articles/categories/cross-border/brokers",
       "indexingProposal": "index-after-editorial-and-route-validation",
       "publicationState": "published"
@@ -526,7 +526,7 @@
       ],
       "standalonePage": true,
       "navigationVisible": true,
-      "primaryArticleCount": 11,
+      "primaryArticleCount": 12,
       "relatedArticleCount": 2,
       "entryPath": "/articles/categories/cross-border/preparation",
       "indexingProposal": "index-after-editorial-and-route-validation",
@@ -2591,6 +2591,52 @@
       "secondaryTopicIds": [],
       "initialRouteCategory": "us-stocks",
       "routeCategory": "us-stocks"
+    },
+    {
+      "articleId": "east-west-bank-overview",
+      "domainId": "cross-border",
+      "topicId": "cross-border-banks",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "cross-border",
+      "routeCategory": "cross-border"
+    },
+    {
+      "articleId": "east-west-bank-guide",
+      "domainId": "cross-border",
+      "topicId": "cross-border-banks",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "cross-border",
+      "routeCategory": "cross-border"
+    },
+    {
+      "articleId": "us-accounts-crs",
+      "domainId": "cross-border",
+      "topicId": "cross-border-brokers",
+      "secondaryTopicIds": [
+        "cross-border-banks"
+      ],
+      "initialRouteCategory": "cross-border",
+      "routeCategory": "cross-border"
+    },
+    {
+      "articleId": "us-stock-bank-routes",
+      "domainId": "cross-border",
+      "topicId": "cross-border-brokers",
+      "secondaryTopicIds": [
+        "cross-border-banks"
+      ],
+      "initialRouteCategory": "cross-border",
+      "routeCategory": "cross-border"
+    },
+    {
+      "articleId": "foreign-stock-income-records",
+      "domainId": "cross-border",
+      "topicId": "cross-border-preparation",
+      "secondaryTopicIds": [
+        "cross-border-brokers"
+      ],
+      "initialRouteCategory": "cross-border",
+      "routeCategory": "cross-border"
     }
   ],
   "legacyCategoryEntries": [

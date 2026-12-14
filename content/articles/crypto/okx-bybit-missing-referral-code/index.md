@@ -1,17 +1,17 @@
 ---
 id: okx-bybit-missing-referral-code
 slug: okx-bybit-missing-referral-code
-seoTitle: OKX、Bybit 邀请码忘填怎么办？老账户补填资格与查询入口
-title: OKX、Bybit 忘填邀请码，还能用原账户补吗？
+seoTitle: 2026 OKX 和 Bybit 邀请码怎么补填？联盟资格与 14 天期限
+title: 2026 OKX、Bybit 忘填邀请码，老账户还能补吗？
 categoryId: crypto
 articleType: referral
 authoringVersion: 1
 summary: 先查本人账户有没有邀请关系，再按平台核对处理入口。区分 OKX 区域联盟邀请和 Bybit 注册后 14 天内的联盟码补填，最后用账户结果确认归属。
 date: 2026-12-10
-updated: 2026-12-10
-readTime: 7
+updated: 2026-12-14
+readTime: 8
 guideAudience: 已经注册 OKX 或 Bybit，发现当时没手动填写邀请码，想先查原账户的人 | 想确认现有归属和返现状态，或收到另一个联盟的邀请但不清楚适用规则的人
-guideOutcomes: 按平台查出原账户的邀请关系，识别普通推荐、联盟归属和交易返现 | 核对 OKX 特定区域的联盟申请及 Bybit 注册后 14 天内的联盟码补填条件 | 从账户结果确认申请是否生效，知道没有入口时该向官方确认哪几项
+guideOutcomes: 从原账户核对是否已有推荐关系 | 对照 OKX 欧洲站 Win Back 和 Bybit 14 天联盟入口，分清归属与返现
 guidePrepare: 登录本人原交易所主账户，核对服务实体、注册时间、现有归属和收到的码类型。核验入口无需转账或下单。
 guideStatus: 2026-12-10 对读两家公开规则。联盟申请以本人适用条款、账户页面和系统结果为准。举例说明判断步骤，无个人账户实测。
 ---
@@ -38,7 +38,7 @@ Bybit 在网页头像的「账户 → 账户信息」查看已登记联盟。ID 
 
 专门的联盟申请是另一套规则。OKX 的联盟帮助页说明，部分地区允许联盟邀请交易活动较少的现有用户。账号需要是已完成身份认证的主账户，由联盟在后台生成面向现有用户的链接。本人登录后填申请，批准后会收到通知。先从适用于自己账户的帮助中心核对地区和入口。联盟只有新户注册链接的，就请对方确认有没有现有用户的申请权限。[OKX 联盟计划](https://www.okx.com/help/okx-affiliate-program-rules)
 
-### 欧洲站的 Win Back 怎么申请
+### OKX 欧洲站的 Win Back 邀请怎么申请？
 
 以下细节来自 OKX 欧洲经济区（EEA）的联盟说明。目标联盟要有 Win Back Invitation 权限，你的原账户也要通过系统资格检查。
 
@@ -50,7 +50,7 @@ Bybit 在网页头像的「账户 → 账户信息」查看已登记联盟。ID 
 
 例如，看到一条 `okx.com/join/…` 新户链接，即使它来自你认识的联盟，也替已有账号发起不了欧洲站 Win Back。先让对方核实能不能生成专用入口，再在原账户内操作。[欧洲站申请、资格与结果说明](https://www.okx.com/en-eu/help/affiliate-faq-eea)
 
-[OKX 欧易注册、认证与买币](/articles/crypto/buy-crypto-on-okx){card}
+[2026 OKX 怎么买币？注册认证、C2C 订单与现货成交](/articles/crypto/okx-register){card}
 
 ## 三、Bybit 注册后 14 天内，什么时候能补联盟码？
 
@@ -68,7 +68,13 @@ Bybit 普通推荐也在注册时建立。另有一个针对联盟合作方（Af
 
 Bybit 的联盟条款另提及特定不活跃账户的重新归属。这是面向合作方的单独机制，涉及已有归属与重新激活渠道。普通漏填超过 14 天的，先请对应实体官方确认有没有本人适用的机制，别把合作条款里的期限当成用户的补填窗口。[Bybit 联盟条款第 7.7 节](https://www.bybit.com/common-static/compliance/legal/BYBIT/3fcb7b9fe428a6b942aa3a92653be4d1.pdf#page=7)
 
-[Bybit 注册资格、入金与账户常见问题](/articles/crypto/bybit-signup-requirements){card}
+[2026 Bybit 还能注册吗？资格、入金与活动规则怎么核对](/articles/crypto/bybit-register){card}
+
+### 注册还没满 14 天，为什么也看不到补填入口？
+
+先回到注册当天。假设你周一从一篇教程点进 Bybit，周三才完成身份认证，周五开始买币。判断时间窗口用周一的注册记录。认证通过和首次成交都不会把起算日挪到后面。再看这篇教程用的是普通网址还是带邀请信息的链接。即使你没在输入框里敲过一个字，注册时也可能已经建立归属。
+
+给客服提问时，可以把三个问题写在同一张工单里。这个主账户何时创建？当前有没有普通推荐或联盟记录？如果没有，所属服务实体是否开放手动加入联盟？查清这三件事，才能判断下一步该找原邀请人查询权益，还是核对新拿到的码能否使用。
 
 ## 四、怎么从原账户确认结果？
 

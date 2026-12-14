@@ -57,7 +57,7 @@ export function HomeDiscovery({ articles }: { articles: readonly AnyArticle[] })
       <section className={styles.questionSection} aria-labelledby="home-reader-questions">
         <header className={styles.heading}>
           <h2 id="home-reader-questions"><span data-site-tile="" data-sample-tone="orange"><MessageCircleQuestion aria-hidden="true" /></span>从问题开始</h2>
-          <span className={styles.headingHint}>找到对应的学习文章</span>
+          <Link className={styles.headingHint} href="/questions" prefetch={false}>问答中心<ArrowUpRight size={15} aria-hidden /></Link>
         </header>
         <ul className={styles.questions}>
           {links.map(({ topic, tone, text, href }) => (

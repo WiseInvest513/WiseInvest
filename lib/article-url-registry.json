@@ -694,6 +694,18 @@
     ],
     "storageKey": "/articles/strategy/egpEsZ4s"
   },
+  "east-west-bank-guide": {
+    "slug": "east-west-bank-account",
+    "routeCategory": "cross-border",
+    "legacyPaths": [],
+    "storageKey": "/articles/cross-border/east-west-bank-account"
+  },
+  "east-west-bank-overview": {
+    "slug": "east-west-bank",
+    "routeCategory": "cross-border",
+    "legacyPaths": [],
+    "storageKey": "/articles/cross-border/east-west-bank"
+  },
   "easyclaw-ai-research-system": {
     "slug": "easyclaw-stock-research",
     "routeCategory": "ai",
@@ -770,6 +782,12 @@
     "routeCategory": "crypto",
     "legacyPaths": [],
     "storageKey": "/articles/crypto/binance-simple-earn"
+  },
+  "foreign-stock-income-records": {
+    "slug": "foreign-stock-income-records",
+    "routeCategory": "cross-border",
+    "legacyPaths": [],
+    "storageKey": "/articles/cross-border/foreign-stock-income-records"
   },
   "futu-broker": {
     "slug": "fosun-securities-account",
@@ -1586,6 +1604,12 @@
     ],
     "storageKey": "/articles/vcard/sWUbzCno"
   },
+  "us-accounts-crs": {
+    "slug": "us-accounts-crs",
+    "routeCategory": "cross-border",
+    "legacyPaths": [],
+    "storageKey": "/articles/cross-border/us-accounts-crs"
+  },
   "us-earnings-reading": {
     "slug": "read-earnings-reports",
     "routeCategory": "us-stocks",
@@ -1616,6 +1640,12 @@
       "/articles/domestic/oe62xl0g"
     ],
     "storageKey": "/articles/domestic/oe62xl0g"
+  },
+  "us-stock-bank-routes": {
+    "slug": "us-stock-bank-routes",
+    "routeCategory": "cross-border",
+    "legacyPaths": [],
+    "storageKey": "/articles/cross-border/us-stock-bank-routes"
   },
   "us-stock-first-order": {
     "slug": "first-order",

@@ -25,7 +25,7 @@ readTime: 8
 
 核对口径日期：**2026-11-08（Asia/Shanghai）**。公开说明亦强调 KYC 服务于合规与反洗钱；平台运营主体为持新加坡 MPI 牌照的支付机构路径，详见 [为何需要 KYC（官方博客）](https://blog.starryblu.com/why-does-starryblu-require-kyc-frequently-asked-questions-about-identity-verification/) 与 [资金安全说明](https://www.starryblu.com/en/security)。
 
-## 二、开户前材料清单（自检）
+## 二、开户前要准备哪些材料？
 
 在下载 App 冲注册之前，建议先自检：
 
@@ -51,7 +51,7 @@ readTime: 8
 - **上传身份证** ≠ **只用身份证就能开户**。
 - **页面出现 OCBC 收款资料** ≠ **你开了个人华侨银行户**——品类说明见专栏首篇。
 
-## 四、审核常见卡点与怎么处理
+## 四、审核常见的卡点有哪些，怎么处理？
 
 1. **相册直传报错／过大**：优先用 App 内相机按提示拍摄，保证四角完整、无强光反光。
 2. **地址不一致**：填写地址与身份证或其他证明上的地址对不上，容易被打回；改的是「填对」，不是「编一个好过的地址」。

@@ -41,6 +41,6 @@ test('the reported SafePal article exports substantial body with no raw card mar
   const markdown = readFileSync(new URL('../content/articles/vcard/SafePal/safepal.md', import.meta.url), 'utf8').replace(/^---[^]*?---/, '');
   const blocks = getExportBlocks(markdown);
   assert.ok(blocks.filter(b => b.type === 'paragraph').length > 10);
-  assert.ok(blocks.some(b => b.text.includes('创建钱包成功，不等于已开支付账户')));
+  assert.ok(blocks.some(b => b.type === 'paragraph' && b.text.includes('创建钱包成功只说明钱包这一层；支付账户要单独开通，账户通过之后卡片还要激活。')));
   assert.ok(blocks.every(b => !b.text.includes('{card}')));
 });

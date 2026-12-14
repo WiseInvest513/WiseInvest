@@ -10,6 +10,7 @@ import { requiresLoginForContent } from "@/lib/content-access";
 import { articleTags, articleHasTag, getArticleTagHref } from "@/lib/article-learning-catalog";
 import { platforms, getPlatformHref } from "@/lib/platforms";
 import { platformCollections } from "@/lib/platform-collections";
+import { questionTopics } from "@/lib/question-topics";
 import { topicLearningPages } from "@/lib/topic-learning";
 import { wealthMethods } from "@/lib/wealth-methods";
 import { wealthHref } from "@/lib/wealth";
@@ -31,6 +32,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/get`, priority: 0.92, changeFrequency: "weekly" as const },
     { url: `${baseUrl}/platforms`, priority: 0.9, changeFrequency: "weekly" as const },
     { url: `${baseUrl}/platforms/questions`, priority: 0.8, changeFrequency: "weekly" as const },
+    { url: siteConfig.url("/questions") },
+    ...questionTopics.map(({ slug }) => ({ url: siteConfig.url(`/questions/${slug}`) })),
     { url: `${baseUrl}/tools`, priority: 0.9, changeFrequency: "weekly" as const },
     { url: `${baseUrl}/tweets`, priority: 0.8, changeFrequency: "daily" as const },
     { url: `${baseUrl}/anthology`, priority: 0.8, changeFrequency: "weekly" as const },

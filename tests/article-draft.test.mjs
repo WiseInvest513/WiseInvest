@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -19,7 +20,7 @@ const PLAN = {
     prepare: '先列出自己要完成的具体任务及现有账户资料，无需为了阅读先转账或买币。',
     status: '本文解释账户与资金的基本关系，不保证开户或交易成功；具体功能由真实账户状态决定。',
   },
-  outline: ['账户与认证', '检查资金结果'],
+  outline: ['身份核验和入金有什么区别？', '转出后怎样确认资金到账？'],
   seo: {
     primaryQuery: '账户认证和入金有什么区别', intent: '概念解释',
     readerScenario: '测试夹具：第一次准备交易账户，尚不清楚认证与资金之间的区别。',
@@ -30,7 +31,7 @@ const PLAN = {
       observation: '此为自动测试的结构化样例，不声称执行过真实 Google 检索。' }],
   },
 };
-const BODY = `# ${PLAN.title}\r\n\r\n先从使用账户的目的出发，认识身份核验与资金操作的区别。\r\n\r\n## 账户与认证\r\n\r\n身份核验需要本人真实资料，但通过核验不代表已经完成入金。\r\n\r\n## 五、检查资金结果\r\n\r\n转出后要检查收款账户的实际状态，不能把付款成功当作交易成交。\r\n`;
+const BODY = `# ${PLAN.title}\r\n\r\n先从使用账户的目的出发，认识身份核验与资金操作的区别。\r\n\r\n## ${PLAN.outline[0]}\r\n\r\n身份核验需要本人真实资料，但通过核验不代表已经完成入金。\r\n\r\n## 五、${PLAN.outline[1]}\r\n\r\n转出后要检查收款账户的实际状态，不能把付款成功当作交易成交。\r\n`;
 function setRules(root, { publicRules = [], vipRules = [] } = {}) {
   fs.writeFileSync(path.join(root, 'lib/content-access-rules.ts'), `
     import { genUid } from './article-uid';
@@ -98,6 +99,15 @@ test('prepare requires type, real taxonomy, nonempty outline, real date and expl
   assert(!fs.existsSync(path.join(f.root, '.article-drafts')));
 });
 
+test('prepare requires every outline heading to end with a fullwidth question mark', t => {
+  const f = fixture(t);
+  for (const heading of ['检查资金结果', '转出后怎样确认资金到账?']) {
+    f.plan.outline[1] = heading;
+    assert.throws(() => f.prepare(), /提纲第 2 节.*全角问号/);
+  }
+  assert(!fs.existsSync(path.join(f.root, '.article-drafts')));
+});
+
 test('compose/check cannot run before a guide has been prepared', t => {
   const f = fixture(t);
   assert.throws(() => f.compose(), /prepare/);
@@ -137,7 +147,7 @@ test('changing an approved plan invalidates its receipt instead of silently carr
 });
 
 test('normalization removes only exact duplicate title, numbers H2 and preserves fenced examples and hard breaks', () => {
-  const body = '# 标题\r\n\r\n段落  \r\n换行\r\n## 三、第一章\r\n内容\r\n```markdown\r\n## 示例标题\r\n```\r\n## Second\r\n内容\r\n~~~markdown\r\n## Another example\r\n~~~~\r\n';
+  const body = '# 标题\r\n\r\n段落  \r\n换行\r\n## 三、第一章\r\n内容\r\n```markdown\r\n## 示例标题\r\n```\r\n  ## Second\r\n内容\r\n~~~markdown\r\n## Another example\r\n~~~~\r\n';
   const result = normalizeArticleBody(body, '标题');
   assert(!result.startsWith('# '));
   assert(result.includes('段落  \n换行'));
@@ -161,7 +171,7 @@ test('a prepared article composes with its authored guide and estimated read tim
   const raw = fs.readFileSync(result.articleFile, 'utf8');
   assert.equal(parseArticleMarkdown(raw).meta.guideAudience, f.plan.guide.audience.join(' | '));
   assert.equal(parseArticleMarkdown(raw).meta.guideStatus, f.plan.guide.status);
-  assert.match(raw, /^authoringVersion: 1$/m);
+  assert.match(raw, /^authoringVersion: 2$/m);
   assert.match(raw, /^readTime: [1-9]\d*$/m);
   assert(!raw.includes('\r'));
   assert(!fs.existsSync(f.target));
@@ -191,6 +201,34 @@ test('strict checking blocks incomplete bodies and missing assets without insert
   f.compose(BODY + '\n![操作截图](./missing.webp)\n');
   assert.throws(() => f.check(), /image.missing/);
   assert(!fs.existsSync(f.target));
+});
+
+test('already composed v1 drafts must fix H2 before checking or finalizing', t => {
+  const f = fixture(t); f.prepare();
+  const { articleFile } = f.compose(BODY.replace('？', '?'));
+  const oldArticle = fs.readFileSync(articleFile, 'utf8').replace('authoringVersion: 2', 'authoringVersion: 1');
+  fs.writeFileSync(articleFile, oldArticle);
+  const receiptFile = f.draftFile('receipt.json');
+  const receipt = JSON.parse(fs.readFileSync(receiptFile, 'utf8'));
+  receipt.articleSha256 = createHash('sha256').update(oldArticle).digest('hex');
+  fs.writeFileSync(receiptFile, JSON.stringify(receipt));
+
+  assert.throws(() => f.check(), /body\.headingQuestion/);
+  assert.throws(() => f.finish(), /body\.headingQuestion/);
+  assert.equal(fs.readFileSync(articleFile, 'utf8'), oldArticle);
+  assert(!fs.existsSync(f.target));
+
+  const planFile = f.draftFile('plan.json');
+  const oldPlan = fs.readFileSync(planFile, 'utf8').replace(PLAN.outline[0], '账户与认证');
+  fs.writeFileSync(planFile, oldPlan);
+  receipt.planSha256 = createHash('sha256').update(oldPlan).digest('hex');
+  fs.writeFileSync(receiptFile, JSON.stringify(receipt));
+  assert.throws(() => f.check(), /提纲第 1 节.*重新 prepare/);
+
+  f.prepare();
+  assert.throws(() => f.check(), /请先 compose/);
+  f.compose();
+  assert.equal(f.check().stage, 'checked');
 });
 
 test('static access and series association must match current website config', t => {
@@ -236,7 +274,7 @@ test('changing body or cover invalidates prior composition/review hashes', t => 
 
 test('re-preparing a changed plan invalidates review even when composed article and cover are identical', t => {
   const f = fixture(t); f.prepare(); f.compose(); const review = f.review();
-  f.plan.outline.push('新增审阅重点但还未修改正文');
+  f.plan.outline.push('下一轮审阅还要核对什么？');
   f.prepare(); f.compose(); const checked = f.check();
   assert.equal(checked.articleSha256, review.articleSha256);
   assert.equal(checked.coverSha256, review.coverSha256);

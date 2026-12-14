@@ -115,6 +115,11 @@ const toolRoutes: Record<string, string> = {
 
 const quickItems: SearchItem[] = [
   {
+    id: "quick-questions", label: "问答中心", href: "/questions",
+    description: "按主题或关键词查找投资问题和操作教程",
+    group: "常用入口", icon: BookOpen, searchText: "问答中心 问题合集 知识库 关键词索引 questions FAQ", priority: 94,
+  },
+  {
     id: "quick-platforms", label: "产品平台", href: "/platforms",
     description: "按券商、交易所、银行、虚拟 U 卡和中转账户查找专题教程",
     group: "常用入口", icon: Building2, searchText: "产品 平台 专题 目录 platforms", priority: 95,

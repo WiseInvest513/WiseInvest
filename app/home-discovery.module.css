@@ -27,7 +27,8 @@
   line-height: 1.3;
 }
 .questionSection .heading { justify-content: space-between; gap: 12px; }
-.headingHint { color: var(--sample-muted); font-size: 11px; line-height: 1.5; text-align: right; }
+.headingHint { display: inline-flex; align-items: center; gap: 4px; color: var(--sample-blue-ink); font-size: 13px; font-weight: 600; min-height: 34px; white-space: nowrap; }
+.headingHint:hover { text-decoration: underline; text-underline-offset: 4px; }
 .sliderControls {
   position: absolute;
   top: 3px;

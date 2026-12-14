@@ -28,6 +28,10 @@ const plans: Readonly<Record<string, RecommendationPlan>> = {
     articles: ["us-stock-platform-comparison", "IBKR", "wise-register"],
     series: ["investment-foundations", "us-stock-funding"],
   },
+  "crs-us-accounts": {
+    articles: ["us-accounts-crs", "bbae-schwab-ibkr-comparison", "bank-broker-funding-details"],
+    series: ["us-stock-funding", "hk-stock-funding"],
+  },
   "us-stock-funding": {
     articles: ["nasdaq-investment-guide", "index-guide", "ifas-fuxing"],
     series: ["nasdaq-investing", "hk-stock-funding"],

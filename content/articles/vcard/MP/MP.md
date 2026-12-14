@@ -22,14 +22,14 @@ summary: mpcard 怎么开：注册、KYC、把 USDT/USDC 充进 MP Pay，以及�
 
 AI 订阅／低门槛认证、交易所一体开卡，以及充值选网络，可对照：
 
-[BenPay Delta Card](/articles/crypto/benpay-delta-card){card}
-[Gate Card](/articles/crypto/gate-card){card}
-[Bitget Wallet Card](/articles/crypto/bitget-wallet-card){card}
-[转账与到账检查](/articles/crypto/transfer-networks?series=crypto-basics){card}
+[BenPay Delta Card 怎么开？充值、开卡与订阅前要检查什么](/articles/crypto/benpay-delta-card){card}
+[Gate卡怎么申请？费用、绑支付与 Apple Pay 怎么核对](/articles/crypto/gate-card){card}
+[Bitget Wallet Card 怎么申请？认证、地址证明与开卡检查](/articles/crypto/bitget-wallet-card){card}
+[第一次转币：网络、地址怎么选，怎样确认真正到账？](/articles/crypto/transfer-networks?series=crypto-basics){card}
 
 ---
 
-## 二、产品介绍
+## 二、MPCard 有哪些卡种，分别适合谁？
 
 MPCard 本质上是一套以**稳定币作为资金入口**的 Visa 预付卡产品。
 
@@ -142,7 +142,7 @@ OK，到这里，我觉得大家对于 MPCard 是什么，以及现行卡种之�
 
 ---
 
-## 三、实名 & 开卡
+## 三、实名认证和开卡怎么一步步完成？
 
 OK，聊完基本介绍之后，我们就按开卡教程把注册、实名、充值和申请走一遍；开卡完成后，再说明怎么绑定 Apple Pay、支付宝和微信。
 
@@ -198,7 +198,7 @@ OK，聊完基本介绍之后，我们就按开卡教程把注册、实名、充
 
 ---
 
-## 四、福利（历史抽奖记录）
+## 四、当时的抽奖福利是什么规则？
 
 > **历史活动说明：本节抽奖已于 2026 年 8 月 31 日截止，现已结束。** 以下保留当时的活动记录与截图，不能再据此评论抽奖或报销；开卡仍可填写邀请码 **61298139**，现行开卡奖励以页面为准。
 
@@ -213,7 +213,7 @@ OK，聊完基本介绍之后，我们就按开卡教程把注册、实名、充
 ![MPCard 开卡流程截图 8](/content/articles/vcard/MP/8.webp)
 ---
 
-## 五、注意事项：钱包余额、卡片余额与手续费
+## 五、钱包余额、卡片余额和手续费要注意什么？
 
 稳定币进入钱包或 MP Pay 后，还要确认是否已划入卡片可消费余额。充值前核对币种、网络、地址和最低金额；卡片费用、兑换费以及微信或支付宝可能收取的费用分别计算。
 
@@ -241,7 +241,7 @@ OK，聊完基本介绍之后，我们就按开卡教程把注册、实名、充
 
 开卡时填写邀请码 **61298139**，原稿中的 5U 现金奖励以开卡页面当前规则为准；开卡报销和 AI 会员报销抽奖已结束，不与开卡奖励混算。
 
-## 七、总结：按真实需求选择卡片
+## 七、为什么不按功能最多来选卡？
 
 OK，到这里，关于 MPCard 的基本介绍、身份认证、充值以及完整的开卡流程，我们就全部给大家走完了。
 

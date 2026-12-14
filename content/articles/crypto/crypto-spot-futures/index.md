@@ -21,8 +21,10 @@ readTime: 14
 
 如果只记得自己想买 BTC，很容易把不同产品当成同一个购买界面。先看成交后账户增加的是 BTC 余额，还是需要保证金支撑的仓位。下文把订单结果、仓位规模与强平条件分开讲；学习本篇不需要先入金，资金入口可按需回看。
 
-[C2C 入金](/articles/crypto/buy-usdt-p2p?series=crypto-basics){card}
+[C2C 怎么买 USDT？币安付款、收币、到账与冻卡注意](/articles/crypto/buy-usdt-p2p?series=crypto-basics){card}
 [第一次买币去哪？大陆资格、手续费对比与交易所入口怎么选](/articles/crypto/choose-an-exchange){card}
+[2026 OKX 怎么买币？注册认证、C2C 订单与现货成交](/articles/crypto/okx-register){card}
+[2026 Bitget 怎么注册和入金？从身份认证、转入 USDT 到第一笔现货订单](/articles/crypto/bitget-register){card}
 
 先用一张对照表区分普通现货与永续合约。另有一种借币杠杆交易：借入资金或币参与买卖，除了持有资产，还要管理债务、利息、抵押率和清算条件。
 
@@ -175,9 +177,6 @@ readTime: 14
 
 先选符合资格的入口，完成入金和一笔现货，再决定要不要碰合约或理财。理财是另一类产品，展示年化不是保证收益；怎么读规则，可看 Bitget 文第五节，以及 OKX 文的赚币核对节。
 
-[OKX 怎么买币？注册认证、C2C 订单与现货成交](/articles/crypto/okx-register){card}
-[Bitget 怎么注册入金？认证、链上转入与赚币产品怎么看](/articles/crypto/bitget-register){card}
-
 ### 3️⃣、币安／OKX 怎么玩？要不要开合约？
 
 各所教程的主线是注册、入金和现货；合约机制看本篇。这里不给开仓倍数、止盈止损或下单步骤。分不清按钮之前，先别开合约。
@@ -192,7 +191,7 @@ readTime: 14
 
 后面要把币从交易所转到自己的钱包，或者从一个平台转到另一个平台，买卖和转账得分开学。币与账户基础也可回看入门篇：
 
-[转账：网络、地址与到账](/articles/crypto/transfer-networks?series=crypto-basics){card}
-[BTC、ETH、USDT 入门](/articles/crypto/btc-eth-usdt?series=crypto-basics){card}
+[第一次转币：网络、地址怎么选，怎样确认真正到账？](/articles/crypto/transfer-networks?series=crypto-basics){card}
+[BTC、ETH、USDT 分别是什么？第一次接触加密货币先看这篇](/articles/crypto/btc-eth-usdt?series=crypto-basics){card}
 
-[回到加密入门系列](/articles/series/crypto-basics){card}
+[加密货币从 0 到 1：买币、交易与转账入门](/articles/series/crypto-basics){card}

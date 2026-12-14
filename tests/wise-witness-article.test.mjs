@@ -38,18 +38,18 @@ test('channel quotes stay distinct from bank eligibility and application approva
 test('contact uses the supplied site and WeChat, with a real series card and no body cover', () => {
   assert.match(body, /\]\(https:\/\/www\.wise-witness\.com\/\)/);
   assert.match(body, /微信搜索 \*\*WiseInvest513\*\*/);
-  assert.match(body, /\[港资券商开户与入金\]\(\/articles\/series\/hk-stock-funding\)\{card\}/);
+  assert.match(body, /\[港卡与港股券商开户入金\]\(\/articles\/series\/hk-stock-funding\)\{card\}/);
   assert.match(fs.readFileSync(path.join(root, 'lib/article-library.ts'), 'utf8'), /id: ["']hk-stock-funding["']/);
   assert.doesNotMatch(body, /!\[[^\]]*\]\(|邀请码：|\]\(https?:[^)]*(?:ref=|invite)/);
 });
 
 test('Witness cover is centrally mapped, lightweight and retains an editable original', async () => {
-  const module = { exports: {} };
+  const loadedModule = { exports: {} };
   const compiled = ts.transpileModule(fs.readFileSync(path.join(root, 'lib/article-covers.ts'), 'utf8'), {
     compilerOptions: { module: ts.ModuleKind.CommonJS },
   }).outputText;
-  new Function('module', 'exports', compiled)(module, module.exports);
-  const cover = module.exports.articleCovers['wise-witness-guide'];
+  new Function('module', 'exports', compiled)(loadedModule, loadedModule.exports);
+  const cover = loadedModule.exports.articleCovers['wise-witness-guide'];
   assert.ok(cover);
   const file = path.join(root, 'public', cover.src);
   const metadata = await sharp(file).metadata();

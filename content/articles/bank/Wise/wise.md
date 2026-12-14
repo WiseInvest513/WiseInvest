@@ -31,9 +31,9 @@ subcategoryId: digital-bank
 [2026 港卡怎么选？众安、汇丰、中银与见证开户有什么区别](/articles/cross-border/hk-bank-comparison){card}
 
 [2026 开户前先核对什么？银行主体、申请材料与账户启用](/articles/cross-border/overseas-bank-account-checklist){card}
-[StarryBlu 开户充值](/articles/cross-border/starryblu-account){card}
+[StarryBlu 怎么开户充值？转账、开卡与消费要注意什么](/articles/cross-border/starryblu-account){card}
 
-## 二、注册与验证：电脑填资料，手机完成认证
+## 二、Wise 注册怎么做，电脑和手机分别干什么？
 
 ### 电脑端操作
 **1、** 首先我们点击链接打开我们的 Wise 首页，点击右上角的**注册**，然后输入自己的个人邮箱。
@@ -84,7 +84,7 @@ ok，那我们就开始吧！
 2. 仅在本人符合资格、页面提供入口时按要求申请。
 3. 需要补充地区或身份信息时按真实情况提交，不为获得功能改填居住国家。
 提交后查看审核与补件通知。持有港币余额，离取得香港本地收款资料还有一步；银行卡或所有消费功能也要另外开通。
-## 三、注意事项：补件与收付款分别检查
+## 三、地址证明和收付款要分别检查什么？
 
 ### 地址证明不是任意一张账单
 [Wise 地址验证说明](https://wise.com/help/articles/2949804/how-do-i-verify-my-address)列出银行或信用卡账单等可用文件，要求能够看清姓名、完整居住地址、出具日期和机构标识；银行账单等材料通常不得超过三个月。具体文件仍须符合本人收到的要求。
@@ -106,9 +106,9 @@ ok，那我们就开始吧！
 在 Wise 的交易记录中打开对应款项，分别检查等待付款、处理中或已发送等状态及补件通知，再与银行扣款记录、收款端实际入账核对。保存交易编号和回单；状态未明时先查询，不重复付款来刷新进度。
 如果计划汇往券商，先确认 Wise 的服务条款、具体转账路径与券商的接收要求，包括是否识别本人汇出及附言。“Wise 能汇款”推不到“所有券商都接受 Wise”。银行或支付账户中转也不会改变资金本身的用途限制。
 [2026 第一次给券商入金：同名、收款资料与汇款附言怎么核对](/articles/cross-border/broker-deposit-details){card}
-[iFAST 开户与汇款核对](/articles/cross-border/ifast-account){card}
+[2026 iFAST 怎么开户入金？资料准备与汇款核对](/articles/cross-border/ifast-account){card}
 
-## 四、总结：先确认可用功能，再安排收付款
+## 四、注册完成后要先确认哪些功能？
 
 按顺序完成四次检查：**真实注册资料、身份及地址审核、所需功能是否开放、本次收付款能否按条件办理。** 注册成功、某币种余额出现，都只是第一步，收款资料或卡片权限要另查。
 如果目标是投资美股，先把银行、支付服务和证券账户的角色放回完整流程里判断。Wise 是一个需要单独确认功能的可选服务，并非人人都要走这一站。
@@ -116,5 +116,5 @@ ok，那我们就开始吧！
 实际使用时，以本人账户已经开放的功能为起点，逐笔核对付款、处理和收款结果。
 
 [美股从 0~1 投资开户教程](/articles/series/us-stock-zero-to-one){card}
-[如何投资美股：账户、资金与购买流程](/articles/cross-border/us-stock-investing){card}
+[如何投资美股：从银行卡、资金入账到传统券商、BIT 与交易所](/articles/cross-border/us-stock-investing){card}
 [Wise 网站使用地图：投资学习、ETF、机构持仓与账户工具](/articles/site-guides/wise-sites-and-tools){card}

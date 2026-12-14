@@ -75,11 +75,11 @@ export function createArticleModuleLoader(root) {
     const local = path.relative(projectRoot, filename);
     if (local === '..' || local.startsWith('..' + path.sep) || path.isAbsolute(local)) throw new Error(`配置依赖不在项目内：${relative}`);
     if (cache.has(filename)) return cache.get(filename).exports;
-    const module = { exports: {} };
-    cache.set(filename, module);
+    const loadedModule = { exports: {} };
+    cache.set(filename, loadedModule);
     if (filename.endsWith('.json')) {
-      module.exports = JSON.parse(fs.readFileSync(filename, 'utf8'));
-      return module.exports;
+      loadedModule.exports = JSON.parse(fs.readFileSync(filename, 'utf8'));
+      return loadedModule.exports;
     }
     const code = ts.transpileModule(fs.readFileSync(filename, 'utf8'), {
       compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, esModuleInterop: true },
@@ -92,8 +92,8 @@ export function createArticleModuleLoader(root) {
         return load(path.relative(projectRoot, resolved));
       }
       return require(name);
-    }, module, module.exports);
-    return module.exports;
+    }, loadedModule, loadedModule.exports);
+    return loadedModule.exports;
   }
   return load;
 }
@@ -143,11 +143,12 @@ function localAsset(root, source) {
   return target;
 }
 
-export function validateArticle({ raw, file, root, peers = [], strict = false, config }) {
+export function validateArticle({ raw, file, root, peers = [], strict = false, requireQuestionHeadings = false, config }) {
   const parsed = parseArticleMarkdown(raw);
   const { meta, body } = parsed;
   const issues = [...parsed.issues, ...validateGuide(meta, { peers })];
   const editorial = strict ? 'error' : 'warning';
+  const checkQuestionHeadings = requireQuestionHeadings || Number(meta.authoringVersion) >= 2;
   for (const field of ['id', 'title', 'categoryId', 'date', 'readTime', 'summary']) {
     if (!meta[field]?.trim()) issues.push(issue('metadata.required', `缺少文章字段 ${field}。`, field));
   }
@@ -166,10 +167,12 @@ export function validateArticle({ raw, file, root, peers = [], strict = false, c
   const prose = withoutFences(body);
   if (/^#\s+/m.test(prose)) issues.push(issue('body.h1', '页面已用 title 生成主标题，正文不要再放 H1。', undefined, editorial));
   if (/^\s*(?:TODO|TBD|待补充正文|正文待补充|教程马上安排|此处填写正文)\s*[。.!！]?\s*$/im.test(prose)) issues.push(issue('body.placeholder', '正文仍有未完成的占位段落。', undefined, editorial));
-  const headings = [...prose.matchAll(/^##\s+(.+)$/gm)];
+  const headings = [...prose.matchAll(/^[ \t]*##[ \t]+(\S.*)$/gm)];
   if (!headings.length) issues.push(issue('body.sections', '正文需要有实际内容的大章节。', undefined, editorial));
   for (const [index, match] of headings.entries()) {
     if (!match[1].startsWith(chineseNumber(index + 1) + '、')) issues.push(issue('body.headingSequence', `第 ${index + 1} 个大章节应以「## ${chineseNumber(index + 1)}、」开头。`, undefined, editorial));
+    const heading = match[1].trimEnd();
+    if (checkQuestionHeadings && !heading.endsWith('？')) issues.push(issue('body.headingQuestion', `第 ${index + 1} 个大章节「${heading}」应写成读者会问的问题，以全角问号「？」结尾。`));
     const section = prose.slice(match.index + match[0].length, headings[index + 1]?.index).replace(/^\s*#{1,6}\s+.*$/gm, '').replace(/[\s*-]/g, '');
     if (!section) issues.push(issue('body.emptySection', `章节「${match[1]}」没有内容。`, undefined, editorial));
   }
