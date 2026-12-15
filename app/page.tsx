@@ -13,6 +13,7 @@ import { HomeCompanyResearch, HomeMarketBoard } from "./home-market-board";
 import { HomeLearningSeries, HomeRecentArticles } from "./home-recent-articles";
 import { HomeSites } from "./home-sites";
 import { HomeWeeklyMarket } from "./home-weekly-market";
+import { StoryList } from "./daily/story-list";
 import styles from "./home.module.css";
 
 const title = "ETF、美股与跨境投资教程 | Wise Invest";
@@ -81,6 +82,7 @@ export default function Home() {
           <HomeWeeklyMarket />
           <HomeRecentArticles articles={articles} />
         </div>
+        <StoryList />
         <div className={styles.columns}>
           <HomeLearningSeries articles={articles} />
           <HomeCompanyResearch />

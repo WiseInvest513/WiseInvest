@@ -984,3 +984,22 @@
   .taxonomyLandingHeader { padding: 12px; }
   .taxonomyDomainCard { padding: 14px; }
 }
+
+.mobileMarketLinks { display: none; }
+@media (max-width: 1023px) {
+  .mobileMarketLinks { display: flex; gap: 10px; margin-top: 12px; }
+  .mobileMarketLinks a {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 42px;
+    color: var(--sample-link);
+    font-size: 14px;
+    font-weight: 650;
+    background: var(--sample-paper);
+    border: 1px solid var(--sample-line);
+    border-radius: 10px;
+  }
+}

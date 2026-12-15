@@ -1,4 +1,6 @@
-import { ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
+import Link from "next/link";
+import { getEventStory } from "@/lib/market-notes";
 import { getDateKeyWeekday, type CalendarEvent } from "@/lib/calendar-events";
 import styles from "./market-calendar.module.css";
 
@@ -14,6 +16,7 @@ export function EventList({ events }: { events: CalendarEvent[] }) {
   return (
     <ul className={styles.events}>
       {events.map(event => {
+        const story = getEventStory(event);
         const time = /^\d{2}:\d{2}$/.test(event.time) ? event.date + "T" + event.time + ":00+08:00" : event.date;
         return (
           <li key={event.id} data-kind={event.category}>
@@ -27,7 +30,7 @@ export function EventList({ events }: { events: CalendarEvent[] }) {
                 <span className={styles.tag}>{event.category}</span>
                 <ChevronDown size={14} aria-hidden />
               </summary>
-              <p>{event.description}</p>
+              <p>{event.description} {story && <Link className={styles.link} href={story.href}>阅读短文 <ArrowRight size={14} /></Link>}</p>
             </details>
           </li>
         );

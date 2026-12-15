@@ -13,7 +13,7 @@ function load(relative){
  const module={exports:{}};modules.set(file,module);
  const code=ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true}}).outputText;
  new Function('require','module','exports',code)(name=>{
-  if(name==='@/lib/calendar-events.json')return JSON.parse(fs.readFileSync(path.join(root,'lib/calendar-events.json'),'utf8'));
+  if(name==='@/lib/calendar-events.json'||name==='@/lib/market-notes.json')return JSON.parse(fs.readFileSync(path.join(root,name.slice(2)),'utf8'));
   if (name.startsWith('./') && name.endsWith('.json')) return JSON.parse(fs.readFileSync(path.resolve(path.dirname(file), name), 'utf8'));
 
   if(name==='fs'||name==='path'||name.startsWith('node:'))return nativeRequire(name);

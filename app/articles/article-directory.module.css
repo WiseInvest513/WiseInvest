@@ -48,6 +48,17 @@
   gap: 2px;
 }
 
+.calendarIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--sample-blue-tint);
+  color: var(--sample-blue-ink);
+}
+
 .navigationLink,
 .groupButton {
   position: relative;

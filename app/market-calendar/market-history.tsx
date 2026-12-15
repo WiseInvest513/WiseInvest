@@ -2,6 +2,7 @@ import { Fragment, type CSSProperties } from "react";
 import { ArrowRight, ArrowUpRight, ChevronDown, ChevronRight, History } from "lucide-react";
 import { getMarketHistory } from "@/lib/market-history";
 import { getMarketDayPath } from "@/lib/market-calendar";
+import { getEventStory } from "@/lib/market-notes";
 import styles from "./market-history.module.css";
 
 type HistoryGroup = ReturnType<typeof getMarketHistory>["topics"][number];
@@ -65,7 +66,7 @@ function TopicPanel({ group }: { group: HistoryGroup }) {
             <a href={release.url}>{release.source} <ArrowUpRight size={13} aria-hidden /></a>
           </div>
           <h3>
-            <a href={getMarketDayPath(release.date)}>
+            <a href={release.href ?? getMarketDayPath(release.date)}>
               {release.title} <ArrowRight size={15} aria-hidden />
             </a>
           </h3>
@@ -82,7 +83,7 @@ function TopicPanel({ group }: { group: HistoryGroup }) {
           </summary>
           <p>
             {event.description}{" "}
-            <a href={getMarketDayPath(event.date)}>当日日报 <ArrowRight size={13} aria-hidden /></a>
+            <a href={getEventStory(event)?.href ?? getMarketDayPath(event.date)}>{getEventStory(event) ? "阅读短文" : "当日日报"} <ArrowRight size={13} aria-hidden /></a>
           </p>
         </details>
       ))}

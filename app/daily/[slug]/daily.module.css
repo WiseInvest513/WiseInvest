@@ -1,12 +1,12 @@
 .daily { gap: 16px; }
 .columns { display: grid; grid-template-columns: minmax(0, 2fr) minmax(362px, 1fr); gap: 22px; align-items: start; }
 .story, .related { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 16px; }
-.breadcrumb, .adjacent, .breadcrumb a, .story a, .dateline, .meta, .meta span, .eventMeta, .panel h2, .reading h3 {
+.adjacent, :is(.shortcuts, .releases, .focus, .adjacent, .schedule) a, .dateline, .meta, .meta span, .eventMeta, .panel h2, .reading h3 {
   display: flex; align-items: center; gap: 6px;
 }
-.breadcrumb, .adjacent { justify-content: space-between; }
-.breadcrumb a, .story a { font-size: 13px; color: var(--sample-link); font-weight: 650; }
-.breadcrumb a:hover, .story a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.adjacent { justify-content: space-between; }
+:is(.shortcuts, .releases, .focus, .adjacent, .schedule) a { font-size: 13px; color: var(--sample-link); font-weight: 650; }
+:is(.shortcuts, .releases, .focus, .adjacent, .schedule) a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .masthead, .focus, .schedule, .releases, .panel { border-radius: 16px; box-shadow: var(--sample-shadow); }
 .masthead, .focus, .releases { padding: 22px 25px; }
 .masthead {
@@ -21,7 +21,7 @@
 .shortcuts a { color: white; border: 1px solid #ffffff47; background: #ffffff14; border-radius: 8px; padding: 6px 10px; }
 .shortcuts a:hover { background: #ffffff27; text-decoration: none; }
 .focus, .schedule, .releases, .panel { background: var(--sample-paper); border: 1px solid var(--sample-line); }
-.daily h2 { margin: 0; font-weight: 780; font-size: 19px; }
+:is(.releases, .focus, .schedule, .panel) h2 { margin: 0; font-weight: 780; font-size: 19px; }
 .story h3 { font-size: 17px; font-weight: 720; line-height: 1.55; }
 .focus > div, .releases > div { padding-top: 16px; margin-top: 16px; border-top: 1px solid var(--sample-line); }
 .focus > div { position: relative; padding-left: 18px; }
@@ -90,7 +90,7 @@
   .related:has(> section + section) { grid-template-columns: minmax(0, 1fr); }
   .masthead, .focus, .releases, .panel { padding: 16px 15px; }
   .focus p, .releases p { font-size: 14px; }
-  .breadcrumb a, .story a { font-size: 12px; gap: 2px; }
+  :is(.shortcuts, .releases, .focus, .adjacent, .schedule) a { font-size: 12px; gap: 2px; }
   .dateline, .meta { font-size: 12px; gap: 5px; }
   .shortcuts { gap: 6px; margin-top: 13px; }
   .shortcuts a { padding: 7px; }

@@ -1,21 +1,8 @@
 import type { CalendarEvent } from "@/lib/calendar-events";
 import { getMarketDayEvents, marketDays } from "@/lib/market-calendar";
-import { marketReleases, type MarketRelease } from "@/lib/market-releases";
-
-type HistoryTopic = MarketRelease["topic"] | "其他事件";
-
-// Match the subject of the announcement. A reference to PCE in a PPI
-// description, or a regional Fed manufacturing survey, is a different event.
-export function historyTopic({ category, title }: CalendarEvent): HistoryTopic {
-  if (category === "美股财报") return category;
-  if (category === "宏观" && /联储|FOMC|Federal Reserve/i.test(title)) return "美联储";
-  if (category === "经济数据") {
-    if (/CPI|消费者价格指数|消费物价指数/i.test(title)) return "CPI";
-    if (/PPI|生产者价格指数/i.test(title)) return "PPI";
-    if (/PCE|个人消费支出价格指数/i.test(title)) return "PCE";
-  }
-  return "其他事件";
-}
+import { marketReleases } from "@/lib/market-releases";
+import { historyTopic, type HistoryTopic } from "@/lib/market-topic";
+export { historyTopic };
 
 // Connect like-for-like releases only. A Fed speech or another company's earnings
 // would not be a useful comparison with this month's inflation indicator.

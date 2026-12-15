@@ -6,9 +6,13 @@ import { getBeijingTodayKey, getEventMarketImpact } from "@/lib/calendar-events"
 import { siteConfig } from "@/lib/config";
 import {
   getDayPriorities, getMarketCalendarWeekPath, getMarketCalendarWeekStart, getMarketDayEvents,
-  getMarketDayPath, getMarketDayForSlug, getMarketDaySlug, getMarketEventLabel, marketDays, MARKET_CALENDAR_PATH,
+  getMarketDayPath, getMarketDayForSlug, getMarketDaySlug, getMarketEventLabel, marketDays, MARKET_CALENDAR_PATH, MARKET_DAILY_PATH,
 } from "@/lib/market-calendar";
-import { marketReleases } from "@/lib/market-releases";
+import { archivedReleases } from "@/lib/market-releases";
+import { getDailyStories, getStoryBySlug, marketStories } from "@/lib/market-notes";
+import { DailyPost, postMetadata } from "./post";
+import { MarketSwitch } from "../../market-switch";
+import { NoteSection } from "../note-section";
 import { previousPriceReport } from "@/lib/market-history";
 import { EventList, shortDate, weekday } from "../../market-calendar/event-list";
 import calendarStyles from "../../market-calendar/market-calendar.module.css";
@@ -21,7 +25,7 @@ export const revalidate = 900;
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return marketDays.map(date => ({ slug: getMarketDaySlug(date) }));
+  return [...marketDays.map(date => ({ slug: getMarketDaySlug(date) })), ...marketStories.map(({ slug }) => ({ slug }))];
 }
 
 function getBrief(slug: string) {
@@ -30,21 +34,28 @@ function getBrief(slug: string) {
   const events = getMarketDayEvents(date);
   const priorities = getDayPriorities(events);
   const lead = priorities[0];
-  const releases = marketReleases.filter(item => item.date === date);
+  const releases = archivedReleases.filter(item => item.date === date);
+  const stories = getDailyStories(date);
   const topics = priorities.slice(0, 2).map(event => {
     if (event.category !== "美股财报") return event.title;
     const type = event.title.includes("电话会") ? "业绩电话会" : "财报";
     return getMarketEventLabel(event) + type;
   });
   const label = date.replace("-", "年").replace("-", "月") + "日";
-  const headline = releases.length ? releases.map(item => item.title).join("，") : topics.join("、");
+  const headline = stories.length ? stories.map(({ event, lead }) =>
+    (event.category === "美股财报" ? getMarketEventLabel(event) + "财报" : event.title) +
+    (lead.stage === "preview" ? "前瞻" : "解读")
+  ).join("、") : releases.length ? releases.map(item => item.title).join("，") : topics.join("、");
   const title = headline + "｜" + label + "市场日报";
-  const description = releases[0]?.summary ?? `${label}重点关注${headline}。当日共收录${events.length}项市场日程。${lead.description}`;
-  return { date, events, priorities, releases, label, title, headline, description };
+  const description = stories[0]?.lead.summary ?? releases[0]?.summary ?? `${label}重点关注${headline}。当日共收录${events.length}项市场日程。${lead.description}`;
+  return { date, events, priorities, stories, releases, label, title, headline, description };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { date, title, description } = getBrief((await params).slug);
+  const { slug } = await params;
+  const story = getStoryBySlug(slug);
+  if (story) return postMetadata(story);
+  const { date, title, description } = getBrief(slug);
   const url = siteConfig.url(getMarketDayPath(date));
   return {
     title, description, alternates: { canonical: url },
@@ -53,7 +64,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function MarketDaily({ params }: Props) {
-  const { date, events, priorities, releases, label, title, headline, description } = getBrief((await params).slug);
+  const { slug } = await params;
+  const post = getStoryBySlug(slug);
+  if (post) return <DailyPost story={post} />;
+  const { date, events, priorities, stories, releases, label, title, headline, description } = getBrief(slug);
+  const focus = priorities.slice(0, 3).filter(e => !stories.some(s => s.event.id === e.id));
   const today = getBeijingTodayKey();
   const position = marketDays.indexOf(date);
   const older = marketDays[position + 1];
@@ -66,7 +81,8 @@ export default async function MarketDaily({ params }: Props) {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: title, url, description, inLanguage: "zh-CN",
-    isPartOf: { "@type": "CollectionPage", name: "市场关注日历", url: siteConfig.url(MARKET_CALENDAR_PATH) },
+    isPartOf: { "@type": "CollectionPage", name: "我的市场手记", url: siteConfig.url(MARKET_DAILY_PATH) },
+    dateModified: stories[0]?.latest.recordedAt,
     mainEntity: {
       "@type": "ItemList",
       numberOfItems: events.length,
@@ -74,15 +90,14 @@ export default async function MarketDaily({ params }: Props) {
         "@type": "ListItem", position: index + 1, name: event.title, description: event.description,
       })),
     },
-    citation: releases.map(release => release.url),
+    citation: [...new Set([...releases.map(r => r.url), ...stories.flatMap(s => s.entries.flatMap(n => n.sources.map(source => source.url)))])],
   };
   return (
     <article className={calendarStyles.page + " " + styles.daily}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
-      <nav className={styles.breadcrumb} aria-label="返回日历">
-        <Link href={MARKET_CALENDAR_PATH}><ChevronLeft size={15} />市场关注日历</Link>
-        <Link href={getMarketCalendarWeekPath(getMarketCalendarWeekStart(date))}>所在周历<ChevronRight size={15} /></Link>
-      </nav>
+      <MarketSwitch active="daily" nested>
+        <Link className={calendarStyles.link} href={getMarketCalendarWeekPath(getMarketCalendarWeekStart(date))}>所在周历<ChevronRight size={15} /></Link>
+      </MarketSwitch>
       <div className={styles.columns}>
         <div className={styles.story}>
           <header className={styles.masthead}>
@@ -95,11 +110,13 @@ export default async function MarketDaily({ params }: Props) {
               {high > 0 && <span><Star size={13} fill="currentColor" aria-hidden />{high} 项重点</span>}
             </div>
             <nav className={styles.shortcuts} aria-label="日报导览">
+              {stories.map(({ event, href }) => <Link key={href} href={href}>{getMarketEventLabel(event)}短文 <ChevronRight size={13} /></Link>)}
               {hasMacro && <a href="#indicators">数据解读 <ChevronRight size={13} /></a>}
               {hasEarnings && <a href="#earnings">财报研究 <ChevronRight size={13} /></a>}
               {events.length > 3 && <a href="#schedule">完整日程 <ChevronRight size={13} /></a>}
             </nav>
           </header>
+          {stories.map(story => <NoteSection key={story.event.id} story={story} />)}
           {releases.length > 0 && (
             <section className={styles.releases}>
               <h2>公布结果</h2>
@@ -113,9 +130,9 @@ export default async function MarketDaily({ params }: Props) {
               ))}
             </section>
           )}
-          <section className={styles.focus}>
+          {focus.length > 0 && <section className={styles.focus}>
             <h2>{date < today ? "当天关注了什么" : "值得关注的细节"}</h2>
-            {priorities.slice(0, 3).map(event => {
+            {focus.map(event => {
               const previous = previousPriceReport(event);
               return (
                 <div key={event.id} data-kind={event.category}>
@@ -134,7 +151,7 @@ export default async function MarketDaily({ params }: Props) {
                 </div>
               );
             })}
-          </section>
+          </section>}
           {events.length > 3 && (
             <section id="schedule" className={styles.schedule}>
               <h2>完整日程 <small>共 {events.length} 项</small></h2>

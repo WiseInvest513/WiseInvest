@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, CalendarDays, ChevronRight, Clock3, Flame } from "lucide-react";
 import { addDaysToDateKey, getDateKeyWeekday } from "@/lib/calendar-events";
+import { getEventStory } from "@/lib/market-notes";
 import {
   getDayPriorities,
   getMarketCalendar,
@@ -48,7 +49,7 @@ function TodaySpotlight({ today, spotlight }: { today: string; spotlight: DaySpo
     ? `今日关注 · 共 ${todayEvents.length} 项`
     : `今日暂无收录 · 下一项${highlight.impact === "high" ? "重点" : "日程"}`;
   return (
-    <Link className={styles.today} href={getMarketDayPath(highlight.date)} prefetch={false}>
+    <Link className={styles.today} href={getEventStory(highlight)?.href ?? getMarketDayPath(highlight.date)} prefetch={false}>
       {dateCard}
       <div className={styles.spotlight}>
         <span>{label}</span>
@@ -129,7 +130,7 @@ function WeekPreview({ week, today, spotlight }: { week: MarketCalendarWeek; tod
       <ul className={styles.focus}>
         {rows.map(event => (
           <li key={event.id}>
-            <Link href={getMarketDayPath(event.date)} prefetch={false}>
+            <Link href={getEventStory(event)?.href ?? getMarketDayPath(event.date)} prefetch={false}>
               <time dateTime={event.date}>{monthDay(event.date)} <span>{event.time}</span></time>
               <strong>{event.title}</strong>
               <ChevronRight size={14} aria-hidden="true" />

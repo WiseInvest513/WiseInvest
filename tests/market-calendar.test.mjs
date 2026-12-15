@@ -73,14 +73,24 @@ test("calendar sitemap publishes only recorded weeks and days without using even
   const actual = sitemap().filter(entry => {
     const pathname = new URL(entry.url).pathname;
     return pathname === MARKET_CALENDAR_PATH || pathname.startsWith(`${MARKET_CALENDAR_PATH}/`) ||
-      pathname.startsWith(`${MARKET_DAILY_PATH}/`);
+      pathname === MARKET_DAILY_PATH || pathname.startsWith(`${MARKET_DAILY_PATH}/`);
   });
   const { weeks } = loadCalendar();
   const days = [...new Set(weeks.flatMap(week => week.events.map(event => event.date)))].sort().reverse();
-  const expected = [MARKET_CALENDAR_PATH, ...weeks.map(week => getMarketCalendarWeekPath(week.start)), ...days.map(getMarketDayPath)];
+  const { marketStories } = loadTsModule("lib/market-notes.ts");
+  const expected = [MARKET_CALENDAR_PATH, MARKET_DAILY_PATH, ...weeks.map(week => getMarketCalendarWeekPath(week.start)), ...days.map(getMarketDayPath), ...marketStories.map(s => s.href)];
 
   assert.deepEqual(actual.map(entry => new URL(entry.url).pathname), expected);
-  assert.equal(actual.some(entry => entry.lastModified !== undefined), false);
+  const records = loadTsModule("lib/market-notes.json");
+  const lastEdits = new Map();
+  for (const story of marketStories) lastEdits.set(story.href, story.latest.recordedAt);
+  for (const record of records) {
+    lastEdits.set(MARKET_DAILY_PATH, record.recordedAt);
+    lastEdits.set(getMarketDayPath(record.date), record.recordedAt);
+  }
+  for (const entry of actual) {
+    assert.equal(entry.lastModified, lastEdits.get(new URL(entry.url).pathname));
+  }
 });
 
 test("daily links identify the subject, resolve exactly, and have one canonical URL per recorded day", () => {

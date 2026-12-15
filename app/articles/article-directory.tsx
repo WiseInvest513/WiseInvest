@@ -106,6 +106,10 @@ function DirectoryNavigation({
             <span>{name}</span>
           </Link>
         ))}
+        <Link href="/market-calendar" className={styles.navigationLink} onClick={onNavigate} prefetch={false} data-sample-tone="blue">
+          <span className={styles.calendarIcon}><CalendarClock size={18} aria-hidden="true" /></span>
+          <span>市场日历</span>
+        </Link>
       </div>
 
       <div className={styles.topics}>

@@ -74,6 +74,7 @@ export default function UsStocksLearningPage() {
           <LearningLink href={accountGuide}>看开户与资金流程</LearningLink>
           <LearningLink href={firstOrderGuide}>看第一笔美股订单教程</LearningLink>
           <LearningLink href={earningsGuide}>看美股财报阅读教程</LearningLink>
+          <LearningLink href="/market-calendar">查看本周财报和经济数据日历</LearningLink>
         </div>
       </LearningLesson>
       <LearningLesson id="buying-power" title="账户有资金，为什么下不了美股买单？" icon={Wallet} tone="orange">

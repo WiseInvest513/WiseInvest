@@ -1,12 +1,15 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Crown, Radio, Star } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, Crown, Radio, Star } from "lucide-react";
 import { addDaysToDateKey, type CalendarEvent } from "@/lib/calendar-events";
 import {
   getMarketCalendar, getMarketCalendarWeekPath, getMarketDayEvents, getDayPriorities,
   getMarketDayPath, getMarketDaySpotlight, getMarketEventLabel, marketDays, marketDayPreviews,
-  MARKET_CALENDAR_PATH, MARKET_CALENDAR_VIP_URL, type MarketCalendarWeek,
+  MARKET_CALENDAR_VIP_URL, type MarketCalendarWeek,
 } from "@/lib/market-calendar";
 import { CalendarGrid } from "./calendar-grid";
+import { MarketSwitch } from "../market-switch";
+import { StoryList } from "../daily/story-list";
+import { getEventStory } from "@/lib/market-notes";
 import { WeekActions } from "./week-actions";
 import { MarketHistory } from "./market-history";
 import { EventList, shortDate, weekday } from "./event-list";
@@ -98,7 +101,7 @@ function WeekOverview({ week, today }: { week: MarketCalendarWeek; today: string
       </div>
       <ul className={styles.highlights}>
         {highlights.map(event => <li key={event.id}>
-          <Link href={getMarketDayPath(event.date)} prefetch={false} data-kind={event.category}>
+          <Link href={getEventStory(event)?.href ?? getMarketDayPath(event.date)} prefetch={false} data-kind={event.category}>
             <time dateTime={event.date}>{shortDate(event.date)} · {event.time}</time>
             <span title={event.title}>{event.title}</span>
           </Link>
@@ -205,13 +208,19 @@ export function CalendarContent({ calendar, week, archive = false }: {
   week: MarketCalendarWeek | undefined;
   archive?: boolean;
 }) {
-  if (!week) return <div className={styles.page}><h1>市场关注日历</h1><p>暂无收录。</p></div>;
+  if (!week) return (
+    <div className={styles.page}>
+      <h1 className="sr-only">市场关注日历</h1>
+      <MarketSwitch active="calendar" />
+      <p>暂无收录。</p>
+    </div>
+  );
   return (
     <div className={styles.page}>
       <header className={styles.header}>
         <div>
-          {archive && <Link className={styles.link} href={MARKET_CALENDAR_PATH}><ChevronLeft size={14} />市场关注日历</Link>}
-          <h1><CalendarDays size={26} aria-hidden />{archive ? weekDateLabel(week, true) + "市场周历" : "市场关注日历"}</h1>
+          <MarketSwitch active="calendar" nested={archive} />
+          {archive ? <h1>{weekDateLabel(week, true)}市场周历</h1> : <h1 className="sr-only">市场关注日历</h1>}
           <div className={styles.nav}>
             <span>北京时间</span>
             <a href="#calendar-agenda">一周大事</a>
@@ -226,6 +235,7 @@ export function CalendarContent({ calendar, week, archive = false }: {
         <CalendarGrid days={marketDayPreviews} key={week.start} today={calendar.today} weekStart={week.start} weekEnd={week.end} />
         <WeekOverview week={week} today={calendar.today} />
       </div>
+      <StoryList week={week} />
       <WeeklyAgenda calendar={calendar} week={week} />
       <VipOutlook />
       <MarketHistory today={calendar.today} />

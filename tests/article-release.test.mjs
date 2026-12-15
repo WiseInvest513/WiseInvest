@@ -37,7 +37,7 @@ function loadModule(relativePath) {
     },
   }).outputText;
   const requireMock = (name) => {
-    if (name === '@/lib/calendar-events.json') return JSON.parse(fs.readFileSync(path.join(root, 'lib/calendar-events.json'), 'utf8'));
+    if (name === '@/lib/calendar-events.json' || name === '@/lib/market-notes.json') return JSON.parse(fs.readFileSync(path.join(root, name.slice(2)), 'utf8'));
     if (name.startsWith('./') && name.endsWith('.json')) return JSON.parse(fs.readFileSync(path.resolve(path.dirname(filename), name), 'utf8'));
     if (name === "@/lib/article-reading-meter-server") return { requiresReadingRegistration: async () => false };
     if (name === 'fs') return fs;

@@ -1,7 +1,11 @@
+import { marketStories } from "@/lib/market-notes";
+import { historyTopic, type HistoryTopic } from "@/lib/market-topic";
+
 // Dates follow the Beijing day of the corresponding entry in calendar-events.json.
 export interface MarketRelease {
   date: string;
-  topic: "CPI" | "PPI" | "PCE" | "美联储" | "美股财报";
+  href?: string;
+  topic: HistoryTopic;
   title: string;
   summary: string;
   detail: string;
@@ -11,7 +15,7 @@ export interface MarketRelease {
   monthly?: { period: string; change: number };
 }
 
-export const marketReleases: MarketRelease[] = [
+export const archivedReleases: MarketRelease[] = [
   {
     date: "2026-12-10",
     topic: "CPI",
@@ -61,3 +65,12 @@ export const marketReleases: MarketRelease[] = [
     url: "https://www.bls.gov/news.release/archives/ppi_11132026.htm",
   },
 ];
+
+// The history widgets only consume confirmed results, never previews or prices.
+export const marketReleases: MarketRelease[] = [
+  ...marketStories.flatMap(({ event, entries, href }) => entries.filter(n => n.stage === "result").map(note => ({
+    date: event.date, href, topic: historyTopic(event), title: note.title, summary: note.summary,
+    detail: note.sections[0].paragraphs[0], monthly: note.monthly, source: note.sources[0].name, url: note.sources[0].url,
+  }))),
+  ...archivedReleases,
+].sort((a, b) => b.date.localeCompare(a.date));

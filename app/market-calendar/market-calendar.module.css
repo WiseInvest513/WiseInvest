@@ -38,9 +38,8 @@
 }
 .header, .row, .todayHeading { justify-content: space-between; gap: 14px; }
 .header, .row, .nav { flex-wrap: wrap; }
-.header h1 { font-size: clamp(22px, 2.2vw, 30px); line-height: 1.35; font-weight: 800; letter-spacing: -.025em; }
-.header h1 svg { color: var(--sample-blue-ink); flex: none; }
-.header > div > .link { margin-bottom: 5px; }
+.header > div:first-child { min-width: min(100%, 360px); }
+.header h1 { margin-top: 12px; font-size: 22px; line-height: 1.35; font-weight: 800; letter-spacing: -.025em; }
 .nav { color: var(--sample-muted); font-size: 13px; gap: 4px 16px; }
 .header .nav { margin-top: 7px; }
 .nav a, .link, .dailyLink {
@@ -179,8 +178,8 @@
 @media (max-width: 640px) {
   .page { width: calc(100% - 28px); gap: 17px; padding-block: 18px 40px; }
   .row { gap: 6px 12px; }
-  .header h1 { font-size: 21px; }
-  .header h1 svg { display: none; }
+  .header > div:first-child { width: 100%; }
+  .header h1 { font-size: 17px; }
   .nav { gap: 9px 11px; font-size: 12px; }
   .nav a { font-size: 12px; }
   .day > details > summary { padding: 10px 75px 10px 10px; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 6px; }

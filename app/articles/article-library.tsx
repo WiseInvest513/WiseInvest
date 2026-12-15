@@ -5,7 +5,7 @@ import { getPublicPlans } from "@/lib/content-plans";
 import { useMemo, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, BookOpen, CheckCircle2, Layers2, RefreshCw, Search, SlidersHorizontal, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, CheckCircle2, Layers2, NotebookPen, RefreshCw, Search, SlidersHorizontal, X } from "lucide-react";
 import type { ArticleListItem } from "@/lib/articles";
 import { categories, subcategories } from "@/lib/articles-data";
 import { getArticleRoute } from "@/lib/article-routes";
@@ -224,6 +224,12 @@ export function ArticleLibrary({ articles, view, categoryId, taxonomyId, subcate
       </header>
 
       {isHome && introduction}
+      {!isSearching && (isHome || taxonomyDomain?.id === "us-stocks") && (
+        <nav className={styles.mobileMarketLinks} aria-label="市场动态">
+          <Link href="/market-calendar" prefetch={false}><CalendarDays size={16} aria-hidden />市场日历</Link>
+          <Link href="/daily" prefetch={false}><NotebookPen size={16} aria-hidden />市场短文</Link>
+        </nav>
+      )}
 
       {guide && categoryId !== "offers" && <div className={styles.categoryLearningLayout}><section className={styles.categoryLearning} aria-labelledby="category-learning-heading">
         <h2 id="category-learning-heading">{results.length > 0 ? "在这里，你可以学会" : "计划整理的学习方向"}</h2>
