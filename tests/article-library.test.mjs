@@ -30,6 +30,7 @@ function loadModule(relativePath) {
     if (name === 'next/image') return { __esModule: true, default: 'img' };
     if (name === '@/components/content-access-gate') return { ProtectedContentLink: 'a', LoginRequiredDialog: () => null };
     if (name === 'lucide-react') return new Proxy({}, { get: (_, key) => `Icon.${String(key)}` });
+    if (name === '@/components/vip-benefits-card') return { VipBenefitsCard: 'VipBenefitsCard' };
     if (name.endsWith('.module.css')) return { __esModule: true, default: new Proxy({}, { get: (_, key) => key }) };
     const resolved = name.startsWith('@/') ? path.join(root, name.slice(2)) : path.resolve(path.dirname(filename), name);
     const file = ['.ts', '.tsx'].map(extension => resolved + extension).find(candidate => fs.existsSync(candidate));

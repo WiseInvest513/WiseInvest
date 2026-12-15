@@ -5,7 +5,7 @@ import test from "node:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import ts from "typescript";
-import * as membershipCopy from "../lib/vip/membership-copy.ts";
+import { createTsLoader } from "./helpers/load-ts-module.mjs";
 import * as presentation from "../lib/point/presentation.ts";
 
 const require = createRequire(import.meta.url);
@@ -44,6 +44,7 @@ const plan = (overrides = {}) => ({
 // Render the actual detail and shared components with React's server renderer.
 // Only quotes and framework-specific imports are stubbed; no copied JSX.
 const components = new Map();
+const loadCard = createTsLoader({ "./vip-benefits-card.module.css": {}, "./vip-entry.module.css": {}, "./overview.module.css": {} });
 function loadComponent(filename) {
   if (components.has(filename)) return components.get(filename);
   const compiled = ts.transpileModule(
@@ -59,8 +60,8 @@ function loadComponent(filename) {
   const loadedModule = { exports: {} };
   const localRequire = (name) => {
     if (name === "next/link") return { default: "a" };
-    if (name === "@/lib/vip/membership-copy") return membershipCopy;
     if (name === "@/lib/point/presentation") return presentation;
+    if (name === "@/components/vip-benefits-card") return loadCard("components/vip-benefits-card.tsx");
     if (name === "./components") return loadComponent("components.tsx");
     if (name === "./use-point-quotes")
       return { usePointQuotes: () => ({ quotes: {}, now: NOW }) };
@@ -98,6 +99,7 @@ const revision = (snapshot) => ({
 test("VIP note-only plans show one remark without empty legacy condition sections", () => {
   const current = plan();
   const html = render(vip(current));
+  assert.doesNotMatch(html, /data-vip-benefits-card/);
   assert.match(html, /<h2>备注<\/h2><p>PRIVATE_NOTE_ONLY<\/p>/);
   assert.doesNotMatch(
     html,
@@ -190,5 +192,7 @@ test("ordinary preview never reads private remarks, conditions or revisions", ()
   });
   const html = render(initial);
   assert.match(html, /PUBLIC_ONLY_SUMMARY/);
+  assert.match(html, /data-vip-benefits-card="point-detail"/);
+  assert.ok(html.indexOf("PUBLIC_ONLY_SUMMARY") < html.indexOf("data-vip-benefits-card"));
   assert.doesNotMatch(html, /PRIVATE_|观察备注|补充条件|备注：/);
 });

@@ -62,7 +62,7 @@ export function ArticleTags({ articleId, articles, mapHref }: {
           </div>
           <Dialog.Description className={styles.caption}>{related.length ? `继续了解「${active.name}」中的相关问题。` : "当前文章是这个标签下的第一篇内容。"}</Dialog.Description>
           <div className={styles.dialogList}>
-            {related.map(article => <Link prefetch={false} key={article.id} href={mapHref ? mapHref(getArticleRoute(article)) : getArticleRoute(article)} className={styles.dialogArticle} onClick={() => setActiveId(null)}>
+            {related.map(article => <Link prefetch={false} key={article.id} href={mapHref ? mapHref(getArticleRoute(article)) : getArticleRoute(article)} className={styles.dialogArticle} onClick={() => setActiveId(null)} data-list-lift="row">
               <FileText size={17} aria-hidden="true" /><span className={styles.dialogCopy}><strong>{article.title}</strong><small>{getArticleLearningProfile(article.id)?.question}</small></span><ChevronRight size={15} aria-hidden="true" />
             </Link>)}
           </div>

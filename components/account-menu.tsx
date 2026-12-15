@@ -109,7 +109,7 @@ export function AccountMenu({ user, onOpen }: { user: NonNullable<NavSession>["u
       <div className={styles.menu}>
         <div className={styles.identity}>{avatar}<strong>{user.name || "我的账户"}</strong></div>
         {links.map(([title, href, Icon]) => href === "/admin" && !summary.admin ? null :
-          <Link key={href} href={href} prefetch={false} onClick={close} className={styles.link}>
+          <Link key={href} href={href} prefetch={false} onClick={close} className={styles.link} data-list-lift="row">
             <Icon size={16} aria-hidden="true" />{title}
             {Icon === Mail && summary.unread > 0 ? <span className={styles.badge}>{count}</span> : <ChevronRight size={14} aria-hidden="true" />}
           </Link>)}

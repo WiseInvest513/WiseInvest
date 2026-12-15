@@ -1,0 +1,47 @@
+{
+  "version": 2,
+  "skill": "5f4e9c21045aa7b382d349aa918b81ffd641eff679e36a05eda5ef2165e6b9bf",
+  "plan": {
+    "route": "/roadmap",
+    "scene": "learning",
+    "reference": "app/aboutme/page.tsx",
+    "files": [
+      "components/roadmap-learning.tsx",
+      "app/book/nasdaq/page.tsx"
+    ],
+    "focus": "从资金路线图旁边找到目标学习列表，突出用户当前指向的一条教程。",
+    "action": "目录的路线、相关教程和蓝皮书章节复用紧凑行位移，保留原有按键与锚点行为。",
+    "palette": "复用现有文字与纸面色，保留阅读入口原有暖色高亮。",
+    "artwork": "目标学习的图案保留原有大小，小幅转动，书籍章节文字不旋转。",
+    "mobile": "滑动地图时不触发位移，手机列表保持原有行距，系统减动偏好下保留静态反馈。"
+  },
+  "observations": {
+    "hierarchy": "桌面左列的按目标学习与右边地图保持独立，悬停首个学习入口不会带动地图节点。",
+    "colors": "浅色下首行使用暖色标题，深色悬停更换为浅金字和箭头，次要的阶段与篇数保持灰色。",
+    "graphics": "路线首行的立体小图标轻转 5 度，地图中真实的平台标志和居中的品牌图形保持静止。",
+    "responsive": "390 像素触屏模拟下学习列表排在地图下方，首行标题与箭头同排，完整显示阶段数和篇数，无横向溢出。",
+    "interaction": "路线行在浅色和深色中上浮 2 像素，鼠标在最下沿停留时位置稳定。蓝皮书目录实测 26 个章节链接，首个链接悬停与复原正常。",
+    "comparison": "关于我的卡片之间空白较大，左边目录相邻条目只有细线隔开，保留相同的上浮方向并将位移缩小一半。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 930,
+      "hash": "504034bb4e93b4d4d24408f7252871b8dc60a799c3b241f14411c306abca3ae2"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "f40b7aa18f40db7d6308f8633009e55f3a5f179ea2e177898acb427e00f3af2a"
+    },
+    "dark": {
+      "width": 1440,
+      "height": 930,
+      "hash": "cdb7fe4a5026087681fa669e75772ad48704a6c072d3d97c2042ba4697011b93"
+    }
+  },
+  "files": {
+    "components/roadmap-learning.tsx": "6ac0088b96b4ca5c408dade2b6b256941ea878a863b43903aff900d51d8bf846",
+    "app/book/nasdaq/page.tsx": "5077ab259764cbdad0ab9eb513251701c721aa1473e657bb02a97e8fb147252b"
+  }
+}

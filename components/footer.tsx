@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { siteConfig } from "@/lib/config";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Crown, Send } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -31,11 +32,11 @@ const ecosystem = [
 ];
 
 const social = [
-  { name: "X", href: "https://x.com/WiseInvest513", icon: "x.svg" },
+  { name: "X", href: siteConfig.personalContacts.x, icon: "x.svg" },
   { name: "YouTube", href: "https://www.youtube.com/@WiseInvest513", icon: "youtube.svg" },
   { name: "小红书", href: "https://www.xiaohongshu.com/user/profile/6373a8ba0000000024014988", icon: "xiaohongshu.svg" },
   { name: "哔哩哔哩", href: "https://space.bilibili.com/347066091", icon: "bilibili.svg" },
-  { name: "Telegram", href: "https://t.me/WiseInvest513Chat", icon: null },
+  { name: "Telegram", href: siteConfig.personalContacts.telegram, icon: null },
 ];
 
 const wechatImage = "/images/footer/qingbian-wechat.png";

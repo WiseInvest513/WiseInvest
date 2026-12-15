@@ -3,6 +3,7 @@
 import { useEffect, useState, useRef } from "react";
 import { Twitter, Youtube, Video, Instagram, MessageCircle, ArrowRight, ArrowUpRight, TrendingUp, BookOpen, Crown, Send, Globe2, History, type LucideIcon } from "lucide-react";
 import Link from "next/link";
+import { siteConfig } from "@/lib/config";
 import { WiseSiteLinks } from "@/components/wise-site-links";
 import { WiseWordmark } from "@/components/wise-wordmark";
 import siteStyles from "@/components/wise-sites.module.css";
@@ -72,7 +73,7 @@ const growthData = [
 
 // ─── 社媒数据 ──────────────────────────────────────────────
 const socials = [
-  { name: "Twitter / X",    count: socialCounts.twitter, label: "Followers",          Icon: Twitter,        pngPath: "https://cdn.simpleicons.org/x/000000",          color: "hover:border-slate-500 hover:shadow-slate-200",  cardTone: "border-slate-200 dark:border-slate-700/60 bg-slate-50/50 dark:bg-slate-900/40",    text: "text-slate-900 dark:text-slate-100", bg: "bg-slate-100 dark:bg-slate-800",       link: "https://x.com/WiseInvest513" },
+  { name: "Twitter / X",    count: socialCounts.twitter, label: "Followers",          Icon: Twitter,        pngPath: "https://cdn.simpleicons.org/x/000000",          color: "hover:border-slate-500 hover:shadow-slate-200",  cardTone: "border-slate-200 dark:border-slate-700/60 bg-slate-50/50 dark:bg-slate-900/40",    text: "text-slate-900 dark:text-slate-100", bg: "bg-slate-100 dark:bg-slate-800",       link: siteConfig.personalContacts.x },
   { name: "Little Red Book",count: socialCounts.xiaohongshu, label: "Followers",          Icon: Instagram,      pngPath: "https://cdn.simpleicons.org/xiaohongshu/FF2442", color: "hover:border-rose-500 hover:shadow-rose-100",    cardTone: "border-rose-100 dark:border-rose-800/40 bg-rose-50/35 dark:bg-rose-900/10",       text: "text-rose-500",                      bg: "bg-rose-50",                           link: "https://www.xiaohongshu.com/user/profile/6373a8ba0000000024014988" },
   { name: "YouTube",         count: socialCounts.youtube,  label: "Subscribers",        Icon: Youtube,        pngPath: "https://cdn.simpleicons.org/youtube/FF0000",     color: "hover:border-red-500 hover:shadow-red-100",      cardTone: "border-red-100 dark:border-red-800/40 bg-red-50/35 dark:bg-red-900/10",           text: "text-red-600",                       bg: "bg-red-50",                            link: "https://www.youtube.com/@WiseInvest513" },
   { name: "Bilibili",        count: socialCounts.bilibili, label: "Fans",               Icon: Video,          pngPath: "https://cdn.simpleicons.org/bilibili/00A1D6",    color: "hover:border-blue-400 hover:shadow-blue-100",    cardTone: "border-blue-100 dark:border-blue-800/40 bg-blue-50/35 dark:bg-blue-900/10",       text: "text-blue-500",                      bg: "bg-blue-50 dark:bg-blue-900/20",       link: "https://space.bilibili.com/347066091" },
@@ -105,7 +106,7 @@ const commitments: CommitmentItem[] = [
     desc: "在 X 等文字社媒平台持续分享市场资讯、公司观察与投资思考。围绕美股、加密货币与资金出海，讲清发生了什么、为什么值得关注，让每一次阅读都成为理解市场的起点。",
     outcome: "从获取信息，到建立自己的判断。",
     action: "关注文字更新",
-    href: "https://x.com/WiseInvest513",
+    href: siteConfig.personalContacts.x,
   },
   {
     icon: Video,
@@ -343,7 +344,7 @@ export default function AboutMe() {
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 items-center gap-2 pt-2">
-                <a href={getSafeExternalUrl("https://x.com/WiseInvest513")} target="_blank" rel="noopener noreferrer" data-site-action
+                <a href={getSafeExternalUrl(siteConfig.personalContacts.x)} target="_blank" rel="noopener noreferrer" data-site-action
                   className="inline-flex items-center justify-center whitespace-nowrap gap-2 px-4 py-2 md:py-2.5 rounded-lg font-semibold text-xs md:text-sm transition-colors">
                   <Twitter className="w-4 h-4" /> 关注我
                 </a>
@@ -656,12 +657,21 @@ export default function AboutMe() {
       <section className="py-10 md:py-20 bg-white dark:bg-slate-900/50">
         <div className="max-w-3xl mx-auto px-4 md:px-6 text-center">
           <h3 className="text-2xl md:text-3xl font-black text-slate-900 dark:text-slate-50 mb-3">想要建立商务合作？</h3>
-          <p className="text-slate-500 dark:text-slate-400 mb-8">无论是项目推广、工具开发还是深度投研，欢迎随时通过推特联系我</p>
-          <a href={getSafeExternalUrl("https://x.com/WiseInvest513")} target="_blank" rel="noopener noreferrer"
-            data-site-action className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-bold transition-colors">
-            <Twitter className="w-4 h-4" />
-            <span>推特联系我</span>
-          </a>
+          <p className="mb-6 text-sm leading-relaxed text-slate-500 dark:text-slate-400 sm:text-base">
+            无论是项目推广、工具开发还是深度投研，<span className="inline-block">都可以通过推特或 Telegram 联系我。</span>
+          </p>
+          <div className="mx-auto grid max-w-sm grid-cols-1 gap-3 min-[360px]:grid-cols-2">
+            <a href={getSafeExternalUrl(siteConfig.personalContacts.x)} target="_blank" rel="noopener noreferrer"
+              data-site-action className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-2 text-sm font-bold transition-colors sm:text-base">
+              <Twitter className="h-4 w-4" aria-hidden />
+              推特联系我
+            </a>
+            <a href={getSafeExternalUrl(siteConfig.personalContacts.telegram)} target="_blank" rel="noopener noreferrer"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-[var(--sample-blue-line)] bg-[var(--sample-blue-tint)] px-2 text-sm font-bold text-[var(--sample-blue-ink)] transition-colors hover:border-[var(--site-action)] sm:text-base">
+              <Send className="h-4 w-4" aria-hidden />
+              Telegram 联系我
+            </a>
+          </div>
         </div>
       </section>
 

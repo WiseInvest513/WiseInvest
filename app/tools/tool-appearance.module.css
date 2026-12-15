@@ -94,11 +94,15 @@
   padding: 26px clamp(16px, 3vw, 36px) 68px;
 }
 
+.catalog > header { grid-column: 2; }
+
 .catalogBody {
   min-width: 0;
 }
 
 .catalogNav {
+  grid-column: 1;
+  grid-row: 1 / span 2;
   position: sticky;
   top: 82px;
   padding: 10px;
@@ -152,6 +156,8 @@
   margin-top: 24px;
   scroll-margin-top: 86px;
 }
+
+.category:first-child { margin-top: 0; }
 
 .categoryHeader {
   display: flex;
@@ -252,7 +258,10 @@
     padding-top: 14px;
   }
 
+  .catalog > header, .catalogNav { grid-area: auto; }
+
   .catalogNav {
+    padding: 5px;
     position: static;
   }
 
@@ -264,10 +273,10 @@
     clip-path: inset(50%);
   }
 
-  .catalogNav nav {
-    display: flex;
-    flex-wrap: wrap;
-  }
+  .catalogNav nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .navButton { gap: 5px; min-height: 40px; justify-content: center; padding: 7px 2px; font-size: 12px; }
+  .navButton span { margin: 0; min-width: auto; }
+  .catalogBody { padding-top: 8px; }
 
   .hero {
     gap: 12px;
@@ -282,6 +291,10 @@
   .frame {
     padding-top: 16px;
   }
+}
+
+@media (max-width: 359px) {
+  .navButton svg { display: none; }
 }
 
 .workspace > :global(.min-h-screen),

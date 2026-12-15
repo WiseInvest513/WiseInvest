@@ -1,0 +1,52 @@
+{
+  "version": 2,
+  "skill": "5f4e9c21045aa7b382d349aa918b81ffd641eff679e36a05eda5ef2165e6b9bf",
+  "plan": {
+    "route": "/vip/apply",
+    "scene": "benefits",
+    "reference": "app/perk/page.tsx",
+    "files": [
+      "app/vip/apply/page.tsx",
+      "app/vip/apply/apply.module.css",
+      "app/vip/apply/platform-list.tsx",
+      "app/account/vip/binding-form.tsx"
+    ],
+    "focus": "有合作账户的访客进入申请页可以直接认出自己的券商或交易所。新用户看到去哪里了解开户，已提交的用户能回到会员中心查看进度。",
+    "action": "先选择一个合作平台，第二步按平台看申请条件、准备账户资料并登录填写。第三步展示核验状态入口。切换平台回到首步，保留原先从教程直接进来的平台参数。",
+    "palette": "沿用品牌蓝作为当前步骤和登录行动色，金色标注会员权益，券商和交易所用不同图标色区分，审核提示用浅底和深字。",
+    "artwork": "把网站已有的会员皇冠插图放在标题右侧，平台选择使用渠道的真实图标，缺少图标时使用中性类别标识。",
+    "mobile": "手机首屏缩短头图，将实际选择放在前面。平台按两列排并提供搜索，未开户和查询进度的入口无需翻到页面底部，检查窄屏、长名、深色。",
+    "secondReference": "app/account/vip/platform-picker.tsx"
+  },
+  "observations": {
+    "hierarchy": "首屏的任务是选择已开户的平台。三步进度、券商和交易所的选择、搜索及查看进度优先展示。打开具体平台后只显示该账户的条件、资料和下一步，访客无需操作空表单。",
+    "colors": "蓝色区分当前步骤和登录操作，已完成的步骤显示绿色对勾。券商蓝和交易所绿按类分组，浅金底提示合约风险，条件跟随各自的平台。",
+    "graphics": "沿用玻璃皇冠、书和对话插图，将原先占据大半屏的入口压到标题右侧，手机进一步缩小。两类 BIT 按证券和交易所分组，分别保留完整名称和品牌图标。",
+    "responsive": "在 320、360、390、768、910、1024 和 1440 宽度实测，页面均无横向滚动。手机双列显示，银河证券 A 股打新保留完整名称。深色背景下图标、步骤和条件说明清楚。",
+    "interaction": "用键盘搜索并选中 BBAE，核对开户条件，切换至海妖后仅显示邀请任务。登录地址保留所选平台，返回后仍为海妖。检查了无结果、无效参数、其他平台、申请进度以及手机开户指南。没有提交真实资料。",
+    "comparison": "与券商福利页相同，头图居右，按类别和真实平台图标定位。对照原有平台选择器，将搜索和选项放到首屏，手机直接呈现两个一排的入口，保留开户说明和查进度入口。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "hash": "21d16650652a1179aa34b45d7bb92d0c564eaac59945d2f72a32bcf325fddc9a"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 900,
+      "hash": "cf07693ea8742adf45f510d270d835ebd793309e659a1ff9a993f00ebc231285"
+    },
+    "dark": {
+      "width": 390,
+      "height": 900,
+      "hash": "67021a0dfceb1197eac58391d1a551eb01b63377c23576c851d1fc1f03d0c5fa"
+    }
+  },
+  "files": {
+    "app/vip/apply/page.tsx": "e79d2cf44c947617c55b21dfdc84da7ae250c4c0c2f417666266f2ed3b07aa5f",
+    "app/vip/apply/apply.module.css": "619cf70562dce7a0b630e8518cde7dc0f1fb1c6559c369e5f34a990db1591c8c",
+    "app/vip/apply/platform-list.tsx": "31069ce49e6d30d1fe9503c02182cba93aece396b2afa89869130b22cc4d5dc8",
+    "app/account/vip/binding-form.tsx": "b0be833811959a5b4d132445d691865d8472dcf58bcd3b5d91ac1c81d63a0f37"
+  }
+}

@@ -3,25 +3,19 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import {
-  ArrowLeft,
   ArrowRight,
   BookOpen,
-  Building2,
   Crown,
   CheckCircle2,
   CircleHelp,
   ExternalLink,
-  Globe2,
   Landmark,
   MessageCircle,
-  Network,
   ShieldCheck,
   Sparkles,
   Star,
   Ticket,
-  TrendingUp,
   Users,
-  type LucideIcon,
 } from "lucide-react";
 import { ResourceIcon } from "@/components/ui/resource-icon";
 import { siteConfig } from "@/lib/config";
@@ -42,7 +36,7 @@ import { WechatContactButton } from "./wechat-contact-button";
 import { WechatQrImage } from "@/components/wechat-qr-image";
 import { ProtectedContentLink } from "@/components/content-access-gate";
 import { isWiseInvestHref } from "@/lib/content-access";
-import { VipDiscoveryCard } from "@/components/vip-discovery-card";
+import { SectionIntro } from "./section-intro";
 import vipEntry from "@/components/vip-entry.module.css";
 import styles from "./section-intro.module.css";
 import { BrokerSearchAnswer, BrokerSearchFaq } from "./broker-search-answer";
@@ -57,15 +51,6 @@ function ProductVipLink({ product }: { product: Perks2Product }) {
     <span className={vipEntry.crown} aria-hidden="true"><Crown size={14} /></span>{VIP_JOIN_LABEL}
   </Link>;
 }
-
-const sectionIcons: Record<string, LucideIcon> = {
-  bank: Landmark,
-  crypto: Network,
-  broker: Building2,
-  ipo: TrendingUp,
-  "global-access": Globe2,
-  "other-resources": Sparkles,
-};
 
 const formatCount = (value: number) =>
   value >= 1000 ? `${(value / 1000).toFixed(1)}k` : String(value);
@@ -327,6 +312,7 @@ function ProductCard({
       className={`${styles.productCard} group relative flex h-full scroll-mt-28 flex-col p-4 md:p-5 ${
         wide ? "min-h-[176px] lg:col-span-2" : "min-h-[244px]"
       }`}
+      data-list-lift="card"
     >
       <div
         className={`flex shrink-0 items-start justify-between gap-4 ${
@@ -926,8 +912,6 @@ export default async function Perks2SectionPage(
   const section = getPerks2Section(slug);
   if (!section) notFound();
 
-  const Icon = sectionIcons[section.slug] ?? Sparkles;
-  const slotCount = section.subcategories.reduce((sum, subcategory) => sum + subcategory.slots, 0);
   const shouldShowCexRewardDialog = section.slug === "crypto";
   const cexProducts = (section.subcategories.find((subcategory) => subcategory.slug === "uex-exchange")?.products ?? [])
     // BIT is a securities account; keep its deposit reward out of the exchange comparison.
@@ -949,62 +933,7 @@ export default async function Perks2SectionPage(
     <div className={styles.page}>
       {shouldShowCexRewardDialog && <CexRewardDialog />}
       <main className={styles.frame}>
-        <div className="mb-4">
-          <Link
-            href="/perk"
-            className={styles.backLink}
-          >
-            <ArrowLeft className="h-4 w-4" />
-            福利中心
-          </Link>
-        </div>
-
-        <section className={`${styles.hero} mb-6`}>
-          <div className={styles.layout}>
-            <div className={styles.introduction} data-sample-tone={section.slug === "crypto" ? "orange" : "blue"}>
-              <div className={`${styles.heroIcon} mb-5`}>
-                <Icon className="h-6 w-6" aria-hidden />
-              </div>
-              <h1 className={styles.title}>
-                {section.pageTitle ?? section.title}
-              </h1>
-              <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">
-                {section.summary}
-              </p>
-              <p className={styles.categoryCount}>{section.subcategories.length} 个方向<span>·</span>{slotCount} 个产品入口</p>
-            </div>
-
-            <div className={styles.directions}>
-              <div className={styles.directionsHeader}>
-                <div>
-                  <h2 className="text-xl font-black text-slate-950 dark:text-white">
-                    {section.title}产品入口
-                  </h2>
-                </div>
-              </div>
-
-              <div className={styles.directionList} data-columns={section.subcategories.length > 3 ? "two" : "one"}>
-                {section.subcategories.map((subcategory) => (
-                  <a
-                    key={subcategory.slug}
-                    href={`#${subcategory.slug}`}
-                    className={styles.direction}
-                  >
-                      <span className={styles.directionNumber} aria-label={`${subcategory.slots} 个产品入口`}>
-                        {subcategory.slots}
-                      </span>
-                      <div className={styles.directionCopy}>
-                        <h3>{subcategory.title}</h3>
-                        <span>{subcategory.description}</span>
-                      </div>
-                      <ArrowRight size={16} aria-hidden="true" />
-                  </a>
-                ))}
-              </div>
-            </div>
-            <VipDiscoveryCard context={section.slug === "broker" ? "broker" : "products"} variant="rail" className={styles.vip} />
-          </div>
-        </section>
+        <SectionIntro section={section} />
 
         {section.slug === "crypto" && (
           <div className="mb-5 flex flex-col justify-end gap-2 sm:flex-row">

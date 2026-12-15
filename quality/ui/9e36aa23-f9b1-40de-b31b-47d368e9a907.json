@@ -1,0 +1,58 @@
+{
+  "version": 2,
+  "skill": "5f4e9c21045aa7b382d349aa918b81ffd641eff679e36a05eda5ef2165e6b9bf",
+  "plan": {
+    "route": "/questions/ppi",
+    "scene": "learning",
+    "reference": "app/questions/featured-questions.tsx",
+    "files": [
+      "app/questions/[slug]/page.tsx",
+      "app/questions/[slug]/examples.tsx",
+      "app/questions/[slug]/topic.module.css",
+      "app/questions/questions.module.css",
+      "app/questions/market-connections.tsx",
+      "app/questions/market-connections.module.css",
+      "app/preview-terms/[slug]/page.tsx"
+    ],
+    "focus": "为从搜索、问答中心或文章进入的词条读者，首屏展示直接回答、可核对的实例和出处。C2C 按付款状态辨认订单，PPI 切换月份比较相同时间范围的两种口径。",
+    "action": "从案例进入对应教程或市场手记。目录定位常见问题和来源，侧栏按词条匹配日历、数据、教程，提供问答检索。现有八个词条共用布局，旧的本地样稿地址回到对应的正式路径。",
+    "palette": "白底深墨字，C2C 以杏橙和暖金标出待处理订单，完成后换为松绿。PPI 使用紫罗兰和青绿表示两组数据，品牌蓝只保留主要动作和站内链接。",
+    "artwork": "分类小图标和平台标志帮助辨认主题，状态使用钱包、时钟和对勾配文字。宏观统计保留刻度一致的双条和带正号百分比。",
+    "mobile": "窄屏适配标题与状态选项，优先显示解答和主要按钮，辅助目录收起。检验 320、390、平板、桌面和深色可读性。",
+    "secondReference": "app/learning-page.tsx"
+  },
+  "observations": {
+    "hierarchy": "词条首屏呈现短问题、直接回答和一个可操作的例子。C2C 按付款状态进入具体教程章节，PPI 先比较两种统计口径，紧接当期手记。其余词条的讲解和例子取自对应问答。",
+    "colors": "桌面和手机中，C2C 付款前、等待和已完成分用紫、橙、绿，选中线和文字同时变化。宏观读数用紫色与青绿色区分口径，财报和跨境词条用绿色与青色，蓝色留给链接和主要动作。",
+    "graphics": "站内分类图标和平台标志配合主题文字。两条 PPI 横柱沿用相同比例，年份、月份、历史示例、季调环比及两项百分数同时可见。",
+    "responsive": "桌面右侧显示查词、目录及跟踪入口，窄屏先读原文与示例再看延伸链接。实测 320、390、768、1024、1440 无横向溢出，手机不同订单状态文字完整，深色模式下图表数值和选中状态清楚。",
+    "interaction": "原来的两个本地样稿地址都跳到无后缀词条。手机和桌面切换三种状态，核对目标锚点并打开未放币申诉步骤。键盘选择 9 月后再切到 10 月，进入 PPI 手记，返回展开问答，用侧栏搜索 PPI。",
+    "comparison": "沿用问答中心的面包屑和关键词索引，单个词条把搜索放到辅助栏。对照学习页让步骤与教程链接相邻，用同一套分类图标和纸面样式区分主题。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "hash": "e75825c7f334e2cd17a68d7ab6956621825bea8edfbd96f9b1b84c1fbabf9c19"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 900,
+      "hash": "a16b9746c465ffef2c8d8498d2bfd81409d6cb1c226dd4384b8192211b4fa5e1"
+    },
+    "dark": {
+      "width": 1440,
+      "height": 900,
+      "hash": "a0719fc86eabd7a084ca68de8ac6f1717d5bb03c55bb82a8abb3fc6118bcde98"
+    }
+  },
+  "files": {
+    "app/questions/[slug]/page.tsx": "2c6d57a036e4cf279ddec4178cc6249b59e3195bbf8cd2135eb00dfba013f785",
+    "app/questions/[slug]/examples.tsx": "3f132b0815474843a2226241d06b7bdc5b155430e45e4bbac6d333476c0e36ec",
+    "app/questions/[slug]/topic.module.css": "b839df2d25afc74e0f3555c1b3f0b460eadad3adbc25e45d1da9780daa098a99",
+    "app/questions/questions.module.css": "2ee12644cae73eb07a303da81554d5d26f491fd276eb11028e39c293b8a7c4ca",
+    "app/questions/market-connections.tsx": "0e4ebc65a7f7803ac94f6d83b8713c717a6ff401e1c8c02fc69c5b597c8d5dd7",
+    "app/questions/market-connections.module.css": "92effe4301618cdcda8c4fc58552a2928a4cb530ec86697721aae4847e86d1e8",
+    "app/preview-terms/[slug]/page.tsx": "795f8c8e96b5b50046988fcfec190c1cb19826ddb6e4342a853b984554b9d5d3"
+  }
+}

@@ -30,6 +30,7 @@ export function updateArticleLibrarySearch(search: string, patch: Partial<{ q: s
 type FilterableArticle = { id: string; title: string; summary: string; categoryId: string; subcategoryId?: string; date?: string; readTime?: number };
 type FilterOptions = {
   query?: string;
+  linkedArticleIds?: readonly string[];
   topic?: string;
   categoryId?: string;
   taxonomyId?: string;
@@ -58,7 +59,7 @@ export function filterArticleLibrary<T extends FilterableArticle>(articles: read
     id: article.id, articleId: article.id, label: article.title, description: article.summary,
     searchText: `${article.categoryId} ${options.categoryNames?.[article.categoryId] ?? ""}`,
     group: "文章教程" as const, priority: 70, article,
-  })), query, { preview: false }).items.map(item => item.article) : eligible;
+  })), query, { preview: false, linkedIds: options.linkedArticleIds }).items.map(item => item.article) : eligible;
   const date = (article: T) => {
     const value = Date.parse(article.date ?? "");
     return Number.isFinite(value) ? value : -Infinity;

@@ -5,7 +5,10 @@ import { getPublicPlans } from "@/lib/content-plans";
 import { useMemo, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, CheckCircle2, Layers2, NotebookPen, RefreshCw, Search, SlidersHorizontal, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, CheckCircle2, Layers2, MessagesSquare, NotebookPen, RefreshCw, Search, SlidersHorizontal, X } from "lucide-react";
+import { LearningLinks } from "@/components/learning-links";
+import { useLearningLinks } from "@/components/use-learning-links";
+import type { LearningLink } from "@/lib/learning-links";
 import type { ArticleListItem } from "@/lib/articles";
 import { categories, subcategories } from "@/lib/articles-data";
 import { getArticleRoute } from "@/lib/article-routes";
@@ -19,7 +22,7 @@ import { filterArticleLibrary, getSeriesAvailability, type ArticleLibraryFilters
 import { getTopicLearning } from "@/lib/topic-learning";
 import { ProtectedContentLink } from "@/components/content-access-gate";
 import { ArticleCard } from "@/components/article-card";
-import { VipDiscoveryCard } from "@/components/vip-discovery-card";
+import { VipBenefitsCard } from "@/components/vip-benefits-card";
 import { ArticleLibraryGlyph } from "./article-library-glyph";
 import { getArticlePreviewTone } from "./article-preview-palette";
 import { SavedContentFavoriteButton } from "./saved-content-favorite-button";
@@ -95,7 +98,11 @@ function SeriesTile({ series, availability, priority }: {
   );
 }
 
-export function ArticleLibrary({ articles, view, categoryId, taxonomyId, subcategoryId, searchQuery, onSearchChange, showSearch = true, filterTopic = "", sortOrder = "", onFiltersChange }: ArticleLibraryProps) {
+export function SearchableArticleLibrary(props: ArticleLibraryProps) {
+  return <ArticleLibrary {...props} {...useLearningLinks(props.searchQuery)} />;
+}
+
+export function ArticleLibrary({ articles, view, categoryId, taxonomyId, subcategoryId, searchQuery, onSearchChange, showSearch = true, filterTopic = "", sortOrder = "", onFiltersChange, links = [], pending = false }: ArticleLibraryProps & { links?: LearningLink[]; pending?: boolean }) {
   const searchInput = useRef<HTMLInputElement | null>(null);
   const taxonomyNode = getTaxonomyNode(taxonomyId);
   const taxonomyDomain = taxonomyNode ? getDomainForNode(taxonomyNode.id) : undefined;
@@ -128,15 +135,25 @@ export function ArticleLibrary({ articles, view, categoryId, taxonomyId, subcate
   const latest = useMemo(() => filterArticleLibrary(articles, { sort: "newest" }).slice(0, 4), [articles]);
   const indexReading = (categoryId === "index" || taxonomyNode?.id === "etf") && !isSearching && indexLearningPath
     ? getSeriesReadingState(indexLearningPath, articles) : undefined;
+  const hasCategory = Boolean(category);
   const results = useMemo(() => filterArticleLibrary(articles, {
-    query, topic: isSearching || !category ? filterTopic : "", categoryId, taxonomyId, subcategoryId,
-    sort: sortOrder || (view === "all" && !category && !isSearching ? "newest" : ""), categoryNames,
+    query, topic: isSearching || !hasCategory ? filterTopic : "", categoryId, taxonomyId, subcategoryId,
+    linkedArticleIds: links.flatMap(link => link.articleId ? [link.articleId] : []),
+    sort: sortOrder || (view === "all" && !hasCategory && !isSearching ? "newest" : ""), categoryNames,
     defaultOrder: (categoryId === "index" || taxonomyNode?.id === "etf") ? indexLearningPath?.chapters.flatMap(chapter => chapter.articleId ? [chapter.articleId] : [])
       : (categoryId === "crypto" || taxonomyId === "crypto") ? ["crypto-first-steps", "crypto-buying-platforms", "crypto-c2c-funding", "crypto-spot-futures", "crypto-transfer-basics", "biance-guide", "okx-guide"] : undefined,
-  }), [articles, categoryId, taxonomyId, subcategoryId, query, isSearching, filterTopic, sortOrder, view]);
+  }), [articles, categoryId, hasCategory, taxonomyId, taxonomyNode?.id, subcategoryId, query, isSearching, filterTopic, sortOrder, view, links]);
   const title = isSearching ? "搜索结果" : category ? subcategory?.name ?? category.name : view === "series" ? "系列内容" : view === "all" ? "全部文章" : "文章中心";
+  const relatedLinks = isSearching && !filterTopic ? links.filter(link => link.kind !== "guide") : [];
+  const searchSummary = [
+    results.length > 0 && `${results.length} 篇文章`,
+    series.length > 0 && `${series.length} 个系列`,
+    relatedLinks.some(link => link.kind === "question") && "相关问答",
+    relatedLinks.some(link => link.kind === "story") && "市场手记",
+    relatedLinks.some(link => link.kind === "day") && "市场日历",
+  ].filter(Boolean).join("、");
   const description = isHome ? "找到你需要的内容，也可以从一个系列开始。"
-    : isSearching ? `找到 ${results.length} 篇文章、${series.length} 个系列`
+    : isSearching ? (searchSummary ? "找到 " + searchSummary : pending ? "正在查找相关内容…" : "试试股票代码、公司名或指标名称。")
     : view === "series" && !category ? "教程与专题集中阅读，按自己的问题选择内容。"
     : `${results.length} 篇文章，按自己的需要选择阅读。`;
   const showSeries = isHome || (view === "series" && !category) || (isSearching && series.length > 0);
@@ -188,7 +205,7 @@ export function ArticleLibrary({ articles, view, categoryId, taxonomyId, subcate
           </div>
           <div className={styles.libraryIntroduction} data-with-vip>
             <p className={styles.categoryDescription}><span className={styles.introEmoji} aria-hidden="true">📚</span><span>{taxonomyNode.description}</span></p>
-            <VipDiscoveryCard className={styles.introductionVip} />
+            <VipBenefitsCard compact source="category" className={styles.introductionVip} />
           </div>
         </div> : guide ? <div className={styles.categoryIntro}>
           <div className={styles.categoryIdentity} data-sample-tone={getArticlePreviewTone(categoryId)}>
@@ -213,9 +230,13 @@ export function ArticleLibrary({ articles, view, categoryId, taxonomyId, subcate
           </div>
           {headingArtwork && <div className={styles.libraryIntroduction} data-with-vip={showIntroductionVip || undefined}>
             {introduction}
-            {showIntroductionVip && <VipDiscoveryCard className={styles.introductionVip} />}
+            {showIntroductionVip && <VipBenefitsCard compact source="articles" className={styles.introductionVip} />}
           </div>}
         </div>}
+        {isHome && <nav className={styles.hubLinks} aria-label="问答与手记">
+          <Link href="/questions" prefetch={false} data-list-lift="tile"><MessagesSquare size={17} aria-hidden />问答中心</Link>
+          <Link href="/daily" prefetch={false} data-list-lift="tile"><NotebookPen size={17} aria-hidden />市场手记</Link>
+        </nav>}
         {showSearch && <div className={styles.search} role="search">
           <Search size={17} strokeWidth={1.5} aria-hidden="true" />
           <input ref={searchInput} type="search" value={searchQuery} onChange={event => onSearchChange(event.target.value)} aria-label="搜索文章、产品或系列" placeholder="搜索文章、产品或系列…" />
@@ -224,10 +245,12 @@ export function ArticleLibrary({ articles, view, categoryId, taxonomyId, subcate
       </header>
 
       {isHome && introduction}
+      <LearningLinks links={relatedLinks} />
       {!isSearching && (isHome || taxonomyDomain?.id === "us-stocks") && (
-        <nav className={styles.mobileMarketLinks} aria-label="市场动态">
+        <nav className={styles.mobileMarketLinks} aria-label="问答与市场动态">
+          <Link href="/questions" prefetch={false}><MessagesSquare size={16} aria-hidden />问答中心</Link>
           <Link href="/market-calendar" prefetch={false}><CalendarDays size={16} aria-hidden />市场日历</Link>
-          <Link href="/daily" prefetch={false}><NotebookPen size={16} aria-hidden />市场短文</Link>
+          <Link href="/daily" prefetch={false}><NotebookPen size={16} aria-hidden />市场手记</Link>
         </nav>
       )}
 
@@ -239,9 +262,9 @@ export function ArticleLibrary({ articles, view, categoryId, taxonomyId, subcate
             return <li key={heading}><Icon size={19} strokeWidth={1.6} aria-hidden="true" /><div><h3>{heading}</h3><p>{detail}</p></div></li>;
           })}
         </ul>
-      </section><VipDiscoveryCard context={categoryId === "broker" ? "broker" : "learning"} variant="panel" className={styles.categoryVip} /></div>}
+      </section><VipBenefitsCard compact source="category" className={styles.categoryVip} /></div>}
 
-      {!taxonomyNode && !guide && !showSeries && !isSearching && !showIntroductionVip && <div className={styles.vipRow}><VipDiscoveryCard /></div>}
+      {!taxonomyNode && !guide && !showSeries && !isSearching && !showIntroductionVip && <div className={styles.vipRow}><VipBenefitsCard compact source="category" /></div>}
 
       {indexReading && indexLearningPath && indexReading.publishedCount > 0 && (
         <section className={styles.indexLearning} aria-labelledby="index-learning-heading">
@@ -258,7 +281,7 @@ export function ArticleLibrary({ articles, view, categoryId, taxonomyId, subcate
           <ol className={styles.indexLearningSteps}>
             {indexReading.stages.map((stage, index) => (
               <li key={stage.id}>
-                <Link href={`${indexReading.overviewHref}#stage-${stage.id}`}>
+                <Link href={`${indexReading.overviewHref}#stage-${stage.id}`} data-list-lift="tile">
                   <span className={styles.indexStepNumber} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
                   <span><strong>{stage.title}</strong><small>{stage.chapters.filter(chapter => chapter.href).length} 篇文章 · 查看本阶段</small></span>
                   <ArrowUpRight size={15} aria-hidden="true" />
@@ -304,7 +327,7 @@ export function ArticleLibrary({ articles, view, categoryId, taxonomyId, subcate
               {!isSearching && <p>{isHome ? "从投资基础、指数投资或美股账户准备开始。" : "已发布的教程与专题，可以直接开始阅读。"}</p>}
             </div>
             <div className={styles.sectionHeadingActions}>
-              {!isSearching && !isHome && <VipDiscoveryCard />}
+              {!isSearching && !isHome && <VipBenefitsCard compact source="series-index" />}
               {isHome && <Link href="/articles?view=series" className={styles.quietLink}>全部系列 <ArrowRight size={16} strokeWidth={1.4} aria-hidden="true" /></Link>}
             </div>
           </div>
@@ -313,7 +336,7 @@ export function ArticleLibrary({ articles, view, categoryId, taxonomyId, subcate
           </div>
           {!isHome && plannedSeries.length > 0 && <details className={styles.plannedSeries} open={isSearching || undefined}>
             <summary>筹备中 <span>{plannedSeries.length} 个系列 · 查看内容规划</span></summary>
-            <div className={styles.plannedList}>{plannedSeries.map(item => <Link key={item.id} href={`/articles/series/${item.id}`} data-series={item.id}>
+            <div className={styles.plannedList}>{plannedSeries.map(item => <Link key={item.id} href={`/articles/series/${item.id}`} data-series={item.id} data-list-lift="row">
               <span><strong>{item.title}</strong><small>{item.description}</small></span>
               <span>{item.chapters.length} 个章节规划<ArrowUpRight size={15} aria-hidden="true" /></span>
             </Link>)}</div>
@@ -322,7 +345,7 @@ export function ArticleLibrary({ articles, view, categoryId, taxonomyId, subcate
         </section>
       )}
 
-      {showArticles && (
+      {showArticles && !(isSearching && !results.length && (pending || relatedLinks.length)) && (
         <section className={styles.articlesSection} aria-label={isHome ? "推荐阅读" : "文章列表"}>
           {isHome ? (
             <>
@@ -342,6 +365,7 @@ export function ArticleLibrary({ articles, view, categoryId, taxonomyId, subcate
                       href={articleHref(article)}
                       className={styles.articleRow}
                       data-sample-tone={getArticlePreviewTone(domain?.id)}
+                      data-list-lift="row"
                     >
                       <ArticleLibraryGlyph src={artwork} />
                       <div className={styles.articleRowCopy}>
@@ -393,8 +417,6 @@ export function ArticleLibrary({ articles, view, categoryId, taxonomyId, subcate
         </div>
         <div className={styles.articleGrid}>{latest.map(article => <ArticleCard key={article.id} article={article} variant="compact" />)}</div>
       </section>}
-
-      {isHome && <div className={styles.libraryAuxiliary}><VipDiscoveryCard compact /></div>}
     </div>
   );
 }

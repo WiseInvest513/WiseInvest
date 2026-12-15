@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { VipBenefitsCard } from "@/components/vip-benefits-card";
 import { ArrowLeft, ArrowRight, ArrowRightLeft, BookOpen, CreditCard, Database, Landmark, Scale, ShieldCheck, Ticket, UserRound, Wallet } from "lucide-react";
 import { ArticleCard } from "@/components/article-card";
 import { getArticleRoute } from "@/lib/article-routes";
@@ -9,6 +10,8 @@ import { getPlatformCategory, getPlatformHref, type Platform, type PlatformSecti
 import { PlatformTags } from "@/components/platform-tags";
 import type { PlatformInvitation } from "@/lib/platform-invitation";
 import type { PlatformProfile } from "@/lib/platform-profiles";
+import { getProductVipApplyHref } from "@/lib/article-vip-invitation";
+import { getRegistrationChannel } from "@/lib/registration-channels";
 import { getPlatformReview } from "@/lib/platform-reviews";
 import { getBrandWallet, getComparisonHref, getParentCollection } from "@/lib/platform-navigation";
 import { PlatformStart, PlatformReferral } from "./platform-referral";
@@ -74,7 +77,7 @@ function getTaskAppearance(section: PlatformSection, category: Platform["categor
 
 function ProductLink({ item }: { item: Platform }) {
   return <li>
-    <Link href={getPlatformHref(item.slug)} prefetch={false}>
+    <Link href={getPlatformHref(item.slug)} prefetch={false} data-list-lift="row">
       {item.slug === "antbank-hk"
         ? <span className={styles.relatedMark}><Landmark size={20} strokeWidth={1.7} aria-hidden /></span>
         : <Image src={item.icon} alt="" width={28} height={28} unoptimized />}
@@ -86,6 +89,8 @@ function ProductLink({ item }: { item: Platform }) {
 export function PlatformDetail({ platform, profile, mainHref, invitation, sections, siblings, related, seriesHref }: PlatformDetailProps) {
   const isBinance = platform.slug === "binance";
   const review = getPlatformReview(platform.slug);
+  const channel = platform.channelId && getRegistrationChannel(platform.channelId);
+  const applyHref = channel && getProductVipApplyHref(channel.name);
   const category = getPlatformCategory(platform.categoryId);
   const benefitSource = platform.channelId ?? (platform.slug === "starryblu" && invitation?.code ? "starryblu" : undefined);
   const overview = sections.flatMap(section => section.articles).find(article => article.id === platform.slug + "-review");
@@ -124,7 +129,7 @@ export function PlatformDetail({ platform, profile, mainHref, invitation, sectio
         {sections.map(section => {
           const { Icon, tone } = getTaskAppearance(section, platform.categoryId);
           const title = isBinance && section.id === "registration" ? "注册与安全" : section.title;
-          return <a href={`#${section.id}`} key={section.id} className={styles.task} data-tone={tone}>
+          return <a href={`#${section.id}`} key={section.id} className={styles.task} data-tone={tone} data-list-lift="tile">
             <span className={styles.taskIcon}><Icon size={22} strokeWidth={1.8} aria-hidden="true" /></span>
             <span className={styles.taskCopy}><strong>{title}</strong><span>{section.description}</span></span>
             <ArrowRight size={16} aria-hidden="true" className={styles.arrow} />
@@ -167,43 +172,47 @@ export function PlatformDetail({ platform, profile, mainHref, invitation, sectio
           })}
         </div>
 
-        <aside aria-label={benefitSource ? "使用说明、邀请福利与相关产品" : "使用说明与相关产品"} className={styles.side}>
-          <section className={styles.note} aria-labelledby={noteId}>
-            <ShieldCheck size={19} aria-hidden="true" />
-            <div>
-              <h3 id={noteId}>{isBinance ? "交易所和钱包要分开看" : "使用前先核对"}</h3>
-              <p>{isBinance ? "现货订单和平台余额在交易所查。链上地址与授权在 Web3 钱包查，转账前先确认你要收币的是哪一边。" : platform.note}</p>
-            </div>
-          </section>
-          {benefitSource && <PlatformReferral source={benefitSource} />}
-          {(siblings.length > 0 || wallet) && <section id="same-brand" className={styles.related} aria-labelledby="brand-title">
-            <h3 className={styles.heading} id="brand-title">同品牌产品</h3>
-            <ul className={styles.relatedList}>
-              {siblings.map(item => <ProductLink key={item.slug} item={item} />)}
-              {wallet && <li><Link href={wallet.href} prefetch={false}>
-                <span className={styles.relatedMark}><Wallet size={17} aria-hidden /></span>
-                <span>{wallet.name}</span><ArrowRight size={15} aria-hidden="true" className={styles.arrow} />
-              </Link></li>}
-            </ul>
-          </section>}
-          {!!related.length && <section className={styles.related} aria-labelledby="related-platforms">
-            <h3 className={styles.heading} id="related-platforms">{isBinance ? "其他交易所" : "相关产品"}</h3>
-            <ul className={styles.relatedList}>
-              {related.map(item => <ProductLink key={item.slug} item={item} />)}
-            </ul>
-          </section>}
-          <section className={styles.faq} aria-labelledby="platform-faq">
-            <h3 id="platform-faq" className={styles.heading}>常见问题</h3>
-            <h4>{profile.question}</h4>
-            <p>{profile.answer}</p>
-            <Link className={styles.textLink} href={`/platforms/questions#product-${platform.slug}`} prefetch={false}>查看产品问答<ArrowRight size={14} aria-hidden /></Link>
-            {review && <div className={styles.review}>
-              <strong>上次核对 · <time dateTime={review.checkedAt}>{review.checkedAt}</time></strong>
-              <p>{review.scope}</p>
-              {review.sources.map(source => <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer">{source.label} ↗</a>)}
-            </div>}
-          </section>
-        </aside>
+        <div className={styles.rail}>
+          <aside aria-label={benefitSource ? "使用说明、邀请福利与相关产品" : "使用说明与相关产品"} className={styles.side}>
+            <section className={styles.note} aria-labelledby={noteId}>
+              <ShieldCheck size={19} aria-hidden="true" />
+              <div>
+                <h3 id={noteId}>{isBinance ? "交易所和钱包要分开看" : "使用前先核对"}</h3>
+                <p>{isBinance ? "现货订单和平台余额在交易所查。链上地址与授权在 Web3 钱包查，转账前先确认你要收币的是哪一边。" : platform.note}</p>
+              </div>
+            </section>
+            {benefitSource && <PlatformReferral source={benefitSource} />}
+            {(siblings.length > 0 || wallet) && <section id="same-brand" className={styles.related} aria-labelledby="brand-title">
+              <h3 className={styles.heading} id="brand-title">同品牌产品</h3>
+              <ul className={styles.relatedList}>
+                {siblings.map(item => <ProductLink key={item.slug} item={item} />)}
+                {wallet && <li><Link href={wallet.href} prefetch={false} data-list-lift="row">
+                  <span className={styles.relatedMark}><Wallet size={17} aria-hidden /></span>
+                  <span>{wallet.name}</span><ArrowRight size={15} aria-hidden="true" className={styles.arrow} />
+                </Link></li>}
+              </ul>
+            </section>}
+            {!!related.length && <section className={styles.related} aria-labelledby="related-platforms">
+              <h3 className={styles.heading} id="related-platforms">{isBinance ? "其他交易所" : "相关产品"}</h3>
+              <ul className={styles.relatedList}>
+                {related.map(item => <ProductLink key={item.slug} item={item} />)}
+              </ul>
+            </section>}
+            <section className={styles.faq} aria-labelledby="platform-faq">
+              <h3 id="platform-faq" className={styles.heading}>常见问题</h3>
+              <h4>{profile.question}</h4>
+              <p>{profile.answer}</p>
+              <Link className={styles.textLink} href={`/platforms/questions#product-${platform.slug}`} prefetch={false}>查看产品问答<ArrowRight size={14} aria-hidden /></Link>
+              {review && review.sources.length > 0 && <details className={styles.review}>
+                <summary>资料来源</summary>
+                {review.sources.map(source => <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer" data-list-lift="row">{source.label} ↗</a>)}
+              </details>}
+            </section>
+          </aside>
+          <VipBenefitsCard source="platform" partner={applyHref && channel
+            ? { href: applyHref + "#application", broker: channel.kind === "broker" }
+            : undefined} />
+        </div>
       </div>
     </section>
 

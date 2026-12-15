@@ -281,7 +281,7 @@ function ReadingWorkspace({
                 ) : (
                   <div className={styles.seriesList}>
                     {visibleSeries.map((s) => (
-                      <article key={s.id} className={styles.seriesRow}>
+                      <article key={s.id} className={styles.seriesRow} data-list-lift="card">
                         <div className={styles.seriesTop}>
                           {s.cover && (
                             <Image src={s.cover} width={104} height={59} alt="" />
@@ -426,7 +426,7 @@ function ReadingWorkspace({
               ) : (
                 <div className={styles.siteList}>
                   {sites.map((site) => (
-                    <article key={site.id} className={styles.siteRow}>
+                    <article key={site.id} className={styles.siteRow} data-list-lift="card">
                       <div className={styles.siteTop}>
                         <span className={styles.siteIcon}>
                           <Globe2 size={24} />

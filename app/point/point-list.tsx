@@ -508,7 +508,7 @@ export function PointList({
             ) : (
               <div>
                 {(data.items as PointPreview[]).map((plan) => (
-                  <article className={s.previewItem} key={plan.id}>
+                  <article className={s.previewItem} key={plan.id} data-list-lift="card">
                     <div>
                       <div className={s.product}>
                         <span className={s.coin}>
@@ -564,7 +564,7 @@ export function PointList({
                 </div>
               </div>
             ) : (
-              <VipGate />
+              data.items.length > 0 && !error && <VipGate />
             )}
           </div>
           <ReferralRail />

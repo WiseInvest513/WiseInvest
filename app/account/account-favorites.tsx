@@ -231,7 +231,7 @@ export function AccountFavorites({ catalog, articleIndex, categories, preview }:
               : <div className={styles.savedList}>{visible.map(item => {
                 const kind = favoriteKind(item); const artwork = cover(item); const typeInfo = types.find(type => type.id === kind)!;
                 return <article className={styles.savedRow} key={item.id} data-favorite-kind={kind}>
-                  <Link className={styles.savedLink} href={item.href}>
+                  <Link className={styles.savedLink} href={item.href} data-list-lift="row">
                     {artwork ? <Image className={styles.cover} data-kind={kind} src={artwork} width={112} height={63} sizes="(max-width: 600px) 80px, 112px" alt="" /> : <span className={styles.coverFallback}><typeInfo.Icon size={24} aria-hidden="true" /></span>}
                     <div className={styles.savedCopy}><h3>{item.title}</h3>{item.summary && <p>{item.summary}</p>}<span className={styles.byline}><span className={styles.badge} data-kind={kind}>{typeInfo.label}</span><span>收藏于 {date(item.favoritedAt)}</span></span></div>
                   </Link>

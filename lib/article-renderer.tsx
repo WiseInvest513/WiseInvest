@@ -1,5 +1,7 @@
 "use client";
 import React from "react";
+import { Search } from "lucide-react";
+import { splitQuestionText } from "@/lib/question-keywords";
 import { ArticleImage } from "@/components/article-image";
 import { ArticleRegistrationCard } from "@/components/article-registration-card";
 import { ArticleVipInvitation } from "@/components/article-vip-invitation";
@@ -17,17 +19,40 @@ export { genUid } from "@/lib/article-uid";
 export { extractToc } from "@/lib/article-reading-location";
 
 // ─── Inline markdown (emphasis / code / link) ─────────────
-export function renderInline(text: string, allowLinks = true, mapHref?: (href: string) => string): React.ReactNode {
+function renderQuestionText(value: string, seen?: Set<string>) {
+  if (!seen) return value;
+  // Markdown has already handled links and http(s). Plain paths, bare domains
+  // and email addresses still need to remain copyable as one piece of text.
+  const address = /((?:[\w.+-]+@)?(?:[\w-]+\.)+[a-z]{2,}\b(?:[/?#][^\s，。；、！？）]*)?|(?<![\w/])(?:\.{1,2})?\/[^\s，。；、！？）]+)/i;
+  const parts = value.split(address).flatMap((part, i) =>
+    i % 2 ? [{ text: part }] : splitQuestionText(part, seen)
+  );
+  return parts.map(({ text, slug }) => slug ? (
+    <a
+      key={slug}
+      href={`/questions/${slug}`}
+      data-question-slug={slug}
+      aria-label={`查看问答：${text}`}
+      className="group/question inline-flex max-w-full items-start gap-0.5 rounded-sm align-baseline text-inherit hover:text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:hover:text-blue-300 dark:focus-visible:outline-blue-300"
+    >
+      <span className="min-w-0">{text}</span>
+      <Search aria-hidden="true" size={12} className="mt-[0.22em] shrink-0 text-blue-500 group-hover/question:text-blue-700 dark:text-blue-300 dark:group-hover/question:text-blue-200" />
+    </a>
+  ) : text);
+}
+
+export function renderInline(text: string, allowLinks = true, mapHref?: (href: string) => string, questionSlugs?: Set<string>): React.ReactNode {
   const parts: React.ReactNode[] = [];
+  const renderPlain = (value: string) => renderQuestionText(value, allowLinks ? questionSlugs : undefined);
   const renderEmphasis = (value: string) => /[\[*`]|https?:\/\//.test(value)
-    ? renderInline(value, allowLinks, mapHref)
-    : value;
+    ? renderInline(value, allowLinks, mapHref, questionSlugs)
+    : renderPlain(value);
   // A single-star opener cannot be part of a brand name, escaped text or a bold marker.
   const regex = /\[([^\]]+)\]\(([^)]+)\)|\*\*(.+?)\*\*|`(.+?)`|(https?:\/\/[^\s<>\]\)"']+[^\s<>,;.)\]"'])|(?<![\w*\\])\*(?![\s*])([^*\r\n]*?[^\s*\\])\*(?!\*)/g;
   let lastIdx = 0; let key = 0;
   let match: RegExpExecArray | null;
   while ((match = regex.exec(text)) !== null) {
-    if (match.index > lastIdx) parts.push(<span key={key++}>{text.slice(lastIdx, match.index)}</span>);
+    if (match.index > lastIdx) parts.push(<span key={key++}>{renderPlain(text.slice(lastIdx, match.index))}</span>);
     // Link labels can contain formatting or a URL, but never another anchor.
     if (match[1] != null) parts.push(allowLinks
       ? <a key={key++} href={mapHref ? mapHref(match[2]) : match[2]} target="_blank" rel="noopener noreferrer" className="[overflow-wrap:anywhere] text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors">{renderInline(match[1], false)}</a>
@@ -51,16 +76,17 @@ export function renderInline(text: string, allowLinks = true, mapHref?: (href: s
     } else if (match[6] != null) parts.push(<em key={key++}>{renderEmphasis(match[6])}</em>);
     lastIdx = match.index + match[0].length;
   }
-  if (lastIdx < text.length) parts.push(<span key={key++}>{text.slice(lastIdx)}</span>);
+  if (lastIdx < text.length) parts.push(<span key={key++}>{renderPlain(text.slice(lastIdx))}</span>);
   return <>{parts}</>;
 }
 
 // ─── Markdown Renderer ─────────────────────────────────────
-export function renderMarkdown(content: string, toc: { id: string; text: string; level: number }[], imageLayout?: string, linkedArticles: readonly ArticleLinkMetadata[] = [], linkedSeries: readonly ArticleSeriesLinkMetadata[] = [], mapHref?: (href: string) => string, vip?: { references?: readonly ArticleVipReference[]; invitation?: VipInvitation | null }) {
+export function renderMarkdown(content: string, toc: { id: string; text: string; level: number }[], imageLayout?: string, linkedArticles: readonly ArticleLinkMetadata[] = [], linkedSeries: readonly ArticleSeriesLinkMetadata[] = [], mapHref?: (href: string) => string, vip?: { references?: readonly ArticleVipReference[]; invitation?: VipInvitation | null }, questionSlugs = new Set<string>()) {
   const vipReferences = new Map(vip?.references?.map(reference => [reference.href, reference]));
   const unfoldImages = imageLayout === "expanded" || imageLayout === "full";
   const mapArticleHref = (href: string) => mapHref ? mapHref(canonicalArticleHref(href)) : canonicalArticleHref(href);
   const renderText = (text: string) => renderInline(text, true, mapArticleHref);
+  const renderProse = (text: string) => renderInline(text, true, mapArticleHref, questionSlugs);
   const lines = content.split("\n");
   const elements: React.ReactNode[] = [];
   const articlesByPath = new Map<string, ArticleLinkMetadata | ArticleSeriesLinkMetadata>(linkedArticles.flatMap(({ id, categoryId, title, summary, readTime, coverImage }) =>
@@ -78,16 +104,16 @@ export function renderMarkdown(content: string, toc: { id: string; text: string;
   while (i < lines.length) {
     const line = lines[i];
     const trimmed = line.trim();
+    // End-of-FAQ metadata separates answers from the article's closing links.
+    if (trimmed === "<!-- article-faq-end -->") {
+      i++;
+      continue;
+    }
 
     if (trimmed && !cardPattern.test(trimmed)) adjacentRegistrationHref = undefined;
 
     // Editorial placement after the relevant registration/opening steps.
     // This is optional reading chrome, never an automatic modal or a TOC item.
-    // Invisible boundary used to keep trailing cards out of FAQ structured data.
-    if (trimmed === "<!-- article-faq-end -->") {
-      i++; continue;
-    }
-
     if (trimmed === "<!-- wise-vip-invitation -->") {
       if (vip?.invitation && !vipShown) {
         elements.push(<div key={k++} data-reading-chrome><ArticleVipInvitation invitation={vip.invitation} /></div>);
@@ -311,7 +337,7 @@ export function renderMarkdown(content: string, toc: { id: string; text: string;
       while (i < lines.length && (lines[i].trim().startsWith("- ") || lines[i].trim().startsWith("* "))) { items.push(lines[i].trim().slice(2)); i++; }
       elements.push(
         <ul key={k++} data-markdown-list className="my-4 space-y-2 pl-5">
-          {items.map((it, j) => <li key={j} className="text-slate-700 dark:text-slate-300 text-[16px] leading-8 list-disc marker:text-amber-400">{renderText(it)}</li>)}
+          {items.map((it, j) => <li key={j} className="text-slate-700 dark:text-slate-300 text-[16px] leading-8 list-disc marker:text-amber-400">{renderProse(it)}</li>)}
         </ul>
       );
       continue;
@@ -326,7 +352,7 @@ export function renderMarkdown(content: string, toc: { id: string; text: string;
           {items.map((it, j) => (
             <div key={j} className="flex items-start gap-3">
               <span className="shrink-0 w-6 h-6 rounded-full bg-amber-400 text-white text-xs font-bold flex items-center justify-center mt-0.5">{j + 1}</span>
-              <span className="text-slate-700 dark:text-slate-300 text-[16px] leading-8 flex-1">{renderText(it)}</span>
+              <span className="min-w-0 text-slate-700 dark:text-slate-300 text-[16px] leading-8 flex-1">{renderProse(it)}</span>
             </div>
           ))}
         </div>
@@ -337,7 +363,7 @@ export function renderMarkdown(content: string, toc: { id: string; text: string;
     if (!trimmed) { elements.push(<div key={k++} data-markdown-spacer className="h-2" />); i++; continue; }
 
     elements.push(
-      <p key={k++} className="my-3 text-[16px] text-slate-600 dark:text-slate-400 leading-8">{renderText(trimmed)}</p>
+      <p key={k++} className="my-3 text-[16px] text-slate-600 dark:text-slate-400 leading-8">{renderProse(trimmed)}</p>
     );
     i++;
   }

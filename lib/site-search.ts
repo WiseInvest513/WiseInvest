@@ -1,7 +1,7 @@
 import { containsName, matchPlatformNames, normalizeSearchTerm as normalize, platformNames } from "./platform-identities";
 import { platforms, type Platform } from "./platforms";
 
-export type SearchGroup = "常用入口" | "产品专题" | "财富中心" | "新手问题" | "文章教程" | "福利产品" | "虚拟 U 卡" | "工具";
+export type SearchGroup = "常用入口" | "产品专题" | "财富中心" | "问答中心" | "市场动态" | "新手问题" | "文章教程" | "福利产品" | "虚拟 U 卡" | "工具";
 
 export type SearchEntry = {
   id: string;
@@ -14,10 +14,10 @@ export type SearchEntry = {
   articleId?: string;
 };
 
-const defaultGroups: SearchGroup[] = ["常用入口", "产品专题", "财富中心", "新手问题", "文章教程", "福利产品", "虚拟 U 卡", "工具"];
-const productGroups: SearchGroup[] = ["产品专题", "财富中心", "文章教程", "福利产品", "虚拟 U 卡", "新手问题", "工具", "常用入口"];
-const previewLimits: Record<SearchGroup, number> = { "产品专题": 3, "财富中心": 2, "文章教程": 5, "福利产品": 2, "虚拟 U 卡": 2, "新手问题": 2, "工具": 3, "常用入口": 2 };
-type SearchOptions = { preview?: boolean; expandedGroups?: SearchGroup[] };
+const defaultGroups: SearchGroup[] = ["常用入口", "问答中心", "市场动态", "产品专题", "财富中心", "新手问题", "文章教程", "福利产品", "虚拟 U 卡", "工具"];
+const productGroups: SearchGroup[] = ["产品专题", "财富中心", "文章教程", "问答中心", "市场动态", "福利产品", "虚拟 U 卡", "新手问题", "工具", "常用入口"];
+const previewLimits: Record<SearchGroup, number> = { "问答中心": 3, "市场动态": 2, "产品专题": 3, "财富中心": 2, "文章教程": 5, "福利产品": 2, "虚拟 U 卡": 2, "新手问题": 2, "工具": 3, "常用入口": 2 };
+type SearchOptions = { preview?: boolean; expandedGroups?: SearchGroup[]; linkedIds?: readonly string[]; preferredGroup?: SearchGroup };
 export function matchSearchPlatforms(query: string): Platform[] {
   return matchPlatformNames(platforms, query, true);
 }
@@ -56,7 +56,9 @@ export function getSearchResults<T extends SearchEntry>(items: T[], query: strin
     ...platform.sections.filter(section => !section.shared).flatMap(section => section.articleIds)]));
   const mainArticleIds = new Set(matchedPlatforms.map(platform => platform.mainArticleId));
   const actions = actionTerms.filter(terms => terms.some(term => text.includes(term)));
-  const order = matchedPlatforms.length ? productGroups : defaultGroups;
+  const { preferredGroup } = options;
+  const order: SearchGroup[] = matchedPlatforms.length ? productGroups : preferredGroup
+    ? [preferredGroup, ...defaultGroups.filter(group => group !== preferredGroup)] : defaultGroups;
 
   const ranked = items.flatMap(item => {
     if (!text) return [{ item, score: item.priority }];
@@ -65,16 +67,17 @@ export function getSearchResults<T extends SearchEntry>(items: T[], query: strin
     const matches = highlightTerms.filter(term => haystack.includes(term));
     const isProduct = matchedPlatforms.some(platform => platform.slug === item.platformSlug);
     const isMember = Boolean(item.articleId && articleIds.has(item.articleId));
+    const linked = options.linkedIds?.includes(item.articleId ?? item.id);
     if (matchedPlatforms.length) {
       if (item.platformSlug && !isProduct) return [];
-      if (!isProduct && !isMember && !activeNames.some(name => containsName(haystack, name))) return [];
-    } else if (!matches.length) return [];
+      if (!linked && !isProduct && !isMember && !activeNames.some(name => containsName(haystack, name))) return [];
+    } else if (!linked && !matches.length) return [];
 
     const titleMatches = highlightTerms.filter(term => label.includes(term));
     const actionScore = actions.reduce((score, terms) => score + (terms.some(term => label.includes(term)) ? 90
       : terms.some(term => haystack.includes(term)) ? 15 : 0), 0);
     const mainBoost = !actions.length && item.articleId && mainArticleIds.has(item.articleId) ? 100 : 0;
-    return [{ item, score: item.priority + titleMatches.length * 20 + matches.length * 8 + actionScore + mainBoost + (isMember ? 60 : 0) + (isProduct ? 1000 : 0) }];
+    return [{ item, score: item.priority + titleMatches.length * 20 + matches.length * 8 + actionScore + mainBoost + (linked ? 80 : 0) + (isMember ? 60 : 0) + (isProduct ? 1000 : 0) }];
   }).sort((a, b) => b.score - a.score);
 
   // The same flattened order powers both rendering and Enter, so the first

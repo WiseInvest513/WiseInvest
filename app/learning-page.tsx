@@ -48,7 +48,7 @@ export function learningMetadata(href: string, title: string, description: strin
 
 export function LearningLink({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <Link className={styles.textLink} href={href} prefetch={false}>
+    <Link className={styles.textLink} href={href} prefetch={false} data-list-lift="row">
       {children}<ArrowRight size={15} aria-hidden="true" />
     </Link>
   );
@@ -102,6 +102,11 @@ export function LearningPage({ content, children }: { content: LearningPageConte
             </dl>
           </header>
 
+          <div className={styles.heroActions}>
+            <a className={styles.primary} data-site-action href={firstAction.href}>{firstAction.label}<ArrowDown size={15} aria-hidden="true" /></a>
+            <a className={styles.textLink} href={secondAction.href}>{secondAction.label}<ArrowDown size={15} aria-hidden="true" /></a>
+          </div>
+
           <figure className={styles.diagram} aria-labelledby="learning-example-title">
             <figcaption className={styles.diagramHeader}>
               <h2 id="learning-example-title">{diagram.title}</h2>
@@ -128,11 +133,6 @@ export function LearningPage({ content, children }: { content: LearningPageConte
             </ol>
             <p className={styles.diagramNote}>{diagram.note}</p>
           </figure>
-
-          <div className={styles.heroActions}>
-            <a className={styles.primary} data-site-action href={firstAction.href}>{firstAction.label}<ArrowDown size={15} aria-hidden="true" /></a>
-            <a className={styles.textLink} href={secondAction.href}>{secondAction.label}<ArrowDown size={15} aria-hidden="true" /></a>
-          </div>
         </div>
 
         {children}

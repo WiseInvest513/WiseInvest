@@ -67,7 +67,7 @@ export async function HomeBenefits() {
         <Link href="/articles/offers" prefetch={false}>查看当期活动 <ArrowRight size={13} aria-hidden="true" /></Link>
       </div>
       <div className={styles.campaignGrid}>
-        {campaigns.map(({ brand, channel, policy }) => <article key={policy.id} className={styles.campaign}>
+        {campaigns.map(({ brand, channel, policy }) => <article key={policy.id} className={styles.campaign} data-list-lift="card">
           <div className={styles.campaignBrand}>
             <Image src={channel.iconSrc} width={32} height={32} alt="" fetchPriority="low" />
             <div><h4>{brand}</h4><span>{policy.benefits.title}</span></div>
@@ -98,8 +98,8 @@ export async function HomeBenefits() {
           {exchanges.map(id => {
             const channel = registrationChannels[id];
             const entry = exchangeEntries.find(item => item.id === id);
-            return <li key={id}><Link href={entry?.href ?? channel.tutorial} prefetch={false}>
-              <Image src={channel.iconSrc} width={35} height={35} alt="" fetchPriority="low" />
+            return <li key={id}><Link href={entry?.href ?? channel.tutorial} prefetch={false} data-list-lift="row">
+              <Image src={channel.iconSrc} width={35} height={35} alt="" fetchPriority="low" data-lift-icon="" />
               <span><b>{channel.name}</b><small>邀请码 {channel.code}</small></span>
               <ArrowRight size={14} aria-hidden="true" />
             </Link></li>;
@@ -116,7 +116,7 @@ export async function HomeBenefits() {
             const card = virtualCardProducts.find(item => item.id === id);
             const benefits = articleRegistrationBenefits[brand];
             if (!card?.tutorialLink || !benefits) return null;
-            return <article key={id} className={styles.product}>
+            return <article key={id} className={styles.product} data-list-lift="row">
               <Link href={canonicalArticleHref(card.tutorialLink)} prefetch={false} className={styles.productHeading}>
                 <span className={styles.productPhoto}><Image src={image} width={120} height={67} alt={alt} sizes="120px" fetchPriority="low" /></span>
                 <span><h4>{card.name}</h4><small>{benefits.title}</small></span><ArrowRight size={14} aria-hidden="true" />
@@ -135,7 +135,7 @@ export async function HomeBenefits() {
             // Base benefits only; monthly bonuses remain in the dated section above.
             const benefits = articleRegistrationBenefits[channel.name];
             if (!benefits) return null;
-            return <article key={id} className={styles.product}>
+            return <article key={id} className={styles.product} data-list-lift="row">
               <Link href={channel.tutorial} prefetch={false} className={styles.productHeading}>
                 <Image src={channel.iconSrc} width={42} height={42} alt="" className={styles.brokerLogo} fetchPriority="low" />
                 <span><h4>{channel.name}</h4><small>开户与费用说明</small></span><ArrowRight size={14} aria-hidden="true" />

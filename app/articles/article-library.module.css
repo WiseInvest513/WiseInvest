@@ -52,8 +52,9 @@
 .categoryLearning { padding: 18px 22px; border: 1px solid #e9e7e1; border-radius: 12px; background: #fcfcfb; }
 .categoryLearningLayout { display: grid; gap: 18px; align-items: stretch; }
 .categoryLearningLayout > .categoryLearning { min-width: 0; }
-.categoryVip { justify-self: end; align-self: stretch; }
+.categoryVip { justify-self: end; align-self: center; }
 .vipRow { display: flex; justify-content: flex-end; margin-bottom: 20px; }
+.sectionHeadingActions:has(> [data-vip-benefits-card]) { width: min(360px, 100%); }
 .sectionHeadingActions { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex: 0 1 360px; min-width: 0; }
 @media (min-width: 1280px) {
   .categoryLearningLayout { grid-template-columns: minmax(0, 1fr) 320px; }
@@ -559,14 +560,6 @@
   }
 }
 
-.libraryAuxiliary {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 30px;
-  padding-top: 22px;
-  border-top: 1px solid var(--library-line);
-}
-
 .libraryGlyph {
   --glyph-size: 34px;
   --glyph-tint: var(--sample-tone-tint, var(--sample-blue-tint));
@@ -983,10 +976,27 @@
   :global([data-article-appearance="silver"]) .categoryHeader,
   .taxonomyLandingHeader { padding: 12px; }
   .taxonomyDomainCard { padding: 14px; }
+
+  /* Keep the first result in view when the benefits entry moves under the introduction. */
+  .libraryIntroduction[data-with-vip] { gap: 10px; }
+  .library:has(.introductionVip) .categoryHeader { margin-bottom: 14px; }
+  .library:has(.introductionVip) .filterBar { padding: 10px 12px; margin-block: 14px; }
+  .library:has(.introductionVip) .filterControls:has(.filterField:only-child) { flex-basis: 170px; }
+  .library:has(.introductionVip) .filterBar + .articlesSection { margin-top: 16px; }
+  .library:has(.introductionVip) .subcategories { margin: -8px 0 14px; padding-bottom: 5px; gap: 2px 18px; }
 }
 
+.hubLinks { display: flex; align-items: center; gap: 12px; margin-right: auto; }
+.hubLinks a {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 40px; padding: 0 14px; border-radius: 10px;
+  color: var(--sample-link); font-size: 14px; font-weight: 650;
+  background: var(--sample-paper); border: 1px solid var(--sample-line);
+}
+.hubLinks a:last-child svg { color: var(--sample-green-ink); }
 .mobileMarketLinks { display: none; }
 @media (max-width: 1023px) {
+  .hubLinks { display: none; }
   .mobileMarketLinks { display: flex; gap: 10px; margin-top: 12px; }
   .mobileMarketLinks a {
     flex: 1;
@@ -1002,4 +1012,8 @@
     border: 1px solid var(--sample-line);
     border-radius: 10px;
   }
+}
+@media (max-width: 360px) {
+  .mobileMarketLinks { gap: 6px; }
+  .mobileMarketLinks a { gap: 4px; font-size: 13px; }
 }

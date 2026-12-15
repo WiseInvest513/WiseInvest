@@ -69,6 +69,7 @@ export function ArticleCard({ article, priority = false, variant = "default", hr
         className={styles.compactCard}
         aria-label={`阅读：${article.title}`}
         data-article-card="compact"
+        data-list-lift="card"
       >
         <div className={styles.compactLayout}>
           <div className={styles.compactMedia}>{thumbnail}</div>
@@ -100,6 +101,7 @@ export function ArticleCard({ article, priority = false, variant = "default", hr
       prefetch={false}
       className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_4px_18px_rgba(15,23,42,0.025)] transition-[border-color,box-shadow] hover:border-amber-300 hover:shadow-[0_12px_32px_rgba(15,23,42,0.07)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-amber-700"
       aria-label={`阅读：${article.title}`}
+      data-list-lift="card"
     >
       <div className="relative aspect-video shrink-0 overflow-hidden border-b border-slate-100 bg-slate-50 dark:border-slate-800 dark:bg-slate-950">
         {thumbnail}

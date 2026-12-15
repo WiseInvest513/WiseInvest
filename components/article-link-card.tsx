@@ -43,6 +43,7 @@ export function ArticleLinkCard({ article, href }: { article: ArticleLinkMetadat
       aria-label={`${action}：${article.title}`}
       data-article-link-card
       data-link-kind={series ? "series" : "article"}
+      data-list-lift="card"
     >
       <span className={styles.media} aria-hidden="true">
         {localCover && !imageFailed ? (

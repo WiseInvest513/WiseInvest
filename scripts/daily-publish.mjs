@@ -3,6 +3,8 @@ import { existsSync, lstatSync, readFileSync, realpathSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { isDeepStrictEqual } from "node:util";
+import { artworkKinds } from "./daily-artwork.mjs";
+import { verifyDailyReview } from "./daily-review.mjs";
 
 const notes = "lib/market-notes.json";
 const origin = "https://github.com/WiseInvest513/WiseInvest.git";
@@ -22,7 +24,7 @@ export function dailyFiles(before, after) {
     if (row.stage === "reaction" || row.stage === "review") continue;
     check(row.stage === "preview" || row.stage === "result", "未知 Daily 阶段");
     const stem = `public/images/daily/${slug}-${row.stage}`;
-    files.push(stem + "-cover.webp", stem + "-chart.webp");
+    files.push(...artworkKinds.map(kind => stem + "-" + kind + ".webp"));
   }
   check(new Set(files).size === files.length, "Daily 配图路径重复");
   return files;
@@ -62,6 +64,7 @@ function publish([base, flag, ...rest]) {
   const after = JSON.parse(readFileSync(notes, "utf8"));
   const files = dailyFiles(before, after);
   const snapshot = () => {
+    check(isDeepStrictEqual(JSON.parse(readFileSync(notes, "utf8")), after), "待发布稿件已变更");
     verifyDailyStatus(files, records(git("--no-optional-locks", "status", "--porcelain=v1", "-z", "-uall")));
     for (const file of files) {
       check(realpathSync(file) === resolve(file) && lstatSync(file).isFile(), "文件路径异常 " + file);
@@ -69,17 +72,19 @@ function publish([base, flag, ...rest]) {
     return files.length ? git("hash-object", "--", ...files) : "";
   };
   const hashes = snapshot();
+  const review = files.length && verifyDailyReview(base, before, after);
   const plan = { base, added: after.length - before.length, files, pushed: false };
   if (!flag || !files.length) return plan;
 
   check(remoteHead() === base, "远端 main 已变更，停止发布");
   run(process.execPath, "scripts/market-daily.mjs", "check");
-  run(process.execPath, "--test", "tests/market-calendar.test.mjs", "tests/market-daily.test.mjs");
+  run(process.execPath, "--test", "tests/market-calendar.test.mjs", "tests/market-daily.test.mjs", "tests/daily-publish.test.mjs", "tests/daily-review.test.mjs");
   check(existsSync("node_modules/.bin/tsc"), "缺少本地 TypeScript 依赖");
   run("npx", "tsc", "--noEmit");
   run("npm", "run", "build");
   guard(base);
   check(snapshot() === hashes && remoteHead() === base, "检查期间内容或远端 main 已变更");
+  check(verifyDailyReview(base, before, after) === review, "检查期间审稿记录发生变化");
   git("add", "--", ...files);
   const expected = [...files].sort();
   check(isDeepStrictEqual(records(git("diff", "--cached", "--name-only", "-z")).sort(), expected),
@@ -92,6 +97,7 @@ function publish([base, flag, ...rest]) {
     "提交与计划不符，停止推送");
   guard(commit);
   check(remoteHead() === base, "远端 main 已变更，保留临时提交 " + commit);
+  check(verifyDailyReview(base, before, after) === review, "提交期间审稿记录发生变化");
   run("git", "push", "origin", "HEAD:main");
   check(remoteHead() === commit, "已执行推送，远端回读与提交不符 " + commit);
   return { ...plan, commit, pushed: true };

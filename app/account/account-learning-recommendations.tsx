@@ -98,7 +98,7 @@ const topicAccount = {
 function RecommendationLinks({ items }: { items: InterestRecommendation[] }) {
   if (!items.length) return null;
   return <div className={styles.recommendationLinks}>{items.map(item => <Link href={item.href} key={item.id}
-    className={styles.recommendationLink} prefetch={false}>
+    className={styles.recommendationLink} prefetch={false} data-list-lift="row">
     {item.cover ? <Image src={item.cover} width={120} height={68} sizes="(max-width: 600px) 88px, 120px" alt="" />
       : item.kind === "platform" ? <span className={styles.platformIcon}><Building2 size={19} aria-hidden="true" /></span> : null}
     <span><small>{item.kind === "platform" ? "产品专题" : "学习文章"}</small><strong>{item.title}</strong></span>

@@ -13,6 +13,9 @@ import {
   FileText,
   Home,
   BookOpen,
+  MessagesSquare,
+  NotebookPen,
+  CalendarDays,
   Gift,
   CreditCard,
   Building2,
@@ -33,6 +36,7 @@ import { getArticleRoute } from "@/lib/article-routes";
 import { articleCategoryIcons } from "@/lib/article-icons";
 import { platforms, getPlatformHref, getPlatformCategory, getPlatformSearchText } from "@/lib/platforms";
 import { getSearchResults, type SearchEntry, type SearchGroup } from "@/lib/site-search";
+import { useLearningLinks } from "@/components/use-learning-links";
 import { getWealthSearchLinks } from "@/lib/wealth-methods";
 import { quickAnswerItems, starterPaths } from "@/lib/get-started";
 import { getSafeExternalUrl } from "@/lib/security/external-links";
@@ -62,6 +66,8 @@ const iconMap: Record<string, LucideIcon> = {
 const categoryNames = new Map(categories.map(category => [category.id, category.name]));
 const groupTones: Record<SearchGroup, string> = {
   "常用入口": "blue",
+  "问答中心": "blue",
+  "市场动态": "green",
   "产品专题": "blue",
   "财富中心": "orange",
   "新手问题": "green",
@@ -101,7 +107,6 @@ type SearchItem = SearchEntry & {
 const toolRoutes: Record<string, string> = {
   "dca-zone": "/DCA",
   "compound-calc": "/tools/compound-calculator",
-  "roi-calculator": "/tools/roi-calculator",
   "first-million": "/tools/first-million",
   "values-corrector": "/tools/values-corrector",
   "fear-greed": "/tools/fear-greed",
@@ -214,6 +219,16 @@ const quickItems: SearchItem[] = [
     searchText: "纳指 标普 纳斯达克 Nasdaq S&P 500 QQQ ETF 指数基金 定投 蓝皮书 电子书 PDF",
     priority: 89,
   },
+  {
+    id: "quick-daily", label: "市场手记", href: "/daily",
+    description: "按公司、指标、日期查找市场短文",
+    group: "常用入口", icon: NotebookPen, searchText: "Daily 日报 市场手记 市场短文", priority: 60,
+  },
+  {
+    id: "quick-calendar", label: "市场关注日历", href: "/market-calendar",
+    description: "按北京时间查询宏观数据和美股财报日程",
+    group: "常用入口", icon: CalendarDays, searchText: "投资日历 经济日历 财报日历", priority: 60,
+  },
 ];
 
 function isExternalUrl(href: string) {
@@ -264,11 +279,17 @@ export function SearchCommand({
   const lastPathnameRef = useRef(pathname);
   const opener = useRef<HTMLElement | null>(null);
   const [search, setSearch] = useState("");
+  const [selection, setSelection] = useState("");
+  const { links: learningLinks, pending } = useLearningLinks(open ? search : "");
   const [expandedGroups, setExpandedGroups] = useState<SearchGroup[]>([]);
   const [articles, setArticles] = useState<ArticleListItem[] | null>(null);
   const [articleLoadFailed, setArticleLoadFailed] = useState(false);
   const [loadAttempt, setLoadAttempt] = useState(0);
   const { guardHref, dialog: contentGateDialog } = useContentAccessGate();
+
+  useEffect(() => {
+    if (!open) setSelection("");
+  }, [open]);
 
   useEffect(() => {
     if (lastPathnameRef.current === pathname) return;
@@ -383,8 +404,21 @@ export function SearchCommand({
       const wealthItems: SearchItem[] = getWealthSearchLinks(search).map(item => ({
         ...item, icon: item.id === "wealth-mindset" ? BookOpen : Coins,
       }));
-      return getSearchResults([...searchItems, ...wealthItems], search, { expandedGroups });
-    }, [searchItems, search, expandedGroups],
+      const related: SearchItem[] = learningLinks.filter(link => link.kind !== "guide").map(link => ({
+        id: "learning-" + link.href, href: link.href, label: link.title,
+        group: link.kind === "question" ? "问答中心" : "市场动态",
+        icon: link.kind === "question" ? MessagesSquare : link.kind === "day" ? CalendarDays : NotebookPen,
+        description: link.meta ?? (link.kind === "question" ? "查看相关问答" : "查看当日日程"),
+        searchText: "", priority: 85,
+      }));
+      const linkedIds = learningLinks.map(link => link.articleId ?? "learning-" + link.href);
+      const first = learningLinks[0];
+      const preferredGroup = first?.kind === "story" ? "市场动态"
+        : first?.href.startsWith("/questions/") ? "问答中心" : undefined;
+      return getSearchResults([...searchItems, ...wealthItems, ...related], search, {
+        expandedGroups, linkedIds, preferredGroup,
+      });
+    }, [searchItems, search, expandedGroups, learningLinks],
   );
 
   const query = search.trim();
@@ -444,16 +478,18 @@ export function SearchCommand({
             }
           }}
         >
-          <Command label="全站搜索" shouldFilter={false} className={styles.palette}>
+          <Command label="全站搜索" shouldFilter={false} className={styles.palette}
+            value={selection || filteredItems[0]?.id || ""}
+            onValueChange={value => setSelection(value === filteredItems[0]?.id ? "" : value)}>
             <header className={styles.header}>
               <DialogTitle className={styles.title}>全站搜索</DialogTitle>
-              <DialogDescription className="sr-only">搜索文章、产品、福利或投资工具。</DialogDescription>
+              <DialogDescription className="sr-only">搜索文章、问答、市场手记、产品、福利或投资工具。</DialogDescription>
               <div className={styles.field}>
                 <CommandInput
                   className={styles.input}
-                  placeholder="搜索文章、产品、福利或工具"
+                  placeholder="搜索文章、问答、手记或产品"
                   value={search}
-                  onValueChange={value => { setSearch(value); setExpandedGroups([]); }}
+                  onValueChange={value => { setSearch(value); setSelection(""); setExpandedGroups([]); }}
                 />
               </div>
             </header>
@@ -466,7 +502,8 @@ export function SearchCommand({
                   ) : "正在加载文章…"}
                 </div>
               )}
-              {articles !== null && filteredItems.length === 0 && (
+              {articles !== null && !filteredItems.length && pending && <div role="status" className={styles.status}>正在查找相关内容…</div>}
+              {articles !== null && !pending && filteredItems.length === 0 && (
                 <div className={styles.empty}>
                   <SearchIcon size={22} aria-hidden="true" />
                   <p>没有找到相关内容</p>
@@ -500,6 +537,7 @@ export function SearchCommand({
                           data-search-result={item.id}
                           className={styles.result}
                           onSelect={() => void handleItemSelect(item)}
+                          data-list-lift="row"
                         >
                           <span className={styles.resultIcon} data-sample-tone={shortcutTones[item.id] ?? groupTones[group]} aria-hidden="true">
                             {item.imageSrc
@@ -527,7 +565,7 @@ export function SearchCommand({
                       <CommandItem
                         value={`expand-${group}`}
                         className={styles.expand}
-                        onSelect={() => setExpandedGroups(current => [...current, group])}
+                        onSelect={() => { setSelection(""); setExpandedGroups(current => [...current, group]); }}
                       >
                         展开其余 {totalCount - items.length} 条{group}
                       </CommandItem>

@@ -39,7 +39,9 @@ import { getArticleVipInvitation, getArticleVipReferences } from "@/lib/article-
 import { ArticleReleaseCountdown, type ArticleLimitedRelease } from "@/components/article-release-countdown";
 import { ArticleDirectory } from "./article-directory";
 import { accountRecommendationsHref } from "@/app/account/account-model";
-import { ArticleLibrary, type ArticleLibraryView } from "./article-library";
+import { SearchableArticleLibrary, type ArticleLibraryView } from "./article-library";
+import { LearningLinks } from "@/components/learning-links";
+import type { LearningLink } from "@/lib/learning-links";
 import styles from "./article-library.module.css";
 import readingStyles from "./article-reading.module.css";
 import { getArticleSeries, getSeriesOverviewHref, getSeriesReadingState, resolveSeriesResource, addSeriesReturnContext, type SeriesReturnContext } from "@/lib/article-series";
@@ -64,7 +66,7 @@ interface ArticlesPageProps {
   showAllArticles?: boolean;
   showSeries?: boolean;
   initialFaqs?: ArticleFaqItem[];
-  initialMarketLinks?: { title: string; href: string }[];
+  initialLearningLinks?: LearningLink[];
   limitedRelease?: ArticleLimitedRelease;
   lockedContent?: {
     reason: string;
@@ -145,7 +147,7 @@ function getTopicLinks(article: ArticleItem) {
 }
 
 function getVisibleArticleFaqs(article: ArticleItem | null, initialFaqs?: ArticleFaqItem[]) {
-  if (!article) return [];
+  if (!article || initialFaqs?.length === 0) return [];
   // In-article FAQ sections already render in the body; don't also print the
   // site-wide generic footer (e.g. "大陆用户注册交易所前要先看什么？") or
   // duplicate the same Q&A. FAQPage JSON-LD is built from the body in getArticleFaqs.
@@ -245,7 +247,7 @@ export function ArticlesContent({
   showAllArticles = false,
   showSeries = false,
   initialFaqs,
-  initialMarketLinks,
+  initialLearningLinks,
   lockedContent,
   limitedRelease,
 }: ArticlesPageProps = {}) {
@@ -376,7 +378,7 @@ export function ArticlesContent({
     // Do not retain its pre-refresh body in the initial useState cache.
     if (initialArticle?.id === selectedArticleId) return initialArticle;
     return allArticles.find(a => a.id === selectedArticleId) ?? null;
-  }, [activeLimitedRelease, allArticles, initialArticle, selectedArticleId, initialSeriesId]);
+  }, [allArticles, initialArticle, selectedArticleId]);
   const titleParts = selectedArticle?.title.match(/^(.+?[？?])(\s*)(\S.*)$/u);
   const selectedArticleHref = useMemo(
     () => selectedArticle ? getArticleHref(selectedArticle) : "",
@@ -446,11 +448,8 @@ export function ArticlesContent({
     ? [] : getArticleVipReferences(selectedContent ?? "", allArticles).filter(reference => reference.invitation.platform !== vipInvitation?.platform),
   [effectiveLockedContent, vipInvitation, selectedContent, allArticles]);
   const showNextStep = Boolean(readingNextStep && !effectiveLockedContent);
-  const topicLinks = useMemo(() => {
-    if (!selectedArticle) return [];
-    const links = getTopicLinks(selectedArticle);
-    return initialMarketLinks && initialArticleId === selectedArticle.id ? [...initialMarketLinks, ...links] : links;
-  }, [selectedArticle, initialArticleId, initialMarketLinks]);
+  const topicLinks = useMemo(() => selectedArticle ? getTopicLinks(selectedArticle) : [], [selectedArticle]);
+  const learningLinks = initialArticleId === selectedArticle?.id ? initialLearningLinks ?? [] : [];
   const guideProfile = selectedArticle?.guideProfile;
   const visibleFaqs = useMemo(
     () => getVisibleArticleFaqs(selectedArticle, selectedArticle?.id === initialArticleId ? initialFaqs : undefined),
@@ -559,6 +558,19 @@ export function ArticlesContent({
   };
 
   useEffect(() => {
+    // The normal chapter reset would otherwise undo Back on the nested reading pane.
+    const slug = window.history?.state?.wiseQuestionSlug;
+    if (typeof slug === "string" && /^[a-z0-9-]+$/.test(slug)) {
+      const term = contentRef.current?.querySelector<HTMLAnchorElement>(`a[data-question-slug="${slug}"]`);
+      if (term) {
+        const frame = requestAnimationFrame(() => {
+          term.scrollIntoView({ block: "center", behavior: "instant" });
+          term.focus({ preventScroll: true });
+          window.history.replaceState({ ...window.history.state, wiseQuestionSlug: null }, "");
+        });
+        return () => cancelAnimationFrame(frame);
+      }
+    }
     const anchorId = window.location.hash.slice(1);
     const anchor = anchorId ? document.getElementById(anchorId) : null;
     // Section links should open at their target instead of being reset to the article top.
@@ -587,10 +599,16 @@ export function ArticlesContent({
     const stageId = reading.stages[reading.currentStageIndex]?.id;
     return addSeriesReturnContext(resolveSeriesResource(href, series, stageId, initialMapRouteId).href, reading.returnTo);
   }, [seriesContext, initialMapRouteId]);
-  const renderedContent = useMemo(
-    () => articleBody ? renderMarkdown(articleBody, toc, selectedArticle?.imageLayout, allArticles, linkedSeries, mapSeriesLink, { references: vipReferences, invitation: vipInvitation }) : null,
-    [selectedArticle?.imageLayout, articleBody, toc, allArticles, linkedSeries, mapSeriesLink, vipReferences, vipInvitation]
-  );
+  const visibleLead = effectiveLockedContent ? "" : articleLead;
+  const { renderedLead, renderedContent } = useMemo(() => {
+    // Only the visible lead and body share first mentions, in reading order.
+    const seen = new Set<string>();
+    const render = (text: string, isLead: boolean) => text ? renderMarkdown(
+      text, isLead ? [] : toc, selectedArticle?.imageLayout, allArticles, linkedSeries, mapSeriesLink,
+      isLead ? undefined : { references: vipReferences, invitation: vipInvitation }, seen
+    ) : null;
+    return { renderedLead: render(visibleLead, true), renderedContent: render(articleBody, false) };
+  }, [selectedArticle?.imageLayout, visibleLead, articleBody, toc, allArticles, linkedSeries, mapSeriesLink, vipReferences, vipInvitation]);
 
   return (
     <div className={cn(styles.shell, immersiveStyles.reader, readingStyles.editorialReader)} data-article-reader>
@@ -618,6 +636,11 @@ export function ArticlesContent({
           ref={contentRef}
           className={cn(styles.content, immersiveStyles.pane, selectedArticle && !isSearching && readingStyles.pane)}
           aria-label="文章内容"
+          onClick={event => {
+            if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            const term = event.target instanceof Element && event.target.closest<HTMLAnchorElement>("a[data-question-slug]");
+            if (term) window.history.replaceState({ ...window.history.state, wiseQuestionSlug: term.dataset.questionSlug }, "");
+          }}
         >
           <div data-reading-chrome className={cn(styles.mobileBar, activeSeries && styles.seriesMobileBar, selectedArticle && !isSearching && mobileReadingStyles.readingBar)}>
             <button
@@ -737,9 +760,9 @@ export function ArticlesContent({
                 />
               )}
 
-              {articleLead && !effectiveLockedContent && (
+              {renderedLead && (
                 <div data-article-lead={selectedArticle?.id} className={cn("mt-6 md:mt-7", readingStyles.body)}>
-                  {renderMarkdown(articleLead, [], selectedArticle?.imageLayout, allArticles, linkedSeries, mapSeriesLink)}
+                  {renderedLead}
                 </div>
               )}
 
@@ -853,6 +876,7 @@ export function ArticlesContent({
                 </section>
               )}
 
+              {!!learningLinks.length && <div data-reading-chrome><LearningLinks links={learningLinks} /></div>}
               {!effectiveLockedContent && <ArticleCompletion key={selectedArticle.id} articleId={selectedArticle.id} bodyRef={readingBodyRef} paneRef={contentRef} />}
               {showNextStep && readingNextStep && (
                 <ArticleNextStep step={readingNextStep} mapHref={mapSeriesLink} favoriteHrefs={favoriteHrefs} favoriteBusy={favoritePending}
@@ -903,7 +927,7 @@ export function ArticlesContent({
               <div data-reading-chrome><ArticleVipFooter /></div>
             </article>
           ) : seriesContext && !isSearching ? <SeriesOverview {...seriesContext} articles={allArticles} /> : (
-            <ArticleLibrary
+            <SearchableArticleLibrary
               articles={allArticles}
               view={libraryView}
               categoryId={activeCategoryId}
@@ -966,7 +990,11 @@ export function ArticlesContent({
             </nav>
           </div>
           {readingNextStep && (
-            <ArticleReadingSidebar step={readingNextStep} links={topicLinks} mapHref={mapSeriesLink} />
+            <ArticleReadingSidebar step={readingNextStep} links={[
+              ...learningLinks.flatMap(link => link.kind === "story" || link.kind === "day"
+                ? [{ href: link.href, title: (link.kind === "story" ? "手记 · " : link.meta + " · ") + link.title }] : []),
+              ...topicLinks,
+            ]} mapHref={mapSeriesLink} />
           )}
         </aside>}
 

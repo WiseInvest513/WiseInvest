@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { VipBenefitsCard } from "@/components/vip-benefits-card";
 import { ArrowUpRight, BookOpen, Building2, ChartNoAxesCombined, ChevronRight } from "lucide-react";
 import { ArticleLinkCard, ArticleLinkCardGroup } from "@/components/article-link-card";
 import { getArticleRoute, getAllArticles, toArticleListItem } from "@/lib/articles";
@@ -27,18 +28,21 @@ function Reading({ reading }: { reading: DailyReading }) {
 
 type Context = ReturnType<typeof getDailyContext>;
 
-function MacroPanel({ macro }: { macro: NonNullable<Context["macro"]> }) {
+function MacroPanel({ macro, explained }: { macro: NonNullable<Context["macro"]>; explained: boolean }) {
+  const prices = explained ? macro.prices.filter(price => price.report) : macro.prices;
   return (
     <section className={styles.panel} id="indicators" aria-labelledby="indicator-title">
-      <h2 id="indicator-title"><span data-site-tile="" data-sample-tone="blue"><ChartNoAxesCombined aria-hidden /></span>{macro.heading}</h2>
-      <p>{macro.note}</p>
-      {macro.prices.length > 0 && (
+      <h2 id="indicator-title"><span data-site-tile="" data-sample-tone="blue"><ChartNoAxesCombined aria-hidden /></span>
+        {explained ? (prices.length ? "通胀数据对照" : "数据与延伸阅读") : macro.heading}
+      </h2>
+      {!explained && <p>{macro.note}</p>}
+      {prices.length > 0 && (
         <>
-          {macro.prices.some(item => item.report?.monthly) && (
+          {prices.some(item => item.report?.monthly) && (
             <div className={styles.priceKey}>往期数据 · 各月整体指数环比</div>
           )}
           <ul className={styles.prices} aria-label="通胀指标往期记录">
-            {macro.prices.map(({ code, name, note, tone, report }) => {
+            {prices.map(({ code, name, note, tone, report }) => {
               const monthly = report?.monthly;
               const content = <>
                 <span className={styles.code}>{code}</span>
@@ -47,12 +51,12 @@ function MacroPanel({ macro }: { macro: NonNullable<Context["macro"]> }) {
                   {monthly ? (
                     <span><time dateTime={monthly.period}>{Number(monthly.period.slice(5))} 月</time> <b>{monthly.change > 0 ? "+" : ""}{monthly.change}%</b></span>
                   ) : report && <span>{shortDate(report.date)} 日报</span>}
-                  <small>{note}</small>
+                  {!explained && <small>{note}</small>}
                 </span>
                 {report && <ChevronRight size={14} aria-hidden />}
               </>;
               return <li key={code} data-sample-tone={tone}>
-                {report ? <Link href={getMarketDayPath(report.date)} prefetch={false} title={report.title}>{content}</Link> : <div>{content}</div>}
+                {report ? <Link href={getMarketDayPath(report.date)} prefetch={false} title={report.title} data-list-lift="row">{content}</Link> : <div>{content}</div>}
               </li>;
             })}
           </ul>
@@ -77,7 +81,7 @@ function EarningsPanel({ earnings }: { earnings: NonNullable<Context["earnings"]
         <ul className={styles.companies}>
           {earnings.companies.map(({ symbol, name, href }) => (
             <li key={symbol}>
-              <a href={href} target="_blank" rel="noopener noreferrer">
+              <a href={href} target="_blank" rel="noopener noreferrer" data-list-lift="row">
                 <b>{symbol}</b><strong>{name === symbol ? "公司档案" : name}</strong>
                 <span>财报拆解 <ArrowUpRight size={14} aria-hidden /></span>
               </a>
@@ -94,14 +98,15 @@ function EarningsPanel({ earnings }: { earnings: NonNullable<Context["earnings"]
   );
 }
 
-export function DailyRelated({ priorities }: { priorities: CalendarEvent[] }) {
-  const { macro, earnings, earningsFirst } = getDailyContext(priorities);
+export function DailyRelated(props: { priorities: CalendarEvent[] } | { context: Context; explained: boolean }) {
+  const { macro, earnings, earningsFirst } = "context" in props ? props.context : getDailyContext(props.priorities);
   const reports = earnings && <EarningsPanel earnings={earnings} />;
   return (
     <aside className={styles.related} aria-label="相关数据与站内解读">
       {earningsFirst && reports}
-      {macro && <MacroPanel macro={macro} />}
+      {macro && <MacroPanel macro={macro} explained={"explained" in props && props.explained} />}
       {!earningsFirst && reports}
+      {"priorities" in props && (macro || earnings) && <VipBenefitsCard source="daily-report" />}
     </aside>
   );
 }

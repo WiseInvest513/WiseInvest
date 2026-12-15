@@ -50,6 +50,7 @@
 .tutorial a, .related a { display: inline-flex; }
 .tutorial a { min-height: 44px; }
 .tutorial a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.rail { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .guides { scroll-margin-top: 84px; }
 .reading a { display: block; padding: 16px 18px; }
 .reading a + a { border-top: 1px solid var(--sample-line); }

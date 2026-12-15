@@ -150,6 +150,7 @@ export default function VideoContentPage() {
                         ? "text-blue-700 dark:text-blue-400"
                         : "text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800/50"
                     )}
+                    data-list-lift="row"
                   >
                     <span className="text-base leading-none">{categoryEmoji[cat]}</span>
                     <span className="flex-1 text-left">{cat}</span>
@@ -177,6 +178,7 @@ export default function VideoContentPage() {
                                 ? "text-blue-800 dark:text-blue-300 bg-blue-50 dark:bg-blue-900/15 font-medium"
                                 : "text-slate-500 dark:text-slate-500 hover:text-slate-800 dark:hover:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/40"
                             )}
+                            data-list-lift="row"
                           >
                             {isActive && <span className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-6 bg-blue-400 rounded-r-full" />}
                             <span className="line-clamp-2 leading-snug">{video.title}</span>
@@ -244,6 +246,7 @@ export default function VideoContentPage() {
                     key={video.id}
                     onClick={() => selectVideo(video)}
                     className={`${styles.videoCard} group`}
+                    data-list-lift="card"
                   >
                     <div className="w-8 h-8 rounded-lg bg-red-100 dark:bg-red-900/30 flex items-center justify-center mb-3">
                       <Play className="w-4 h-4 text-red-500" fill="currentColor" />
@@ -299,6 +302,7 @@ export default function VideoContentPage() {
                           key={v.id}
                           onClick={() => selectVideo(v)}
                           className="w-full text-left group"
+                          data-list-lift="row"
                         >
                           <div className="flex gap-2 items-start">
                             <div className="w-5 h-5 rounded bg-red-100 dark:bg-red-900/30 flex items-center justify-center shrink-0 mt-0.5">

@@ -255,7 +255,7 @@ function CardRow({
   onOpenFee: (card: VirtualCardProduct) => void;
 }) {
   return (
-    <article className={styles.cardRow}>
+    <article className={styles.cardRow} data-list-lift="card">
       <div className="flex min-w-0 items-center gap-3">
         <ResourceIcon
           url={card.issuerUrl}

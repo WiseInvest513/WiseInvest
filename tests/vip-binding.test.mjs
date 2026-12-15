@@ -19,7 +19,7 @@ const identifiers = load('lib/vip/partner-identifier.ts');
 const status = load('lib/vip/status.ts');
 const contact = load('lib/vip/wechat-contact.ts');
 
-function setup({ enabled = true, existing = null, signedIn = true, devPreview = false } = {}) {
+function setup({ enabled = true, existing = null, signedIn = true, devPreview = false, source } = {}) {
   const calls = [];
   const prisma = {
     partner: {
@@ -37,17 +37,18 @@ function setup({ enabled = true, existing = null, signedIn = true, devPreview = 
   };
   prisma.$transaction = callback => callback(prisma);
   const { POST } = load('app/api/account/partner-accounts/route.ts', {
-    'next/server': { NextResponse: { json: (body, options) => ({ status: options?.status ?? 200, body }) } },
+    'next/server': { NextResponse: { json: (body, options) => ({ status: options?.status ?? 200, body, cookies: { set: (...args) => calls.push(["cookie", ...args]) } }) } },
     '@/auth': { auth: async () => signedIn ? { user: { id: 'user' } } : null },
     '@/lib/identity/dev-preview': { WISE_DEV_PREVIEW_COOKIE: 'preview', isDevPreviewCookieValue: () => devPreview },
     '@/lib/prisma': { getPrisma: () => prisma, isDatabaseConfigured: () => true },
     '@/lib/vip/api-guards': { checkVipBindingSubmitLimit: async () => null },
     '@/lib/vip/status': status,
+    '@/lib/vip/card': load('lib/vip/card.ts'),
     '@/lib/vip/partner-identifier': identifiers,
     '@/lib/vip/binding-platforms': platforms,
     '@/lib/vip/wechat-contact': contact,
   });
-  return { calls, post: body => POST({ json: async () => body, cookies: { get: () => undefined } }) };
+  return { calls, post: body => POST({ json: async () => body, cookies: { get: name => name === 'wise_vip_card' && source ? { value: source } : undefined } }) };
 }
 const application = { partnerSlug: 'bbae', externalIdentifier: 'account-123', userNote: '2026 年 11 月开户，通过 Wise 渠道。' };
 
@@ -161,4 +162,20 @@ test('fallback catalogue fills missing rows while honoring admin disabled / inel
   assert.ok(slugs.includes('fosun-securities'));
   assert.ok(slugs.includes('other'));
   assert.ok(slugs.includes('binance'));
+});
+
+test('only a valid new binding records the allowlisted card source once', async () => {
+  for (const [source, existing, expected] of [
+    ['platform', null, 'platform'], ['personal@example.test', null, undefined],
+    ['category', { id: 'old', status: 'NEEDS_REVIEW' }, undefined],
+  ]) {
+    const { calls, post } = setup({ source, existing });
+    assert.equal((await post({ ...application, userNote: '' })).status, 400);
+    assert.deepEqual(calls, []);
+    assert.equal((await post(application)).status, 200);
+    const audit = calls.find(([action]) => action === 'audit')[1];
+    assert.equal(audit.data.metadata.vipCardSource, expected);
+    assert.equal(JSON.stringify(audit).includes('personal@example.test'), false);
+    assert.deepEqual(calls.at(-1), ['cookie', 'wise_vip_card', '', { path: '/api/account/partner-accounts', maxAge: 0 }]);
+  }
 });

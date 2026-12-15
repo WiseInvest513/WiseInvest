@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Nunito, Playfair_Display } from "next/font/google";
 import "./globals.css";
+import { VipCardArrival } from "@/components/vip-card-arrival";
 import { Navbar } from "@/components/navbar";
 import { A7sScripts } from "@/components/a7s-scripts";
 import { Footer } from "@/components/footer";
@@ -138,6 +139,7 @@ export default function RootLayout({
           <Script id="wise-global-popup-script" src="/wise-popup.js" strategy="afterInteractive" data-site="main" data-config-url="/api/public/popup" />
           <Toaster position="bottom-right" richColors />
           <Analytics />
+          <VipCardArrival />
         </ThemeProvider>
       </body>
     </html>

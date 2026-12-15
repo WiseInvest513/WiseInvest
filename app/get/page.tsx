@@ -4,7 +4,6 @@ import {
   ArrowRight,
   CheckCircle2,
   ExternalLink,
-  Gift,
   BookOpen,
   Calculator,
   CreditCard,
@@ -16,6 +15,8 @@ import {
   Sparkles,
 } from "lucide-react";
 import { CommunityDialogLauncher } from "./community-dialog-launcher";
+import { DirectoryIntro } from "@/components/directory-intro";
+import { articleCategoryIcons } from "@/lib/article-icons";
 import styles from "./get.module.css";
 import { siteConfig } from "@/lib/config";
 import { starterPaths, starterSeoKeywords } from "@/lib/get-started";
@@ -131,54 +132,31 @@ const heroActions = [
 
 export default function GetPage() {
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJsonLd) }}
       />
 
-      <section className={styles.hero}>
-        <div>
-          <div className={styles.eyebrow}>
-            <span className={styles.tile}><Gift aria-hidden /></span>
-            Wise Invest 行动入口
-          </div>
-          <h1>先确认路径，再领取链接和邀请码</h1>
-          <p>从选入口、看教程到完成注册，按自己的进度找到对应的产品和工具。</p>
-          <div className={styles.actions}>
-            <Link href="/start" className={`${styles.button} ${styles.primary}`}>
-              先看路线图 <Route aria-hidden />
-            </Link>
-            <Link href="/perk" className={styles.button}>
-              直接看福利 <ArrowRight aria-hidden />
-            </Link>
-          </div>
-        </div>
-
-        <div className={styles.quick}>
-          <h2><MousePointerClick aria-hidden /> 快速入口</h2>
+      <DirectoryIntro
+        title="行动入口"
+        icon={articleCategoryIcons.offers}
+        description="查注册和开户条件，找到对应的申请链接、邀请码和操作教程。"
+        actions={<>
+          <Link href="/perk">福利中心 <ArrowRight size={16} aria-hidden /></Link>
+          <Link href="/start">新手入门</Link>
+        </>}
+      >
+        <nav className={styles.quick} aria-label="快速入口">
           {heroActions.map(({ href, label, desc, icon: Icon, tone }) => (
-            <Link key={href} href={href} className={styles.quickRow} data-sample-tone={tone}>
+            <Link key={href} href={href} className={styles.quickRow} data-sample-tone={tone} data-list-lift="row">
               <span className={styles.tile}><Icon aria-hidden /></span>
               <span><strong>{label}</strong><small>{desc}</small></span>
               <ArrowRight aria-hidden />
             </Link>
           ))}
-        </div>
-      </section>
-
-      <section className={styles.steps} aria-label="操作流程">
-        {actionSteps.map(({ step, title, desc, href, tone, icon: Icon }) => (
-          <Link key={step} href={href} className={styles.step} data-sample-tone={tone}>
-            <div className={styles.stepTop}>
-              <span className={styles.tile}><Icon aria-hidden /></span>
-              <span aria-hidden>{step}</span>
-            </div>
-            <h2>{title}</h2>
-            <p>{desc}</p>
-          </Link>
-        ))}
-      </section>
+        </nav>
+      </DirectoryIntro>
 
       <div className={styles.directory}>
         <section className={styles.panel} aria-labelledby="entry-goals">
@@ -187,7 +165,7 @@ export default function GetPage() {
             按目标找入口
           </h2>
           {starterPaths.map((path) => (
-            <Link key={path.id} href={path.href} className={styles.row}>
+            <Link key={path.id} href={path.href} className={styles.row} data-list-lift="card">
               <span><strong>{path.title}</strong><small>{path.primaryAction}</small></span>
               <ArrowRight aria-hidden />
             </Link>
@@ -202,16 +180,31 @@ export default function GetPage() {
           <div className={styles.groups}>
             {actionGroups.map((group) => (
               <div key={group.title} className={styles.group}>
-                <h3>{group.title}</h3>
-                <p>{group.description}</p>
+                <div>
+                  <h3>{group.title}</h3>
+                  <p>{group.description}</p>
+                </div>
                 {group.items.map((item) => (
-                  <Link key={item.href} href={item.href}>{item.label}</Link>
+                  <Link key={item.href} href={item.href} data-list-lift="tile">{item.label}<ArrowRight size={14} aria-hidden /></Link>
                 ))}
               </div>
             ))}
           </div>
         </section>
       </div>
+
+      <section className={styles.steps} aria-label="操作流程">
+        {actionSteps.map(({ step, title, desc, href, tone, icon: Icon }) => (
+          <Link key={step} href={href} className={styles.step} data-sample-tone={tone} data-list-lift="card">
+            <div className={styles.stepTop}>
+              <span className={styles.tile}><Icon aria-hidden /></span>
+              <span aria-hidden>{step}</span>
+            </div>
+            <h2>{title}</h2>
+            <p>{desc}</p>
+          </Link>
+        ))}
+      </section>
 
       <section className={styles.help}>
         <div>
@@ -225,6 +218,6 @@ export default function GetPage() {
           加入群聊反馈 <ExternalLink aria-hidden />
         </CommunityDialogLauncher>
       </section>
-    </main>
+    </div>
   );
 }

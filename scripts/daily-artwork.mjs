@@ -1,4 +1,5 @@
 import { readFile, mkdir, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import sharp from "sharp";
 
 const imageDir = new URL("../public/images/", import.meta.url);
@@ -7,21 +8,40 @@ const svg = (w, h, body) => Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"
 const text = (x,y,size,content,color="#182d4c",weight=600,anchor="start") =>
   '<text font-family="Arial, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="'+size+'" font-weight="'+weight+'" x="'+x+'" y="'+y+'" fill="'+color+'" text-anchor="'+anchor+'">'+xml(content)+'</text>';
 const number = value => (value > 0 ? "+" : "") + String(value).replace("-", "−");
+export const artworkKinds = ["cover", "chart", "chart-2"];
+
+function visualFor(note, kind) {
+  const v = kind === "chart-2" ? note.secondVisual : note.visual;
+  if (!artworkKinds.includes(kind) || !v) throw Error("缺少 Daily 图片数据 " + kind + " " + note.event);
+  return v;
+}
+
+// Verify the actual chart inputs without redrawing all previous images on each run.
+// Font rendering and WebP encoding can vary between the author's machine and CI.
+function imageMetadata(note, kind) {
+  const v = visualFor(note, kind);
+  const rows = v.rows.map(({ label, value }) => [label, value]);
+  const data = kind === "cover" ? [v.title, rows[0]] : [v.heading, rows, note.sources[v.source].name];
+  const hash = createHash("sha256").update(JSON.stringify([kind, v.period, v.unit, data])).digest("hex");
+  return '<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">' +
+    '<rdf:Description rdf:about="" xmlns:wi="https://www.wise-invest.org/daily/" wi:input="' + hash + '"/></rdf:RDF></x:xmpmeta>';
+}
 
 export function artworkFiles(notes) {
   const slugs = new Map();
   return notes.flatMap(note => {
     const key = note.date + "/" + note.event;
     if (note.slug) slugs.set(key, note.slug);
-    if (!note.visual) return [];
+    if (note.stage !== "preview" && note.stage !== "result") return [];
+    if (!slugs.has(key)) throw Error("Daily 图片缺少短名 " + key);
     const stem = slugs.get(key) + "-" + note.stage;
-    return ["cover","chart"].map(kind => ({ note, kind, name: stem + "-" + kind + ".webp" }));
+    return artworkKinds.map(kind => ({ note, kind, name: stem + "-" + kind + ".webp" }));
   });
 }
 
-// Draw the actual data at publication time. The site only serves the two lightweight files.
+// The cover uses the first figure's headline. Each body figure uses its own dataset and source.
 export async function draw(note, kind) {
-  const v = note.visual;
+  const v = visualFor(note, kind);
   const isCover = kind === "cover";
   const width = isCover ? 640 : 1200, height = isCover ? 360 : 246 + v.rows.length * 96;
   const logo = sharp(new URL("brand/wise-invest-signature.png", imageDir).pathname);
@@ -69,13 +89,15 @@ export async function draw(note, kind) {
       text(zero,height-75,25,"0","#526886",500,"middle")+
       text(50,height-31,24,"来源  "+note.sources[v.source].name,"#526886",500);
   }
-  return sharp(svg(width,height,body)).composite(layers).webp({quality:isCover ? 78 : 89, effort:5}).toBuffer();
+  return sharp(svg(width,height,body)).composite(layers).withXmp(imageMetadata(note, kind))
+    .webp({quality:isCover ? 78 : 89, effort:5}).toBuffer();
 }
 
 export async function ensureArtwork(notes, write = false, dir = new URL("daily/", imageDir)) {
   if (write) await mkdir(dir, { recursive: true });
   const files = artworkFiles(notes);
   for (const {note,kind,name} of files) {
+    const v = visualFor(note, kind);
     const url = new URL(name, dir);
     let bytes;
     try { bytes = await readFile(url); }
@@ -86,8 +108,9 @@ export async function ensureArtwork(notes, write = false, dir = new URL("daily/"
     }
     const info = await sharp(bytes).metadata();
     if (info.format !== "webp" || info.width !== (kind === "cover" ? 640 : 1200)
-      || info.height !== (kind === "cover" ? 360 : 246 + 96*note.visual.rows.length)
+      || info.height !== (kind === "cover" ? 360 : 246 + 96*v.rows.length)
       || bytes.length > (kind === "cover" ? 25 : 140)*1024) throw Error("Daily 图片尺寸或体积异常 " + name);
+    if (info.xmp?.toString() !== imageMetadata(note, kind)) throw Error("Daily 图片与图表数据不一致 " + name);
   }
   return files.length;
 }

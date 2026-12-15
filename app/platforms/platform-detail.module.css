@@ -111,6 +111,7 @@
 .libraryHeading .textLink, .lessonHeading .textLink { min-height: 32px; font-size: 13px; }
 .columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(210px, 23%); align-items: start; gap: clamp(18px, 2.2vw, 32px); margin-top: 12px; }
 .lessons { display: grid; min-width: 0; gap: 27px; }
+.rail { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .side { min-width: 0; border: 1px solid var(--guide-line); border-radius: 11px; background: var(--sample-paper); }
 .side > section + section { border-top: 1px solid var(--guide-line); }
 .lessonGroup { scroll-margin-top: 84px; }
@@ -137,7 +138,9 @@
 .faq h4 { font-size: 14px; margin-top: 12px; line-height: 1.55; font-weight: 680; }
 .faq p { margin: 6px 0 0; color: var(--guide-muted); font-size: 13px; line-height: 1.75; }
 .faq .textLink { font-size: 13px; }
-.review { border-top: 1px solid var(--sample-line); padding-top: 14px; font-size: 13px; }
+.review { border-top: 1px solid var(--sample-line); padding-top: 5px; font-size: 13px; }
+.review summary { color: var(--guide-muted); cursor: pointer; padding: 8px 0; }
+.review summary:hover { color: var(--guide-accent); }
 .review a { display: block; margin-top: 7px; color: var(--guide-accent); overflow-wrap: anywhere; }
 .review a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .faq .heading, .related .heading { gap: 8px; margin-bottom: 5px; font-size: 16px; scroll-margin-top: 84px; }

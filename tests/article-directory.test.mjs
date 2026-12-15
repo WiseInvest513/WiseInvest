@@ -50,7 +50,7 @@ function createHarness() {
     if (name === 'next/image') return { __esModule: true, default: 'img' };
     if (name === '@/components/content-access-gate') return { ProtectedContentLink: 'a' };
     if (name === './overseas-readiness-map') return { OverseasReadinessMap: 'OverseasReadinessMap' };
-    if (name === '@/components/vip-discovery-card') return { VipDiscoveryCard: 'VipDiscoveryCard' };
+    if (name === '@/components/vip-benefits-card') return { VipBenefitsCard: 'VipBenefitsCard' };
     if (name === './series-progress') return { SeriesProgressPanel: 'SeriesProgressPanel', useReadableSeriesProgress: () => ({ readIds: [], isRead: () => false, snapshot: { readCount: 0, totalCount: 0, percentage: 0 } }) };
     if (name === './saved-content-favorite-button') return { SavedContentFavoriteButton: 'SavedContentFavoriteButton' };
     if (name === '@radix-ui/react-dialog') return Object.fromEntries(['Root', 'Portal', 'Overlay', 'Content', 'Title', 'Close'].map(key => [key, `Dialog.${key}`]));

@@ -1,0 +1,47 @@
+{
+  "version": 2,
+  "skill": "5f4e9c21045aa7b382d349aa918b81ffd641eff679e36a05eda5ef2165e6b9bf",
+  "plan": {
+    "route": "/aboutme",
+    "scene": "other",
+    "reference": "components/wise-site-links.tsx",
+    "files": [
+      "app/aboutme/page.tsx",
+      "components/footer.tsx"
+    ],
+    "focus": "访客在关于我页尾看到商务合作说明，能直接选择推特或 Telegram 联系站主。",
+    "action": "保留原推特个人主页，新增 Telegram 个人联系按钮，全站页脚同步指向个人账号，官方社群入口继续入群。",
+    "palette": "沿用推特按钮的主站蓝色，Telegram 使用浅蓝底和深蓝文字，深色使用站内主题色。",
+    "artwork": "沿用现有推特图标和 Telegram 纸飞机，搭配明确的文字标签，不新增图片。",
+    "mobile": "普通手机两个联系按钮同排，窄屏上下排列。检查页脚和按钮不会横向溢出，避免文案切断平台名。"
+  },
+  "observations": {
+    "hierarchy": "保留商务合作标题和一句用途说明，两个联系按钮并列在说明下方。页脚延续社媒列表，联系入口靠近 Telegram 图标。",
+    "colors": "推特为品牌蓝实底白字，Telegram 为浅蓝描边蓝字，深色主题保留两个按钮的明暗区分和图文对比。",
+    "graphics": "沿用推特图标与纸飞机图标，配完整平台名，保留页脚的 Telegram 图标和文字。",
+    "responsive": "1440 像素桌面和 390 像素手机上等宽双按钮同排，320 像素下自动上下排。各按钮高度 48 像素，无横向溢出或标签断行。",
+    "interaction": "本机浏览器点击并拦截外链，推特指向 x.com/WiseInvest513，商务与页脚的 Telegram 均指向 t.me/wiseinvest513。打开加入社群弹窗后确认群链接仍指向 WiseInvest513Chat。",
+    "comparison": "对照 WiseSiteLinks 的图标和文字外链，沿用新窗口打开和安全属性，商务区采用等宽双按钮方便直接选择。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "hash": "5c6ab45a04a636ca9fec79ee211a5a307325a8fff52dcd12da2d3e899ce0b827"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "21ce224838b8ff620d9a0b6c41c05fdc9dccbb52f6a4b45ee75fa2bdc68ecea3"
+    },
+    "dark": {
+      "width": 1440,
+      "height": 900,
+      "hash": "ac8c5b16e3429a38865092e74b6c37178e189db046a30ea8a4ae29b8fd1c0c89"
+    }
+  },
+  "files": {
+    "app/aboutme/page.tsx": "588e5ff73a391cb070cacc926bfd9cacfa797770f09faa2c28cc75d829c68ea7",
+    "components/footer.tsx": "0117b6277332d821d5a7a53677bbd280065c92150a7a2658c49d36546bdc2271"
+  }
+}

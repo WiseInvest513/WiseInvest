@@ -101,12 +101,13 @@ function DirectoryNavigation({
             aria-current={activeView === id && !activeCategoryId ? "page" : undefined}
             className={styles.navigationLink}
             data-sample-tone={id === "series" ? "green" : "blue"}
+            data-list-lift="row"
           >
             <Image src={articleLibraryIcons[id]} alt="" width={28} height={28} className={styles.artwork} unoptimized draggable={false} />
             <span>{name}</span>
           </Link>
         ))}
-        <Link href="/market-calendar" className={styles.navigationLink} onClick={onNavigate} prefetch={false} data-sample-tone="blue">
+        <Link href="/market-calendar" className={styles.navigationLink} onClick={onNavigate} prefetch={false} data-sample-tone="blue" data-list-lift="row">
           <span className={styles.calendarIcon}><CalendarClock size={18} aria-hidden="true" /></span>
           <span>市场日历</span>
         </Link>
@@ -124,7 +125,7 @@ function DirectoryNavigation({
               <div className={styles.groupRow}>
                 <Link href={getCategoryHref(group.id)} onClick={onNavigate} className={styles.groupButton}
                   aria-current={activeCategoryId === group.id ? "page" : undefined}
-                  data-active={getDomainForNode(activeCategoryId ?? "")?.id === group.id}>
+                  data-active={getDomainForNode(activeCategoryId ?? "")?.id === group.id} data-list-lift="row">
                   <Image src={articleCategoryIcons[group.iconKey as keyof typeof articleCategoryIcons]} alt="" width={28} height={28} className={styles.artwork} unoptimized draggable={false} />
                   <span>{group.name}</span>
                 </Link>
@@ -146,6 +147,7 @@ function DirectoryNavigation({
                         className={styles.categoryLink}
                         aria-current={activeCategoryId === category.id ? "page" : undefined}
                         onClick={onNavigate}
+                        data-list-lift="row"
                       >
                         <TopicIcon className={styles.categoryIcon} size={14} strokeWidth={1.75} aria-hidden="true" />
                         <span>
@@ -167,7 +169,7 @@ function DirectoryNavigation({
         {articleDomains.filter(domain => domain.navigationGroup !== "primary").map(domain => <Link
           key={domain.id} href={domain.entryPath} onClick={onNavigate} className={styles.navigationLink}
           data-sample-tone={getArticlePreviewTone(domain.id)}
-          aria-current={getDomainForNode(activeCategoryId ?? "")?.id === domain.id ? "page" : undefined}>
+          aria-current={getDomainForNode(activeCategoryId ?? "")?.id === domain.id ? "page" : undefined} data-list-lift="row">
           <Image src={articleCategoryIcons[domain.iconKey as keyof typeof articleCategoryIcons]} alt="" width={28} height={28} className={styles.artwork} unoptimized draggable={false} />
           <span>{domain.title}</span>
         </Link>)}
@@ -178,6 +180,7 @@ function DirectoryNavigation({
           onClick={onNavigate}
           className={styles.navigationLink}
           data-sample-tone="green"
+          data-list-lift="row"
         >
           <Image src={articleLibraryIcons.recommended} alt="" width={28} height={28} className={styles.artwork} unoptimized draggable={false} />
           <span>经典文集</span>
@@ -309,6 +312,7 @@ export function ArticleDirectory({
                           pendingHeadingRef.current = item.id;
                           onMobileClose();
                         }}
+                        data-list-lift="row"
                       >{item.text}</a>
                     )) : <p className={styles.previewNote}>{articleToc.isPreview ? "当前预览暂无可跳转章节，可继续阅读开头内容。" : "本文暂无章节目录。"}</p>}
                   </nav>

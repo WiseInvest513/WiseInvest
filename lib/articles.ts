@@ -72,7 +72,6 @@ export function getArticleSeoKeywords(article: Pick<Article, "title" | "summary"
 
 
 const ARTICLE_FAQ_HEADING = /FAQ|常见问题|高频问题/;
-const ARTICLE_FAQ_END = "<!-- article-faq-end -->";
 
 function stripFrontmatter(content: string): string {
   if (!content.startsWith("---")) return content;
@@ -116,15 +115,15 @@ export function extractArticleBodyFaqs(content: string): ArticleFaqItem[] {
       continue;
     }
     if (!inFaq) continue;
-    // An invisible marker ends the FAQ answers before trailing cards or closing text.
-    if (line.trim() === ARTICLE_FAQ_END) {
+    if (line.trim() === "<!-- article-faq-end -->") {
       flush();
       inFaq = false;
       continue;
     }
     if (h3) {
       flush();
-      question = h3[1].trim();
+      // Keep the visual keycap numbering in the article, out of the question text.
+      question = h3[1].trim().replace(/^(?:[0-9]\uFE0F?\u20E3|🔟)+、\s*/u, "");
       continue;
     }
     if (question) answer.push(line);
@@ -134,7 +133,8 @@ export function extractArticleBodyFaqs(content: string): ArticleFaqItem[] {
 }
 
 export function getArticleFaqs(
-  article: Pick<Article, "title" | "summary" | "categoryId"> & { content?: string }
+  article: Pick<Article, "title" | "summary" | "categoryId"> & { content?: string },
+  { includeGeneric = true } = {},
 ): ArticleFaqItem[] {
   if (article.content) {
     const bodyFaqs = extractArticleBodyFaqs(article.content);
@@ -215,5 +215,5 @@ export function getArticleFaqs(
     },
   ];
 
-  return categoryFaqs[article.categoryId] ?? fallback;
+  return categoryFaqs[article.categoryId] ?? (includeGeneric ? fallback : []);
 }

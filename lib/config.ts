@@ -19,6 +19,12 @@ export const siteConfig = {
    */
   name: "Wise Invest",
 
+  // 站主个人联系方式，与官方社群邀请链接分开维护。
+  personalContacts: {
+    x: "https://x.com/WiseInvest513",
+    telegram: "https://t.me/wiseinvest513",
+  },
+
   /**
    * 网站描述
    */

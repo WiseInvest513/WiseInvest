@@ -26,5 +26,5 @@ export function SeriesArticleEntry({ chapter, article, read = false }: {
       </span>
     </div>
   </>;
-  return <li>{chapter.href ? <Link href={chapter.href} className={styles.articleEntry} data-read={read || undefined} aria-label={`阅读：${chapter.title}`}>{content}</Link> : <div className={styles.articleEntry} aria-disabled="true">{content}</div>}</li>;
+  return <li>{chapter.href ? <Link href={chapter.href} className={styles.articleEntry} data-read={read || undefined} aria-label={`阅读：${chapter.title}`} data-list-lift="card">{content}</Link> : <div className={styles.articleEntry} aria-disabled="true">{content}</div>}</li>;
 }

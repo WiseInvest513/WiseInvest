@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, useTransition } from "react";
+import { type ReactNode, useId, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { BookOpen, CheckCircle2, Loader2, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -32,9 +32,10 @@ type BindingFormProps = {
   initialWechatId?: string | null;
   initialWechatCity?: string | null;
   preview?: boolean;
+  application?: { intro: ReactNode; submitted: ReactNode };
 };
 
-export function BindingForm({ partners, signedIn, initialPartnerSlug = "", initialWechatId, initialWechatCity, preview = false }: BindingFormProps) {
+export function BindingForm({ partners, signedIn, initialPartnerSlug = "", initialWechatId, initialWechatCity, preview = false, application }: BindingFormProps) {
   const router = useRouter();
   const identifierHintId = useId();
   const [partnerSlug, setPartnerSlug] = useState(() => partners.some(partner => partner.slug === initialPartnerSlug) ? initialPartnerSlug : "");
@@ -107,8 +108,9 @@ export function BindingForm({ partners, signedIn, initialPartnerSlug = "", initi
 
   return (
     <form onSubmit={(event) => { event.preventDefault(); submit(); }}>
+        {submitted ? application?.submitted : application?.intro}
         {submitted ? (
-          <div className="overflow-y-auto px-6 py-8">
+          <div role="status" className="overflow-y-auto px-6 py-8">
             <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 text-emerald-900 dark:border-emerald-900/50 dark:bg-emerald-950/30 dark:text-emerald-100">
               <CheckCircle2 className="mb-4 h-7 w-7" />
               <h3 className="text-xl font-black">{resubmitted ? "已重新提交审核" : "已提交审核"}</h3>
@@ -128,14 +130,14 @@ export function BindingForm({ partners, signedIn, initialPartnerSlug = "", initi
           </div>
         ) : (
         <div className="min-h-0 space-y-5 overflow-y-auto overscroll-contain px-5 py-5 sm:px-6">
-          <PlatformPicker options={partners} value={partnerSlug} disabled={isPending} onChange={(slug) => {
+          {!application && <PlatformPicker options={partners} value={partnerSlug} disabled={isPending} onChange={(slug) => {
             setPartnerSlug(slug);
             setExternalIdentifier("");
             setIdentifierInputMessage("");
             setUserNote("");
             setPlatformName("");
             setMessage("");
-          }} />
+          }} />}
 
           {!signedIn && <p className="text-sm text-slate-600 dark:text-slate-300">登录后即可填写资料，已选平台会保留。</p>}
           <fieldset disabled={!signedIn || isPending} className="min-w-0 space-y-5">
@@ -144,7 +146,7 @@ export function BindingForm({ partners, signedIn, initialPartnerSlug = "", initi
               <Input required maxLength={60} disabled={isPending} value={platformName} onChange={(event) => setPlatformName(event.target.value)} placeholder="填写完整名称，便于人工核验" className="mt-2 h-12 rounded-xl border-[var(--sample-line)] dark:bg-slate-900" />
             </label>}
 
-            {selectedPartner && <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs leading-6 text-slate-600 dark:text-slate-300">
+            {selectedPartner && !application && <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs leading-6 text-slate-600 dark:text-slate-300">
               {selectedPartner.referralCode && <span>Wise 邀请码 <strong>{selectedPartner.referralCode}</strong></span>}
               {selectedPartner.tutorialHref && <a href={selectedPartner.tutorialHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-semibold text-[var(--sample-blue-ink)]">
                 <BookOpen size={14} />查看{selectedPartner.type === "BROKERAGE" ? "开户" : "注册"}教程

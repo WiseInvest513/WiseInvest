@@ -111,14 +111,14 @@ export default async function VipPage() {
           <div data-vip-reveal><h2 id="vip-join-title" className={styles.sectionHeading}>免费加入 Wise VIP</h2><p className={styles.sectionIntro}>{VIP_FREE_MEMBERSHIP_NOTE} 开户、入金及交易要求和相关费用以合作平台的规则为准。付费 SVIP 有独立的开通方式，无需提交合作账户资料。</p></div>
           <div className={styles.eligibility}>
             <article className={styles.qualification} data-vip-reveal><h3><Building2 aria-hidden="true" />券商账户</h3>
-              {hasBrokerage ? <ul className={styles.platformList}>{brokerageChannels.map(channel => <li key={channel.name}><span>{channel.name}</span>{channel.href ? <Link href={channel.href} className={styles.textLink} aria-label={`${channel.name}：${channel.cta}`}>{channel.cta}<ArrowUpRight size={12} /></Link> : <span className={styles.pending}>{channel.cta}</span>}</li>)}</ul> : <p className={styles.sectionIntro}>券商账户核验暂未开放，请以账户中心的可选渠道为准。</p>}
+              {hasBrokerage ? <ul className={styles.platformList}>{brokerageChannels.map(channel => <li key={channel.name} data-list-lift={channel.href ? "row" : undefined}><span>{channel.name}</span>{channel.href ? <Link href={channel.href} className={styles.textLink} aria-label={`${channel.name}：${channel.cta}`}>{channel.cta}<ArrowUpRight size={12} /></Link> : <span className={styles.pending}>{channel.cta}</span>}</li>)}</ul> : <p className={styles.sectionIntro}>券商账户核验暂未开放，请以账户中心的可选渠道为准。</p>}
               <div className={styles.conditions}><strong>申请条件</strong><p>通过 Wise 合作渠道<strong className="!inline">开户、入金并激活账户</strong>后，再提交核验。</p></div><Link href="/perk/broker" className={styles.textLink}>了解券商合作渠道<ArrowUpRight size={15} /></Link>
             </article>
             <article className={styles.qualification} data-vip-reveal><h3><CandlestickChart aria-hidden="true" />交易所账户</h3>
               <ul className={styles.platformList}>{exchangePartners.map(partner => {
                 const rawHref = perks.find(perk => perk.category === "Crypto" && perk.id === partner.slug)?.tutorialLink;
                 const href = rawHref?.replace(/^https:\/\/www\.wise-invest\.org(?=\/)/, "");
-                return <li key={partner.slug}><span>{partner.name}</span>{href ? <Link href={href} className={styles.textLink} aria-label={`${partner.name}：查看教程`}>查看教程<ArrowUpRight size={12} /></Link> : null}</li>;
+                return <li key={partner.slug} data-list-lift={href ? "row" : undefined}><span>{partner.name}</span>{href ? <Link href={href} className={styles.textLink} aria-label={`${partner.name}：查看教程`}>查看教程<ArrowUpRight size={12} /></Link> : null}</li>;
               })}</ul>
               {exchangePartners.length === 0 ? <p className={styles.sectionIntro}>交易所账户核验暂未开放，请以账户中心为准。</p> : null}
               <div className={styles.conditions}><strong>申请条件</strong><p>海妖完成渠道邀请任务后可提交 UID。其他交易所需<strong className="!inline">绑定 Wise 邀请关系</strong>，并<strong className="!inline">入金 1000U、完成 10000U 合约交易</strong>后，再提交核验。</p></div><Link href="/perk/crypto" className={styles.textLink}>了解交易所合作渠道<ArrowUpRight size={15} /></Link>
@@ -138,7 +138,7 @@ export default async function VipPage() {
         </section>
         <section id="vip-faq" tabIndex={-1} aria-labelledby="vip-faq-title" className={`${styles.section} ${styles.faqSection}`}>
           <h2 id="vip-faq-title" className={styles.sectionHeading}>加入之前，你可能还想知道。</h2>
-          <div className={styles.faqList}>{faqs.map((faq, index) => <details key={faq.question} open={index === 0}><summary>{faq.question}<Plus aria-hidden="true" /></summary><div className={styles.faqAnswer}><p>{faq.answer}</p>{faq.href ? <Link href={faq.href} className={styles.textLink}>{faq.linkLabel}<ArrowUpRight size={14} /></Link> : null}</div></details>)}</div>
+          <div className={styles.faqList}>{faqs.map((faq, index) => <details key={faq.question} open={index === 0}><summary data-list-lift="row">{faq.question}<Plus aria-hidden="true" /></summary><div className={styles.faqAnswer}><p>{faq.answer}</p>{faq.href ? <Link href={faq.href} className={styles.textLink}>{faq.linkLabel}<ArrowUpRight size={14} /></Link> : null}</div></details>)}</div>
           <div className={styles.finalInvite} data-vip-reveal><h2>期待与你，一起把投资做下去。</h2><p>先了解，再决定。我们更期待长期、认真、有价值的同行。</p><div className={styles.actions}><a href="#how-it-works" className={styles.primary}>查看加入方式<ArrowRight /></a><CommunityDialogButton className={styles.communityButton}><MessageCircle size={16} />先加入免费群</CommunityDialogButton></div><Link href={introductionHref} className={`${styles.textLink} mt-6`}>阅读完整 VIP 体系介绍<ArrowUpRight size={14} /></Link></div>
         </section>
       </LandingExperience>

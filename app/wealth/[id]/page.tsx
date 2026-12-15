@@ -95,8 +95,8 @@ export default async function ActivityPage({ params }: Props) {
           </section>
           <section className={styles.card} data-site-panel="">
             <h2><BookOpen size={17} />相关教程</h2>
-            {channel && <ProtectedContentLink href={channel.tutorial} prefetch={false}>{channel.name}{channel.kind === "broker" ? "开户" : "注册"}教程<ArrowRight size={15} /></ProtectedContentLink>}
-            {d.tutorials.map(t => <ProtectedContentLink key={t.href} href={t.href} prefetch={false}>{t.title}<ArrowRight size={15} /></ProtectedContentLink>)}
+            {channel && <ProtectedContentLink href={channel.tutorial} prefetch={false} data-list-lift="row">{channel.name}{channel.kind === "broker" ? "开户" : "注册"}教程<ArrowRight size={15} /></ProtectedContentLink>}
+            {d.tutorials.map(t => <ProtectedContentLink key={t.href} href={t.href} prefetch={false} data-list-lift="row">{t.title}<ArrowRight size={15} /></ProtectedContentLink>)}
           </section>
           <Link href={"/wealth?topic=" + item.topic}>更多{topic?.name}<ArrowRight size={15} /></Link>
         </aside>

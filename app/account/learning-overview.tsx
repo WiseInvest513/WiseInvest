@@ -89,7 +89,7 @@ function Preference({ preference }: Pick<Summary, "preference">) {
     <p className={learning.hint}>按已读篇数排序</p>
     {preference.length ? <ul className={learning.preference}>
       {preference.map((category, index) => <li key={category.id} data-learning-accent={tones[index % tones.length]}>
-        <Link href={category.href}>{category.title}</Link><strong>{category.completed} 篇</strong>
+        <Link href={category.href} data-list-lift="row">{category.title}</Link><strong>{category.completed} 篇</strong>
         <progress value={category.completed} max={maximum} aria-label={category.title + '已读 ' + category.completed + ' 篇'} />
       </li>)}
     </ul> : <p className={learning.hint}>读完文章后会显示分类统计。</p>}
@@ -101,7 +101,7 @@ function RecentActivity({ recent }: Pick<Summary, "recent">) {
     <h3><Clock3 size={16} aria-hidden="true" />最近学习</h3>
     {recent.length ? <ul className={learning.activity}>
       {recent.map(({ record, article }) => <li key={article.id}>
-        <Link href={record.href}><span>{article.title}</span><small data-read={Boolean(record.completedAt)}>{record.completedAt ? "已读完" : "阅读中"}</small></Link>
+        <Link href={record.href} data-list-lift="row"><span>{article.title}</span><small data-read={Boolean(record.completedAt)}>{record.completedAt ? "已读完" : "阅读中"}</small></Link>
       </li>)}
     </ul> : <p className={learning.hint}>打开文章后会在这里留下记录。</p>}
   </section>;
@@ -152,7 +152,7 @@ function DayItems({ items }: { items: ReturnType<typeof summarizeLearningDay>["i
     {items.map(({ article, href, viewedAt, completedAt }) => {
       const time = [viewedAt, completedAt].filter(Boolean).sort().at(-1);
       return <li key={article.id}>
-        <Link href={href} prefetch={false}>
+        <Link href={href} prefetch={false} data-list-lift="row">
           <FileText size={15} aria-hidden="true" />
           <span className={learning.todayTitle}>{article.title}</span>
           <span className={learning.todayItemMeta}>

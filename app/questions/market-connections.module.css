@@ -1,0 +1,24 @@
+.row, .calendar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  line-height: 1.55;
+  font-weight: 580;
+  padding: 11px 0;
+}
+.row + .row, .calendar { border-top: 1px solid var(--sample-line); }
+.row > svg { margin-left: auto; color: var(--sample-muted); }
+.row small { display: block; }
+.icon {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  color: var(--sample-tone-ink);
+  background: var(--sample-tone-tint);
+}
+.calendar { color: var(--sample-link); font-size: 13px; justify-content: flex-end; gap: 3px; }
+.calendar:last-child, .row:last-child { padding-bottom: 0; }

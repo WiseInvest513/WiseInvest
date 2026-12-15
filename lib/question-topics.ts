@@ -1,3 +1,5 @@
+import { marketQuestionTopics } from "./market-question-topics";
+
 // Only reviewed, stand-alone explanations get a canonical topic page.
 // The rest of the index links to existing resources and filtered questions.
 export const questionTopics = [
@@ -42,7 +44,7 @@ export const questionTopics = [
     guideLabel: "币安 C2C 买 USDT，逐步核对付款和收币记录",
     questions: [
       ["平台有托管，C2C 买币就一定安全吗？", "以欧易为例，平台在订单期间托管卖家的数字资产。银行转账仍由买卖双方核实。遇到临时更换收款人、要求站外交易或重复付款，先暂停操作，在原订单内联系平台核查。",
-        ["C2C 买币安全吗", "P2P 买币安全吗"]],
+        ["C2C 安全吗", "P2P 安全吗", "C2C 买币安全吗", "P2P 买币安全吗"]],
       ["C2C 和现货订单看哪条记录？", "C2C 订单看收付款和放币状态。现货交易使用交易账户里的资产进行兑换，要看具体交易对、已成交数量和成交价格。两类订单的记录各自独立。"],
       ["买家已付款，卖家还没放币怎么办？", "先核对付款凭证、订单编号和收款信息。若付款已经完成，在原订单内联系平台客服或提交申诉，保留原始记录，避免重复付款。"],
       ["卖家收到转账截图，能确认到账吗？", "仅凭对方提供的截图无法确认。应在自己的银行或支付应用中核对实际入账、付款人和金额。信息不符时暂停放币，通过原平台处理争议。"],
@@ -53,4 +55,5 @@ export const questionTopics = [
       ["欧易 · C2C 交易规则", "https://www.okx.com/zh-hans/help/okx-c2c-trading-rules"],
     ],
   },
+  ...marketQuestionTopics,
 ] as const;

@@ -2,7 +2,7 @@ import type { CalendarEvent } from "@/lib/calendar-events";
 import { getMarketEventLabel } from "@/lib/market-calendar";
 import { earlierPriceReport, historyTopic } from "@/lib/market-history";
 
-export const macroHref = "https://www.wise-etf.com/stocks?view=macro";
+export const macroHref = "https://www.wise-etf.com/stocks/macro";
 export const earningsHref = "https://www.wise-etf.com/stocks/earnings";
 
 const prices = [

@@ -204,7 +204,7 @@ const uiLoad=createTsLoader({
   'react/jsx-runtime':{jsx,jsxs:jsx}, 'react':{useRef:v=>({current:v}),useMemo:f=>f(),useId:()=> 'taxonomy-test',useState:v=>[typeof v==='function'?v():v,()=>{}],useEffect:()=>{}},
   'next/link':{__esModule:true,default:'a'},'next/image':{__esModule:true,default:'img'},
   'lucide-react':proxy, '@/components/article-card':{ArticleCard:props=>({type:'article-card',props})},
-  '@/components/vip-discovery-card':{VipDiscoveryCard:()=>null}, '@/components/content-access-gate':{ProtectedContentLink:'a'},
+  '@/components/vip-benefits-card':{VipBenefitsCard:()=>null}, '@/components/content-access-gate':{ProtectedContentLink:'a'},
   './article-library.module.css':{__esModule:true,default:proxy}, './content-plans.module.css':{__esModule:true,default:proxy},
 });
 function nodes(tree) { if(!tree || typeof tree!=='object')return []; if(Array.isArray(tree))return tree.flatMap(nodes); if(typeof tree.type==='function')return nodes(tree.type(tree.props)); return [tree,...nodes(tree.props?.children)]; }

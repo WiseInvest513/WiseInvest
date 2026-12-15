@@ -1,0 +1,96 @@
+{
+  "version": 2,
+  "skill": "5f4e9c21045aa7b382d349aa918b81ffd641eff679e36a05eda5ef2165e6b9bf",
+  "plan": {
+    "route": "/daily",
+    "scene": "benefits",
+    "reference": "app/perk/[section]/section-intro.tsx",
+    "files": [
+      "components/vip-benefits-card.tsx",
+      "components/vip-benefits-card.module.css",
+      "components/vip-card-arrival.tsx",
+      "app/layout.tsx",
+      "app/articles/article-library.tsx",
+      "app/articles/article-library.module.css",
+      "app/articles/series-reader.tsx",
+      "app/platforms/platform-detail.tsx",
+      "app/platforms/platform-detail.module.css",
+      "app/platforms/platform-referral.tsx",
+      "app/platforms/platform-referral.module.css",
+      "app/platforms/platform-collection.tsx",
+      "app/platforms/platform-collection.module.css",
+      "app/daily/page.tsx",
+      "app/daily/notes.module.css",
+      "app/daily/[slug]/post.tsx",
+      "app/daily/[slug]/related.tsx",
+      "app/daily/[slug]/daily.module.css",
+      "app/questions/featured-questions.tsx",
+      "app/questions/questions.module.css",
+      "app/questions/[slug]/page.tsx",
+      "app/questions/[slug]/topic.module.css",
+      "app/point/components.tsx",
+      "app/point/point-list.tsx",
+      "app/point/point-detail.tsx",
+      "app/point/point.module.css"
+    ],
+    "focus": "读完手记、问答、指南或点位摘要后再了解会员权益，分类与系列保留原位紧凑条，移除推荐阅读底部的孤立旧卡。",
+    "action": "每个内容区最多一张会员卡，主按钮沿用合作方与申请锚点，查看权益独立打开说明。审核用户直达账户进度。",
+    "palette": "延续主站蓝色操作与浅金卡面，沿用 sample 主题色和深色变量，条件文字与申请按钮分层。",
+    "artwork": "保留已有福利中心的立体皇冠和三种权益线性图标，窄栏缩小皇冠，目录采用横向紧凑版。",
+    "mobile": "单列阅读优先，市场手记在历史列表下方，产品在问答和资料来源之后。紧凑条随容器调整，宽卡在点位和手记文末横排。",
+    "secondReference": "components/vip-discovery-card.tsx"
+  },
+  "observations": {
+    "hierarchy": "1440px 桌面手记仍先列文章、日程和按主题回看，金卡在右栏最下方。产品页按常见问题、可展开的资料来源、会员卡排列。文章中心最近发布后已无孤立的旧卡或分隔线。",
+    "colors": "浅色以暖金渐变衬托参考价值，沿用站内蓝色主按钮。深色实拍中 StarryBlu 的资料来源、核验说明和两种操作均可辨读，正文与产品福利保留原有配色。",
+    "graphics": "沿用福利页皇冠，侧栏标题和参考价值同组，窄栏缩小皇冠。文章分类卡桌面约 360 × 99，三项权益在一行。320px 手机收起紧凑版皇冠，保留文字、参考价值和核验提示。",
+    "responsive": "检查了 11 个代表页面在 320 至 1440px 的 12 种宽度。390px 的手记卡位于往期日报后，分类排序与篇数已同排，首篇从约 839px 提前到 738px。320px 首篇起于 799px，排序与权益按钮均无重叠。",
+    "interaction": "点击查看权益并用 Esc 关闭后焦点返回触发按钮。核对币安卡面及弹窗的合作方链接和表单锚点，模拟会员和待审等状态均进入会员中心。实际展开了 StarryBlu 两条来源链接，分类排序写入网址。只核对申请链接，未进入申请页或提交。",
+    "comparison": "对照福利分类的插画与申请条，保留皇冠、蓝色主操作与金色价值信息。对照原有学习社群卡，目录保留横向尺寸，单独提供查看权益按钮。侧栏展示三种权益，宽屏点位摘要和单篇手记文末用横排布局。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 1090,
+      "hash": "2a9657d49b0b054974e45cd7186d95d19f0ddd21148d38fc5013fa8ce1582ee9"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "7f353370ae3bf1baceb44ea55cdd17b7a836dba61867e90f85d9a0a1bce3bcb9"
+    },
+    "dark": {
+      "width": 1440,
+      "height": 1090,
+      "hash": "b55ccc9976c3ac6ba0d9033876e5a638e110fed11039b4cdb3715b95f1254c44"
+    }
+  },
+  "files": {
+    "components/vip-benefits-card.tsx": "46496cecce6f374b41041c2e019e38ed12b45b8a677565733580e8446b519fa3",
+    "components/vip-benefits-card.module.css": "95fb713304cb522f4f961ba5cf012d9132ca53b5046f8a0b6ee84106c60d063b",
+    "components/vip-card-arrival.tsx": "e79a74a32169b40b18a643c508c51c5a849f45246c53e017cf7c22e6bdae2a4b",
+    "app/layout.tsx": "696ef1b9ec07d8f4226ed719981dae65179965713f28d222ca229824eefdd0e2",
+    "app/articles/article-library.tsx": "4780ab83a821075b0c248053c08900e594c248ea773e7ca7d059d77dafafb484",
+    "app/articles/article-library.module.css": "87e0307e78373a8c03f1d68f0b48ade93f30f1aa1740cc96c2a2ab43a61b07f1",
+    "app/articles/series-reader.tsx": "ec7c5dcb578f4d4e6f4f7e200820abf12bc579891d9ad7fde83d48321202ce53",
+    "app/platforms/platform-detail.tsx": "033d5bf9604419d46be5f178105cd3e08a9bfac5d0926a07a82def99db511bc1",
+    "app/platforms/platform-detail.module.css": "374878dd7a98a04824e7d048481936d83655c47431663648924eca875ed095dc",
+    "app/platforms/platform-referral.tsx": "130ba9ec509029c49f832596abbe2acdeb16b624b5047cd47c2790ae11752c5d",
+    "app/platforms/platform-referral.module.css": "55a09b9252848407b0680b5e628528e6ec18ae746b44c6857c4f8c512dbe9966",
+    "app/platforms/platform-collection.tsx": "fa685bd15f701d32b6d6a2385ba8b26bf7c425389bef189c5ae95f1a435d7afb",
+    "app/platforms/platform-collection.module.css": "30238027b3add04a2450130fcecb37dc6a8f1b9eb0910e4629ae7b22caf883d3",
+    "app/daily/page.tsx": "ae804d46fcdde9460af9a15a15e084c1d84a916d88b957865be6ec23cbe7f0f0",
+    "app/daily/notes.module.css": "e05522ba3f43d963f340b8592a85e0b1fde9ad75c91ac26af20d04ea0ff1186f",
+    "app/daily/[slug]/post.tsx": "820586e193ec093faaf46de3db6bb3440771b512fc142d441c5399460588a136",
+    "app/daily/[slug]/related.tsx": "e1b844fc850b231b4f1bee9748ba95bed9f101ce4e19e10e782d8f198fe7e2dc",
+    "app/daily/[slug]/daily.module.css": "c80419f219754e9e32fd1e48926c304b55c2dd9eabf00ad8c2ac1e0c804d8add",
+    "app/questions/featured-questions.tsx": "01eb0a35914a6828c4ad36a36163ecc4bf368daa7cc96b80d48d335c93c6d130",
+    "app/questions/questions.module.css": "9e41cc23c07e7d1cf380ba44385c4c2e3c1c38f94c829de0ca206ac38a3892b6",
+    "app/questions/[slug]/page.tsx": "53dfd24332a92691761b29bd635d4cb1fbd4ac6698cedc930d174f76c5856092",
+    "app/questions/[slug]/topic.module.css": "b6f885eb23bb60bc403c93fc5455d3380317679109c126b0716347b9cf156d10",
+    "app/point/components.tsx": "ef5b6814bd28ce4bd015fd5484e278cc82ba72d343ab084fbef3c03448876e22",
+    "app/point/point-list.tsx": "084ebea49fd6d1c735cd3f27dcbef0b9bc433c47207e6617b8f42a4ba3314833",
+    "app/point/point-detail.tsx": "b1035f19d0dc5811c72c5a851c8e8a5dacb226b4b5c0423f7bc1fb63cca749d8",
+    "app/point/point.module.css": "f2cc0b021dee23c837d307715d654a307c8dca7d3ff22f3605a8309ddb7db655"
+  }
+}

@@ -91,6 +91,7 @@ function WeekStrip({ week, today }: { week: MarketCalendarWeek; today: string })
             prefetch={false}
             aria-current={date === today ? "date" : undefined}
             aria-label={`${monthDay(date)} ${weekday}，查看 ${events.length} 项日程`}
+            data-list-lift="tile"
           >
             {content}
           </Link>
@@ -130,7 +131,7 @@ function WeekPreview({ week, today, spotlight }: { week: MarketCalendarWeek; tod
       <ul className={styles.focus}>
         {rows.map(event => (
           <li key={event.id}>
-            <Link href={getEventStory(event)?.href ?? getMarketDayPath(event.date)} prefetch={false}>
+            <Link href={getEventStory(event)?.href ?? getMarketDayPath(event.date)} prefetch={false} data-list-lift="row">
               <time dateTime={event.date}>{monthDay(event.date)} <span>{event.time}</span></time>
               <strong>{event.title}</strong>
               <ChevronRight size={14} aria-hidden="true" />

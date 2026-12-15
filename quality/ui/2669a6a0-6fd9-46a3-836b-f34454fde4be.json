@@ -1,0 +1,60 @@
+{
+  "version": 2,
+  "skill": "5f4e9c21045aa7b382d349aa918b81ffd641eff679e36a05eda5ef2165e6b9bf",
+  "plan": {
+    "route": "/daily",
+    "scene": "editorial",
+    "reference": "app/home-weekly-market.tsx",
+    "files": [
+      "app/daily/page.tsx",
+      "app/daily/notes.module.css",
+      "app/daily/story-list.tsx",
+      "app/daily/story-list.module.css",
+      "app/daily/[slug]/post.tsx",
+      "app/daily/[slug]/post.module.css",
+      "app/daily/[slug]/story-nav.tsx",
+      "app/daily/filters.tsx"
+    ],
+    "focus": "市场手记顶端按主题、关键词或月份找文章，搜索结果显示数量。已看 PPI 的读者打开文章就能继续读上一篇甲骨文。",
+    "action": "点分类或填写关键词缩小范围，点文章后能在首尾切篇或返回原筛选和位置，结果为空能清空重试。",
+    "palette": "沿用浅灰蓝画布和纸面，选中分类用蓝色下划线与字重，财报保留绿色小标签，导航与元信息降低对比。",
+    "artwork": "主图只在列表中出现，正文分两处放不同的带期间、单位和来源的图，用实测数据帮助判断。",
+    "mobile": "手机先显示搜索与筛选，单列卡片保留作者和时长，详情首屏可换篇，文末显示相邻文章标题。",
+    "secondReference": "app/market-calendar/calendar-content.tsx"
+  },
+  "observations": {
+    "hierarchy": "桌面先切换日历与手记，搜索和月份靠右，四个分类带计数排在封面前。正文另有独立翻篇行，标题与导航互不挤占。",
+    "colors": "白底列表用蓝字与下划线标出当前分类，财报用绿签，深色手记的浅蓝导航和浅色标题在炭灰底上清楚可读。",
+    "graphics": "甲骨文和 PPI 用各自的横版封面，正文图显示数据期次和单位。第二张图分别解释新增缺口和行业分化，右上角品牌未遮住数据。",
+    "responsive": "390 像素宽的搜索单独占一行，月份和按钮并排，文章图文切到单列。320 像素和深色模式也未出现页面横向溢出。",
+    "interaction": "实测选财报、搜索 ORCL、进入甲骨文再返回，筛选词和定位均保留。PPI 文末可读上一篇，空结果可直接重置。",
+    "comparison": "对照首页手记横排图文和市场日历蓝色双入口，列表延续同样的主图比例与切换方式，分类使用细线，避免重复强调。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 970,
+      "hash": "2f9b99769121c4859f3c15be88e39b8a43c229796fa59a5c8fb47d6c39a5402b"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 970,
+      "hash": "0619f4aac9de83154384933473a3e886143b38133e066626f4f0c522bbb4fae9"
+    },
+    "dark": {
+      "width": 390,
+      "height": 970,
+      "hash": "1107c0300d7592f03d4b2fa1460da33a70330bc52018d0fcbddd3209ce606ac4"
+    }
+  },
+  "files": {
+    "app/daily/page.tsx": "91ae54faee98bbde4ee4f3f2e8517bfa73506a0daf4bee2624173b165fcbde1c",
+    "app/daily/notes.module.css": "ce415952657c2408bfa431dbe2def6d505b6066f2142eb1ca28edaeda015993e",
+    "app/daily/story-list.tsx": "f9c0a4b4117e67579ad26eb306a8bcf9fb25df8eb199dedc7a50b1f9af2e846c",
+    "app/daily/story-list.module.css": "391d67c9ce9a547918c359b9867aa2897e184b7bbd4ccb17d91af1db0b70e60d",
+    "app/daily/[slug]/post.tsx": "5a0441375d18f9c58a198b6143041790f9a193cb9e70b1a857ee13efe74e5760",
+    "app/daily/[slug]/post.module.css": "2e26d14f32b1e4a6174f6e9ed7eaec483bb1209559e7174c5d9cd629138ddbe1",
+    "app/daily/[slug]/story-nav.tsx": "7102e20af25cbe32d3bc24d666461057cb741f2cb507c853d99b7dd662bcb18f",
+    "app/daily/filters.tsx": "c92cdba839b51ca5985cdcc07f448d8be018a72e1d0dadd3917696c05c48efd6"
+  }
+}

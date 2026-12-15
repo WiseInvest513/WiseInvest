@@ -541,3 +541,72 @@ input[type="range"].slider::-moz-range-thumb {
   opacity: var(--dot-secondary, 0.04);
 }
 
+/* 只标记可操作的列表项。正文、表格和列表容器不参与浮起。 */
+:where([data-list-lift]:focus-visible) {
+  outline: 2px solid var(--sample-link, var(--site-action));
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :where([data-list-lift]) {
+    --lift-distance: 2px;
+    --lift-ink: var(--sample-tone-ink, var(--sample-blue-ink, #3855a8));
+    --lift-shadow: rgb(30 47 82 / 16%);
+    --lift-edge: color-mix(in srgb, var(--lift-ink) 17%, transparent);
+    --lift-depth: 0 7px 16px -6px var(--lift-shadow);
+  }
+
+  .dark [data-list-lift] {
+    --lift-shadow: rgb(0 0 0 / 42%);
+    --lift-edge: color-mix(in srgb, var(--lift-ink) 32%, transparent);
+  }
+
+  [data-list-lift="card"] {
+    --lift-distance: 4px;
+    --lift-depth: 0 13px 26px -9px var(--lift-shadow);
+  }
+
+  /* 紧贴分隔线的行只投影，不在文字两端硬画边框。已选项保留原来的选中标识。 */
+  :where([data-list-lift="row"]) { --lift-rim: 0px; }
+  :root [data-list-lift]:hover:not(:disabled, [aria-disabled="true"], [aria-current]) {
+    box-shadow: 0 0 0 var(--lift-rim, 1px) var(--lift-edge), var(--lift-depth);
+  }
+
+  :where([data-list-lift][aria-current]:not(:disabled, [aria-disabled="true"])):hover {
+    box-shadow: var(--lift-depth);
+  }
+
+  :where([data-list-lift="row"]:hover:not(:disabled, [aria-disabled="true"])) {
+    border-radius: 9px;
+    background-color: var(--sample-paper);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :root [data-list-lift] {
+    transition: translate 220ms cubic-bezier(.2,.75,.3,1), box-shadow 220ms ease,
+      background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  }
+
+  [data-list-lift]:hover:not(:disabled, [aria-disabled="true"]) {
+    translate: 0 calc(-1 * var(--lift-distance));
+  }
+
+  /* 绝对定位的起点是内边距边缘，命中区也要补足卡片的 1px 底边框。 */
+  [data-list-lift]:hover:not(:disabled, [aria-disabled="true"])::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: calc(var(--lift-distance) + 1px);
+  }
+
+  [data-list-lift] > [data-lift-icon] {
+    transition: rotate 220ms ease, scale 220ms ease;
+  }
+
+  [data-list-lift]:hover:not(:disabled, [aria-disabled="true"]) > [data-lift-icon] {
+    rotate: -5deg;
+    scale: 1.05;
+  }
+}
+

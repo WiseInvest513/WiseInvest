@@ -1,0 +1,64 @@
+{
+  "version": 2,
+  "skill": "5f4e9c21045aa7b382d349aa918b81ffd641eff679e36a05eda5ef2165e6b9bf",
+  "plan": {
+    "route": "/articles",
+    "scene": "directory",
+    "reference": "app/questions/market-connections.tsx",
+    "files": [
+      "app/articles/article-library.tsx",
+      "app/articles/article-library.module.css",
+      "app/articles/article-page.tsx",
+      "app/articles/articles-content.tsx",
+      "app/daily/page.tsx",
+      "app/daily/[slug]/page.tsx",
+      "app/questions/featured-questions.tsx",
+      "app/questions/page.tsx",
+      "components/learning-links.tsx",
+      "components/search-command.tsx"
+    ],
+    "focus": "搜 PPI、捷普或自由现金流时，在原有结果旁直接辨认本期手记、词条与可读教程。",
+    "action": "从问答或手记直接读对应文章，文末能回看同一主题，保留筛选与阅读位置。",
+    "palette": "白底细线延用原有页面，问答蓝、手记青绿、日程暖橙，阶段和日期用次级文字。",
+    "artwork": "沿用问答、日历和笔记图标，标题充当主入口，使用现有长文封面。",
+    "mobile": "窄屏让标题自行换行，保留文章搜索与手记筛选，相关入口收为紧凑行，无结果时保留原有操作。",
+    "secondReference": "app/home-weekly-market.tsx"
+  },
+  "observations": {
+    "hierarchy": "文章中心搜 PPI，标题下列出一篇文章、相关问答和市场手记。词条与当期手记在筛选之前，教程保留原封面和摘要。",
+    "colors": "暗色问答中心搜 JBL，蓝色区分资本开支和自由现金流，青绿色笔记图标与蓝色书本分开，浅色正文和次级日期均可辨认。",
+    "graphics": "手记行使用笔记图标，问题采用对话气泡和箭头，宏观文章保留读懂美联储的小封面，未给搜索行重复添加大图。",
+    "responsive": "390 像素下搜索框独占一行，PPI 手记标题分两行，主题与排序上下排列。320 像素下 FCF 检索和财报教程没有横向溢出。",
+    "interaction": "实点捷普手记中的自由现金流进入完整问答，经财报教程回到捷普。用回车打开甲骨文，再点教程到具体章节，筛选返回保留 FCF。",
+    "comparison": "同宽对照自由现金流词条右栏和首页周历，新入口沿用图标、日期、标题与右箭头顺序。问答结果直接展示手记和教程，完整日程仍由日历承接。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 930,
+      "hash": "c8d4920262afeaadcb6a4ca99c0d081a368a70f96f71527b80e0ec0bad328eef"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "97df7359f1f55a72a30cc3492e762583b247dbe7785b3e828c20b40d0da6dad4"
+    },
+    "dark": {
+      "width": 1440,
+      "height": 930,
+      "hash": "a095c58f17172c0341f5346270f6a7dd70e0d4acf692edf1f06ba271c50bf3d2"
+    }
+  },
+  "files": {
+    "app/articles/article-library.tsx": "b75284b83f537ef0a53ebec13a2109b96637fdcd0756a0e0d18db35bcf346bc8",
+    "app/articles/article-library.module.css": "819451a6172e55ae0bc4f8b0e487d9c2cef7c62c5b9ab5cf7ed87ade2e5fd38c",
+    "app/articles/article-page.tsx": "04414aa1eb4b3291a9a957f27f8cbab8edd6b02d5bc01e294febcd0416c53aca",
+    "app/articles/articles-content.tsx": "ad306f71e1e741ce17c0fb19ca1f5705f6d4b7203c95f34997b06aca1c954ffa",
+    "app/daily/page.tsx": "bb2caa92f25a08b244afd01c9399139b41f9290c0e9becfd9d979a546ff39fce",
+    "app/daily/[slug]/page.tsx": "7a753ab9e24e4f7b4503b25636ecccd318094a53f597ad75c7facf46c1d8513e",
+    "app/questions/featured-questions.tsx": "cd28c0bbbc842aae70cb3bd415ab1742d3abc076d0ac0d94f957763b7e1d2192",
+    "app/questions/page.tsx": "def5c649570fac6019440cbc93c1e6621c28fc652cf0011ac7a0013feb096fc2",
+    "components/learning-links.tsx": "485efabac1a9492c34ac576bd38fd62ca35b7aa3a99d8413a7bae03aef31620f",
+    "components/search-command.tsx": "b0f5f4da11902678a265fffb36b3b90c9a420d2dac68bfdca7fd9409a66cffe1"
+  }
+}

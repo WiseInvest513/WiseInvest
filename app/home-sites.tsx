@@ -1,9 +1,9 @@
-import { ArrowRight, ArrowUpRight, Globe2, History } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Globe2, Megaphone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { articleCategoryIcons } from "@/lib/article-icons";
 import { getArticleRoute } from "@/lib/article-routes";
-import { changelogEntries, getChangelogPath } from "@/lib/changelog";
+import { changelogEntries, formatChangelogDate, getChangelogPath } from "@/lib/changelog";
 import { wiseSites } from "@/lib/wise-sites";
 import styles from "./home-links.module.css";
 
@@ -48,7 +48,7 @@ export function HomeSites() {
           const linkProps = { href, className: styles.site, "data-sample-tone": tone };
           const content = (
             <>
-              <span className={styles.siteArtwork}>
+              <span className={styles.siteArtwork} data-lift-icon="">
                 <Image src={icon} alt="" width={44} height={44} className={styles.siteIcon} unoptimized />
               </span>
               <span className={styles.siteCopy}>
@@ -61,20 +61,25 @@ export function HomeSites() {
           return (
             <li key={name}>
               {external ? (
-                <a {...linkProps} target="_blank" rel="noopener noreferrer">
+                <a {...linkProps} target="_blank" rel="noopener noreferrer" data-list-lift="card">
                   {content}
                   <span className="sr-only">（在新标签页打开）</span>
                 </a>
-              ) : <Link {...linkProps} prefetch={false}>{content}</Link>}
+              ) : <Link {...linkProps} prefetch={false} data-list-lift="card">{content}</Link>}
             </li>
           );
         })}
       </ul>
       {latestUpdate && (
-        <Link href={getChangelogPath(latestUpdate.slug)} prefetch={false} className={styles.siteUpdate}>
-          <History size={14} aria-hidden="true" />
-          <span>主站更新 · v{latestUpdate.version} {latestUpdate.navigationTitle}</span>
-          <ArrowRight size={13} aria-hidden="true" />
+        <Link href={getChangelogPath(latestUpdate.slug)} prefetch={false} className={styles.siteUpdate} data-list-lift="card">
+          <span className={styles.updateLabel}>
+            <span className={styles.updateIcon}><Megaphone size={20} aria-hidden="true" /></span>
+            最近更新
+            <span className={styles.version}>v{latestUpdate.version}</span>
+          </span>
+          <strong className={styles.updateTitle}>{latestUpdate.navigationTitle}</strong>
+          <time dateTime={latestUpdate.date}>{formatChangelogDate(latestUpdate.date, false)}</time>
+          <span className={styles.updateAction}>查看详情 <ArrowRight size={16} aria-hidden="true" /></span>
         </Link>
       )}
     </section>

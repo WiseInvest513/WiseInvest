@@ -16,6 +16,7 @@ import { resolveArticleSeries } from "@/lib/article-series";
 import { requiresReadingRegistration } from "@/lib/article-reading-meter-server";
 import { createMeteredArticlePreview } from "@/lib/article-preview";
 import { getArticleMarketLinks } from "@/lib/market-article-links";
+import { articleQuestions } from "@/lib/learning-links";
 
 // Anonymous browsers get a metered trial; signed-in readers get the full article.
 
@@ -73,7 +74,8 @@ export async function renderArticlePage(
       : siteConfig.url(image)
     : undefined;
   const keywords = getArticleSeoKeywords(article);
-  const articleFaqs = readingLocked ? [] : getArticleFaqs(article);
+  const questions = articleQuestions(article.id);
+  const articleFaqs = readingLocked ? [] : getArticleFaqs(article, { includeGeneric: !questions.length });
 
   const articleJsonLd = {
     "@context": "https://schema.org",
@@ -154,7 +156,7 @@ export async function renderArticlePage(
         initialArticles={allArticles.map(toArticleListItem)}
         initialCategoryId={article.categoryId}
         initialFaqs={articleFaqs}
-        initialMarketLinks={getArticleMarketLinks(article.id)}
+        initialLearningLinks={[...questions, ...(getArticleMarketLinks(article.id) ?? [])]}
       />
     </>
   );

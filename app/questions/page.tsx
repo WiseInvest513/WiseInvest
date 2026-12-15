@@ -4,7 +4,9 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, BookOpen, Building2, ChevronLeft, ChevronRight, LayoutGrid } from "lucide-react";
 import { articleTopics, primaryArticleDomains } from "@/lib/article-taxonomy";
 import { siteConfig } from "@/lib/config";
-import { alphabet, directory, searchQuestions, sortedTerms, termPage, type DirectoryQuestion, type DirectoryTerm } from "@/lib/question-directory";
+import { alphabet, canonicalQuestionTerm, directory, questionPageSize, searchQuestions, sortedTerms, termPage, type DirectoryQuestion, type DirectoryTerm } from "@/lib/question-directory";
+import { LearningLinks } from "@/components/learning-links";
+import { searchLearningLinks } from "@/lib/learning-links";
 import { featuredQuestions } from "@/lib/question-highlights";
 import { questionTopics } from "@/lib/question-topics";
 import { platformProfiles } from "@/lib/platform-profiles";
@@ -43,7 +45,8 @@ function Introduction({ term, matched }: { term: DirectoryTerm; matched?: { ques
   if (!answer) return null;
   return <section className={styles.intro} data-domain={term.domain}>
     <h2>{question ?? term.label}</h2><p>{answer}</p>
-    {feature && (matched || !profile) ?
+    {topic ? <Link href={"/questions/" + topic.slug}>查看 {topic.name} 完整问答<ArrowRight size={15} aria-hidden /></Link>
+      : feature && (matched || !profile) ?
       <Link href={feature.href}>{feature.link}<ArrowRight size={15} aria-hidden /></Link>
       : term.product && <Link href={getPlatformHref(term.product.slug)}>查看{term.product.name}专题<ArrowUpRight size={15} aria-hidden /></Link>}
     {term.id === "crypto-basics" && <Link href="/crypto">加密入门指南<ArrowRight size={15} aria-hidden /></Link>}
@@ -72,7 +75,7 @@ export default async function QuestionsPage({ searchParams }: Props) {
   const domain = primaryArticleDomains.find(d => d.id === read("domain"));
   const topics = articleTopics.filter(t => t.parentId === domain?.id && directory.items.some(item => item.topic === t.id));
   const topic = topics.find(t => t.id === read("topic"));
-  const term = !q ? directory.terms.get(read("term")) : undefined;
+  const term = !q ? directory.terms.get(canonicalQuestionTerm(read("term"))) : undefined;
   const index = !q && read("view") === "terms";
   const view = index ? "terms" : read("view") === "all" ? "all" : undefined;
   const kind = index && ["platform","subject"].includes(read("kind")) ? read("kind") : "";
@@ -80,7 +83,8 @@ export default async function QuestionsPage({ searchParams }: Props) {
   const fromPage = term && /^[1-9]\d{0,4}$/.test(read("fromPage")) ? read("fromPage") : undefined;
   const state = { view, q, domain: domain?.id, topic: topic?.id, kind, letter, term: term?.id, page: read("page"), fromPage };
   const featured = !view && !domain && !term && !q;
-  const { items, exact, matched } = searchQuestions(q);
+  const match = searchQuestions(q);
+  const { items, exact, matched } = match;
   const inScope = (item: DirectoryQuestion) => (!domain || item.domain === domain.id) && (!topic || item.topic === topic.id);
   const result = (term?.items ?? items).filter(inScope);
   const choices = sortedTerms.map(t => ({ ...t, items: t.items.filter(inScope) })).filter(t =>
@@ -89,8 +93,16 @@ export default async function QuestionsPage({ searchParams }: Props) {
   const related = [...choices].sort((a,b) => b.items.length - a.items.length);
   const termHref = (t: DirectoryTerm) => termPage(t) ?? href({ ...state, term: t.id, page: undefined, fromPage: state.page });
   const wordList = paginate(words, 12, state);
-  const questions = paginate(result, 6, state);
+  const questions = paginate(result, questionPageSize, state);
   const intro = term ?? exact;
+  const relatedLinks = q && (!domain || domain.id === "us-stocks") && !topic
+    ? searchLearningLinks(q, match).filter(link =>
+        link.kind === "story" || link.kind === "day" || (!result.length && link.href.startsWith("/questions/")) ||
+        (link.kind === "guide" && !items.some(item => item.id === link.articleId)))
+    : [];
+  const alternatives = !result.length && relatedLinks.length > 0;
+  const showDomainCounts = !q || items.some(item => item.terms.length > 0);
+  const answer = !intro && result.length === 1 && result[0].question === q ? result[0] : undefined;
   const empty = <div className={styles.empty}>
     <p>当前范围内没有匹配项。试试“币安”“C2C”或“税务居民”。</p>
     {domain && <Link href={href({ view, q, term: term?.id })}>在所有领域查找</Link>}
@@ -111,10 +123,10 @@ export default async function QuestionsPage({ searchParams }: Props) {
         {index ? <><LayoutGrid size={17} aria-hidden />按主题找</> : <><BookOpen size={18} aria-hidden />关键词索引</>}
       </Link>
       {!term ? <nav className={styles.domains} aria-label="按领域筛选">
-        <Link href={href({ view, q })} aria-current={!domain ? "page" : undefined}>全部<small>{items.length}</small></Link>
+        <Link href={href({ view, q })} aria-current={!domain ? "page" : undefined}>全部{showDomainCounts && <small>{items.length}</small>}</Link>
         {primaryArticleDomains.map(d => <Link key={d.id} href={href({ view, q, domain: d.id })} prefetch={false}
           aria-current={d === domain ? "page" : undefined}>{d.id === "ai" ? "AI 工具" : d.title}
-          <small>{items.filter(item => item.domain === d.id).length}</small></Link>)}
+          {showDomainCounts && <small>{items.filter(item => item.domain === d.id).length}</small>}</Link>)}
       </nav> : <Link className={styles.back} href={href({ ...state, term: undefined, page: fromPage, fromPage: undefined })}>
         <ChevronLeft size={15} aria-hidden />返回{index ? "关键词索引" : topic?.title ?? domain?.title ?? "精选问答"}
       </Link>}
@@ -135,7 +147,7 @@ export default async function QuestionsPage({ searchParams }: Props) {
             aria-current={l === (letter ?? "") ? "page" : undefined}>{l || "全部"}</Link>)}
       </nav>
       {!words.length ? empty : <div className={styles.words}>
-        {wordList.visible.map(t => <Link key={t.id} href={termHref(t)} data-domain={t.domain} prefetch={false}>
+        {wordList.visible.map(t => <Link key={t.id} href={termHref(t)} data-domain={t.domain} prefetch={false} data-list-lift="tile">
           {t.product ? <Building2 size={16} aria-hidden /> : <BookOpen size={16} aria-hidden />}{t.label}<small>{t.items.length}</small>
         </Link>)}
       </div>}
@@ -153,10 +165,16 @@ export default async function QuestionsPage({ searchParams }: Props) {
         </nav>}
       </>}
       {intro && !!result.length && <Introduction term={intro} matched={matched} />}
-      <div className={styles.heading} role="status">
+      {alternatives && <h2>与「{q}」相关的内容</h2>}
+      <LearningLinks links={relatedLinks} />
+      {answer && <section className={styles.intro} data-domain={answer.domain}>
+        <h2>{answer.question}</h2><p>{answer.solution}</p>
+        <Link href={answer.href} prefetch={false}>{answer.title}<ArrowRight size={15} aria-hidden /></Link>
+      </section>}
+      {!alternatives && !answer && <div className={styles.heading} role="status">
         <h2>{term?.label ?? (q ? "搜索结果" : topic?.title ?? domain?.title ?? "全部问题")}<small>{result.length} 个问题</small></h2>
-      </div>
-      {!result.length ? empty : <QuestionList key={href(state)} items={questions.visible} byTask={Boolean(intro?.product)} />}
+      </div>}
+      {!result.length ? (!alternatives && empty) : !answer && <QuestionList key={href(state)} items={questions.visible} byTask={Boolean(intro?.product)} />}
       {questions.pager}
     </>}
     {!featured && <div className={styles.extra}><Link href="/platforms/questions">查看产品问答<ArrowRight size={15} aria-hidden /></Link></div>}

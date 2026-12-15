@@ -161,9 +161,7 @@ export function PointDetail({
             </button>
           </p>
         )}
-        {!data ? (
-          <VipGate />
-        ) : data.access === "preview" ? (
+        {data?.access === "preview" ? (
           <>
             <div className={s.detailTitle}>
               <h1>{data.plan.symbol} · 公开摘要</h1>
@@ -177,9 +175,9 @@ export function PointDetail({
                 {pointTime(data.plan.validUntil)}
               </p>
             </div>
-            <VipGate />
+            {!error && <VipGate detail />}
           </>
-        ) : plan && state ? (
+        ) : data?.access === "vip" && plan && state ? (
           <>
             <header>
               <div className={s.detailTitle}>

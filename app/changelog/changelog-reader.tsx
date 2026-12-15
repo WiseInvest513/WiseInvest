@@ -100,6 +100,7 @@ export function ChangelogReader({ initialSlug }: { initialSlug?: string }) {
                           event.preventDefault();
                           selectRelease(entry.slug);
                         }}
+                        data-list-lift="row"
                       >
                         <span>
                           <span className={styles.releaseMeta}>

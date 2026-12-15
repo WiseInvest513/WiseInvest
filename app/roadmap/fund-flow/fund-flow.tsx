@@ -97,7 +97,7 @@ function Checklist() {
             {g === "fund" && <p>以下为独立的投资路线，生活及留学购汇不能转作境外证券投资。</p>}
             <h2 style={{ color: activeColor(g) }}><group.icon size={18} />{group.title}</h2>
             {routes.filter(r => r.group === g).map(r =>
-              <button key={r.id} onClick={() => choose(r)}>
+              <button key={r.id} onClick={() => choose(r)} data-list-lift="row">
                 <span><strong>{r.purpose}</strong>
                   <small>{r.steps[0].title} → {r.steps[1].title} → {r.steps[2].title}</small>
                 </span><ChevronRight size={18} />

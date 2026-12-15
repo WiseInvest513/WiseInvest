@@ -12,8 +12,8 @@ import styles from "./wealth.module.css";
 
 function EntryLink({ item, children, className }: { item: WealthItem; children: ReactNode; className: string }) {
   return item.href.startsWith("/")
-    ? <ProtectedContentLink href={item.href} prefetch={false} className={className}>{children}</ProtectedContentLink>
-    : <a href={item.href} target="_blank" rel="noopener noreferrer" className={className}>{children}</a>;
+    ? <ProtectedContentLink href={item.href} prefetch={false} className={className} data-list-lift="row">{children}</ProtectedContentLink>
+    : <a href={item.href} target="_blank" rel="noopener noreferrer" className={className} data-list-lift="row">{children}</a>;
 }
 
 function Deadline({ item, now }: { item: WealthItem; now: number }) {
@@ -187,7 +187,7 @@ export function WealthBrowser({ section, items, now, guides }: {
         {methods && <span role="status" className="sr-only">{current.length} 条</span>}
         {list(current)}
         {ended.length > 0 && <details key={query + topic + term} open={Boolean(query || !current.length)}>
-          <summary>已结束的活动（{ended.length}）</summary>{list(ended)}
+          <summary data-list-lift="row">已结束的活动（{ended.length}）</summary>{list(ended)}
         </details>}
         {!results.length && <div className={styles.empty}><CircleDollarSign size={30} /><h3>没有匹配的内容</h3>
           <button onClick={() => change("", "", newest, "")}>清除筛选，查看全部</button></div>}
@@ -200,11 +200,11 @@ export function WealthBrowser({ section, items, now, guides }: {
             <Image src={item.image} alt="" width={130} height={73} /><span>{item.title}</span>
           </EntryLink>)}
         </div>
-        <details className={styles.calculator} data-site-panel=""><summary>用自己的数字估算奖励和成本</summary><RewardCalculator /></details>
+        <details className={styles.calculator} data-site-panel=""><summary data-list-lift="row">用自己的数字估算奖励和成本</summary><RewardCalculator /></details>
       </> : <div className={styles.tools}>
-        <Link href="/tools/compound-calculator">复利计算器 <ArrowRight size={16} /></Link>
-        <Link href="/tools/first-million">第一个 100 万 <ArrowRight size={16} /></Link>
-        <Link href="/tools/hourly-wage">时薪计算器 <ArrowRight size={16} /></Link>
+        <Link href="/tools/compound-calculator" data-list-lift="tile">复利计算器 <ArrowRight size={16} /></Link>
+        <Link href="/tools/first-million" data-list-lift="tile">第一个 100 万 <ArrowRight size={16} /></Link>
+        <Link href="/tools/hourly-wage" data-list-lift="tile">时薪计算器 <ArrowRight size={16} /></Link>
       </div>}
     </div>
   </div>;

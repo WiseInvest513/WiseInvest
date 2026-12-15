@@ -1,12 +1,10 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, BookOpen, Crown, Download, Gift } from "lucide-react";
+import { ArrowUpRight, BookOpen, Download, Gift } from "lucide-react";
 import type { Platform } from "@/lib/platforms";
 import type { PlatformInvitation } from "@/lib/platform-invitation";
 import { CopyTextButton } from "@/components/copy-text-button";
-import { getProductVipApplyHref } from "@/lib/article-vip-invitation";
 import { exclusiveInvitationBenefits, getChannelBenefits } from "@/lib/registration-benefits";
 import { getRegistrationChannel, type ChannelId } from "@/lib/registration-channels";
-import { VIP_JOIN_LABEL } from "@/lib/vip/membership-copy";
 import styles from "./platform-referral.module.css";
 
 const codeInstructions: Partial<Record<string, string>> = {
@@ -63,8 +61,6 @@ export function PlatformStart({ platform, invitation, tutorialHref, tutorialLabe
 export function PlatformReferral({ source }: { source: ChannelId | "starryblu" }) {
   const channel = source === "starryblu" ? undefined : getRegistrationChannel(source);
   const benefits = getChannelBenefits(channel?.name ?? "StarryBlu") ?? exclusiveInvitationBenefits;
-  const vipApplyHref = channel && getProductVipApplyHref(channel.name);
-  const broker = channel?.kind === "broker";
   const standaloneRebate = benefits.rebate && !benefits.items.some(item => item.value === benefits.rebate);
 
   return (
@@ -100,15 +96,6 @@ export function PlatformReferral({ source }: { source: ChannelId | "starryblu" }
           </div>
         )}
       </div>
-
-      {vipApplyHref && (
-        <div className={styles.vip}>
-          <Link href={`${vipApplyHref}#application`} prefetch={false} className={styles.vipLink}>
-            <Crown size={16} aria-hidden="true" />{VIP_JOIN_LABEL}<ArrowRight size={14} aria-hidden="true" />
-          </Link>
-          <p className={styles.text}>{broker ? "已有 Wise 合作账户？提交证券账户资料，审核通过后开通。" : "已有 Wise 合作账户？提交账户 UID，核验邀请关系后开通。"}</p>
-        </div>
-      )}
     </section>
   );
 }

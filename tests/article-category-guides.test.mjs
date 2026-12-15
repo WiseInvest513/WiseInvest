@@ -19,7 +19,7 @@ const load = createTsLoader({
   './content-plans.module.css': styles,
   '@/components/content-access-gate': { ProtectedContentLink: 'a' },
   '@/components/article-card': { ArticleCard: 'ArticleCard' },
-  '@/components/vip-discovery-card': { VipDiscoveryCard: 'VipDiscoveryCard' },
+  '@/components/vip-benefits-card': { VipBenefitsCard: 'VipBenefitsCard' },
 });
 const { categories, subcategories } = load('lib/articles-data.ts');
 const { categoryGuides, subcategoryGuides, getCategoryGuide } = load('lib/article-category-guides.ts');
@@ -243,4 +243,17 @@ test('library introductions share the accepted full-width style and search retai
   assert.match(css, /\.libraryIdentity \{[^}]*grid-area: identity/);
   assert.match(css, /grid-template-areas: "identity" "search" "description"/);
   assert.doesNotMatch(css, /compactPreview/);
+});
+
+test('the article hub and search stay clear, while list and series each get one compact entry', () => {
+  const cards = props => nodes(render(props), n => n.type === 'VipBenefitsCard');
+  for (const props of [{}, { searchQuery: 'ETF' }, { view: 'all', searchQuery: 'ETF' }]) {
+    assert.equal(cards(props).length, 0);
+  }
+  for (const [props, source] of [[{ view: 'all' }, 'articles'], [{ view: 'series' }, 'series-index']]) {
+    const results = cards(props);
+    assert.equal(results.length, 1);
+    assert.equal(results[0].props.source, source);
+    assert.equal(results[0].props.compact, true);
+  }
 });

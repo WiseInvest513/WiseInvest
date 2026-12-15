@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { auth } from "@/auth";
 import { WISE_DEV_PREVIEW_COOKIE, isDevPreviewCookieValue } from "@/lib/identity/dev-preview";
 import { getPrisma } from "@/lib/prisma";
+import { isVipCardSource, vipCardCookie, vipCardCookiePath } from "@/lib/vip/card";
 import { checkVipBindingSubmitLimit } from "@/lib/vip/api-guards";
 import { partnerAccountStatusLabels } from "@/lib/vip/status";
 import { getPartnerIdentifierError, normalizePartnerIdentifier } from "@/lib/vip/partner-identifier";
@@ -140,6 +141,7 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  const cardSource = request.cookies.get(vipCardCookie)?.value;
   try {
     const partnerAccount = await prisma.$transaction(async (tx) => {
       const select = { id: true, status: true } as const;
@@ -168,13 +170,16 @@ export async function POST(request: NextRequest) {
           metadata: {
             partnerSlug,
             partnerAccountId: account.id,
+            ...(!existing && isVipCardSource(cardSource) ? { vipCardSource: cardSource } : {}),
             ...(existing ? { resubmitted: true, previousStatus: existing.status, previousReviewNote: existing.reviewNote } : {}),
           },
         },
       });
       return account;
     });
-    return NextResponse.json({ ok: true, partnerAccount, ...(existing ? { resubmitted: true } : {}) });
+    const response = NextResponse.json({ ok: true, partnerAccount, ...(existing ? { resubmitted: true } : {}) });
+    if (cardSource) response.cookies.set(vipCardCookie, "", { path: vipCardCookiePath, maxAge: 0 });
+    return response;
   } catch (error) {
     if (error && typeof error === "object" && "code" in error && (error.code === "P2002" || error.code === "P2025")) {
       return NextResponse.json({ ok: false, message: "申请状态刚刚发生变化，请刷新后查看审核进度。" }, { status: 409 });

@@ -44,7 +44,7 @@ function TopicDays({ dates, topic }: HistoryGroup) {
           <time dateTime={month}>{month}</time>
           <div>
             {entries.map(date => (
-              <a key={date} href={getMarketDayPath(date)} aria-label={`${date} ${topic}日报`}>
+              <a key={date} href={getMarketDayPath(date)} aria-label={`${date} ${topic}日报`} data-list-lift="tile">
                 <time dateTime={date}>{date.slice(-2)}</time>
               </a>
             ))}
@@ -76,7 +76,7 @@ function TopicPanel({ group }: { group: HistoryGroup }) {
       <h4>{topic} · 当时关注什么</h4>
       {events.slice(0, 3).map(event => (
         <details className={styles.event} key={event.id}>
-          <summary>
+          <summary data-list-lift="row">
             <time dateTime={event.date}>{event.date.slice(5).replace("-", "/")} · {event.time}</time>
             <span>{event.title}</span>
             <ChevronDown size={14} aria-hidden />

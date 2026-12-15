@@ -62,8 +62,8 @@ export default function Home() {
       <h1 className="sr-only">Wise Invest 投资文章与教程</h1>
       <nav className={styles.topics} aria-label="按主题学习">
         {topics.map((topic) => (
-          <Link key={topic.id} className={styles.topic} href={getTopicLearning(topic.id)?.href ?? getCategoryHref(topic.id)} prefetch={false} data-sample-tone={topic.tone}>
-            <span className={styles.topicIcon} aria-hidden="true">
+          <Link key={topic.id} className={styles.topic} href={getTopicLearning(topic.id)?.href ?? getCategoryHref(topic.id)} prefetch={false} data-sample-tone={topic.tone} data-list-lift="card">
+            <span className={styles.topicIcon} aria-hidden="true" data-lift-icon="">
               <Image
                 src={`/images/articles/category-icons/${topic.icon}-ivory.webp`}
                 alt=""
@@ -97,8 +97,8 @@ export default function Home() {
           <a href={getTicksHref("/tools")}>WiseTicks <ArrowUpRight size={13} aria-hidden="true" /></a>
         </div>
         {tools.map(({ label, detail, view, Icon, tone }) => (
-          <a key={view} className={styles.tool} data-sample-tone={tone} href={getTicksHref(`/tools?view=${view}`)}>
-            <span data-site-tile=""><Icon aria-hidden="true" /></span>
+          <a key={view} className={styles.tool} data-sample-tone={tone} href={getTicksHref(`/tools?view=${view}`)} data-list-lift="tile">
+            <span data-site-tile="" data-lift-icon=""><Icon aria-hidden="true" /></span>
             <span><strong>{label}</strong><small>{detail}</small></span>
             <ArrowUpRight className={styles.toolArrow} size={15} aria-hidden="true" />
           </a>

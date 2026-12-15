@@ -101,7 +101,7 @@ function WeekOverview({ week, today }: { week: MarketCalendarWeek; today: string
       </div>
       <ul className={styles.highlights}>
         {highlights.map(event => <li key={event.id}>
-          <Link href={getEventStory(event)?.href ?? getMarketDayPath(event.date)} prefetch={false} data-kind={event.category}>
+          <Link href={getEventStory(event)?.href ?? getMarketDayPath(event.date)} prefetch={false} data-kind={event.category} data-list-lift="row">
             <time dateTime={event.date}>{shortDate(event.date)} · {event.time}</time>
             <span title={event.title}>{event.title}</span>
           </Link>
@@ -116,7 +116,7 @@ function DayRow({ date, events, today }: { date: string; events: CalendarEvent[]
   return (
     <div id={"day-" + date} className={styles.day}>
       <details name="market-agenda">
-        <summary>
+        <summary data-list-lift="row">
           <ChevronDown size={16} aria-hidden />
           <time dateTime={date}>{shortDate(date)} <span>{date === today ? "今天" : weekday(date)}</span></time>
           <div className={styles.teasers}>
@@ -177,9 +177,9 @@ function CalendarArchive({ calendar }: { calendar: Calendar }) {
       <div className={styles.months}>
         {[...months].map(([month, group]) => (
           <details key={month}>
-            <summary>{month.split("-")[0]} 年 {Number(month.slice(-2))} 月 <small>{group.length} 周</small><ChevronDown size={15} /></summary>
+            <summary data-list-lift="row">{month.split("-")[0]} 年 {Number(month.slice(-2))} 月 <small>{group.length} 周</small><ChevronDown size={15} /></summary>
             {group.map(week => (
-              <Link key={week.start} href={getMarketCalendarWeekPath(week.start)} prefetch={false}>
+              <Link key={week.start} href={getMarketCalendarWeekPath(week.start)} prefetch={false} data-list-lift="row">
                 {shortDate(week.start)} – {shortDate(week.end)} <small>{week.events.length} 项 · {week.focus.length} 项重点</small><ChevronRight size={14} />
               </Link>
             ))}

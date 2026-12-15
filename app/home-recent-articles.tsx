@@ -40,8 +40,8 @@ export function HomeRecentArticles({ articles }: { articles: readonly AnyArticle
           <ul className={styles.recent}>
             {recent.map(article => (
               <li key={article.id}>
-                <Link href={getArticleRoute(article)} prefetch={false} className={styles.articleRow}>
-                  <span data-site-tile="" data-sample-tone={getArticlePreviewTone(article.domainId)}><Newspaper aria-hidden="true" /></span>
+                <Link href={getArticleRoute(article)} prefetch={false} className={styles.articleRow} data-list-lift="row">
+                  <span data-site-tile="" data-sample-tone={getArticlePreviewTone(article.domainId)} data-lift-icon=""><Newspaper aria-hidden="true" /></span>
                   <strong>{article.title}</strong>
                   {article.date && <time dateTime={article.date}>{article.date}</time>}
                   <ChevronRight size={15} aria-hidden="true" className={styles.articleArrow} />
@@ -77,7 +77,7 @@ export function HomeLearningSeries({ articles }: { articles: readonly AnyArticle
       <ul className={styles.series}>
         {series.map(item => (
           <li key={item.id}>
-            <Link className={styles.seriesCard} href={getSeriesOverviewHref(item.id)} prefetch={false}>
+            <Link className={styles.seriesCard} href={getSeriesOverviewHref(item.id)} prefetch={false} data-list-lift="card">
               <Image
                 src={item.artwork}
                 alt=""

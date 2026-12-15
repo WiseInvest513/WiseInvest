@@ -32,7 +32,7 @@ function CryptoRows({ overview }: { overview: Awaited<ReturnType<typeof getHomeC
       <ul className={styles.cryptoList}>
         {overview.assets.map((asset) => (
           <li key={asset.symbol}>
-            <a href={getTicksHref(`/crypto?view=analysis&asset=${asset.symbol}`)} className={styles.assetRow}>
+            <a href={getTicksHref(`/crypto?view=analysis&asset=${asset.symbol}`)} className={styles.assetRow} data-list-lift="row">
               <span aria-hidden="true" className={styles.coin} data-symbol={asset.symbol}>{asset.symbol === "BTC" ? "₿" : "◆"}</span>
               <strong>{asset.symbol}</strong>
               <span className={styles.quoteTime}>{asset.asOf && asset.status === 'fresh' ? <Time value={asset.asOf} /> : null}</span>
@@ -79,7 +79,7 @@ export function HomeCompanyResearch() {
       </header>
       <ul className={styles.companyList}>
         {homeCompanies.map(({ name, symbol, articleId, icon }) => (
-          <li key={symbol}>
+          <li key={symbol} data-list-lift="row">
             <a className={styles.companyLink} href={getTicksHref(`/stocks?view=companies&symbol=${symbol}`)} aria-label={`查看${name} ${symbol} 公司档案`}>
               <Image src={`/images/market/companies/${icon}`} width={24} height={24} alt="" unoptimized />
               <strong>{name}</strong>

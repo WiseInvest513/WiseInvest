@@ -49,3 +49,15 @@ test('产品对比版本与同日市场日历版本分别展示，新增教程�
   assert.ok(articleIds.includes('kobeissi-top-1-percent-thinking'));
   for (const href of links) assert.ok(sitemap.includes(siteConfig.url(href.split('#')[0])), href);
 });
+
+test('市场手记版本的入口分别指向日历、独立手记、问答、申请和文章目录', async () => {
+  const release = changelogEntries.find(item => item.version === '1.11.0');
+  assert.equal(release.track, 'main');
+  const html = renderToStaticMarkup(await detail.default({ params: Promise.resolve({ slug: release.slug }) }));
+  const paths = release.changes.map(change => change.link.href);
+  assert.deepEqual(paths, ['/market-calendar', '/questions/ppi', '/daily/oracle-fy2027-q2', '/daily', '/questions/free-cash-flow', '/vip/apply', '/articles']);
+  for (const path of paths) {
+    assert.ok(html.includes('href="' + path + '"'), path);
+    if (path !== '/vip/apply') assert.ok(sitemap.includes(siteConfig.url(path)), path);
+  }
+});

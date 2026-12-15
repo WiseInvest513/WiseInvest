@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { ArrowUpRight, LockKeyhole, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, ShieldCheck } from "lucide-react";
 import { POINT_DISCLAIMER, POINT_RISK_NOTE } from "@/lib/point/presentation";
-import { VIP_JOIN_LABEL } from "@/lib/vip/membership-copy";
-import vipEntry from "@/components/vip-entry.module.css";
+import { VipBenefitsCard } from "@/components/vip-benefits-card";
 import s from "./point.module.css";
 
 export function DemoNotice() {
@@ -26,24 +25,8 @@ export function Disclaimer() {
     </section>
   );
 }
-export function VipGate() {
-  return (
-    <section className={s.gate}>
-      <div>
-        <h2>把观察，放进完整的上下文。</h2>
-        <p>
-          所有 VIP 均可查看完整参考位、分析条件与历史版本。
-          <br />
-          普通用户可先阅读最新 3 条公开摘要。
-        </p>
-      </div>
-      <Link href="/vip#how-it-works" prefetch={false} className={`${s.button} ${vipEntry.solid} ${vipEntry.motion}`}>
-        <LockKeyhole size={15} aria-hidden="true" />
-        {VIP_JOIN_LABEL}
-        <ArrowUpRight size={15} aria-hidden="true" />
-      </Link>
-    </section>
-  );
+export function VipGate({ detail = false }: { detail?: boolean }) {
+  return <VipBenefitsCard className={s.gate} source={detail ? "point-detail" : "point"} />;
 }
 export function ReferralRail() {
   return (
@@ -81,10 +64,6 @@ export function ReferralRail() {
         <p>
           只参考有效期内的最新版本。价格接近参考位时，仍需结合行情判断。过期记录保留用于复盘。
         </p>
-        <Link className={s.textLink} href="/vip" style={{ marginTop: 18 }}>
-          了解 VIP 服务
-          <ArrowUpRight size={14} />
-        </Link>
       </div>
     </aside>
   );

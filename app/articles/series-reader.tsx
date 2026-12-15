@@ -14,7 +14,7 @@ import { SeriesProgressPanel, useReadableSeriesProgress } from "./series-progres
 import type { ArticleSeries } from "@/lib/article-library";
 import { getArticleLearningPaths, getSeriesAvailabilityLabel, getSeriesOverviewHref, type SeriesReadingState } from "@/lib/article-series";
 import { ProtectedContentLink } from "@/components/content-access-gate";
-import { VipDiscoveryCard } from "@/components/vip-discovery-card";
+import { VipBenefitsCard } from "@/components/vip-benefits-card";
 import styles from "./series-reader.module.css";
 
 export interface SeriesReaderContext {
@@ -100,7 +100,7 @@ function SeriesMark({ series, small = false }: { series: ArticleSeries; small?: 
 export function LearningPathLinks({ articleId }: { articleId: string }) {
   const paths = getArticleLearningPaths(articleId);
   if (!paths.length) return null;
-  return <nav className={styles.relatedPaths} aria-label="所在学习路线"><span><BookOpen size={15} aria-hidden="true" />所在学习路线</span>{paths.map(path => <Link key={path.id} href={getSeriesOverviewHref(path.id)}>{path.title}<ArrowUpRight size={14} aria-hidden="true" /></Link>)}</nav>;
+  return <nav className={styles.relatedPaths} aria-label="所在学习路线"><span><BookOpen size={15} aria-hidden="true" />所在学习路线</span>{paths.map(path => <Link key={path.id} href={getSeriesOverviewHref(path.id)} data-list-lift="tile">{path.title}<ArrowUpRight size={14} aria-hidden="true" /></Link>)}</nav>;
 }
 
 export function SeriesTypeBadge({ kind = "article", label }: { kind?: string; label?: string }) {
@@ -122,7 +122,7 @@ function SeriesResource({ resource, compact, onNavigate }: {
 }) {
   const target = resource;
   const Icon = target.kind === "series" ? Layers : target.kind === "tool" ? ChartNoAxesCombined : BookOpen;
-  return <Link href={target.href} className={compact ? styles.chapter : styles.bookResource} onClick={onNavigate} data-series-resource={target.kind}>
+  return <Link href={target.href} className={compact ? styles.chapter : styles.bookResource} onClick={onNavigate} data-series-resource={target.kind} data-list-lift="row">
     <Icon size={compact ? 15 : 24} aria-hidden="true" />
     <span className={styles.resourceCopy}>{resource.title}{!compact && target.series && <small>进入子系列 · 可返回当前阶段继续学习</small>}</span>
     <SeriesTypeBadge kind={target.kind} label={target.label} />
@@ -157,7 +157,7 @@ function PathNavigation({ series, reading, articleId, onNavigate }: SeriesReader
           <h3><button id={`${panelId}-toggle`} type="button" className={styles.stageToggle} aria-expanded={expanded} aria-controls={panelId} onClick={() => setExpandedStage(expanded ? undefined : stage.id)}><span>{String(index + 1).padStart(2, "0")}</span><span>{stage.title}</span><ChevronDown size={15} aria-hidden="true" /></button></h3>
           <div id={panelId} hidden={!expanded} aria-labelledby={`${panelId}-toggle`}>
             {stage.resources?.map(resource => <SeriesResource key={resource.href} resource={resource} compact onNavigate={onNavigate} />)}
-            <ul className={styles.chapterList}>{stage.chapters.filter(chapter => chapter.href).map(chapter => <li key={chapter.articleId}><Link href={chapter.href!} className={styles.chapter} data-read={progress.isRead(chapter.articleId) || undefined} aria-current={chapter.articleId === articleId ? "page" : undefined} onClick={onNavigate}><BookOpen size={15} aria-hidden="true" /><span>{chapter.title}</span><SeriesTypeBadge /></Link></li>)}</ul>
+            <ul className={styles.chapterList}>{stage.chapters.filter(chapter => chapter.href).map(chapter => <li key={chapter.articleId}><Link href={chapter.href!} className={styles.chapter} data-read={progress.isRead(chapter.articleId) || undefined} aria-current={chapter.articleId === articleId ? "page" : undefined} onClick={onNavigate} data-list-lift="row"><BookOpen size={15} aria-hidden="true" /><span>{chapter.title}</span><SeriesTypeBadge /></Link></li>)}</ul>
             <ContentPlans scope={{ seriesId: series.id, stageId: stage.id }} compact />
           </div>
         </section>;
@@ -188,7 +188,7 @@ function PathOverview({ series, reading, articles = [] }: SeriesReaderContext) {
             <SeriesFavoriteButton key={series.id} seriesId={series.id} title={series.title} summary={series.description} />
             <span>{reading.stages.length} 个阶段 · {reading.publishedCount} 篇已有文章</span>
           </div>
-          <VipDiscoveryCard compact className={styles.introVip} />
+          <VipBenefitsCard compact source="series" className={styles.introVip} />
         </div>
       </header>
       <SeriesStageOutline series={series} reading={reading} articles={articles} isRead={progress.isRead} />
@@ -218,7 +218,7 @@ function PathPagination({ series, reading, articleId, compact }: SeriesReaderCon
   if (compact) return <><SeriesReturnNotice reading={reading} /><SeriesProgressPanel snapshot={progress.snapshot} ready={progress.ready} disabled={progress.disabled} compact /><nav className={styles.toolbar} aria-label="当前学习路线"><div className={styles.position}><BookOpen size={16} aria-hidden="true" /><Link href={reading.overviewHref}>{series.title}</Link>{stage && <small>{stage.title}</small>}</div>{reading.mapHref && <div className={styles.arrows}><ProtectedContentLink href={reading.mapHref} prefetch={false} aria-label="返回资金地图" title="返回资金地图"><MapIcon size={18} /></ProtectedContentLink></div>}</nav></>;
   const alternatives = stage?.chapters.filter(chapter => chapter.href && chapter.articleId !== articleId) ?? [];
   return <section className={styles.continuePath} aria-label="继续学习">
-    {alternatives.length > 0 && <div className={styles.relatedPaths}><span>同阶段其他文章</span>{alternatives.map(chapter => <Link key={chapter.articleId} href={chapter.href!}>{chapter.title}<ArrowUpRight size={14} aria-hidden="true" /></Link>)}</div>}
+    {alternatives.length > 0 && <div className={styles.relatedPaths}><span>同阶段其他文章</span>{alternatives.map(chapter => <Link key={chapter.articleId} href={chapter.href!} data-list-lift="tile">{chapter.title}<ArrowUpRight size={14} aria-hidden="true" /></Link>)}</div>}
     <nav className={styles.pagination} aria-label="学习阶段切换">
       <Link href={reading.overviewHref}><ArrowLeft size={18} aria-hidden="true" /><span><small>当前路线</small>返回路线目录</span></Link>
       {nextStage ? <Link href={`${reading.overviewHref}#stage-${nextStage.id}`} className={styles.next}><span><small>下一阶段</small>{nextStage.title}</span><ArrowRight size={18} aria-hidden="true" /></Link> : <ProtectedContentLink href={reading.mapHref ?? "/roadmap"} prefetch={false} className={styles.next}><span><small>本路线当前最后一个阶段</small>返回学习路线</span><MapIcon size={18} aria-hidden="true" /></ProtectedContentLink>}
@@ -246,13 +246,13 @@ function StandardSeriesNavigation({ series, reading, articleId, onNavigate }: Se
         <SeriesProgressPanel snapshot={progress.snapshot} ready={progress.ready} disabled={progress.disabled} onClear={progress.clear} onToggleDisabled={progress.toggleDisabled} />
       </div>
       <Link href={reading.overviewHref} onClick={onNavigate} className={styles.overviewLink} aria-current={!articleId ? "page" : undefined}><LayoutGrid size={16} aria-hidden="true" />系列概览</Link>
-      {reading.existingHref && <Link href={reading.existingHref} onClick={onNavigate} className={styles.supplement} aria-current={articleId === series.existingArticleId ? "page" : undefined}><BookOpen size={16} aria-hidden="true" /><span>阅读综合教程<small>已可读</small></span><ArrowRight size={15} aria-hidden="true" /></Link>}
+      {reading.existingHref && <Link href={reading.existingHref} onClick={onNavigate} className={styles.supplement} aria-current={articleId === series.existingArticleId ? "page" : undefined} data-list-lift="row"><BookOpen size={16} aria-hidden="true" /><span>阅读综合教程<small>已可读</small></span><ArrowRight size={15} aria-hidden="true" /></Link>}
       {published.length > 0 && <ol className={styles.chapterList}>
         {published.map(chapter => {
           const Icon = presentation.chapters[chapter.index]?.icon ?? BookOpen;
           return (
           <li key={chapter.title}>
-              <Link href={chapter.href!} onClick={onNavigate} data-read={progress.isRead(chapter.articleId) || undefined} aria-current={chapter.articleId === articleId ? "page" : undefined} className={styles.chapter}>
+              <Link href={chapter.href!} onClick={onNavigate} data-read={progress.isRead(chapter.articleId) || undefined} aria-current={chapter.articleId === articleId ? "page" : undefined} className={styles.chapter} data-list-lift="row">
                 <span className={styles.chapterIcon} data-tone={chapter.index % 3}><Icon size={17} strokeWidth={1.6} aria-hidden="true" /></span>
                 <span><small>第 {chapter.index + 1} {isTopic ? "篇" : "章"}</small>{chapter.title}</span><SeriesTypeBadge />
                 {chapter.articleId === articleId && <BookOpen size={15} aria-hidden="true" />}
@@ -323,7 +323,7 @@ function StandardOverview({ series, reading, articles = [] }: SeriesReaderContex
             <SeriesFavoriteButton key={series.id} seriesId={series.id} title={series.title} summary={series.description} />
             <span>{getSeriesAvailabilityLabel(series, reading)}</span>
           </div>
-          <VipDiscoveryCard compact className={styles.introVip} />
+          <VipBenefitsCard compact source="series" className={styles.introVip} />
         </div>
         {series.id === "binance" && <p className={styles.caution}>功能开放与使用资格因地区而异，操作前请核对平台规则。<a href="https://www.binance.com/en/academy/articles/binance-beginner-s-guide" target="_blank" rel="noopener noreferrer">官方介绍<ArrowUpRight size={12} aria-hidden="true" /></a></p>}
       </header>

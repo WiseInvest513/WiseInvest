@@ -181,6 +181,7 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
           action: "MEMBERSHIP_UPGRADED",
           metadata: {
             membershipTier: nextTier,
+            previousTier,
             partnerAccountId: id,
           },
         },

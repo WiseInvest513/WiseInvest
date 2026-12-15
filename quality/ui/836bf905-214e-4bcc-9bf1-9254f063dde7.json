@@ -1,0 +1,56 @@
+{
+  "version": 2,
+  "skill": "5f4e9c21045aa7b382d349aa918b81ffd641eff679e36a05eda5ef2165e6b9bf",
+  "plan": {
+    "route": "/daily/us-ppi-2026-11",
+    "scene": "editorial",
+    "reference": "app/home-weekly-market.tsx",
+    "files": [
+      "app/daily/[slug]/post.tsx",
+      "app/daily/[slug]/post.module.css",
+      "app/daily/[slug]/related.tsx",
+      "app/daily/[slug]/question-reader.tsx",
+      "app/daily/[slug]/question-reader.module.css",
+      "app/daily/story-list.tsx"
+    ],
+    "focus": "读到美国核心 PPI 两个数字时，保留本篇判断与数据，右侧直接解释所读术语。没有相关解释的手记只显示原有资料和目录。",
+    "action": "点术语或放大镜在阅读位置查问答，可切换问题、检索、看完整问答，也能从同标签筛选返回手记。",
+    "palette": "保留浅灰蓝画布与白纸正文，蓝色只强调选中项和跳转，墨色放问答，经济数据和财报保留原有蓝绿分类。",
+    "artwork": "保留手记双图，小放大镜标识可查词语，筛选和关闭用独立图标，数据来源不改。",
+    "mobile": "保留文章宽度和上下篇，点词后从底部显示问答，长标题自然折行，关闭恢复焦点，窄屏查看按钮可用性。",
+    "secondReference": "app/market-calendar/calendar-content.tsx"
+  },
+  "observations": {
+    "hierarchy": "1440 首屏左侧先读到「美国 11 月 PPI 公布前，怎么看两种核心指标？」及 0.3% 与 0.5% 差异，右侧仅展示一条解释和原目录。甲骨文先列自由现金流与资本开支，文末提及的 PPI 点选后才加入。",
+    "colors": "正文沿用浅暖灰纸底和金边，右栏白底、墨色答案，蓝色边框和加粗字标出选中的 PPI。深色财报页分类绿色，查词与筛选两个操作都用蓝底浅字。",
+    "graphics": "正文词后小放大镜与标题标签上的同款图标都能查词，标签右侧独立筛选图标跳到同类手记。正文两张数据图保留，侧栏去掉重复说明，仍可进入历史指标、研报和 WiseTicks。",
+    "responsive": "390 宽度先读判断与正文，再点核心 PPI 查看 49104 与 49116。320 深色下标题折行、答案和底部链接完整。768 宽财报使用底部面板，切到 1100 自动收起并保留所选问答。深色桌面滚到末段查词时，问答标题保持在顶栏下。",
+    "interaction": "点击正文放大镜、核心 PPI 标签、切题、检索 49116、空结果与清空、跳转完整问答和问答中心均已核对。从核心 PPI 筛选列表回到带参数的详情并切换上下篇。手机键盘回车打开，Esc、关闭键或遮罩退出后焦点回原词，阅读位置不变。桌面末段点词前后滚动值均为 3551。",
+    "comparison": "同为 1440 和 390，首页本周市场和市场日历都用紧凑日期、蓝色入口和绿色财报标记。手记保留这些线索和顶部日历切换，右侧用白底即时解答让左侧正文继续占主位。手机把查词放在点按后的抽屉中，保持原来的手记阅读顺序。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "hash": "b5aeb6caac48ad52d48bb96e420812be533e77efa51a08df0e4c502b1be4c11c"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "499b3aad91e6bdb3d20d5112a49cacbc11e131c6fe905571c4824ece60639c1d"
+    },
+    "dark": {
+      "width": 1440,
+      "height": 900,
+      "hash": "fc181e59f9be0f2be6f47bf2664cf9d165171e4b9175c3e348d07773d930d9f4"
+    }
+  },
+  "files": {
+    "app/daily/[slug]/post.tsx": "e92b4bd5efbad64f199a7343b7517b8327724eee1c742cc67bf74b3d320061a4",
+    "app/daily/[slug]/post.module.css": "986fbd334fe86003b92a4b15b0f462aeabff57f70e8de50165896c1ddcd10fd2",
+    "app/daily/[slug]/related.tsx": "8e7d9946dc149e08b66487caff99c9487667adb039090535bc474988b3cb4c1b",
+    "app/daily/[slug]/question-reader.tsx": "51addef44be083964d73cee656e14d162c6eb7f15d180918765d59066102e7b0",
+    "app/daily/[slug]/question-reader.module.css": "b948ddf409aef2701c448ebd1f488292d8ca83a157a744c3ac30f5f10daf2632",
+    "app/daily/story-list.tsx": "90e4e21a39f33f1627967c2b8c50db0ef1e1648227e2a4b27fdb6b29c93b1b55"
+  }
+}

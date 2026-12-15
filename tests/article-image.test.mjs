@@ -25,6 +25,7 @@ function load(file, dependencies = {}) {
 const imageModule = load('components/article-image.tsx');
 const { ArticleImage, shouldFoldArticleImage: fold } = imageModule;
 const renderer = load('lib/article-renderer.tsx', {
+  '@/lib/question-keywords': loadTsModule('lib/question-keywords.ts'),
   '@/components/article-image': imageModule,
   '@/components/article-registration-card': { ArticleRegistrationCard: () => null },
   '@/components/article-vip-invitation': { ArticleVipInvitation: () => null },

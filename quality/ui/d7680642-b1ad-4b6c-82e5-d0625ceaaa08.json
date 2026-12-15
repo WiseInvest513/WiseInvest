@@ -1,0 +1,54 @@
+{
+  "version": 2,
+  "skill": "5f4e9c21045aa7b382d349aa918b81ffd641eff679e36a05eda5ef2165e6b9bf",
+  "plan": {
+    "route": "/articles/series/us-stock-funding",
+    "scene": "reading",
+    "reference": "app/articles/article-library.tsx",
+    "files": [
+      "lib/article-renderer.tsx",
+      "app/articles/series-reader.tsx",
+      "app/articles/series-reader.module.css",
+      "components/footer.tsx",
+      "app/tools/page.tsx"
+    ],
+    "focus": "在已有学习系列入口分清从哪一课开始、如何收藏以及何处了解会员权益。",
+    "action": "点开始阅读打开教程，仍能从系列导航返回，页脚也保留线上投资工具入口。",
+    "palette": "保留系列阅读的浅金导读和品牌蓝主操作，权益卡放在按钮下一行，深色沿用现成变量。",
+    "artwork": "沿用现有系列图标、工具图标与会员卡皇冠，正文的问答标记与 FAQ 分隔注释互不干扰。",
+    "mobile": "操作和阶段统计在窄屏独立换行，会员卡铺满可用宽度，正文与页脚不溢出。",
+    "secondReference": "app/daily/[slug]/post.tsx"
+  },
+  "observations": {
+    "hierarchy": "美股账户准备与入金在导读上方，开始阅读、资金地图、收藏系列在同一操作组，会员权益单独在下一行。",
+    "colors": "桌面浅色与深色都用蓝色标出阅读操作，会员说明的金色和文章类型的绿色可以分辨。",
+    "graphics": "系列标题的小显示器和会员卡的皇冠各有位置，不遮挡标题和会员条件。更新历史也能进入甲骨文双图手记。",
+    "responsive": "在 1440 和 1280 像素的桌面上操作组右侧显示阶段与文章数，390 像素下收藏及阶段数自然换行，三次检查都没有页面横向溢出。",
+    "interaction": "从开始阅读进入开户前的账户核对，地址保留系列与路线，浏览器后退回到系列概览。三个视口的工具页均能读到页脚投资工具链接。",
+    "comparison": "沿用文章中心的导读和浅金权益区，系列视图把操作组和段落统计放到权益区上方，保留宽版阅读与返回路径。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 850,
+      "hash": "31322c1efb6af76f27f3f03da80c38e8c21900d95f097eb1b0366cd9c1d40a24"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "94cb582e2459b0a76b299bd1084c5bfb0df8bf58627f8be1f510bed025966731"
+    },
+    "dark": {
+      "width": 1280,
+      "height": 768,
+      "hash": "10cec130c74a6789cf60e78c8c35e3dca82f52d60eb8589aa3f993c042c8a508"
+    }
+  },
+  "files": {
+    "lib/article-renderer.tsx": "edc980748755ab89e13044f44bc49ab6b680b6cc60014e41fadad0bbd579b152",
+    "app/articles/series-reader.tsx": "61a2306dcb1ccba12d05eeb882a1d86e9d1775ab1687941e2c80f3d3918e8cd7",
+    "app/articles/series-reader.module.css": "9c9919a2d2ddcf5618d49aa1d75d98dc81d9baa8f74f0330d5632093af82adfe",
+    "components/footer.tsx": "40f6ddfb1a895f7964baefda940564f454dec13fc1640767afeee8e524899968",
+    "app/tools/page.tsx": "a6aa932b8b10836d6ad2bf0a2b83913edba15d6b5dafeb98cbb4cd21d502f18a"
+  }
+}

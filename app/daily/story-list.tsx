@@ -1,34 +1,46 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Clock3, NotebookPen } from "lucide-react";
+import { ArrowRight, Clock3, ListFilter, NotebookPen, Search } from "lucide-react";
+import { findQuestionSlug } from "@/lib/question-keywords";
 import { MARKET_DAILY_PATH, type MarketCalendarWeek } from "@/lib/market-calendar";
 import { imagePath, marketStories, noteTime, readingMinutes, stages, type MarketStory } from "@/lib/market-notes";
 import home from "../home-recent-articles.module.css";
 import styles from "./story-list.module.css";
 
-export function StoryTags({ story }: { story: MarketStory }) {
+export function StoryTags({ story, questionSlugs }: { story: MarketStory; questionSlugs?: Set<string> }) {
   return (
     <div className={styles.tags} data-sample-tone={story.event.category === "美股财报" ? "green" : "blue"}>
       <Link href={MARKET_DAILY_PATH} className={styles.daily}>Daily</Link>
-      {story.lead.tags?.map(tag => <Link key={tag} href={MARKET_DAILY_PATH + "?tag=" + encodeURIComponent(tag)} prefetch={false}>{tag}</Link>)}
+      {story.lead.tags?.map(tag => {
+        const href = MARKET_DAILY_PATH + "?tag=" + encodeURIComponent(tag);
+        const slug = questionSlugs && findQuestionSlug(tag);
+        if (!slug || !questionSlugs?.has(slug)) return <Link key={tag} href={href} prefetch={false}>{tag}</Link>;
+        const filter = "筛选「" + tag + "」手记";
+        return <span key={tag}>
+          <a href={"/questions/" + slug} data-question-slug={slug} aria-label={"查看问答：" + tag}>
+            {tag}<Search size={12} aria-hidden />
+          </a>
+          <Link href={href} prefetch={false} title={filter} aria-label={filter}><ListFilter size={14} aria-hidden /></Link>
+        </span>;
+      })}
     </div>
   );
 }
 
-export function StoryCard({ story, full = false }: { story: MarketStory; full?: boolean }) {
+export function StoryCard({ story, full = false, query = "" }: { story: MarketStory; full?: boolean; query?: string }) {
   const { lead, latest, slug, href } = story;
   const art = lead.visual!;
   const Heading = full ? "h2" : "h3";
   return (
-    <article className={styles.card} data-full={full}>
+    <article className={styles.card} data-full={full} id={"story-" + slug} data-list-lift="card">
       <Image unoptimized src={imagePath(slug,lead,"cover")} width={640} height={360}
         alt={art.title + " · " + art.period + " · " + art.rows[0].label + " " + art.rows[0].value + art.unit} />
       <div className={styles.copy}>
         <StoryTags story={story} />
-        <Heading><Link href={href} prefetch={false}>{lead.title}</Link></Heading>
+        <Heading><Link href={href + query} prefetch={false}>{lead.title}</Link></Heading>
         <p>{lead.summary}</p>
         <div className={styles.meta}>
-          <b>{lead.author}</b>
+          <b>作者：{lead.author}</b>
           <time dateTime={latest.recordedAt}>{noteTime(latest).slice(0,5).replace("-", "/")}</time>
           <span><Clock3 size={13} aria-hidden />{readingMinutes(story)} 分钟</span>
           <span>{stages[latest.stage]}</span>

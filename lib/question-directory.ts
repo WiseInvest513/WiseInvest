@@ -4,6 +4,7 @@ import { getAllArticles, getArticleRoute } from "./articles";
 import { platforms, type Platform } from "./platforms";
 import { matchPlatformNames, platformNames } from "./platform-identities";
 import { questionTopics } from "./question-topics";
+import { questionKeywords, splitQuestionText } from "./question-keywords";
 import { featuredQuestions } from "./question-highlights";
 
 // Keep specific tasks separate from broad glossary queries, even if they share a brand.
@@ -21,8 +22,14 @@ const tutorialQueries: Record<string, string[]> = {
 };
 
 const aliases: Record<string, string[]> = {
-  "topic-crs": ["共同申报准则", "税务居民", "Common Reporting Standard", "CRS 值不值得关注", "CRS 跟我有什么关系", "香港银行卡 CRS", "CRS 自我证明"],
-  "concept-c2c": ["C2C", "P2P", "点对点交易", "法币交易", "C2C 和 P2P 买币有什么区别", "C2C 和 P2P 有什么区别"],
+  "topic-crs": ["税务居民", "CRS 值不值得关注", "CRS 跟我有什么关系", "香港银行卡 CRS", "CRS 自我证明"],
+  "concept-c2c": ["法币交易", "C2C 和 P2P 买币有什么区别", "C2C 和 P2P 有什么区别"],
+  "concept-ppi": ["美国 PPI"],
+  "concept-cpi": ["美国 CPI"],
+  "concept-pce": ["美国 PCE", "PCE 价格指数", "PCE 通胀", "美国 PCE 价格指数"],
+  "concept-retail-sales": ["零售销售额", "美国零售销售", "美国零售销售额", "美国零售数据"],
+  "concept-free-cash-flow": ["自由现金流怎么计算", "自由现金流公式"],
+  "concept-capex": ["资本开支和自由现金流的关系"],
   "crypto-basics": ["Crypto", "加密货币", "数字货币", "cryptocurrency"],
   "topic-bitcoin": ["BTC", "Bitcoin"],
   "topic-nasdaq": ["纳指", "Nasdaq"],
@@ -32,6 +39,20 @@ const aliases: Record<string, string[]> = {
   "topic-etf": ["交易型开放式指数基金"],
 };
 const fold = (s: string) => s.normalize("NFKC").toLowerCase().replace(/[\s/、，,？?。·！!：:「」()（）-]/g, "");
+const normalizePrompt = (s: string) => fold(s).replace(/请问|到底|究竟/g, "");
+// Use the reader's alias boundaries for paraphrases without redirecting unrelated searches.
+function promptKey(prompt: string) {
+  const words = splitQuestionText(prompt, new Set()).map(part => part.slug ?? part.text).join("");
+  return normalizePrompt(words)
+    .replace(/(?:是)?什么意思$/, "是什么")
+    .replace(/(?:安不安全|是否安全)$/, "安全吗")
+    .replace(/^(.+)[和与跟](.+?)(?:有什么|的|有何)?区别$/, (_, a, b) => [a, b].sort().join("和") + "区别");
+}
+const topicsByTerm = new Map<string, typeof questionTopics[number]>(questionTopics.map(topic => [topic.term, topic]));
+const keywordAliases = new Map<string, readonly string[]>(questionKeywords.map(({ slug, aliases }) => [slug, aliases]));
+
+// The article catalog used a shorter tag before the standalone FCF entry existed.
+export const canonicalQuestionTerm = (id: string) => id === "concept-cash" ? "concept-free-cash-flow" : id;
 const collator = new Intl.Collator("zh-Hans-u-co-pinyin");
 export const alphabet = ["A–D", "E–H", "I–L", "M–P", "Q–T", "U–Z", "0–9"];
 export function letterGroup(label: string) {
@@ -65,12 +86,15 @@ for (const product of platforms) {
 function createDirectory() {
   const terms = new Map<string, DirectoryTerm>();
   const items: DirectoryQuestion[] = [];
+  const supplemental: DirectoryQuestion[] = [];
   function term(id: string, name: string, domainId: string) {
     const existing = terms.get(id);
     if (existing) return existing;
     const product = productByTopic.get(id);
-    const label = featuredQuestions.find(t => t.term === id)?.label ?? product?.name ?? name;
-    const words = [...new Set([label, name, ...(aliases[id] ?? []), ...(product ? platformNames(product) : [])])];
+    const topic = topicsByTerm.get(id);
+    const label = topic?.name ?? featuredQuestions.find(t => t.term === id)?.label ?? product?.name ?? name;
+    const words = [...new Set([label, name, ...(aliases[id] ?? []), ...(product ? platformNames(product) : []),
+      ...(topic ? [topic.slug, ...(keywordAliases.get(topic.slug) ?? [])] : [])])];
     // Trading questions also cover cross-border funding, which has its own article category.
     const domain = id === "topic-usstocks" ? "us-stocks" : domainId;
     const entry = { id, label, domain, product, aliases: words, letters: [...new Set(words.map(letterGroup))], items: [] as DirectoryQuestion[] };
@@ -80,22 +104,40 @@ function createDirectory() {
   for (const article of getAllArticles()) {
     const profile = getArticleLearningProfile(article.id);
     const assignment = getArticleTaxonomy(article.id);
-    if (!profile || !assignment || !primaryArticleDomains.some(d => d.id === assignment.domainId)) continue;
+    if (!profile || !assignment) continue;
     const tags = profile.tagIds.map(getArticleTag);
     const subject = tags.find(t => t?.level === "topic");
     const task = tags.find(t => t?.level === "task");
     const concept = tags.find(t => t?.level === "concept");
     if (!subject || !concept || !task) continue;
     const { domainId, topicId } = assignment;
+    const base = {
+      id: article.id, title: article.title, href: getArticleRoute(article), domain: domainId, topic: topicId,
+      task: task.name, question: profile.question, solution: profile.solution,
+    };
+    // Site guides, extended reading and dated offers have their own authored
+    // questions. Keep them searchable without adding them to the five main tabs.
+    if (!primaryArticleDomains.some(d => d.id === domainId)) {
+      supplemental.push({
+        ...base, subject: assignment.domain.title, terms: [],
+        search: fold([article.title, article.seoTitle, profile.question, subject.name, assignment.domain.title].join(" ")),
+      });
+      continue;
+    }
     const card = topicId === "crypto-payment-cards" && productByTopic.has(subject.id + "-card");
     const keys = [
       term(card ? subject.id + "-card" : subject.id, card ? subject.name + " 卡" : subject.name, domainId),
-      term(concept.id, concept.name, domainId),
+      term(canonicalQuestionTerm(concept.id), concept.name, domainId),
     ];
+    // Multiple concepts can share a guide. Keep one article row and one link per term.
+    for (const topic of questionTopics) {
+      if (topic.guideId === article.id && !keys.some(key => key.id === topic.term)) {
+        keys.push(term(topic.term, topic.name, domainId));
+      }
+    }
     if (topicId === "crypto-basics") keys.push(term("crypto-basics", "Crypto", domainId));
     const item = {
-      id: article.id, title: article.title, href: getArticleRoute(article), domain: domainId, topic: topicId,
-      subject: keys[0].product?.name ?? subject.name, task: task.name, question: profile.question, solution: profile.solution,
+      ...base, subject: keys[0].product?.name ?? subject.name,
       terms: keys.map(t => t.id),
       search: fold([article.title, article.seoTitle, profile.question, profile.solution, assignment.topic.title, task.name,
         ...keys.flatMap(t => t.aliases), ...(tutorialQueries[article.id] ?? [])].join(" ")),
@@ -103,40 +145,62 @@ function createDirectory() {
     for (const t of keys) t.items.push(item);
     items.push(item);
   }
-  return { items, terms };
+  return { items, terms, supplemental };
 }
 
 // Server-only metadata snapshot. No article bodies or guide fields enter the client.
 export const directory = createDirectory();
-const followups = questionTopics.flatMap(t => t.questions.map(([question, answer, queries]) => ({
-  term: t.term, question, answer, prompts: [question, ...(queries ?? [])].map(fold),
-})));
+export const questionPageSize = 6;
+type Followup = { term: string; question: string; answer: string };
+const followups = new Map<string, Followup>();
+const alternatePrompts = new Map<string, Followup>();
+for (const { term, questions } of questionTopics) {
+  for (const [question, answer, queries] of questions) {
+    const entry = { term, question, answer };
+    for (const prompt of [question, ...(queries ?? [])]) {
+      followups.set(normalizePrompt(prompt), entry);
+      alternatePrompts.set(promptKey(prompt), entry);
+    }
+  }
+}
 export const sortedTerms = [...directory.terms.values()].sort((a,b) => collator.compare(a.label, b.label));
+const termsByAlias = new Map<string, DirectoryTerm>();
+for (const term of sortedTerms) {
+  for (const alias of term.aliases) {
+    const key = fold(alias);
+    if (!termsByAlias.has(key)) termsByAlias.set(key, term);
+  }
+}
 export function termPage(term: DirectoryTerm) {
-  const topic = questionTopics.find(t => t.term === term.id);
+  const topic = topicsByTerm.get(term.id);
   return topic ? "/questions/" + topic.slug : undefined;
 }
 
 export function searchQuestions(query: string) {
   if (!query.trim()) return { items: directory.items, exact: undefined };
-  const text = fold(query).replace(/请问|到底|究竟/g, "");
-  const keyword = text.replace(/^什么是|是什么(?:意思)?$|什么意思$/g, "") || text;
+  const text = normalizePrompt(query);
+  const keyword = text.replace(/^(?:什么是|如何理解|怎么理解)|(?:是什么(?:意思)?|什么意思|指什么|是指什么|怎么看|怎么理解)$/g, "") || text;
   if (!text) return { items: [], exact: undefined };
   const featured = featuredQuestions.find(item => fold(item.question) === text ||
     ("queries" in item && item.queries.some(prompt => fold(prompt) === text)));
-  const followup = followups.find(item => item.prompts.includes(text));
-  const topic = questionTopics.find(t => fold(t.title) === text);
-  const exact = directory.terms.get(featured?.term ?? followup?.term ?? topic?.term ?? "")
-    ?? sortedTerms.find(t => t.aliases.some(name => fold(name) === keyword));
+  const followup = followups.get(text);
+  const topic = questionTopics.find(t => normalizePrompt(t.title) === text);
+  const direct = directory.terms.get(featured?.term ?? followup?.term ?? topic?.term ?? "")
+    ?? termsByAlias.get(text) ?? termsByAlias.get(keyword);
+  const alternate = direct ? undefined : followups.get(keyword) ?? alternatePrompts.get(promptKey(query));
+  const exact = direct ?? directory.terms.get(alternate?.term ?? "");
   if (exact) {
-    const guideId = questionTopics.find(t => t.term === exact.id)?.guideId;
+    const guideId = topicsByTerm.get(exact.id)?.guideId;
     const lead = exact.items.find(item => item.href === featured?.href || item.id === guideId);
-    const matched = featured ?? followup;
+    const matched = featured ?? followup ?? alternate;
     return { items: lead ? [lead, ...exact.items.filter(item => item !== lead)] : exact.items, exact, matched };
   }
   const brands = matchPlatformNames(platforms, query.replace(/([\u4e00-\u9fff])([a-z0-9])/gi, "$1 $2"));
   const words = query.trim().split(/\s+/).map(fold).filter(Boolean);
   const hits = new Set<DirectoryQuestion>();
+  for (const item of directory.supplemental) {
+    if (normalizePrompt(item.question) === text) hits.add(item);
+  }
   for (const item of directory.items) {
     if (tutorialQueries[item.id]?.some(prompt => fold(prompt) === text)) hits.add(item);
   }
@@ -155,6 +219,9 @@ export function searchQuestions(query: string) {
   }
   for (const item of directory.items) {
     if (item.search.includes(text) || (words.length > 1 && words.every(word => item.search.includes(word)))) hits.add(item);
+  }
+  for (const item of directory.supplemental) {
+    if (text.length >= 2 && item.search.includes(text)) hits.add(item);
   }
   return { items: [...hits], exact: undefined };
 }

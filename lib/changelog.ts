@@ -2,8 +2,8 @@ import { getArticleRoute } from "./article-routes";
 
 export const CHANGELOG_PATH = "/changelog";
 
-// Through 23883cb. First-parent, non-merge commits since 2026-01-01 in Beijing time.
-export const changelogCommitSnapshot = { count: 358, through: "2026-12-14" };
+// Through ff6c215. First-parent, non-merge commits since 2026-01-01 in Beijing time.
+export const changelogCommitSnapshot = { count: 362, through: "2026-12-15" };
 
 export const changelogLabels = {
   site: "主站改版",
@@ -57,6 +57,25 @@ export function formatChangelogDate(date: string, includeYear = true) {
 // Increment the minor number for a selected milestone and the patch number for a maintenance release.
 // Keep records in reverse date order. Dates and commits describe the work, not deployment timestamps.
 export const changelogEntries: readonly ChangelogEntry[] = [
+  {
+    slug: "2026-12-15-market-notes-and-questions",
+    date: "2026-12-15",
+    kind: "learning",
+    title: "市场手记、问答和教程可以互相跳转了",
+    navigationTitle: "市场手记与问答联动",
+    version: "1.11.0",
+    track: "main",
+    summary: "在手记里遇到 PPI、资本开支等术语，点放大镜就能看解释。也可以从问答出发，找当期数据、对应的日历和完整教程。",
+    changes: [
+      { type: "release", title: "从市场日历追踪一件事", description: "首页和市场日历都能打开最新手记。看完前瞻后，可以收藏这篇手记的网址，后续公布结果、市场反应和收盘复盘会接着写在同一页。", link: { href: "/market-calendar", label: "查看市场日历" } },
+      { type: "feature", title: "读到术语，点放大镜查解释", description: "文章和手记会在术语首次出现时标出入口。读手记时，电脑右侧或手机底部会展开简答。想知道两种核心 PPI 的区别，还可以继续看例子和原始资料。", link: { href: "/questions/ppi", label: "读懂 PPI" } },
+      { type: "improvement", title: "一篇手记用两张图回答两个问题", description: "以甲骨文为例，第一张图对照经营现金流和资本开支，第二张拆开预付款、其他经营项目和新增支出，解释本季现金缺口为什么扩大。图下可查数据口径与出处。", link: { href: "/daily/oracle-fy2027-q2", label: "看甲骨文现金流拆解" } },
+      { type: "feature", title: "按公司、指标或月份找手记", description: "可以输入股票代码、公司名或指标，也可以按类别、月份和标签筛选。打开手记后能看到作者、阅读时间和跟进阶段，读完可切换上一篇或下一篇。", link: { href: "/daily", label: "浏览市场手记" } },
+      { type: "improvement", title: "搜一次，找到简答、实例和教程", description: "在文章中心或全站搜索里输入“自由现金流”，先看概念，再找讲到它的财报和教程。问答页也能回到相关手记和日程。", link: { href: "/questions/free-cash-flow", label: "从自由现金流开始" } },
+      { type: "improvement", title: "申请 VIP 时能看清下一步", description: "从权益卡进入申请页，可按合作平台查看条件和教程。提交后可查看进度，需要补资料时也有对应入口。", link: { href: "/vip/apply", label: "查看申请步骤" } },
+      { type: "polish", title: "让可点击的列表更容易辨认", description: "鼠标移到文章、问答和日历等列表项上时，当前项会轻微浮起。开启系统的减少动态效果设置后，列表保持静止。", link: { href: "/articles", label: "打开文章中心" } },
+    ],
+  },
   {
     slug: "2026-12-14-product-comparison-and-guides",
     date: "2026-12-14",

@@ -21,7 +21,7 @@ export function EventList({ events }: { events: CalendarEvent[] }) {
         return (
           <li key={event.id} data-kind={event.category}>
             <details>
-              <summary>
+              <summary data-list-lift="row">
                 <time dateTime={time}>{event.time}</time>
                 <span className={styles.eventName}>
                   {event.impact === "high" && <b>重点</b>}

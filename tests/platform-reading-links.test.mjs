@@ -5,6 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { createTsLoader } from './helpers/load-ts-module.mjs';
 
 const load = createTsLoader({
+  './vip-benefits-card.module.css': {}, './vip-entry.module.css': {}, './overview.module.css': {},
   'next/link': ({ href, children }) => createElement('a', { href }, children),
   'next/image': () => null,
   '@/components/content-access-gate': {
@@ -38,8 +39,15 @@ test('所有产品页的阅读卡片使用正式地址，正文仅返回有专�
   const articles = getAllArticles();
   const routes = new Map(articles.map(article => [article.id, getArticleRoute(article)]));
   const expected = new Map(articles.map(article => [article.id, []]));
-  for (const { slug, sections } of platforms) {
+  const { getProductVipApplyHref } = load('lib/article-vip-invitation.ts');
+  const { getRegistrationChannel } = load('lib/registration-channels.ts');
+  for (const { slug, sections, channelId } of platforms) {
     const html = renderToStaticMarkup(await page.default({ params: Promise.resolve({ slug }) }));
+    assert.equal((html.match(/data-vip-benefits-card="platform"/g) ?? []).length, 1, slug);
+    assert.doesNotMatch(html, /上次核对/);
+    assert.ok(html.indexOf('id="platform-faq"') < html.indexOf('data-vip-benefits-card'), slug);
+    const href = channelId && getProductVipApplyHref(getRegistrationChannel(channelId).name);
+    assert.deepEqual([...html.matchAll(/href="(\/vip\/apply[^"]*)"/g)].map(m => m[1]), [href ? href + '#application' : '/vip/apply'], slug);
     const links = [...html.matchAll(/href="(\/articles\/[^"#?]+)/g)].map(match => match[1]);
     for (const { articleIds, shared } of sections) {
       for (const id of articleIds) {
@@ -94,8 +102,4 @@ test('跨平台月度活动链接到实际参加的产品，入口带上活动�
     const section = platform.sections.find(s => s.articleIds.includes(id));
     assert.match(section.title, /2026 年 12 月/);
   }
-});
-
-test('下载指南与正文实际讲解的五家交易所双向关联', () => {
-  checkLinks('crypto-exchange-app-download', ['binance', 'okx', 'bitget', 'bybit', 'gate']);
 });

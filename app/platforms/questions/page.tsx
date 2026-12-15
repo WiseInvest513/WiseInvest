@@ -25,7 +25,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 
 function Question({ item, expanded, comparison }: { item: PlatformQuestion; expanded: boolean; comparison?: string }) {
   return <details id={item.id} open={expanded} className={styles.question}>
-    <summary>
+    <summary data-list-lift="row">
       <span className={styles.brand}>
         {!item.icon ? <span className={styles.guide}><Compass size={16} aria-hidden /></span>
           : item.id === "product-antbank-hk" ? <span className={styles.mark}><Landmark size={16} aria-hidden /></span>

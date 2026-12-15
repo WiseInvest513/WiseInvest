@@ -46,7 +46,7 @@ export function HomeDiscovery({ articles }: { articles: readonly AnyArticle[] })
         <HomeArticleSlider>
           {cards.map(({ article, image }) => (
             <li key={article.id}>
-              <Link className={styles.article} href={getArticleRoute(article)} prefetch={false}>
+              <Link className={styles.article} href={getArticleRoute(article)} prefetch={false} data-list-lift="card">
                 <Image src={image} alt="" width={ARTICLE_COVER_WIDTH} height={ARTICLE_COVER_HEIGHT} unoptimized />
                 <strong>{article.title}</strong>
               </Link>
@@ -62,7 +62,7 @@ export function HomeDiscovery({ articles }: { articles: readonly AnyArticle[] })
         <ul className={styles.questions}>
           {links.map(({ topic, tone, text, href }) => (
             <li key={href}>
-              <Link href={href} prefetch={false} data-sample-tone={tone}>
+              <Link href={href} prefetch={false} data-sample-tone={tone} data-list-lift="row">
                 <span className={styles.questionTopic}>{topic}</span>
                 <span className={styles.questionText}>{text}</span>
                 <span className={styles.questionArrow}><ArrowUpRight size={16} aria-hidden="true" /></span>

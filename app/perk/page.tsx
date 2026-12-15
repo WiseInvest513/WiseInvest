@@ -114,7 +114,7 @@ export default function PerkPage() {
         <h1 className={styles.srOnly}>Wise 福利中心</h1>
 
         <nav className={styles.categoryLaunchpad} aria-label="选择福利需求">
-          {overviewTopics.map((topic) => <a href={`#${topic.id}`} key={topic.id} className={styles.categoryLink} data-category={topic.id} data-sample-tone={categoryDetails[topic.id].tone}>
+          {overviewTopics.map((topic) => <a href={`#${topic.id}`} key={topic.id} className={styles.categoryLink} data-category={topic.id} data-sample-tone={categoryDetails[topic.id].tone} data-list-lift="tile">
             <PerkArtwork name={categoryDetails[topic.id].artwork} />
             <span className={styles.categoryCopy}>
               <span className={styles.categoryName}>{topic.nav}</span>

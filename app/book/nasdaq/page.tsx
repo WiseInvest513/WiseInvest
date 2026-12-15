@@ -197,7 +197,7 @@ export default async function NasdaqBookPage() {
           <nav className="space-y-5" aria-label="纳指 / 标普投资蓝皮书目录">
             <div className="space-y-1.5">
               {front.map((target) => (
-                <a key={target.id} href={`#${target.id}`} className="book-toc-link">
+                <a key={target.id} href={`#${target.id}`} className="book-toc-link" data-list-lift="row">
                   {target.label}
                 </a>
               ))}
@@ -215,7 +215,7 @@ export default async function NasdaqBookPage() {
                   </div>
                   <div className="space-y-1.5">
                     {chapters.map((chapter) => (
-                      <a key={chapter.id} href={`#${chapter.id}`} className="book-toc-link">
+                      <a key={chapter.id} href={`#${chapter.id}`} className="book-toc-link" data-list-lift="row">
                         {chapter.label}
                       </a>
                     ))}

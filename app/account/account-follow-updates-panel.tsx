@@ -103,7 +103,7 @@ export function AccountFollowUpdatesPanel({ topics, previewData }: {
   const list = (items: InboxMessage[]) => items.length ? <ul className={styles.updates}>
     {items.map(m => <li key={m.key}>
       <Link href={m.href} prefetch={false} className={styles.item}
-        onClick={() => { if (!m.read) void change({ read: [m.key] }); }}>
+        onClick={() => { if (!m.read) void change({ read: [m.key] }); }} data-list-lift="row">
         <span className={styles.itemBody}>
           <span className={styles.itemMeta}>
             {!m.read && <span className={styles.dot} aria-label="未读" />}
@@ -127,7 +127,7 @@ export function AccountFollowUpdatesPanel({ topics, previewData }: {
     {notice}
     {snapshot && <>
       {followed.length ? <div className={styles.topicList}>{followed.map(t =>
-        <Link className={styles.topicLink} key={t.id} href={t.href}>{t.title}</Link>)}</div> : choices}
+        <Link className={styles.topicLink} key={t.id} href={t.href} data-list-lift="tile">{t.title}</Link>)}</div> : choices}
       {list(messages.slice(0, 3))}
       {messages.length > 0 && <button className={styles.more} type="button" onClick={() => show(false)}>查看全部站内信 <ArrowRight size={14} /></button>}
     </>}

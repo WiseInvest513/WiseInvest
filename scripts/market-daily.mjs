@@ -76,8 +76,8 @@ export function bodyLength(note) {
 }
 
 function validateStory(note, category) {
-  const { author, tags, visual: v, event } = note;
-  check(validText(author) && author.length <= 24, "Daily 缺作者 " + event);
+  const { author, tags, visual, secondVisual, event } = note;
+  check(author === "WiseInvest", "Daily 作者须为 WiseInvest " + event);
   check(Array.isArray(tags) && tags.length >= 2 && tags.length <= 5 && new Set(tags).size === tags.length
     && tags.every(t => validText(t) && t.length <= 18 && t.trim() === t && t !== "Daily"), "需要分类与主题标签 " + event);
   const categoryTag = category === "经济数据" ? "宏观数据" : category;
@@ -88,9 +88,19 @@ function validateStory(note, category) {
     const ticker = event.match(/[（(]([A-Z.]+)[）)]/)?.[1];
     check(tags.some(t => t.includes(name) || (ticker && t.includes(ticker))), "缺公司标签 " + event);
   }
-  check(bodyLength(note) >= 600, "前瞻或结果正文不足 600 个汉字 " + event);
+  check(bodyLength(note) >= 900, "前瞻或结果正文不足 900 个汉字 " + event);
   check(note.sections.length >= 2, "手记至少要有两个问题 " + event);
-  check(v, "缺少主图与正文图数据 " + event);
+  check(visual && secondVisual, "Daily 需要两张独立正文图，主图另计 " + event);
+  validateVisual(note, visual);
+  validateVisual(note, secondVisual);
+  check(visual.afterSection !== secondVisual.afterSection, "两张正文图须放在不同章节 " + event);
+  // Reordering rows or changing the caption doesn't make a second dataset.
+  const values = v => v.rows.map(row => row.value).sort((a, b) => a - b);
+  check(!isDeepStrictEqual(values(visual), values(secondVisual)), "两张正文图不能重复使用同一组数据 " + event);
+}
+
+function validateVisual(note, v) {
+  const { event } = note;
   only(v, ["title","period","heading","unit","caption","source","afterSection","rows"]);
   for (const [k,max] of Object.entries({ title:9, period:20, heading:20, unit:5, caption:100 })) {
     check(validText(v[k]) && v[k].length <= max && !/[\r\n\[\]]/.test(v[k]), "图表字段无效 " + k);
@@ -111,7 +121,7 @@ export function validate(calendar, notes, now = Date.now()) {
   const seen = new Map();
   const slugs = new Set();
   for (const note of notes) {
-    only(note, ["date","event","stage","recordedAt","slug","title","summary","intro","sections","sources","window","monthly","author","tags","visual"]);
+    only(note, ["date","event","stage","recordedAt","slug","title","summary","intro","sections","sources","window","monthly","author","tags","visual","secondVisual"]);
     const { date, event, stage, recordedAt, sources, monthly } = note;
     const matches = calendar.filter(e => e.date === date && e.title === event);
     check(matches.length === 1, "日历事件缺失或重名，请先核对改期或改名 " + date + " " + event);
@@ -149,7 +159,7 @@ export function validate(calendar, notes, now = Date.now()) {
       check(validText(source.name) && validText(source.url) && new URL(source.url).protocol === "https:", "来源须含名称与 HTTPS 链接 " + key);
     }
     if (isLead) validateStory(note, matches[0].category);
-    else check(!["author","tags","visual"].some(k => Object.hasOwn(note,k)), "行情与复盘沿用主文署名、标签与图表");
+    else check(!["author","tags","visual","secondVisual"].some(k => Object.hasOwn(note,k)), "行情与复盘沿用主文署名、标签与图表");
     if (monthly !== undefined) {
       only(monthly, ["period","change"]);
       check(stage === "result" && matches[0].category === "经济数据" && /CPI|PCE|PPI/i.test(event)

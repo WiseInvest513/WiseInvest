@@ -72,8 +72,4 @@
 .sources { display: flex; flex-wrap: wrap; gap: 1px 12px; margin-top: 4px; }
 .sources a { display: inline-flex; align-items: center; gap: 3px; color: var(--sample-blue-ink); font-size: 12px; font-weight: 650; line-height: 1.8; }
 
-.vipLink { display: inline-flex; align-items: center; gap: 5px; min-height: 38px; font-weight: 690; color: var(--sample-blue-ink); }
-.vipLink:hover, .sources a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.vip { margin-top: 10px; padding-top: 3px; border-top: 1px solid var(--sample-line); }
-.vipLink { font-size: 13px; }
-.vipLink svg:first-child { color: var(--sample-orange-ink); }
+.sources a:hover { text-decoration: underline; text-underline-offset: 3px; }

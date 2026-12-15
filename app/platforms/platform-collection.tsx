@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { VipBenefitsCard } from "@/components/vip-benefits-card";
 import { ArrowRight, BookOpen, ChevronRight, Compass, Landmark, ListChecks } from "lucide-react";
 import { getArticleRoute } from "@/lib/article-routes";
 import { siteConfig } from "@/lib/config";
@@ -87,26 +88,29 @@ export function PlatformCollectionPage({ collection }: { collection: PlatformCol
           })}</tbody>
         </table>
       </section>
-      <aside className={styles.guides} id="selection-guide" tabIndex={-1} aria-labelledby="selection-heading">
-        <h2 id="selection-heading"><Compass size={19} aria-hidden />选择指南</h2>
-        <div className={styles.reading}>
-          {collection.guides.map(({ articleId, question, answer }) =>
-            <Link key={articleId} href={getArticleRoute({ id: articleId })} prefetch={false}>
-              <h3>{question}<ArrowRight size={15} aria-hidden /></h3>
-              <p>{answer}</p>
-            </Link>,
-          )}
-        </div>
-      </aside>
+      <div className={styles.rail}>
+        <aside className={styles.guides} id="selection-guide" tabIndex={-1} aria-labelledby="selection-heading">
+          <h2 id="selection-heading"><Compass size={19} aria-hidden />选择指南</h2>
+          <div className={styles.reading}>
+            {collection.guides.map(({ articleId, question, answer }) =>
+              <Link key={articleId} href={getArticleRoute({ id: articleId })} prefetch={false} data-list-lift="card">
+                <h3>{question}<ArrowRight size={15} aria-hidden /></h3>
+                <p>{answer}</p>
+              </Link>,
+            )}
+          </div>
+        </aside>
+        {products.some(product => product.channelId) && <VipBenefitsCard source="platform-comparison" />}
+      </div>
     </div>
     <nav className={styles.related} aria-label="相关产品分类">
       <h2>继续比较</h2>
-      {topic && <Link href={`${questionsPath}#${topic}`} prefetch={false}>
+      {topic && <Link href={`${questionsPath}#${topic}`} prefetch={false} data-list-lift="tile">
         {collection.name}问答<ArrowRight size={14} aria-hidden />
       </Link>}
       {collection.related.map(slug => {
         const category = getPlatformCollection(slug);
-        return category && <Link key={slug} href={getPlatformHref(slug)} prefetch={false}>
+        return category && <Link key={slug} href={getPlatformHref(slug)} prefetch={false} data-list-lift="tile">
           {category.name}<ArrowRight size={14} aria-hidden />
         </Link>;
       })}

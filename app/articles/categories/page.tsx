@@ -24,14 +24,14 @@ export default function CategoriesPage() {
       </div>
       <p className={styles.categoryDescription}><span className={styles.introEmoji} aria-hidden="true">📚</span><span>从 ETF、美股、加密、跨境投资与 AI 中选择主题。想按步骤学习，可以查看<Link href="/articles?view=series">系列内容</Link>。</span></p>
     </header>
-    <div className={styles.articleGrid}>{primaryArticleDomains.map(domain => <Link key={domain.id} href={domain.entryPath} className={styles.taxonomyDomainCard} data-sample-tone={getArticlePreviewTone(domain.id)}>
+    <div className={styles.articleGrid}>{primaryArticleDomains.map(domain => <Link key={domain.id} href={domain.entryPath} className={styles.taxonomyDomainCard} data-sample-tone={getArticlePreviewTone(domain.id)} data-list-lift="card">
       <div className={styles.categoryIdentity}>
         <ArticleLibraryGlyph src={articleCategoryIcons[domain.iconKey as keyof typeof articleCategoryIcons]} />
         <h2>{domain.title}</h2>
       </div>
       <p>{domain.description}</p><span>{counts[domain.id] ?? 0} 篇文章 <ArrowRight size={15} aria-hidden="true" /></span>
     </Link>)}</div>
-    <nav aria-label="更多内容" className={styles.taxonomyAuxiliary}>{auxiliaryArticleDomains.map(domain => <Link key={domain.id} href={domain.entryPath} data-sample-tone={getArticlePreviewTone(domain.id)}>
+    <nav aria-label="更多内容" className={styles.taxonomyAuxiliary}>{auxiliaryArticleDomains.map(domain => <Link key={domain.id} href={domain.entryPath} data-sample-tone={getArticlePreviewTone(domain.id)} data-list-lift="tile">
       <ArticleLibraryGlyph src={articleCategoryIcons[domain.iconKey as keyof typeof articleCategoryIcons]} />{domain.title}<ArrowRight size={14} aria-hidden="true" />
     </Link>)}</nav>
   </div>;

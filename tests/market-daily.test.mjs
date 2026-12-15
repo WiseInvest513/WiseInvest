@@ -1,6 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { append, monitor, timing, validate, watch } from "../scripts/market-daily.mjs";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+import sharp from "sharp";
+import { append, bodyLength, monitor, timing, validate, watch } from "../scripts/market-daily.mjs";
+import { artworkFiles, ensureArtwork } from "../scripts/daily-artwork.mjs";
 import { createTsLoader, loadTsModule } from "./helpers/load-ts-module.mjs";
 
 const ppi = { date: "2026-12-15", title: "美国11月PPI与核心PPI", time: "21:30", impact: "high", category: "经济数据", description: "价格", dailyTopic: "us-ppi" };
@@ -20,16 +26,27 @@ test("look ahead on Sunday and isolate upstream-only dates without changing the 
   assert.equal(synced.tasks.length, 1);
   assert.equal(synced.pendingCalendar.length, 0);
 });
-const baseline = loadTsModule("lib/market-notes.json").find(n => n.slug === "us-ppi-2026-11");
+// Keep validation and stage tests independent of subsequent editorial changes.
+const figure = {
+  title: "美国 PPI", period: "测试期", heading: "商品和服务如何变化？", unit: "%",
+  caption: "商品和服务的环比变化", source: 0, afterSection: 1,
+  rows: [{ label: "商品", value: 1 }, { label: "服务", value: -1 }],
+};
 const sample = stage => ({
   date: ppi.date, event: ppi.title, stage, title: stage, summary: "摘要",
   ...(["preview","result"].includes(stage) ? {
-    intro: "大家好，我是 Wise。", author: "Wise", tags: ["宏观数据", "PPI"],
-    visual: { ...baseline.visual, source: 0 },
+    intro: "大家好，我是 WiseInvest。", author: "WiseInvest", tags: ["宏观数据", "PPI"],
+    visual: figure,
+    secondVisual: {
+      ...figure, heading: "服务价格有哪些变化？", caption: "服务分项的环比变化", afterSection: 2,
+      rows: [{ label: "运输", value: 2 }, { label: "贸易", value: 0 }, { label: "其他", value: -3 }],
+    },
   } : {}),
   ...(stage === "preview" ? { slug: "us-ppi-2026-11" } : {}),
   sections: ["preview","result"].includes(stage)
-    ? [{ heading: "怎么看这个数字？", paragraphs: [baseline.intro, ...baseline.sections[0].paragraphs] }, ...baseline.sections.slice(1)]
+    ? ["怎么看这个数字？", "这与上期有哪些不同？", "接下来要看什么？"].map((heading,i) => ({
+        heading, paragraphs: ["甲乙丙"[i].repeat(300)],
+      }))
     : [{ heading: "市场如何反应？", paragraphs: ["本次反应"] }],
   sources: [{ name: "原文", url: "https://www.bls.gov/" }],
   ...(["reaction", "review"].includes(stage) ? { window: "美东交易时段" } : {}),
@@ -144,14 +161,56 @@ test("a new result leads with one introduction and appends numbered follow-ups w
   assert.equal(load("lib/market-article-links.ts").getArticleMarketLinks("VIP002")[0].href, story.href);
 });
 
-test("daily articles require specific tags, a byline, enough prose and a sourced figure", () => {
+test("both lead stages require WiseInvest, relevant tags and two independent sourced figures", () => {
   const note = sample("preview");
-  for (const patch of [{author:""}, {tags:["宏观数据","CPI"]}, {visual:undefined},
+  for (const patch of [{author:""}, {author:"Wise"}, {tags:["宏观数据","CPI"]}, {visual:undefined}, {secondVisual:undefined},
     {visual:{...note.visual,source:4}}, {visual:{...note.visual,rows:[{label:"X",value:NaN}]}},
+    {secondVisual:{...note.secondVisual,source:4}}, {secondVisual:{...note.secondVisual,afterSection:1}},
+    {secondVisual:{...note.secondVisual,rows:[...note.visual.rows].reverse()}},
+    {secondVisual:{...note.secondVisual,rows:[...note.secondVisual.rows,{label:"其他测试",value:Infinity}]}},
     {sections:note.sections.map(s=>({...s,paragraphs:["| 数字 |".repeat(700)]}))}]) {
     assert.throws(() => append(calendar, [], [{...note,...patch}], timestamp("15T12:00")));
+    assert.throws(() => append(calendar, [], [{...note,stage:"result",...patch}], timestamp("15T22:00")));
   }
   assert.throws(() => append(calendar, [], [note], timestamp("14T21:29")), /24 小时/);
+  const history = append(calendar, [], [{ ...note, stage:"result" }], timestamp("15T22:00"));
+  for (const stage of ["reaction","review"]) {
+    assert.throws(() => append(calendar, history, [{ ...sample(stage), secondVisual: figure }], timestamp("16T06:00")), /沿用/);
+  }
+});
+
+test("the 900 Han character threshold excludes tables and links", () => {
+  for (const stage of ["preview", "result"]) {
+    const time = timestamp(stage === "preview" ? "15T12:00" : "15T22:00");
+    const note = { ...sample(stage), slug: "us-ppi-test", intro: "WiseInvest" };
+    assert.equal(bodyLength(note), 900);
+    assert.equal(append(calendar, [], [note], time).length, 1);
+    note.sections[0].paragraphs = ["甲".repeat(299), "| 数据 |", "[中文链接](https://example.org)"];
+    assert.equal(bodyLength(note), 899);
+    assert.throws(() => append(calendar, [], [note], time), /900/);
+  }
+});
+
+test("cover, first and second charts retain their own dataset and dimensions", async t => {
+  const dir = await mkdtemp(join(tmpdir(), "wise-daily-artwork-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const url = pathToFileURL(dir + "/");
+  const note = sample("preview");
+  const files = artworkFiles([note, sample("result"), sample("reaction"), sample("review")]);
+  assert.deepEqual(files.map(f => f.kind), ["cover","chart","chart-2","cover","chart","chart-2"]);
+  assert.equal(files[5].name, note.slug + "-result-chart-2.webp");
+  assert.equal(await ensureArtwork([note], true, url), 3);
+  assert.equal(await ensureArtwork([note], false, url), 3);
+  const first = await readFile(join(dir, files[1].name));
+  const second = await readFile(join(dir, files[2].name));
+  assert.equal((await sharp(first).metadata()).height, 246 + 96*note.visual.rows.length);
+  assert.equal((await sharp(second).metadata()).height, 246 + 96*note.secondVisual.rows.length);
+  for (const key of ["visual","secondVisual"]) {
+    const changed = { ...note, [key]: { ...note[key], rows: [...note[key].rows].reverse() } };
+    await assert.rejects(ensureArtwork([changed], false, url), /数据不一致/);
+  }
+  await writeFile(join(dir, files[2].name), first);
+  await assert.rejects(ensureArtwork([note], false, url), /chart-2/);
 });
 
 test("a new high-impact release on a covered day is picked up from the weekly calendar", () => {

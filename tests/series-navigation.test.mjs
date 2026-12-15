@@ -7,6 +7,9 @@ import React from 'react';
 import * as jsxRuntime from 'react/jsx-runtime';
 import { renderToStaticMarkup } from 'react-dom/server';
 import ts from 'typescript';
+import { createTsLoader } from './helpers/load-ts-module.mjs';
+
+const loadCard = createTsLoader({ './vip-benefits-card.module.css': {}, './vip-entry.module.css': {}, './overview.module.css': {} });
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const modules = new Map();
@@ -33,6 +36,7 @@ function loadModule(relativePath) {
     if (name === 'next/image') return { __esModule: true, default: Image };
     if (name === '@/components/content-access-gate') return { ProtectedContentLink: props => React.createElement(Link, { ...props, 'data-protected': true }), LoginRequiredDialog: () => null };
     if (name === 'lucide-react') return new Proxy({}, { get: () => () => React.createElement('svg', { 'aria-hidden': true }) });
+    if (name === '@/components/vip-benefits-card') return loadCard('components/vip-benefits-card.tsx');
     if (name.endsWith('.module.css')) return { __esModule: true, default: new Proxy({}, { get: (_, key) => key }) };
     const resolved = name.startsWith('@/') ? path.join(root, name.slice(2)) : path.resolve(path.dirname(filename), name);
     const file = ['.ts', '.tsx'].map(extension => resolved + extension).find(candidate => fs.existsSync(candidate));

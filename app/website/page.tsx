@@ -50,7 +50,7 @@ function SiteCard({ site, priority }: { site: WiseSite; priority: boolean }) {
 
   if (site.url) {
     return (
-      <a href={site.url} target="_blank" rel="noopener noreferrer" className={isVip ? `${wrapperClass} ${vipEntry.motion}` : wrapperClass} aria-label={`访问 ${site.name}：${site.url}`}>
+      <a href={site.url} target="_blank" rel="noopener noreferrer" className={isVip ? `${wrapperClass} ${vipEntry.motion}` : wrapperClass} aria-label={`访问 ${site.name}：${site.url}`} data-list-lift="card">
         {card}
       </a>
     );

@@ -1,5 +1,6 @@
 .daily { gap: 16px; }
 .columns { display: grid; grid-template-columns: minmax(0, 2fr) minmax(362px, 1fr); gap: 22px; align-items: start; }
+.related > [data-vip-benefits-card] { grid-column: 1 / -1; }
 .story, .related { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 16px; }
 .adjacent, :is(.shortcuts, .releases, .focus, .adjacent, .schedule) a, .dateline, .meta, .meta span, .eventMeta, .panel h2, .reading h3 {
   display: flex; align-items: center; gap: 6px;

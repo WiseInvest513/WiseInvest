@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeftRight, ArrowRight, Building2, ChartLine, CreditCard, Landmark, Layers, LayoutGrid, Search, Wallet } from "lucide-react";
+import { ArrowLeftRight, ArrowRight, Building2, ChartLine, CreditCard, Landmark, Layers, Search, Wallet } from "lucide-react";
 import { platformCategories, platforms, getPlatformHref, searchPlatforms } from "@/lib/platforms";
 import { getFeaturedCollection } from "@/lib/platform-navigation";
 import { platformCollections } from "@/lib/platform-collections";
 import { siteConfig } from "@/lib/config";
 import { PlatformTags } from "@/components/platform-tags";
+import { DirectoryIntro } from "@/components/directory-intro";
+import { articleCategoryIcons } from "@/lib/article-icons";
 import styles from "./platforms.module.css";
 
 const categoryStyle = {
@@ -47,39 +49,41 @@ export default async function PlatformsPage({ searchParams }: Props) {
   };
   return <div className={styles.page}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
-    <header className={styles.intro}>
-      <span className={styles.introMark}><LayoutGrid size={18} aria-hidden /></span>
-      <h1>产品平台</h1>
-      <p>查品牌、看同类产品的区别，或直接找到开户、转账和用卡教程。 <Link className={styles.textLink} href="/platforms/questions" prefetch={false}>查产品问答<ArrowRight size={14} aria-hidden /></Link></p>
+    <DirectoryIntro
+      title="产品平台"
+      icon={articleCategoryIcons.web}
+      meta={`${platformCategories.length} 个分类 · ${platforms.length} 个产品`}
+      description={<>查开户、转账和用卡教程，或<Link className={styles.textLink} href="/platforms/questions" prefetch={false}>查看产品问答<ArrowRight size={14} aria-hidden /></Link></>}
+      actions={
+        <form action="/platforms" method="get" className={styles.search} role="search" aria-label="搜索产品">
+          <Search size={17} aria-hidden />
+          <input key={query} name="q" type="search" defaultValue={query} placeholder="搜品牌、产品类型或领域" aria-label="品牌、产品类型或领域" maxLength={100} />
+          <button type="submit">搜索</button>
+        </form>
+      }
+    >
       <nav aria-label="同类产品对比" className={styles.comparisons}>
+        <strong><ArrowLeftRight size={16} aria-hidden />同类对比</strong>
         {platformCollections.map(item => <Link key={item.slug} prefetch={false} href={getPlatformHref(item.slug)}>
-          {item.name}<ArrowRight size={13} aria-hidden />
+          {item.name}
         </Link>)}
       </nav>
-    </header>
+    </DirectoryIntro>
     <div className={styles.catalogLayout}>
       <aside className={styles.directory}>
         <p className={styles.directoryTitle}>产品目录</p>
         <nav className={styles.categories} aria-label="产品分类">
           {categories.map((category) => {
             const { icon: Icon, tone } = categoryStyle[category.id];
-            return <a href={`#${category.id}`} key={category.id}>
+            return <a href={`#${category.id}`} key={category.id} data-list-lift="row">
               <span className={styles.categoryIcon} data-sample-tone={tone}><Icon size={13} aria-hidden /></span>
               {category.name}
             </a>;
           })}
-          {!categories.length && <Link href="/platforms">全部产品</Link>}
+          {!categories.length && <Link href="/platforms" data-list-lift="row">全部产品</Link>}
         </nav>
       </aside>
       <div className={styles.catalogContent}>
-        <div className={styles.toolbar}>
-          <p className={styles.catalogCount}>{query ? "搜索结果" : "全部产品"}<span>{filtered.length}</span></p>
-          <form action="/platforms" method="get" className={styles.search} role="search" aria-label="搜索产品">
-            <Search size={16} aria-hidden="true" />
-            <input key={query} name="q" type="search" defaultValue={query} placeholder="搜品牌、产品类型或领域" aria-label="品牌、产品类型或领域" maxLength={100} />
-            <button type="submit">搜索</button>
-          </form>
-        </div>
         {query && <p className={styles.results} role="status">“{query}” · 找到 {filtered.length} 个产品<Link href="/platforms" className={styles.textLink}>清除搜索，查看全部 {platforms.length} 个产品</Link></p>}
         {categories.map((category) => {
           const { icon: Icon, tone } = categoryStyle[category.id];
@@ -90,10 +94,10 @@ export default async function PlatformsPage({ searchParams }: Props) {
             {comparison && <Link className={styles.textLink} prefetch={false} href={getPlatformHref(comparison.slug)}>{comparison.name}对比<ArrowRight size={14} aria-hidden /></Link>}
             <p>{category.description}</p>
           </header>
-          <div>{filtered.filter(platform => platform.categoryId === category.id).map(platform => <Link href={getPlatformHref(platform.slug)} key={platform.slug} className={styles.productRow} prefetch={false}>
+          <div>{filtered.filter(platform => platform.categoryId === category.id).map(platform => <Link href={getPlatformHref(platform.slug)} key={platform.slug} className={styles.productRow} prefetch={false} data-list-lift="row">
             {/* Original product marks are shared with existing tutorials and the funding map. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={platform.icon} width={52} height={52} alt="" className={styles.logo} loading="lazy" />
+            <img src={platform.icon} width={52} height={52} alt="" className={styles.logo} loading="lazy" data-lift-icon="" />
             <div className={styles.productCopy}>
               <div className={styles.productTitle}><h3>{platform.name}</h3><PlatformTags platform={platform} /></div>
               <p>{platform.description}</p>

@@ -10,6 +10,8 @@ import {
 } from "@/lib/market-calendar";
 import { archivedReleases } from "@/lib/market-releases";
 import { getDailyStories, getStoryBySlug, marketStories } from "@/lib/market-notes";
+import { indicatorSlug } from "@/lib/market-subjects";
+import { questionTopics } from "@/lib/question-topics";
 import { DailyPost, postMetadata } from "./post";
 import { MarketSwitch } from "../../market-switch";
 import { NoteSection } from "../note-section";
@@ -76,6 +78,8 @@ export default async function MarketDaily({ params }: Props) {
   const high = events.filter(event => event.impact === "high").length;
   const hasMacro = events.some(event => event.category !== "美股财报");
   const hasEarnings = events.some(event => event.category === "美股财报");
+  const subjects = new Set(events.map(indicatorSlug));
+  const questions = questionTopics.filter(topic => subjects.has(topic.slug));
   const url = siteConfig.url(getMarketDayPath(date));
   const schema = {
     "@context": "https://schema.org",
@@ -111,6 +115,9 @@ export default async function MarketDaily({ params }: Props) {
             </div>
             <nav className={styles.shortcuts} aria-label="日报导览">
               {stories.map(({ event, href }) => <Link key={href} href={href}>{getMarketEventLabel(event)}短文 <ChevronRight size={13} /></Link>)}
+              {questions.map(({ slug, name }) => <Link key={slug} href={"/questions/" + slug} prefetch={false}>
+                {name} 问答 <ChevronRight size={13} aria-hidden />
+              </Link>)}
               {hasMacro && <a href="#indicators">数据解读 <ChevronRight size={13} /></a>}
               {hasEarnings && <a href="#earnings">财报研究 <ChevronRight size={13} /></a>}
               {events.length > 3 && <a href="#schedule">完整日程 <ChevronRight size={13} /></a>}

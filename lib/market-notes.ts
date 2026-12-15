@@ -19,6 +19,7 @@ export interface MarketNote {
     title: string; period: string; heading: string; caption: string; unit: string;
     source: number; afterSection: number; rows: { label: string; value: number }[];
   };
+  secondVisual?: MarketNote["visual"];
   sections: { heading: string; paragraphs: string[] }[];
   window?: string;
   sources: { name: string; url: string }[];
@@ -78,7 +79,7 @@ export function getStoryBySlug(slug: string) {
   return bySlug.get(slug);
 }
 
-export function imagePath(slug: string, note: MarketNote, kind: "cover" | "chart") {
+export function imagePath(slug: string, note: MarketNote, kind: "cover" | "chart" | "chart-2") {
   return "/images/daily/" + slug + "-" + note.stage + "-" + kind + ".webp";
 }
 
@@ -89,10 +90,11 @@ export function readingMinutes(story: MarketStory) {
 
 export function storyMarkdown(entries: MarketNote[], slug?: string) {
   const lead = entries[0];
-  const v = lead.visual;
+  const figures = [lead.visual,lead.secondVisual];
   const sections = entries.flatMap(entry => entry.sections);
   return [lead.intro, ...sections.flatMap(({ heading, paragraphs }, i) =>
     ["## " + ("一二三四五六七八九十"[i] ?? (i + 1)) + "、" + heading, ...paragraphs,
-      ...(slug && v && v.afterSection === i + 1 ? ["![" + v.caption + "](" + imagePath(slug,lead,"chart") + ")"] : [])]
+      ...figures.flatMap((v,j) => slug && v && v.afterSection === i + 1
+        ? ["![" + v.caption + "](" + imagePath(slug,lead,j ? "chart-2" : "chart") + ")"] : [])]
   )].join("\n\n");
 }

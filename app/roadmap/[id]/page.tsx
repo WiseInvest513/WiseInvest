@@ -48,6 +48,7 @@ function StepCard({
         aria-expanded={isLocked ? undefined : isExpanded}
         disabled={isLocked}
         onClick={() => onToggle(step.id)}
+        data-list-lift="row"
       >
         <span className="min-w-0">
           <span className="mb-1 block text-sm font-bold leading-tight">{step.title}</span>
@@ -462,6 +463,7 @@ export default function RoadmapDetailPage() {
             <ProtectedContentLink
               href={`/roadmap/${prevRoadmap.id}`}
               className="group bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-gray-400 dark:hover:border-gray-600 transition-all duration-200 overflow-hidden"
+              data-list-lift="card"
             >
               <div className="p-6">
                 <div className="flex items-center gap-2 mb-4 text-sm text-slate-500 dark:text-slate-400">
@@ -501,6 +503,7 @@ export default function RoadmapDetailPage() {
             <ProtectedContentLink
               href={`/roadmap/${nextRoadmap.id}`}
               className="group bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-gray-400 dark:hover:border-gray-600 transition-all duration-200 overflow-hidden"
+              data-list-lift="card"
             >
               <div className="p-6">
                 <div className="flex items-center justify-end gap-2 mb-4 text-sm text-slate-500 dark:text-slate-400">

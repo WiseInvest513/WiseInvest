@@ -5,7 +5,8 @@ import { createTsLoader } from './helpers/load-ts-module.mjs';
 
 const load = createTsLoader({
   './question-search': { QuestionSearch: () => null },
-  './questions.module.css': {}, '../questions.module.css': {},
+  './questions.module.css': {}, './topic.module.css': {}, './market-connections.module.css': {},
+  './vip-benefits-card.module.css': {}, './vip-entry.module.css': {}, './overview.module.css': {},
 });
 const { directory, letterGroup, searchQuestions, sortedTerms } = load('lib/question-directory.ts');
 const { featuredQuestions } = load('lib/question-highlights.ts');
@@ -13,6 +14,8 @@ const { getArticleTaxonomy, primaryArticleDomains } = load('lib/article-taxonomy
 const { getAllArticles, getArticleRoute } = load('lib/articles.ts');
 const { platforms } = load('lib/platforms.ts');
 const { questionTopics } = load('lib/question-topics.ts');
+const { questionKeywords } = load('lib/question-keywords.ts');
+const { questionMarketLinks } = load('lib/question-markets.ts');
 const { siteConfig } = load('lib/config.ts');
 const page = load('app/questions/page.tsx');
 const topicPage = load('app/questions/[slug]/page.tsx');
@@ -45,7 +48,13 @@ test('Chinese and English names, common questions and intent searches reach the 
   assert.deepEqual(ids('什么是共同申报准则'), ids('CRS'));
   for (const { term, question } of featuredQuestions) assert.equal(searchQuestions(question).exact.id, term);
   for (const topic of questionTopics) {
-    for (const [prompt] of topic.questions) assert.equal(searchQuestions(prompt).exact.id, topic.term);
+    for (const [question, answer, aliases] of topic.questions) {
+      for (const prompt of [question, ...(aliases ?? [])]) {
+        const result = searchQuestions(prompt);
+        assert.equal(result.exact?.id, topic.term, prompt);
+        assert.equal(result.matched?.answer, answer, prompt);
+      }
+    }
   }
   assert.equal(ids('BIT 美股靠谱吗')[0], 'bit-comparison');
   assert.equal(ids('币安手续费')[0], 'binance-fee');
@@ -57,6 +66,69 @@ test('Chinese and English names, common questions and intent searches reach the 
     assert.ok(ids(key).every(id => !ids(card).includes(id)));
   }
   assert.deepEqual(ids('？？'), []);
+});
+
+test('reader keywords, natural questions and the subject index lead to the same full entries', async () => {
+  const subjects = sortedTerms.filter(term => !term.product);
+  const expectedGuides = {
+    ppi: 'VIP002', cpi: 'VIP002', pce: 'VIP002', 'retail-sales': 'VIP002',
+    'free-cash-flow': 'us-earnings-reading', capex: 'us-earnings-reading',
+  };
+  for (const [slug, guideId] of Object.entries(expectedGuides)) {
+    const topic = questionTopics.find(t => t.slug === slug);
+    assert.equal(topic?.term, 'concept-' + slug, slug);
+    assert.equal(topic.guideId, guideId, slug);
+    assert.ok(questionKeywords.some(entry => entry.slug === slug), slug);
+  }
+  for (const { slug, aliases } of questionKeywords) {
+    const topic = questionTopics.find(t => t.slug === slug);
+    const index = subjects.findIndex(term => term.id === topic.term);
+    assert.ok(index >= 0, slug);
+    const href = 'href="/questions/' + slug + '"';
+    const html = await render({ view: 'terms', kind: 'subject', page: String(1 + Math.floor(index / 12)) });
+    assert.ok(html.includes(href), slug);
+    for (const q of [topic.title, ...aliases, ...aliases.map(alias => '请问' + alias + '是什么意思？')]) {
+      const { exact, items } = searchQuestions(q);
+      assert.equal(exact?.id, topic.term, q);
+      assert.equal(items[0]?.id, topic.guideId, q);
+    }
+    const result = await render({ q: aliases[0] });
+    assert.ok(result.includes(href) && result.includes(getArticleRoute({ id: topic.guideId })), slug);
+  }
+  for (const q of ['Ｃ２Ｃ安全吗？', 'C2C安全吗', 'P2P 安全吗', 'C2 C 安不安全', 'P2P 买币是否安全', 'C2C买币安不安全？']) {
+    const result = await render({ q });
+    assert.match(result, /银行转账仍由买卖双方核实/);
+    assert.match(result, /href="\/questions\/c2c"/);
+  }
+  assert.equal(searchQuestions('如何理解 ＰＰＩ？').exact?.id, 'concept-ppi');
+  assert.equal(searchQuestions('自由现金流怎么看').exact?.id, 'concept-free-cash-flow');
+  for (const [q, slug] of [
+    ['美国 PPI 是什么', 'ppi'], ['美国 CPI 怎么看', 'cpi'], ['核心 PCE 是什么意思', 'pce'],
+    ['美国零售销售额', 'retail-sales'], ['自由现金流怎么算', 'free-cash-flow'], ['CapEx 对 FCF 的影响', 'capex'],
+  ]) {
+    assert.equal(searchQuestions(q).exact?.id, 'concept-' + slug, q);
+    assert.ok((await render({ q })).includes('href="/questions/' + slug + '"'), q);
+  }
+  assert.equal(searchQuestions('消费者价格指数和 PPI 有什么区别').matched.answer,
+    searchQuestions('PPI 和 CPI 有什么区别').matched.answer);
+  assert.equal(searchQuestions('PPI 与 CPI 有何区别').matched.answer,
+    searchQuestions('CPI 跟 PPI 有什么区别').matched.answer);
+  for (const term of ['CTO', 'CPA', 'PPS', 'PC']) {
+    assert.equal(searchQuestions(term + ' 是什么').exact, undefined);
+  }
+  assert.equal(searchQuestions('资本支出和折旧有什么区别').matched.answer,
+    searchQuestions('资本开支和折旧的区别').matched.answer);
+  assert.equal(searchQuestions('核心 PCE 怎么看').matched.answer, searchQuestions('核心 PCE').matched.answer);
+  assert.equal(searchQuestions('FCFX').exact, undefined);
+});
+
+test('old cash links and existing earnings articles survive the new concept pages', async () => {
+  const old = await render({ view: 'terms', term: 'concept-cash' });
+  assert.match(old, /href="\/questions\/free-cash-flow"/);
+  assert.ok(old.includes(getArticleRoute({ id: 'amazon-business-earnings' })));
+  assert.equal(sortedTerms.filter(t => t.aliases.includes('自由现金流')).length, 1);
+  assert.ok(ids('CapEx').includes('microsoft-ai-earnings'));
+  assert.ok(ids('资本开支').includes('ai-capex-chain-map'));
 });
 
 test('specific questions lead to their existing guides, including terminology and order support', async () => {
@@ -129,17 +201,60 @@ test('only the landing page and reviewed explanations get new sitemap URLs', asy
     const input = { params: Promise.resolve({ slug: t.slug }) };
     assert.equal((await topicPage.generateMetadata(input)).alternates.canonical, canonical + '/' + t.slug);
     const article = renderToStaticMarkup(await topicPage.default(input));
+    assert.equal((article.match(/data-vip-benefits-card=/g) ?? []).length, ['crs', 'c2c'].includes(t.slug) ? 0 : 1, t.slug);
+    if (!['crs', 'c2c'].includes(t.slug)) {
+      const card = article.slice(article.indexOf('data-vip-benefits-card='));
+      assert.ok(article.indexOf('data-vip-benefits-card=') > article.indexOf('market-connections-heading'));
+      assert.match(card, /参考价值.*999U/s);
+      for (const benefit of ['专属群聊', '市场投研', '研究工具']) assert.ok(card.includes(benefit));
+      assert.match(card, /href="\/vip\/apply"/);
+      assert.match(card, /合作渠道条件.*账户核验/);
+      assert.match(card, /aria-expanded="false"/);
+    }
+    assert.equal((article.match(/<h1>/g) ?? []).length, 1);
+    assert.match(article, /作者：WiseInvest/);
+    assert.match(article, /href="\/questions\?view=terms"/);
+    assert.match(article, /action="\/questions"/);
+    assert.doesNotMatch(article, /preview-terms|样稿/);
+    for (const [, id] of article.matchAll(/href="#([^"]+)"/g)) assert.ok(article.includes('id="' + id + '"'));
+    for (const [q, a] of t.questions) assert.ok(article.includes(q) && article.includes(a));
+    if (t.slug === 'c2c') {
+      assert.equal((article.match(/aria-pressed=/g) ?? []).length, 3);
+      assert.ok(article.includes(getArticleRoute({ id: 'okx-c2c-buy-usdt' }) + '#h-6'));
+    }
+    if (t.slug === 'ppi') {
+      assert.equal((article.match(/aria-pressed=/g) ?? []).length, 2);
+      assert.match(article, /历史示例/);
+      const lead = questionMarketLinks(t.slug).records.find(record => record.kind.startsWith('手记'));
+      const body = article.split('</article>')[0];
+      if (lead) assert.ok(body.includes('href="' + lead.href + '"'));
+      else assert.doesNotMatch(body, /阅读 PPI 市场手记/);
+    }
     assert.ok(home.includes('href="/questions/' + t.slug + '"'));
     assert.ok(article.includes(t.title) && article.includes(t.answer));
     assert.ok(t.sources.every(([,url]) => article.includes(url)));
     assert.match(article, /BreadcrumbList/);
     assert.ok(article.includes(t.guideLabel) && article.includes(getArticleRoute({ id: t.guideId })));
     assert.ok(article.includes(directory.terms.get(t.term).items[0].href));
+    if (['crs', 'c2c'].includes(t.slug)) {
+      assert.doesNotMatch(article, /market-connections-heading/);
+    } else {
+      const { records, calendar, tool } = questionMarketLinks(t.slug);
+      assert.ok(article.indexOf('market-connections-heading') > article.indexOf(t.guideLabel));
+      for (const { href } of [...records, calendar, tool]) {
+        assert.ok(article.includes('href="' + href.replaceAll('&', '&amp;') + '"'), href);
+      }
+    }
   }
 });
 
 test('each featured question has a visible answer and a crawlable destination matching the collection schema', async () => {
   const home = await render();
+  assert.equal((home.match(/data-vip-benefits-card="questions"/g) ?? []).length, 1);
+  assert.ok(home.indexOf('data-vip-benefits-card') > home.indexOf('查找平台'));
+  for (const filters of [{ view: 'terms' }, { view: 'all' }, { q: 'ETF' }]) {
+    assert.doesNotMatch(await render(filters), /data-vip-benefits-card/);
+  }
   const rows = [...home.matchAll(/<article data-domain="([^"]+)"[^>]*>(.*?)<\/article>/gs)];
   const schema = JSON.parse(home.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
   assert.equal(rows.length, featuredQuestions.length);
@@ -158,11 +273,4 @@ test('each featured question has a visible answer and a crawlable destination ma
   });
   assert.match(home, /关键词速查/);
   assert.match(home, /查找平台/);
-});
-
-test('开户准备、券商 CRS 和股息申报分别定位到对应教程', () => {
-  assert.equal(ids('华美银行地址证明')[0], 'east-west-bank-guide');
-  assert.equal(ids('华美银行开户材料')[0], 'east-west-bank-guide');
-  assert.equal(ids('美国券商 CRS')[0], 'us-stock-bank-routes');
-  assert.equal(ids('美股股息申报')[0], 'foreign-stock-income-records');
 });

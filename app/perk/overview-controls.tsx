@@ -44,7 +44,7 @@ export function PerkSearch({ entries }: { entries: PerkSearchEntry[] }) {
         <p role="status">{results.length ? `找到 ${results.length} 个相关入口` : "暂未找到相关福利，试试平台名称或分类。"}</p>
         <ul>
           {results.map((entry) => <li key={entry.id}>
-            <Link href={entry.href} prefetch={false} onClick={() => setOpen(false)}>
+            <Link href={entry.href} prefetch={false} onClick={() => setOpen(false)} data-list-lift="row">
               <span><strong>{entry.title}</strong><small>{entry.category}</small></span>
               <ArrowRight size={17} aria-hidden="true" />
             </Link>

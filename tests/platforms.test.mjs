@@ -115,7 +115,7 @@ test('the rendered overview and route variants keep each clickable logo on its o
 });
 
 test('published product hubs have a canonical sitemap URL, main tutorial and matching structured data', async () => {
-  const server = createTsLoader({ '../platform-detail': { PlatformDetail: () => null }, '../platform-detail.module.css': {}, './platform-collection.module.css': {} });
+  const server = createTsLoader({ './vip-benefits-card.module.css': {}, './vip-entry.module.css': {}, './overview.module.css': {}, '../platform-detail': { PlatformDetail: () => null }, '../platform-detail.module.css': {}, './platform-collection.module.css': {} });
   const page = server('app/platforms/[slug]/page.tsx');
   const { siteConfig } = server('lib/config.ts');
   const { getArticleRoute } = server('lib/article-routes.ts');
@@ -252,7 +252,7 @@ test('article backlinks keep exchanges and wallet cards separate and do not atta
 test('brand tags lead to siblings, curated category links lead to members and generic filters stay out of the index', async () => {
   const server = createTsLoader({
     'next/link': ({href, children}) => createElement('a', { href: typeof href === 'string' ? href : href.pathname + '?' + new URLSearchParams(href.query) }, children),
-    './platform-tags.module.css': {}, './platforms.module.css': {},
+    './platform-tags.module.css': {}, './platforms.module.css': {}, './directory-intro.module.css': {},
   });
   const { PlatformTags } = server('components/platform-tags.tsx');
   const { getBrandWallet } = server('lib/platform-navigation.ts');

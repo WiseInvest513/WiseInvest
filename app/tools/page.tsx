@@ -3,11 +3,13 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, Wrench } from "lucide-react";
+import { DirectoryIntro } from "@/components/directory-intro";
+import { articleCategoryIcons } from "@/lib/article-icons";
 import {
+  ArrowRight,
   Calculator,
-  TrendingUp,
   Coins,
+  TrendingUp,
   BarChart3,
   PieChart,
   Percent,
@@ -28,8 +30,8 @@ import styles from "./tool-appearance.module.css";
 // Icon mapping
 const iconMap: Record<string, LucideIcon> = {
   Calculator,
-  TrendingUp,
   Coins,
+  TrendingUp,
   BarChart3,
   PieChart,
   Percent,
@@ -138,12 +140,12 @@ export default function ToolsPage() {
     const handleScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          const mid = window.innerHeight / 2 + 100;
+          const mid = window.scrollY < 2 ? 0 : window.innerHeight / 2 + 100;
           for (const cat of toolCategories) {
             const el = document.getElementById(cat.id);
             if (!el) continue;
             const rect = el.getBoundingClientRect();
-            if (rect.top <= mid && rect.bottom >= mid) {
+            if (mid === 0 || (rect.top <= mid && rect.bottom >= mid)) {
               setActiveCategory(cat.id);
               break;
             }
@@ -177,6 +179,12 @@ export default function ToolsPage() {
 
   return (
     <div className={styles.catalog}>
+      <DirectoryIntro
+        title="投资工具箱"
+        icon={articleCategoryIcons.index}
+        meta={`${toolCategories.length} 个分类 · ${totalTools} 个工具`}
+        description={availableTools === totalTools ? "测算复利、仓位和交易成本，查看市场数据。" : `${availableTools} 个工具可立即使用`}
+      />
       <aside className={styles.catalogNav}>
         <h2>工具分类</h2>
         <nav aria-label="工具分类">
@@ -189,6 +197,7 @@ export default function ToolsPage() {
                 onClick={() => handleCategoryClick(category.id)}
                 aria-current={activeCategory === category.id ? "location" : undefined}
                 className={styles.navButton}
+                data-list-lift="row"
               >
                 <Icon size={15} aria-hidden="true" />
                 {category.label}
@@ -200,14 +209,6 @@ export default function ToolsPage() {
       </aside>
 
       <div className={styles.catalogBody}>
-        <header className={styles.hero}>
-          <span className={styles.heroIcon}><Wrench size={23} aria-hidden="true" /></span>
-          <div>
-            <h1>投资工具箱</h1>
-            <p>{totalTools} 个工具，{availableTools} 个可立即使用</p>
-          </div>
-        </header>
-
         {toolCategories.map((category) => {
           const CategoryIcon = category.icon;
           return (
@@ -230,7 +231,7 @@ export default function ToolsPage() {
                   const available = tool.status === "Available";
                   const details = (
                     <>
-                      <span className={styles.cardIcon}><Icon size={18} aria-hidden="true" /></span>
+                      <span className={styles.cardIcon} data-lift-icon=""><Icon size={18} aria-hidden="true" /></span>
                       <div className={styles.cardBody}>
                         <h3>{tool.name}</h3>
                         <p>{tool.description}</p>
@@ -245,7 +246,7 @@ export default function ToolsPage() {
                   );
 
                   return available ? (
-                    <Link key={tool.id} href={getToolRoute(tool.id)} className={styles.card}>
+                    <Link key={tool.id} href={getToolRoute(tool.id)} className={styles.card} data-list-lift="card">
                       {details}
                       <ArrowRight className={styles.cardArrow} size={15} aria-hidden="true" />
                     </Link>

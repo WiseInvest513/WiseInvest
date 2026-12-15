@@ -220,6 +220,7 @@ export default async function VipContentPage() {
                       key={item.href}
                       href={item.href}
                       className="group flex items-start gap-4 rounded-2xl border border-[var(--sample-line)] bg-[var(--sample-canvas)] p-4 transition hover:border-[var(--sample-blue-line)] hover:bg-white hover:shadow-sm dark:hover:bg-slate-900"
+                      data-list-lift="card"
                     >
                       <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--sample-paper)] text-[var(--sample-blue-ink)] shadow-sm ring-1 ring-slate-100 dark:ring-slate-800">
                         <Icon className="h-5 w-5" />

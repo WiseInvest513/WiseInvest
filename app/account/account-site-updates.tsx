@@ -15,7 +15,7 @@ function UpdateLink({ item }: { item: AccountSiteUpdate }) {
   const Icon = item.kind === "planned" ? CalendarClock : item.kind === "benefit" || item.kind === "vip" ? Sparkles : BookOpenText;
   return (
     <li>
-      <Link className={styles.item} href={item.href}>
+      <Link className={styles.item} href={item.href} data-list-lift="row">
         <span className={styles.itemIcon} data-kind={item.kind}><Icon size={16} aria-hidden="true" /></span>
         <span className={styles.body}>
           <span className={styles.meta}>

@@ -30,7 +30,7 @@ export function ArticleReadingSidebar({ step, links, mapHref }: {
     <section className={styles.sidebar} aria-label="接着读什么" data-article-sidebar-recommendations data-reading-chrome>
       <h2 className={styles.sidebarTitle}><Compass size={15} aria-hidden="true" />接着读什么</h2>
       {recommendations.map(article => (
-        <article className={styles.sidebarItem} key={article.id}>
+        <article className={styles.sidebarItem} key={article.id} data-list-lift="row">
           <h3 className={styles.sidebarQuestion}>{article.question}</h3>
           <p className={styles.sidebarSolution}>{article.solution}</p>
           <Link prefetch={false} href={mapHref ? mapHref(article.href) : article.href} className={styles.articleLink}>
@@ -41,7 +41,7 @@ export function ArticleReadingSidebar({ step, links, mapHref }: {
       {step.topic && <Link href={step.topic.href} className={styles.textLink}>更多「{step.topic.name}」文章<ArrowRight size={12} aria-hidden="true" /></Link>}
       {links.length > 0 && <nav className={styles.sidebarTools} aria-label="相关工具与入口">
         <h3>相关工具与入口</h3>
-        {links.slice(0, 2).map(link => <Link key={link.href} href={link.href} prefetch={false}>{link.title}<ArrowUpRight size={12} aria-hidden="true" /></Link>)}
+        {links.slice(0, 2).map(link => <Link key={link.href} href={link.href} prefetch={false} data-list-lift="row">{link.title}<ArrowUpRight size={12} aria-hidden="true" /></Link>)}
       </nav>}
     </section>
   );
@@ -87,7 +87,7 @@ export function ArticleNextStep({ step, mapHref, favoriteHrefs, favoriteBusy, on
           <h3 id="article-related-series-heading"><Layers3 size={17} aria-hidden="true" />沿着系列，继续学</h3>
           <Link href="/articles?view=series" prefetch={false} className={styles.textLink}>全部系列<ArrowRight size={13} aria-hidden="true" /></Link>
         </div>
-        <div className={styles.seriesGrid}>{step.series.map(series => <Link key={series.id} href={resolve(series.href)} prefetch={false} className={styles.seriesCard} aria-label={`查看系列：${series.title}`}>
+        <div className={styles.seriesGrid}>{step.series.map(series => <Link key={series.id} href={resolve(series.href)} prefetch={false} className={styles.seriesCard} aria-label={`查看系列：${series.title}`} data-list-lift="card">
           <RecommendationMedia article={series} />
           <div className={styles.recommendationCopy}>
             <span className={styles.kicker}>{series.label}</span>
@@ -99,7 +99,7 @@ export function ArticleNextStep({ step, mapHref, favoriteHrefs, favoriteBusy, on
       </section>}
       {step.supporting.length > 0 && <section className={styles.supportSection} aria-labelledby="article-supporting-heading">
         <h3 id="article-supporting-heading" className={styles.groupHeading}>按问题补充阅读</h3>
-        <div className={styles.supporting}>{step.supporting.map(article => <article className={styles.support} key={article.id}>
+        <div className={styles.supporting}>{step.supporting.map(article => <article className={styles.support} key={article.id} data-list-lift="card">
         <Link prefetch={false} href={resolve(article.href)} className={styles.supportLink} aria-label={`阅读：${article.title}`}>
           <div className={styles.supportHeading}>
             <RecommendationMedia article={article} />

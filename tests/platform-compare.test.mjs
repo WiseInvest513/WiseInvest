@@ -47,7 +47,7 @@ test('choosing an existing product swaps the two columns without changing the th
 });
 
 test('every comparison page renders two profiles and the complete linked comparison without JavaScript', () => {
-  const server = createTsLoader({ './platform-collection.module.css': {} });
+  const server = createTsLoader({ './vip-benefits-card.module.css': {}, './vip-entry.module.css': {}, './overview.module.css': {}, './platform-collection.module.css': {} });
   const { PlatformCollectionPage } = server('app/platforms/platform-collection.tsx');
   for (const collection of platformCollections) {
     const html = renderToStaticMarkup(createElement(PlatformCollectionPage, { collection }));
@@ -57,6 +57,8 @@ test('every comparison page renders two profiles and the complete linked compari
     assert.equal((interactive.match(/<select /g) ?? []).length, 2, collection.slug);
     assert.ok(full.includes('id="selection-guide"'));
     const products = getCollectionPlatforms(collection);
+    assert.equal((full.match(/data-vip-benefits-card="platform-comparison"/g) ?? []).length,
+      products.some(product => product.channelId) ? 1 : 0, collection.slug);
     assert.equal((full.match(/<th scope="row"/g) ?? []).length, products.length);
     products.forEach((product, index) => {
       const links = [getPlatformHref(product.slug), getArticleRoute({ id: product.mainArticleId })];
