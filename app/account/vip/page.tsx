@@ -4,7 +4,6 @@ import Link from "next/link";
 import {
   AlertTriangle,
   ArrowUpRight,
-  BadgeCheck,
   Banknote,
   BookOpen,
   Building2,
@@ -24,12 +23,10 @@ import { redirect } from "next/navigation";
 import { vipApplyPath } from "@/lib/article-vip-invitation";
 import { VipPagePrompts } from "@/app/account/vip/vip-page-prompts";
 import { CommunityDialogButton } from "@/components/community-dialog-button";
-import { CopyTextButton } from "@/components/copy-text-button";
+import { VipMemberCenter } from "./member-center";
 import { Button } from "@/components/ui/button";
 import { requireWiseUser } from "@/lib/identity/current-user";
 import {
-  getEntitlementBenefitDisplays,
-  getEntitlementDisplay,
   getNextTier,
   getPartnerAccountStatusLabel,
   getPublicTierLabel,
@@ -136,16 +133,43 @@ export default async function AccountVipPage({ searchParams }: { searchParams: P
   const currentTier = user.membershipTier as PublicMembershipTier;
   const currentTierIndex = getTierIndex(currentTier);
   const nextTier = getNextTier(currentTier);
-  const verifiedAccounts = user.partnerAccounts.filter((account) => account.status === "VERIFIED");
   const latestAccount = user.partnerAccounts[0];
   const latestRejectedAccount = latestAccount?.status === "REJECTED" ? latestAccount : null;
   const latestNeedsReviewAccount = latestAccount?.status === "NEEDS_REVIEW" ? latestAccount : null;
-  const activeEntitlements = user.entitlements.filter((entitlement) => !entitlement.expiresAt || entitlement.expiresAt > new Date());
-  const verificationPartners = enabledPartners.filter((partner) => partner.type !== "OTHER" || partner.slug === OTHER_BINDING_SLUG);
-  const vipPlusPartners = verificationPartners.filter((partner) => partner.vipPlusEligible);
-  const hasVipPlusCandidate = user.partnerAccounts.some((account) =>
-    vipPlusPartners.some((partner) => partner.slug === account.partner.slug && account.status === "VERIFIED")
+  const prompts = (
+    <VipPagePrompts
+      initialWechatId={user.wechatId}
+      initialWechatCity={user.wechatCity}
+      isVip={currentTier === "VIP" || currentTier === "VIP_PLUS"}
+      rejection={
+        latestRejectedAccount
+          ? {
+              partnerName: latestRejectedAccount.partner.name,
+              reason: latestRejectedAccount.reviewNote,
+              isExchange: latestRejectedAccount.partner.type === "EXCHANGE",
+            }
+          : null
+      }
+    />
   );
+
+  if (currentTier === "VIP" || currentTier === "VIP_PLUS") {
+    const partnersForUpgrade = enabledPartners.filter(partner =>
+      partner.vipPlusEligible && (partner.type !== "OTHER" || partner.slug === OTHER_BINDING_SLUG)
+    );
+    return (
+      <AccountSectionShell person={user} active="vip">
+        <VipMemberCenter
+          tier={currentTier}
+          accounts={user.partnerAccounts}
+          entitlements={user.entitlements}
+          partners={partnersForUpgrade}
+          contact={prompts}
+        />
+      </AccountSectionShell>
+    );
+  }
+
   return (
     <AccountSectionShell person={user} active="vip">
       <div className="min-w-0 space-y-8">
@@ -156,107 +180,46 @@ export default async function AccountVipPage({ searchParams }: { searchParams: P
               {getPublicTierLabel(currentTier)}
             </div>
             <h1 className="font-heading text-3xl font-black leading-tight md:text-4xl">
-              {currentTier === "MEMBER"
-                ? "当前身份：普通用户"
-                : currentTier === "VIP_PLUS"
-                  ? "Wise SVIP 已激活"
-                  : "Wise VIP 已激活"}
+              当前身份：普通用户
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-500 dark:text-slate-400">
-              {currentTier === "MEMBER"
-                ? VIP_FREE_MEMBERSHIP_NOTE
-                : currentTier === "VIP_PLUS"
-                  ? "你已达到 Wise SVIP 资格，可以使用当前等级对应权益。"
-                  : "你已通过符合条件的合作账户完成资格验证，当前可以使用 Wise VIP 权益。"}
+              {VIP_FREE_MEMBERSHIP_NOTE}
             </p>
-            {currentTier === "VIP" && (
-              <p className="mt-3 text-xs font-bold text-slate-400">已验证合作账户：{verifiedAccounts.length} 个</p>
-            )}
           </div>
           <div className="rounded-3xl border border-[var(--sample-line)] bg-[var(--sample-canvas)] p-4">
-            {(currentTier === "VIP" || currentTier === "VIP_PLUS") && (
-              <div className="space-y-3">
-                <div className="rounded-2xl border border-[var(--sample-blue-line)] bg-[var(--sample-paper)] p-4">
-                  <p className="text-xs font-black uppercase text-[var(--sample-blue-ink)]">VIP Group</p>
-                  <h2 className="mt-1 text-lg font-black">要买就买十年</h2>
-                  <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
-                    如果还没有加入 VIP 群，请添加微信号联系进群。
-                  </p>
-                  <div className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-[var(--sample-blue-tint)] px-3 py-2">
-                    <span className="font-mono text-sm font-black text-[var(--sample-blue-ink)]">WiseInvest520</span>
-                    <CopyTextButton value="WiseInvest520" className="h-9 border-[var(--sample-blue-line)] px-3 py-1.5 text-xs">
-                      复制微信号
-                    </CopyTextButton>
-                  </div>
-                </div>
-                <Button asChild className="h-11 w-full rounded-xl bg-[var(--site-action)] text-white px-4 hover:bg-[var(--site-action-hover)]">
-                  <Link href="/account/vip/content">
-                    <BookOpen className="mr-2 h-4 w-4" />
-                    VIP 内容中心
-                  </Link>
-                </Button>
-                <Button asChild><Link href="/vip/apply">提交合作账户核验</Link></Button>
-              </div>
-            )}
-            {currentTier === "MEMBER" && (
-              <div className="space-y-3">
-                <div className="rounded-2xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-4">
-                  <p className="font-black">还没加入免费群？</p>
-                  <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
-                    免费微信群对所有用户开放，可以先加入了解网站更新、教程和活动。
-                  </p>
-                  <CommunityDialogButton className="mt-3 h-10 rounded-xl px-4 py-2">
-                    <MessageCircle className="h-4 w-4" />
-                    加入免费微信群聊
-                  </CommunityDialogButton>
-                </div>
-                <div className="rounded-2xl border border-[var(--sample-blue-line)] bg-[var(--sample-blue-tint)] p-4">
-                  <p className="font-black">想成为 Wise VIP？</p>
-                  <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
-                    选择一个真实会使用的券商或交易所账户，提交账户标识后等待人工核验。
-                  </p>
-                  <div className="mt-3 grid gap-2">
-                    {["进入 VIP 群和策略讨论", "使用专属服务与专属工具", "获得更明确的开单观察区间"].map((item) => (
-                      <div key={item} className="flex items-center gap-2 rounded-xl bg-[var(--sample-paper)] px-3 py-2 text-xs font-bold text-slate-600 dark:text-slate-300">
-                        <CircleCheck className="h-3.5 w-3.5 text-[var(--sample-blue-ink)]" />
-                        {item}
-                      </div>
-                    ))}
-                  </div>
-                  <div className="mt-3">
-                    <Button asChild><Link href="/vip/apply">{VIP_JOIN_LABEL}</Link></Button>
-                  </div>
-                </div>
-              </div>
-            )}
-            {currentTier !== "MEMBER" && (
-              <div className="mt-3 rounded-2xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-4">
-                <p className="font-black">免费微信群聊</p>
+            <div className="space-y-3">
+              <div className="rounded-2xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-4">
+                <p className="font-black">还没加入免费群？</p>
                 <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
-                  免费群仍然对所有用户开放，适合查看公开教程、网站更新和基础交流。
+                  免费微信群对所有用户开放，可以先加入了解网站更新、教程和活动。
                 </p>
                 <CommunityDialogButton className="mt-3 h-10 rounded-xl px-4 py-2">
                   <MessageCircle className="h-4 w-4" />
-                  打开免费群二维码
+                  加入免费微信群聊
                 </CommunityDialogButton>
               </div>
-            )}
+              <div className="rounded-2xl border border-[var(--sample-blue-line)] bg-[var(--sample-blue-tint)] p-4">
+                <p className="font-black">想成为 Wise VIP？</p>
+                <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
+                  选择一个真实会使用的券商或交易所账户，提交账户标识后等待人工核验。
+                </p>
+                <div className="mt-3 grid gap-2">
+                  {["进入 VIP 群和策略讨论", "使用专属服务与专属工具", "获得更明确的开单观察区间"].map((item) => (
+                    <div key={item} className="flex items-center gap-2 rounded-xl bg-[var(--sample-paper)] px-3 py-2 text-xs font-bold text-slate-600 dark:text-slate-300">
+                      <CircleCheck className="h-3.5 w-3.5 text-[var(--sample-blue-ink)]" />
+                      {item}
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-3">
+                  <Button asChild><Link href="/vip/apply">{VIP_JOIN_LABEL}</Link></Button>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
-        {currentTier === "VIP" || currentTier === "VIP_PLUS" ? (
-          <section className="rounded-3xl border border-emerald-200 bg-emerald-50 p-5 text-emerald-900 shadow-sm dark:border-emerald-900/50 dark:bg-emerald-950/30 dark:text-emerald-100">
-            <div className="flex gap-3">
-              <BadgeCheck className="mt-0.5 h-5 w-5 shrink-0" />
-              <div>
-                <p className="font-black">你此时已经是 {currentTier === "VIP_PLUS" ? "Wise SVIP" : "Wise VIP"} 用户，可以享受对应权益。</p>
-                <p className="mt-1 text-sm leading-6 text-emerald-800/80 dark:text-emerald-100/80">
-                  已审核通过的合作账户会持续记录在 Wise ID 下，后续权益会围绕同一个账户发放。
-                </p>
-              </div>
-            </div>
-          </section>
-        ) : latestNeedsReviewAccount ? (
+        {latestNeedsReviewAccount ? (
           <section className="rounded-3xl border border-blue-200 bg-blue-50 p-5 text-blue-900 shadow-sm dark:border-blue-900/50 dark:bg-blue-950/30 dark:text-blue-100">
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div className="flex gap-3">
@@ -288,245 +251,132 @@ export default async function AccountVipPage({ searchParams }: { searchParams: P
           </section>
         ) : null}
 
-        <VipPagePrompts
-          initialWechatId={user.wechatId}
-          initialWechatCity={user.wechatCity}
-          isVip={currentTier === "VIP" || currentTier === "VIP_PLUS"}
-          rejection={
-            latestRejectedAccount
-              ? {
-                  partnerName: latestRejectedAccount.partner.name,
-                  reason: latestRejectedAccount.reviewNote,
-                  isExchange: latestRejectedAccount.partner.type === "EXCHANGE",
-                }
-              : null
-          }
-        />
+        {prompts}
 
-        {currentTier === "MEMBER" ? (
-          <section className="rounded-3xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-6 shadow-sm md:p-8">
-            <div className="flex items-start gap-4">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--sample-blue-tint)] text-[var(--sample-blue-ink)]">
-                <ShieldCheck className="h-5 w-5" />
-              </div>
+        <section className="rounded-3xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-6 shadow-sm md:p-8">
+          <div className="flex items-start gap-4">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--sample-blue-tint)] text-[var(--sample-blue-ink)]">
+              <ShieldCheck className="h-5 w-5" />
+            </div>
+            <div>
+              <h2 className="text-2xl font-black">升级 Wise VIP</h2>
+              <p className="mt-2 max-w-2xl text-sm leading-7 text-slate-500 dark:text-slate-400">
+                VIP 群主要面向已经在交易，或准备认真开始交易的朋友。我们设置核验门槛，是为了让群里的策略、点位和复盘能够聊出更多有价值的内容。
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-6 rounded-3xl border border-[var(--sample-blue-line)] bg-[linear-gradient(135deg,var(--sample-paper),var(--sample-blue-tint))] p-5">
+            <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
               <div>
-                <h2 className="text-2xl font-black">升级 Wise VIP</h2>
-                <p className="mt-2 max-w-2xl text-sm leading-7 text-slate-500 dark:text-slate-400">
-                  VIP 群主要面向已经在交易，或准备认真开始交易的朋友。我们设置核验门槛，是为了让群里的策略、点位和复盘能够聊出更多有价值的内容。
-                </p>
+                <p className="text-xs font-black uppercase text-[var(--sample-blue-ink)]">VIP Access</p>
+                <h3 className="mt-1 text-xl font-black">成为 VIP 后，可以做什么</h3>
               </div>
+              <p className="max-w-md text-sm leading-6 text-slate-500 dark:text-slate-400">
+                先看清楚权益，再选择适合自己的合作渠道。
+              </p>
+            </div>
+            <div className="mt-5 grid gap-3 md:grid-cols-2">
+              {memberVipBenefitPreview.map((benefit) => {
+                const Icon = benefit.icon;
+                return (
+                  <div key={benefit.title} className="flex gap-3 rounded-2xl border border-white/80 bg-white/80 p-4 shadow-sm dark:border-white/10 dark:bg-white/5">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--sample-blue-tint)] text-[var(--sample-blue-ink)]">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <p className="font-black">{benefit.title}</p>
+                      <p className="mt-1 text-sm leading-6 text-slate-500 dark:text-slate-400">{benefit.description}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            {memberUpgradeGuide.map(([step, title, text]) => (
+              <div key={step} className="rounded-2xl border border-[var(--sample-blue-line)] bg-[var(--sample-blue-tint)] p-5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--site-action)] text-white font-mono text-xs font-black">
+                  {step}
+                </div>
+                <h3 className="mt-4 font-black">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">{text}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-7">
+            <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+              <div>
+                <p className="text-sm font-black uppercase text-[var(--sample-blue-ink)]">Choose Your Route</p>
+                <h3 className="mt-1 text-xl font-black">选择你真正会用的交易路径</h3>
+              </div>
+              <p className="max-w-md text-sm leading-6 text-slate-500 dark:text-slate-400">
+                完成平台开户或注册后，前往 VIP 申请页提交账户标识。
+              </p>
             </div>
 
-            <div className="mt-6 rounded-3xl border border-[var(--sample-blue-line)] bg-[linear-gradient(135deg,var(--sample-paper),var(--sample-blue-tint))] p-5">
-              <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
-                <div>
-                  <p className="text-xs font-black uppercase text-[var(--sample-blue-ink)]">VIP Access</p>
-                  <h3 className="mt-1 text-xl font-black">成为 VIP 后，可以做什么</h3>
-                </div>
-                <p className="max-w-md text-sm leading-6 text-slate-500 dark:text-slate-400">
-                  先看清楚权益，再选择适合自己的合作渠道。
-                </p>
-              </div>
-              <div className="mt-5 grid gap-3 md:grid-cols-2">
-                {memberVipBenefitPreview.map((benefit) => {
-                  const Icon = benefit.icon;
-                  return (
-                    <div key={benefit.title} className="flex gap-3 rounded-2xl border border-white/80 bg-white/80 p-4 shadow-sm dark:border-white/10 dark:bg-white/5">
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--sample-blue-tint)] text-[var(--sample-blue-ink)]">
+            <div className="mt-4 grid gap-4 lg:grid-cols-3">
+              {vipRouteOptions.map((route) => {
+                const Icon = route.icon;
+                return (
+                  <article
+                    key={route.title}
+                    className="flex min-h-[280px] flex-col rounded-3xl border border-[var(--sample-line)] bg-[var(--sample-canvas)] p-5 shadow-sm transition hover:border-[var(--sample-blue-line)] hover:bg-white dark:hover:bg-slate-900"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--sample-paper)] text-[var(--sample-blue-ink)] shadow-sm ring-1 ring-slate-100 dark:ring-slate-800">
                         <Icon className="h-5 w-5" />
                       </div>
-                      <div>
-                        <p className="font-black">{benefit.title}</p>
-                        <p className="mt-1 text-sm leading-6 text-slate-500 dark:text-slate-400">{benefit.description}</p>
-                      </div>
+                      <span className="rounded-full border border-[var(--sample-blue-line)] bg-[var(--sample-blue-tint)] px-3 py-1 text-xs font-black text-[var(--sample-blue-ink)]">
+                        {route.badge}
+                      </span>
                     </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="mt-6 grid gap-4 md:grid-cols-3">
-              {memberUpgradeGuide.map(([step, title, text]) => (
-                <div key={step} className="rounded-2xl border border-[var(--sample-blue-line)] bg-[var(--sample-blue-tint)] p-5">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--site-action)] text-white font-mono text-xs font-black">
-                    {step}
-                  </div>
-                  <h3 className="mt-4 font-black">{title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">{text}</p>
-                </div>
-              ))}
-            </div>
-            <div className="mt-7">
-              <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
-                <div>
-                  <p className="text-sm font-black uppercase text-[var(--sample-blue-ink)]">Choose Your Route</p>
-                  <h3 className="mt-1 text-xl font-black">选择你真正会用的交易路径</h3>
-                </div>
-                <p className="max-w-md text-sm leading-6 text-slate-500 dark:text-slate-400">
-                  完成平台开户或注册后，前往 VIP 申请页提交账户标识。
-                </p>
-              </div>
-
-              <div className="mt-4 grid gap-4 lg:grid-cols-3">
-                {vipRouteOptions.map((route) => {
-                  const Icon = route.icon;
-                  return (
-                    <article
-                      key={route.title}
-                      className="flex min-h-[280px] flex-col rounded-3xl border border-[var(--sample-line)] bg-[var(--sample-canvas)] p-5 shadow-sm transition hover:border-[var(--sample-blue-line)] hover:bg-white dark:hover:bg-slate-900"
-                    >
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--sample-paper)] text-[var(--sample-blue-ink)] shadow-sm ring-1 ring-slate-100 dark:ring-slate-800">
-                          <Icon className="h-5 w-5" />
-                        </div>
-                        <span className="rounded-full border border-[var(--sample-blue-line)] bg-[var(--sample-blue-tint)] px-3 py-1 text-xs font-black text-[var(--sample-blue-ink)]">
-                          {route.badge}
+                    <h4 className="mt-5 text-lg font-black">{route.title}</h4>
+                    <p className="mt-2 text-sm leading-7 text-slate-500 dark:text-slate-400">{route.description}</p>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {route.points.map((point) => (
+                        <span key={point} className="rounded-full bg-[var(--sample-paper)] px-2.5 py-1 text-xs font-bold text-slate-500 dark:text-slate-300">
+                          {point}
                         </span>
-                      </div>
-                      <h4 className="mt-5 text-lg font-black">{route.title}</h4>
-                      <p className="mt-2 text-sm leading-7 text-slate-500 dark:text-slate-400">{route.description}</p>
-                      <div className="mt-4 flex flex-wrap gap-2">
-                        {route.points.map((point) => (
-                          <span key={point} className="rounded-full bg-[var(--sample-paper)] px-2.5 py-1 text-xs font-bold text-slate-500 dark:text-slate-300">
-                            {point}
-                          </span>
-                        ))}
-                      </div>
+                      ))}
+                    </div>
+                    <Link
+                      href={route.href}
+                      className="mt-auto inline-flex items-center pt-5 text-sm font-black text-[var(--sample-blue-ink)] transition hover:text-[var(--sample-blue-ink)]"
+                    >
+                      {route.cta}
+                      <ArrowUpRight className="ml-1.5 h-4 w-4" />
+                    </Link>
+                    {route.helpHref && route.helpLabel && (
                       <Link
-                        href={route.href}
-                        className="mt-auto inline-flex items-center pt-5 text-sm font-black text-[var(--sample-blue-ink)] transition hover:text-[var(--sample-blue-ink)]"
+                        href={route.helpHref}
+                        className="mt-3 inline-flex items-center justify-between rounded-xl border border-[var(--sample-blue-line)] bg-[var(--sample-blue-tint)] px-3 py-2.5 text-xs font-black text-[var(--sample-blue-ink)] transition-colors hover:border-[var(--sample-blue-line)] hover:bg-[var(--sample-blue-tint)]"
                       >
-                        {route.cta}
-                        <ArrowUpRight className="ml-1.5 h-4 w-4" />
+                        {route.helpLabel}
+                        <ArrowUpRight className="ml-2 h-3.5 w-3.5 shrink-0" />
                       </Link>
-                      {route.helpHref && route.helpLabel && (
-                        <Link
-                          href={route.helpHref}
-                          className="mt-3 inline-flex items-center justify-between rounded-xl border border-[var(--sample-blue-line)] bg-[var(--sample-blue-tint)] px-3 py-2.5 text-xs font-black text-[var(--sample-blue-ink)] transition-colors hover:border-[var(--sample-blue-line)] hover:bg-[var(--sample-blue-tint)]"
-                        >
-                          {route.helpLabel}
-                          <ArrowUpRight className="ml-2 h-3.5 w-3.5 shrink-0" />
-                        </Link>
-                      )}
-                    </article>
-                  );
-                })}
-              </div>
-
-              <div className="mt-5 rounded-3xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-5">
-                <div className="flex items-start gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[var(--site-action)] text-white">
-                    <Sparkles className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h3 className="font-black">后续如何成为 Wise SVIP</h3>
-                    <p className="mt-2 text-sm leading-7 text-slate-500 dark:text-slate-400">
-                      先成为 Wise VIP。之后会根据合作渠道、有效记录和参与深度判断 SVIP 资格，对应更高等级的资源对接、周边福利和线下见面机会。
-                    </p>
-                  </div>
-                </div>
-              </div>
+                    )}
+                  </article>
+                );
+              })}
             </div>
-          </section>
-        ) : (
-          <section className="grid gap-6 lg:grid-cols-[1fr_0.9fr]">
-            <div className="rounded-3xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-6 shadow-sm md:p-8">
-              <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/30 dark:text-emerald-300">
-                <BadgeCheck className="h-5 w-5" />
-              </div>
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+
+            <div className="mt-5 rounded-3xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-5">
+              <div className="flex items-start gap-4">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[var(--site-action)] text-white">
+                  <Sparkles className="h-5 w-5" />
+                </div>
                 <div>
-                  <h2 className="text-2xl font-black">我的 VIP 权益</h2>
-                  <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
-                    权益已经记录到你的 Wise ID，下方可以进入群聊和内容中心。
+                  <h3 className="font-black">后续如何成为 Wise SVIP</h3>
+                  <p className="mt-2 text-sm leading-7 text-slate-500 dark:text-slate-400">
+                    先成为 Wise VIP。之后会根据合作渠道、有效记录和参与深度判断 SVIP 资格，对应更高等级的资源对接、周边福利和线下见面机会。
                   </p>
                 </div>
-                <Button asChild className="h-11 shrink-0 rounded-xl bg-[var(--site-action)] text-white px-4 hover:bg-[var(--site-action-hover)]">
-                  <Link href="/account/vip/content">
-                    进入内容中心
-                    <ArrowUpRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
-              </div>
-              <div className="mt-5 space-y-3">
-                <div className="flex gap-3 rounded-2xl border border-[var(--sample-blue-line)] bg-[var(--sample-blue-tint)] p-4">
-                  <MessageCircle className="mt-0.5 h-5 w-5 shrink-0 text-[var(--sample-blue-ink)]" />
-                  <div className="flex-1">
-                    <p className="font-black">VIP 群：要买就买十年</p>
-                    <p className="mt-1 text-sm leading-6 text-slate-500 dark:text-slate-400">
-                      如果你已经是 VIP 但还没有加入 VIP 群，请添加微信 WiseInvest520 联系进群。
-                    </p>
-                    <div className="mt-3 flex flex-wrap items-center gap-2">
-                      <span className="rounded-xl bg-[var(--sample-paper)] px-3 py-2 font-mono text-sm font-black text-[var(--sample-blue-ink)]">
-                        WiseInvest520
-                      </span>
-                      <CopyTextButton value="WiseInvest520" className="h-10 px-4 py-2">
-                        复制微信号
-                      </CopyTextButton>
-                    </div>
-                  </div>
-                </div>
-                {getEntitlementBenefitDisplays(currentTier, activeEntitlements.map((entitlement) => entitlement.key)).map((display) => (
-                  <div key={display.title} className="flex gap-3 rounded-2xl border border-[var(--sample-line)] p-4">
-                    <CircleCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-500" />
-                    <div>
-                      <p className="font-black">{display.title}</p>
-                      <p className="mt-1 text-sm leading-6 text-slate-500 dark:text-slate-400">{display.description}</p>
-                    </div>
-                  </div>
-                ))}
-                {activeEntitlements
-                  .filter((entitlement) => !["vip_group", "vip_plus"].includes(entitlement.key))
-                  .map((entitlement) => {
-                    const display = getEntitlementDisplay(entitlement.key);
-                    return (
-                      <div key={entitlement.id} className="flex gap-3 rounded-2xl border border-[var(--sample-line)] p-4">
-                        <CircleCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-500" />
-                        <div>
-                          <p className="font-black">{display.title}</p>
-                          <p className="mt-1 text-sm leading-6 text-slate-500 dark:text-slate-400">{display.description}</p>
-                        </div>
-                      </div>
-                    );
-                  })}
               </div>
             </div>
-
-            <div className="rounded-3xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-6 shadow-sm md:p-8">
-              <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--sample-blue-tint)] text-[var(--sample-blue-ink)]">
-                <Sparkles className="h-5 w-5" />
-              </div>
-              <h2 className="text-2xl font-black">{currentTier === "VIP_PLUS" ? "SVIP 状态" : "升级 Wise SVIP"}</h2>
-              <p className="mt-3 text-sm leading-7 text-slate-500 dark:text-slate-400">
-                {currentTier === "VIP_PLUS"
-                  ? "你已经达到 Wise SVIP 等级。"
-                  : hasVipPlusCandidate
-                    ? "当前已有支持 SVIP 资格判断的合作账户，但交易量同步还未接入；接入后会按 Partner 配置规则判断。"
-                    : "当前合作账户暂不支持自动交易量统计。绑定支持交易量统计的合作交易所后，系统会根据配置规则判断 SVIP 资格。"}
-              </p>
-              {vipPlusPartners.length > 0 && currentTier !== "VIP_PLUS" && (
-                <div className="mt-4 space-y-2">
-                  {vipPlusPartners.map((partner) => (
-                    <details key={partner.slug} className="rounded-xl bg-[var(--sample-canvas)] px-3 py-2 text-sm">
-                      <summary className="cursor-pointer list-none font-bold text-slate-900 dark:text-slate-100">
-                        {partner.name}
-                        <span className="float-right text-xs font-black text-[var(--sample-blue-ink)]">查看升级规则</span>
-                      </summary>
-                      {partner.qualificationRules && (
-                        <div className="mt-3 space-y-1 border-t border-[var(--sample-line)] pt-3 text-xs leading-6 text-slate-500 dark:text-slate-400">
-                          <p>指标：{partner.qualificationRules.metricType}</p>
-                          <p>门槛：{partner.qualificationRules.threshold ? `读取 Partner 配置：${partner.qualificationRules.threshold}` : "按 Partner 配置"}</p>
-                          <p>周期：{partner.qualificationRules.period}</p>
-                          <p>{partner.qualificationRules.description}</p>
-                        </div>
-                      )}
-                    </details>
-                  ))}
-                </div>
-              )}
-            </div>
-          </section>
-        )}
+          </div>
+        </section>
 
         <section className="rounded-3xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-6 shadow-sm md:p-8">
           <h2 className="text-2xl font-black">会员等级</h2>

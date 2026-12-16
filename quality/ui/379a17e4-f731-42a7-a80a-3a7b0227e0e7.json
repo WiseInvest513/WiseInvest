@@ -1,0 +1,52 @@
+{
+  "version": 2,
+  "skill": "5f4e9c21045aa7b382d349aa918b81ffd641eff679e36a05eda5ef2165e6b9bf",
+  "plan": {
+    "route": "/account/vip",
+    "scene": "account",
+    "reference": "app/account/account-profile-summary.tsx",
+    "files": [
+      "app/account/vip/member-center.tsx",
+      "app/account/vip/member-center.module.css",
+      "app/account/vip/page.tsx",
+      "app/dev/preview/account/vip/page.tsx"
+    ],
+    "focus": "移除正式和预览会员中心的点位观察及数据读取，让会员直接看到最新三篇市场手记及周度观点。",
+    "action": "点击手记进入原文，右侧可读周度观点、日程，下方可复制进群联系信息和管理会员资料。",
+    "palette": "沿用账户页白底、浅灰边线、蓝色链接与浅金会员标志，深色复用主站变量。",
+    "artwork": "使用现有手记缩略图和指南针图标，沿用小号皇冠与消息图标，不增加装饰图。",
+    "mobile": "窄屏手记、日程、交流群顺序单列，工具入口两列，长标题自然折行，核验锚点可见。",
+    "secondReference": "app/account/account-section-shell.tsx"
+  },
+  "observations": {
+    "hierarchy": "会员中心首行是最新市场手记、VIP 周度观点与重点日程，交流群在其下横排，首条手记在桌面和手机上直接可见，点位与计划链接已移除。",
+    "colors": "浅色用白底和浅金周度观点，深色 SVIP 保留蓝色操作和金色标识，正文与次要时间均可辨。",
+    "graphics": "手记使用现有三幅缩略图，保留周度指南针和账户小图标，删除行情标签与点位示例。",
+    "responsive": "1440 两列等高，390 和 320 依次阅读手记、周度观点和交流群，无横向溢出。320 预览的资料入口换行，开发工具浮标只在本地显示。",
+    "interaction": "在桌面与手机登录模拟 VIP，点击已核验账户定位合作账户，点击首条捷普手记进入 /daily/jabil-fy2027-q1，VIP/SVIP 及只读预览均无点位或跳转。",
+    "comparison": "沿用个人资料的浅色底和账户左栏，桌面手记与周度日程上下对齐，原先左侧点位不再挤占手记的位置。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 1642,
+      "hash": "b3b3a4b230a2352822a2cf86b5f46d33199926a6b22ab88b728b8156b8054989"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 2869,
+      "hash": "df01a703f78d6e55e690d7edca1d04ed4c0d14b11753af7a8e4320cbc7dbac20"
+    },
+    "dark": {
+      "width": 1366,
+      "height": 1660,
+      "hash": "bb8d17f5a353e10ca5e8364d80c5eecd67f306c0037565674595f56161d5af05"
+    }
+  },
+  "files": {
+    "app/account/vip/member-center.tsx": "edd9dae7a6acb829b3c4f6ec297b0a365dc87cdd2bbb9e80d906d7eef836ed0a",
+    "app/account/vip/member-center.module.css": "86c54c9fb7abd428c76e2b626acab8eb948b2608c58bd095cb20d18676319b26",
+    "app/account/vip/page.tsx": "b36def1b7a7e66c49f6ed50df0db82878394e742e313f3e7875faafd4bf3d498",
+    "app/dev/preview/account/vip/page.tsx": "805be9fd70c9a5af6bc7aa4b6c7f088cf577cf5be7dd27c148c6b62a49e78ce7"
+  }
+}

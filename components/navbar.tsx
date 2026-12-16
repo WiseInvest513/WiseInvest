@@ -64,6 +64,8 @@ export function Navbar() {
   const [hasRequestedSearch, setHasRequestedSearch] = useState(false);
   const [accountUser, setAccountUser] = useState<NonNullable<NavSession>["user"] | null>(null);
   const pathname = usePathname() ?? "";
+  const inMemberCenter = pathname === "/account/vip" || pathname === "/dev/preview/account/vip";
+  const vipLabel = inMemberCenter ? "VIP 权益" : VIP_JOIN_LABEL;
   const isPointAdmin = pathname === "/admin/point" || pathname.startsWith("/admin/point/");
 
   const isActive = (href: string) => {
@@ -184,13 +186,13 @@ export function Navbar() {
           <div className="flex-1 xl:hidden" />
           <div className={styles.actions}>
             <Link
-              href="/vip/apply"
+              href={inMemberCenter ? "/vip#vip-services" : "/vip/apply"}
               prefetch={false}
-              aria-label={VIP_JOIN_LABEL}
+              aria-label={vipLabel}
               className={cn(vipEntry.solid, vipEntry.motion, vipEntry.navbar)}
             >
               <Crown size={16} aria-hidden="true" />
-              <span>{VIP_JOIN_LABEL}</span>
+              <span>{vipLabel}</span>
             </Link>
             <div className="hidden lg:flex">
               <button type="button" className={styles.community} data-wise-community="">

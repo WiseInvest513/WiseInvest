@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AccountMembershipPanel, getPreviewMembershipTier } from "@/app/account/account-membership-panel";
 import { AccountSectionShell } from "@/app/account/account-section-shell";
+import { VipMemberCenter } from "@/app/account/vip/member-center";
 import { BindingForm } from "@/app/account/vip/binding-form";
 import { isDevPreviewEnabled } from "@/lib/identity/dev-preview";
 import { getVipApplicationOptions } from "@/lib/vip/application-options";
@@ -24,7 +25,8 @@ export default async function PreviewAccountVip({ searchParams }: { searchParams
   return (
     <AccountSectionShell person={person} active="vip" preview>
       <header className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold">会员中心</h1>
+        {tier === "MEMBER" ? <h1 className="text-2xl font-bold">会员中心</h1> :
+          <span className="text-sm text-[var(--sample-muted)]">本地演示 · 只读</span>}
         <nav aria-label="切换会员演示" className="flex flex-wrap gap-1.5">
           {([["普通用户", ""], ["VIP", "?tier=vip"], ["SVIP", "?tier=svip"]] as const).map(([label, query]) => {
             const href = previewPath + query;
@@ -33,7 +35,7 @@ export default async function PreviewAccountVip({ searchParams }: { searchParams
           })}
         </nav>
       </header>
-      <AccountMembershipPanel tier={tier} details={{ entitlementKeys }} previewHref={currentHref} />
+      {tier === "MEMBER" && <AccountMembershipPanel tier={tier} previewHref={currentHref} />}
       {tier === "MEMBER" ? (
         <section id="application" className="scroll-mt-24 rounded-2xl border border-[var(--sample-line)] bg-[var(--sample-paper)]">
           <header className="border-b border-[var(--sample-line)] p-5">
@@ -43,14 +45,14 @@ export default async function PreviewAccountVip({ searchParams }: { searchParams
           <BindingForm key={selected?.slug ?? "choose"} preview signedIn partners={options} initialPartnerSlug={selected?.slug} />
         </section>
       ) : (
-        <section id="member-benefits" className="scroll-mt-24 rounded-2xl border border-[var(--sample-line)] bg-[var(--sample-paper)] p-5">
-          <h2 className="font-bold">会员联系信息</h2>
-          <dl className="mt-3 grid gap-3 text-sm sm:grid-cols-2">
-            <div><dt className="text-[var(--sample-muted)]">个人微信号</dt><dd className="mt-1 font-semibold">WisePreview520</dd></div>
-            <div><dt className="text-[var(--sample-muted)]">所在城市</dt><dd className="mt-1 font-semibold">上海</dd></div>
-          </dl>
-          <p className="mt-4 text-sm text-[var(--sample-muted)]">正式账户可在个人资料修改联系信息，并在会员中心查看已开通的权益。</p>
-        </section>
+        <VipMemberCenter
+          preview
+          tier={tier}
+          accounts={[]}
+          entitlements={entitlementKeys.map(key => ({ id: key, key, startsAt: new Date(), expiresAt: null }))}
+          partners={[]}
+          contact={<div>个人微信号 WisePreview520 · 所在城市 上海</div>}
+        />
       )}
     </AccountSectionShell>
   );

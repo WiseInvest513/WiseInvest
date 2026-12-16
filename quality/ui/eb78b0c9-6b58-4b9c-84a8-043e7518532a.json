@@ -1,0 +1,46 @@
+{
+  "version": 2,
+  "skill": "5f4e9c21045aa7b382d349aa918b81ffd641eff679e36a05eda5ef2165e6b9bf",
+  "plan": {
+    "route": "/account/vip",
+    "scene": "account",
+    "reference": "app/vip/page.tsx",
+    "files": [
+      "components/navbar.tsx"
+    ],
+    "focus": "会员正在阅读自己的点位与周度观点，当前顶栏会员入口应当能查服务与权益，避免重复催促已入会者申请。",
+    "action": "只替换会员中心及其本地预览现有皇冠按钮的文案和目的地，点开主站 VIP 服务清单，其他路径仍走已有的会员申请。",
+    "palette": "保留已有顶栏品牌蓝和白色按钮文字，使用共享深浅色样式。",
+    "artwork": "沿用顶栏现有皇冠与导航字标，链接和图标的含义保持一致。",
+    "mobile": "沿用原手机导航布局，缩短按钮为 VIP 权益，核对窄屏不挤压菜单和账户入口。",
+    "secondReference": "app/account/account-section-shell.tsx"
+  },
+  "observations": {
+    "hierarchy": "顶栏会员位置保留短按钮「VIP 权益」，下方当前会员等级与计划一致，已入会者不再看到该页顶部的重复申请提示。",
+    "colors": "顶栏保留全站蓝底白字，小面积金色皇冠与正文身份标记呼应，深色时对比清晰。",
+    "graphics": "同一枚皇冠仍在动作前，字标、搜索、菜单、账户图标保持原序，没有加入额外导航项。",
+    "responsive": "桌面 1440 和深色 1366 宽各入口保持单行，390 与 320 手机下动作短文案完整，菜单与账户按钮都在屏内。",
+    "interaction": "实点皇冠进入主站 /vip#vip-services，返回可见原会员中心及已选目录，普通用户正文申请路径与渠道参数仍保留。",
+    "comparison": "对照原个人中心顶栏与主站 VIP 服务区，导航位置和按钮样式延续原样，会员页内的操作与服务区对应。其他页面继续用原申请入口。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 910,
+      "hash": "ef986d067342df1eb963f1d7286d8984250d508128cb29ace41523b6a4967483"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "f4bea027f69b66d55aabc8e57b7039eef877faf9a1fd960e2f3cb226f871c457"
+    },
+    "dark": {
+      "width": 1366,
+      "height": 910,
+      "hash": "209c28a4722515866daa2ef81c5d92f0dec971fbcfb7675f37a051db2b92e272"
+    }
+  },
+  "files": {
+    "components/navbar.tsx": "57c10e10388d5f833905ab52051d03d69852a04bcf7f62cb0e37359cd8ffa746"
+  }
+}
