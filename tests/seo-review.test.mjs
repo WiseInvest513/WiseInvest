@@ -1,6 +1,35 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { deployment, review } from '../scripts/seo-review.mjs';
+import { deployment, inspectPage, review } from '../scripts/seo-review.mjs';
+
+test('规范链接必须唯一且在初始 head，脚本中的标签不计入', () => {
+  const url = 'https://www.wise-invest.org/articles/etf/demo';
+  const tag = '<link href="' + url + '" rel="canonical">';
+  const check = (head, body) => inspectPage('<html><head>' + head + '</head><body>' + body + '</body></html>', new Headers(), url);
+  assert.equal(check(tag, '<script>' + tag + '</script>'), undefined);
+  assert.deepEqual(check('', tag).规范标签数, { head: 0, total: 1 });
+  assert.deepEqual(check(tag, tag).规范标签数, { head: 1, total: 2 });
+  assert.deepEqual(check(tag + tag, '').规范标签数, { head: 2, total: 2 });
+  assert.equal(check(tag + '<meta name="robots" content="noindex">', '').noindex, true);
+  assert.equal(inspectPage('<head>' + tag + '</head>', new Headers({'x-robots-tag':'noindex'}), url).noindex, true);
+});
+
+test('系列参数只作入口，文集年份属于规范网址，加载提示不算正文', async () => {
+  const origin = 'https://www.wise-invest.org';
+  const article = '/articles/etf/demo';
+  const doc = '/anthology?person=buffett&file=a&year=2022';
+  const probes = [{ path: article + '?series=a', canonical: article }, { path: doc, canonical: doc, document: true }];
+  const xml = s => s.replaceAll('&', '&amp;');
+  const check = body => deployment(['/platforms'], async url => {
+    if (url.endsWith('sitemap.xml')) return new Response(['/platforms', article, doc]
+      .map(path => '<loc>' + origin + xml(path) + '</loc>').join(''));
+    return new Response('<head><link rel="canonical" href="' + xml(url.split('?series')[0]) + '"></head>' + body);
+  }, probes);
+  assert.deepEqual((await check('<article><div data-large="false"><p>原文</p></div></article>')).阅读入口异常, []);
+  const failure = (await check('<article><p>正在打开…</p></article>')).阅读入口异常;
+  assert.equal(failure.length, 1);
+  assert.equal(failure[0].缺少初始正文, true);
+});
 
 test('官网检查分别识别未列、已列但打不开、跳转、规范地址错误与禁止索引', async () => {
   const origin = 'https://www.wise-invest.org';
@@ -16,9 +45,9 @@ test('官网检查分别识别未列、已列但打不开、跳转、规范地�
     if (url.endsWith('/timeout')) throw Error('timeout');
     if (url.endsWith('/redirect')) return new Response(null, {status: 301});
     if (url.endsWith('/old')) return new Response(null, {status: 404});
-    if (url.endsWith('/other')) return new Response('<link rel="canonical" href="' + origin + '/platforms">');
-    return new Response('<link href="' + url + '" rel="canonical">' +
-      (url.endsWith('/questions') ? '<meta content="noindex, follow" name="robots">' : ''));
+    if (url.endsWith('/other')) return new Response('<head><link rel="canonical" href="' + origin + '/platforms"></head>');
+    return new Response('<head><link href="' + url + '" rel="canonical">' +
+      (url.endsWith('/questions') ? '<meta content="noindex, follow" name="robots">' : '') + '</head>');
   });
   assert.deepEqual(requests, ['/sitemap.xml', ...paths].map(path => origin + path));
   assert.equal(site.官网返回200数量, 4);
@@ -42,7 +71,7 @@ test('问答中心只检查独立页面，搜索和筛选参数不计入站点�
   const paths = ['/platforms', '/questions', '/questions/crs', '/questions/c2c'];
   const report = await deployment(paths, async url => url.endsWith('/sitemap.xml')
     ? new Response([...paths, '/questions?q=binance'].map(path => '<loc>' + origin + path + '</loc>').join(''))
-    : new Response('<link rel="canonical" href="' + url + '">'));
+    : new Response('<head><link rel="canonical" href="' + url + '"></head>'));
   assert.equal(report.官网返回200数量, paths.length);
   assert.equal(report.官网地图产品相关网址数, 1);
   assert.equal(report.官网地图问答中心网址数, 3);
@@ -60,7 +89,10 @@ test('按优先级执行，某项出错时保留错误并继续每日 API 检查
       if (files[0] === 'platform-questions') assert.ok(files.includes('question-directory'));
       return { 通过: 1 };
     },
-    checkSite: async paths => {
+    checkSite: async (paths, request, probes) => {
+      assert.equal(probes.length, 9);
+      assert.equal(probes.filter(p => p.document).length, 3);
+      assert.ok(probes.some(p => p.path.includes('?series=') && !p.canonical.includes('?')));
       order.push('site');
       assert.equal(new Set(paths).size, paths.length);
       assert.ok(paths.includes('/platforms/questions'));

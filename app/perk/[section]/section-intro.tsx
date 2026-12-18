@@ -24,7 +24,7 @@ const directionIcons: Record<string, LucideIcon> = {
   "us-broker": ChartNoAxesColumnIncreasing, "hk-broker": Building2, "digital-broker": Smartphone,
   "onchain-stocks": Share2, "a-share-broker": TrendingUp,
   "uex-exchange": ArrowLeftRight, "onchain-wallet": Wallet, "cold-wallet": ShieldCheck,
-  "overseas-bank": Globe2, "east-west-bank": Landmark, "hong-kong-bank": CreditCard, "witness-account": FileCheck2,
+  "overseas-bank": Globe2, "east-west-bank": Landmark, "singapore-bank": Building2, "hong-kong-bank": CreditCard, "witness-account": FileCheck2,
   "traditional-broker-ipo": Building2, "onchain-broker-ipo": Network, "a-share-ipo": TrendingUp,
   esim: Smartphone, "esim-reader": Cable, "subscription-service": CreditCard, "ai-relay": Cpu, "account-service": IdCard,
 };
@@ -59,15 +59,15 @@ export function SectionIntro({ section }: { section: Perks2Section }) {
           </div>}
         </header>
 
-        <nav className={styles.directionList} aria-label={title + "产品入口"}>
+        <nav className={styles.directionList} data-section={slug} aria-label={title + "产品入口"}>
           {subcategories.map(item => {
             const Icon = directionIcons[item.slug] ?? Globe2;
             return (
-              <a key={item.slug} href={`#${item.slug}`} className={styles.direction} data-list-lift="tile">
+              <a key={item.slug} href={item.service?.href ?? `#${item.slug}`} className={styles.direction} data-service={item.service ? "" : undefined} data-list-lift="tile">
                 <span className={styles.directionIcon}><Icon size={23} aria-hidden /></span>
                 <span className={styles.directionCopy}>
                   <strong>{item.title}</strong>
-                  <span>{item.slots} 个入口</span>
+                  <span>{item.service?.action ?? `${item.slots} 个入口`}</span>
                 </span>
                 <ChevronRight size={16} aria-hidden />
               </a>

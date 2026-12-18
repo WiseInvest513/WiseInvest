@@ -1,0 +1,46 @@
+{
+  "version": 2,
+  "skill": "5f4e9c21045aa7b382d349aa918b81ffd641eff679e36a05eda5ef2165e6b9bf",
+  "plan": {
+    "route": "/website",
+    "scene": "directory",
+    "reference": "components/ui/command.tsx",
+    "files": [
+      "components/search-command.tsx"
+    ],
+    "focus": "输入见证开户、大师智慧库或新股时，首屏出现与当前关键词匹配的服务或数据入口。",
+    "action": "点见证开户进入本地办理条件页，点新股日历打开外站频道并保留原窗口。",
+    "palette": "复用全站搜索的蓝色选中态和浅色分组，保留外站箭头和结果文字。",
+    "artwork": "分类图标与网站目录保持一致，点击目标由名称与服务说明共同表达。",
+    "mobile": "优先显示直接匹配的入口，保留搜索框和原有返回逻辑，不挤占空查询的常用项。",
+    "secondReference": "app/platforms/page.tsx"
+  },
+  "observations": {
+    "hierarchy": "输入 IPO 优先显示新股日历，下接问答和教程。输入见证开户后，首条可到网点查询，银行福利及常见问题继续列在下方。",
+    "colors": "白底浅蓝选中行和关键词突出清楚，深色实拍中搜索框边线、蓝灰底和次级说明保持可读。",
+    "graphics": "入口使用与目录相同的小图标，附带主站或 WiseTicks 来源标记，外部新股日历有斜向箭头。",
+    "responsive": "桌面弹窗居中，390 与 320 宽度下首行保留站点名与说明，底部的相关文章按钮和滚动结果互不挤压。",
+    "interaction": "实测七组检索，点击 IPO 打开本地 5555 新股日历，见证开户及大师智慧库在 3002 打开，未丢失目标端口。",
+    "comparison": "沿用主站指令菜单的分组、输入框和键盘提示，任务描述与产品目录一致，空查询沿用已有快捷列表。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 1030,
+      "hash": "f29f542a2b42ae34a13728427e91db956d14c69b8d67728ef9aa4054647162ce"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "f4a82b3c186129cd19297a07d791514ec48ba9d1a35854b454e9932cbb9e78be"
+    },
+    "dark": {
+      "width": 1280,
+      "height": 960,
+      "hash": "1bef5651ff1fac3206f1ed4c5add06b8f941f9a42b801143da8a7bf4b0412c58"
+    }
+  },
+  "files": {
+    "components/search-command.tsx": "df5276fc2c8f7db66be7d050ce6d01b2fb943d907700e26937c22c79e0daab42"
+  }
+}

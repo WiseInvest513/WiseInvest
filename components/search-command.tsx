@@ -33,6 +33,8 @@ import { tools, type Tool } from "@/lib/data";
 import type { ArticleListItem } from "@/lib/articles";
 import { categories } from "@/lib/articles-data";
 import { getArticleRoute } from "@/lib/article-routes";
+import { wiseDestinations } from "@/lib/wise-sites";
+import { getTicksHref } from "@/lib/home-journeys";
 import { articleCategoryIcons } from "@/lib/article-icons";
 import { platforms, getPlatformHref, getPlatformCategory, getPlatformSearchText } from "@/lib/platforms";
 import { getSearchResults, type SearchEntry, type SearchGroup } from "@/lib/site-search";
@@ -117,6 +119,24 @@ const toolRoutes: Record<string, string> = {
   "position-calculator": "/tools/position-calculator",
   "price-tester": "/tools/price-tester",
 };
+
+// Only include these destinations for a query, keeping the initial shortcuts stable.
+const serviceResults: SearchItem[] = ([
+  ["witness", Landmark, "Wise Witness 见证开户 内地见证 不去香港 网点查询"],
+  ["anthology", BookOpen, "大师文集 智慧库 股东信 巴菲特 芒格 李录 段永平 演讲 访谈"],
+  ["ipo", CalendarDays, "Wise IPO 新股申购 新股上市 港股打新 美股 IPO A股申购"],
+  ["holdings", PieChart, "Wise Hold 13F 机构持仓 名人持仓 持仓变化 共同持仓"],
+  ["industry", Building2, "Wise Chain 产业链 AI芯片 存储 核电 机器人 航天"],
+  ["crypto", Coins, "Wise Crypto 加密行情 比特币行情 加密货币市场"],
+  ["subscription", FileText, "集合打新 打新服务 集合申购"],
+] as const).map(([key, icon, searchText]) => {
+  const site = wiseDestinations[key];
+  return {
+    id: "service-" + key, label: site.name, href: site.url, description: site.desc,
+    group: "常用入口", icon, imageSrc: site.icon, priority: 96, searchText,
+    categoryLabel: site.url.startsWith("/") ? "主站" : "WiseTicks",
+  };
+});
 
 const quickItems: SearchItem[] = [
   {
@@ -231,7 +251,11 @@ const quickItems: SearchItem[] = [
   },
 ];
 
+const ticksBase = getTicksHref("/");
+
 function isExternalUrl(href: string) {
+  // Main and Ticks share a development hostname, with different ports and distinct /ipo pages.
+  if (href.startsWith(ticksBase)) return true;
   return (href.startsWith("http://") || href.startsWith("https://")) && !isWiseInvestHref(href);
 }
 
@@ -415,7 +439,7 @@ export function SearchCommand({
       const first = learningLinks[0];
       const preferredGroup = first?.kind === "story" ? "市场动态"
         : first?.href.startsWith("/questions/") ? "问答中心" : undefined;
-      return getSearchResults([...searchItems, ...wealthItems, ...related], search, {
+      return getSearchResults([...searchItems, ...(search.trim() ? serviceResults : []), ...wealthItems, ...related], search, {
         expandedGroups, linkedIds, preferredGroup,
       });
     }, [searchItems, search, expandedGroups, learningLinks],

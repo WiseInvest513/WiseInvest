@@ -110,6 +110,22 @@ test('curated broker and card tutorials are derived from existing product config
     internalHref(virtualCardProducts.find(card => card.id === id).tutorialLink)));
 });
 
+test('banking prioritizes Hong Kong comparison and mainland witness service, preserving bank anchors', () => {
+  const entries = overviewTopics.find(t => t.id === 'banking').entries;
+  const categories = perkSections.find(s => s.slug === 'bank').subcategories;
+  const targets = ['/platforms/hong-kong-banks', '/witness'];
+  assert.deepEqual(entries.slice(0, 2).map(entry => entry.href), targets);
+  assert.deepEqual(categories.slice(0, 2).map(category => category.service.href), targets);
+  assert.deepEqual(categories.map(category => category.slug),
+    ['hong-kong-bank', 'witness-account', 'east-west-bank', 'singapore-bank', 'overseas-bank']);
+  assert.equal(categories.reduce((count, category) => count + category.slots, 0), 15);
+  assert.deepEqual(categories[3].products.map(product => product.id), ['sgb']);
+  assert.ok(categories[4].products.some(product => product.id === 'ant-bank-macau'));
+  for (const category of categories) {
+    if (category.products) assert.equal(category.products.length, category.slots);
+  }
+});
+
 test('every curated/search internal link resolves to an actual section, category, product, or article', () => {
   const links = [
     ...featuredPerks.map(entry => entry.href),
@@ -125,6 +141,15 @@ test('every curated/search internal link resolves to an actual section, category
     }
     assert.match(href, /^\/(?!\/)/, `Overview should use a site-local destination: ${href}`);
     const [pathname, anchor] = href.split('#');
+    if (pathname === '/witness' || pathname === '/platforms/hong-kong-banks') {
+      assert.equal(anchor, undefined);
+      if (pathname === '/witness') assert.ok(fs.existsSync(path.join(root, 'app/witness/page.tsx')));
+      else {
+        assert.ok(fs.existsSync(path.join(root, 'app/platforms/[slug]/page.tsx')));
+        assert.match(fs.readFileSync(path.join(root, 'lib/platform-collections.ts'), 'utf8'), /slug: "hong-kong-banks"/);
+      }
+      continue;
+    }
     if (pathname === '/card') {
       assert.equal(anchor, undefined, 'The card page has no product-level anchors');
       continue;
@@ -183,7 +208,7 @@ test('search includes every subcategory and product, not just the homepage selec
     for (const category of section.subcategories) {
       const categoryEntry = perkSearchEntries.find(entry => entry.id === `${section.slug}-${category.slug}`);
       assert.equal(categoryEntry?.title, category.title);
-      assert.equal(categoryEntry?.href, `/perk/${section.slug}#${category.slug}`);
+      assert.equal(categoryEntry?.href, category.service?.href ?? `/perk/${section.slug}#${category.slug}`);
       for (const product of category.products ?? []) {
         const productEntry = perkSearchEntries.find(entry => entry.id === `${section.slug}-${product.id}`);
         assert.equal(productEntry?.title, product.title);

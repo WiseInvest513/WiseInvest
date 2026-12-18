@@ -1,0 +1,57 @@
+{
+  "version": 2,
+  "skill": "5f4e9c21045aa7b382d349aa918b81ffd641eff679e36a05eda5ef2165e6b9bf",
+  "plan": {
+    "route": "/anthology",
+    "scene": "directory",
+    "reference": "app/platforms/page.tsx",
+    "files": [
+      "app/anthology/layout.tsx",
+      "app/anthology/page.tsx",
+      "app/anthology/library.tsx",
+      "app/anthology/reader.tsx",
+      "app/anthology/anthology.module.css",
+      "app/articles/article-directory.tsx",
+      "components/anthology/PdfViewer.tsx"
+    ],
+    "focus": "读者先按四位投资人和资料体裁选读，输入姓名、年份或原文关键词即可缩小范围。目录用同一排的篇名、体裁和作者区分股东信与大会实录。",
+    "action": "选择一份资料进入阅读，股东信按年份或关联案例定位原段。复制当篇链接，返回保留原筛选，持仓走 WiseTicks。",
+    "palette": "纸白浅灰蓝分隔检索与阅读，蓝色表示选中和链接，金色标出定位的译文，图标浅色底区分资料体裁。",
+    "artwork": "复用文集立体书本图标与 HOLD 作者小头像，股东信、演讲和访谈用线性图标辅助辨识。",
+    "mobile": "窄屏先搜索和两列作者，再展示可点篇目。阅读时目录折叠，长标题换行，PDF 可独立打开。"
+  },
+  "observations": {
+    "hierarchy": "首屏先看到「大师智慧库」和「4 位作者 · 66 份资料」，四位作者下方是体裁筛选和「李录 2026 年哥伦比亚演讲：原文与导读」。该条另标 Wise 导读和官方原文，方便辨认资料来源。",
+    "colors": "纸白列表配灰蓝底，蓝色用于搜索、选中项与持仓链接。1996 年信中定位的原段用金色侧线标出，深色下保留浅金标题和深棕底。",
+    "graphics": "书本标识配原有四位作者头像，演讲用话筒、访谈用对话框、股东信用信封，旁边保留可读类型名。PDF 逐页展示原件，支持单独打开。",
+    "responsive": "1440 宽时先看目录，右栏为三段股东信及持仓入口。390 和 320 宽时检索框下为两列作者、再到文集，目录在阅读页折叠，李录标题在副标题前换行。深色下题名、灰色说明与选中态可辨。",
+    "interaction": "从文章目录进入后按段永平和访谈筛选，打开方略访谈并收藏、调整字号、全屏、退出和返回。实测能力圈检索、三段原信定位、第三页返回、六份 PDF 显示及页码分享，持仓入口另开 WiseTicks 的机构页。",
+    "comparison": "同宽对照产品中心，保留 DirectoryIntro 横向标题和搜索、手机整行检索框。四位作者可在首屏一次看全，改用横向作者入口，右侧留给关联段落，手机将关联内容移到列表后方。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "hash": "20764bd8dd10000a43812895bc4c38b82bd2f5c165f8d8d57a97eea41cde21f5"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "a52b8a44d4ad5cfdf508cd9f76f75b6250abfe8513b56c75a493cffcd382d883"
+    },
+    "dark": {
+      "width": 1440,
+      "height": 900,
+      "hash": "437d6a02948f173857835857b5f28276174508ff22744e2596b078fb6e118971"
+    }
+  },
+  "files": {
+    "app/anthology/layout.tsx": "e0997ad4ee4e21f2deb7099f2ccda26176ffb0c948bf5fbd3c2dc0070a0504db",
+    "app/anthology/page.tsx": "bde0b927fb7630dcb2eb671ba5a0aaa8463e38e86c0a0eefae96dc2554ce8ad1",
+    "app/anthology/library.tsx": "964369814191bf74df0b79bbb78d47b0dfc515b1db38558ff9af323bddda82eb",
+    "app/anthology/reader.tsx": "d3295d1cf9052f877cd03789ac85f586b452ee6c4cfd58ee7bc38f8833937ca4",
+    "app/anthology/anthology.module.css": "9a64e44b811ac3dc718337e3e883f68fe062e88f3ab27bc04d9ad9ea927665bb",
+    "app/articles/article-directory.tsx": "09f841d8f7aa89f47ad057fbbf13ee09ee660ffdcf64562c0c8bf661d0150228",
+    "components/anthology/PdfViewer.tsx": "0ccb0c3105d1d1ec82d05f1c5190de6e47e72552bf5a97de5d15b7153cd2a2ca"
+  }
+}

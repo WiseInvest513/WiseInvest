@@ -17,20 +17,21 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const article = await getArticleById(articleId);
+    const year = searchParams.has("year") ? Number(searchParams.get("year")) : undefined;
+    const article = await getArticleById(articleId, year);
     
     if (!article) {
       return NextResponse.json(
-        { error: "文章不存在" },
+        { error: year === undefined ? "文章不存在" : "没有收录该年股东信" },
         { status: 404 }
       );
     }
 
     return NextResponse.json(article);
-  } catch (error: any) {
+  } catch (error) {
     console.error(`[API] 获取文章失败: ${articleId}`, error);
     return NextResponse.json(
-      { error: "获取文章失败", message: error.message },
+      { error: "获取文章失败" },
       { status: 500 }
     );
   }

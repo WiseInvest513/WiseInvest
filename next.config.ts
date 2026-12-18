@@ -31,6 +31,9 @@ const cspHeader = [
 
 const nextConfig: NextConfig = {
   distDir: process.env.NEXT_BUILD_DIR || ".next",
+  // Resolve metadata before streaming the body so series and plain article
+  // URLs both declare their canonical in the initial <head>, for every client.
+  htmlLimitedBots: /.*/,
   // Keep the main sections warm while switching between local previews.
   // This affects only the development server, never published-page caching.
   onDemandEntries: {

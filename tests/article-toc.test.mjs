@@ -12,9 +12,9 @@ function load(file, requireMock) {
   if (!compiled.has(file)) compiled.set(file, ts.transpileModule(fs.readFileSync(path.join(root, file), 'utf8'), {
     compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true },
   }).outputText);
-  const module = { exports: {} };
-  new Function('require', 'module', 'exports', compiled.get(file))(requireMock, module, module.exports);
-  return module.exports;
+  const target = { exports: {} };
+  new Function('require', 'module', 'exports', compiled.get(file))(requireMock, target, target.exports);
+  return target.exports;
 }
 
 function mockGlobal(context, name, value) {
@@ -83,6 +83,7 @@ function createHarness(context, tocDepth, articleId = article.id, articleContent
     if (name === '@/lib/article-favorite-status') return loadTsModule('lib/article-favorite-status.ts');
     if (name === '@/lib/article-lead') return loadTsModule('lib/article-lead.ts');
     if (name === '@/lib/question-keywords') return loadTsModule('lib/question-keywords.ts');
+    if (name === '@/lib/home-journeys') return loadTsModule('lib/home-journeys.ts');
     if (name === '@/lib/article-reading-location') return loadTsModule('lib/article-reading-location.ts');
     if (name === '@/lib/article-icons') return loadTsModule('lib/article-icons.ts');
     if (name === '@/lib/article-taxonomy') return loadTsModule('lib/article-taxonomy.ts');

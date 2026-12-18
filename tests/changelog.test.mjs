@@ -61,3 +61,16 @@ test('市场手记版本的入口分别指向日历、独立手记、问答、�
     if (path !== '/vip/apply') assert.ok(sitemap.includes(siteConfig.url(path)), path);
   }
 });
+
+test('新股和持仓版本分别链接主站服务和 WiseTicks 对应数据页', async () => {
+  const release = changelogEntries.find(item => item.version === '1.12.0');
+  const { getTicksHref } = load('lib/home-journeys.ts');
+  const paths = release.changes.map(change => change.link.href);
+  assert.deepEqual(paths, [
+    getTicksHref('/ipo'), getTicksHref('/ipo/history'), getTicksHref('/hold'),
+    '/anthology', '/witness', '/ipo',
+    getTicksHref('/stocks?view=sectors'), getTicksHref('/crypto?view=analysis&asset=BTC'),
+  ]);
+  const html = renderToStaticMarkup(await detail.default({ params: Promise.resolve({ slug: release.slug }) }));
+  for (const path of paths) assert.ok(html.includes('href="' + path.replaceAll('&', '&amp;') + '"'), path);
+});

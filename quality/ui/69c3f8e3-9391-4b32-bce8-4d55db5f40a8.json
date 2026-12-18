@@ -1,0 +1,46 @@
+{
+  "version": 2,
+  "skill": "5f4e9c21045aa7b382d349aa918b81ffd641eff679e36a05eda5ef2165e6b9bf",
+  "plan": {
+    "route": "/",
+    "scene": "directory",
+    "reference": "app/home-discovery.tsx",
+    "files": [
+      "app/home.module.css"
+    ],
+    "focus": "小屏五个主题分成三行，压低常用入口。在 320 到 760 像素让主题图标与短标题平铺一行，紧随文集和四项服务。",
+    "action": "手机点击 ETF 投资与跨境投资仍进入原学习页。返回时同屏可看见银行开户、持仓和文集。",
+    "palette": "主题沿用原彩色图形与深墨标题，在中性底上减去多余卡框，保持第二行服务条为主要内容面。",
+    "artwork": "保留站内五个既有立体小图标，图形与文字上下对齐，窄屏收起不必要的箭头。",
+    "mobile": "最窄 320 像素一排放下五个主题，文字不截断。手机与平板过渡时优先保留五个服务和第一条日历内容。",
+    "secondReference": "app/perk/[section]/page.tsx"
+  },
+  "observations": {
+    "hierarchy": "窄屏原来三行的学习主题收为一行，文集紧跟五大主题，开户与持仓均在市场关注日历之前。",
+    "colors": "去掉手机主题外层白框后，浅色小底保留原有分类色，常用服务在独立纸面上清楚分组。深色下五个标题和下方按钮均能识别。",
+    "graphics": "五个现有立体图标上排居中，文字同基线。手机不显示行尾箭头，平板和桌面沿用已有横向样式。",
+    "responsive": "320 像素首屏主题标题一行完整，服务区底部约在 325 像素。390 深色五类同排，1024 主题与常用入口都无横向滚动。",
+    "interaction": "手机点 ETF 投资和跨境投资，分别到 ETF 学习页及跨境投资分类。返回首页在顶部，能继续点文集和网点服务。",
+    "comparison": "对照 390 像素券商福利分类使用小图形和短标签。首页只有主题名，无统计副行，采用单行五列以便读者尽早看到服务区。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1024,
+      "height": 900,
+      "hash": "c3d27d6fec5d2ac9f1b750b5486aa45f57f65906cefe6d0c6d42aab081441ce7"
+    },
+    "mobile": {
+      "width": 320,
+      "height": 680,
+      "hash": "55aab17869895d963477a7e04ab189a79ee84844920ef5ed13c5eff2b1543848"
+    },
+    "dark": {
+      "width": 390,
+      "height": 844,
+      "hash": "d0eb32f766f58a32e02fdd07c42cfafa558f2d463ea7994fdf1e21498d31edcb"
+    }
+  },
+  "files": {
+    "app/home.module.css": "db43e9a0ad256512882bb0584cbe0cce7d594e50467bb571e7e7917dc979a55a"
+  }
+}

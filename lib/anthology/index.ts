@@ -1,4 +1,5 @@
 import { knowledgeBaseMetadata } from "./metadata";
+import { letterText } from "./catalog";
 import type { Author, Article, ArticleMetadata, ArticleWithMeta, Section } from "./types";
 
 /**
@@ -132,10 +133,10 @@ export async function loadArticleContent(id: string): Promise<Article | null> {
  * 获取完整文章（包含内容和元数据）
  * 这是主要的 API，用于在页面中显示文章
  */
-export async function getArticleById(id: string): Promise<ArticleWithMeta | null> {
+export async function getArticleById(id: string, year?: number): Promise<ArticleWithMeta | null> {
   // 先获取元数据（同步，轻量级）
   const metadata = getArticleMetadataById(id);
-  if (!metadata) {
+  if (!metadata || (year !== undefined && !metadata.years?.includes(year))) {
     return null;
   }
 
@@ -145,8 +146,11 @@ export async function getArticleById(id: string): Promise<ArticleWithMeta | null
     return null;
   }
 
+  const text = year === undefined ? content.content : letterText(content.content, year);
+  if (!text) return null;
   return {
     ...content,
+    content: text,
     author: metadata.author,
     category: metadata.category,
     section: metadata.section,

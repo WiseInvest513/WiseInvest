@@ -11,7 +11,7 @@ import { HomeDiscovery } from "./home-discovery";
 import { HomeBenefits } from "./home-benefits";
 import { HomeCompanyResearch, HomeMarketBoard } from "./home-market-board";
 import { HomeLearningSeries, HomeRecentArticles } from "./home-recent-articles";
-import { HomeSites } from "./home-sites";
+import { HomeSites, HomeUpdates } from "./home-sites";
 import { HomeWeeklyMarket } from "./home-weekly-market";
 import { StoryList } from "./daily/story-list";
 import styles from "./home.module.css";
@@ -78,6 +78,7 @@ export default function Home() {
       </nav>
 
       <div className={styles.lead}>
+        <HomeSites />
         <div className={`${styles.columns} ${styles.marketLead}`}>
           <HomeWeeklyMarket />
           <HomeRecentArticles articles={articles} />
@@ -106,7 +107,7 @@ export default function Home() {
       </section>
       <HomeDiscovery articles={articles} />
       <HomeBenefits />
-      <HomeSites />
+      <HomeUpdates />
     </div>
   );
 }

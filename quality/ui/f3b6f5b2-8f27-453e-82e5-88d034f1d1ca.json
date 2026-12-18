@@ -1,0 +1,45 @@
+{
+  "version": 2,
+  "skill": "5f4e9c21045aa7b382d349aa918b81ffd641eff679e36a05eda5ef2165e6b9bf",
+  "plan": {
+    "route": "/articles/cross-border/hsbc-account",
+    "scene": "reading",
+    "reference": "app/articles/articles-content.tsx",
+    "files": [
+      "components/witness-entry.tsx"
+    ],
+    "focus": "汇丰开户教程的读者读完导读后，能找到内地见证开户入口，兼容新旧文章 ID，保持正文阅读顺序。",
+    "action": "点击整条见证开户提示进入网点查询，返回后可继续阅读开户教程。保持文章访问限制。",
+    "palette": "沿用正文蓝色浅底和同色细边，深色模式使用全站配色变量，保持入口和正文的层次。",
+    "artwork": "保留已有地图针与右箭头识别入口，与正文的开户流程和导读提示相区别。",
+    "mobile": "手机端在导读下方展示单条链接，说明文字自然换行，保留两侧图标与正文宽度，检查页面是否溢出。"
+  },
+  "observations": {
+    "hierarchy": "汇丰教程导读下先读到“暂时不便赴港？”，接着是网点核实申请资格的提示。下方保留学习进度与路线和正文。",
+    "colors": "浅色入口的蓝字和浅蓝底与导读的绿、橙、红提示区分明显。深色入口为深蓝底，浅蓝文字与深灰正文区域对比清楚。",
+    "graphics": "左侧地图针、右侧箭头均完整可见，移动端随两行说明垂直居中，避免混入教程配图。",
+    "responsive": "实测 1440 和 1280 像素桌面入口为一行，390 像素手机为两行。三个视图页面滚动宽度均与视窗相同，网点页也无横向溢出。",
+    "interaction": "正式构建本地预览三种视图均从汇丰文章点击进入香港银行见证开户，网点查询区正常出现，再按浏览器返回，地址和入口均恢复。",
+    "comparison": "对照共享文章阅读页的导读和学习路线位置，保留原来的字号、行距、文章权限和插入位置。兼容汇丰在两个版本的文章 ID，修复入口缺失。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "hash": "a5fd55da23546c6c6a4a07d268d5f1354598d582b6bc9593aff64b930cec031d"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "a337fa9f1dfeaa340e5a0097af8b3a36691619d1badf30f637b524d05b501add"
+    },
+    "dark": {
+      "width": 1280,
+      "height": 840,
+      "hash": "3fe8196ac2c42ad3e6ab6c3c88ddb6d366564f1305da9b85ea6e40a66545d729"
+    }
+  },
+  "files": {
+    "components/witness-entry.tsx": "975f38eb2285481d8fb918c9d247cbca0ddd401f11b49462ead573c49e52d68b"
+  }
+}

@@ -1013,6 +1013,19 @@
     border-radius: 10px;
   }
 }
+@media (min-width: 768px) {
+  .mobileMarketLinks .mobileAnthology { display: none; }
+}
+@media (max-width: 767px) {
+  .mobileMarketLinks[data-hub] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .mobileAnthology svg { color: var(--sample-yellow-ink); }
+  .mobileMarketLinks a:focus-visible { outline: 2px solid var(--sample-link); outline-offset: 2px; }
+}
 @media (max-width: 360px) {
   .mobileMarketLinks { gap: 6px; }
   .mobileMarketLinks a { gap: 4px; font-size: 13px; }

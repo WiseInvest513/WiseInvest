@@ -67,8 +67,8 @@ export interface ArticleDirectoryProps {
 
 const directoryViews = [
   { id: "recommended", name: "推荐阅读", href: "/articles" },
-  { id: "series", name: "系列内容", href: "/articles?view=series" },
   { id: "all", name: "全部文章", href: "/articles?view=all" },
+  { id: "series", name: "系列内容", href: "/articles?view=series" },
 ] as const;
 
 interface DirectoryNavigationProps {
@@ -107,6 +107,17 @@ function DirectoryNavigation({
             <span>{name}</span>
           </Link>
         ))}
+        <Link
+          href="/anthology"
+          prefetch={false}
+          onClick={onNavigate}
+          className={styles.navigationLink}
+          data-sample-tone="green"
+          data-list-lift="row"
+        >
+          <Image src="/images/anthology/buffett.png" alt="" width={28} height={28} className="size-7 shrink-0 rounded-full object-cover" unoptimized draggable={false} />
+          <span>大师智慧库</span>
+        </Link>
         <Link href="/market-calendar" className={styles.navigationLink} onClick={onNavigate} prefetch={false} data-sample-tone="blue" data-list-lift="row">
           <span className={styles.calendarIcon}><CalendarClock size={18} aria-hidden="true" /></span>
           <span>市场日历</span>
@@ -173,18 +184,6 @@ function DirectoryNavigation({
           <Image src={articleCategoryIcons[domain.iconKey as keyof typeof articleCategoryIcons]} alt="" width={28} height={28} className={styles.artwork} unoptimized draggable={false} />
           <span>{domain.title}</span>
         </Link>)}
-        <a
-          href="https://www.wise-hold.com/"
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={onNavigate}
-          className={styles.navigationLink}
-          data-sample-tone="green"
-          data-list-lift="row"
-        >
-          <Image src={articleLibraryIcons.recommended} alt="" width={28} height={28} className={styles.artwork} unoptimized draggable={false} />
-          <span>经典文集</span>
-        </a>
       </div>
     </nav>
   );

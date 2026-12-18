@@ -1,0 +1,48 @@
+{
+  "version": 2,
+  "skill": "5f4e9c21045aa7b382d349aa918b81ffd641eff679e36a05eda5ef2165e6b9bf",
+  "plan": {
+    "route": "/articles",
+    "scene": "directory",
+    "reference": "app/articles/article-directory.tsx",
+    "files": [
+      "app/articles/article-library.tsx",
+      "app/articles/article-library.module.css"
+    ],
+    "focus": "手机文章中心的读者无需先打开目录，搜索和简介下方第一项就能打开大师智慧库。桌面沿用左栏，正文阅读不增加按钮。",
+    "action": "点文集进入按作者阅读的资料列表，返回回到文章中心，另在抽屉核对同一入口和其余问答日历手记。",
+    "palette": "与原先问答、日历和手记共用纸白或深纸与蓝色链接，文集用暖金书形图标，保持简介浅金层次。",
+    "artwork": "文集使用站内已有书形小图标，与问答及市场动作对齐，不重复首页人物组。",
+    "mobile": "小于 768 像素的文章中心四项分为两列，320 像素完整显示名称；桌面已展示侧栏不重复加文集，首个学习路线紧随其后。",
+    "secondReference": "app/perk/[section]/page.tsx"
+  },
+  "observations": {
+    "hierarchy": "手机文章中心简介后第一项为大师智慧库，同排问答中心，下一排市场日历和手记，精选学习路线紧随。桌面在左栏系列内容下方可见。",
+    "colors": "文集图标用暖金色区分，链接沿用主站蓝色，深色时按钮轮廓与文字可以辨认。",
+    "graphics": "小书图标与原先的问答、日历和手记图形同尺寸。目录保留作者头像，首页四人合照组未重复放入移动操作区。",
+    "responsive": "320 和 390 的四项入口都能看清完整名称，首条路线封面可见。768 和 1440 使用左栏，不额外重复文集按钮。",
+    "interaction": "在手机分别点击页面首屏和目录抽屉内的大师智慧库，均打开文集并能回到文章中心。桌面目录同样核对目标和返回。",
+    "comparison": "对照文章目录里的作者头像和券商页窄屏两列导航，手机页内四项使用等高按钮保持紧凑，和下方系列封面之间保留分组间距。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "hash": "c7f3c37ea4bcb06959b69d691e9feca93afb219432f22878f3ec5794d41f94d0"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "c93507e82647e60dbf7f1e2da9b0095645209bb290c21f8bef22ab95fdc9a156"
+    },
+    "dark": {
+      "width": 390,
+      "height": 844,
+      "hash": "cca4ddbbc81b68dd329e3bcee3e50cd7db6b3a4ca154ff0cbfedf072a05bb22e"
+    }
+  },
+  "files": {
+    "app/articles/article-library.tsx": "1e0ca7ad9c25ac917c5865a2800fed0a591c2c5f7623f84e982adb6ea09ebcb6",
+    "app/articles/article-library.module.css": "b7a2e07a7ffd3853d0c7d86c757b150387d1dc7ba38dad9f14848319b84820cd"
+  }
+}

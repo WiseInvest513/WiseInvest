@@ -9,7 +9,7 @@ import { loadTsModule } from './helpers/load-ts-module.mjs';
 
 const require = createRequire(import.meta.url);
 function load(file, dependencies = {}) {
-  const module = { exports: {} };
+  const target = { exports: {} };
   const source = fs.readFileSync(new URL('../' + file, import.meta.url), 'utf8');
   const compiled = ts.transpileModule(source, {
     compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true },
@@ -19,12 +19,13 @@ function load(file, dependencies = {}) {
     if (name === '@/lib/article-image-metadata.json') return JSON.parse(fs.readFileSync(new URL('../lib/article-image-metadata.json', import.meta.url), 'utf8'));
     if (name.endsWith('.module.css')) return { __esModule: true, default: new Proxy({}, { get: (_, key) => key }) };
     return require(name);
-  }, module, module.exports);
-  return module.exports;
+  }, target, target.exports);
+  return target.exports;
 }
 const imageModule = load('components/article-image.tsx');
 const { ArticleImage, shouldFoldArticleImage: fold } = imageModule;
 const renderer = load('lib/article-renderer.tsx', {
+  '@/lib/home-journeys': loadTsModule('lib/home-journeys.ts'),
   '@/lib/question-keywords': loadTsModule('lib/question-keywords.ts'),
   '@/components/article-image': imageModule,
   '@/components/article-registration-card': { ArticleRegistrationCard: () => null },

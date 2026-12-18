@@ -171,9 +171,15 @@ test('series context replaces category navigation with persistent chapters on de
 
 test('navigation preserves the three library routes and exposes canonical category links', () => {
   const links=nodes(desktop(createHarness().render()),n=>n.type==='a');
-  assert.deepEqual(links.slice(0,3).map(n=>n.props.href),['/articles','/articles?view=series','/articles?view=all']);
+  const primary = ['/articles', '/articles?view=all', '/articles?view=series', '/anthology', '/market-calendar'];
+  assert.deepEqual(links.slice(0, 5).map(n => n.props.href), primary);
   assert.deepEqual(links.filter(n=>n.props.className==='categoryLink').map(n=>n.props.href).sort(),articleTopics.filter(t=>t.navigationVisible).map(t=>t.entryPath).sort());
-  assert.equal(links.at(-1).props.href,'https://www.wise-hold.com/');
+  assert.equal(links.filter(n => n.props.href === '/anthology').length, 1);
+  assert.equal(links[3].props.target, undefined);
+  const mobile = first(createHarness().render(), 'Dialog.Content');
+  const mobileLinks = nodes(mobile, n => n.type === 'a');
+  assert.deepEqual(mobileLinks.slice(0, 5).map(n => n.props.href), primary);
+  assert.equal(mobileLinks.filter(n => n.props.href === '/anthology').length, 1);
 });
 
 test('only the active domain expands initially; the home page does not favor crypto', () => {

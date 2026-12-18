@@ -247,7 +247,8 @@ export function ArticleLibrary({ articles, view, categoryId, taxonomyId, subcate
       {isHome && introduction}
       <LearningLinks links={relatedLinks} />
       {!isSearching && (isHome || taxonomyDomain?.id === "us-stocks") && (
-        <nav className={styles.mobileMarketLinks} aria-label="问答与市场动态">
+        <nav className={styles.mobileMarketLinks} data-hub={isHome || undefined} aria-label={isHome ? "文章中心常用入口" : "问答与市场动态"}>
+          {isHome && <Link href="/anthology" prefetch={false} className={styles.mobileAnthology}><BookOpen size={16} aria-hidden />大师智慧库</Link>}
           <Link href="/questions" prefetch={false}><MessagesSquare size={16} aria-hidden />问答中心</Link>
           <Link href="/market-calendar" prefetch={false}><CalendarDays size={16} aria-hidden />市场日历</Link>
           <Link href="/daily" prefetch={false}><NotebookPen size={16} aria-hidden />市场手记</Link>

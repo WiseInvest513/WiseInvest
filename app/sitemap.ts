@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/config";
+import { authors, directoryHref, documentHref, entries } from "@/lib/anthology/catalog";
 import { tools } from "@/lib/data";
 import { getToolRoute } from "@/lib/tool-routes";
 import { articleSeries } from "@/lib/article-library";
@@ -39,6 +40,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/tools`, priority: 0.9, changeFrequency: "weekly" as const },
     { url: `${baseUrl}/tweets`, priority: 0.8, changeFrequency: "daily" as const },
     { url: `${baseUrl}/anthology`, priority: 0.8, changeFrequency: "weekly" as const },
+    ...authors.map(({ id }) => ({ url: siteConfig.url(directoryHref({ person: id })) })),
+    // Next 15 writes <loc> verbatim. Only include actual text pages, never
+    // reader filters, passage anchors, PDFs or a second URL for a whole volume.
+    ...entries.filter(item => !item.path.endsWith(".pdf")).flatMap(item =>
+      (item.years ?? [undefined]).map(year => ({
+        url: siteConfig.url(documentHref(item, year)).replaceAll("&", "&amp;"),
+      }))
+    ),
+    { url: siteConfig.url("/witness") },
+    { url: siteConfig.url("/website") },
     { url: `${baseUrl}/book/nasdaq`, priority: 0.88, changeFrequency: "monthly" as const },
     { url: `${baseUrl}/roadmap`, priority: 0.7, changeFrequency: "weekly" as const },
     { url: siteConfig.url("/roadmap/fund-flow"), priority: 0.7, changeFrequency: "monthly" as const },
@@ -105,9 +116,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
     changeFrequency: "weekly" as const,
   }));
-
-  // Anthology articles are client-selected via ?article= and largely duplicate
-  // content already linked elsewhere; keep only the /anthology landing above.
 
   return [
     ...staticPages,

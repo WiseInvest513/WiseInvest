@@ -117,10 +117,19 @@
     padding-block: 16px 42px;
   }
   .lead { gap: var(--home-column-gap); }
-  .topics { display: flex; flex-wrap: wrap; gap: 6px; }
-  .topic { padding: 4px 8px 4px 5px; border-radius: 9px; font-size: 12px; min-height: 38px; }
-  .topicIcon { width: 28px; height: 28px; border-radius: 7px; }
-  .topicIcon img { width: 26px; height: 26px; }
+  .topics { gap: clamp(3px, 1.4vw, 10px); }
+  .topic {
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    padding: 2px 0;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    font-size: clamp(13px, 3.6vw, 14px);
+  }
+  .topicIcon { width: 36px; height: 36px; }
+  .topicIcon img { width: 32px; height: 32px; }
   .tools { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 2px 12px; }
   .toolsHeading { display: flex; justify-content: space-between; align-items: center; padding: 11px 2px; }
   .tool { border-left: 0; border-top: 1px solid var(--sample-line); padding: 9px 2px; }

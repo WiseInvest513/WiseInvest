@@ -85,6 +85,9 @@ export function HomeCompanyResearch() {
               <strong>{name}</strong>
               <small>{symbol}</small>
             </a>
+            <a href={getTicksHref(`/hold?symbol=${symbol}`)} className={styles.researchLink} aria-label={`查${name}的机构持仓`}>
+              持仓<ArrowUpRight size={12} aria-hidden="true" />
+            </a>
             <Link href={getArticleRoute({ id: articleId })} prefetch={false} className={styles.researchLink} aria-label={`读${name}研究`}>
               读研究<ChevronRight size={14} aria-hidden="true" />
             </Link>

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { WitnessEntry } from "@/components/witness-entry";
 import { VipBenefitsCard } from "@/components/vip-benefits-card";
 import { ArrowLeft, ArrowRight, ArrowRightLeft, BookOpen, CreditCard, Database, Landmark, Scale, ShieldCheck, Ticket, UserRound, Wallet } from "lucide-react";
 import { ArticleCard } from "@/components/article-card";
@@ -122,6 +123,7 @@ export function PlatformDetail({ platform, profile, mainHref, invitation, sectio
       <PlatformStart platform={platform} invitation={invitation} tutorialHref={launchHref} audience={profile.audience}
         tutorialLabel={platform.slug === "starryblu" || platform.slug === "bit" ? "看开户教程" : launchLabel[platform.categoryId]} />
     </header>
+    {parent?.slug === "hong-kong-banks" && <WitnessEntry />}
 
     <nav className={styles.taskNav} aria-labelledby="reading-route">
       <h2 className={styles.heading} id="reading-route">你现在想做什么？</h2>

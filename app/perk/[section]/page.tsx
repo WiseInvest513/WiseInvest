@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { WitnessEntry } from "@/components/witness-entry";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import {
@@ -101,39 +102,6 @@ function getProductTrustMeta(product: Perks2Product, sectionSlug?: string) {
     riskNote: product.riskNote ?? defaults.riskNote,
   };
 }
-
-const witnessHighlights = [
-  {
-    title: "不用亲赴香港",
-    value: "内地网点",
-    description: "本人到所在城市的外资银行网点，即可启动香港、新加坡等境外账户申请。",
-  },
-  {
-    title: "核心门槛清晰",
-    value: "50万+",
-    description: "多数方案需要在国内账户存入 50 万并保持至少 3 个完整自然月，星展通常门槛更高。",
-  },
-  {
-    title: "流程更省时间",
-    value: "1趟",
-    description: "线下只需本人去网点办理一次，后续通过客户经理、律师视频和国际快递完成。",
-  },
-];
-
-const witnessBanks = [
-  { name: "汇丰", description: "信用卡权益强，适合大额消费和积分需求，但早期转账额度相对低。" },
-  { name: "渣打", description: "转账额度和全球转账体验更好，适合资金周转和快进快出。" },
-  { name: "东亚", description: "可申请免见证费用，利率较高，但材料要求会更细。" },
-  { name: "恒生", description: "家庭账户优势明显，一笔达标资金可覆盖多位直系亲属。" },
-  { name: "星展", description: "新加坡账户安全性和私密性更强，更适合高净值需求。" },
-];
-
-const witnessSteps = [
-  "联系 Wise，对接合适渠道和当地客户经理。",
-  "本人前往内地网点，携带身份证和实名手机号完成国内账户流程。",
-  "客户经理协助对接律师，后续通过视频见证完成境外账户申请。",
-  "等待国际快递收卡并激活，无需本人再跑香港或海外。",
-];
 
 const eastWestApplicationChecks = [
   "确认拟申请的账户类型和对应的银行官方入口",
@@ -579,110 +547,20 @@ function WitnessAccountBlock({
             {subcategory.description}
           </p>
         </div>
-        <span className={`${styles.statusPill} w-fit`}>
-          详细方案入口
-        </span>
-      </div>
-
-      <div className={styles.well}>
-        <div className={`${styles.specialIntro} p-5`}>
-          <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
-            <div className="max-w-3xl">
-              <p className={styles.eyebrow}>
-                Mainland Witness Account Opening
-              </p>
-              <h3 className="mt-2 text-2xl font-black tracking-tight text-slate-950 dark:text-white">
-                在内地完成境外银行卡开户
-              </h3>
-              <p className="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-300">
-                见证开户适合不方便亲自去香港，或者想同时规划香港、新加坡等境外账户的用户。
-                它的核心不是远程代办，而是本人在内地外资银行网点完成见证流程，后续由银行客户经理和律师协助推进境外账户申请。
-              </p>
-            </div>
-            <div className="rounded-2xl border border-slate-200/80 bg-white/90 px-4 py-3 text-right shadow-inner shadow-white/70 dark:border-slate-800 dark:bg-slate-900/80 dark:shadow-none">
-              <div className={`${styles.warmText} text-3xl font-extrabold`}>98%</div>
-              <div className="mt-1 text-xs font-bold text-slate-500 dark:text-slate-400">综合下卡率参考</div>
-            </div>
-          </div>
-
-          <div className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-3">
-            {witnessHighlights.map((item) => (
-              <div
-                key={item.title}
-                className="rounded-2xl border border-slate-200/80 bg-white/90 p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900/80"
-              >
-                <div className="text-2xl font-black text-slate-950 dark:text-white">{item.value}</div>
-                <h4 className="mt-2 text-sm font-black text-slate-950 dark:text-white">{item.title}</h4>
-                <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{item.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[1fr_0.9fr]">
-          <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_12px_30px_rgba(15,23,42,0.06)] dark:border-slate-800 dark:bg-slate-950">
-            <div className="mb-3 flex items-center gap-2">
-              <Landmark className={`${styles.blueText} h-4 w-4`} />
-              <h3 className="text-base font-black text-slate-950 dark:text-white">五家主要见证银行</h3>
-            </div>
-            <div className="grid gap-2">
-              {witnessBanks.map((bank) => (
-                <div
-                  key={bank.name}
-                  className="rounded-xl border border-slate-200/80 bg-slate-50/80 px-3 py-2.5 dark:border-slate-800 dark:bg-slate-900/70"
-                >
-                  <div className="text-sm font-black text-slate-950 dark:text-white">{bank.name}</div>
-                  <p className="mt-0.5 text-xs leading-5 text-slate-500 dark:text-slate-400">{bank.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_12px_30px_rgba(15,23,42,0.06)] dark:border-slate-800 dark:bg-slate-950">
-            <div className="mb-3 flex items-center gap-2">
-              <ShieldCheck className={`${styles.blueText} h-4 w-4`} />
-              <h3 className="text-base font-black text-slate-950 dark:text-white">办理流程</h3>
-            </div>
-            <div className="space-y-2">
-              {witnessSteps.map((step, index) => (
-                <div
-                  key={step}
-                  className="flex gap-3 rounded-xl border border-slate-200/80 bg-slate-50/80 px-3 py-2.5 dark:border-slate-800 dark:bg-slate-900/70"
-                >
-                  <span className={`${styles.stepNumber} flex h-6 w-6 shrink-0 items-center justify-center font-mono text-[11px] font-bold`}>
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <p className="text-xs font-semibold leading-6 text-slate-600 dark:text-slate-300">{step}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <a
-          href="https://www.wise-witness.com/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`${styles.specialCallout} mt-4 grid grid-cols-1 overflow-hidden`}
-        >
-          <div className="flex flex-col gap-4 p-5 md:flex-row md:items-center md:justify-between md:p-6">
-            <div>
-              <div className={`${styles.statusPill} mb-2`}>
-                见证开户完整页面
-              </div>
-              <h3 className={`${styles.specialTitle} text-2xl font-extrabold tracking-tight`}>
-                查看可办理银行、门槛、费用和对接流程
-              </h3>
-              <p className={`${styles.specialCopy} mt-2 max-w-3xl text-sm leading-6`}>
-                需要更详细的银行对比、适合人群、材料准备和后续安排，可以进入独立页面继续看完整方案。
-              </p>
-            </div>
-            <span className={`${styles.primaryAction} w-full whitespace-nowrap md:w-auto`}>
-              打开详细内容
-              <ExternalLink className="h-4 w-4" />
-            </span>
-          </div>
+        <a href="/witness" className={`${styles.primaryAction} shrink-0 gap-2 px-4`}>
+          <Landmark className="h-4 w-4" aria-hidden />查看见证开户
         </a>
+      </div>
+      <div className={`${styles.well} flex flex-wrap items-center gap-x-6 gap-y-3 text-sm`}>
+        <p className="w-full leading-6 text-[var(--sample-muted)]">
+          汇丰、渣打、东亚、恒生和星展的申请安排各有不同。先查所在城市，再向银行确认指定支行、证件和收费。
+        </p>
+        <div className="grid w-full grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:gap-x-6">
+          <a className={styles.blueText} href="/witness#banks">比较五家银行</a>
+          <a className={styles.blueText} href="/witness#locator">按城市查网点</a>
+          <a className={styles.blueText} href="/witness#process">核对办理步骤</a>
+          <a className={styles.blueText} href="/witness#contact">个人微信咨询</a>
+        </div>
       </div>
     </section>
   );
@@ -695,7 +573,7 @@ function EastWestBankBlock({
   section: Perks2Section;
   subcategory: Perks2Subcategory;
 }) {
-  const contactNotice = "证件、账单与资金证明请通过华美银行的官方申请入口提交。";
+  const contactNotice = "申请材料只交华美银行官方渠道。";
 
   return (
     <section
@@ -757,7 +635,7 @@ function EastWestBankBlock({
                 {[
                   { label: "银行属性", value: "US Bank", desc: "美国本土银行账户" },
                   { label: "提交资料", value: "银行入口", desc: "由银行接收材料并审核" },
-                  { label: "联系方式", value: "WeChat", desc: "备注华美银行对接" },
+                  { label: "联系方式", value: "个人微信", desc: "备注「华美银行」" },
                 ].map((item) => (
                   <div
                     key={item.label}
@@ -799,32 +677,34 @@ function EastWestBankBlock({
               <div className={`${styles.statusPill} mb-4`}>
                 联系入口
               </div>
-              <h3 className="text-2xl font-black tracking-tight">扫码或点击按钮联系博主</h3>
+              <h3 className="text-2xl font-black tracking-tight">添加博主个人微信</h3>
               <p className={`${styles.specialCopy} mt-2 text-sm leading-6`}>
-                在这里点击「联系我」咨询华美银行申请，先核对账户类型、材料和银行的官方提交方式。证件、账单与资金证明请通过银行官方申请入口提交。
+                扫码添加 Wise Invest，备注「华美银行」。证件、账单与资金证明请通过银行官方申请入口提交。
               </p>
 
               <WechatContactButton
                 platform="华美银行"
+                bankContact
                 contactNotice={contactNotice}
                 className={`${styles.qrButton} group mt-5 block w-full overflow-hidden p-3 text-left`}
               >
                 <div className="mx-auto max-w-[220px] overflow-hidden rounded-xl border border-slate-200 bg-white">
-                  <WechatQrImage />
+                  <WechatQrImage bankContact />
                 </div>
                 <div className="mt-3 flex items-center justify-center gap-2 text-sm font-black text-slate-950">
-                  点击放大二维码
+                  点击放大个人微信二维码
                   <ExternalLink className={`${styles.blueText} h-4 w-4 transition-transform group-hover:translate-x-0.5`} />
                 </div>
               </WechatContactButton>
 
               <WechatContactButton
                 platform="华美银行"
+                bankContact
                 contactNotice={contactNotice}
                 className={`${styles.primaryAction} mt-4 w-full`}
               >
                 <MessageCircle className="h-4 w-4" />
-                联系我
+                添加个人微信
               </WechatContactButton>
               <Link
                 href={getArticleRoute({ id: "east-west-bank-guide" })}
@@ -881,6 +761,7 @@ function SubcategoryBlock({
         </span>
       </div>
 
+      {section.slug === "bank" && subcategory.slug === "hong-kong-bank" && <WitnessEntry />}
       <div className={styles.well}>
         <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-2">
           {products.map((product, index) => (

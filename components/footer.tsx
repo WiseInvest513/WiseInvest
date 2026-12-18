@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { wiseSites } from "@/lib/wise-sites";
 import { siteConfig } from "@/lib/config";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Crown, Send } from "lucide-react";
@@ -16,20 +17,16 @@ const learningColumns = [
   ],
   [
     ["产品福利指南", "/get"], ["福利中心", "/perk"], ["财富中心", "/wealth"], ["VIP 中心", "/vip"],
-    ["问答中心", "/questions"], ["更新历史", "/changelog"],
+    ["问答中心", "/questions"], ["大师智慧库", "/anthology"], ["更新历史", "/changelog"],
   ],
 ] as const;
 
 const popularTutorials = [
   ["指数投资", "/articles/index"], ["港美股券商开户", "/articles/broker"],
-  ["境外银行开户", "/articles/bank"], ["交易所注册入金", "/articles/crypto"], ["虚拟 U 卡教程", "/articles/vcard"],
+  ["境外银行开户", "/articles/bank"], ["见证开户", "/witness"], ["交易所注册入金", "/articles/crypto"], ["虚拟 U 卡教程", "/articles/vcard"],
 ] as const;
 
-const ecosystem = [
-  { name: "WiseTicks", detail: "基金查询、额度与溢价", href: "https://www.wise-etf.com/", icon: "wiseticks-icon.svg" },
-  { name: "Wise HOLD", detail: "机构持仓与投资研究", href: "https://www.wise-hold.com/", icon: "wise-hold.svg" },
-  { name: "Wise VIP", detail: "会员权益与免费加入方式", href: "https://vip.wise-invest.org/join", vip: true },
-];
+const ecosystem = wiseSites.filter(site => site.url !== "/");
 
 const social = [
   { name: "X", href: siteConfig.personalContacts.x, icon: "x.svg" },
@@ -78,12 +75,12 @@ export function Footer() {
           <nav aria-label="我的生态" className={styles.ecosystem}>
             <h2>我的生态</h2>
             <ul>{ecosystem.map(site => (
-              <li key={site.href}>
-                <a href={site.href} className={site.vip ? `${styles.site} ${vipEntry.motion}` : styles.site} target="_blank" rel="noopener noreferrer">
-                  {site.vip
+              <li key={site.url}>
+                <a href={site.url} className={site.name === "Wise VIP" ? `${styles.site} ${vipEntry.motion}` : styles.site} target="_blank" rel="noopener noreferrer">
+                  {site.name === "Wise VIP"
                     ? <span className={`${vipEntry.crown} ${styles.vipMark}`} aria-hidden="true"><Crown size={15} /></span>
-                    : <img src={`/images/footer/${site.icon}`} width="28" height="28" alt="" loading="lazy" />}
-                  <span><strong>{site.name} <ArrowUpRight size={12} aria-hidden="true" /></strong><small>{site.detail}</small></span>
+                    : <img src={site.icon} width="28" height="28" alt="" loading="lazy" />}
+                  <span><strong>{site.name} <ArrowUpRight size={12} aria-hidden="true" /></strong><small>{site.desc}</small></span>
                 </a>
               </li>
             ))}</ul>

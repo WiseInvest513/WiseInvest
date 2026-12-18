@@ -1,75 +1,69 @@
-import { ArrowRight, ArrowUpRight, Globe2, Megaphone } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CalendarDays, ChartPie, ChevronRight, Globe2, Landmark, MapPin, Megaphone, Smartphone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { articleCategoryIcons } from "@/lib/article-icons";
+import { authors } from "@/lib/anthology/catalog";
 import { getArticleRoute } from "@/lib/article-routes";
 import { changelogEntries, formatChangelogDate, getChangelogPath } from "@/lib/changelog";
-import { wiseSites } from "@/lib/wise-sites";
+import { wiseDestinations } from "@/lib/wise-sites";
+import { bankServices } from "./perk/data";
 import styles from "./home-links.module.css";
 
-const featuredSites = [
-  { name: "Wise IPO", description: "查港股、美股、A 股的新股日历", tone: "red" },
-  { name: "Wise Hold", description: "查看机构与名人披露的持仓", tone: "green" },
-  { name: "Wise Witness", description: "对比跨境银行与见证开户流程", tone: "orange" },
-].flatMap((feature) => {
-  const site = wiseSites.find(({ name }) => name === feature.name);
-  if (!site?.url || site.comingSoon) return [];
-  return [{ ...feature, href: site.url, icon: site.icon, external: true }];
-});
-
-const featuredLinks = [
-  ...featuredSites,
-  {
-    name: "SIM 卡与 eSIM 教程",
-    description: "境外手机号、实体卡与旅行流量",
-    href: getArticleRoute({ id: "overseas-mobile-basics" }),
-    icon: articleCategoryIcons.simcard,
-    tone: "blue",
-    external: false,
-  },
+const shortcuts = [
+  { name: "名人持仓", href: wiseDestinations.holdings.url, detail: "对比季度持仓", Icon: ChartPie, tone: "green" },
+  { name: wiseDestinations.ipo.name, href: wiseDestinations.ipo.url, detail: "美股、港股与 A 股", Icon: CalendarDays, tone: "orange" },
+  { name: bankServices.hongKong.title, href: bankServices.hongKong.href, detail: "比较港卡开户条件", Icon: Landmark, tone: "blue" },
+  { name: bankServices.witness.title, href: bankServices.witness.href, detail: "查询内地指定网点", Icon: MapPin, tone: "green" },
 ];
 
 export function HomeSites() {
+  return (
+    <nav id="home-sites" className={styles.shortcuts} aria-label="常用入口">
+      <Link href={wiseDestinations.anthology.url} prefetch={false} className={styles.library}>
+        <span className={styles.portraits} aria-hidden="true">
+          {authors.map(({ id }) => (
+            <Image key={id} src={`/images/anthology/${id}.png`} width={36} height={36} alt="" />
+          ))}
+        </span>
+        <span className={styles.copy}>
+          <strong>{wiseDestinations.anthology.name}</strong>
+          <span>{authors.map(author => author.id === "munger" ? "芒格" : author.name).join(" · ")}</span>
+        </span>
+        <ChevronRight size={16} aria-hidden="true" />
+      </Link>
+      {shortcuts.map(({ name, href, detail, Icon, tone }) => {
+        const external = !href.startsWith("/");
+        const Arrow = external ? ArrowUpRight : ChevronRight;
+        const content = (
+          <>
+            <span className={styles.icon}><Icon size={20} strokeWidth={1.8} aria-hidden="true" /></span>
+            <span className={styles.copy}><strong>{name}</strong><span>{detail}</span></span>
+            <Arrow size={15} aria-hidden="true" />
+          </>
+        );
+        return external ? (
+          <a key={href} href={href} className={styles.shortcut} data-sample-tone={tone} target="_blank" rel="noopener noreferrer">
+            {content}<span className="sr-only">（在新标签页打开）</span>
+          </a>
+        ) : (
+          <Link key={href} href={href} className={styles.shortcut} data-sample-tone={tone} prefetch={false}>{content}</Link>
+        );
+      })}
+    </nav>
+  );
+}
+
+export function HomeUpdates() {
   const latestUpdate = changelogEntries[0];
   return (
-    <section className={styles.section} aria-labelledby="home-sites">
-      <header className={styles.heading}>
-        <h2 id="home-sites">
-          <span data-site-tile="" data-sample-tone="blue"><Globe2 aria-hidden="true" /></span>
-          其他网站
-        </h2>
-        <Link href="/website" prefetch={false} className={styles.sectionLink}>
-          全部网站 <ArrowRight size={16} aria-hidden="true" />
+    <section aria-label="更多服务与更新">
+      <div className={styles.resources}>
+        <Link href={getArticleRoute({ id: "overseas-mobile-basics" })} prefetch={false}>
+          <Smartphone size={17} aria-hidden="true" />SIM 卡与 eSIM 教程
         </Link>
-      </header>
-      <ul className={styles.sitesGrid}>
-        {featuredLinks.map(({ name, description, href, icon, tone, external }) => {
-          const Arrow = external ? ArrowUpRight : ArrowRight;
-          const linkProps = { href, className: styles.site, "data-sample-tone": tone };
-          const content = (
-            <>
-              <span className={styles.siteArtwork} data-lift-icon="">
-                <Image src={icon} alt="" width={44} height={44} className={styles.siteIcon} unoptimized />
-              </span>
-              <span className={styles.siteCopy}>
-                <strong>{name}</strong>
-                <span>{description}</span>
-              </span>
-              <Arrow className={styles.cardArrow} size={15} aria-hidden="true" />
-            </>
-          );
-          return (
-            <li key={name}>
-              {external ? (
-                <a {...linkProps} target="_blank" rel="noopener noreferrer" data-list-lift="card">
-                  {content}
-                  <span className="sr-only">（在新标签页打开）</span>
-                </a>
-              ) : <Link {...linkProps} prefetch={false} data-list-lift="card">{content}</Link>}
-            </li>
-          );
-        })}
-      </ul>
+        <Link href="/website" prefetch={false}>
+          <Globe2 size={17} aria-hidden="true" />网站与服务 <ArrowRight size={15} aria-hidden="true" />
+        </Link>
+      </div>
       {latestUpdate && (
         <Link href={getChangelogPath(latestUpdate.slug)} prefetch={false} className={styles.siteUpdate} data-list-lift="card">
           <span className={styles.updateLabel}>

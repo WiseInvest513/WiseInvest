@@ -1,0 +1,62 @@
+{
+  "version": 2,
+  "skill": "5f4e9c21045aa7b382d349aa918b81ffd641eff679e36a05eda5ef2165e6b9bf",
+  "plan": {
+    "route": "/witness",
+    "scene": "directory",
+    "reference": "app/platforms/page.tsx",
+    "files": [
+      "app/witness/page.tsx",
+      "app/witness/witness.module.css",
+      "app/witness/witness-contact.tsx",
+      "app/perk/[section]/page.tsx",
+      "app/platforms/platform-collection.tsx",
+      "app/platforms/platform-detail.tsx",
+      "components/witness-entry.tsx",
+      "app/articles/articles-content.tsx",
+      "lib/article-renderer.tsx"
+    ],
+    "focus": "暂时不便赴港的读者先选择银行和城市，分清已有支行名称、仅有城市记录和银行实际受理条件。",
+    "action": "从福利页、银行对比或教程进入，查本地线索并到银行核对，按需展开企业微信咨询，返回保留筛选。",
+    "palette": "灰蓝画布与白色内容面保持主站层次，蓝色突出查询和官方链接，浅金提示区分渠道记录和资格。",
+    "artwork": "沿用目录的银行立体图标，用地图针、流程数字和问号区分操作。原企业微信二维码仅在主动点击后显示。",
+    "mobile": "标题后先查城市，查询结果与核实提醒在前，五家银行对照改成纵向，长支行名换行，咨询和阅读入口均可触达。",
+    "secondReference": "components/directory-intro.tsx"
+  },
+  "observations": {
+    "hierarchy": "桌面首屏在内地见证开户标题下直接显示银行、所在城市和查询网点，五家银行均可展开。预约前的三个问题放在右侧，未遮挡查询结果。",
+    "colors": "浅色灰蓝背景衬托白色查询区，蓝色主按钮与银行官网链接清晰可辨。深色实拍中渠道旧记录与审批提示用暖金色，正文、表单与分隔线均能看清。",
+    "graphics": "沿用银行小图标与目录简介，地图针标识网点，展开箭头随详情开合翻转。咨询二维码按需加载，三种视图截图均可识别为企业微信。",
+    "responsive": "390 像素手机标题一行，选择项并排、查询按钮独占一行，首屏可读到网点结果。银行比较和流程改为纵向，福利区四个入口分两行。320、768 和 1440 像素也未发现横向溢出。",
+    "interaction": "实测东亚广州显示三条网点，星展广州提示仅有城市记录，乌鲁木齐无星展记录。后退恢复广州，清空恢复五家。键盘展开、五个锚点、常见问题、咨询开合、四篇教程往返和香港银行入口均已验证。网站地图六个旧链接分别进入站内服务或在新标签打开 WiseTicks。 福利页四个跨页入口定位在桌面顶部下方约 72 像素，手机直接打开全部五个锚点均定位在约 80 像素处，标题未被导航栏遮挡。",
+    "comparison": "对照产品平台目录及 DirectoryIntro，保留银行图标、横向简介和下方快捷导航。网点查询配合预约问题，手机先展示筛选与结果。教程提示沿用正文现有宽度，未改变阅读和访问控制。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "hash": "3c60a62e6b08679db32b379ff4627ffa21480238d68fc65bd4e8a894e7c64392"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "1a3475f8c38658161dd8cbaeccea37372e49f1ac40a1a63ba091047fd6121542"
+    },
+    "dark": {
+      "width": 1440,
+      "height": 900,
+      "hash": "dec931650c69cd9a0619201840a592947095d8cb879dcc96361236e1e5c0b206"
+    }
+  },
+  "files": {
+    "app/witness/page.tsx": "0421b5784757ffbbf1b976d27c3b09608cee17da008df9c7b3eeb4eebf59259c",
+    "app/witness/witness.module.css": "8ba3b0157fd6dfce34a11961b9912bf964db65410e55071d676e8e6aff372497",
+    "app/witness/witness-contact.tsx": "5b1450953ed5a3844f2646f51b3c2049b9bd873afe0ae665ecc89b48f786dc1c",
+    "app/perk/[section]/page.tsx": "d9cf22a359c9cbb5946aa1286e1b908e3f48330da020a53734ac2299c2abee39",
+    "app/platforms/platform-collection.tsx": "2fc4ed6b9b9060f16ab5dd96435eff4e5c36315c5a051d1611c027c7e84a1e54",
+    "app/platforms/platform-detail.tsx": "17cf2f3e7ce6fb5b682f1c3783bca2c6d1f830209946a1200ddda1de78ea4372",
+    "components/witness-entry.tsx": "c6627821499c0e88e087dfc6462d880e4a392a4f71271e9aa7138467ebecb936",
+    "app/articles/articles-content.tsx": "686e63fdf2cbd4efe4b501f6285c3acf1ff05085b181f673f73caea7b79b9085",
+    "lib/article-renderer.tsx": "c53609a8b06d35fd5c9909107519636262cd3fb0277a1ecdcb71b43f83df21fe"
+  }
+}

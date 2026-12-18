@@ -1,0 +1,62 @@
+{
+  "version": 2,
+  "skill": "5f4e9c21045aa7b382d349aa918b81ffd641eff679e36a05eda5ef2165e6b9bf",
+  "plan": {
+    "route": "/website",
+    "scene": "directory",
+    "reference": "app/platforms/page.tsx",
+    "files": [
+      "app/website/page.tsx",
+      "app/website/website.module.css",
+      "app/home-sites.tsx",
+      "app/home-market-board.tsx",
+      "components/wise-site-links.tsx",
+      "components/footer.tsx",
+      "app/ipo/page.tsx",
+      "app/market-calendar/calendar-content.tsx",
+      "app/vip/page.tsx"
+    ],
+    "focus": "让读者一眼辨认查行情与新股的工具站、阅读与见证开户的主站，会员及手机卡单列。",
+    "action": "用分组内的短入口直接进持仓、新股、产业链或见证开户，站内沿用原标签，外部明确标识。",
+    "palette": "纸白与浅灰蓝目录底，蓝色表示可访问的链接，金色留给会员标志，深色使用共享色板。",
+    "artwork": "保留两个品牌标记与现有分类图标，外部箭头和站内箭头区别去向，不用旧站大幅封面。",
+    "mobile": "单列排列站点分组，先见市场和研究入口；单行主标题配可换行说明，快捷入口在手机仍可直接点到。",
+    "secondReference": "app/tools/page.tsx"
+  },
+  "observations": {
+    "hierarchy": "双列并排显示 WiseTicks 市场工具和 Wise Invest 阅读与服务，每列五个功能。会员和手机卡各自单列，保留独立入口。",
+    "colors": "浅蓝简介接白色站点面板，深色界面下使用深灰底与蓝灰色边界，名称和辅助说明有清晰色阶。",
+    "graphics": "四个站点保留各自图标，任务小图标和标题同排，右侧斜箭头标识外站，直箭头标识站内。",
+    "responsive": "桌面两列、390 及 320 宽度一列，手机首屏可看到全部五个市场入口，标题与短简介各一行，实拍无横向溢出。",
+    "interaction": "手机实点新股、持仓、产业链、加密均在新标签打开对应页面，文集、见证开户和集合打新走站内。另核对公司反查、市场日历、港股日程和银行入口。",
+    "comparison": "延续产品目录的横向简介和工具页图标列表，十个任务按站点直接展开，无需翻面或等待轮换。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 1030,
+      "hash": "56faf7c7afce19c58ee9a3cf5e439d2b4ad8f271b7f71c5ce4df7df02e2e30c5"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "d5d54b25b5cd10389f787fb535a367917828c62d39a507873fcbb5de8525c4e8"
+    },
+    "dark": {
+      "width": 1280,
+      "height": 960,
+      "hash": "b3f265142b20052a69ae032463d6f67d19ab5e607a436206ac701c43a0213584"
+    }
+  },
+  "files": {
+    "app/website/page.tsx": "ae68f4575789ea16cbf7bca0ab3c339b9c1ac0c4bf5236eec975b3d622e045e8",
+    "app/website/website.module.css": "b1c4f786d6af2a526232eec9c53a589b8f847c069e8a94a987a77606533d5a51",
+    "app/home-sites.tsx": "00f916741f22ba28b0fd5c23c7bb0b19e15bebad7237a50a76eed21851ccb343",
+    "app/home-market-board.tsx": "539bf4611a20d7c846cf41547160e0b056d1bd6e530e81ba6a0f4b2fda23f2e3",
+    "components/wise-site-links.tsx": "191440b4ee1297849015115591541e2ceb465082f14634a4c4292d3a7618f61c",
+    "components/footer.tsx": "8a1796d7db3efc1439a97108c93987e088f18189de1374f248e66b1cd139dd9e",
+    "app/ipo/page.tsx": "49d9284515fc2d3f0456163397b6b73bae971ad5e30a221948e92dc202661e80",
+    "app/market-calendar/calendar-content.tsx": "7c29a308215b3fca92c8ad8717bd7cd643b3da6a0d9a8a5d4853a05b2e2c91e5",
+    "app/vip/page.tsx": "22de52baebca1ffd887edbf67d493cd8d665ef1056e35e8a8b17a0f461522596"
+  }
+}

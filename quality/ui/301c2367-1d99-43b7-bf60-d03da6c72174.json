@@ -1,0 +1,48 @@
+{
+  "version": 2,
+  "skill": "5f4e9c21045aa7b382d349aa918b81ffd641eff679e36a05eda5ef2165e6b9bf",
+  "plan": {
+    "route": "/anthology",
+    "scene": "directory",
+    "reference": "app/home-sites.tsx",
+    "files": [
+      "app/anthology/library.tsx",
+      "app/anthology/reader.tsx"
+    ],
+    "focus": "文集的读者从作品目录或阅读页查看申报机构，并可继续回读原文",
+    "action": "从查看机构持仓打开 WiseTicks 机构列表，有明确对应机构的作者仍直接打开对应组合",
+    "palette": "保留纸白与浅灰底、品牌蓝入口和深色阅读样式，继续用标题层级区分主次",
+    "artwork": "保留楼宇和右上箭头区分跨站机构入口，避免新增重复图形",
+    "mobile": "手机先给出作者、搜索和文集条目，保留原有机构入口及返回阅读位置",
+    "secondReference": "app/website/page.tsx"
+  },
+  "observations": {
+    "hierarchy": "首屏保留「持仓之外，读懂他们的思考。」和作者入口。芒格的文章末尾，「机构持仓」位于关联阅读右侧，标题和说明分行。",
+    "colors": "选中的作者和篇目沿用金色标记，蓝色链接与聚焦描边单独指示可打开的机构入口。",
+    "graphics": "手机「查看机构持仓」保留楼宇图标和右上箭头。阅读页仅用右上箭头标明新窗口，未增加与作者头像重复的装饰。",
+    "responsive": "390 和 320 像素下作者、检索和目录先于「从持仓读股东信」，机构入口在三篇选读下方，两行说明完整可见。1280 像素深色下入口边框和说明均可读，四种视口均无横向滚动。",
+    "interaction": "手机文集目录与桌面芒格阅读页聚焦机构入口后按回车，新窗口均打开 WiseTicks 的 /hold/institutions，标题为「机构持仓」。关闭后回到原文集和筛选。巴菲特、段永平和李录的机构专页由渲染测试核对。",
+    "comparison": "对照首页捷径和「网站与服务」的 1440 与 390 像素视图，三个位置均用右上箭头提示跨站。首页「名人持仓」保留持仓首页，文集机构入口直达机构列表，读者可在文末继续对照季度披露。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "hash": "a0c3d727ff1f6085145e74681ff684a34b5f624f5ff33fd956a76ee26277e220"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "6c6e904500b51172883d071459467d6c37db7cbd036195b1ed3c417fe758ba41"
+    },
+    "dark": {
+      "width": 1280,
+      "height": 900,
+      "hash": "0150bbee10c62ffa82791c9a5ee3b5acdf787f4d0770d7b0b835c0165345f236"
+    }
+  },
+  "files": {
+    "app/anthology/library.tsx": "9db3a074740e8269429cbc09f2ab6ab328cc904d97e3761d7f71ccfdba0b9037",
+    "app/anthology/reader.tsx": "75f24532a6f0b57ecae7d5a171c1f7c97c614683711d11d496baba6ea425eaf7"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "version": 2,
+  "skill": "5f4e9c21045aa7b382d349aa918b81ffd641eff679e36a05eda5ef2165e6b9bf",
+  "plan": {
+    "route": "/anthology",
+    "scene": "reading",
+    "reference": "app/platforms/page.tsx",
+    "files": [
+      "app/anthology/library.tsx",
+      "app/anthology/reader.tsx",
+      "app/anthology/anthology.module.css",
+      "app/anthology/page.tsx"
+    ],
+    "focus": "恢复原智慧库的书页、名人和正文层次，选定一位作者便能在同屏读到资料内容；保留所有档案与已有阅读能力。",
+    "action": "左侧定位作者资料与检索，右侧读正文、按年换信，点引句能定位段落，在阅读区能返回目录和对应机构。",
+    "palette": "以纸白、深墨正文和旧站古金标示当前作者、书页及题签，深蓝条聚焦一则真实股东信，主站蓝用于操作。",
+    "artwork": "复用四位作者头像和旧站以 CSS 翻开的书页造型，让卷首和正文能相互呼应，不再为每篇排列相似的方形图标。",
+    "mobile": "窄屏先看一则短引文和作者，再检索或选篇，点开后进入独立阅读页，能回到原目录页码，深色采用深纸面及浅字。",
+    "secondReference": "app/articles/article-directory.tsx"
+  },
+  "observations": {
+    "hierarchy": "桌面首屏呈现卷首、股东信原句、四位作者、五条目录与李录导读开头，点击后标题与正文上移，在左栏继续选篇。",
+    "colors": "纸面和墨色正文沿用主站样式。深色实拍核对正文、选中底色和蓝色链接，古金提示选中条目。",
+    "graphics": "旧站翻页形态缩小放在右上方，不挡标题。四位作者用本地原头像，文集以序号标识篇目。",
+    "responsive": "1440 和 1280 双栏均能阅读。820、390、320 选择独立阅读，标题未遮挡，目录和正文无整页横向溢出。",
+    "interaction": "五个视口分别验证切换引文、进入1996年原段、收藏、全屏与 Esc、换年、按作者检索2022、打开与带筛选返回。",
+    "comparison": "对照原 HOLD 智慧库把书页、人物与正文还给首屏，搜索位置参考平台目录，文章目录保留筛选、URL 和返回定位。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 990,
+      "hash": "115b24f8cd2b2fbb775de4118e8743a365e35c87b8e1a711cfaf9f1955e31a42"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "a0b1cc1327f193cf9e0044b6f2dfb2c33aedfc5744612fcfee60cd3a74eb74bc"
+    },
+    "dark": {
+      "width": 1280,
+      "height": 920,
+      "hash": "7622e99f16ddbdac9288b445b26643ca8e992e6b623e82eaf01ec1407f85ea57"
+    }
+  },
+  "files": {
+    "app/anthology/library.tsx": "d22a02a9d217050be911707d8d094133261bf0f92e673ba3507b845a7b83e80d",
+    "app/anthology/reader.tsx": "2824f05daa15c85d56b367977333f11ec3a4219dec71a8fe00d48e4f7783739e",
+    "app/anthology/anthology.module.css": "53e09d074f63c988f695860cffadc74f630dcd47309f80f0dd87ee3238494c4f",
+    "app/anthology/page.tsx": "c3cd65447a20a63726275a4803b392b36f1c3a9737e85844173bfc46f173a1b6"
+  }
+}

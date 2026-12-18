@@ -10,7 +10,7 @@ import { VIP_FREE_MEMBERSHIP_NOTE, VIP_JOIN_LABEL } from "@/lib/vip/membership-c
 import { getEnabledVipPartners } from "@/lib/vip/partners";
 import { perks } from "@/lib/perks-data";
 import { LandingExperience } from "./landing-experience";
-import { WebsitePreview } from "./preview-media";
+import { wiseDestinations } from "@/lib/wise-sites";
 import { HistoryShowcase } from "./history-showcase";
 import { CommunityGallery } from "./community-gallery";
 import { ServiceSymbol } from "./service-symbol";
@@ -88,11 +88,21 @@ export default async function VipPage() {
         </section>
         <HistoryShowcase />
         <section id="vip-tools" tabIndex={-1} aria-labelledby="vip-tools-title" className={`${styles.section} ${styles.toolsSection}`}>
-          <div><p className={styles.eyebrow}>03 / 研究工具</p><h2 id="vip-tools-title" className={styles.sectionHeading}>讨论在群里，<br />研究有工具。</h2><p className={styles.sectionIntro}>CHAIN 跟踪产业与公司，Crypto 辅助查看加密市场。把群里的讨论，延伸到自己的研究里。</p><p className={styles.caption}>公开工具可先体验；会员内容以各页面权限说明为准。</p><Link href="/website" className={styles.textLink}>查看全部网站<ArrowUpRight size={15} /></Link></div>
+          <div><p className={styles.eyebrow}>03 / 研究工具</p><h2 id="vip-tools-title" className={styles.sectionHeading}>讨论在群里，<br />研究有工具。</h2><p className={styles.sectionIntro}>在 WiseTicks 里查上下游公司和机构持仓，或打开加密行情，核对讨论中提到的市场变化。</p><p className={styles.caption}>公开工具可先体验；会员内容以各页面权限说明为准。</p><Link href="/website" className={styles.textLink}>查看全部网站<ArrowUpRight size={15} /></Link></div>
           <div className={styles.toolsWell}>
-            <article><WebsitePreview name="Wise CHAIN" src="/images/vip/chain-overview.png" href="https://chain.wise-invest.org/" /><div className={styles.toolCopy}><div><h3>CHAIN</h3><p>产业、公司与关键事件</p></div><a href="https://chain.wise-invest.org/" target="_blank" rel="noopener noreferrer" aria-label="打开 CHAIN" className={styles.toolArrow}><ArrowUpRight size={18} /></a></div></article>
-            <article><WebsitePreview name="Wise Crypto" src="/images/vip/crypto-overview.png" href="https://crypto.wise-invest.org/" /><div className={styles.toolCopy}><div><h3>Crypto</h3><p>行情观察与风险工具</p></div><a href="https://crypto.wise-invest.org/" target="_blank" rel="noopener noreferrer" aria-label="打开 Crypto" className={styles.toolArrow}><ArrowUpRight size={18} /></a></div></article>
-            <p className={styles.toolsCaption}>网站界面截图 · 非实时行情</p>
+            {[wiseDestinations.industry, wiseDestinations.holdings, wiseDestinations.ipo, wiseDestinations.crypto].map(tool => (
+              <article key={tool.url}>
+                <a href={tool.url} target="_blank" rel="noopener noreferrer" className="group block h-full rounded-xl bg-[var(--sample-paper)] p-3 sm:p-4 hover:shadow-sm">
+                  <div className="flex items-center justify-between gap-1">
+                    <Image src={tool.icon} width={36} height={36} alt="" unoptimized />
+                    <ArrowUpRight size={16} className="text-[var(--sample-link)]" aria-hidden />
+                  </div>
+                  <h3 className="mt-3 text-sm font-bold sm:text-base">{tool === wiseDestinations.holdings ? "公开持仓" : tool.name}</h3>
+                  <p className="mt-1 text-xs leading-relaxed text-[var(--sample-muted)]">{tool.desc}</p>
+                  <span className="sr-only">（新标签页打开）</span>
+                </a>
+              </article>
+            ))}
           </div>
         </section>
         <section id="vip-services" tabIndex={-1} aria-labelledby="vip-services-title" className={`${styles.section} ${styles.servicesSection}`}>

@@ -4,6 +4,7 @@ import { spawnSync } from 'node:child_process';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+import htmlParser from 'next/dist/compiled/node-html-parser/index.js';
 import { createArticleModuleLoader } from './lib/article-validation.mjs';
 import { beijingDate, buildReport, readPlatforms } from './platform-review.mjs';
 import { run } from './search-console.mjs';
@@ -12,8 +13,46 @@ const script = fileURLToPath(import.meta.url);
 const root = resolve(dirname(script), '..');
 const origin = 'https://www.wise-invest.org';
 
+// Inspect the response before the browser moves streamed tags into the head.
+export function inspectPage(html, headers, expected, document = false) {
+  const root = htmlParser.parse(html);
+  const links = root.querySelectorAll('link[rel="canonical"]');
+  const head = root.querySelectorAll('head link[rel="canonical"]');
+  const canonical = head.length === 1 ? head[0].getAttribute('href') ?? null : null;
+  const noindex = root.querySelectorAll('meta').some(meta =>
+    /^(robots|googlebot)$/i.test(meta.getAttribute('name') ?? '') &&
+    /\bnoindex\b/i.test(meta.getAttribute('content') ?? ''))
+    || /\bnoindex\b/i.test(headers.get('x-robots-tag') ?? '');
+  const issues = { canonical, noindex };
+  if (links.length !== 1 || head.length !== 1) issues.规范标签数 = { head: head.length, total: links.length };
+  if (document && !root.querySelector('article [data-large] p')?.text.trim()) issues.缺少初始正文 = true;
+  if (canonical !== expected || noindex || issues.规范标签数 || issues.缺少初始正文) return issues;
+}
+
+function readingProbes(load) {
+  const { getArticleRoute } = load('lib/article-routes.ts');
+  const { entries, documentHref } = load('lib/anthology/catalog.ts');
+  const series = [
+    ['nasdaq-investment-guide', 'series=nasdaq-investing'],
+    ['huifeng-register', 'series=us-stock-zero-to-one'],
+    ['kraken-guide', 'series=crypto-tools&route=crypto-u-card-consume'],
+  ];
+  const probes = series.flatMap(([id, query]) => {
+    const canonical = getArticleRoute({ id });
+    return [{ path: canonical, canonical }, { path: canonical + '?' + query, canonical }];
+  });
+  const samples = [entries.find(e => e.years?.includes(2022)), entries.find(e => e.id === 'lilu-columbia-2026-10-05'),
+    entries.find(e => e.id === 'duan-business-2025段永平方略访谈')];
+  for (const entry of samples) {
+    if (!entry) throw Error('文集检查样本已变更，请核对资料登记');
+    const path = documentHref(entry, entry.years ? 2022 : undefined);
+    probes.push({ path, canonical: path, document: true });
+  }
+  return probes;
+}
+
 // Check only paths from our own catalog. Never follow URLs supplied by XML.
-export async function deployment(paths, request = fetch) {
+export async function deployment(paths, request = fetch, probes = []) {
   const get = path => request(origin + path, { redirect: 'manual', signal: AbortSignal.timeout(12000) });
   const sitemap = await get('/sitemap.xml');
   if (!sitemap.ok) throw Error('官网站点地图 HTTP ' + sitemap.status);
@@ -23,8 +62,9 @@ export async function deployment(paths, request = fetch) {
   // A sitemap entry can still lead to an error page or a different canonical.
   const results = {};
   const warnings = {};
-  for (let i = 0; i < paths.length; i += 3) {
-    await Promise.all(paths.slice(i, i + 3).map(async path => {
+  const checks = [...paths.map(path => ({ path, canonical: path })), ...probes];
+  for (let i = 0; i < checks.length; i += 3) {
+    await Promise.all(checks.slice(i, i + 3).map(async ({ path, canonical, document }) => {
       try {
         const response = await get(path);
         results[path] = response.status;
@@ -32,14 +72,11 @@ export async function deployment(paths, request = fetch) {
           await response.body?.cancel();
           return;
         }
-        const html = (await response.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
-        const canonical = html.match(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*\bhref=["']([^"']+)["']/i)?.[1];
-        const noindex = /<meta\b(?=[^>]*\bname=["'](?:robots|googlebot)["'])[^>]*\bcontent=["'][^"']*\bnoindex\b/i.test(html)
-          || /\bnoindex\b/i.test(response.headers.get('x-robots-tag') ?? '');
-        if (canonical !== origin + path || noindex) warnings[path] = { canonical: canonical ?? null, noindex };
+        warnings[path] = inspectPage(await response.text(), response.headers, origin + canonical, document);
       } catch { results[path] = null; }
     }));
   }
+  const locations = new Set([...xml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)].map(m => m[1].replaceAll('&amp;', '&')));
   return {
     官网地图产品相关网址数: [...listed].filter(path => path.startsWith('/platforms')).length,
     官网地图问答中心网址数: [...listed].filter(path => path.startsWith('/questions')).length,
@@ -49,6 +86,12 @@ export async function deployment(paths, request = fetch) {
     规范网址或索引标记异常: paths.filter(path => warnings[path]).map(path => [path, warnings[path]]),
     需复查: paths.filter(path => ![200, 404].includes(results[path])).map(path => [path, results[path]]),
     仅官网地图列出: [...listed].filter(path => !paths.includes(path)),
+    阅读入口抽检数: probes.length,
+    阅读入口异常: probes.flatMap(({ path, canonical }) => {
+      const sitemap = locations.has(origin + canonical) && (path === canonical || !locations.has(origin + path));
+      return results[path] === 200 && !warnings[path] && sitemap ? [] :
+        [{ path, status: results[path], sitemap, ...warnings[path] }];
+    }),
   };
 }
 
@@ -86,7 +129,7 @@ export async function review({live, test = testGroup, checkSite = deployment, go
     ...test(['platforms', 'site-search', 'platform-invitation', 'perk-overview', 'article-taxonomy']),
     品牌: platforms.length, 分类对比页: platformCollections.length, 含目录和问答: paths.length,
   }));
-  if (live) await step('P0 官网与本地差异', () => checkSite([...paths, ...questionPaths]));
+  if (live) await step('P0 官网与本地差异', () => checkSite([...paths, ...questionPaths], fetch, readingProbes(load)));
   await step('P0 历史文章内链', () => ({
     ...test(['platform-reading-links', 'article-link-card', 'article-inline-links', 'article-access-short-links',
       'article-slug-routes', 'article-route-dispatch', 'content-upgrade-v2']),

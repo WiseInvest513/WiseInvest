@@ -1,0 +1,56 @@
+{
+  "version": 2,
+  "skill": "5f4e9c21045aa7b382d349aa918b81ffd641eff679e36a05eda5ef2165e6b9bf",
+  "plan": {
+    "route": "/",
+    "scene": "directory",
+    "reference": "app/perk/[section]/page.tsx",
+    "files": [
+      "app/page.tsx",
+      "app/home-sites.tsx",
+      "app/home-links.module.css",
+      "app/articles/article-directory.tsx",
+      "app/perk/[section]/section-intro.tsx",
+      "app/perk/[section]/section-intro.module.css"
+    ],
+    "focus": "首页五大主题下紧跟常用入口，人物文集、名人持仓、IPO 新股日历和两种香港开户需求首屏可见。文章目录将文集放在系列旁，银行卡页先列香港开户和内地见证。",
+    "action": "首页、文章目录与福利中心直接进入文集、香港银行对比或见证服务，持仓和新股日历在新标签打开。旧分类锚点可定位，返回可继续选择。",
+    "palette": "白底与共享浅灰蓝画布，用深墨标题和蓝色箭头，文集用少量暖金与人物、银行用蓝绿小图形。保留福利页浅金会员条和焦点。",
+    "artwork": "沿用四位作者现有头像、栏目图标与银行插图，图标只作识别，链接写清用途，缺少数据时不造数字。",
+    "mobile": "手机文集通栏，其余四个服务两列，保留最近文章与市场主题。银行卡首行两个服务各半宽，下方美国、新加坡和其他地区按顺序。文章目录抽屉先列文集再分类。",
+    "secondReference": "app/home-discovery.tsx"
+  },
+  "observations": {
+    "hierarchy": "首页学习主题下方一行五项，最左是四位作者与大师智慧库，右侧两项直达香港银行对比和内地见证。文章目录在系列内容后列出文集，银行卡页在会员条前先给两项开户操作。",
+    "colors": "首页文集使用轻暖金底与深墨文字，服务项用细线分隔。银行卡移动首行蓝、绿浅底加蓝色动作字，深色状态两项仍凭名称与图形区分。",
+    "graphics": "沿用巴菲特、芒格、段永平、李录的头像，目录使用圆形巴菲特头像，季度持仓和日历、香港银行与网点各用一个小图形。保留银行卡页右侧主题图。",
+    "responsive": "桌面 1440 首页入口同排，1024 与 1200 屏宽的说明已调整为单行，平板文集在上一行。390 和 320 文集通栏，服务两列，320 省略副文，深色文字和细线可辨。",
+    "interaction": "桌面通过键盘进入文集、香港银行对比、见证开户并回首页。手机点开五项，持仓与 IPO 分别在新标签加载名人持仓、新股日历。银行页两个入口可直接进入服务，原香港与见证锚点均停在顶部导航下方。",
+    "comparison": "与券商福利 1440 和 390 实拍对照，保留插图、分类行和浅金会员条。银行卡首两项用比较银行、查询网点取代计数。首页沿用精选学习文章的分组边界，用横排捷径留出下方阅读和日历空间。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "hash": "a2dca39696e3d071d4708b9c2f0d88fa953cc1e8be3d805402bb4ec8bb68273f"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "210b6e0de0bb5b52d5e33b3f740879faca5d70a34b62edd781e35815c147563b"
+    },
+    "dark": {
+      "width": 390,
+      "height": 844,
+      "hash": "3565505c62e96ee0d73991c2966ee387c81906cf91fbe94b992dd8333f6ddf92"
+    }
+  },
+  "files": {
+    "app/page.tsx": "e3003fc7484f23b1d4369a27f946f98b3e079b329c93607cb484f794f909bba6",
+    "app/home-sites.tsx": "b9a7c7701323766a39577ab7f1155f27ecf0775c8c6b9601cdfe72a17e9cc069",
+    "app/home-links.module.css": "b7002c0f57a19d484a7438506aab034432d400e69c4de6525c8c685bcccfeb9a",
+    "app/articles/article-directory.tsx": "f9dd903278c735607653585228d0d81d4e3647e77d65e9b193700d0576ffe35b",
+    "app/perk/[section]/section-intro.tsx": "582f977fc7ceb7f6bdbf86515ef7b0c0c6cd0e6b4ee7c6351f7bced69ff656a8",
+    "app/perk/[section]/section-intro.module.css": "dc112e62048326157ab1d536287f32649192a62cc048bb21ef4dfabcec98037c"
+  }
+}

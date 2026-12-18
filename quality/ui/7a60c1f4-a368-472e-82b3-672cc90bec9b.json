@@ -1,0 +1,54 @@
+{
+  "version": 2,
+  "skill": "5f4e9c21045aa7b382d349aa918b81ffd641eff679e36a05eda5ef2165e6b9bf",
+  "plan": {
+    "route": "/perk/bank",
+    "scene": "benefits",
+    "reference": "app/not-found.tsx",
+    "files": [
+      "app/perk/[section]/page.tsx",
+      "app/perk/[section]/wechat-contact-button.tsx",
+      "app/witness/page.tsx",
+      "app/witness/witness-contact.tsx",
+      "components/wechat-qr-image.tsx"
+    ],
+    "focus": "在华美银行和内地见证开户咨询位置，申请人能辨认 Wise Invest 个人微信，并看到申请资料交给银行的提醒。",
+    "action": "点华美银行缩略图或按钮打开同一张个人码，见证开户按需展开后可收起，原锚点仍可到达。",
+    "palette": "保留银行卡福利蓝色操作和浅底，见证服务沿用墨蓝和金色。二维码使用原图白底，深色也不反相。",
+    "artwork": "复用站内已核对的个人微信原图，等比展示，避免遮挡识别区域，沿用现有咨询图标。",
+    "mobile": "窄屏查看完整二维码及提示，可点击收起或关闭弹窗。加载出错保留重试，避免暴露开户资料或增加第三方请求。",
+    "secondReference": "app/ipo/page.tsx"
+  },
+  "observations": {
+    "hierarchy": "从内地见证开户的个人微信咨询可以到服务页。华美银行右栏说明添加博主个人微信，弹窗标题和备注跟随二维码，申请材料交银行的提醒紧邻主操作。",
+    "colors": "银行卡页以蓝色为联系按钮，华美弹窗使用暖色提示银行提交渠道。见证服务保留墨蓝金色，手机深色下仍能看清个人微信与隐私提醒。",
+    "graphics": "沿用站内同一张个人微信原图，银行咨询通过原站内地址返回实际 JPEG 数据。核对缩略图、弹窗与展开图均按 662 比 699 显示，深色不反相。",
+    "responsive": "1440 桌面银行卡位置显示两项联系说明。390 深浅状态和 320 窄屏能看全弹窗及二维码，关闭和收起可用，未发现横向溢出。",
+    "interaction": "点击华美银行缩略图和按钮，核对弹窗与退出。见证页两条咨询路径能定位，展开收起和加载失败后再试均正常。十二份实拍二维码离线识别都与站内个人微信原图一致。",
+    "comparison": "对照站内建议入口和集合打新弹窗，保留同一原图与白色识别区。银行办理另有材料提示，独立见证服务沿用按需展开及防外链保护。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 930,
+      "hash": "1a5be29d1eadece9830170672af9b95fe25a0256d31202e2d353c940cb1fc2d6"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "ac331bf9581561b2d7cd4ebc541cb1ff459db1d0c1525a1069b4d04a80707145"
+    },
+    "dark": {
+      "width": 390,
+      "height": 844,
+      "hash": "2a8d453855a696e46ad88f86a38cfd0190ba4ce15503f34241c6b98c90d10bf8"
+    }
+  },
+  "files": {
+    "app/perk/[section]/page.tsx": "73520d423c5fd1e6c897c39e188e6af114acf7badb1941477882200572482dbf",
+    "app/perk/[section]/wechat-contact-button.tsx": "990c922605a134cf4a2d7e54b5a498318d13379e3cbc40f32ef597740ec6d1fa",
+    "app/witness/page.tsx": "9c7648041894f636161b31daa8e95b1337d544e6581cc681960682dbd62207e9",
+    "app/witness/witness-contact.tsx": "2370cb9b2747dab1b5ff6fcef10b2c3845c1981de7e138fbd5fb3336e1e14077",
+    "components/wechat-qr-image.tsx": "1e585bbf41adb2254cdc1fcd2fd2953a8612cee8626c2947d41b1b3570bc0d9e"
+  }
+}

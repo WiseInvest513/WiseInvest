@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import { Search } from "lucide-react";
+import { getTicksHref } from "@/lib/home-journeys";
 import { splitQuestionText } from "@/lib/question-keywords";
 import { ArticleImage } from "@/components/article-image";
 import { ArticleRegistrationCard } from "@/components/article-registration-card";
@@ -41,6 +42,25 @@ function renderQuestionText(value: string, seen?: Set<string>) {
   ) : text);
 }
 
+// Only the three retired landing pages have known replacements. Leave deep
+// links and lookalike domains alone, and keep the supported WITNESS sections.
+function migratedSiteLink(href: string) {
+  const ticks = /^https?:\/\/(?:www\.)?wise-(hold|ipo)\.com\/?$/i.exec(href);
+  if (ticks) {
+    const holdings = ticks[1].toLowerCase() === "hold";
+    return {
+      href: getTicksHref(holdings ? "/hold" : "/ipo"),
+      title: holdings ? "WiseTicks 机构与名人持仓" : "WiseTicks IPO 新股日历",
+      external: true,
+    };
+  }
+  const match = /^https?:\/\/(?:www\.)?wise-witness\.com(?:\/(?:index\.html)?)?(?:\?[^#]*)?(?:#([\w-]+))?$/i.exec(href);
+  if (!match) return;
+  const section = match[1]?.toLowerCase();
+  const anchor = section && ["banks", "locator", "faq", "process", "contact"].includes(section) ? "#" + section : "";
+  return { href: "/witness" + anchor, title: "Wise Witness 见证开户", external: false };
+}
+
 export function renderInline(text: string, allowLinks = true, mapHref?: (href: string) => string, questionSlugs?: Set<string>): React.ReactNode {
   const parts: React.ReactNode[] = [];
   const renderPlain = (value: string) => renderQuestionText(value, allowLinks ? questionSlugs : undefined);
@@ -51,29 +71,32 @@ export function renderInline(text: string, allowLinks = true, mapHref?: (href: s
   const regex = /\[([^\]]+)\]\(([^)]+)\)|\*\*(.+?)\*\*|`(.+?)`|(https?:\/\/[^\s<>\]\)"']+[^\s<>,;.)\]"'])|(?<![\w*\\])\*(?![\s*])([^*\r\n]*?[^\s*\\])\*(?!\*)/g;
   let lastIdx = 0; let key = 0;
   let match: RegExpExecArray | null;
+  function link(href: string, label?: string) {
+    if (!allowLinks) return <span key={key++}>{label ? renderInline(label, false) : href}</span>;
+    const destination = migratedSiteLink(href);
+    const useTitle = destination && (!label || label === href || migratedSiteLink(label)?.title === destination.title);
+    const children = useTitle ? destination.title : label ? renderInline(label, false) : href;
+    const external = destination?.external ?? true;
+    return (
+      <a
+        key={key++}
+        href={destination?.href ?? mapHref?.(href) ?? href}
+        target={external ? "_blank" : undefined}
+        rel={external ? "noopener noreferrer" : undefined}
+        className="[overflow-wrap:anywhere] text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors"
+      >
+        {children}
+      </a>
+    );
+  }
   while ((match = regex.exec(text)) !== null) {
     if (match.index > lastIdx) parts.push(<span key={key++}>{renderPlain(text.slice(lastIdx, match.index))}</span>);
     // Link labels can contain formatting or a URL, but never another anchor.
-    if (match[1] != null) parts.push(allowLinks
-      ? <a key={key++} href={mapHref ? mapHref(match[2]) : match[2]} target="_blank" rel="noopener noreferrer" className="[overflow-wrap:anywhere] text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors">{renderInline(match[1], false)}</a>
-      : <span key={key++}>{renderInline(match[1], false)}</span>);
+    if (match[1] != null) parts.push(link(match[2], match[1]));
     else if (match[3] != null) parts.push(<strong key={key++} className="font-semibold">{renderEmphasis(match[3])}</strong>);
     else if (match[4] != null) parts.push(<code key={key++} className="[overflow-wrap:anywhere] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-xs font-mono text-amber-700 dark:text-amber-400">{match[4]}</code>);
-    else if (match[5] != null && !allowLinks) parts.push(<span key={key++}>{match[5]}</span>);
-    else if (match[5] != null) {
-      const href = match[5];
-      parts.push(
-        <a
-          key={key++}
-          href={mapHref ? mapHref(href) : href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="[overflow-wrap:anywhere] text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors"
-        >
-          {href}
-        </a>
-      );
-    } else if (match[6] != null) parts.push(<em key={key++}>{renderEmphasis(match[6])}</em>);
+    else if (match[5] != null) parts.push(link(match[5]));
+    else if (match[6] != null) parts.push(<em key={key++}>{renderEmphasis(match[6])}</em>);
     lastIdx = match.index + match[0].length;
   }
   if (lastIdx < text.length) parts.push(<span key={key++}>{renderPlain(text.slice(lastIdx))}</span>);

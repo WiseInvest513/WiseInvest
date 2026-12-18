@@ -1,10 +1,11 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { TrendingUp, DollarSign, BarChart2, Award, Users, Zap, Shield, ChevronRight } from "lucide-react";
+import { TrendingUp, DollarSign, BarChart2, Award, Users, Zap, Shield, ChevronRight, ArrowUpRight } from "lucide-react";
 import { WechatQrImage } from "@/components/wechat-qr-image";
 import { MarketPageHeader } from "@/components/market-page-header";
 import styles from "@/components/market-page-header.module.css";
+import { wiseDestinations } from "@/lib/wise-sites";
 import { cn } from "@/lib/utils";
 
 // ── 微信弹窗组件 ───────────────────────────────────────────────────────────────
@@ -31,9 +32,9 @@ const stats = [
   { label: "待申购", value: "1", accent: false, countUp: null },
   { label: "中签待上市", value: "0", accent: false, countUp: null },
   { label: "待上市市值", value: "0", accent: false, countUp: null },
-  { label: "本月总分红", value: "2,817,849", accent: true, countUp: 2817849 },
-  { label: "今年总分红", value: "4,008,132", accent: true, countUp: 4008132 },
-  { label: "近2年分红", value: "6,416,927", accent: true, countUp: 6416927 },
+  { label: "当月总分红", value: "2,817,849", accent: true, countUp: 2817849 },
+  { label: "当年总分红", value: "4,008,132", accent: true, countUp: 4008132 },
+  { label: "两年分红", value: "6,416,927", accent: true, countUp: 6416927 },
 ];
 
 const rankMoney = [
@@ -124,23 +125,23 @@ const faqs = [
     tag: "合规安全",
     tagColor: "emerald",
     q: "配号上报合规吗？资金安全吗？",
-    a: "完全合法合规，资金全程受保护：",
+    a: "上报配号前，先了解谁能查看信息、谁有权操作账户，以及谁承担资金往来风险。",
     highlights: [
-      { label: "账户独立", value: "✓", desc: "不涉及账户出借，资金始终在个人证券账户" },
-      { label: "三方存管", value: "✓", desc: "资金受券商三方存管保护，公司无法直接触碰" },
+      { label: "账户授权", value: "自行核对", desc: "向券商核实账户使用限制，保管好密码和验证码" },
+      { label: "垫资与结算", value: "查协议", desc: "核实收付款主体、资金用途、期限与违约责任" },
     ],
-    note: "转出资金只转至本人绑定银行卡，不存在资金被他人控制的情况。",
+    note: "证券账户之外的垫资与转账另有对手方风险。",
   },
   {
     tag: "收益预期",
     tagColor: "violet",
-    q: "年化收益大概能有多少？",
-    a: "基于近两年历史数据的收益区间：",
+    q: "新股首日涨幅就是我的收益率吗？",
+    a: "新股日历展示单只证券的发行和交易数据，个人结算还取决于获配股数、卖出价、费用和分配约定。",
     highlights: [
-      { label: "常规行情", value: "3%～5%", desc: "年化阿尔法收益，叠加在持仓涨跌之上" },
-      { label: "极端行情", value: "6%～10%", desc: "新股大量上市、溢价高时可达此区间" },
+      { label: "新股日历", value: "首日涨跌", desc: "用首日收盘价与发行价比较，缺少任一价格时无法计算" },
+      { label: "项目记录", value: "个人结算", desc: "查看当期分配规则、实际卖出记录及到账明细" },
     ],
-    note: "这是「阿尔法收益」——持有股票本身涨跌之外的额外收益，适合已有持仓者提升资金利用效率。",
+    note: "单笔行情和往期分红均无法给出固定年化回报。",
   },
   {
     tag: "风险提示",
@@ -170,8 +171,8 @@ const faqs = [
     q: "个人收到大额转账会触发银行风控吗？",
     a: "收款与转出的风控情况不同：",
     highlights: [
-      { label: "收款方", value: "无风险", desc: "收款基本无风控风险，账户不会因此被限制" },
-      { label: "转出方", value: "注意限额", desc: "转出方可能有单日限额（如10万或50万），超额分批转出即可" },
+      { label: "收款方", value: "核实来源", desc: "提前核对汇款人和用途，保留协议及交易记录" },
+      { label: "转出方", value: "注意限额", desc: "转账前向开户行查询限额与所需材料，遇到限制请联系银行核实" },
     ],
     note: null,
   },
@@ -181,8 +182,8 @@ const faqs = [
     q: "中签后必须当天卖出吗？用什么策略？",
     a: "没有强制规定，但有推荐策略：",
     highlights: [
-      { label: "首日卖出", value: "推荐", desc: "开盘后即卖出，锁定确定性收益，不追求最高点" },
-      { label: "回落条件单", value: "稳健", desc: "设置条件单，价格回落一定幅度自动卖出，兼顾弹性与安全" },
+      { label: "首日卖出", value: "成交价", desc: "实际成交价可能高于或低于发行价，也可能与首日收盘价相差很大" },
+      { label: "回落条件单", value: "执行条件", desc: "核对触发条件和实际成交记录，价格触发后仍有未成交的可能" },
     ],
     note: "通常采用分批卖出策略，降低单笔操作的时机风险。",
   },
@@ -201,12 +202,12 @@ const faqs = [
     tag: "破发应对",
     tagColor: "rose",
     q: "新股破发了怎么办？损失由谁承担？",
-    a: "破发风险有兜底机制：",
+    a: "先看签署的协议如何约定当期亏损、结算顺序和退出责任。",
     highlights: [
-      { label: "近两年", value: "0次", desc: "A股近两年无破发案例，整体新股溢价率较高" },
-      { label: "若破发", value: "自动覆盖", desc: "当期亏损由后续新股收益持续覆盖，确保总盘子盈利" },
+      { label: "市场表现", value: "查发行价", desc: "股价低于发行价时出现破发，实际盈亏取决于成交价和费用" },
+      { label: "损失承担", value: "查合同", desc: "核对损失分摊、追偿条件和停止参与后的结算方式" },
     ],
-    note: "破发亏损不会对参与者造成永久性损失，整体盘子长期保持盈利。",
+    note: "后续项目也可能亏损，无法保证弥补此前的损失。",
   },
 ];
 
@@ -350,17 +351,28 @@ export default function IpoPage() {
 
         <MarketPageHeader
           icon={<Zap />}
-          title="集合打新，获取超额财富"
-          description="利用现有 A 股持仓参与集合申购，在股票涨跌之外获取稳定的阿尔法超额收益，年化预期 3%～10%。"
-          context={<><strong>A 股集合打新</strong><span>创富支点 · WiseInvest</span></>}
+          title="A 股集合打新"
+          description="了解参与条件、申购和结算流程，先核对持仓风险与协议责任。"
+          context={<span>创富支点 · Wise Invest</span>}
         />
 
-        {/* ── 实时数据看板 ── */}
+        <nav aria-label="新股日历" className="grid grid-cols-3 items-center gap-x-3 gap-y-2 text-sm sm:flex sm:gap-x-6">
+          <a href={wiseDestinations.ipo.url} className="col-span-3 inline-flex items-center gap-1 font-bold text-[var(--sample-link)] hover:underline">
+            WiseTicks 新股日历 <ArrowUpRight size={15} aria-hidden />
+          </a>
+          {([["cn", "A 股申购"], ["hk", "港股招股"], ["us", "美股发行"]] as const).map(([market, label]) => (
+            <a key={market} href={`${wiseDestinations.ipo.url}/${market}`} className="inline-flex items-center gap-1 text-[var(--sample-link)] hover:underline">
+              {label}<ArrowUpRight size={14} aria-hidden />
+            </a>
+          ))}
+        </nav>
+
         <section>
-          <SectionTitle>实时收益数据</SectionTitle>
+          <SectionTitle>集合打新历史记录</SectionTitle>
+          <p className="mb-4 text-sm text-[var(--sample-muted)]">以下为往期项目的申购与分红记录，未标明统计截止日期。历史分红无法预测个人收益。</p>
 
           {/* 6格统计 */}
-          <div className="grid grid-cols-3 md:grid-cols-6 gap-2 mb-4">
+          <div className="grid grid-cols-2 min-[440px]:grid-cols-3 lg:grid-cols-6 gap-2 mb-4">
             {stats.map((s) => (
               <div key={s.label} className={cn(
                 "rounded-xl p-3 text-center border shadow-sm",
@@ -370,7 +382,7 @@ export default function IpoPage() {
               )}>
                 <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">{s.label}</div>
                 <div className={cn(
-                  "text-xl md:text-2xl font-black leading-none tabular-nums",
+                  "text-lg sm:text-xl xl:text-2xl font-black leading-none tabular-nums",
                   s.accent ? "text-orange-600 dark:text-orange-400" : "text-slate-800 dark:text-white"
                 )}>
                   {s.countUp != null
@@ -383,18 +395,18 @@ export default function IpoPage() {
 
           {/* 中签率 + 三个排行榜 */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
-            {/* 今年中签率 */}
+            {/* 中签目标进度 */}
             <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex flex-col justify-between">
               <div className="flex items-center gap-2 mb-3">
                 <BarChart2 className="w-4 h-4 text-blue-500" />
-                <span className="text-base font-bold text-slate-800 dark:text-slate-200">今年中签率</span>
+                <span className="text-base font-bold text-slate-800 dark:text-slate-200">中签目标进度</span>
               </div>
               <div>
                 <div className="text-5xl font-black text-slate-900 dark:text-white mb-3">88%</div>
                 <div className="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-2">
                   <div className="h-full bg-blue-500 rounded-full transition-all" style={{ width: "88%" }} />
                 </div>
-                <div className="text-sm font-medium text-slate-500 dark:text-slate-400">当前 28 &nbsp;|&nbsp; 目标 32</div>
+                <div className="text-sm font-medium text-slate-500 dark:text-slate-400">记录 28 &nbsp;|&nbsp; 目标 32</div>
               </div>
             </div>
 
@@ -530,7 +542,7 @@ export default function IpoPage() {
                 {
                   icon: "⚖️",
                   title: "法律合规",
-                  items: ["严格遵守证券法，不涉及账户出借", "资金始终在个人证券账户内，公司仅提供配号收集与垫资服务", "收益分配为个人对个人转账，目前无税务风险"],
+                  items: ["向券商核实账户使用要求和配号信息的用途", "资金始终在个人证券账户内，公司仅提供配号收集与垫资服务", "留存结算明细，向专业人员核实相关税务处理"],
                 },
                 {
                   icon: "🔒",

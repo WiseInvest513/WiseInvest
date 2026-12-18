@@ -1,4 +1,4 @@
-import { perkSections } from "./data";
+import { bankServices, perkSections } from "./data";
 import { virtualCardProducts } from "../card/data";
 
 export type OverviewEntry = {
@@ -80,9 +80,9 @@ export const overviewTopics: OverviewTopic[] = [
     id: "banking", title: "银行卡", nav: "办银行卡", description: "香港与海外账户开户指南",
     allHref: "/perk/bank", allLabel: "查看全部银行卡",
     entries: [
-      { id: "hong-kong-bank", title: "香港银行卡", description: "汇丰 · 众安", href: "/perk/bank#hong-kong-bank", action: "查看指南", marks: [{ src: "/images/capital-flow/hsbc-hk.jpeg", name: "HSBC" }, { src: "/images/capital-flow/za-bank.jpeg", name: "ZA Bank" }] },
+      { id: "hong-kong-bank", ...bankServices.hongKong, description: "汇丰 · 众安", marks: [{ src: "/images/capital-flow/hsbc-hk.jpeg", name: "HSBC" }, { src: "/images/capital-flow/za-bank.jpeg", name: "ZA Bank" }] },
+      { id: "witness-account", ...bankServices.witness, description: "网点与申请条件", icon: "document" },
       { id: "overseas-bank", title: "海外账户", description: "汇款与账户服务", href: "/perk/bank#overseas-bank", action: "查看指南", marks: [{ src: "/images/capital-flow/wise.jpeg", name: "Wise" }, { src: "/images/capital-flow/ifast.jpeg", name: "iFAST" }] },
-      { id: "witness-account", title: "见证开户", description: "材料准备与申请流程", href: "/perk/bank#witness-account", action: "查看说明", icon: "document" },
     ],
   },
   {
@@ -116,7 +116,7 @@ export const overviewTopics: OverviewTopic[] = [
 // Search covers the full existing catalogue, not just the few featured entries.
 export const perkSearchEntries: PerkSearchEntry[] = [
   ...perkSections.flatMap((section) => section.subcategories.flatMap((category) => [
-    { id: `${section.slug}-${category.slug}`, title: category.title, category: section.title, keywords: `${section.title} ${category.description}`, href: `/perk/${section.slug}#${category.slug}` },
+    { id: `${section.slug}-${category.slug}`, title: category.title, category: section.title, keywords: `${section.title} ${category.description}`, href: category.service?.href ?? `/perk/${section.slug}#${category.slug}` },
     ...(category.products ?? []).map((product) => ({
       id: `${section.slug}-${product.id}`, title: product.title, category: section.title,
       keywords: `${category.title} ${product.benefit} ${product.description}`,

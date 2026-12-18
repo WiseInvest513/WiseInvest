@@ -34,6 +34,7 @@ import { toast } from "sonner";
 import mobileReadingStyles from "@/components/article-more-actions.module.css";
 import immersiveStyles from "@/components/article-reading-mode.module.css";
 import { ProtectedContentLink, useContentAccessGate } from "@/components/content-access-gate";
+import { WitnessEntry } from "@/components/witness-entry";
 import { ArticleVipFooter } from "@/components/article-vip-footer";
 import { getArticleVipInvitation, getArticleVipReferences } from "@/lib/article-vip-invitation";
 import { ArticleReleaseCountdown, type ArticleLimitedRelease } from "@/components/article-release-countdown";
@@ -801,6 +802,7 @@ export function ArticlesContent({
                 </section>
               )}
 
+              {!effectiveLockedContent && <WitnessEntry articleId={selectedArticle.id} />}
               {!effectiveLockedContent && <ArticleLearningContext key={`learning:${selectedArticle.id}`} articleId={selectedArticle.id} articles={allArticles} seriesContext={seriesContext} />}
 
               <div ref={readingBodyRef} data-reading-body className={cn("mt-6 md:mt-8", immersiveStyles.body, readingStyles.body, effectiveLockedContent && !effectiveLockedContent.previewPercentage && !effectiveLockedContent.readingTrial && "relative max-h-[720px] overflow-hidden")}>

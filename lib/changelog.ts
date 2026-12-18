@@ -1,9 +1,10 @@
 import { getArticleRoute } from "./article-routes";
+import { getTicksHref } from "./home-journeys";
 
 export const CHANGELOG_PATH = "/changelog";
 
-// Through ff6c215. First-parent, non-merge commits since 2026-01-01 in Beijing time.
-export const changelogCommitSnapshot = { count: 362, through: "2026-12-15" };
+// Through e6acd0ad. First-parent, non-merge commits since 2026-01-01 in Beijing time.
+export const changelogCommitSnapshot = { count: 376, through: "2026-12-18" };
 
 export const changelogLabels = {
   site: "主站改版",
@@ -57,6 +58,26 @@ export function formatChangelogDate(date: string, includeYear = true) {
 // Increment the minor number for a selected milestone and the patch number for a maintenance release.
 // Keep records in reverse date order. Dates and commits describe the work, not deployment timestamps.
 export const changelogEntries: readonly ChangelogEntry[] = [
+  {
+    slug: "2026-12-18-ipo-hold-and-witness",
+    date: "2026-12-18",
+    kind: "learning",
+    title: "查新股日历、看名人持仓，读股东信",
+    navigationTitle: "新股、持仓与见证开户",
+    version: "1.12.0",
+    track: "main",
+    summary: "WiseTicks 集中了新股日历、历史表现和季度持仓。看完巴菲特的持仓变化，可以回到 Wise Invest 读股东信。主站也新增了内地见证开户网点查询。",
+    changes: [
+      { type: "release", title: "先看这周有哪些新股截止申购", description: "在 WiseTicks 打开新股日历，顶部就能看到今日申购、本周截止和即将上市的公司。输入公司名或股票代码，可以查发行条款，也可以选几只新股并排比较。", link: { href: getTicksHref("/ipo"), label: "打开新股日历" } },
+      { type: "feature", title: "把首日涨幅和上涨家数放在一起看", description: "按市场和时间段切换月均涨幅、月度胜率和逐只新股三种视图。图表列出有首日表现记录的样本数，方便判断平均值受个别新股影响有多大。支持全屏查看和导出图片。", link: { href: getTicksHref("/ipo/history"), label: "查看新股历史表现" } },
+      { type: "feature", title: "看巴菲特和段永平的组合，上季与本季有什么变化", description: "名人和机构分开浏览。进入个人页，先用圆环图看重仓股占比，再对照两季的仓位和股数变化。想分享某一季的持仓，可以复制链接或导出长图。", link: { href: getTicksHref("/hold"), label: "查看名人持仓" } },
+      { type: "feature", title: "从季度持仓读到历年股东信", description: "大师智慧库收录了巴菲特、芒格、段永平和李录的股东信、演讲、访谈和问答。可以按作者和年份找资料，也可以搜索“能力圈”等关键词，读完再打开相关机构的持仓。", link: { href: "/anthology", label: "进入大师智慧库" } },
+      { type: "feature", title: "不方便赴港，先查所在城市的见证开户网点", description: "对照汇丰、渣打、东亚、恒生和星展的申请条件与费用，按城市筛选网点。预约前可以照着材料清单，向银行确认能否办理和本人到场次数。", link: { href: "/witness", label: "查询见证开户网点" } },
+      { type: "improvement", title: "查完申购日期，再核对打新流程", description: "主站打新页保留 A 股和港股的参与流程、资格和风险说明。需要核对具体公司的申购日程和发行资料时，可以直接打开 WiseTicks 的新股工具。", link: { href: "/ipo", label: "查看打新流程" } },
+      { type: "improvement", title: "沿美股产业链找公司", description: "美股板块可以按产业环节查看相关公司，顺着上下游关系了解它们各自提供的产品和服务。", link: { href: getTicksHref("/stocks?view=sectors"), label: "浏览美股产业链" } },
+      { type: "improvement", title: "在同一处切换比特币和以太坊", description: "在 WiseTicks 的加密分析页切换 BTC 和 ETH，查看对应的行情、历史图表和指标。", link: { href: getTicksHref("/crypto?view=analysis&asset=BTC"), label: "查看加密分析" } },
+    ],
+  },
   {
     slug: "2026-12-15-market-notes-and-questions",
     date: "2026-12-15",

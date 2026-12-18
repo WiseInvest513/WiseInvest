@@ -27,6 +27,8 @@
 
 - **本地**检查受影响页面、内链及对应测试。文章变化需运行 `npm run article:validate` 和 `npm run article:audit`。流程本身用 `node --test tests/seo-review.test.mjs` 回归。
 - **官网**以实际页面、HTTP 状态和站点地图为据。脚本会保留官网与本地的差异，未部署页面返回 404 不会阻止其他检查。命令退出成功不代表这些差异已解决。
+- **文章与文集**使用 `--live` 查看「阅读入口异常」。纳指、汇丰与 Kraken 的普通和系列入口都应只在初始 HTML 的 `head` 中声明一次文章主地址，系列参数供读者返回章节使用。巴菲特股东信、段永平访谈与李录演讲应在关闭 JavaScript 后仍能阅读正文。站点地图按篇或年份收录，不加入收藏、筛选、定位参数和 PDF 查看器。回归运行 `node --test tests/seo-review.test.mjs tests/anthology.test.mjs tests/website-cards.test.mjs`。
+- **跨站入口**旧 IPO 教程在旧站按 `lib/guide-urls.json` 逐条核对永久跳转与最终页面。行情和持仓入口单独验收。切换前先核对 WiseTicks 的 `/ipo`、各市场日历、发行详情、`/hold`、机构和人物页，确认正式域名能直达相应资料，再发布依赖这些链接的主站版本。
 - **收录**使用 `npm run seo:gsc -- inspect --page 'https://www.wise-invest.org/platforms/kraken'` 查单页。必要时把网址替换为受影响的规范页。只读 API 不提交收录。
 - **效果**使用 `npm run seo:gsc -- report --query '搜索词'` 或 `--page '完整网址'` 复查。以实际上线日为界，有完整的可比窗口后再评价点击、展示、点击率及排名。相同定稿日区分数据修订与重复快照。API 不可用时只在 Chrome「Invest（出海账号）」查看官方报表，注明数据来源与缺口。
 

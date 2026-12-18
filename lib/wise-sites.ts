@@ -1,104 +1,39 @@
-// Shared destinations for the website directory, About page and quick switcher.
-export type WiseSite = {
-  name: string;
-  url?: string;
-  desc: string;
-  eyebrow: string;
-  image: string;
-  icon: string;
-  accent: string;
-  accentText: string;
-  accentBorder: string;
-  comingSoon?: boolean;
-};
+import { articleCategoryIcons as icons, articleLibraryIcons } from "./article-icons";
+import { getTicksHref } from "./home-journeys";
 
-export const wiseSites: WiseSite[] = [
+// Shared by the directory and contextual links. Keep the service and the calendar distinct.
+export const wiseDestinations = {
+  ipo: { name: "IPO 新股日历", url: getTicksHref("/ipo"), icon: icons.earnings, desc: "美股、港股与 A 股发行日程" },
+  holdings: { name: "机构与名人持仓", url: getTicksHref("/hold"), icon: icons.strategy, desc: "查披露与季度持仓变化" },
+  industry: { name: "美股产业链", url: getTicksHref("/stocks?view=sectors"), icon: icons.industry, desc: "从产业环节找到相关公司" },
+  crypto: { name: "加密市场", url: getTicksHref("/crypto?view=market"), icon: icons.crypto, desc: "查看行情、市场强弱与清算数据" },
+  funds: { name: "ETF 与基金", url: getTicksHref("/indices"), icon: icons.index, desc: "查申购额度与场内溢价" },
+  research: { name: "投资研究与教程", url: "/articles", icon: articleLibraryIcons.all, desc: "读公司研究、投资入门与实操指南" },
+  anthology: { name: "大师智慧库", url: "/anthology", icon: articleLibraryIcons.series, desc: "按作者读股东信、演讲与访谈" },
+  witness: { name: "见证开户", url: "/witness", icon: icons.bank, desc: "查内地网点与申请条件" },
+  subscription: { name: "集合打新", url: "/ipo", icon: icons.domestic, desc: "了解参与流程、资格和风险" },
+  banks: { name: "银行开户", url: "/perk/bank", icon: icons.transfers, desc: "比较银行账户与办理方式" },
+} as const;
+
+export const wiseSites = [
   {
-    name: "Wise VIP",
-    url: "https://vip.wise-invest.org/join",
-    desc: "VIP 社群、研究内容与专属工具，符合条件可免费加入",
-    eyebrow: "会员中心",
-    image: "/images/websites/wise-vip-silver.webp",
-    icon: "/images/articles/category-icons/VIP-ivory.webp",
-    accent: "#b78a35",
-    accentText: "text-amber-700",
-    accentBorder: "group-hover:border-amber-400/70",
+    name: "WiseTicks", url: getTicksHref("/"), icon: "/images/footer/wiseticks-icon.svg",
+    desc: "市场数据与投资工具",
+    links: [wiseDestinations.ipo, wiseDestinations.holdings, wiseDestinations.industry, wiseDestinations.crypto, wiseDestinations.funds],
   },
   {
-    name: "WiseTicks",
-    url: "https://www.wise-etf.com/",
-    desc: "ETF 指数投资",
-    eyebrow: "指数配置",
-    image: "/images/websites/wise-etf-silver.webp",
-    icon: "/images/footer/wiseticks-icon.svg",
-    accent: "#0284c7",
-    accentText: "text-sky-700",
-    accentBorder: "group-hover:border-sky-400/70",
+    name: "Wise Invest", url: "/", icon: "/images/brand/wise-orbit-icon-512.png",
+    desc: "研究文章与开户服务",
+    links: [wiseDestinations.research, wiseDestinations.anthology, wiseDestinations.witness, wiseDestinations.subscription, wiseDestinations.banks],
   },
   {
-    name: "Wise IPO",
-    url: "https://www.wise-ipo.com/",
-    desc: "港美 A 股 IPO 信息",
-    eyebrow: "新股情报",
-    image: "/images/websites/wise-ipo-silver.webp",
-    icon: "/images/articles/category-icons/earnings-ivory.webp",
-    accent: "#be4b67",
-    accentText: "text-rose-700",
-    accentBorder: "group-hover:border-rose-400/70",
+    name: "Wise VIP", url: "https://vip.wise-invest.org/join", icon: icons.VIP,
+    desc: "会员权益、研究与社群讨论", links: [],
   },
   {
-    name: "Wise Chain",
-    url: "https://chain.wise-invest.org/",
-    desc: "热门产业链数据",
-    eyebrow: "产业链数据",
-    image: "/images/websites/wise-chain-silver.webp",
-    icon: "/images/articles/category-icons/industry-ivory.webp",
-    accent: "#0e7490",
-    accentText: "text-cyan-700",
-    accentBorder: "group-hover:border-cyan-400/70",
+    name: "Wise SIM", url: "https://www.wise-sim.org/", icon: icons.simcard,
+    desc: "海外手机卡选购与订单查询", links: [],
   },
-  {
-    name: "Wise Crypto",
-    url: "https://crypto.wise-invest.org/",
-    desc: "BTC / ETH 行情与交易工具",
-    eyebrow: "加密市场",
-    image: "/images/websites/wise-crypto-silver.webp",
-    icon: "/images/articles/category-icons/crypto-ivory.webp",
-    accent: "#a97919",
-    accentText: "text-amber-700",
-    accentBorder: "group-hover:border-amber-400/70",
-  },
-  {
-    name: "Wise Sim",
-    url: "https://www.wise-sim.org/",
-    desc: "手机卡购买平台",
-    eyebrow: "全球通信",
-    image: "/images/websites/wise-sim-silver.webp",
-    icon: "/images/articles/category-icons/simcard-ivory.webp",
-    accent: "#0f766e",
-    accentText: "text-teal-700",
-    accentBorder: "group-hover:border-teal-400/70",
-  },
-  {
-    name: "Wise Witness",
-    url: "https://www.wise-witness.com/",
-    desc: "见证开户平台",
-    eyebrow: "远程认证",
-    image: "/images/websites/wise-witness-silver.webp",
-    icon: "/images/articles/category-icons/bank-ivory.webp",
-    accent: "#7c5eb0",
-    accentText: "text-violet-700",
-    accentBorder: "group-hover:border-violet-400/70",
-  },
-  {
-    name: "Wise Hold",
-    url: "https://www.wise-hold.com/",
-    desc: "长期持有策略",
-    eyebrow: "长期复利",
-    image: "/images/websites/wise-hold-silver.webp",
-    icon: "/images/articles/category-icons/strategy-ivory.webp",
-    accent: "#047857",
-    accentText: "text-emerald-700",
-    accentBorder: "group-hover:border-emerald-400/70",
-  },
-];
+] as const;
+
+export type WiseSite = (typeof wiseSites)[number];

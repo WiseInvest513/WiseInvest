@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { WitnessEntry } from "@/components/witness-entry";
 import { VipBenefitsCard } from "@/components/vip-benefits-card";
 import { ArrowRight, BookOpen, ChevronRight, Compass, Landmark, ListChecks } from "lucide-react";
 import { getArticleRoute } from "@/lib/article-routes";
@@ -53,6 +54,7 @@ export function PlatformCollectionPage({ collection }: { collection: PlatformCol
       </div>
       <p>{collection.description}</p>
     </header>
+    {collection.slug === "hong-kong-banks" && <WitnessEntry />}
     <PlatformCompare key={collection.slug} options={products.map((product, i) => ({
       ...collection.comparisons[i],
       name: product.name,

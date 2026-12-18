@@ -6,6 +6,7 @@ import {
   getMarketDayPath, getMarketDaySpotlight, getMarketEventLabel, marketDays, marketDayPreviews,
   MARKET_CALENDAR_VIP_URL, type MarketCalendarWeek,
 } from "@/lib/market-calendar";
+import { wiseDestinations } from "@/lib/wise-sites";
 import { CalendarGrid } from "./calendar-grid";
 import { MarketSwitch } from "../market-switch";
 import { StoryList } from "../daily/story-list";
@@ -152,7 +153,10 @@ function WeeklyAgenda({ calendar, week }: { calendar: Calendar; week: MarketCale
       </div>
       <div className={styles.row}>
         <p className={styles.muted}>时间按北京时区显示，盘前、盘后指美股交易时段。日程以发布机构或公司公告为准。</p>
-        <a className={styles.link} href="https://www.wise-etf.com/stocks/earnings">WiseTicks 美股财报日历 <ArrowUpRight size={14} /></a>
+        <nav className={styles.nav} aria-label="WiseTicks 市场日历">
+          <a href="https://www.wise-etf.com/stocks/earnings">美股财报日历 <ArrowUpRight size={14} /></a>
+          <a href={wiseDestinations.ipo.url}>IPO 新股日历 <ArrowUpRight size={14} /></a>
+        </nav>
       </div>
     </section>
   );

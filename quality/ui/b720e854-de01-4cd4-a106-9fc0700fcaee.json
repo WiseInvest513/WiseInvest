@@ -1,0 +1,49 @@
+{
+  "version": 2,
+  "skill": "5f4e9c21045aa7b382d349aa918b81ffd641eff679e36a05eda5ef2165e6b9bf",
+  "plan": {
+    "route": "/anthology",
+    "scene": "reading",
+    "reference": "app/articles/articles-content.tsx",
+    "files": [
+      "app/anthology/page.tsx",
+      "app/anthology/library.tsx",
+      "app/anthology/reader.tsx"
+    ],
+    "focus": "直接打开资料时，先看到作者、篇名和本篇原文，年份与原有选中状态一致。",
+    "action": "切换到同卷另一年份，读对应原文，再返回带筛选和页码的文集。",
+    "palette": "沿用原有浅色纸面和深色阅读主题，蓝色只标记可点击和当前选中项。",
+    "artwork": "保留原文插图及替代文字，正文先呈现，图按阅读位置加载，不加新封面。",
+    "mobile": "文集全文入口直接呈现当前篇，窄屏保留目录折叠、字号、分享和返回。"
+  },
+  "observations": {
+    "hierarchy": "打开李录文集后，首屏可见《李录 2026 年哥伦比亚演讲：原文与导读》、对谈背景和“先读什么”，正文随首屏返回。",
+    "colors": "浅色用深墨标题、蓝色返回与目录入口，金色标出当前文集与篇目。深色下标题和正文保持清晰，次要信息以灰色区分。",
+    "graphics": "保留作者头像和阅读操作图标，导读无额外封面。2016 年信中原图滚到对应位置后成功解码为 1386 × 1338。",
+    "responsive": "桌面左栏可查同作者资料，手机 390 和 320 宽直接进入标题与正文，工具栏留在顶部，没有横向溢出。1280 宽深色下选中行与正文字号清晰。",
+    "interaction": "手机打开本篇目录后能跳到“先读什么”。从 2022 切到 2023 年，标题与地址年份一致，返回文集仍为巴菲特股东信筛选并定位到所选卷。",
+    "comparison": "与同宽的纳指系列文章对照，桌面保留左侧选文和顶部返回，手机把目录收起。智慧库无需系列进度与课程准备信息，标题后直接读导读。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "hash": "d6be196c8e3123a5d5faa3da8a6447e169f453e38770b6098e74a6436a2032de"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "d50f7360658f93a5f9c933fc1e6977d15e8a4a3d44ca7795641fc2f02c4b1333"
+    },
+    "dark": {
+      "width": 1280,
+      "height": 820,
+      "hash": "20f74624cc9e59d48543bcaaf2aa5c94b79ddb0641194943e52f79ac1ff6b248"
+    }
+  },
+  "files": {
+    "app/anthology/page.tsx": "e0029ba5a3f5afae73a89cfa6c29617874cdb63bf08e30037fb6842bfc477f76",
+    "app/anthology/library.tsx": "bd151e67204f62321771f00e0a72301f1d8d8a17c1f06d96ffe05657463887ec",
+    "app/anthology/reader.tsx": "6b6c41e614219dc672c8b120e06b63bca4dfed13da80f04fd17561dacd00574f"
+  }
+}

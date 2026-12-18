@@ -1,0 +1,54 @@
+{
+  "version": 2,
+  "skill": "5f4e9c21045aa7b382d349aa918b81ffd641eff679e36a05eda5ef2165e6b9bf",
+  "plan": {
+    "route": "/witness",
+    "scene": "benefits",
+    "reference": "app/perk/[section]/section-intro.tsx",
+    "files": [
+      "app/witness/page.tsx",
+      "app/witness/witness.module.css",
+      "app/witness/witness-contact.tsx",
+      "app/witness/bank-comparison.tsx",
+      "app/witness/harbour.tsx"
+    ],
+    "focus": "不便赴港的读者先看内地见证申请的路径和两个入口，再按五家银行的真实标志比较具体服务、预约条件和网点记录。",
+    "action": "点查内地网点直接按城市查询，或从银行方案带入银行筛选。保留五个锚点、查询网址及后退，企业微信由读者主动打开。",
+    "palette": "主站浅底和暗色正文上方铺深墨蓝主题区，香槟金仅强调见证开户、主操作和线条，白色方案区沿用主站纸面和蓝色链接，渠道费用与资格分列。",
+    "artwork": "以维港天际线和港湾倒影指明香港场景，金色细线呼应旧站，画面右上保留指定品牌原图。银行使用可核对的真实标志，条件和网点数配文字。",
+    "mobile": "窄屏保留精简标题、查询和咨询双入口，五家银行改成逐行对照，条件、支行、无匹配状态均换行。按真实最长教程名验收 320 至 1440 像素。",
+    "secondReference": "app/platforms/platform-collection.tsx"
+  },
+  "observations": {
+    "hierarchy": "桌面首屏先读到香港银行见证开户、申请地点和审批方，金色查询键与企业微信并排。五行原有折叠项改成五列银行，切换服务、预约核对和渠道旧记录时五家标志位置一致。",
+    "colors": "深墨蓝横幅与主站顶栏直接相接，香槟金强调见证开户和网点主操作。对比和查询沿用主站正文与链接色，深色下选中项为金底深字，银行标志保留白色衬底。",
+    "graphics": "维港天际线、帆船与水面倒影示意香港，画面右上完整保留品牌原图，图案边缘已做渐隐。汇丰、渣打、东亚、恒生、星展的五个官网标志均已在实际页面核对。",
+    "responsive": "1440 像素桌面首屏展示五家服务和查询栏，390 与 320 像素手机保留双入口和首家银行主要条件。965 像素平板改为横行以容纳优越理财家庭账户。银行名、网点、最长教程名以及亮暗模式均实拍检查，无整页横向溢出。",
+    "interaction": "实测键盘切换对比、广州五家记录、东亚支行、星展城市记录及乌鲁木齐空结果。清空与后退恢复筛选，五个锚点、常见问题、四篇教程和福利页往返可用。企业微信首次点击才载入，四组视图本机均能识别官方域名。",
+    "comparison": "与旧站同宽实拍对照，延续墨蓝和金色宋体标题，撤下无依据成功率与人数。参照主站券商福利的横向主题区与产品对比的标志定位方式，原目录表单下移，先让人看出各行的受理差异。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 990,
+      "hash": "f41e29b88c74081386bfc99ba13222247fd00b347279c4e0020f327f7b8b72f5"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "0dcd2a66d12e38585c6e896bdebfda39b260475094c89b0c38dd1450e3048beb"
+    },
+    "dark": {
+      "width": 1440,
+      "height": 990,
+      "hash": "81d6ce4845455ee3cd51d05ba8453a31a4bc37cc97768396bc496c75936472a8"
+    }
+  },
+  "files": {
+    "app/witness/page.tsx": "bdfa226cc36a9ce84c82ce652a44817f3989fd9b5f5bdb994047635baf8d1ef0",
+    "app/witness/witness.module.css": "544be7fd4104ee73bf3effef9c26af30f63df5c905970eacd912cfc1254ec356",
+    "app/witness/witness-contact.tsx": "09b817fec7eb4ae3a596c4644d0ee3e17190833aabbbfbd531ea447e35cb6f06",
+    "app/witness/bank-comparison.tsx": "4d44ebe16687f231b59179debe831841130d7d218aaa50bf53ad7d9afb7aa5e7",
+    "app/witness/harbour.tsx": "daff5e6a2b111bbe1660e56924a949c03e3f0ade93b5a88c0bfa1f482ed47bb9"
+  }
+}
