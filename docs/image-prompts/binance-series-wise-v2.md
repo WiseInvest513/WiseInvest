@@ -1,7 +1,7 @@
 # 币安系列封面 · Wise 银白玻璃版
 
 - 生成方式：内置 image_gen。
-- PNG：`public/images/articles/series/binance-wise-cover-v2.png`
+- PNG：`assets/source-images/article-series/binance-wise-cover-v2.png`
 - WebP：`public/images/articles/series/binance-wise-cover-v2.webp`
 - 实际尺寸：1672 × 941，约 16:9；未拉伸。
 - 风格参考：`public/images/articles/crypto/binance-guide-cover.webp`

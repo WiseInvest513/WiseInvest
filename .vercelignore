@@ -8,3 +8,11 @@
 # 排除日志和缓存
 *.log
 .cache/
+
+# Originals and working copies belong in Git, not the production build.
+# Anchor the editorial tree so /public/content/articles stays publishable.
+/assets/source-images/
+/content/articles/**/*.jpg
+/content/articles/**/*.jpeg
+/content/articles/**/*.png
+/content/articles/**/*.webp

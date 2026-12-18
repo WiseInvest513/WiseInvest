@@ -1,8 +1,8 @@
 # 加密货币基础入门 · 文章中心系列封面
 
 - 方式：内置 image_gen，跟随已确认的币安封面与小尺寸圆角品牌标识。
-- 参考：`public/images/articles/series/binance-wise-cover-v3.png`、`public/images/brand/wise-invest-signature.png`。
-- 输出：`public/images/articles/series/crypto-basics-wise-v2.png` 与同名 `.webp`。
+- 参考：`assets/source-images/article-series/binance-wise-cover-v3.png`、`public/images/brand/wise-invest-signature.png`。
+- 输出：`assets/source-images/article-series/crypto-basics-wise-v2.png` 与 `public/images/articles/series/crypto-basics-wise-v2.webp`。
 - 实际尺寸：1672 × 941，约 16:9；WebP 102,994 字节，未拉伸。
 - 用途：文章中心系列卡片，保留完整横图，不裁掉右上角标识。
 

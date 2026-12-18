@@ -3,8 +3,8 @@ import { getTicksHref } from "./home-journeys";
 
 export const CHANGELOG_PATH = "/changelog";
 
-// Through e6acd0ad. First-parent, non-merge commits since 2026-01-01 in Beijing time.
-export const changelogCommitSnapshot = { count: 376, through: "2026-12-18" };
+// Through 25f8c2b9. First-parent, non-merge commits since 2026-01-01 in Beijing time.
+export const changelogCommitSnapshot = { count: 377, through: "2026-12-19" };
 
 export const changelogLabels = {
   site: "主站改版",
@@ -58,6 +58,21 @@ export function formatChangelogDate(date: string, includeYear = true) {
 // Increment the minor number for a selected milestone and the patch number for a maintenance release.
 // Keep records in reverse date order. Dates and commits describe the work, not deployment timestamps.
 export const changelogEntries: readonly ChangelogEntry[] = [
+  {
+    slug: "2026-12-19-image-loading",
+    date: "2026-12-19",
+    kind: "site",
+    title: "减小教程截图和工具图标的下载量",
+    navigationTitle: "图片加载与品牌标识",
+    version: "1.12.1",
+    track: "maintenance",
+    summary: "开户教程保留可放大的步骤截图，WiseTicks 学习页和购买路径改用小尺寸图标。资金地图与购买路径也统一了币安标识。",
+    changes: [
+      { type: "improvement", title: "保留教程截图的原始尺寸", description: "压缩部分银行、券商和支付卡教程的操作截图。点开图片，仍然可以放大核对表单和按钮上的文字。", link: { href: "/articles", label: "打开文章中心" } },
+      { type: "improvement", title: "减小学习页和购买路径的图片", description: "WiseTicks 的分类图标按显示尺寸加载。页脚先显示公众号缩略图，点开后再加载高清二维码。", link: { href: getTicksHref("/tools?view=paths&category=stocks"), label: "查看购买路径" } },
+      { type: "fix", title: "更正币安标识", description: "资金地图和 WiseTicks 的相关入口统一使用币安国际站标识，去掉误用的美国站图标。", link: { href: "/roadmap/fund-flow", label: "打开资金地图" } },
+    ],
+  },
   {
     slug: "2026-12-18-ipo-hold-and-witness",
     date: "2026-12-18",

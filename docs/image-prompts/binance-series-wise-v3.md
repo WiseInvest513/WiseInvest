@@ -1,7 +1,7 @@
 # 币安系列封面 · 小尺寸圆角标识
 
 - 生成方式：内置 image_gen，针对 v2 的局部编辑，沿用 Wise 银白玻璃风格。
-- PNG：`public/images/articles/series/binance-wise-cover-v3.png`
+- PNG：`assets/source-images/article-series/binance-wise-cover-v3.png`
 - WebP：`public/images/articles/series/binance-wise-cover-v3.webp`
 - 实际尺寸：1671 × 941（约 16:9）；WebP 84,222 字节，未拉伸。
 - 修改范围：右上角标识缩小、增加圆角与留白；标题、手机、玻璃卡片及主体构图保持原样。
