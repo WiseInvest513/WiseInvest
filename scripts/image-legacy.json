@@ -1,0 +1,151 @@
+{
+  "formats": {
+    "public/content/articles/PREDICT/07-video-tutorial.png": "4e7d73cb44fb11e06dc416358ebee616bb5e6cfa8f3a3ae8a6ed44f3c9dafe91",
+    "public/content/articles/PREDICT/08-supertrend.png": "953debe0f72063a6d0bb1488f259ba8bb95c0b8c87fb2b52002d8cedf177fa2f",
+    "public/content/articles/PREDICT/09-qqe-confirmation.png": "d955d397c617b6d9479f915f0b9c104c90c907a37441f12cc4dad55950b339fd",
+    "public/content/articles/PREDICT/10-community-discussion.png": "3229f5a522a64c83559e3f628d4e77c2b08d5bac8e5b9b19d09f7cd2405cd676",
+    "public/content/articles/PREDICT/11-community-indicators.png": "44099a046d2b5c0a6e2a7ae81f8bfa70f16d3708e7f18c68c2896f3cd4d23abb",
+    "public/content/articles/PREDICT/12-community-result.png": "5d02be4f1dfe9437c2b208cacf452ccc25c6ecd03ac3d01b1d1dc782eb351869",
+    "public/content/articles/bank/建行亚洲/12.png": "9bb019a3b039116e524bf2809ff8e46bd6075ccc967fc5024628e76f7b9b4c94",
+    "public/content/articles/bank/建行亚洲/14.png": "5338e44d68430cbcec1e917a760310ea5568fb27028aa4ddc9b69cad72efc2d8",
+    "public/content/articles/bank/汇立银行/17.png": "977be17ea795523e773fdf27cad1c77077760bb93ce30f351f3e37eb5e70e6c7",
+    "public/content/articles/broker/IBKR/1.png": "0f6f46f440a22e7fc6bb20a8e7563f28320666c926e90982b2b8347ae36897f6",
+    "public/content/articles/broker/IBKR/21.png": "776be3e60611d89dc7db280fd47d49e79134e3370cb0c20e1b4d56247cf824f5",
+    "public/content/articles/broker/致富/1.jpeg": "bcdb3f7bb8ff40667f484578d46fe98b39cc1c189ac8f1011ddd62850c927861",
+    "public/content/articles/broker/致富/6.jpeg": "7683d0a00dcc975e05f7e17ae9e69b1c8c045c5c1b2baa932dce0ff0d9fb5a2d",
+    "public/content/articles/crypto/Bitget/22.png": "6ba05259324f439cb5b0f0c5384fa143e90866e7e5bd2697a921f58e8f40ca79",
+    "public/content/articles/crypto/bybit/1.png": "8b1627d2877078932415900b28e275d91cba65415031f4f978089a0b50110827",
+    "public/content/articles/crypto/bybit/2.png": "a4f108426ca0ba45fe6ca897e32f6bdc1cf050b25dee0afcf0c2a3091bebd0e0",
+    "public/content/articles/crypto/okx/1.png": "bb83dfa66d7561eed749bdadd8d7eddc867423042a922b7ce1af7a334d3a124f",
+    "public/content/articles/crypto/okx/2.png": "ebe14492dbff065e3556d3f2275b05dd1946bc55efb09e6fcee2c750d076710e",
+    "public/content/articles/crypto/okx/3.png": "db452a6b6dc5cb26ebc78b46e902536caf56906a0c3c1870276a9ec4ded181b1",
+    "public/content/articles/simcard/xesim/10.jpeg": "2a0387efcef7b4fac7113b29cda4526a6dff6f875f6c0cb60d3a66b3ad0ead88",
+    "public/content/articles/simcard/xesim/3.jpeg": "3ae513d5515cb8ca736bb0029d563c88fcc894650d55275ce6ee3637747e4a59",
+    "public/content/articles/simcard/xesim/9.jpeg": "f41be410bb3a8e2a1df8716ef38151021b6cfde3edd5545b99b06457bfe3fffa",
+    "public/content/articles/vcard/StarryBlu/0.png": "cad87be2ed01f90de05e82f263fcbcca190f87a4b70a837528f192efaf0aed0e",
+    "public/images/vip/history/avgo-discussion.png": "55783fcb7edce116c825608c90ce86a91f9dcf1bd883e8fd602d48911be960c1",
+    "public/images/vip/history/avgo-feedback.png": "da45e707c63a3f74417bbfb3be1f4142bab5710023209d76cc40f983e65015aa",
+    "public/images/vip/history/btc-feedback-one.png": "30e64b1786f98a98cc6d5e643d5b53964211bbe9efe67a2eb0665b16d4975494",
+    "public/images/vip/history/btc-feedback-two.png": "c4536b565eeb9614b5b0581f063fdad01b85651b358670cf1c5c52cf2513dbf5",
+    "public/images/vip/history/market-followup.png": "4e01cc9a64e7e5313f045d4e5701f4e681cfc4045c806d1e299028edeea05f3d",
+    "public/images/vip/history/mrvl-discussion.png": "77ff2cf72a56cd2e92398641261d686bc63cf309c13472458fc43184481dcba0",
+    "public/images/vip/history/results-feedback.png": "b480e1d05d76c470efc763913e323942d27cccbeb110d4fc3afaf6f03d9e52a6",
+    "public/images/vip/profits/avgo-108.png": "75022e5ab15a1c4469658acf032b039e1c71e27182cd981736b5c3f95c0b8225",
+    "public/images/vip/profits/be-230.png": "6285106d34581990082c95d87f15e68f217549b36d072c437b7cfe841f10e234",
+    "public/images/vip/profits/be-99.png": "8a28248241366c2252fa0621d07b4397aec9ebfbff2ccf8b2eb52ba8b65b9f47",
+    "public/images/vip/profits/giggle-140.png": "4e673731d1d1fb30b2ac92835c26a45b1810f354563c4d001c378191c4b02c41",
+    "public/images/vip/profits/hype-50.png": "2534934124e123f7003f037998db45c9235196ceb6b788bee788ab4819c6cf47",
+    "public/images/vip/profits/intc-128.png": "7b6cf4706ca4ad711da67c5b045d4ec993471a8b2f45966c680824182cb02634",
+    "public/images/vip/profits/mrvl-112.png": "8b7d5bda840de13aae3ba4615c90afb78ca73d35e045629a5d0c9fbf442927d7",
+    "public/images/vip/profits/mu-235.png": "ee6c9b520b030b0064fff5de7e8d441a720a8664486fd47a9d6257661b5cd28e",
+    "public/images/vip/profits/nvda-103.png": "0fc39c698025b76ee8709cf56de8f2ebf299567b5f0316cdc4ec60864fc42230",
+    "public/images/vip/profits/sndk-110.png": "b4255e4650cc9fe66644aee1eba01eda28a4363ac9756973314b536fd4ec1f76",
+    "public/images/vip/profits/sndk-50.png": "5b5e623d89886b221ff02d12e045622a05ab177b93bd5f07d09368d0d36ff6ca",
+    "public/images/vip/profits/soxl-174.png": "daaeb3153fb509807975914c036a87509b79998e41edea8743398f57ce440bdb",
+    "public/images/vip/profits/tqqq-262.png": "7dd95b0aa888eafe3f2e7683f8247a5dd847ed7f052c57480936ba63e8d34ffd",
+    "public/images/微信图片520.png": "3c383150d77544a29ef7316428306e4e3b7951e2ffb5d5f5a7c5e6827c76f268",
+    "public/电报图片.png": "b3f572df22ef45863efd42c8c4f88b8fa8e62932a19e3706dd3950f9293df611"
+  },
+  "aliases": [
+    [
+      "public/content/articles/OnChain/StableStock/6.png",
+      "public/content/articles/domestic/meigu/8.png"
+    ],
+    [
+      "public/content/articles/ai/easyclaw-ai-research-system/01-figure.jpg",
+      "public/content/articles/ai/easyclaw-ai-research-system/15-figure.jpg"
+    ],
+    [
+      "public/content/articles/broker/BBAE/5.webp",
+      "public/images/articles/qqq-buying-walkthrough/24-bbae-invitation.webp"
+    ],
+    [
+      "public/content/articles/broker/fuxing/13.png",
+      "public/content/articles/broker/复星入金/14.png"
+    ],
+    [
+      "public/content/articles/crypto/Bitget/3.webp",
+      "public/images/articles/qqq-buying-walkthrough/27-bitget-registration.webp"
+    ],
+    [
+      "public/content/articles/crypto/biance/1.webp",
+      "public/images/articles/qqq-buying-walkthrough/25-binance-original-registration.webp"
+    ],
+    [
+      "public/content/articles/domestic/hk-us-guide/草料图片.png",
+      "public/草料图片.png"
+    ],
+    [
+      "public/content/articles/index/基金美股教程/1.png",
+      "public/content/articles/index/纳指:标普购买实操/3.png"
+    ],
+    [
+      "public/content/articles/index/基金美股教程/2.png",
+      "public/content/articles/index/纳指:标普购买实操/4.png",
+      "public/content/articles/index/被动成为百万富翁/4.png"
+    ],
+    [
+      "public/content/articles/simcard/giffgaff/21.webp",
+      "public/content/articles/simcard/xesim/12.webp"
+    ],
+    [
+      "public/favicon-32.png",
+      "app/favicon.png"
+    ],
+    [
+      "public/images/articles/category-icons/all-ivory.webp",
+      "public/images/articles/category-icons/offers-ivory.webp"
+    ],
+    [
+      "public/images/articles/category-icons/companies-ivory.webp",
+      "public/images/articles/category-icons/series-ivory.webp"
+    ],
+    [
+      "public/images/articles/category-icons/earnings-ivory.webp",
+      "public/images/articles/category-icons/reading-ivory.webp"
+    ],
+    [
+      "public/images/capital-flow/bit.jpeg",
+      "public/images/registration/bit.jpeg"
+    ],
+    [
+      "public/images/capital-flow/bitget-wallet.jpeg",
+      "public/images/capital-flow/bitget.jpeg",
+      "public/images/perks/bitget-wallet-card.jpeg"
+    ],
+    [
+      "public/images/capital-flow/biyapay.jpeg",
+      "public/images/perks/biyapay-card.jpeg"
+    ],
+    [
+      "public/images/capital-flow/bybit.jpeg",
+      "public/images/perks/bybit-card.jpeg"
+    ],
+    [
+      "public/images/capital-flow/safepal.jpeg",
+      "public/images/perks/safepal-card.jpeg"
+    ],
+    [
+      "public/images/capital-flow/starryblu.jpeg",
+      "public/images/perks/starryblu-card.jpeg"
+    ],
+    [
+      "public/images/footer/wiseticks-icon.svg",
+      "public/wise-invest-icon-silver.svg",
+      "public/wise-invest-icon.svg",
+      "app/icon.svg"
+    ],
+    [
+      "public/images/perks/gate-card.jpg",
+      "public/images/registration/gate.jpg"
+    ],
+    [
+      "public/images/perks/mexc-card.jpg",
+      "public/images/perks/mexc.jpg"
+    ],
+    [
+      "public/images/perks/mp-chat.png",
+      "public/images/registration/mp.png"
+    ]
+  ]
+}

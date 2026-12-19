@@ -209,6 +209,10 @@ export function validateArticle({ raw, file, root, peers = [], strict = false, r
       issues.push(issue('image.protocol', `图片使用了不支持的地址：${src}`, undefined, editorial));
       continue;
     }
+    if (!src.startsWith('/') && !src.startsWith('./')) {
+      issues.push(issue('image.relative', '正文相对图片地址须以 ./ 开头 ' + src));
+      continue;
+    }
     const imageUrl = src.startsWith('/') ? src : `/content/articles/${base}/${src.replace(/^\.\//, '')}`;
     const imagePath = localAsset(root, imageUrl);
     if (!imagePath || !fs.existsSync(imagePath) || !fs.statSync(imagePath).isFile()) issues.push(issue('image.missing', `正文图片不存在或路径无效：${src}`, undefined, editorial));

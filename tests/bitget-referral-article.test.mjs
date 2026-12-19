@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { createTsLoader } from './helpers/load-ts-module.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
@@ -69,4 +71,18 @@ test('existing guide and FAQ link to the full article and use the same closure r
   assert.match(guide, /href=\"https:\/\/www\.bitget\.com\/support\/articles\/12560603807406\"/);
   assert.doesNotMatch(guide, prematureRegistration);
   assert.match(article, /summary: .*官方客服查原 UID.*核对原账户的邀请关系/);
+});
+
+test('rendered Bitget panel and search FAQ both distinguish review and re-registration', () => {
+  const load = createTsLoader({ './guide.module.css': {}, './editorial-surface.module.css': {} });
+  const html = renderToStaticMarkup(load('app/guide/exchange-referral/page.tsx').default());
+  const faq = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
+  const answer = faq.mainEntity.find(item => item.name.startsWith('Bitget')).acceptedAnswer.text;
+  const panel = html.match(/<article\b[^>]*>[\s\S]*?<\/article>/g).find(text => text.includes('>Bitget<'));
+  for (const text of [panel, answer]) {
+    assert.match(text, closureReview);
+    assert.match(text, registrationWait);
+    assert.doesNotMatch(text, prematureRegistration);
+  }
+  assert.ok(panel.includes('href="/articles/crypto/bitget-referral-code-changes?series=exchange-referral"'));
 });

@@ -20,6 +20,7 @@ test('normal npm build stops before image indexing/build when article prerequisi
     prebuild: scripts.prebuild,
     'article:validate': scripts['article:validate'],
     'article:discovery-check': 'node probe.mjs discovery',
+    'images:check': 'node probe.mjs image-gate',
     'article:images': 'node probe.mjs images',
     'calendar:validate': 'node probe.mjs calendar',
     build: 'node probe.mjs build',
@@ -61,5 +62,5 @@ test('normal npm build stops before image indexing/build when article prerequisi
   write(fields);
   const complete = build();
   assert.equal(complete.status, 0, complete.stdout + complete.stderr);
-  assert.deepEqual(fs.readFileSync(path.join(root, 'stages.txt'), 'utf8').trim().split('\n'), ['routes', 'discovery', 'images', 'calendar', 'build']);
+  assert.deepEqual(fs.readFileSync(path.join(root, 'stages.txt'), 'utf8').trim().split('\n'), ['routes', 'discovery', 'image-gate', 'images', 'calendar', 'build']);
 });

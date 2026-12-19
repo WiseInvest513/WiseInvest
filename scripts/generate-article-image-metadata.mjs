@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 
-import { readFile, readdir, writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
+import { articleImages } from "./article-image-urls.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -13,31 +14,7 @@ const contentRoot = path.join(projectRoot, "content/articles");
 const publicRoot = path.join(projectRoot, "public");
 const outputPath = path.join(projectRoot, "lib/article-image-metadata.json");
 
-async function markdownFiles(directory) {
-  const entries = await readdir(directory, { withFileTypes: true });
-  const files = [];
-  for (const entry of entries) {
-    const filename = path.join(directory, entry.name);
-    if (entry.isDirectory()) files.push(...await markdownFiles(filename));
-    else if (entry.isFile() && /\.mdx?$/.test(entry.name)) files.push(filename);
-  }
-  return files.sort();
-}
-
-const urls = new Set();
-for (const filename of await markdownFiles(contentRoot)) {
-  const content = await readFile(filename, "utf8");
-  const basePath = path.relative(contentRoot, path.dirname(filename)).split(path.sep).join("/");
-  // Match the Markdown image syntax supported by the article renderer.
-  for (const match of content.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)) {
-    const source = match[1];
-    if (/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(source)) continue;
-    const url = source.startsWith("/")
-      ? source
-      : `/content/articles/${basePath}/${source.replace(/^\.\//, "")}`;
-    urls.add(url);
-  }
-}
+const urls = (await articleImages(contentRoot)).keys();
 
 const metadata = {};
 let skipped = 0;
@@ -57,7 +34,7 @@ for (const url of [...urls].sort()) {
     // Browsers apply EXIF rotations before calculating an image's aspect ratio.
     metadata[pathname] = orientation >= 5 && orientation <= 8 ? [height, width] : [width, height];
   } catch {
-    // Existing missing or unsupported assets must not prevent a site build.
+    // Allow unfinished local previews. Production checks all paths before indexing.
     skipped++;
   }
 }

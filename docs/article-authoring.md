@@ -134,7 +134,7 @@ finalize 再次校验后才创建 `content/articles/` 下的正式文章，并�
 
 ## 构建门禁与旧稿兼容
 
-`npm run build` 的 `prebuild` 首先执行 `npm run article:validate`，失败时不会继续生成图片索引或生产构建。Vercel 当前使用同一个 `npm run build` 命令。编辑中的草稿不在发表目录，故不会拖垮正常预览；有 ID 的正式文章不能靠缺字段或损坏 frontmatter 隐身绕过检查。
+`npm run build` 的 `prebuild` 首先执行 `npm run article:validate`，失败时不会继续生成图片索引或生产构建。构建在刷新图片索引前执行[图片检查](image-delivery.md)。单独检查运行 `npm run images:check`。Vercel 当前使用同一个 `npm run build` 命令。编辑中的草稿不在发表目录，故不会拖垮正常预览；有 ID 的正式文章不能靠缺字段或损坏 frontmatter 隐身绕过检查。
 
 全库模式阻止必需字段、导读缺项/重复/已知套话及基础资源问题。新稿写入 `authoringVersion: 2`，构建时也检查正文 H2 的全角问号。实质改稿确认各个 H2 后切换到版本 2。未改写的历史文章沿用原校验规则。通过脚本后仍需逐篇审题。
 

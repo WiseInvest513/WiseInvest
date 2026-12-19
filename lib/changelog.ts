@@ -3,8 +3,8 @@ import { getTicksHref } from "./home-journeys";
 
 export const CHANGELOG_PATH = "/changelog";
 
-// Through 25f8c2b9. First-parent, non-merge commits since 2026-01-01 in Beijing time.
-export const changelogCommitSnapshot = { count: 377, through: "2026-12-19" };
+// Through 25315b1a. First-parent, non-merge commits since 2026-01-01 in Beijing time.
+export const changelogCommitSnapshot = { count: 379, through: "2026-12-19" };
 
 export const changelogLabels = {
   site: "主站改版",
@@ -58,6 +58,20 @@ export function formatChangelogDate(date: string, includeYear = true) {
 // Increment the minor number for a selected milestone and the patch number for a maintenance release.
 // Keep records in reverse date order. Dates and commits describe the work, not deployment timestamps.
 export const changelogEntries: readonly ChangelogEntry[] = [
+  {
+    slug: "2026-12-19-image-checks",
+    date: "2026-12-19",
+    kind: "site",
+    title: "发布前自动检查教程配图和工具图标",
+    navigationTitle: "图片发布检查",
+    version: "1.12.2",
+    track: "maintenance",
+    summary: "主站和 WiseTicks 在发布前检查图片大小、存放位置和引用地址，减少教程缺图和重复下载。",
+    changes: [
+      { type: "improvement", title: "核对封面和步骤截图", description: "主站逐篇核对正文配图路径，检查列表封面的格式、尺寸和文件大小。发现缺图或超限时会暂停构建。", link: { href: "/articles", label: "打开文章中心" } },
+      { type: "improvement", title: "检查 WiseTicks 发布文件", description: "构建前后核对工具图标、公司标识和持仓头像，拦截放错目录的原稿和批量生成的 IPO 分享图。", link: { href: getTicksHref("/ipo"), label: "查看新股日历" } },
+    ],
+  },
   {
     slug: "2026-12-19-image-loading",
     date: "2026-12-19",
