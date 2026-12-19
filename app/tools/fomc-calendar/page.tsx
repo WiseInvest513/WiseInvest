@@ -149,7 +149,7 @@ export default function FOMCCalendarPage() {
             <div className="flex items-center gap-3">
               <Calendar className="w-7 h-7 text-[var(--sample-blue-ink)]" />
               <div>
-                <CardTitle className="text-3xl font-bold tracking-tight">
+                <CardTitle as="h1" className="text-3xl font-bold tracking-tight">
                   2026 年美联储会议日程
                 </CardTitle>
                 <p className="text-sm text-muted-foreground mt-2">

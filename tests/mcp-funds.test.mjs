@@ -19,14 +19,14 @@ const fund = {
     direct: { status: 'VIP_ONLY', daily_limit_cny: 123456 },
   },
 };
-function load({ etfs = [etf], funds = [fund], archive } = {}) {
+function load({ etfs = [etf], funds = [fund], archive, etfMeta = {} } = {}) {
   const paths = [];
   const loader = createTsLoader({
     './ticks': { ticks: async path => {
       paths.push(path);
       if (path === '/api/daily-board') return {
         expected: { fund_subscription_date: today, etf_close_date: today },
-        etfs: { data: etfs, status: 'fresh' }, funds: { data: funds, status: 'fresh' },
+        etfs: { data: etfs, status: 'fresh', ...etfMeta }, funds: { data: funds, status: 'fresh' },
         vip: 'VIP_ONLY',
       };
       assert.ok(archive, 'unexpected external request');
@@ -40,7 +40,7 @@ function load({ etfs = [etf], funds = [fund], archive } = {}) {
 test('ETF rows use individual dates, alignment and freshness, including an actual zero premium', async () => {
   const { query, paths } = load({ etfs: [
     { ...etf, code: '513101', premium_alignment: 'misaligned' },
-    { ...etf, code: '513102', premium_quote_as_of: previous, premium: 0, premium_alignment: 'aligned' },
+    { ...etf, code: '513102', premium_quote_as_of: previous, market_price: etf.nav, premium: 0, premium_alignment: 'aligned' },
     { ...etf, code: '513103', premium_nav_as_of: null },
     etf,
   ] });
@@ -53,6 +53,41 @@ test('ETF rows use individual dates, alignment and freshness, including an actua
   assert.equal(result.data.rows[0].crossDate, true);
   assert.match(result.summary, /17.17%.*2026-12-18.*2026-12-17/);
   assert.doesNotMatch(JSON.stringify(result), /VIP_ONLY/);
+});
+
+test('single matches lead with the matching share, even for a keyword; a truncated list still leads with comparison', async () => {
+  const { query } = load({ etfs: [etf, { ...etf, name: '示例ETF', code: '159941' }] });
+  for (const args of [{ code: '159941' }, { keyword: '示例' }]) {
+    const result = await query.run({ view: 'premium', ...args });
+    assert.equal(result.sources[0].url, 'https://www.wise-etf.com/etf/159941');
+    assert.match(result.sources[0].title, /159941 示例ETF/);
+    assert.equal(result.data.rows[0].sourceUrl, result.sources[0].url);
+    assert.match(result.summary, /2026-12-18.*2026-12-17.*跨日对照.*净值披露节奏/);
+  }
+  const channels = await query.run({ view: 'channels', code: fund.code });
+  assert.equal(channels.sources[0].url, 'https://www.wise-etf.com/fund/017091');
+  assert.ok(channels.sources.some(item => item.url.includes('view=paths')));
+  for (const limit of [1, 2]) {
+    const list = await query.run({ view: 'premium', limit });
+    assert.match(list.sources[0].url, /view=query&kind=etfs/);
+    assert.equal(list.data.matched, 2);
+    for (const row of list.data.rows) assert.equal(row.sourceUrl, 'https://www.wise-etf.com/etf/' + row.code);
+  }
+});
+
+test('only the board can confirm an expected lag for a fresh snapshot with an earlier NAV', async () => {
+  for (const [changes, expected] of [
+    [{ premium_alignment: undefined }, 'stale'],
+    [{ premium_snapshot_status: 'stale' }, 'stale'],
+    [{ premium_nav_as_of: '2026-12-19' }, 'misaligned'],
+    [{ premium_status: 'misaligned' }, 'misaligned'],
+    [{ premium: null }, 'unavailable'],
+    [{ premium_nav_as_of: today, premium_alignment: 'aligned' }, 'fresh'],
+  ]) {
+    const result = await load({ etfs: [{ ...etf, ...changes }] }).query.run({ view: 'premium' });
+    assert.equal(result.data.rows[0].freshness, expected);
+    assert.doesNotMatch(result.summary, /符合看板预期/);
+  }
 });
 
 test('quota and channel results retain only the public agency, with no cross-share inference', async () => {
@@ -110,6 +145,7 @@ test('premium history uses full dates and same-day NAV, sorted and bounded', asy
   const result = await query.run({ view: 'premium_history', code: etf.code, limit: 1 });
   assert.deepEqual(paths, ['/api/daily-board', '/api/premium_history/513100']);
   assert.equal(result.asOf, previous);
+  assert.equal(result.sources[0].url, 'https://www.wise-etf.com/etf/513100');
   assert.deepEqual(result.data.points, [{ asOf: previous, premiumPct: 15.15, marketPriceCny: 2.108, navCny: 1.8307 }]);
   const reference = load({ archive: { source: 'reference', data: [point] } });
   assert.equal((await reference.query.run({ view: 'premium_history', code: etf.code })).data.points.length, 0);
@@ -189,4 +225,17 @@ test('invalid, oversized and cross-scenario inputs fail without reading the netw
     { kind: 'entry', amount: 1, subscribe: 0, premium: 0, commission: 0, minimum: 5 },
   ]) await assert.rejects(calc(input));
   assert.deepEqual(paths, []);
+});
+
+test('看板不完整、不可用或重复时不会把旧行情算成当前完整覆盖', async () => {
+  const query = { view:'premium' };
+  const stale = await load({etfMeta:{status:'stale',count:2}}).query.run(query);
+  assert.equal(stale.data.fresh,0);
+  assert.equal(stale.data.partial,true);
+  assert.ok(stale.sources.some(item=>item.url.endsWith('/etf/513100')));
+  await assert.rejects(load({etfMeta:{status:'unavailable'}}).query.run(query),/不可用/);
+  await assert.rejects(load({etfs:[etf,etf]}).query.run(query),/重复/);
+  const invalid = await load({etfs:[{...etf,premium:0}]}).query.run(query);
+  assert.equal(invalid.data.rows[0].premiumPct,null);
+  assert.equal(invalid.data.rows[0].freshness,'unavailable');
 });

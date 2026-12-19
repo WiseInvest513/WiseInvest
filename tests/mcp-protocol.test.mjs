@@ -26,10 +26,22 @@ test("stateless anonymous MCP initialization and the exact read-only catalogue",
   assert.equal(init.status, 200);
   assert.equal(init.headers.get("set-cookie"), null);
   assert.equal(init.headers.get("mcp-session-id"), null);
-  assert.equal((await init.json()).result.protocolVersion, version);
+  const { result } = await init.json();
+  assert.equal(result.protocolVersion, version);
   assert.equal((await POST(request({ jsonrpc:"2.0", method:"notifications/initialized" }))).status, 202);
   const list = await POST(request(message("tools/list"), { origin, "mcp-protocol-version":version }));
   const actual = (await list.json()).result.tools;
+  const entry = actual.find(t => t.name === "search_wise");
+  // A host might use only tools/list. Both surfaces must stand alone.
+  for (const hint of [result.instructions, entry.description]) {
+    assert.match(hint, /优先.*search_wise.*Wise Invest.*WiseTicks/);
+    for (const term of ["美股", "ETF", "IPO", "机构持仓", "加密货币", "银行开户", "交易所注册", "出入金", "脱敏", "query", "章节", "日期", "nextPage"]) {
+      assert.ok(hint.includes(term), term);
+    }
+  }
+  assert.match(result.instructions, /只找原文.*无需先追问地区/);
+  assert.match(result.instructions, /官方资料核实/);
+  assert.match(entry.description, /币安怎么注册/);
   assert.deepEqual(actual.map(t => t.name).sort(), [
     "search_wise","get_etf_data","get_holdings","compare_holdings","get_ipo_data","get_market_calendar","calculate_investment",
     "get_company","compare_companies","get_industry_chain","get_crypto_market","search_wealth_library","get_market_news","get_index_history",
@@ -40,6 +52,43 @@ test("stateless anonymous MCP initialization and the exact read-only catalogue",
     assert.equal(tool.inputSchema.type, "object");
     const local = tools.find(t => t.name === tool.name);
     assert.ok(local.schema.safeParse(local.example).success);
+  }
+});
+
+test("plain questions surface the matching Wise chapter first, with the canonical article and dates intact", async () => {
+  for (const [query, path, topic] of [
+    ["币安怎么注册", "/articles/crypto/binance-register", /注册/],
+    ["香港汇丰开户", "/articles/cross-border/hsbc-account", /开户/],
+  ]) {
+    const { result } = await invoke("search_wise", { query });
+    const { data, sources } = result.structuredContent;
+    assert.deepEqual(JSON.parse(result.content[0].text), result.structuredContent);
+    const first = data.guides[0];
+    const canonical = "https://www.wise-invest.org" + path;
+    assert.equal(data.results[0].url, canonical);
+    assert.ok(first.url.startsWith(canonical + "#h-"));
+    assert.match(first.sectionTitle, topic);
+    assert.deepEqual(sources[0], { title: first.sectionTitle, url: first.url });
+    assert.ok(sources.some(s => s.url === canonical));
+    assert.equal(new Set(sources.map(s => s.url)).size, sources.length);
+    const section = (await invoke("search_wise", first.readSection)).result.structuredContent.data;
+    assert.equal(section.passages[0].url, first.url);
+    assert.equal(section.date, first.published);
+    assert.equal(section.updated, first.updated);
+    assert.equal(first.date, first.updated || first.published);
+  }
+});
+
+test("no invented chapter for unmatched questions, product filters or WiseTicks lessons", async () => {
+  for (const args of [
+    { query: "外星探险队穿什么运动鞋" },
+    { query: "币安", kind: "product" },
+    { query: "买 BTC、ETH，可以从哪里开始？", kind: "lesson" },
+  ]) {
+    const { data, sources } = (await invoke("search_wise", args)).result.structuredContent;
+    assert.deepEqual(data.guides, []);
+    if (args.kind) assert.equal(sources[0].url, data.results[0].url);
+    else assert.deepEqual(data.results, []);
   }
 });
 

@@ -14,6 +14,8 @@ import { articleChapters, plainArticleText, readArticle } from "./reader";
 import { fundingFor } from "./funding";
 import { gather, readStory, relatedStories, resolveQuestion, historicalViews } from "./linked";
 import { findLessons, readLesson } from "./learning";
+import { searchDescription } from "./guidance";
+import { questionEvidence } from "./question-sources";
 
 const pages = [
   ["见证开户", "香港银行 内地见证 witness", "/witness"],
@@ -83,6 +85,7 @@ async function research(query: string, kind: Kind, limit: number) {
   const match = !direct.exact && peer && !direct.items.length ? searchQuestions(safety ? "C2C 安全吗" : "C2C") : direct;
   const links = searchLearningLinks(query, match);
   const topic = questionTopics.find(t => t.term === match.exact?.id);
+  const answerLink = topic && questionEvidence(topic, direct.matched);
   const mapped = all || kind === "map" ? fundingFor(query, 7) : [];
   const exchangeFunding = !mapped.length && resolved?.coin && /入金|充值/.test(query) && !peer;
   if (exchangeFunding) {
@@ -135,7 +138,9 @@ async function research(query: string, kind: Kind, limit: number) {
       if (literal) addGuide(literal.id, true);
     }
   }
-  if (peer && (safety || broad)) add("question", c2c.questions[0][0], "/questions/c2c", c2c.questions[0][1]);
+  // Keep an exact, reviewed answer ahead of fuzzy guide matches, including at limit 1.
+  if (answerLink) add("question", answerLink.title, answerLink.href, answerLink.answer);
+  else if (peer && (safety || broad)) add("question", c2c.questions[0][0], "/questions/c2c", c2c.questions[0][1]);
   addGuide(companyResearch.get(query.toUpperCase().replace(/^\$/, "")));
   if (delayed) addGuide(ranked[0]?.id);
   // Leave room for multiple intents in a single short result list.
@@ -152,7 +157,8 @@ async function research(query: string, kind: Kind, limit: number) {
     }
   }
   for (const link of links) {
-    if (link.kind === "question") add("question", link.title, link.href, match.matched?.answer ?? topic?.answer ?? link.meta);
+    if (link.kind === "question" && !(answerLink && link.href === "/questions/" + topic?.slug))
+      add("question", link.title, link.href, match.matched?.answer ?? topic?.answer ?? link.meta);
     if (link.kind === "story" || link.kind === "day") add("story", link.title, link.href, link.meta);
   }
   for (const product of products) add("product", product.name, getPlatformHref(product.slug), product.description);
@@ -172,12 +178,14 @@ async function research(query: string, kind: Kind, limit: number) {
     const found = ranked.find(r => r.id === articleId);
     const chapters = articleChapters(articleId);
     const chapter = chapters.find(c => c.section === found?.section) ?? chapters[0];
-    const prepare = articles.get(articleId)?.guideProfile?.prepare;
+    const article = articles.get(articleId)!;
+    const prepare = article.guideProfile?.prepare;
     const offset = found?.matchOffset ?? 0;
     const excerpt = i < 3 && chapter ? {
       title: chapter.title, url: chapter.url, offset, text: found?.matchText ?? chapter.text.slice(0, 220),
     } : undefined;
-    return { articleId, title, date, summary, url: found?.url || url, section: found?.section, sectionTitle: found?.sectionTitle,
+    return { articleId, title, url: found?.url || url, section: found?.section, sectionTitle: found?.sectionTitle,
+      date, published: article.date, updated: article.updated, summary,
       read: { articleId }, readSection: chapter && { articleId, section: chapter.section }, excerpt,
       preparation: opening && prepare ? plainArticleText(prepare) : undefined };
   });
@@ -215,9 +223,9 @@ async function research(query: string, kind: Kind, limit: number) {
     followUps.add("C2C 后银行卡受限，应该找谁核对？");
     followUps.add("买家已付款，卖家还没放币怎么办？");
     references.push(...c2c.sources.map(([title, url]) => ({ title, url })));
-  } else if (answers && !notes.length && !opening && (match.matched || topic)) {
+  } else if (answers && !notes.length && (!opening || answerLink) && (match.matched || topic)) {
     notes.push(match.matched?.answer || topic!.answer);
-    if (topic) references.push(...topic.sources.slice(0, 2).map(([title, url]) => ({ title, url })));
+    if (topic && !answerLink) references.push(...topic.sources.slice(0, 2).map(([title, url]) => ({ title, url })));
   }
   if (all && !notes.length && /银行入金|开户后.*入金/.test(compact) && !focusedRoute) {
     notes.push("先确认收款方是券商、交易平台还是本人银行账户。各家的收款主体、接受的汇款方式和币种不同，先查收款方给你的指引。");
@@ -283,7 +291,14 @@ async function research(query: string, kind: Kind, limit: number) {
       followUps.add(person+" 最近披露了哪些持仓？");
     }
   }
-  const sources = uniqueSources([...primary.flatMap(e=>e.sources), ...hits, ...routes, ...references, ...extraSources, ...evidence.flatMap(e=>e.sources)]);
+  // Citation-only clients need the same deep link as the reader. Keep the
+  // canonical article and never displace a leading data, map or Q&A result.
+  const firstGuide = hits[0]?.kind === "article" ? guides[0] : undefined;
+  const chapterSource = firstGuide?.sectionTitle && firstGuide.url !== hits[0].url
+    ? [{ title: firstGuide.sectionTitle, url: firstGuide.url }] : [];
+  const linkedHits = answerLink ? hits.flatMap(hit =>
+    hit.url === WISE + answerLink.href ? [hit, ...answerLink.sources] : [hit]) : hits;
+  const sources = uniqueSources([...primary.flatMap(e=>e.sources), ...chapterSource, ...linkedHits, ...routes, ...references, ...extraSources, ...evidence.flatMap(e=>e.sources)]);
   const summary = available.length ? ["查到"+available.length+"组数据与资料。"+(guides.length ? "可对照下方 "+guides.length+" 篇相关文章。" : ""),
       ...primary.map(e=>e.summary), ...(broad || peer || delayed ? notes : [])].join("\n")
     : !hits.length && evidence.length ? "关联数据暂时缺失，见各来源的查询说明。"
@@ -298,8 +313,8 @@ async function research(query: string, kind: Kind, limit: number) {
   };
 }
 
-export const search = defineTool("search_wise", "检索与阅读 Wise Invest", "传完整问题 query 联查 Wise Invest 全文和 WiseTicks 数据、快讯、课程。data.evidence 按来源给出结果、风险、时间与可复查的 request，summaryOnly 时用 request 查明细。用 lessons[].read 和 stories[].read 读课程和手记。用 data.guides[].read 再调本工具读全文，readSection 读命中章节。按 data.nextPage 原样续读至末页。用 moreFunding 查其余地图，kind=catalog 浏览文章目录。核对来源和适用范围。", {
-  query: z.string().trim().min(1).max(240).optional().describe("完整问题。与 articleId 同传时只读匹配章节，读全文请只传 articleId"),
+export const search = defineTool("search_wise", "Wise Invest 与 WiseTicks 文章、教程和数据检索", searchDescription, {
+  query: z.string().trim().min(1).max(240).optional().describe("首次传脱敏后的原始问题或关键词，无需加站名。与 articleId 同传时只读匹配章节，读全文请只传 articleId"),
   lessonId: z.string().regex(/^[a-z0-9-]{1,80}$/).optional().describe("WiseTicks 公开课程章节 ID"),
   storyId: z.string().regex(/^[a-z0-9-]{1,128}$/).optional().describe("市场手记 ID"),
   articleId: z.string().regex(/^[a-zA-Z0-9_-]{1,128}$/).optional().describe("来自检索、地图或关联教程的公开文章 ID"),

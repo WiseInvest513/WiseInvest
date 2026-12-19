@@ -37,7 +37,7 @@ const product = z.object({
   subscription_channels: z.object({ agency: agency.optional() }).nullish(),
 });
 type Product = z.infer<typeof product>;
-const sectionSchema = z.object({ data: z.array(product) });
+const sectionSchema = z.object({ data: z.array(product), status: z.string().optional(), count: z.number().int().nonnegative().optional() });
 const boardSchema = z.object({
   expected: z.object({ fund_subscription_date: date, etf_close_date: date }).optional(),
   etfs: z.unknown(), funds: z.unknown(),
@@ -47,6 +47,10 @@ const quotaNote = '东方财富代销平台快照仅覆盖所列份额，基金�
 const premiumNote = '折溢价率为（收盘价 ÷ 公布净值 − 1）× 100%，跨日数据仅供对照，非盘中报价。';
 const quotaLabels = { open: '开放申购', limited: '限额申购', suspended: '暂停申购', unknown: '待确认' };
 const snapshotLabels = { fresh: '看板最新快照', stale: '历史参考', misaligned: '日期错位，仅供参考', unavailable: '待确认' };
+
+function productSource(kind: 'etf' | 'fund', { code, name }: Pick<Product, 'code' | 'name'>) {
+  return { title: `WiseTicks · ${code} ${name}`, url: `${TICKS}/${kind}/${code}` };
+}
 
 function quotaValues(state: z.infer<typeof status>, amount?: number | null) {
   const dailyLimitCny = state === 'limited' && amount && amount > 0 ? amount : null;
@@ -67,14 +71,16 @@ function snapshot(row: Product, isEtf: boolean, expected?: string | null) {
     const asOf = quoteAsOf?.slice(0, 10) ?? null;
     const crossDate = Boolean(asOf && navAsOf && asOf !== navAsOf.slice(0, 10));
     let state = row.premium_snapshot_status;
-    if (!asOf || !navAsOf || row.premium == null || !row.nav || !row.market_price) state = 'unavailable';
+    if (!asOf || !navAsOf || row.premium == null || !row.nav || !row.market_price
+      || Math.abs(100 * (row.market_price / row.nav - 1) - row.premium) > 0.011) state = 'unavailable';
     else if (state !== 'unavailable') {
-      if (row.premium_alignment === 'misaligned' || row.premium_status === 'misaligned') state = 'misaligned';
+      if (navAsOf.slice(0, 10) > asOf || row.premium_alignment === 'misaligned' || row.premium_status === 'misaligned') state = 'misaligned';
       else if (state === 'fresh' && ((expected && asOf !== expected)
         || (crossDate && row.premium_alignment !== 'expected_lag') || row.premium_status === 'stale')) state = 'stale';
     }
     return {
       ...identity, kind: 'etf' as const, asOf, freshness: state, quoteAsOf, navAsOf, crossDate,
+      alignment: row.premium_alignment ?? null,
       marketPriceCny: row.market_price ?? null, navCny: row.nav ?? null,
       premiumPct: state === 'unavailable' ? null : row.premium,
     };
@@ -127,7 +133,7 @@ async function history(product: Product, isEtf: boolean, limit: number): Promise
     : `${code} ${name} 暂无可核实的${basis}历史记录。`;
   return {
     summary, asOf: last?.asOf ?? null, data: { code, name, basis, source, points },
-    sources: [{ title: `WiseTicks · ${name}`, url: `${TICKS}/${isEtf ? 'etf' : 'fund'}/${code}` }],
+    sources: [productSource(isEtf ? 'etf' : 'fund', product)],
     warnings: [
       '仅展示有存档的历史记录，缺失日期不补值。历史数据不表示当前交易或申购状态。',
       ...(source === 'lkg' ? ['当前使用上次成功取得的历史存档。'] : []),
@@ -144,6 +150,10 @@ async function getFundData({ view, code, keyword, limit }: Query): Promise<ToolR
   if (!board.success) throw new ToolError('WiseTicks 公开快照暂时不可用，请稍后重试。');
   const section = sectionSchema.safeParse(isEtf ? board.data.etfs : board.data.funds);
   if (!section.success) throw new ToolError('WiseTicks 产品清单暂时不可用，请稍后重试。');
+  const { data: records, status: sectionStatus, count } = section.data;
+  if (!records.length || new Set(records.map(row => row.code)).size !== records.length)
+    throw new ToolError('公开看板缺少有效数据或份额重复，暂时无法核实。');
+  const partial = (count != null && count !== records.length) || sectionStatus === 'partial';
   const normalize = (value: string) => value.toLowerCase().replace(/\s/g, '').replace(/纳指|nasdaq/g, '纳斯达克');
   const products = section.data.data.filter(row => (!code || row.code === code)
     && (!keyword || normalize(`${row.name} ${row.tracking_index || ''}`).includes(normalize(keyword))));
@@ -151,7 +161,12 @@ async function getFundData({ view, code, keyword, limit }: Query): Promise<ToolR
   if (historical) return history(products[0], isEtf, limit);
 
   const expected = isEtf ? board.data.expected?.etf_close_date : board.data.expected?.fund_subscription_date;
-  const rows = products.map(item => snapshot(item, isEtf, expected)).sort((a, b) => {
+  if (sectionStatus === 'unavailable') throw new ToolError('该类产品的公开快照暂不可用。');
+  const rows = products.map(item => {
+    const row = snapshot(item, isEtf, expected);
+    if (row.freshness === 'fresh' && (!expected || sectionStatus === 'stale')) row.freshness = 'stale';
+    return row;
+  }).sort((a, b) => {
     const order = { fresh: 0, stale: 1, misaligned: 2, unavailable: 3 };
     const rank = order[a.freshness] - order[b.freshness];
     if (rank) return rank;
@@ -161,10 +176,14 @@ async function getFundData({ view, code, keyword, limit }: Query): Promise<ToolR
       return states[a.status] - states[b.status] || (b.dailyLimitCny ?? 0) - (a.dailyLimitCny ?? 0);
     }
     return 0;
-  }).slice(0, limit);
+  }).slice(0, limit).map(row => ({ ...row, sourceUrl: productSource(row.kind, row).url }));
   const first = rows[0];
+  const dateNote = first.kind === 'etf' && first.crossDate
+    ? first.freshness === 'fresh' && first.alignment === 'expected_lag'
+      ? '（跨日对照，符合看板预期的净值披露节奏）' : '（跨日对照）'
+    : '';
   const label = first.kind === 'etf'
-    ? `折溢价率 ${first.premiumPct == null ? '待确认' : first.premiumPct + '%'}，收盘日 ${first.asOf || '未知'}，净值日 ${first.navAsOf || '未知'}${first.crossDate ? '（跨日对照）' : ''}`
+    ? `折溢价率 ${first.premiumPct == null ? '待确认' : first.premiumPct + '%'}，收盘日 ${first.asOf || '未知'}，净值日 ${first.navAsOf || '未知'}${dateNote}`
     : `${first.asOf || '日期未知'} 代销快照，${first.label}`;
   const fresh = rows.filter(row => row.freshness === 'fresh').length;
   const summary = [
@@ -177,15 +196,18 @@ async function getFundData({ view, code, keyword, limit }: Query): Promise<ToolR
     title: isEtf ? 'WiseTicks · 场内 ETF 折溢价' : 'WiseTicks · QDII 代销额度',
     url: `${TICKS}/tools?view=query&kind=${isEtf ? 'etfs' : 'funds'}`,
   }];
+  if (products.length === 1) sources.unshift(productSource(first.kind, first));
   if (view === 'channels') sources.push({ title: 'WiseTicks · 购买渠道', url: `${TICKS}/tools?view=paths&category=indices` });
   return {
     summary, sources, asOf: rows.every(row => row.asOf === first.asOf) ? first.asOf : null,
     data: {
-      view, expectedDate: expected ?? null, matched: products.length, fresh, rows,
+      view, expectedDate: expected ?? null, partial, matched: products.length, fresh, rows,
       ...(view === 'channels' ? { agency: '东方财富基金接口，代销或平台展示', direct: null } : {}),
     },
     warnings: [
       isEtf ? premiumNote : quotaNote,
+      ...(partial ? ['公开看板覆盖不完整，仅列出已取得的份额。'] : []),
+      ...(!expected ? ['缺少看板目标日期，无法判断数据是否为最新。'] : []),
       ...(fresh < rows.length ? ['部分记录为历史、日期错位或待确认，请逐项核对 freshness 和日期。'] : []),
     ],
   };

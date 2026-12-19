@@ -16,7 +16,10 @@ import { PlatformList } from "./platform-list";
 import styles from "./apply.module.css";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "免费加入 Wise VIP", description: VIP_FREE_MEMBERSHIP_NOTE };
+export const metadata: Metadata = {
+  robots: { index: false, follow: true }, alternates: { canonical: null }, openGraph: null,
+  title: "免费加入 Wise VIP", description: VIP_FREE_MEMBERSHIP_NOTE,
+};
 
 type Partner = Awaited<ReturnType<typeof getVipApplicationOptions>>[number];
 

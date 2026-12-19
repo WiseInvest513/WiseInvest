@@ -20,6 +20,8 @@ export const marketQuestionTopics = [
     sources: [
       ["美国劳工统计局 · PPI 的统计范围", "https://www.bls.gov/opub/btn/volume-13/misconceptions-ppi.htm"],
       ["美国劳工统计局 · PPI 表 1 与分类代码", "https://www.bls.gov/news.release/ppi.t01.htm"],
+      ["BLS 2026-11-13 表 1 · 10 月季调环比初值（49104、49116）0.3%、0.5%", "https://www.bls.gov/news.release/archives/ppi_11132026.htm"],
+      ["BLS 2026-12-15 表 1 · 10 月季调环比修订值（49104、49116）0.0%、0.4%", "https://www.bls.gov/news.release/archives/ppi_12152026.htm"],
       ["美国劳工统计局 · 批发和零售的进销差价", "https://www.bls.gov/opub/btn/volume-1/wholesale-and-retail-producer-price-indexes-margin-prices.htm"],
     ],
   },

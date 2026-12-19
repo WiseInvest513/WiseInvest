@@ -118,3 +118,22 @@ test('部分市场或补充源不可用时保留其余已核实样本，全部�
   assert.deepEqual(data.byMarket.map(m => m.market), ['us', 'cn'])
   await assert.rejects(run({ market: 'hk' }), /暂不可用/)
 })
+
+test('上次完整成功与部分补充、重试分开，跨市场缺失不冒充同日完整快照', async () => {
+  const {run}=fixture(f=>{ f.us.attemptedAt=stamp })
+  const result=await run({mode:'history'})
+  assert.equal(result.asOf,'2024-01-01')
+  assert.equal(result.data.coverage[0].attemptedAt,stamp)
+  assert.ok(result.warnings.some(w=>w.includes('部分补充') && w.includes('2024-01-01')))
+  for (const updatedAt of ['2099-01-01','2026-02-31','bad']) {
+    const x=await fixture(f=>{f.hk.updatedAt=updatedAt}).run({market:'hk'})
+    assert.equal(x.asOf,null)
+    assert.equal(x.data.partial,true)
+    assert.equal(x.data.stale,true)
+  }
+  for(const modify of [f=>{f.hk.status='unavailable'},f=>{f.hk.records=[]},f=>{f.hk.records.push(f.hk.records[0])}]){
+    const x=fixture(modify)
+    assert.equal((await x.run({mode:'history'})).asOf,null)
+    await assert.rejects(x.run({market:'hk'}),/暂不可用/)
+  }
+})

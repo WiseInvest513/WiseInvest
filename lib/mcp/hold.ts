@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { defineTool, TICKS, ToolError, type ToolResult } from './core'
 import { ticks } from './ticks'
+import { validDate } from './market-data'
 
 type Period = 'current' | 'previous'
 type Person = { id: string; name: string }
@@ -132,6 +133,10 @@ async function reports(index: Directory, fund: Fund) {
     const date = reportDate(index, period)
     if (!report || report.reportDate !== date || !Array.isArray(report.holdings))
       throw new ToolError(`${fund.profile.name} 缺少与 ${date} 一致的申报，无法判断持仓。`)
+    if (!validDate(report.filingDate) || report.filingDate < date || Date.parse(report.filingDate) > Date.now()
+      || !Array.isArray(report.sources) || !report.sources.length
+      || !report.sources.every(s => /^https:\/\/(?:www\.)?sec\.gov\//i.test(s?.url) && /^13F-HR(?:\/A)?$/.test(s.form)))
+      throw new ToolError('13F 提交日期或原始申报来源无法核实。')
     const stocks = report.holdings.filter(isStock)
     if (stocks.some(h => !h.cusip || !Number.isFinite(h.shares) || !Number.isFinite(h.value) || h.shares < 0 || h.value < 0))
       throw new ToolError('机构明细缺少有效证券标识、数量或金额。')
@@ -170,9 +175,9 @@ const getHoldings = defineTool('get_holdings', '查询机构与名人披露',
       ]
       return {
         summary: `收录 ${index.funds.length} 家机构、${index.people.length} 位单独披露人物。\n机构报告期为 ${index.currentReportDate} 和 ${index.previousReportDate}。`,
-        data: { reportDate: date, previousReportDate: index.previousReportDate, currentReportDate: index.currentReportDate,
+        data: { reportDate: date, previousReportDate: index.previousReportDate, currentReportDate: index.currentReportDate, fetchedAt: index.fetchedAt,
           total: list.length, holders: slice(list, { offset: args.offset, limit: args.limit ?? 40 }) },
-        asOf: index.fetchedAt, sources: [source('机构目录', '/institutions'), source('人物披露', '/celebrities')],
+        asOf: date, sources: [source('机构目录', '/institutions'), source('人物披露', '/celebrities')],
       }
     }
     const target = identify(index, args.holder)
@@ -207,9 +212,9 @@ const getHoldings = defineTool('get_holdings', '查询机构与名人披露',
     }
     const rows = slice(matches, args)
     return {
-      summary: `${date}，${report.institution}的 13F 披露了 ${report.total} 项股票类证券，市值合计 ${report.totalValueUsd.toLocaleString('en-US')} 美元。\n`
+      summary: `${report.institution}的 13F 报告期末为 ${date}，提交日为 ${report.filingDate}，披露了 ${report.total} 项股票类证券，市值合计 ${report.totalValueUsd.toLocaleString('en-US')} 美元。\n`
         + (rows.slice(0, 3).map(h => `${h.symbol ?? h.name} ${h.shares.toLocaleString('en-US')} 股`).join('、') || missing || '本页无对应持仓。'),
-      data: { ...report, disclosureType: '13F', associatedPerson: target.profile.person,
+      data: { ...report, disclosureType: '13F', directoryFetchedAt: index.fetchedAt, associatedPerson: target.profile.person,
         ...(company && { symbol: company.symbol, matchedTotal: matches.length }), holdings: rows },
       sources: [source(report.institution, '/institutions/' + target.id), ...sources], asOf: date,
       warnings: [basis, ...warnings],

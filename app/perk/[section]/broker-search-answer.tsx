@@ -97,7 +97,7 @@ export function BrokerSearchAnswer({ section }: { section: Perks2Section }) {
   return (
     <>
       <SeoJsonLd data={createFaqJsonLd({ faqs: brokerPerkFaqs })} />
-      <section className={styles.brokerGuide}>
+      <section className={styles.brokerGuide} id="broker-conditions" tabIndex={-1} style={{ scrollMarginTop: "5rem" }}>
         <h2 className="text-xl font-bold text-slate-950 dark:text-white">
           当前可见福利对照
         </h2>

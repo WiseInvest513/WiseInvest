@@ -110,3 +110,25 @@ test('拒绝把快照写到目录软链接中', async t => {
   await assert.rejects(dailyReport(simulate(), config), /私有目录/);
   assert.deepEqual(await readdir(elsewhere), []);
 });
+
+test('日检查同时生成不含原始查询的两个主站复盘窗口', async t => {
+  const result = await dailyReport(simulate(), await workspace(t));
+  assert.equal(result.主站复盘.近7天.周期, result.最近7天.本期.起止);
+  assert.equal(result.主站复盘.近28天.周期, result.最近28天.本期.起止);
+  assert.ok(!JSON.stringify(result.主站复盘).includes('示例词'));
+});
+
+test('离线周报复用最新定稿快照，不导出搜索词、不联网、不改变快照', async t => {
+  const { weeklyReport } = await import('../scripts/gsc-weekly.mjs');
+  const config = await workspace(t);
+  const data = await dailyReport(simulate({ latest: '2026-12-17' }), config);
+  const before = await readFile(data.快照, 'utf8');
+  const text = await weeklyReport(config);
+  assert.match(text, /Wise Invest 搜索周报 · 2026-12-17/);
+  assert.match(text, /2026-12-11 至 2026-12-17/);
+  assert.match(text, /产品与主教程核对清单/);
+  assert.doesNotMatch(text, /示例词|新增词|example.org/);
+  assert.equal(await readFile(data.快照, 'utf8'), before);
+  await symlink(data.快照, join(config, 'daily', '2026-12-18.json'));
+  await assert.rejects(weeklyReport(config), /私有目录/);
+});

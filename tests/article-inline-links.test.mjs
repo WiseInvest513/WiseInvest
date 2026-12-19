@@ -14,6 +14,7 @@ const compiled = ts.transpileModule(source, {
 const module = { exports: {} };
 new Function('require', 'module', 'exports', compiled)(name => {
   if (name === '@/components/article-image') return { ArticleImage: () => null };
+  if (name === '@/components/article-premium-example') return loadShared('components/article-premium-example.tsx');
   if (name === '@/components/article-registration-card') return { ArticleRegistrationCard: () => null };
   if (name === '@/components/article-vip-invitation') return { ArticleVipInvitation: () => null };
   if (name === '@/components/article-vip-reference-prompt') return { ArticleVipReferencePrompt: () => null };
@@ -62,4 +63,32 @@ test('strong text retains its inline lesson link and formatted labels do not nes
   assert.match(html, /<strong[^>]*><span>先看<\/span><a[^>]+href="\/lesson#h-4"[^>]*><span>第五节的卡片入口与余额核对<\/span><\/a><span>。<\/span><\/strong>/);
   assert.match(html, /<a[^>]+href="https:\/\/example.com"[^>]*><strong[^>]*>购买步骤<\/strong><span>和<\/span><em>规则<\/em><\/a>/);
   assert.equal((html.match(/<a\b/g) ?? []).length, 2);
+});
+
+test('历史报价表复算只使用正文内完整且一致的示例，链接绑定同一只基金', () => {
+  const article = loadShared('lib/articles.ts').getAllArticles().find(a => a.id === 'etf-premium-nav');
+  const table = article.content.match(/^\| 159941 的 .*历史比较.*(?:\n\|.*){3}/m)[0];
+  const render = text => renderToStaticMarkup(module.exports.renderMarkdown(text, []));
+  const html = render(table);
+  assert.match(html, /<\/table>.*ETF 折溢价试算/s);
+  assert.match(html, /历史复算.*17\.37%/s);
+  assert.match(html, /href="[^"]*\/etf\/159941"/);
+  for (const partial of [table.split('\n').slice(0, 3).join('\n'), table.replace('1.575 元', '1.60 元'),
+    table.replace('17.37%', '17.38%'), table.replace('1.3419 元', '0 元'), table.replace('IOPV', '参考价格')]) {
+    const fallback = render(partial);
+    assert.match(fallback, /<table/);
+    assert.doesNotMatch(fallback, /折溢价试算/);
+  }
+});
+
+test('折溢价按指定分母计算，空白、无效和零价格不显示数字', () => {
+  const { premiumPercent } = loadShared('lib/premium-example.ts');
+  assert.equal(premiumPercent('1.575', '1.3419'), 17.37);
+  assert.equal(premiumPercent('1.575', '1.3775'), 14.34);
+  assert.equal(premiumPercent('1.575', '2'), -21.25);
+  assert.equal(premiumPercent('1.2', '1.2'), 0);
+  for (const s of ['', '-1', '0', '0.0', '1.2元', 'NaN', 'Infinity', '1e30', '1.000000001']) {
+    assert.equal(premiumPercent('1', s), null);
+    assert.equal(premiumPercent(s, '1'), null);
+  }
 });

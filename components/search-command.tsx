@@ -423,7 +423,7 @@ export function SearchCommand({
     return [...quickItems, ...starterItems, ...answerItems, ...platformItems, ...cardItems, ...perkItems, ...toolItems, ...articleItems];
   }, [articles]);
 
-  const { items: filteredItems, highlightTerms, groups: resultGroups, articleCount } = useMemo(
+  const { items: filteredItems, highlightTerms, groups: resultGroups, articleCount, intent } = useMemo(
     () => {
       const wealthItems: SearchItem[] = getWealthSearchLinks(search).map(item => ({
         ...item, icon: item.id === "wealth-mindset" ? BookOpen : Coins,
@@ -447,6 +447,7 @@ export function SearchCommand({
 
   const query = search.trim();
   const allArticlesHref = `/articles?q=${encodeURIComponent(query)}`;
+  const checkGuide = intent?.checks && filteredItems.find(item => item.articleId === intent.articleId);
 
   const handleToolSelect = (tool: Tool) => {
     if (tool.status === "Available" && onToolSelect) {
@@ -469,7 +470,8 @@ export function SearchCommand({
       if (isExternalUrl(item.href)) {
         window.open(getSafeExternalUrl(item.href), "_blank", "noopener,noreferrer");
       } else {
-        const targetHref = toWiseInvestRelativeHref(item.href);
+        const chapter = item.articleId && item.articleId === intent?.articleId ? intent.chapter : "";
+        const targetHref = toWiseInvestRelativeHref(item.href + (chapter || ""));
         const allowed = await guardHref(targetHref);
         if (!allowed) {
           onOpenChange(false);
@@ -542,13 +544,29 @@ export function SearchCommand({
                 </div>
               )}
 
-              {resultGroups.map(({ group, items, totalCount }) => {
+              {intent?.notice && (
+                <div className={styles.status}>
+                  <div role="status">{intent.notice}</div>
+                  {checkGuide && (
+                    <div className="flex flex-wrap gap-x-4">
+                      {intent.checks?.map(step => (
+                        <button key={step.chapter} type="button" className="min-h-9 underline-offset-4"
+                          onKeyDown={event => { if (event.key === "Enter") event.stopPropagation(); }}
+                          onClick={() => void handleItemSelect({ ...checkGuide, href: checkGuide.href + step.chapter })}>
+                          {step.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+              {resultGroups.map(({ group, items, totalCount, direct }) => {
                 const quickGroup = !query && group === "常用入口";
                 const starterGroup = !query && group === "新手问题";
                 return (
                   <CommandGroup
-                    key={group}
-                    heading={group}
+                    key={direct ? "direct" : group}
+                    heading={direct ? (intent?.notice ? "通用核对步骤" : "对应教程") : group}
                     className={quickGroup ? styles.quickGroup : starterGroup ? styles.starterGroup : styles.group}
                   >
                     {items.map((item) => {

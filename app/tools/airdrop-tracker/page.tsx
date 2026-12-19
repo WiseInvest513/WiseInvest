@@ -3,6 +3,8 @@ import { AirdropTracker } from "@/components/tools/AirdropTracker";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/airdrop" },
+  openGraph: { url: "/airdrop" },
   title: "空投查询器 - Wise Invest",
   description: "追踪和查询加密空投项目机会",
 };

@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { defineTool, TICKS, ToolError, type ToolResult } from './core'
-import { validDate } from './market-data'
+import { timestamp, validDate } from './market-data'
 import { ticks } from './ticks'
 
 const markets = ['us', 'hk', 'cn'] as const
@@ -12,7 +12,7 @@ type Dates = { listingDate?: string; applyDate?: string; filingDate?: string }
 type Security = { id: string; symbol: string; name: string; price?: number; currency: string }
 type Offering = Security & Dates & {
   status: keyof typeof states; exchange: string; board?: string; securityType?: string
-  source: string; sourceUrl: string; updatedAt: string; retainedFields?: string[]
+  source: string; sourceUrl: string; updatedAt?: string; retrievedAt?: string; retainedFields?: string[]
   prospectusDate?: string; applyEndDate?: string; pricingDate?: string; expectedPricingDate?: string
   expectedDate?: string; expectedDateKind?: string; legacyDateUnverified?: boolean; listingSourceUrl?: string
   firstDayGain?: number; firstDayClose?: number; firstDayAsOf?: string; firstDaySourceUrl?: string
@@ -30,7 +30,7 @@ type Quote = Security & {
 }
 type Quotes = { records: Record<string, Quote>; stats?: { status: string; lastSuccessAt?: string } }
 type Snapshot = {
-  market: Market; updatedAt: string; partialUpdatedAt?: string; warning?: string; status: string; records: Offering[]
+  market: Market; updatedAt: string; partialUpdatedAt?: string; attemptedAt?: string; warning?: string; status: string; records: Offering[]
 }
 type Identity = { version: number; updatedAt: string; records: Record<Market, Record<string, Profile>> }
 type Enrichment = { version: number; updatedAt: string; markets: Record<Market, Quotes> }
@@ -39,6 +39,12 @@ const isoDate = z.string().date().optional()
 const textKey = (value = '') => value.normalize('NFKC').replace(/\s/g, '').toLowerCase()
 const url = (value?: string) => !!value && /^https:\/\/[a-z0-9.-]+\//i.test(value)
 const round = (value: number) => +value.toFixed(4)
+
+// Never promote a partial retrieval, provider attempt or a future timestamp
+// to the date of a complete market snapshot.
+function observed(value?: string) {
+  return validDate(value) && Date.parse(value) <= Date.now() ? value : timestamp(value)
+}
 
 function profileFor(market: Market, row: Offering, p?: Profile) {
   if (!p || p.symbol !== row.symbol || !url(p.identitySourceUrl)) return
@@ -165,7 +171,8 @@ function detail({ row, p, item }: Issue) {
     applyCode: row.applyCode, subscriptionMultiple: row.subscriptionMultiple, ballotRatePct: row.ballotRate, issuePE: row.issuePE,
     industry: p?.industry || row.industry, mainBusiness: p?.mainBusiness || row.mainBusiness,
     ...(item.market === 'hk' ? { sponsor: row.underwriter } : { underwriter: row.underwriter }),
-    firstDayClose: item.firstDayGainPct != null ? row.firstDayClose : undefined, updatedAt: row.updatedAt,
+    firstDayClose: item.firstDayGainPct != null ? row.firstDayClose : undefined,
+    updatedAt: observed(row.updatedAt), retrievedAt: observed(row.retrievedAt),
     source: row.source, sourceUrl: row.sourceUrl, identitySourceUrl: p?.identitySourceUrl, listingSourceUrl: row.listingSourceUrl,
     firstDaySourceUrl: item.firstDayGainPct != null ? row.firstDaySourceUrl || row.sourceUrl : undefined,
   }
@@ -194,7 +201,7 @@ const getIpo = defineTool('get_ipo_data', 'IPO 日历、公司与首日表现',
     const times: string[] = []
     const coverage = selected.map((m, i) => {
       const file = files[i]
-      if (file?.market !== m || !Array.isArray(file.records)) {
+      if (file?.market !== m || file.status === 'unavailable' || !Array.isArray(file.records) || !file.records.length) {
         warnings.push(labels[m] + '快照不可用，已排除该市场。')
         return { market: m, status: 'unavailable', partial: true, stale: true }
       }
@@ -202,27 +209,34 @@ const getIpo = defineTool('get_ipo_data', 'IPO 日历、公司与首日表现',
       const quotes = enrichment?.version === 1 ? enrichment.markets?.[m] : undefined
       const today = new Intl.DateTimeFormat('sv-SE', { timeZone: zones[m] }).format(now)
       const valid = file.records.filter(r => typeof r?.id === 'string' && typeof r.name === 'string'
+        && typeof r.currency === 'string' && /^[A-Z]{3}$/.test(r.currency)
         && Object.hasOwn(states, r.status) && url(r.sourceUrl))
+      if (!valid.length || new Set(valid.map(r => r.id)).size !== valid.length) {
+        warnings.push(labels[m] + '发行记录缺失或重复，已排除该市场。')
+        return { market: m, status: 'unavailable', partial: true, stale: true }
+      }
       const skipped = file.records.length - valid.length
       for (const row of valid) all.push(issue(m, row, today, profiles?.[row.id], quotes?.records?.[row.id]))
-      const stamp = file.partialUpdatedAt || file.updatedAt
-      if (Number.isFinite(Date.parse(stamp))) times.push(stamp)
-      const stale = file.status === 'stale' || !Number.isFinite(Date.parse(file.updatedAt))
-        || now.getTime() - Date.parse(file.updatedAt) > 48 * 3600000
+      const updatedAt = observed(file.updatedAt)
+      const partialUpdatedAt = observed(file.partialUpdatedAt)
+      if (updatedAt) times.push(updatedAt)
+      const stale = file.status === 'stale' || !updatedAt || now.getTime() - Date.parse(updatedAt) > 48 * 3600000
       const quotePartial = !quotes?.records || (!!quotes.stats?.status && quotes.stats.status !== 'ok')
-      const partial = !!skipped || !!file.partialUpdatedAt || file.status !== 'ok' || !profiles || quotePartial
+      const partial = !updatedAt || !!skipped || !!file.partialUpdatedAt || file.status !== 'ok' || !profiles || quotePartial
       if (skipped) warnings.push(labels[m] + '排除资料或来源缺失的 ' + skipped + ' 条记录。')
       if (stale) warnings.push(labels[m] + '快照已标记过期或超过 48 小时未完整更新。' + (file.warning || ''))
       else if (file.status !== 'ok' || file.partialUpdatedAt) warnings.push(labels[m] + '只完成部分更新。' + (file.warning || ''))
       if (!profiles) warnings.push(labels[m] + '名称补充资料缺失，检索可能不完整。')
       if (quotePartial) warnings.push(labels[m] + '补充行情覆盖不全。')
-      return { market: m, status: file.status, stale, partial, updatedAt: file.updatedAt,
-        partialUpdatedAt: file.partialUpdatedAt, quoteStatus: quotes?.stats?.status, quoteLastSuccessAt: quotes?.stats?.lastSuccessAt }
+      if (partialUpdatedAt) warnings.push(`${labels[m]}上次完整更新 ${updatedAt || '未知'}，部分补充 ${partialUpdatedAt}，日程可能不全。`)
+      return { market: m, status: file.status, stale, partial, updatedAt, attemptedAt: observed(file.attemptedAt),
+        partialUpdatedAt, quoteStatus: quotes?.stats?.status, quoteLastSuccessAt: observed(quotes?.stats?.lastSuccessAt) }
     })
     if (coverage.every(c => c.status === 'unavailable')) throw new ToolError('所选市场 IPO 快照暂不可用')
-    const asOf = times.sort((a, b) => Date.parse(a) - Date.parse(b))[0] ?? null
+    const asOf = times.length === selected.length ? times.sort((a, b) => Date.parse(a) - Date.parse(b))[0] : null
     const base = { coverage, stale: coverage.some(c => c.stale), partial: coverage.some(c => c.partial),
-      identityUpdatedAt: identity?.updatedAt, quotesUpdatedAt: enrichment?.updatedAt }
+      asOfBasis: '所选市场上次完整更新中最早的时间，单条资料和补充行情另计',
+      identityUpdatedAt: observed(identity?.updatedAt), quotesUpdatedAt: observed(enrichment?.updatedAt) }
     const sources: ToolResult['sources'] = [{ title: 'WiseTicks IPO ' + (mode === 'history' ? '历史表现' : '日历与新股'),
       url: TICKS + '/ipo' + (mode === 'history' ? '/history' : market === 'all' ? '' : '/' + market) }]
     const key = textKey(query)

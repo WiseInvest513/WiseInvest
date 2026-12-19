@@ -1,0 +1,58 @@
+{
+  "version": 2,
+  "skill": "25c2d6fd915aec4056881c583c45dcda90e1df3073e6e90ef38f70d735aaaca8",
+  "plan": {
+    "route": "/platforms",
+    "scene": "directory",
+    "reference": "app/platforms/page.tsx",
+    "files": [
+      "app/template.tsx",
+      "app/roadmap/page.tsx",
+      "app/tools/loading-indicator.tsx",
+      "app/resources/loading-indicator.tsx",
+      "app/practice/loading-indicator.tsx",
+      "app/tweets/loading-indicator.tsx",
+      "app/perks/loading-indicator.tsx"
+    ],
+    "focus": "产品与工具入口直接给出标题、搜索和分类。文章与文集先展示当前访客可读的内容，路线中心跟随网址呈现当前路线。",
+    "action": "输入品牌查询并清空，打开教程并返回。保留各栏目站内切换等待时的加载提示及阅读权限。",
+    "palette": "沿用目录灰蓝底和白色卡片，蓝色标记搜索与选中态，保留原工具、实践栏目加载配色与阅读夜间主题。",
+    "artwork": "只复用原有产品标志、书本图标、封面和现有加载圆环，保留图文比例和文章的现有宽度。",
+    "mobile": "保持手机标题与搜索上下排列，先见主要选择再见详情，覆盖窄屏长标题、无结果、深色及返回交互。",
+    "secondReference": "app/questions/page.tsx"
+  },
+  "observations": {
+    "hierarchy": "产品页先见产品平台、品牌搜索和分类。路线中心窄屏先给路线选择，再展示环形图和按目标学习列表，服务端已输出相应入口。",
+    "colors": "目录保留灰蓝底白卡与品牌蓝操作。工具夜间背景和卡片层次清晰，蓝色接入入口与深色内容保持区分。",
+    "graphics": "原栏目图标、银行和交易所标志沿用原尺寸，路线缩放和环形关系未动。加载图标保留为站内切换的等待提示。",
+    "responsive": "核对电脑、390 和 320 像素，路线和目录没有整页横滚。手机阅读长标题完整换行，深色文集保持金色选中与原有顺序。",
+    "interaction": "电脑和手机深色均完成海妖搜索、进入 Kraken、返回及清除，路线图放大和恢复、进入资金周转图与返回，复利计算器更改本金可更新结果。",
+    "comparison": "与问答目录对照，产品平台保留首屏搜索和品牌分类，工具用分类列表而非问答输入框。改前和改后的主标题与交互位置一致，地图仍有节点动效。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "hash": "bdb68401239de36ce2c6a2cc273bc530a018fa21c3e426f6c83323c3ed9581e2"
+    },
+    "mobile": {
+      "width": 320,
+      "height": 780,
+      "hash": "2a5996d0ee633f97950499bf3cef7e964c2f0f723b188c613c1f3c35c74615dd"
+    },
+    "dark": {
+      "width": 1440,
+      "height": 900,
+      "hash": "84b938aca6b6697f46dfe3c13fc9a2dc21b52be5960b373805ea339f54ee8ddb"
+    }
+  },
+  "files": {
+    "app/template.tsx": "807d22a9b9d32ce0cf5915fa3a9e0ae3bf074def4f6893ed70ab10f7b99f6023",
+    "app/roadmap/page.tsx": "3e0a989955afd4699bbce642ca3d08e228ceacce78356bf68205a74867d3c7fb",
+    "app/tools/loading-indicator.tsx": "5223f601b97089c55309beaabd68139dce4adb6e419d0899509f15f969a493cf",
+    "app/resources/loading-indicator.tsx": "0b3e96e2ac947240c406337a84c26ca27e1ac50a81422490338bc1fc8578aa4a",
+    "app/practice/loading-indicator.tsx": "f64846c351c6181d7812da0afdfec0e9a6d42b2e98f8a6d1324626ed75bf30ee",
+    "app/tweets/loading-indicator.tsx": "3762af6542f802851d24113ccfdbded5ca8a31f82a50bbee189fbed7d970bd79",
+    "app/perks/loading-indicator.tsx": "b3c1b95c2fb9ba6b8811f055736db362f31d47c3ac9bee9c6985799c27f82c52"
+  }
+}

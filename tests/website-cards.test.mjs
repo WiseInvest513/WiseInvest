@@ -53,7 +53,7 @@ test("calendar, offerings, holdings, library and witness open in the right site"
   assert.equal(d.subscription.url, "/ipo");
   assert.equal(d.anthology.url, "/anthology");
   assert.equal(d.witness.url, "/witness");
-  assert.match(read("app/home-market-board.tsx"), /\/hold\?symbol=\$\{symbol\}/);
+  assert.match(read("app/home-market-board.tsx"), /\/hold\/companies\/\$\{encodeURIComponent\(symbol\)\}/);
   for (const file of ["app/website/page.tsx", "components/footer.tsx", "lib/wise-sites.ts", "app/vip/page.tsx", "app/home-sites.tsx"]) {
     assert.doesNotMatch(read(file), /(?:wise-(?:ipo|hold|witness)\.com|(?:chain|crypto)\.wise-invest\.org)/);
   }

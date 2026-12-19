@@ -83,6 +83,13 @@ test('按优先级执行，某项出错时保留错误并继续每日 API 检查
   const order = [];
   const result = await review({
     live: true,
+    videos: async () => ({ 未在公开列表: ['removed'], 日期变化: [] }),
+    market: async () => ({异常数:0}),
+    browser: async (origin, catalog) => {
+      assert.equal(origin, 'https://www.wise-invest.org');
+      assert.ok(catalog.has('/roadmap/fund-flow'));
+      return { 异常页数: 0 };
+    },
     test: files => {
       order.push(files[0]);
       if (files[0] === 'platforms') throw Error('目录异常');
@@ -105,6 +112,8 @@ test('按优先级执行，某项出错时保留错误并继续每日 API 检查
     'platform-review', 'daily', 'platform-questions']);
   assert.equal(result.步骤[0].异常, '目录异常');
   assert.deepEqual(result.步骤[1].官网返回404, []);
+  assert.equal(result.步骤[2].无脚本浏览器.异常页数, 0);
+  assert.match(result.步骤.at(-3).异常, /视频/);
   assert.equal(result.步骤.at(-2).数据截止日, '2026-12-12');
   assert.equal(result.步骤.at(-1).通过, 1);
 });
@@ -112,7 +121,7 @@ test('按优先级执行，某项出错时保留错误并继续每日 API 检查
 test('默认只做本地检查，不联网或读写搜索快照', async () => {
   let calls = 0;
   const online = () => { calls++; };
-  const result = await review({test: () => ({ 通过: 1 }), google: online, checkSite: online});
+  const result = await review({test: () => ({ 通过: 1 }), google: online, checkSite: online, videos: online});
   assert.equal(calls, 0);
   assert.deepEqual(result.步骤.map(item => item.项目.slice(0, 2)), ['P0','P0','P1','P1','P1','P2']);
   assert.match(result.步骤.at(-2).状态, /离线/);

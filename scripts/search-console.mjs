@@ -111,10 +111,16 @@ export function transport(accessToken) {
 export async function run(args) {
   const { values, positionals } = parseArgs({ args, allowPositionals:true, options:{
     ...Object.fromEntries(['start','end','days','limit','query','page'].map(name => [name, {type:'string'}])),
+    devices:{type:'boolean'},
     help:{type:'boolean'},
   } });
   const [cmd='report', ...rest] = positionals;
-  if (values.help || cmd === 'help') return 'npm run seo:gsc -- connect | status | daily | inspect --page URL | report [--days 28 | --start YYYY-MM-DD --end YYYY-MM-DD] [--page URL] [--query 关键词] [--limit 15]';
+  if (values.help || cmd === 'help') return 'npm run seo:gsc -- connect | status | daily | weekly | inspect --page URL | report [--days 28 | --start YYYY-MM-DD --end YYYY-MM-DD] [--page URL] [--query 关键词] [--devices] [--limit 15]';
+  if (cmd === 'weekly' && !rest.length && !Object.keys(values).length) {
+    const { weeklyReport } = await import('./gsc-weekly.mjs');
+    return weeklyReport(config);
+  }
+  if (values.devices && cmd !== 'report') throw Error('--devices 仅用于 report');
   if (rest.length || !['connect','report','status','inspect','daily'].includes(cmd)) throw new Error('未知命令，请查看 --help');
   if (cmd === 'daily' && Object.keys(values).length) throw new Error('daily 检查按全站最新日期生成，不接受筛选参数');
   if (cmd === 'inspect' && !values.page) throw new Error('inspect 需要 --page');

@@ -41,6 +41,10 @@ function loadModule(relativePath) {
     if (name === 'next/navigation') return { notFound: () => { throw new Error('not found'); } };
     if (name === 'next/server') return { NextResponse: { json: (body, init) => ({ body, ...init }), next: () => ({ kind: 'next' }), redirect: (url, status) => ({ kind: 'redirect', url: String(url), status }) } };
     if (name === '@/app/articles/articles-content') return { ArticlesContent };
+    if (name === '@/components/article-video') return { ArticleVideo: () => null };
+    if (name === './video-catalog.json') return JSON.parse(fs.readFileSync(path.join(root, 'lib/video-catalog.json'), 'utf8'));
+    // Seed the protected route used below. Nonexistent routes now 404 before auth.
+    if (name === '@/lib/roadmaps-data') return { roadmaps: [{ id: 'private-route' }] };
     if (name === '@/lib/identity/content-viewer') return { getContentViewerTier: async () => { identityReads++; if (failIdentity) throw new Error('Identity unavailable'); return viewerTier; } };
     if (name === '@/lib/prisma') return {
       isDatabaseConfigured: () => false,

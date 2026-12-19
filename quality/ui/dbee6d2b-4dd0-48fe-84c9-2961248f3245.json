@@ -1,0 +1,82 @@
+{
+  "version": 2,
+  "skill": "25c2d6fd915aec4056881c583c45dcda90e1df3073e6e90ef38f70d735aaaca8",
+  "plan": {
+    "route": "/tools/compound-calculator",
+    "scene": "tool",
+    "reference": "app/tools/average-down/page.tsx",
+    "files": [
+      "app/home-market-board.tsx",
+      "app/articles/articles-content.tsx",
+      "lib/article-renderer.tsx",
+      "app/articles/categories/page.tsx",
+      "app/tools/layout.tsx",
+      "app/tools/values-corrector/layout.tsx",
+      "app/roadmap/[id]/layout.tsx",
+      "app/tools/airdrop-tracker/page.tsx",
+      "app/tools/exchange-airdrop/page.tsx",
+      "app/airdrop/page.tsx",
+      "app/airdrop/exchange/page.tsx",
+      "app/point/page.tsx",
+      "app/vip/apply/page.tsx",
+      "app/videos/layout.tsx",
+      "app/videos/[uid]/page.tsx",
+      "app/practice/video-content/layout.tsx",
+      "app/practice/video-content/[uid]/page.tsx",
+      "app/practice/airdrop-tutorials/layout.tsx",
+      "app/practice/bitget-corner/layout.tsx"
+    ],
+    "focus": "保留工具标题、金额与测算结果的原有顺序，主站目录和阅读页继续按公开内容与申请入口分工。",
+    "action": "公司持仓和 ETF 溢价入口直接打开对应资料，系列阅读可返回原阶段，目录和计算操作保持原状。",
+    "palette": "沿用已有浅底、深色正文与蓝色链接，深色按现有主题切换，不增设提示或彩色模块。",
+    "artwork": "保留企业标志、收益图及工具图标，数值缺失沿用现有提示，不用图形代替。",
+    "mobile": "手机按原顺序先看工具输入和计算结果，检查长标题、侧栏、表格以及跨站按钮在窄屏的可用性。",
+    "secondReference": "app/home-sites.tsx"
+  },
+  "observations": {
+    "hierarchy": "复利计算器保留标题和本金、月投入、收益率、年限的摘要，左侧年末价值和右侧逐年明细均能直接阅读。",
+    "colors": "亮色下的蓝色收益值、浅蓝结果区和深蓝文字保持层次，深色下明细与输入框有清楚边界。",
+    "graphics": "保留原有计算器图标与曲线，企业研究行保留公司标志，工具图和公司图标尺寸未变。",
+    "responsive": "390 和 320 宽度下先出现投资参数和计算入口，年度表在下方，文章和分类可按原顺序浏览，整页没有新增横向溢出。",
+    "interaction": "本金改为 12000 后结果随之更新。首页微软持仓到公司详情并可返回；课程展开、银行卡到见证网点、系列文章直达均已点击。",
+    "comparison": "同宽对照补仓计算器，首屏同样突出蓝色关键金额，复利工具保留并列年度表和手机竖排输入，不改变实际测算流程。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "hash": "32e8cdbec22fbf02a6543dd18e16a4c58364529353da271c986beb107cdaeabc"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 900,
+      "hash": "393679fe327251f2252b13e2e1c561a8910e66a6ab7b80a73ca6e4b15bb22589"
+    },
+    "dark": {
+      "width": 1440,
+      "height": 900,
+      "hash": "82c1fa154559810cf9296fbc46164f9f10cd332aaccd35422a3e1b9e63579d42"
+    }
+  },
+  "files": {
+    "app/home-market-board.tsx": "d4a7f56115444a8c4750b137794527ae3fa5f4de4021320c6f2131f735224601",
+    "app/articles/articles-content.tsx": "b84b79e6c948b7823cfb53ccd4b7f9ca4208e0e361f14ab5aae23335e04fb329",
+    "lib/article-renderer.tsx": "18d29cb814ab395eb508270c38d6726ae3082a56fd7a56286648246487869c36",
+    "app/articles/categories/page.tsx": "1eca55b04bf9faa4f9e8aefbfd07a82769c4e91ddf65137b4af67fbee5f635fd",
+    "app/tools/layout.tsx": "a67aca1921e4f2cb86a599749171867ec8b3c947087b2ad3e7dc994f797e34ea",
+    "app/tools/values-corrector/layout.tsx": "e8cea3adb44d7b8afaaec0eda40795ce06538785c293973ec86abf6a0e2ce015",
+    "app/roadmap/[id]/layout.tsx": "fdf79ade4cddbc38cbd1e185a6af89c36e01346c74094817b6bf753a906f951c",
+    "app/tools/airdrop-tracker/page.tsx": "109178a450eb5b8961adea83e2415a3871ac1fff15d9bcbde31fa23d1b5b07ab",
+    "app/tools/exchange-airdrop/page.tsx": "a523431c146f3e5e7a2586bcb248bc4357b879d888dc1980925bc2f5fad3460c",
+    "app/airdrop/page.tsx": "38e308ed3772739d14d3ecec9109a8b65b89372a9a1128c88ae06dc577923a3a",
+    "app/airdrop/exchange/page.tsx": "84f7dfa8d49857a2ee1a675d3dd8c9c634f5d859656b594a078815828389d536",
+    "app/point/page.tsx": "5b800a182cad00188b3de11563e2da12136f316e6fa3f9edee23260620a98ea5",
+    "app/vip/apply/page.tsx": "acf1586cb14d71ff4999ca8c8419a3b14d03e6982011cf40fa52308acc37fa6a",
+    "app/videos/layout.tsx": "101fbb55fe0aeead27b2967f21e35b2601796a878b1562c89f20cf9ae5a52627",
+    "app/videos/[uid]/page.tsx": "a802ee109578c46a637b7a560fa5f9f6da2cf4988f4e028c74dbff6842667a91",
+    "app/practice/video-content/layout.tsx": "101fbb55fe0aeead27b2967f21e35b2601796a878b1562c89f20cf9ae5a52627",
+    "app/practice/video-content/[uid]/page.tsx": "55647cc9571d578e797a7738334a20b4760c3fedc6bbd59d8c1e5ffe1a29eab9",
+    "app/practice/airdrop-tutorials/layout.tsx": "45a43e495e243149dca706ee0cb2b3646d4a301d764455b3455681ba7dcc0bee",
+    "app/practice/bitget-corner/layout.tsx": "2c5df01ab4c0aa284254bde33adbf5d80bafcd47b03ae02fa8b03c746263b45a"
+  }
+}

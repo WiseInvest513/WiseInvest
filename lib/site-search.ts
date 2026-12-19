@@ -1,5 +1,6 @@
 import { containsName, matchPlatformNames, normalizeSearchTerm as normalize, platformNames } from "./platform-identities";
 import { platforms, type Platform } from "./platforms";
+import { guideIntent } from "./guide-intent";
 
 export type SearchGroup = "常用入口" | "产品专题" | "财富中心" | "问答中心" | "市场动态" | "新手问题" | "文章教程" | "福利产品" | "虚拟 U 卡" | "工具";
 
@@ -50,6 +51,7 @@ export function expandSearchQuery(query: string, matched = matchSearchPlatforms(
 export function getSearchResults<T extends SearchEntry>(items: T[], query: string, options: SearchOptions = {}) {
   const text = normalize(query);
   const matchedPlatforms = matchSearchPlatforms(text);
+  const intent = guideIntent(text, matchedPlatforms);
   const highlightTerms = expandSearchQuery(text, matchedPlatforms);
   const activeNames = matchedPlatforms.flatMap(platformNames);
   const articleIds = new Set(matchedPlatforms.flatMap(platform => [platform.mainArticleId,
@@ -62,6 +64,8 @@ export function getSearchResults<T extends SearchEntry>(items: T[], query: strin
 
   const ranked = items.flatMap(item => {
     if (!text) return [{ item, score: item.priority }];
+    if (item.articleId && intent?.exclude?.includes(item.articleId)) return [];
+    if (intent?.articleId && item.articleId === intent.articleId) return [{ item, score: item.priority }];
     const label = normalize(item.label);
     const haystack = normalize(`${item.label} ${item.description} ${item.searchText}`);
     const matches = highlightTerms.filter(term => haystack.includes(term));
@@ -82,14 +86,16 @@ export function getSearchResults<T extends SearchEntry>(items: T[], query: strin
 
   // The same flattened order powers both rendering and Enter, so the first
   // visible result is always the result opened from the input.
+  const direct = intent?.articleId ? ranked.find(({ item }) => item.articleId === intent.articleId)?.item : undefined;
   const groups = order.map(group => {
-    const allItems = ranked.filter(entry => entry.item.group === group).map(entry => entry.item);
+    const allItems = ranked.filter(entry => entry.item !== direct && entry.item.group === group).map(entry => entry.item);
     // A closed search is a short set of starting points, not the full catalog.
     const limit = !text ? (group === "常用入口" ? 6 : group === "新手问题" ? 3 : 0) : previewLimits[group];
     const showAll = options.preview === false || options.expandedGroups?.includes(group);
-    return { group, totalCount: allItems.length, items: showAll ? allItems : allItems.slice(0, limit) };
+    return { group, direct: false, totalCount: allItems.length, items: showAll ? allItems : allItems.slice(0, limit) };
   })
     .filter(group => group.items.length);
+  if (direct) groups.unshift({ group: direct.group, direct: true, totalCount: 1, items: [direct] });
   const articleCount = ranked.filter(entry => entry.item.group === "文章教程").length;
-  return { matchedPlatforms, highlightTerms, groups, articleCount, items: groups.flatMap(group => group.items) };
+  return { matchedPlatforms, highlightTerms, groups, articleCount, intent, items: groups.flatMap(group => group.items) };
 }

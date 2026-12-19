@@ -4,6 +4,8 @@ import { Search } from "lucide-react";
 import { getTicksHref } from "@/lib/home-journeys";
 import { splitQuestionText } from "@/lib/question-keywords";
 import { ArticleImage } from "@/components/article-image";
+import { ArticlePremiumExample } from "@/components/article-premium-example";
+import { readPremiumExample } from "@/lib/premium-example";
 import { ArticleRegistrationCard } from "@/components/article-registration-card";
 import { ArticleVipInvitation } from "@/components/article-vip-invitation";
 import { ArticleVipReferencePrompt } from "@/components/article-vip-reference-prompt";
@@ -42,9 +44,12 @@ function renderQuestionText(value: string, seen?: Set<string>) {
   ) : text);
 }
 
-// Only the three retired landing pages have known replacements. Leave deep
+// Only rewrite known retired landing pages. Leave other deep
 // links and lookalike domains alone, and keep the supported WITNESS sections.
 function migratedSiteLink(href: string) {
+  if (href === "https://www.wise-etf.com/today/etf-premium") {
+    return { href: getTicksHref("/etf?sort=premium&direction=desc"), title: "WiseETF 溢价查询", external: true };
+  }
   const ticks = /^https?:\/\/(?:www\.)?wise-(hold|ipo)\.com\/?$/i.exec(href);
   if (ticks) {
     const holdings = ticks[1].toLowerCase() === "hold";
@@ -104,7 +109,9 @@ export function renderInline(text: string, allowLinks = true, mapHref?: (href: s
 }
 
 // ─── Markdown Renderer ─────────────────────────────────────
-export function renderMarkdown(content: string, toc: { id: string; text: string; level: number }[], imageLayout?: string, linkedArticles: readonly ArticleLinkMetadata[] = [], linkedSeries: readonly ArticleSeriesLinkMetadata[] = [], mapHref?: (href: string) => string, vip?: { references?: readonly ArticleVipReference[]; invitation?: VipInvitation | null }, questionSlugs = new Set<string>()) {
+export type ChapterExtra = { heading: string; after: string; content: React.ReactNode };
+
+export function renderMarkdown(content: string, toc: { id: string; text: string; level: number }[], imageLayout?: string, linkedArticles: readonly ArticleLinkMetadata[] = [], linkedSeries: readonly ArticleSeriesLinkMetadata[] = [], mapHref?: (href: string) => string, vip?: { references?: readonly ArticleVipReference[]; invitation?: VipInvitation | null }, questionSlugs = new Set<string>(), extra?: ChapterExtra) {
   const vipReferences = new Map(vip?.references?.map(reference => [reference.href, reference]));
   const unfoldImages = imageLayout === "expanded" || imageLayout === "full";
   const mapArticleHref = (href: string) => mapHref ? mapHref(canonicalArticleHref(href)) : canonicalArticleHref(href);
@@ -120,6 +127,7 @@ export function renderMarkdown(content: string, toc: { id: string; text: string;
   const cardPattern = /^\[([^\]]+)\]\(([^)]+)\)\{card\}$/;
   let tocIdx = 0; let i = 0; let k = 0;
   let vipShown = false;
+  let heading = "";
   let adjacentRegistrationHref: string | undefined;
   let hasReferenceAnchor = false;
   const shownReferencePlatforms = new Set<string>();
@@ -150,6 +158,7 @@ export function renderMarkdown(content: string, toc: { id: string; text: string;
     if (hm) {
       const level = hm[1].length;
       const text = hm[2].replace(/\*\*/g, "");
+      heading = text;
       const id = toc[tocIdx]?.id ?? `h-${tocIdx}`; tocIdx++;
       const cls = {
         1: "text-2xl font-bold text-slate-900 dark:text-white mt-10 mb-4 scroll-mt-24",
@@ -351,6 +360,8 @@ export function renderMarkdown(content: string, toc: { id: string; text: string;
           </div>
         </div>
       );
+      const example = readPremiumExample(headerCells, rows);
+      if (example) elements.push(<ArticlePremiumExample key={example.code + "-" + example.date + "-" + k++} example={example} />);
       continue;
     }
 
@@ -388,6 +399,12 @@ export function renderMarkdown(content: string, toc: { id: string; text: string;
     elements.push(
       <p key={k++} className="my-3 text-[16px] text-slate-600 dark:text-slate-400 leading-8">{renderProse(trimmed)}</p>
     );
+    // Require both anchors. A missing paragraph must never move a clip into
+    // the next chapter or change any of the existing TOC or paragraph keys.
+    if (extra && heading === extra.heading && trimmed.startsWith(extra.after)) {
+      elements.push(<React.Fragment key="chapter-extra">{extra.content}</React.Fragment>);
+      extra = undefined;
+    }
     i++;
   }
   return elements;

@@ -3,8 +3,8 @@ import { getTicksHref } from "./home-journeys";
 
 export const CHANGELOG_PATH = "/changelog";
 
-// Through e692a3fa. First-parent, non-merge commits since 2026-01-01 in Beijing time.
-export const changelogCommitSnapshot = { count: 380, through: "2026-12-19" };
+// Through 8b66529f. First-parent, non-merge commits since 2026-01-01 in Beijing time.
+export const changelogCommitSnapshot = { count: 382, through: "2026-12-19" };
 
 export const changelogLabels = {
   site: "主站改版",
@@ -58,6 +58,39 @@ export function formatChangelogDate(date: string, includeYear = true) {
 // Increment the minor number for a selected milestone and the patch number for a maintenance release.
 // Keep records in reverse date order. Dates and commits describe the work, not deployment timestamps.
 export const changelogEntries: readonly ChangelogEntry[] = [
+  {
+    slug: "2026-12-19-search-and-video",
+    date: "2026-12-19",
+    kind: "learning",
+    title: "按资金转入方向查教程，读到关键步骤看视频",
+    navigationTitle: "主站搜索与视频",
+    version: "1.14.0",
+    track: "main",
+    summary: "搜索能区分转出方和收款方。8 篇教程加入对应步骤的视频片段，ETF 溢价示例支持切换参考值和自行试算。",
+    changes: [
+      { type: "improvement", title: "从收款方的角度也能找到教程", description: "搜“OKX 转到 Bitget”或“Bitget 怎么从 OKX 收款”，都能找到同一条路线。再加上“没到账”，可以直接定位到排查步骤。", link: { href: "/articles/crypto/okx-to-bitget-usdt", label: "查看转账教程" } },
+      { type: "feature", title: "看视频时跳过无关段落", description: "在众安银行开户、Kraken 使用等 8 篇教程里，相关步骤旁可以播放对应片段，也可以打开完整原片。视频目录补充了发布日期和原片入口。", link: { href: "/videos", label: "浏览视频" } },
+      { type: "feature", title: "同一个价格，为什么算出两个溢价率", description: "在文章里的历史算例中切换基金净值和盘中参考净值，也可以自己输入价格试算。点击基金代码对应的入口，能到 WiseTicks 核对数据日期。", link: { href: "/articles/etf/qdii-premiums", label: "在文章中试算" } },
+      { type: "improvement", title: "从 AI 回答追溯到原始资料", description: "MCP 补充了宏观问答的原始出处，也会区分基金数据日期、机构申报期和新股样本缺项。可从主站页脚的“MCP 接入”或投资工具页进入。", link: { href: "/mcp#tools", label: "在线试问" } },
+      { type: "feature", title: "WiseTicks 数据更新", description: "查看本期和上期的机构申报文件，核对 ETF 报价、净值日期与新股统计样本。", link: { href: "/changelog/2026-12-19-wiseticks-sources", label: "查看 WiseTicks 更新" } },
+    ],
+  },
+  {
+    slug: "2026-12-19-wiseticks-sources",
+    date: "2026-12-19",
+    kind: "learning",
+    title: "WiseTicks 持仓、基金和新股数据可以追溯到哪一天",
+    navigationTitle: "WiseTicks 数据核对",
+    version: "1.13.1",
+    track: "maintenance",
+    summary: "在公司持仓页对照两季 13F 原件，在基金页核对价格和净值的日期，在新股统计中分清已上市数量与有效样本。",
+    changes: [
+      { type: "feature", title: "按公司查两季申报文件", description: "在台积电等公司的持仓表中，分别查看各机构本期和上期的报告期、提交日及原始文件。修订申报保留标识，缺报时显示待对比。", link: { href: getTicksHref("/hold/companies/TSM"), label: "查看台积电持仓" } },
+      { type: "improvement", title: "对照场内报价日和基金净值日", description: "ETF 详情页给出对应产品的资料来源。查看收录的溢价率时，可以同时核对价格与净值的日期，过往记录会标出历史快照。", link: { href: getTicksHref("/etf/159941"), label: "查看 159941" } },
+      { type: "improvement", title: "区分已上市新股和有首日表现的新股", description: "新股统计列出有效样本和缺失数量，首日表现缺失的公司不计作涨跌幅为零。", link: { href: getTicksHref("/ipo/history"), label: "查看新股历史" } },
+      { type: "fix", title: "学习与工具页直达对应教程", description: "更新券商开户、美股交易和交易所使用等阅读入口，减少访问旧地址时的跳转。", link: { href: getTicksHref("/learn"), label: "打开学习中心" } },
+    ],
+  },
   {
     slug: "2026-12-19-wise-invest-mcp",
     date: "2026-12-19",

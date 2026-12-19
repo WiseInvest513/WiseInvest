@@ -3,6 +3,12 @@ import { AirdropTracker } from "@/components/tools/AirdropTracker";
 import { MarketPageHeader } from "@/components/market-page-header";
 import styles from "@/components/market-page-header.module.css";
 
+export const metadata = {
+  title: "空投雷达",
+  alternates: { canonical: "/airdrop" },
+  openGraph: { url: "/airdrop" },
+};
+
 export default function AirdropPage() {
   return (
     <div className={styles.page}>

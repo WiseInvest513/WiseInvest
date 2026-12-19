@@ -17,6 +17,8 @@ import { requiresReadingRegistration } from "@/lib/article-reading-meter-server"
 import { createMeteredArticlePreview } from "@/lib/article-preview";
 import { getArticleMarketLinks } from "@/lib/market-article-links";
 import { articleQuestions } from "@/lib/learning-links";
+import { getArticleVideo } from "@/lib/article-videos";
+import { ArticleVideo } from "@/components/article-video";
 
 // Anonymous browsers get a metered trial; signed-in readers get the full article.
 
@@ -60,6 +62,7 @@ export async function renderArticlePage(
   query: Record<string, string | string[] | undefined> = {},
 ) {
   const readingLocked = await requiresReadingRegistration();
+  const clip = readingLocked ? undefined : getArticleVideo(article.id);
   const callbackUrl = withArticleQuery(getArticleRoute(article), query);
   const series = resolveArticleSeries(query?.series, article.id);
   const mapRouteId = typeof query?.route === "string" ? query.route : undefined;
@@ -153,6 +156,10 @@ export async function renderArticlePage(
           readingTrial: true,
         } : undefined}
         initialArticleId={article.id}
+        initialChapterExtra={clip && {
+          heading: clip.heading, after: clip.after,
+          content: <ArticleVideo key={clip.youtubeId} clip={clip} />,
+        }}
         initialArticles={allArticles.map(toArticleListItem)}
         initialCategoryId={article.categoryId}
         initialFaqs={articleFaqs}

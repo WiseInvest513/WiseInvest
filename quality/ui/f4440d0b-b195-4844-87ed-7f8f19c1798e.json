@@ -1,0 +1,62 @@
+{
+  "version": 2,
+  "skill": "25c2d6fd915aec4056881c583c45dcda90e1df3073e6e90ef38f70d735aaaca8",
+  "plan": {
+    "route": "/roadmap/fund-flow",
+    "scene": "tool",
+    "reference": "app/tools/page.tsx",
+    "files": [
+      "app/roadmap/fund-flow/page.tsx",
+      "app/tools/gas-tracker/page.tsx",
+      "components/ui/card.tsx",
+      "app/tools/fomc-calendar/page.tsx",
+      "app/tools/token-scanner/page.tsx",
+      "app/tools/god-mode/index-yields/page.tsx",
+      "app/tools/god-mode/stock-ranker/page.tsx",
+      "app/videos/page.tsx",
+      "app/practice/video-content/page.tsx"
+    ],
+    "focus": "直达资金路线直接显示当前图和说明，工具标题和视频标题在交互开始前即可阅读，行情数值仍按真实请求展示。",
+    "action": "点路线切换资金记录，返回工具目录。视频直达链接与列表点选指向同一内容，搜索与目录展开保持原状。",
+    "palette": "工具标题沿用既有字号、深墨与深色反转，资金流向颜色和选中态保持原规则，行情加载不改变涨跌口径。",
+    "artwork": "保留资金网络、分类标志、视频框与加载状态，只复用现成标题和说明。",
+    "mobile": "手机按原栏序与触控方式切换路线，长标题由容器换行，视频详情和查询区域按原有断点展示。",
+    "secondReference": "app/platforms/page.tsx"
+  },
+  "observations": {
+    "hierarchy": "资金周转图直达即显示图名与资金路径，工具使用原页名作为主标题。视频分类与首条预览顺序保持，直达地址呈现对应视频标题。",
+    "colors": "浅色标题为深墨，返回工具列表仍是次要链接，深色视频页搜索和分类以细线区分，保留淡红播放标识。",
+    "graphics": "复用日历、播放标识与网络图；行情请求未完成时保留提示和原工具名，未添加新的行情或封面。",
+    "responsive": "390 像素的会议日程标题换为两行，日期和状态同卡展示。320 像素复核 Gas 费用和视频目录，手机深色下分区清晰，没有整页横滚。",
+    "interaction": "在电脑与手机深色模式从路线图点入资金页面再返回，点击首个视频预览后刷新，所选视频标题一致，第三方媒体请求未放行。",
+    "comparison": "对照工具目录和产品目录，单工具保留返回入口和原有标题层级，视频页保留分栏，不额外加入大幅目录介绍。工具原有字形与条目间距保持，图表动画会随截图时刻变化。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "hash": "d6b099f7c7ebc0af9dc4115c83e4a543fa4c4e3b2ef35bd7524c3d728d8d8594"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "9324bb695b57647aa2f8b236051fec768b1520709c52b52497c4239410deffb9"
+    },
+    "dark": {
+      "width": 390,
+      "height": 844,
+      "hash": "56e35e200977342caad014a053bedd3e17caecda648fe0ca062e97864b0eda9d"
+    }
+  },
+  "files": {
+    "app/roadmap/fund-flow/page.tsx": "4447c94b3d58a5776542fca0136e514ffa037ff83707d51bd0c095eabec7134a",
+    "app/tools/gas-tracker/page.tsx": "83524be5901849427f37a4bb950baab9cc2be70c40308046d1aefae51d055d29",
+    "components/ui/card.tsx": "02f639b9c4491391ea40e5d01f88117a0c47afa7f27768645f76340a3db32908",
+    "app/tools/fomc-calendar/page.tsx": "cfd55d455dd783f39399c510e626e85bb9b7b3498420485d89aafcac71cb3c60",
+    "app/tools/token-scanner/page.tsx": "c775c180952a9e93b963bae3549619de7280c3512bd948d58578851c4714d4ea",
+    "app/tools/god-mode/index-yields/page.tsx": "4b6edc6dc30ae5633b4155f796a1c3b1061e77f772af528c229680a07a9ac647",
+    "app/tools/god-mode/stock-ranker/page.tsx": "31ab225649b066851a407cb824916b254f00ea361115e4196838e30635855ebf",
+    "app/videos/page.tsx": "f90a567cb1c5c381de9b03da0622f05057ac5ef9569615bdff1f962054b98b49",
+    "app/practice/video-content/page.tsx": "d25121a65469531ec78955aaceda4eea0942e9b0f732b50fe30576ebcf170d81"
+  }
+}

@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   title: "文章分类：ETF、美股、加密、跨境投资与 AI - Wise Invest",
   description: "按 ETF、美股、加密资产、跨境投资和 AI 工具五个板块查阅文章，学习机制、研究方法和操作流程；系列另按学习顺序组织。",
   alternates: { canonical: siteConfig.url("/articles/categories") },
+  openGraph: { url: siteConfig.url("/articles/categories"), images: [siteConfig.defaultOgImage] },
 };
 export default function CategoriesPage() {
   const counts = getTaxonomyCounts(getAllArticles());

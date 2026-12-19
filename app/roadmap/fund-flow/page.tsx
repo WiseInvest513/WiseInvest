@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import CapitalFlowMap from "@/components/CapitalFlowMap";
 import { getAllArticles } from "@/lib/articles";
@@ -22,9 +21,7 @@ export default function FundFlowPage() {
   const articles = catalog.map(({ id, categoryId }) => ({ id, categoryId }));
   return (
     <div className={styles.overview}>
-      <Suspense fallback={<div className="min-h-[calc(100vh-64px)]" />}>
-        <CapitalFlowMap articles={articles} fundMap={<FundFlow titles={titles} />} />
-      </Suspense>
+      <CapitalFlowMap articles={articles} fundMap={<FundFlow titles={titles} />} />
     </div>
   );
 }

@@ -46,7 +46,7 @@ export function SectionIntro({ section }: { section: Perks2Section }) {
             <h1 id="perk-title" className={styles.title}>{intro?.heading ?? title}</h1>
             <span className={styles.categoryCount}>{subcategories.length} 个方向 · {slotCount} 个产品入口</span>
           </div>
-          <p>{summary}</p>
+          <p>{summary}{slug === "broker" && <>{" "}<a className="inline-block font-semibold text-[var(--sample-link)] underline-offset-4 hover:underline" href="#broker-conditions">对比领取条件 ↓</a></>}</p>
           {intro && <div className={styles.illustration} aria-hidden="true">
             {(slug === "broker" || slug === "ipo") && (
               <svg viewBox="0 0 370 138" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round">

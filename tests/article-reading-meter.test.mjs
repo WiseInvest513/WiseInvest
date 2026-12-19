@@ -23,6 +23,7 @@ function load(relative){
   if(name==='next/navigation')return {notFound:()=>{throw Error('404')}};
   if(name==='react/jsx-runtime')return {jsx,jsxs:jsx,Fragment:'fragment'};
   if(name==='@/app/articles/articles-content')return {ArticlesContent};
+  if(name==='@/components/article-video')return {ArticleVideo:()=>null};
   if(name==='next/cache')return {unstable_cache:fn=>fn};
   const resolved=name.startsWith('@/')?path.join(root,name.slice(2)):path.resolve(path.dirname(file),name);
   const target=['.ts','.tsx'].map(ext=>resolved+ext).find(fs.existsSync);if(!target)throw Error(name);return load(target);
@@ -75,6 +76,7 @@ test('locked SSR sends only a prefix and no hidden FAQ/body; canonical and serie
   const tree=await page.default({params:pageParams(article),searchParams:Promise.resolve(query)});
   const props=tree.props.children.find(c=>c.type===ArticlesContent).props;
   assert.equal(props.lockedContent.readingTrial,true);assert.ok(props.initialArticle.content.length<article.content.length*.31);
+  assert.equal(props.initialChapterExtra,undefined);
   assert.ok(article.content.startsWith(props.initialArticle.content));assert.deepEqual(props.initialFaqs,[]);
   assert.ok(!JSON.stringify(tree).includes('用两道题核对自己的报价表'));
   assert.ok(props.initialArticles.every(a=>!Object.hasOwn(a,'content')));

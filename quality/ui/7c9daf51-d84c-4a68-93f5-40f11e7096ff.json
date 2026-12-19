@@ -1,0 +1,48 @@
+{
+  "version": 2,
+  "skill": "25c2d6fd915aec4056881c583c45dcda90e1df3073e6e90ef38f70d735aaaca8",
+  "plan": {
+    "route": "/website",
+    "scene": "directory",
+    "reference": "app/home-sites.tsx",
+    "files": [
+      "app/website/page.tsx",
+      "app/vip/page.tsx"
+    ],
+    "focus": "网站与服务目录仍用短标题与分组入口，VIP 介绍页首先说明权益和适用条件。",
+    "action": "选择 WiseTicks 到发行日历或持仓目录，返回保留原站位置，分享仍指向当前公开介绍。",
+    "palette": "沿用已有浅底、深色正文与蓝色链接，深色按现有主题切换，不增设提示或彩色模块。",
+    "artwork": "保留企业标志、收益图及工具图标，数值缺失沿用现有提示，不用图形代替。",
+    "mobile": "手机按原顺序先看工具输入和计算结果，检查长标题、侧栏、表格以及跨站按钮在窄屏的可用性。",
+    "secondReference": "app/articles/categories/page.tsx"
+  },
+  "observations": {
+    "hierarchy": "网站与服务页面上方保留目录名，两个网站的分类并排，IPO 日历和研究教程均有独立文字入口。",
+    "colors": "目录浅色底上黑字和细分隔线清晰，暗色下保留图标色彩和指向箭头，文字对比稳定。",
+    "graphics": "既有 WiseTicks、WiseInvest 标志和目录小图用于识别网站，分享网址在文档头部声明。",
+    "responsive": "手机时左右列按顺序改成单列，390 和 320 宽度未见文字超出；VIP 的介绍及申请入口位于插图前。",
+    "interaction": "实点目录的 IPO 入口在新标签进入新股页面，关闭后仍在主站目录，VIP 介绍与申请页保持独立，未提交申请。",
+    "comparison": "与首页快捷入口同样按业务名称和小图标定位；网站目录保留每站独立分组，文章分类页也继续使用原来的列与阅读顺序。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "hash": "367e239ddbacfd862b727dc33c19c6996f29496f3af8742f779bc7a97cda309d"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 900,
+      "hash": "c29abd0c2ed523f5132e8afef4715f8f85fbba0bad1f61f47dd5a9d76e198fd2"
+    },
+    "dark": {
+      "width": 1440,
+      "height": 900,
+      "hash": "ffecfa8cae02fd8738e27f290970c05ea0ab345dad5b41cc5a028cf957ed5632"
+    }
+  },
+  "files": {
+    "app/website/page.tsx": "c4a3edae1d860bf7ac78e3cc2b44d2edc70dbf70dcf481f7f448c9c2f8313fbc",
+    "app/vip/page.tsx": "7ef9d285572cf13ebeb2988da8850500a0aa3f02e4109b26a08c5bd45c1c7ad0"
+  }
+}

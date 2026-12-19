@@ -159,7 +159,7 @@ export default function CryptoYieldsPage() {
               <div className="flex items-center gap-3">
                 <Coins className="w-8 h-8 text-primary" />
                 <div>
-                  <CardTitle className="text-3xl font-bold tracking-tight">
+                  <CardTitle as="h1" className="text-3xl font-bold tracking-tight">
                     Crypto ROI Matrix
                   </CardTitle>
                   <p className="text-sm text-muted-foreground mt-2">

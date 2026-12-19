@@ -8,6 +8,13 @@ import { getArticleRequestOrigin, isApexArticleRequest } from "@/lib/article-req
 import { getArticleTag } from "@/lib/article-learning-catalog";
 import { getCategoryBySegments, getLegacyCategoryEntry } from "@/lib/article-taxonomy";
 import { getArticleSeries } from "@/lib/article-series";
+import { roadmaps } from "@/lib/roadmaps-data";
+import { genVideoUid, videoRoutes } from "@/lib/public-videos";
+
+// These client-rendered detail pages otherwise return an empty library (or
+// redirect to sign-in) even for identifiers which do not exist.
+const videoIds = new Set(videoRoutes.map(video => genVideoUid(video.id)));
+const roadmapIds = new Set(["fund-flow", "mindmap", ...roadmaps.map(route => route.id)]);
 
 const authCookieNames = ["authjs.session-token", "__Secure-authjs.session-token"];
 
@@ -33,6 +40,14 @@ function getAuthResponse(request: NextRequest) {
 
 function routeRequest(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
+  const detail = /^\/(videos|practice\/video-content|roadmap)\/([^/]+)\/?$/.exec(pathname);
+  if (detail) {
+    const ids = detail[1] === "roadmap" ? roadmapIds : videoIds;
+    let valid = false;
+    try { valid = ids.has(decodeURIComponent(detail[2])); } catch { /* malformed path */ }
+    if (!valid) return NextResponse.rewrite(new URL("/404", request.url), { status: 404 });
+    // Existing routes continue through the original access policy below.
+  }
   if (/^\/(articles|s)(?:\/|$)/.test(pathname)) {
     const path = pathname.replace(/\/$/, "");
     const [, section, first, ...rest] = path.split("/");

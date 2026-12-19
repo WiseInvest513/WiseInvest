@@ -131,7 +131,7 @@ export default function AssetGrowthPage() {
             <div className="flex items-center gap-3">
               <TrendingUp className="w-8 h-8 text-primary" />
               <div>
-                <CardTitle className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
+                <CardTitle as="h1" className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
                   100 美元按资产类别划分的增长情况
                 </CardTitle>
                 <p className="text-base text-muted-foreground mt-1.5 font-semibold">

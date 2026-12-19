@@ -31,7 +31,7 @@ export async function POST(request: Request) {
         ok: false,
         message: getClientErrorMessage(message),
       },
-      { status }
+      { status, headers: status === 429 ? { "Retry-After": "600" } : undefined }
     );
   }
 }

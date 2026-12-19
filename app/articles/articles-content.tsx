@@ -16,7 +16,7 @@ import { categories, subcategories, type Article } from "@/lib/articles-data";
 import { articleCategoryIcons } from "@/lib/article-icons";
 import { extractArticleBodyFaqs, type ArticleFaqItem, type ArticleListItem } from "@/lib/articles";
 import { cn } from "@/lib/utils";
-import { extractToc, renderInline, renderMarkdown, genUid } from "@/lib/article-renderer";
+import { extractToc, renderInline, renderMarkdown, genUid, type ChapterExtra } from "@/lib/article-renderer";
 import { splitArticleLead } from "@/lib/article-lead";
 import { ArticleExportButton } from "@/components/article-export-button";
 import { ArticleShareButton } from "@/components/article-share-button";
@@ -61,6 +61,7 @@ interface ArticlesPageProps {
   initialArticles?: ArticleItem[];
   initialArticle?: ArticleItem & { content: string };
   initialArticleId?: string;
+  initialChapterExtra?: ChapterExtra;
   initialCategoryId?: string;
   initialTaxonomyId?: string;
   initialSubcategoryId?: string;
@@ -135,7 +136,7 @@ function getTopicLinks(article: ArticleItem) {
     ],
     index: [
       { href: "https://www.wise-etf.com/today/qdii-limits", title: "WiseETF · 今日额度", description: "按基金代码核对申购额度、开放状态与数据日期。" },
-      { href: "https://www.wise-etf.com/today/etf-premium", title: "WiseETF · 场内溢价", description: "对照报价、参考净值和时点，继续检查实际产品。" },
+      { href: "https://www.wise-etf.com/etf?sort=premium&direction=desc", title: "WiseETF · 场内溢价", description: "对照报价、参考净值和时点，继续检查实际产品。" },
       { href: "/perk", title: "开户福利与服务", description: "选定购买路径后，按需了解券商和交易所的现有福利。" },
     ],
   };
@@ -242,6 +243,7 @@ export function ArticlesContent({
   initialArticles,
   initialArticle,
   initialArticleId,
+  initialChapterExtra,
   initialCategoryId,
   initialTaxonomyId,
   initialSubcategoryId,
@@ -606,10 +608,11 @@ export function ArticlesContent({
     const seen = new Set<string>();
     const render = (text: string, isLead: boolean) => text ? renderMarkdown(
       text, isLead ? [] : toc, selectedArticle?.imageLayout, allArticles, linkedSeries, mapSeriesLink,
-      isLead ? undefined : { references: vipReferences, invitation: vipInvitation }, seen
+      isLead ? undefined : { references: vipReferences, invitation: vipInvitation }, seen,
+      !isLead && !effectiveLockedContent && selectedArticle?.id === initialArticleId ? initialChapterExtra : undefined
     ) : null;
     return { renderedLead: render(visibleLead, true), renderedContent: render(articleBody, false) };
-  }, [selectedArticle?.imageLayout, visibleLead, articleBody, toc, allArticles, linkedSeries, mapSeriesLink, vipReferences, vipInvitation]);
+  }, [selectedArticle?.imageLayout, selectedArticle?.id, initialArticleId, initialChapterExtra, effectiveLockedContent, visibleLead, articleBody, toc, allArticles, linkedSeries, mapSeriesLink, vipReferences, vipInvitation]);
 
   return (
     <div className={cn(styles.shell, immersiveStyles.reader, readingStyles.editorialReader)} data-article-reader>

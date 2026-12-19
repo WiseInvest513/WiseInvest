@@ -1,0 +1,49 @@
+{
+  "version": 2,
+  "skill": "25c2d6fd915aec4056881c583c45dcda90e1df3073e6e90ef38f70d735aaaca8",
+  "plan": {
+    "route": "/videos",
+    "scene": "directory",
+    "reference": "app/platforms/page.tsx",
+    "files": [
+      "app/videos/page.tsx",
+      "app/practice/video-content/page.tsx",
+      "app/videos/video-player.tsx"
+    ],
+    "focus": "在原视频目录按关键词选中对应演示，点选后第一屏保留播放器和真实发布日期。失效链接优先说明现状。",
+    "action": "搜索盈透或 Kraken 后选中视频在本页观看，浏览器后退恢复上一次选择。未公开的旧链接保留地址并引导选择现有内容。",
+    "palette": "保留浅灰蓝与白色面板，选中条目和链接用主站蓝色，红色只标注视频图形，深色跟随主站。",
+    "artwork": "沿用原播放图标和 YouTube 播放器，不复制视频、封面或另做主视觉。",
+    "mobile": "手机先显示搜索和可滚动的分类，再显示选中片段；长标题完整换行，旧视频提示在小屏也能看到。"
+  },
+  "observations": {
+    "hierarchy": "搜索 Kraken 后，首屏看到选中的《Kraken 海妖注册、USDC 入金、换汇与银行出金》、播放键与发布日期。分类和同类链接在两侧。",
+    "colors": "白色和深灰面板承托原播放器，选中搜索结果用蓝色竖线与浅蓝底，日期仅作辅助，红色沿用 YouTube 播放标识。",
+    "graphics": "直接内嵌频道的播放器，仅选中条目加载其画面。无效历史视频改为原题与状态文字，保留播放区的原有宽度。",
+    "responsive": "390 宽搜索结果先于播放区，两行标题均衡显示，深色标题与选中条目清楚。320 宽单列目录可滚动，横向无溢出。",
+    "interaction": "两个目录先测试无结果，再搜索 Kraken 打开 uoo8iand，切到盈透地址证明视频并后退、刷新，恢复原视频。a6hirnpb 保留历史地址并提示不可用。",
+    "comparison": "对照产品平台目录的 1440 和 390 实拍，保留搜索在前、分类列表和蓝色选择态；播放任务在桌面把中央宽度让给画面，手机收短列表让播放器可见。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "hash": "9c7ca072f8ee298d6b3730418844ff5eeb9e84dddeec4d32fdd4bbcf671bb26e"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "efde6f26eff287b9e187618d2386ec5bb2539075eddef5c19220c28c4f8bbaf3"
+    },
+    "dark": {
+      "width": 390,
+      "height": 844,
+      "hash": "e0314c937673b8a9aab12ae93f1b3781523f3363a91a66c7dd51263b0e7b1fc8"
+    }
+  },
+  "files": {
+    "app/videos/page.tsx": "e2570091a82d9e113b5042335e8eeff157105999bd6c39947e8ca39af8f39ea9",
+    "app/practice/video-content/page.tsx": "ae13dafa60ba9e21beeb8f7f2155104a01e27f26fd16a52afaefb264e89ad62c",
+    "app/videos/video-player.tsx": "31d508e2d38cbad300218c97713b3adb0e037ddec9e4b3a01e17637ba6104959"
+  }
+}

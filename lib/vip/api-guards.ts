@@ -16,7 +16,7 @@ export async function checkVipBindingSubmitLimit(request: NextRequest, userId: s
   if (!result.success) {
     return NextResponse.json(
       { ok: false, message: "提交过于频繁，请稍后再试。" },
-      { status: 429 }
+      { status: 429, headers: { "Retry-After": String(Math.max(1, Math.ceil((result.reset - Date.now()) / 1000))) } }
     );
   }
 
@@ -33,7 +33,7 @@ export async function checkAdminMutationLimit(request: NextRequest, adminUserId:
   if (!result.success) {
     return NextResponse.json(
       { ok: false, message: "后台操作过于频繁，请稍后再试。" },
-      { status: 429 }
+      { status: 429, headers: { "Retry-After": String(Math.max(1, Math.ceil((result.reset - Date.now()) / 1000))) } }
     );
   }
 

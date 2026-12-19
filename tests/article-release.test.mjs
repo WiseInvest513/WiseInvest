@@ -47,6 +47,7 @@ function loadModule(relativePath) {
     if (name === 'next/navigation') return { notFound: () => { throw new Error('not found'); } };
     if (name === 'next/server') return { NextResponse: { json: (body, init) => ({ body, ...init }) } };
     if (name === '@/app/articles/articles-content') return { ArticlesContent };
+    if (name === '@/components/article-video') return { ArticleVideo: () => null };
     if (name === '@/lib/identity/content-viewer') return {
       getContentViewerTier: async () => {
         // Let the permissions promise resolve before this lookup when requested.

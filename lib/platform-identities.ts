@@ -23,25 +23,30 @@ export function containsName(text: string, name: string) {
   return namePattern(name).test(text);
 }
 
-export function matchPlatformNames(platforms: Platform[], query: string, allowPrefix = false): Platform[] {
-  const text = normalizeProductTerm(query);
-  if (!text) return [];
-  const identities = platforms.map(platform => ({ platform, names: platformNames(platform) }));
-  const matches = identities.flatMap(({ platform, names }) => {
+// Keep positions in normalized text for directional searches. Directory order
+// remains unchanged for ordinary brand lookups and multi-brand comparisons.
+export function platformMentions(platforms: Platform[], text: string) {
+  const matches = platforms.flatMap(platform => {
     // Wise Invest and its other sites are not the Wise transfer account.
     if (platform.slug === "wise" && /\bwise\s+(invest|vip|etf|ipo|chain|crypto|sim|witness|hold)\b/.test(text)) return [];
-    return names.flatMap(name => [...text.matchAll(namePattern(name))].map(match => ({
+    return platformNames(platform).flatMap(name => [...text.matchAll(namePattern(name))].map(match => ({
       platform, start: match.index, end: match.index + name.length,
     })));
   });
   // A longer identity at the same position wins: "Bitget Wallet" is a card,
   // not the exchange. Separate mentions in a comparison still keep both.
-  const specific = matches.filter(match => !matches.some(other =>
+  return matches.filter(match => !matches.some(other =>
     other.platform.slug !== match.platform.slug && other.start <= match.start && other.end >= match.end
     && other.end - other.start > match.end - match.start));
+}
+
+export function matchPlatformNames(platforms: Platform[], query: string, allowPrefix = false): Platform[] {
+  const text = normalizeProductTerm(query);
+  if (!text) return [];
+  const specific = platformMentions(platforms, text);
   if (specific.length) return [...new Map(specific.map(match => [match.platform.slug, match.platform])).values()];
   // Support typing a brand prefix without turning arbitrary substrings such
   // as "investigate" into Gate or "otherwise" into Wise.
   if (!allowPrefix || !/^[a-z0-9]{3,}$/.test(text)) return [];
-  return identities.filter(({ names }) => names.some(name => name.startsWith(text))).map(({ platform }) => platform);
+  return platforms.filter(platform => platformNames(platform).some(name => name.startsWith(text)));
 }

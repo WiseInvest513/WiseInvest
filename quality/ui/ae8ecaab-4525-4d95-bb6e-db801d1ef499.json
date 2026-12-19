@@ -1,0 +1,56 @@
+{
+  "version": 2,
+  "skill": "25c2d6fd915aec4056881c583c45dcda90e1df3073e6e90ef38f70d735aaaca8",
+  "plan": {
+    "route": "/articles/etf/qdii-premiums",
+    "scene": "reading",
+    "reference": "components/article-card.tsx",
+    "files": [
+      "components/search-command.tsx",
+      "app/platforms/platform-detail.tsx",
+      "app/perk/[section]/section-intro.tsx",
+      "app/perk/[section]/broker-search-answer.tsx",
+      "components/article-premium-example.tsx",
+      "lib/article-renderer.tsx"
+    ],
+    "focus": "明确操作的读者优先看到对应教程及方向，进入算例能看到同日两种参考口径并复算，福利页跳到已有对照表。",
+    "action": "回车与首项同向，产品链接定位到对应章节，修改示例数字后查看折溢价，再按基金代码查详情。",
+    "palette": "保持纸白、浅灰蓝和深色正文表面，链接及算例重点用品牌蓝，折溢价使用文字与符号说明。",
+    "artwork": "搜索用现有品牌标志，算例只用计算图标、外链箭头和带单位的数字，保留原图。",
+    "mobile": "窄屏输入与结果按顺序排列，入口在示例旁且文字可断行，无匹配的转账方向单独说明。",
+    "secondReference": "app/learning-page.tsx"
+  },
+  "observations": {
+    "hierarchy": "历史对照表下紧接折溢价试算，基金代码和日期在输入之前，结果和同一只基金详情入口相邻。搜索有专篇时第一项优先给出对应教程。",
+    "colors": "明亮模式保持白底细边框和蓝色操作，深色模式选中口径、搜索首项和试算值有浅蓝标记，文字说明折价或溢价。",
+    "graphics": "搜索保留原有品牌图标和分类标识，算例只使用计算器、复位和外链箭头，产品卡保留原封面。",
+    "responsive": "1440 像素下两列输入，390 和 320 像素下纵排，试算结果下方显示详情入口。手机端反向转账说明换行完整，表格没有撑宽页面。",
+    "interaction": "桌面回车和手机点按都到 iFAST 收欧元章节，Bybit 定位到自己的补填步骤。福利按钮跳到表格再回产品，试算两种口径、零值、复位和 159941 详情均已实测。 反向转账的收款、发送、未到账三个入口用键盘和触屏实测，都能抵达各自的核对章节。",
+    "comparison": "对照相同宽度的产品专题 ArticleCard，保留封面和阅读标题的层级。试算区沿用学习页的边框与重点色，直接跟在原表下方，窄屏单列，正文宽度不变。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "hash": "41f14d1b557fb3c8d1a277216e9fc9137118272059d81e3da7cc3f75637c2884"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "3a991fabdf5e2c4b7724c294b6c992d1d4611f789a28bc2c7eec91e60562b0e5"
+    },
+    "dark": {
+      "width": 390,
+      "height": 844,
+      "hash": "aa0f24ddb0c1a3a2fb1927c3f762855b2048089897b4043d3d4383fe6cc4111b"
+    }
+  },
+  "files": {
+    "components/search-command.tsx": "2bafefd0d304c2bfeede80fedc5971652c57e5653360f2e702d2e23eaa24475f",
+    "app/platforms/platform-detail.tsx": "811f7a0665cb580a74382be2a2234a1942030fa6a60731e18b66b71a2fff8b90",
+    "app/perk/[section]/section-intro.tsx": "e9512cd229bf91c4714fb4dc7601efa3a8aba7eebd59926c826c6110da282e8d",
+    "app/perk/[section]/broker-search-answer.tsx": "daad41ef424dbf3e9bf871d60a2b2a21cb5c450cc1369250abb16ef26eb2c7f2",
+    "components/article-premium-example.tsx": "34635b8d6d4d26a5bb8d9fb7da3c6aee3beff1ec11e37888d84c97ad47f8cbda",
+    "lib/article-renderer.tsx": "bc4eba90c6570f8aa0db4b2f74f4790dddaae7da2da00206d216d629a90e8620"
+  }
+}

@@ -124,3 +124,77 @@ test('direct product tutorials rank ahead of passing brand mentions', () => {
   const results = getSearchResults(rows, 'Binance', { preview: false }).items;
   assert.ok(results.findIndex(item => item.id === 'funding') < results.findIndex(item => item.id === 'passing'));
 });
+
+const guides = load('lib/articles.ts').getAllArticles();
+const { filterArticleLibrary } = load('lib/article-library-filters.ts');
+const { searchLearningLinks } = load('lib/learning-links.ts');
+const { resolveArticleReadingLocation } = load('lib/article-reading-location.ts');
+const { guideChapter } = load('lib/guide-intent.ts');
+const searchCatalog = [...productItems, ...guides.map(article => ({
+  id: article.id, articleId: article.id, label: article.title, description: article.summary,
+  searchText: article.categoryId, group: '文章教程', priority: 70,
+}))];
+
+for (const [query, expected, heading] of [
+  ['币安', 'platform-binance'], ['BINANCE', 'platform-binance'], ['BIT', 'platform-bit'],
+  ['Bitget', 'platform-bitget'], ['Bybit', 'platform-bybit'], ['Bitget Wallet Card', 'platform-bitget-wallet-card'],
+  ['Bitget 地址证明', 'bitget-proof-of-address'], ['币安邀请码怎么补填', 'binance-referral'],
+  ['币安入金手续费', 'binance-deposit-fee-breakdown'], ['币安手续费', 'binance-fee'],
+  ['币安充值', 'binance-first-deposit'], ['币安赚币', 'exchange-yield-mechanics'],
+  ['OKX 邀请码', 'okx-referral-code'], ['欧易补填邀请码', 'okx-bybit-missing-referral-code', /OKX 已注册/],
+  ['Bybit 忘填邀请码', 'okx-bybit-missing-referral-code', /Bybit 注册后/],
+  ['海妖提现', 'kraken-bank-withdrawal'], ['Kraken 提现到 iFAST', 'kraken-bank-withdrawal', /iFAST 收欧元/],
+  ['海妖提现到众安', 'kraken-bank-withdrawal', /众安收美元/],
+  ['众安转到复星证券', 'ifas-fuxing', /众安入金/], ['iFAST 汇款到复星', 'ifas-fuxing', /ifast 入金/i],
+  ['SafePal 入金盈透', 'safepal-za-ibkr-funding', /SafePal 路径/],
+  ['众安汇款至 IBKR', 'safepal-za-ibkr-funding', /众安路径/],
+  ['OKX 转到 Bitget', 'okx-to-bitget-usdt'], ['欧易转币到 Bitget', 'okx-to-bitget-usdt'],
+  ['Bitget 怎么从 OKX 收款', 'okx-to-bitget-usdt'], ['Bitget ← OKX', 'okx-to-bitget-usdt'],
+  ['OKX 转 Bitget 没到账', 'okx-to-bitget-usdt', /还没到账/],
+]) {
+  test('搜索首项与真实目录一致 · ' + query, () => {
+    const linkedIds = searchLearningLinks(query).map(link => link.articleId ?? 'learning-' + link.href);
+    const result = getSearchResults(searchCatalog, query, { linkedIds });
+    assert.equal(result.items[0]?.id, expected);
+    assert.equal(result.items.filter(item => item.id === expected).length, 1);
+    assert.equal(result.groups[0].items[0], result.items[0]);
+    if (expected.startsWith('platform-')) return;
+    assert.equal(result.groups[0].direct, true);
+    const full = filterArticleLibrary(guides, { query, linkedArticleIds: linkedIds });
+    assert.equal(full[0]?.id, expected);
+    if (heading) {
+      assert.match(resolveArticleReadingLocation(full[0].content, result.intent.chapter).heading, heading);
+      if (expected !== 'okx-to-bitget-usdt') {
+        assert.ok(result.matchedPlatforms.some(p => guideChapter(expected, p.slug) === result.intent.chapter));
+      }
+    }
+  });
+}
+
+for (const [query, excluded] of [
+  ['Bitget 转到 OKX', 'okx-to-bitget-usdt'], ['Bitget to OKX', 'okx-to-bitget-usdt'],
+  ['OKX ← Bitget', 'okx-to-bitget-usdt'], ['iFAST 转到 Kraken', 'kraken-bank-withdrawal'],
+  ['复星证券转到众安', 'ifas-fuxing'], ['盈透转到 SafePal', 'safepal-za-ibkr-funding'],
+]) {
+  test('反方向不推荐相反的教程 · ' + query, () => {
+    const result = getSearchResults(searchCatalog, query, { preview: false, linkedIds: [excluded] });
+    assert.match(result.intent.notice, /暂无该方向/);
+    assert.ok(!result.items.some(item => item.articleId === excluded));
+    assert.ok(!filterArticleLibrary(guides, { query, linkedArticleIds: [excluded] }).some(a => a.id === excluded));
+    if (excluded === 'okx-to-bitget-usdt') {
+      assert.equal(result.items[0].articleId, 'crypto-transfer-basics');
+      const guide = guides.find(a => a.id === result.intent.articleId);
+      const headings = result.intent.checks.map(step => resolveArticleReadingLocation(guide.content, step.chapter).heading);
+      assert.match(headings[0], /收款端/);
+      assert.match(headings[1], /点发送之前/);
+      assert.match(headings[2], /没到账/);
+    }
+  });
+}
+
+test('比较不推断转账方向，暂未加载的教程不凭空出现在结果中', () => {
+  assert.equal(getSearchResults(searchCatalog, 'OKX 和 Bitget 提现费用对比').intent, undefined);
+  const partial = getSearchResults(productItems, 'Kraken 提现到 iFAST');
+  assert.equal(partial.groups[0].group, '产品专题');
+  assert.equal(partial.articleCount, 0);
+});

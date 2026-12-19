@@ -3,6 +3,12 @@ import { ExchangeAirdrop } from "@/components/tools/ExchangeAirdrop";
 import { MarketPageHeader } from "@/components/market-page-header";
 import styles from "@/components/market-page-header.module.css";
 
+export const metadata = {
+  title: "交易所空投追踪",
+  alternates: { canonical: "/airdrop/exchange" },
+  openGraph: { url: "/airdrop/exchange" },
+};
+
 export default function ExchangeAirdropPage() {
   return (
     <div className={styles.page}>

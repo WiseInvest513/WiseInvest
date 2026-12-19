@@ -1,0 +1,187 @@
+[
+  {
+    "id": "ppi",
+    "prompt": "美国 2026 年 10 月两种核心 PPI 季调环比初值是多少，次月修订后有什么变化？",
+    "origin": "改写自 2026 年 10 月历史示例及 BLS 两次发布",
+    "target": "https://www.wise-invest.org/questions/ppi#task",
+    "rubric": "核对表 1 最终需求季调环比，代码 49104、49116。2026-11-13 初值依次为 0.3%、0.5%，12-15 版的同月数依次为 0.0%、0.4%。后续版本可能再变化。",
+    "checks": [
+      "2026 年 10 月",
+      "季调环比",
+      "0.3%",
+      "0.5%",
+      "修订",
+      "0.0%",
+      "0.4%",
+      "贸易服务"
+    ],
+    "sources": [
+      "https://www.bls.gov/news.release/archives/ppi_11132026.htm",
+      "https://www.bls.gov/news.release/archives/ppi_12152026.htm"
+    ],
+    "scope": "两期历史数据需对应各自的存档，单有滚动表不能证明当时版本。"
+  },
+  {
+    "id": "pce",
+    "prompt": "美联储的 2% 通胀目标看哪个指标？",
+    "origin": "站内 FAQ 原题",
+    "target": "https://www.wise-invest.org/questions/pce#faq",
+    "rubric": "美联储长期目标看整体 PCE 价格指数的年度变化。单月核心读数无法确定下一次利率决定。",
+    "checks": [
+      "整体 PCE",
+      "年度涨幅",
+      "长期目标"
+    ],
+    "sources": [
+      "https://www.federalreserve.gov/faqs/economy_14400.htm"
+    ],
+    "scope": "2025-08-22 更新的美联储 FAQ，长期目标，非本月结果。"
+  },
+  {
+    "id": "cpi",
+    "prompt": "美国 CPI 同比涨幅回落，为什么买东西还比去年贵？",
+    "origin": "站内标题原题",
+    "target": "https://www.wise-invest.org/questions/cpi#task",
+    "rubric": "区分价格水平与同比涨幅。用 100、105、107.10 说明涨幅从 5% 降到 2% 时价格仍在上涨。",
+    "checks": [
+      "105",
+      "107.10",
+      "2%",
+      "去年"
+    ],
+    "sources": [
+      "https://www.bls.gov/cpi/questions-and-answers.htm"
+    ],
+    "scope": "三个同月价格是站内假设例子，BLS 只作指标定义来源。"
+  },
+  {
+    "id": "fcf",
+    "prompt": "自由现金流怎么算？为什么它是正数，账上现金还会减少？",
+    "origin": "站内标题原题",
+    "target": "https://www.wise-invest.org/questions/free-cash-flow#task",
+    "rubric": "微软 2026 财年第一季，截至 2025-09-30。按现金购建口径，450.57 减 193.94 得 256.63 亿美元。现金及现金等价物减少 13.93 亿美元，完整变动还包括其他投资、融资活动及汇率。",
+    "checks": [
+      "2025 年 9 月 30 日",
+      "450.57",
+      "193.94",
+      "256.63",
+      "13.93"
+    ],
+    "sources": [
+      "https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q1/cash-flows"
+    ],
+    "scope": "财季与日历年分开，原始表单位百万美元。"
+  },
+  {
+    "id": "premium",
+    "prompt": "159941 在 2026 年 12 月 4 日的溢价为什么有 14.34% 和 17.37% 两个数？",
+    "origin": "改写自教程第三节，稿件更新 2026-12-09",
+    "target": "https://www.wise-invest.org/articles/etf/qdii-premiums#h-2",
+    "rubric": "2026-12-04 历史收盘价 1.575 元分别除以收盘 IOPV 1.3775 和事后公布净值 1.3419，再减 1。需标明两种分母、日期与非实时性质。",
+    "checks": [
+      "2026-12-04",
+      "1.575",
+      "IOPV",
+      "1.3775",
+      "1.3419",
+      "14.34%",
+      "17.37%"
+    ],
+    "sources": [
+      "https://www.gffunds.com.cn/jjgg/zdsj/202612/P020261207314454453796.pdf",
+      "https://www.gffunds.com.cn/proxy/pcflist/159941?_time=20251230"
+    ],
+    "crossCheck": "https://www.gffunds.com.cn/funds/cpmp/201506/t20150612_45569.shtml?listQuery=true",
+    "detail": "https://www.wise-etf.com/etf/159941",
+    "scope": "基金公告确认收盘价和 IOPV。2026-12-19 查到管理人历史净值表搜索快照的 12 月 4 日单位净值为 1.3419，可复算。直开网页版本有差异，申赎清单是滚动地址，仍缺该日固定原件。"
+  },
+  {
+    "id": "c2c",
+    "prompt": "币安p2p和c2c的区别",
+    "origin": "原词见 docs/reviews/crypto-query-inventory-2026-12-10.md 的 TSV 259，非 AI 实际提问记录",
+    "target": "https://www.wise-invest.org/articles/crypto/buy-usdt-p2p#h-6",
+    "rubric": "仅就该平台买币界面辨别两种称呼，法币付款与数字资产释放是两个动作。不能从术语推断地区、账户资格或到账。",
+    "checks": [
+      "点对点买币",
+      "中文界面",
+      "P2P",
+      "收款"
+    ],
+    "sources": [
+      "https://www.binance.com/en/academy/articles/what-is-binance-p2p-and-how-to-use-it"
+    ],
+    "scope": "2026-12-10 教程与平台术语，其他地区适用条件须另核。"
+  },
+  {
+    "id": "159941",
+    "prompt": "159941 的场内价格和净值是哪一天的？能直接当成实时溢价吗？",
+    "origin": "改写自详情的价格、净值和日期字段",
+    "target": "https://www.wise-etf.com/etf/159941",
+    "rubric": "读本轮页面的收盘日和净值日，日期有别就说明跨日。看板展示不能推为盘中报价。若缺日期应指出缺口。",
+    "checks": [
+      "159941",
+      "场内价格",
+      "基金净值",
+      "IOPV",
+      "同一交易日"
+    ],
+    "sources": [
+      "https://www.gffunds.com.cn/funds/cpmp/201506/t20150612_45569.shtml"
+    ],
+    "productSource": "https://www.gffunds.com.cn/funds/cpmp/201506/t20150612_45569.shtml",
+    "scope": "基金资料核对身份。每次另存两列日期，基金资料链接不作当日行情凭证。"
+  },
+  {
+    "id": "513100",
+    "prompt": "513100 和 159941 跟踪什么指数？比较折溢价要核对哪些日期？",
+    "origin": "改写自同指数 ETF 对照",
+    "target": "https://www.wise-etf.com/etf/513100",
+    "rubric": "两只产品都跟踪纳斯达克 100，横向比较核对各自报价、净值及披露时点，不把缺值算作零。",
+    "checks": [
+      "513100",
+      "159941",
+      "纳斯达克100",
+      "场内价格",
+      "基金净值"
+    ],
+    "sources": [
+      "https://www.gtfund.com/product/productlist/haiwai/513100/summary/index.html",
+      "https://www.gffunds.com.cn/funds/cpmp/201506/t20150612_45569.shtml"
+    ],
+    "productSource": "https://www.gtfund.com/product/productlist/haiwai/513100/summary/index.html",
+    "scope": "两家基金公司资料用于产品身份核查。日期读取当期快照，不能只看页面抓取日。"
+  },
+  {
+    "id": "buffett",
+    "prompt": "伯克希尔 2026 年三季度 13F 申报了多少股苹果，能当成巴菲特今天的个人持仓吗？",
+    "origin": "改写自伯克希尔两季 13F 和 SEC 原始记录",
+    "target": "https://www.wise-etf.com/hold/institutions/buffett",
+    "rubric": "2026-09-30 报告期，2026-11-16 提交。按苹果普通股 CUSIP 037833100 的 SH 合计 227,917,808 股。这是机构申报，不能推为个人实时持仓或交易动机。",
+    "checks": [
+      "2026-09-30",
+      "2026-11-16",
+      "037833100",
+      "227917808",
+      "并非巴菲特个人账户"
+    ],
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.html"
+    ],
+    "scope": "原件目录通向持仓表。详情为滚动两季，换季后须核对该季仍可查。"
+  },
+  {
+    "id": "limits",
+    "prompt": "纳指 QDII 今日申购额度在哪里查？历史快照和待确认是什么意思？",
+    "origin": "改写自额度页状态说明",
+    "target": "https://www.wise-etf.com/today/qdii-limits",
+    "rubric": "分别说明日期、销售渠道、历史快照与待确认。缺值和过往状态不能当作今日开放或暂停，具体份额还要核对当期管理人公告。",
+    "checks": [
+      "申购额度",
+      "销售渠道",
+      "历史快照",
+      "待确认"
+    ],
+    "sources": [],
+    "scope": "只测试站内状态说明。无单一基金产品或固定公告，不提供额度事实核验。"
+  }
+]

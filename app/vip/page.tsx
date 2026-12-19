@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { siteConfig } from "@/lib/config";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight, BookOpen, Building2, CandlestickChart, Check, Crown, LockKeyhole, MessageCircle, Plus, ShieldCheck } from "lucide-react";
@@ -21,6 +22,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Wise VIP | 和认真关注市场的人，把投资聊透",
   description: "Wise VIP 不收取会员费。了解美股与加密讨论、每周观察清单、直播对谈与点位工具，以及合作账户的加入条件。",
+  openGraph: { url: siteConfig.url("/vip"), images: [siteConfig.defaultOgImage] },
   alternates: { canonical: "/vip" },
 };
 

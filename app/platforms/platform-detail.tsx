@@ -5,6 +5,7 @@ import { VipBenefitsCard } from "@/components/vip-benefits-card";
 import { ArrowLeft, ArrowRight, ArrowRightLeft, BookOpen, CreditCard, Database, Landmark, Scale, ShieldCheck, Ticket, UserRound, Wallet } from "lucide-react";
 import { ArticleCard } from "@/components/article-card";
 import { getArticleRoute } from "@/lib/article-routes";
+import { guideChapter } from "@/lib/guide-intent";
 import type { ArticleListItem } from "@/lib/articles";
 import { cryptoLearningHref } from "@/lib/crypto-learning";
 import { getPlatformCategory, getPlatformHref, type Platform, type PlatformSection } from "@/lib/platforms";
@@ -165,7 +166,7 @@ export function PlatformDetail({ platform, profile, mainHref, invitation, sectio
                       article={summary ? { ...article, summary } : article}
                       variant="compact"
                       headingAs="h4"
-                      href={article.id === platform.mainArticleId ? launchHref : undefined}
+                      href={article.id === platform.mainArticleId ? launchHref : getArticleRoute(article) + guideChapter(article.id, platform.slug)}
                     />
                   </li>;
                 })}

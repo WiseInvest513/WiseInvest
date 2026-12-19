@@ -25,6 +25,8 @@ function load(file, dependencies = {}) {
 const imageModule = load('components/article-image.tsx');
 const { ArticleImage, shouldFoldArticleImage: fold } = imageModule;
 const renderer = load('lib/article-renderer.tsx', {
+  '@/components/article-premium-example': loadTsModule('components/article-premium-example.tsx'),
+  '@/lib/premium-example': loadTsModule('lib/premium-example.ts'),
   '@/lib/home-journeys': loadTsModule('lib/home-journeys.ts'),
   '@/lib/question-keywords': loadTsModule('lib/question-keywords.ts'),
   '@/components/article-image': imageModule,

@@ -32,7 +32,7 @@ export default function TokenScannerPage() {
                 <Search className="h-6 w-6 text-black" />
               </div>
               <div>
-                <CardTitle className="text-2xl">代币扫描器</CardTitle>
+                <CardTitle as="h1" className="text-2xl">代币扫描器</CardTitle>
                 <CardDescription>扫描和分析代币合约信息</CardDescription>
               </div>
             </div>

@@ -84,6 +84,7 @@ function createHarness(context, tocDepth, articleId = article.id, articleContent
     if (name === '@/lib/article-lead') return loadTsModule('lib/article-lead.ts');
     if (name === '@/lib/question-keywords') return loadTsModule('lib/question-keywords.ts');
     if (name === '@/lib/home-journeys') return loadTsModule('lib/home-journeys.ts');
+    if (name === '@/lib/premium-example') return loadTsModule('lib/premium-example.ts');
     if (name === '@/lib/article-reading-location') return loadTsModule('lib/article-reading-location.ts');
     if (name === '@/lib/article-icons') return loadTsModule('lib/article-icons.ts');
     if (name === '@/lib/article-taxonomy') return loadTsModule('lib/article-taxonomy.ts');

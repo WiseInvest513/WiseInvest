@@ -1,0 +1,51 @@
+{
+  "version": 2,
+  "skill": "25c2d6fd915aec4056881c583c45dcda90e1df3073e6e90ef38f70d735aaaca8",
+  "plan": {
+    "route": "/articles/crypto/tokenized-vs-real-stocks",
+    "scene": "reading",
+    "reference": "components/article-premium-example.tsx",
+    "files": [
+      "app/articles/article-page.tsx",
+      "app/articles/articles-content.tsx",
+      "lib/article-renderer.tsx",
+      "components/article-video.tsx"
+    ],
+    "focus": "章节回答之后，读者先看到片段讲什么、发布时点和时长，正文依旧是主角。",
+    "action": "点播放在原位展开，收起后回到原段落，保留目录和阅读进度。",
+    "palette": "正文暖白底，沿用深蓝操作与浅色分界，深色随阅读主题。",
+    "artwork": "沿用小型播放图标，不请求外部缩略图或另制图片。",
+    "mobile": "标题可换行，时间紧随标题，播放器按原有正文宽度缩放。"
+  },
+  "observations": {
+    "hierarchy": "代币化美股文章第二节先完整展示权利对比表和结论，片段紧随其后，与下节标题分隔清楚。桌面和 390 手机收起高度均为 72 像素。",
+    "colors": "正文原色不变。白底用蓝色圆形播放键和细灰蓝边线，深色用浅蓝播放键与浅灰时间。焦点框在两个主题中清晰可见。",
+    "graphics": "收起只用播放图标，展开后原位显示 YouTube 封面和控制条，按正文宽度排版。桌面实测约 804 × 452，390 手机约 349 × 200。",
+    "responsive": "390 宽标题与片段时间分两行，320 窄屏能换行且原片链接独立可点，无横向溢出。深色手机展开仍有上下文和播放入口。",
+    "interaction": "用 Enter 展开，原片可直达 04:30，四个视口均在操作前没有播放器请求，展开取回 200，点击收起后 iframe 销毁。指定时间跳转不稳定，保留带时间链接和从头加载，八篇实测从头均有进度。",
+    "comparison": "对照改动前同段实拍和正文折溢价试算组件，沿用纸色、细边框和正文全宽。390 手机收起从首轮 116 像素收短至 72，保留原文段落和第三节标题。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "hash": "48ffc15013f2c87f66c5e4f23c30e0eeaefe91ba7ca8ddac4f3c0c571a248752"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "8a115d2a0e78a85946f712d022c63b167565da80c6d46b22aa716043313d9cdf"
+    },
+    "dark": {
+      "width": 390,
+      "height": 844,
+      "hash": "2e29a053b95eaf4f3688c27fc6ba63b341de9d3fbda9ef811fa3b35fdfb7a02c"
+    }
+  },
+  "files": {
+    "app/articles/article-page.tsx": "3a549accf48dd934709ebc0cda2e3c5df264b337960e1e721c1599213ea24610",
+    "app/articles/articles-content.tsx": "d9c509a74fa937892296e26ab77cf96f1fc7b7b166984352ba76c0b7ba98e1aa",
+    "lib/article-renderer.tsx": "f5a049359b65dde6e910931e42eefd14c4d3a84881adbb1463c99d9915b63ec4",
+    "components/article-video.tsx": "724542664f9b83db4e98e0bc9624a9e9c177d5ff28bae940b66f99e0f339054a"
+  }
+}

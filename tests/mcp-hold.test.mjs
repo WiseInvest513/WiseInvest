@@ -142,3 +142,16 @@ test('缺失权重或混有不同证券时不推断仓位最高的机构', async
   })
   assert.deepEqual((await compare(args)).data.leaders, { byShares: [], byWeight: [] })
 })
+
+test('目录和明细按所选报告期返回，提交日期、采集时间和原始申报各自可查', async () => {
+  const { get }=fixture()
+  const dir=await get({quarter:'previous'})
+  assert.equal(dir.asOf,previous)
+  assert.equal(dir.data.fetchedAt,'2026-11-17')
+  const item=await get({holder:'buffett'})
+  assert.equal(item.asOf,current)
+  assert.match(item.summary,/提交日为 2026-11-10/)
+  for(const change of [{filingDate:'2026-02-31'},{filingDate:'2026-06-30'},{sources:[]},
+    {sources:[{form:'13F-HR',url:'https://www.sec.gov.example.org/'}]}])
+    await assert.rejects(fixture(f=>Object.assign(f.buffett.current,change)).get({holder:'buffett'}),/无法核实/)
+})

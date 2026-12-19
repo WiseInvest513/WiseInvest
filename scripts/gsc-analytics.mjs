@@ -121,6 +121,16 @@ export async function getSearchReport(query, options = {}) {
   }
   report.current = await period(start, end);
   report.previous = await period(previousStart, previousEnd);
+  if (options.devices) {
+    // Keep the same exact URL and query on both sides. An absent device has
+    // no returned observation, so never convert that to a zero-click row.
+    const devices = async (from, to) => (await request(from, to, ['device'], 10))
+      .map(row => ({ ...dimensionRow(row, ['device']), ...metrics(row) }));
+    report.devices = {
+      current: await devices(start, end),
+      previous: await devices(previousStart, previousEnd),
+    };
+  }
   if (!report.current.totals || !report.previous.totals) notes.push('汇总为空表示该期没有返回数据，不按零计算。');
 
   for (const [key, dimensions] of [

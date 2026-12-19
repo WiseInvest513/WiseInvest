@@ -4,6 +4,7 @@ import { randomUUID } from 'node:crypto';
 import { lstat, mkdir, readFile, readdir, rename, unlink, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { getSearchReport } from './gsc-analytics.mjs';
+import { searchFollowup } from './gsc-followup.mjs';
 
 const limit = 5000;
 const shift = (date, n) => new Date(Date.parse(date) + n * 86400000).toISOString().slice(0, 10);
@@ -121,6 +122,7 @@ export async function dailyReport(query, config) {
   return {
     数据截止日: latest, 时区: timeZone, ...saved,
     最新日对上周同日: compare(day, lastDay), 最近7天: compare(week, lastWeek), 最近28天: compare(month, lastMonth),
+    主站复盘: searchFollowup(periods),
     候选: { 周期: summary(week).起止, 网页: opportunities(week, lastWeek, 'pages'), 搜索词: opportunities(week, lastWeek, 'queries') },
     截断明细: truncated,
     说明: [

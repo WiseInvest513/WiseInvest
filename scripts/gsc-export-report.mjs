@@ -6,11 +6,14 @@ import { dirname, basename, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { createArticleModuleLoader } from './lib/article-validation.mjs';
+import { aggregate, classify } from './gsc-pages.mjs';
+
+export { aggregate, classify };
 
 const script = fileURLToPath(import.meta.url);
 const root = resolve(dirname(script), '..');
 const load = createArticleModuleLoader(root);
-const { getArticleIdByPath, getArticleRoute } = load('lib/article-routes.ts');
+const { getArticleRoute } = load('lib/article-routes.ts');
 const { getAllArticles } = load('lib/articles.ts');
 const { platforms, getPlatformHref, getPlatformsForArticle } = load('lib/platforms.ts');
 const origin = 'https://www.wise-invest.org';
@@ -56,19 +59,6 @@ export function readExports({ performance, coverage, drilldown, python = 'python
   return { data, index, detail, files: [performance, coverage, drilldown].filter(Boolean).map(f => basename(f)) };
 }
 
-export function classify(url) {
-  const u = new URL(url);
-  const raw = { url, query: !!u.search, anchor: !!u.hash, key: url };
-  if (!['http:', 'https:'].includes(u.protocol) || u.username || u.password || u.port) throw Error('网址非公开网页');
-  if (u.pathname.startsWith('/_next/')) return { ...raw, type: '静态资源' };
-  if (!['wise-invest.org', 'www.wise-invest.org'].includes(u.hostname)) return { ...raw, type: '其他主机' };
-  const id = getArticleIdByPath(u.pathname);
-  const path = id ? getArticleRoute({ id }) : u.pathname.replace(/\/$/, '') || '/';
-  if (id) return { ...raw, key: origin + path, id, type: '文章', legacy: u.pathname.replace(/\/$/, '') !== path };
-  if (platforms.some(p => getPlatformHref(p.slug) === path)) return { ...raw, key: origin + path, type: '产品专题' };
-  return { ...raw, type: '主站其他页面' };
-}
-
 function metrics(rows) {
   const seen = new Set();
   return rows.map(([label, clicks, impressions, , position]) => {
@@ -80,16 +70,6 @@ function metrics(rows) {
     }
     return { label, clicks, impressions, position: impressions ? position : null };
   });
-}
-
-export function aggregate(rows) {
-  let clicks = 0, impressions = 0, weighted = 0;
-  for (const row of rows) {
-    clicks += row.clicks;
-    impressions += row.impressions;
-    weighted += row.position * row.impressions;
-  }
-  return { clicks, impressions, ctr: impressions ? clicks / impressions : null, position: impressions ? weighted / impressions : null };
 }
 
 function groupsByKey(rows) {

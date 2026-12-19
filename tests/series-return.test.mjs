@@ -93,7 +93,7 @@ test('resources identify articles, series, books and tools without turning every
   const resources = getSeriesReadingState(nasdaq, []).stages.flatMap(stage => stage.resources ?? []);
   assert.deepEqual(resources.map(resource => resource.kind), ['book', 'tool', 'tool', 'series', 'series']);
   assert.equal(resources[0].href, '/book/nasdaq');
-  assert.equal(resources[1].href, 'https://www.wise-etf.com/today/etf-premium');
+  assert.equal(resources[1].href, 'https://www.wise-etf.com/etf?sort=premium&direction=desc');
   assert.equal(resolveSeriesResource('/articles/index/mSIqvwVp?x=1#h-3', nasdaq, 'practice').label, '学习文章');
   assert.equal(resolveSeriesResource('https://outside.example/guide', nasdaq, 'practice').kind, 'resource');
   assert.equal(resolveSeriesResource('/articles/series/missing', nasdaq, 'practice').kind, 'resource');

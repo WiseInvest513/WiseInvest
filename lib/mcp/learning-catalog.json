@@ -191,7 +191,7 @@
       },
       {
         "title": "看 BIT 开户与入金图解",
-        "url": "https://www.wise-invest.org/articles/broker/YgNQGO57"
+        "url": "https://www.wise-invest.org/articles/cross-border/bit-stock-account"
       },
       {
         "title": "BIT 产品与开户说明",
@@ -227,11 +227,11 @@
     "links": [
       {
         "title": "美股投资流程入门",
-        "url": "https://www.wise-invest.org/articles/domestic/mIBTWi7b"
+        "url": "https://www.wise-invest.org/articles/us-stocks/accounts-and-funding"
       },
       {
         "title": "美资券商对比",
-        "url": "https://www.wise-invest.org/articles/broker/MSUuI0Ln"
+        "url": "https://www.wise-invest.org/articles/cross-border/bbae-schwab-ibkr-comparison"
       }
     ]
   },
@@ -247,11 +247,11 @@
     "links": [
       {
         "title": "香港银行账户怎么选",
-        "url": "https://www.wise-invest.org/articles/bank/OmOzlPII"
+        "url": "https://www.wise-invest.org/articles/cross-border/hk-bank-comparison"
       },
       {
         "title": "资金入账与结算",
-        "url": "https://www.wise-invest.org/articles/domestic/QKEIghQr"
+        "url": "https://www.wise-invest.org/articles/us-stocks/settlement-and-withdrawal"
       }
     ]
   },
@@ -267,11 +267,11 @@
     "links": [
       {
         "title": "账户余额与购买力",
-        "url": "https://www.wise-invest.org/articles/domestic/oe62xl0g"
+        "url": "https://www.wise-invest.org/articles/us-stocks/buying-power"
       },
       {
         "title": "第一笔美股订单",
-        "url": "https://www.wise-invest.org/articles/domestic/8iSauzix"
+        "url": "https://www.wise-invest.org/articles/us-stocks/first-order"
       },
       {
         "title": "美股期权入门",
@@ -303,15 +303,15 @@
       },
       {
         "title": "美资券商对比",
-        "url": "https://www.wise-invest.org/articles/broker/MSUuI0Ln"
+        "url": "https://www.wise-invest.org/articles/cross-border/bbae-schwab-ibkr-comparison"
       },
       {
         "title": "资金入账与结算",
-        "url": "https://www.wise-invest.org/articles/domestic/QKEIghQr"
+        "url": "https://www.wise-invest.org/articles/us-stocks/settlement-and-withdrawal"
       },
       {
         "title": "第一笔美股订单",
-        "url": "https://www.wise-invest.org/articles/domestic/8iSauzix"
+        "url": "https://www.wise-invest.org/articles/us-stocks/first-order"
       }
     ]
   },
@@ -331,11 +331,11 @@
       },
       {
         "title": "BTC、ETH 与 USDT 入门",
-        "url": "https://www.wise-invest.org/articles/crypto/UOMdQwU3"
+        "url": "https://www.wise-invest.org/articles/crypto/btc-eth-usdt"
       },
       {
         "title": "入金前的账户安全与恢复",
-        "url": "https://www.wise-invest.org/articles/crypto/kYI0KszR"
+        "url": "https://www.wise-invest.org/articles/crypto/exchange-account-security"
       }
     ]
   },
@@ -367,7 +367,7 @@
     "links": [
       {
         "title": "看第一笔现货买卖教程",
-        "url": "https://www.wise-invest.org/articles/crypto/ma48m64c"
+        "url": "https://www.wise-invest.org/articles/crypto/bitcoin-spot-orders"
       },
       {
         "title": "OKX 现货操作说明",
@@ -375,7 +375,7 @@
       },
       {
         "title": "先看钱包准备与收发教程",
-        "url": "https://www.wise-invest.org/articles/crypto/EglOot9G"
+        "url": "https://www.wise-invest.org/articles/crypto/metamask-setup"
       },
       {
         "title": "以太坊官方兑换步骤",
@@ -407,11 +407,11 @@
     "links": [
       {
         "title": "C2C 付款与到账核对",
-        "url": "https://www.wise-invest.org/articles/crypto/mk7xplfU"
+        "url": "https://www.wise-invest.org/articles/crypto/buy-usdt-p2p"
       },
       {
         "title": "第一笔现货买卖",
-        "url": "https://www.wise-invest.org/articles/crypto/ma48m64c"
+        "url": "https://www.wise-invest.org/articles/crypto/bitcoin-spot-orders"
       }
     ]
   },
@@ -443,11 +443,11 @@
     "links": [
       {
         "title": "第一次转币与到账检查",
-        "url": "https://www.wise-invest.org/articles/crypto/oWHIVCLt"
+        "url": "https://www.wise-invest.org/articles/crypto/transfer-networks"
       },
       {
         "title": "钱包创建、备份与收发",
-        "url": "https://www.wise-invest.org/articles/crypto/EglOot9G"
+        "url": "https://www.wise-invest.org/articles/crypto/metamask-setup"
       }
     ]
   },
@@ -475,15 +475,15 @@
       },
       {
         "title": "入金前的账户安全与恢复",
-        "url": "https://www.wise-invest.org/articles/crypto/kYI0KszR"
+        "url": "https://www.wise-invest.org/articles/crypto/exchange-account-security"
       },
       {
         "title": "第一笔现货买卖",
-        "url": "https://www.wise-invest.org/articles/crypto/ma48m64c"
+        "url": "https://www.wise-invest.org/articles/crypto/bitcoin-spot-orders"
       },
       {
         "title": "第一次转币与到账检查",
-        "url": "https://www.wise-invest.org/articles/crypto/oWHIVCLt"
+        "url": "https://www.wise-invest.org/articles/crypto/transfer-networks"
       }
     ]
   },
@@ -567,7 +567,7 @@
     "links": [
       {
         "title": "复习 Wise Invest 的股票报价与订单状态",
-        "url": "https://www.wise-invest.org/articles/domestic/8iSauzix"
+        "url": "https://www.wise-invest.org/articles/us-stocks/first-order"
       }
     ]
   },
@@ -687,7 +687,7 @@
       },
       {
         "title": "补读股票报价与订单基础",
-        "url": "https://www.wise-invest.org/articles/domestic/8iSauzix"
+        "url": "https://www.wise-invest.org/articles/us-stocks/first-order"
       }
     ]
   }

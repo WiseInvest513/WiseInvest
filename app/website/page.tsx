@@ -14,6 +14,7 @@ import styles from "./website.module.css";
 export const metadata: Metadata = {
   title: "Wise 网站与服务 | Wise Invest、WiseTicks、VIP 和 SIM",
   description: "直达 WiseTicks 新股日历、机构持仓、美股产业链和加密行情，或在 Wise Invest 阅读大师文集、了解见证开户与集合打新。",
+  openGraph: { url: siteConfig.url("/website"), images: [siteConfig.defaultOgImage] },
   alternates: { canonical: siteConfig.url("/website") },
 };
 

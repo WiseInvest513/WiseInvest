@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/config";
 import { authors, directoryHref, documentHref, entries } from "@/lib/anthology/catalog";
+import { perkSections } from "./perk/data";
 import { tools } from "@/lib/data";
 import { getToolRoute } from "@/lib/tool-routes";
 import { articleSeries } from "@/lib/article-library";
@@ -60,7 +61,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/ipo`, priority: 0.75, changeFrequency: "weekly" as const },
     { url: `${baseUrl}/aboutme`, priority: 0.6, changeFrequency: "monthly" as const },
     { url: `${baseUrl}/perk`, priority: 0.6, changeFrequency: "monthly" as const },
-    { url: siteConfig.url("/perk/broker") },
+    ...perkSections.map(({ slug }) => ({ url: siteConfig.url(`/perk/${slug}`) })),
+    { url: siteConfig.url("/guide/exchange-referral") },
+    { url: siteConfig.url("/vip") },
     ...wealthMethods.map(item => ({ url: siteConfig.url(wealthHref(item)), priority: 0.65, changeFrequency: "weekly" as const })),
     ...Object.values(wealthSections).map(({ path, priority, changeFrequency }) => ({
       url: siteConfig.url(path), priority, changeFrequency,
@@ -68,9 +71,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/card`, priority: 0.6, changeFrequency: "monthly" as const },
   ];
 
-  // 工具页面（只包含 Available 的）
+  // The external launcher stays accessible, but has no independent tool content.
   const toolPages = tools
-    .filter((t) => t.status === "Available")
+    .filter((t) => t.status === "Available" && t.id !== "values-corrector")
     .map((tool) => ({
       url: `${baseUrl}${getToolRoute(tool.id)}`,
       priority: tool.id === "dca-zone" ? 0.9 : 0.7,

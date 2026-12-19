@@ -10,6 +10,28 @@ import { ParallaxBackground } from "@/components/motion/ParallaxBackground";
 
 type ChainId = "eth" | "sol" | "arb" | "bsc" | "base" | "btc" | "sui" | "aptos" | "tron" | "op";
 
+function GasHeader() {
+  return (
+    <div className="sticky top-16 z-20 bg-white/95 dark:bg-slate-950/95 backdrop-blur-sm border-b border-slate-200/50 dark:border-slate-800/50 pt-6 pb-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <Link
+          href="/tools"
+          className="inline-flex items-center text-sm text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors mb-4 font-sans"
+        >
+          <ArrowLeft className="w-4 h-4 mr-1" />
+          返回工具列表
+        </Link>
+        <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-[var(--sample-ink)] mb-2">
+          Network Gas Intelligence
+        </h1>
+        <p className="text-slate-600 dark:text-slate-400 font-sans">
+          多链 Gas 费用实时追踪与智能分析
+        </p>
+      </div>
+    </div>
+  );
+}
+
 // Skeleton Loader Component
 const SkeletonLoader = () => (
   <div className="animate-pulse">
@@ -960,6 +982,7 @@ export default function GasTrackerPage() {
   if (loading && !currentGasData) {
     return (
       <div data-site-canvas className="min-h-screen">
+        <GasHeader />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
           <div className="flex flex-col items-center justify-center py-32">
             <div className="w-16 h-16 border-4 border-amber-400 border-t-transparent rounded-full animate-spin mb-4"></div>
@@ -995,24 +1018,7 @@ export default function GasTrackerPage() {
       <section ref={sectionRef} className="relative z-10">
         <ParallaxBackground sectionRef={sectionRef} parallaxSpeed={0.15} />
 
-        {/* Header */}
-        <div className="sticky top-16 z-20 bg-white/95 dark:bg-slate-950/95 backdrop-blur-sm border-b border-slate-200/50 dark:border-slate-800/50 pt-6 pb-4">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6">
-            <Link
-              href="/tools"
-              className="inline-flex items-center text-sm text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors mb-4 font-sans"
-            >
-              <ArrowLeft className="w-4 h-4 mr-1" />
-              返回工具列表
-            </Link>
-            <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-[var(--sample-ink)] mb-2">
-              Network Gas Intelligence
-            </h1>
-            <p className="text-slate-600 dark:text-slate-400 font-sans">
-              多链 Gas 费用实时追踪与智能分析
-            </p>
-          </div>
-        </div>
+        <GasHeader />
 
         {/* Main Content */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">

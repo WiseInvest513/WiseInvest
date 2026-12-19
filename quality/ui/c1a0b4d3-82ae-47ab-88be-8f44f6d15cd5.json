@@ -1,0 +1,48 @@
+{
+  "version": 2,
+  "skill": "25c2d6fd915aec4056881c583c45dcda90e1df3073e6e90ef38f70d735aaaca8",
+  "plan": {
+    "route": "/tools/asset-growth",
+    "scene": "tool",
+    "reference": "app/tools/god-mode/index-yields/page.tsx",
+    "files": [
+      "app/tools/asset-growth/page.tsx",
+      "app/tools/god-mode/crypto-yields/page.tsx"
+    ],
+    "focus": "保留已上线的资产增长图表和加密收益矩阵，修正首屏主标题层级，让无脚本阅读也能定位工具。",
+    "action": "首屏按标题识别工具，正文操作和返回工具列表沿用原交互。",
+    "palette": "保持工具卡原配色，沿用品牌蓝图标、正文对比度和深色模式。",
+    "artwork": "保留工具的趋势线和货币图标，原表格与图表不换素材。",
+    "mobile": "保持标题和图标原位，核查窄屏换行、返回入口和数据区宽度。",
+    "secondReference": "app/tools/god-mode/stock-ranker/page.tsx"
+  },
+  "observations": {
+    "hierarchy": "用桌面和手机分别访问资产增长、加密收益工具，首屏各有一个可见一级标题，标题下仍保留日期范围或用途。",
+    "colors": "浅色返回链接与深色工具卡可辨，原图的多色折线和蓝色主操作保持不变。",
+    "graphics": "保留趋势图、货币图标以及图表本身，加密工具无数据时未制造行情数值。",
+    "responsive": "1440 与 390 宽实测页面宽度均与视口一致，手机标题折成两行，资产增长图的绘图区仍偏窄。",
+    "interaction": "复测独立网址直达，资产增长页点击返回工具列表到达 /tools，接入入口能进入 MCP 查找转账教程。",
+    "comparison": "对照指数收益和股票排名工具，标题统一采用 CardTitle 的一级标题语义，保留原卡片内字号、间距和已有操作。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "hash": "ea686b602850d34527c71801dea68020312aae9047dc91fba2f9d628f3b0ce92"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "eda6dea0ade65b8261d86b0174b6594cd4f71ffec5666f6af91468c12bb4b2ee"
+    },
+    "dark": {
+      "width": 1440,
+      "height": 900,
+      "hash": "57926679b7d5223c5ef884bc673bdb7914f5954627924f42d25ea1d75b91e2d8"
+    }
+  },
+  "files": {
+    "app/tools/asset-growth/page.tsx": "1176790188efdd80fb672915dfee397e76bd436bf0531954c72b6e4ccbb9235f",
+    "app/tools/god-mode/crypto-yields/page.tsx": "8af909790a298ac8de05894b20832a3f7fcf527d52534946f043f986b82862af"
+  }
+}

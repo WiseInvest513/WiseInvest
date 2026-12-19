@@ -616,7 +616,7 @@ export default function StockRankerPage() {
               <div className="flex items-center gap-3">
                 <TrendingUp className="w-8 h-8 text-primary" />
                 <div>
-                  <CardTitle className="text-3xl font-bold tracking-tight">
+                  <CardTitle as="h1" className="text-3xl font-bold tracking-tight">
                     Top Stock Performers
                   </CardTitle>
                   <p className="text-sm text-muted-foreground mt-2">

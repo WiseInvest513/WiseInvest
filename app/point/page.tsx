@@ -5,6 +5,7 @@ import { PointList } from "./point-list";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
+  robots: { index: false, follow: true }, alternates: { canonical: null }, openGraph: null,
   title: "点位观察 | Wise Invest",
   description:
     "带有效期的市场观察、参考点位与版本记录。所有 VIP 可查看完整内容。",

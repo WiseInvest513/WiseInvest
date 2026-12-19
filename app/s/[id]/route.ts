@@ -48,7 +48,7 @@ export async function GET(
     if (!success) {
       return NextResponse.json(
         { error: "访问过于频繁，请稍后再试" },
-        { status: 429 }
+        { status: 429, headers: { "Retry-After": "1" } }
       );
     }
   } catch (e) {

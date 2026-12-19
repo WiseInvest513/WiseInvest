@@ -46,7 +46,11 @@
     "postinstall": "prisma generate",
     "article:routes": "node scripts/sync-article-routes.mjs",
     "mcp:sync": "node scripts/mcp-market-catalog.mjs && node scripts/mcp-holders.mjs && node scripts/mcp-news-catalog.mjs && node scripts/mcp-learning-catalog.mjs && node scripts/mcp-pdf-text.mjs",
-    "mcp:check": "node scripts/mcp-market-catalog.mjs --check && node scripts/mcp-holders.mjs --check && node scripts/mcp-news-catalog.mjs --check && node scripts/mcp-learning-catalog.mjs --check && node scripts/mcp-pdf-text.mjs --check && node --test tests/mcp-*.test.mjs"
+    "mcp:check": "node scripts/mcp-market-catalog.mjs --check && node scripts/mcp-holders.mjs --check && node scripts/mcp-news-catalog.mjs --check && node scripts/mcp-learning-catalog.mjs --check && node scripts/mcp-pdf-text.mjs --check && node --test tests/mcp-*.test.mjs",
+    "videos:sync": "node scripts/youtube-sync.mjs",
+    "geo:review": "node scripts/geo-review.mjs",
+    "geo:check": "node --test tests/public-html-pilot.test.mjs tests/geo-review.test.mjs tests/public-urls.test.mjs tests/public-access.test.mjs tests/youtube-sync.test.mjs tests/market-review.test.mjs tests/mcp-ipo.test.mjs tests/mcp-hold.test.mjs tests/mcp-holder-detail.test.mjs tests/mcp-funds.test.mjs",
+    "postbuild": "npm run geo:check && npm run geo:review -- --built"
   },
   "engines": {
     "node": ">=18.0.0",
@@ -101,6 +105,7 @@
     "postcss": "^8",
     "prisma": "^7.10.0",
     "tailwindcss": "^3.4.1",
-    "typescript": "^5"
+    "typescript": "^5",
+    "playwright-core": "1.58.2"
   }
 }

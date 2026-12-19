@@ -126,3 +126,22 @@ test('列表达到单次请求上限时再探测一行，不请求超过上限�
   assert.equal(report.queries.length, 25_000);
   assert.equal(report.truncated.queries, true);
 });
+
+test('指定网页和查询的设备对比共用精确筛选，保留指标和缺失设备', async () => {
+  const calls = [];
+  const result = await getSearchReport(async body => {
+    if (body.dimensions[0] !== 'device') return {};
+    calls.push(body);
+    return body.startDate === period.start ? { rows: [row(['MOBILE'], 0), row(['DESKTOP'], 2)] } : {};
+  }, { ...period, page, query, devices: true });
+  assert.equal(calls.length, 2);
+  assert.deepEqual(calls.map(b => b.startDate), [period.start, result.previous.start]);
+  for (const body of calls) {
+    assert.equal(body.dataState, 'final');
+    assert.equal(body.aggregationType, 'auto');
+    assert.deepEqual(body.dimensionFilterGroups[0].filters.map(f => f.expression), [page, query]);
+  }
+  assert.deepEqual(result.devices.current[0], { device: 'MOBILE', clicks: 0, impressions: 20, ctr: 0, position: 4.75 });
+  assert.equal(result.devices.current[1].clicks, 2);
+  assert.deepEqual(result.devices.previous, []);
+});

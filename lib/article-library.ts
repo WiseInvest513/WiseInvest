@@ -204,7 +204,7 @@ export const articleSeries: ArticleSeries[] = [
     cardArtwork: "/images/articles/covers/series-nasdaq-investing-title-v2.webp",
     stages: [
       {"id": "understand", "title": "基础：认识 ETF 与指数", "description": "先弄懂资产、ETF 运作和两种指数的区别。", "resources": [{"title": "纳指 / 标普投资蓝皮书", "href": "/book/nasdaq"}]},
-      {"id": "compare", "title": "进阶：产品选择与投入计划", "description": "比较场内外基金与常见 ETF，理解收益、回撤、溢价和费用，再确定产品与投入节奏。", "resources": [{"title": "WiseETF · 查溢价", "href": "https://www.wise-etf.com/today/etf-premium"}, {"title": "WiseETF · 查额度", "href": "https://www.wise-etf.com/today/qdii-limits"}]},
+      {"id": "compare", "title": "进阶：产品选择与投入计划", "description": "比较场内外基金与常见 ETF，理解收益、回撤、溢价和费用，再确定产品与投入节奏。", "resources": [{"title": "WiseETF · 查溢价", "href": "https://www.wise-etf.com/etf?sort=premium&direction=desc"}, {"title": "WiseETF · 查额度", "href": "https://www.wise-etf.com/today/qdii-limits"}]},
       {"id": "practice", "title": "实操：购买与持有", "description": "先看购买渠道总览，再按需进入支付宝买入、银河场内 ETF 账户准备或港美券商教程；完成操作后检查订单与持有计划。", "resources": [{"title": "港资券商开户与入金", "href": "/articles/series/hk-stock-funding#stage-brokers"}, {"title": "美资券商开户与入金", "href": "/articles/series/us-stock-funding#stage-brokers"}]},
     ],
     chapters: [
