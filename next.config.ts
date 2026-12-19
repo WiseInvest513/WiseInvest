@@ -3,6 +3,12 @@ import { buildContentSecurityPolicy } from "./lib/security/content-security-poli
 
 const contentSecurityPolicy = buildContentSecurityPolicy();
 
+// MCP uses article text and a prebuilt PDF index. Keep originals out of both entry points.
+const mcpAssetExcludes = [
+  './content/articles/**/*.{jpg,jpeg,png,webp,gif,svg,avif}',
+  './lib/anthology/documents/**/*.{pdf,sh}',
+];
+
 const sharedSecurityHeaders = [
   {
     key: "X-Frame-Options",
@@ -60,6 +66,8 @@ const nextConfig: NextConfig = {
   // 从 Serverless Function 的文件追踪中排除不需要的大型包
   // 这是解决 Vercel 250MB 限制最有效的方法
   outputFileTracingExcludes: {
+    '/api/mcp': mcpAssetExcludes,
+    '/mcp': mcpAssetExcludes,
     // 文章详情页需要在运行时读取 content/articles 下的 Markdown；图片已迁移到 public/
     // 所有路由：排除只在构建阶段需要的开发工具包
     '*': [

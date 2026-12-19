@@ -3,8 +3,8 @@ import { getTicksHref } from "./home-journeys";
 
 export const CHANGELOG_PATH = "/changelog";
 
-// Through 25315b1a. First-parent, non-merge commits since 2026-01-01 in Beijing time.
-export const changelogCommitSnapshot = { count: 379, through: "2026-12-19" };
+// Through e692a3fa. First-parent, non-merge commits since 2026-01-01 in Beijing time.
+export const changelogCommitSnapshot = { count: 380, through: "2026-12-19" };
 
 export const changelogLabels = {
   site: "主站改版",
@@ -58,6 +58,21 @@ export function formatChangelogDate(date: string, includeYear = true) {
 // Increment the minor number for a selected milestone and the patch number for a maintenance release.
 // Keep records in reverse date order. Dates and commits describe the work, not deployment timestamps.
 export const changelogEntries: readonly ChangelogEntry[] = [
+  {
+    slug: "2026-12-19-wise-invest-mcp",
+    date: "2026-12-19",
+    kind: "learning",
+    title: "用自己的 AI 查 Wise Invest 教程和 WiseTicks 数据",
+    navigationTitle: "Wise Invest MCP",
+    version: "1.13.0",
+    track: "main",
+    summary: "把 Wise Invest MCP 接入常用的 AI 客户端，直接提问就能查两个网站。服务免费、免登录，只读公开资料，无法查看个人账户或发起交易。",
+    changes: [
+      { type: "release", title: "一个地址接入两个网站", description: "在介绍页试问，或按接入教程复制服务地址。连好后，直接用自己的话提问，AI 会根据问题选择资料和工具。", link: { href: "/mcp#setup", label: "查看接入教程" } },
+      { type: "feature", title: "从资金地图查到教程里的具体步骤", description: "例如问“银行显示已汇出，为什么盈透还没到账？”AI 可以沿着资金地图找到对应教程，阅读查款章节，继续查阅已发表文章的全文和相关课程。", link: { href: "/mcp#tools", label: "试问一个问题" } },
+      { type: "feature", title: "把数据、日期和原文放在一起看", description: "可以查 ETF、IPO、机构持仓、美股和加密行情。问“谁持有的台积电最多，谁的仓位最高？”时，AI 可以对照同一报告期的持有数量和组合占比，并附上来源供你核对。", link: { href: getTicksHref("/hold/companies/TSM"), label: "查看台积电持仓" } },
+    ],
+  },
   {
     slug: "2026-12-19-image-checks",
     date: "2026-12-19",

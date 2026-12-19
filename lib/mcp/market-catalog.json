@@ -1,0 +1,6046 @@
+{
+  "importedOn": "2026-12-09",
+  "taxonomyUpdated": "2026-11-25",
+  "companies": [
+    {
+      "symbol": "MSFT",
+      "name": "微软",
+      "sector": "平台巨头与云服务",
+      "products": [
+        "公有云、计算与存储服务",
+        "AI 助手与模型服务",
+        "办公与协作软件"
+      ]
+    },
+    {
+      "symbol": "AAPL",
+      "name": "苹果",
+      "sector": "平台巨头与云服务",
+      "products": [
+        "消费电子与终端生态"
+      ]
+    },
+    {
+      "symbol": "GOOGL",
+      "name": "谷歌",
+      "sector": "平台巨头与云服务",
+      "products": [
+        "公有云、计算与存储服务",
+        "AI 助手与模型服务",
+        "办公与协作软件",
+        "搜索、社交与数字广告"
+      ]
+    },
+    {
+      "symbol": "AMZN",
+      "name": "亚马逊",
+      "sector": "平台巨头与云服务",
+      "products": [
+        "公有云、计算与存储服务",
+        "搜索、社交与数字广告",
+        "电商、会员与商家服务"
+      ]
+    },
+    {
+      "symbol": "META",
+      "name": "Meta",
+      "sector": "平台巨头与云服务",
+      "products": [
+        "AI 助手与模型服务",
+        "搜索、社交与数字广告"
+      ]
+    },
+    {
+      "symbol": "NVDA",
+      "name": "英伟达",
+      "sector": "AI 芯片与 ASIC",
+      "products": [
+        "训练与推理 GPU",
+        "服务器 CPU",
+        "高速互联芯片、SerDes 与 DPU",
+        "DSP/SerDes、硅光与 CPO 路线"
+      ]
+    },
+    {
+      "symbol": "AMD",
+      "name": "超威半导体",
+      "sector": "AI 芯片与 ASIC",
+      "products": [
+        "训练与推理 GPU",
+        "服务器 CPU",
+        "高速互联芯片、SerDes 与 DPU"
+      ]
+    },
+    {
+      "symbol": "AVGO",
+      "name": "博通",
+      "sector": "AI 芯片与 ASIC",
+      "products": [
+        "定制 AI 加速器与 ASIC",
+        "高速互联芯片、SerDes 与 DPU",
+        "DSP/SerDes、硅光与 CPO 路线"
+      ]
+    },
+    {
+      "symbol": "MRVL",
+      "name": "迈威尔",
+      "sector": "AI 芯片与 ASIC",
+      "products": [
+        "定制 AI 加速器与 ASIC",
+        "高速互联芯片、SerDes 与 DPU",
+        "DSP/SerDes、硅光与 CPO 路线"
+      ]
+    },
+    {
+      "symbol": "ARM",
+      "name": "ARM Holdings",
+      "sector": "AI 芯片与 ASIC",
+      "products": [
+        "CPU 架构与处理器 IP"
+      ]
+    },
+    {
+      "symbol": "QCOM",
+      "name": "高通",
+      "sector": "AI 芯片与 ASIC",
+      "products": [
+        "终端与边缘 AI SoC"
+      ]
+    },
+    {
+      "symbol": "TSM",
+      "name": "台积电",
+      "sector": "晶圆代工、设备与封装",
+      "products": [
+        "晶圆代工与制程服务",
+        "先进封装与封装测试服务"
+      ]
+    },
+    {
+      "symbol": "INTC",
+      "name": "英特尔",
+      "sector": "晶圆代工、设备与封装",
+      "products": [
+        "服务器 CPU",
+        "晶圆代工与制程服务",
+        "先进封装与封装测试服务"
+      ]
+    },
+    {
+      "symbol": "ASML",
+      "name": "阿斯麦",
+      "sector": "晶圆代工、设备与封装",
+      "products": [
+        "EUV/DUV 光刻设备"
+      ]
+    },
+    {
+      "symbol": "AMAT",
+      "name": "应用材料",
+      "sector": "晶圆代工、设备与封装",
+      "products": [
+        "薄膜沉积、刻蚀与材料工程设备"
+      ]
+    },
+    {
+      "symbol": "LRCX",
+      "name": "拉姆研究",
+      "sector": "晶圆代工、设备与封装",
+      "products": [
+        "薄膜沉积、刻蚀与材料工程设备"
+      ]
+    },
+    {
+      "symbol": "KLAC",
+      "name": "科磊",
+      "sector": "晶圆代工、设备与封装",
+      "products": [
+        "检测与量测设备"
+      ]
+    },
+    {
+      "symbol": "AMKR",
+      "name": "安靠科技",
+      "sector": "晶圆代工、设备与封装",
+      "products": [
+        "先进封装与封装测试服务"
+      ]
+    },
+    {
+      "symbol": "TSEM",
+      "name": null,
+      "sector": "晶圆代工、设备与封装",
+      "products": [
+        "晶圆代工与制程服务"
+      ]
+    },
+    {
+      "symbol": "ENTG",
+      "name": "Entegris",
+      "sector": "晶圆代工、设备与封装",
+      "products": [
+        "半导体材料、过滤与污染控制"
+      ]
+    },
+    {
+      "symbol": "AEHR",
+      "name": null,
+      "sector": "晶圆代工、设备与封装",
+      "products": [
+        "测试与老化设备"
+      ]
+    },
+    {
+      "symbol": "MU",
+      "name": "美光科技",
+      "sector": "HBM、存储与 SSD",
+      "products": [
+        "高带宽内存 HBM",
+        "服务器 DRAM 与内存模组",
+        "NAND 闪存与 SSD"
+      ]
+    },
+    {
+      "symbol": "SNDK",
+      "name": "闪迪",
+      "sector": "HBM、存储与 SSD",
+      "products": [
+        "NAND 闪存与 SSD"
+      ]
+    },
+    {
+      "symbol": "WDC",
+      "name": "西部数据",
+      "sector": "HBM、存储与 SSD",
+      "products": [
+        "企业级与近线 HDD"
+      ]
+    },
+    {
+      "symbol": "SIMO",
+      "name": "慧荣科技",
+      "sector": "HBM、存储与 SSD",
+      "products": [
+        "SSD 与嵌入式存储控制器"
+      ]
+    },
+    {
+      "symbol": "RMBS",
+      "name": "Rambus",
+      "sector": "HBM、存储与 SSD",
+      "products": [
+        "内存接口芯片与接口 IP"
+      ]
+    },
+    {
+      "symbol": "NTAP",
+      "name": "NetApp",
+      "sector": "HBM、存储与 SSD",
+      "products": [
+        "企业存储系统与数据管理"
+      ]
+    },
+    {
+      "symbol": "PSTG",
+      "name": "Pure Storage",
+      "sector": "HBM、存储与 SSD",
+      "products": [
+        "企业存储系统与数据管理"
+      ]
+    },
+    {
+      "symbol": "DELL",
+      "name": "戴尔",
+      "sector": "服务器与算力基础设施",
+      "products": [
+        "AI/GPU 服务器与机架系统"
+      ]
+    },
+    {
+      "symbol": "SMCI",
+      "name": "超微电脑",
+      "sector": "服务器与算力基础设施",
+      "products": [
+        "AI/GPU 服务器与机架系统"
+      ]
+    },
+    {
+      "symbol": "APLD",
+      "name": "Applied Digital",
+      "sector": "服务器与算力基础设施",
+      "products": [
+        "高密度数据中心、托管与容量租赁"
+      ]
+    },
+    {
+      "symbol": "IREN",
+      "name": "IREN",
+      "sector": "服务器与算力基础设施",
+      "products": [
+        "GPU 云、算力租赁与云平台"
+      ]
+    },
+    {
+      "symbol": "HPE",
+      "name": "慧与",
+      "sector": "服务器与算力基础设施",
+      "products": [
+        "AI/GPU 服务器与机架系统"
+      ]
+    },
+    {
+      "symbol": "CLS",
+      "name": "Celestica",
+      "sector": "服务器与算力基础设施",
+      "products": [
+        "硬件设计制造与系统集成"
+      ]
+    },
+    {
+      "symbol": "CORZ",
+      "name": "Core Scientific",
+      "sector": "服务器与算力基础设施",
+      "products": [
+        "高密度数据中心、托管与容量租赁"
+      ]
+    },
+    {
+      "symbol": "NBIS",
+      "name": null,
+      "sector": "服务器与算力基础设施",
+      "products": [
+        "GPU 云、算力租赁与云平台"
+      ]
+    },
+    {
+      "symbol": "LITE",
+      "name": "Lumentum",
+      "sector": "光通信与网络互联",
+      "products": [
+        "高速光模块与收发器",
+        "激光器与光学器件"
+      ]
+    },
+    {
+      "symbol": "COHR",
+      "name": "Coherent",
+      "sector": "光通信与网络互联",
+      "products": [
+        "高速光模块与收发器",
+        "激光器与光学器件"
+      ]
+    },
+    {
+      "symbol": "AAOI",
+      "name": "应用光电",
+      "sector": "光通信与网络互联",
+      "products": [
+        "高速光模块与收发器"
+      ]
+    },
+    {
+      "symbol": "ANET",
+      "name": "Arista",
+      "sector": "光通信与网络互联",
+      "products": [
+        "以太网交换机与网络操作系统"
+      ]
+    },
+    {
+      "symbol": "CIEN",
+      "name": null,
+      "sector": "光通信与网络互联",
+      "products": [
+        "相干光传输与数据中心互联"
+      ]
+    },
+    {
+      "symbol": "AXTI",
+      "name": "AXT",
+      "sector": "光通信与网络互联",
+      "products": [
+        "InP/GaAs 等化合物半导体衬底"
+      ]
+    },
+    {
+      "symbol": "VRT",
+      "name": "维谛技术",
+      "sector": "电力设备、液冷与电网",
+      "products": [
+        "UPS、PDU 与配电系统",
+        "液冷、CDU 与热管理"
+      ]
+    },
+    {
+      "symbol": "ETN",
+      "name": "伊顿",
+      "sector": "电力设备、液冷与电网",
+      "products": [
+        "UPS、PDU 与配电系统",
+        "变压器、开关设备与电网设备"
+      ]
+    },
+    {
+      "symbol": "PWR",
+      "name": "Quanta",
+      "sector": "电力设备、液冷与电网",
+      "products": [
+        "输电线路、变电站与工程交付"
+      ]
+    },
+    {
+      "symbol": "GEV",
+      "name": "GE Vernova",
+      "sector": "电力设备、液冷与电网",
+      "products": [
+        "变压器、开关设备与电网设备",
+        "燃气轮机与发电设备"
+      ]
+    },
+    {
+      "symbol": "CEG",
+      "name": "星座能源",
+      "sector": "电力运营与公用事业",
+      "products": [
+        "批发电力、零售供电与能源服务",
+        "现役核电与其他电源运营",
+        "长期购电协议 PPA 与容量服务"
+      ]
+    },
+    {
+      "symbol": "VST",
+      "name": "Vistra",
+      "sector": "电力运营与公用事业",
+      "products": [
+        "批发电力、零售供电与能源服务",
+        "现役核电与其他电源运营",
+        "长期购电协议 PPA 与容量服务"
+      ]
+    },
+    {
+      "symbol": "NRG",
+      "name": "NRG Energy",
+      "sector": "电力运营与公用事业",
+      "products": [
+        "批发电力、零售供电与能源服务",
+        "长期购电协议 PPA 与容量服务"
+      ]
+    },
+    {
+      "symbol": "NEE",
+      "name": "新纪元能源",
+      "sector": "电力运营与公用事业",
+      "products": [
+        "受监管供电与输配电服务",
+        "风电、光伏及配套能源项目",
+        "长期购电协议 PPA 与容量服务"
+      ]
+    },
+    {
+      "symbol": "DUK",
+      "name": "Duke Energy",
+      "sector": "电力运营与公用事业",
+      "products": [
+        "受监管供电与输配电服务",
+        "长期购电协议 PPA 与容量服务"
+      ]
+    },
+    {
+      "symbol": "SO",
+      "name": "Southern Company",
+      "sector": "电力运营与公用事业",
+      "products": [
+        "受监管供电与输配电服务",
+        "长期购电协议 PPA 与容量服务"
+      ]
+    },
+    {
+      "symbol": "TLN",
+      "name": "Talen Energy",
+      "sector": "电力运营与公用事业",
+      "products": [
+        "现役核电与其他电源运营",
+        "长期购电协议 PPA 与容量服务"
+      ]
+    },
+    {
+      "symbol": "OKLO",
+      "name": "Oklo",
+      "sector": "核电开发与铀燃料",
+      "products": [
+        "先进/微型反应堆与项目开发"
+      ]
+    },
+    {
+      "symbol": "SMR",
+      "name": "NuScale",
+      "sector": "核电开发与铀燃料",
+      "products": [
+        "小型模块化反应堆设计"
+      ]
+    },
+    {
+      "symbol": "CCJ",
+      "name": "Cameco",
+      "sector": "核电开发与铀燃料",
+      "products": [
+        "铀矿、铀资源与铀供应"
+      ]
+    },
+    {
+      "symbol": "LEU",
+      "name": "Centrus",
+      "sector": "核电开发与铀燃料",
+      "products": [
+        "浓缩服务、LEU 与 HALEU"
+      ]
+    },
+    {
+      "symbol": "BWXT",
+      "name": "BWX Technologies",
+      "sector": "核电开发与铀燃料",
+      "products": [
+        "核级部件、燃料与相关设备"
+      ]
+    },
+    {
+      "symbol": "NNE",
+      "name": "NANO Nuclear Energy",
+      "sector": "核电开发与铀燃料",
+      "products": [
+        "先进/微型反应堆与项目开发"
+      ]
+    },
+    {
+      "symbol": "UEC",
+      "name": "Uranium Energy",
+      "sector": "核电开发与铀燃料",
+      "products": [
+        "铀矿、铀资源与铀供应"
+      ]
+    },
+    {
+      "symbol": "DNN",
+      "name": "Denison Mines",
+      "sector": "核电开发与铀燃料",
+      "products": [
+        "铀矿、铀资源与铀供应"
+      ]
+    },
+    {
+      "symbol": "NXE",
+      "name": "NexGen Energy",
+      "sector": "核电开发与铀燃料",
+      "products": [
+        "铀矿、铀资源与铀供应"
+      ]
+    },
+    {
+      "symbol": "UUUU",
+      "name": "Energy Fuels",
+      "sector": "核电开发与铀燃料",
+      "products": [
+        "铀矿、铀资源与铀供应"
+      ]
+    },
+    {
+      "symbol": "FLNC",
+      "name": "Fluence",
+      "sector": "储能与分布式供电",
+      "products": [
+        "电池储能系统 BESS",
+        "储能控制、优化与运维软件"
+      ]
+    },
+    {
+      "symbol": "BE",
+      "name": "Bloom Energy",
+      "sector": "储能与分布式供电",
+      "products": [
+        "固体氧化物燃料电池与现场供电"
+      ]
+    },
+    {
+      "symbol": "ORCL",
+      "name": "甲骨文",
+      "sector": "AI 应用与数据平台",
+      "products": [
+        "云基础设施与数据库"
+      ]
+    },
+    {
+      "symbol": "SNOW",
+      "name": "Snowflake",
+      "sector": "AI 应用与数据平台",
+      "products": [
+        "数据仓库、数据共享与 AI 数据平台"
+      ]
+    },
+    {
+      "symbol": "PLTR",
+      "name": "Palantir",
+      "sector": "AI 应用与数据平台",
+      "products": [
+        "企业 AI 与业务数据平台"
+      ]
+    },
+    {
+      "symbol": "MDB",
+      "name": "MongoDB",
+      "sector": "AI 应用与数据平台",
+      "products": [
+        "文档数据库与托管数据库服务"
+      ]
+    },
+    {
+      "symbol": "DDOG",
+      "name": "Datadog",
+      "sector": "AI 应用与数据平台",
+      "products": [
+        "可观测性、APM 与日志"
+      ]
+    },
+    {
+      "symbol": "PANW",
+      "name": "Palo Alto",
+      "sector": "网络安全与边缘服务",
+      "products": [
+        "网络安全、SASE 与安全运营平台"
+      ]
+    },
+    {
+      "symbol": "CRWD",
+      "name": "CrowdStrike",
+      "sector": "网络安全与边缘服务",
+      "products": [
+        "终端、身份与云安全"
+      ]
+    },
+    {
+      "symbol": "NET",
+      "name": "Cloudflare",
+      "sector": "网络安全与边缘服务",
+      "products": [
+        "CDN、DDoS/WAF、零信任与边缘计算"
+      ]
+    },
+    {
+      "symbol": "CRM",
+      "name": "Salesforce",
+      "sector": "企业软件与商业平台",
+      "products": [
+        "客户关系、销售与服务软件"
+      ]
+    },
+    {
+      "symbol": "NOW",
+      "name": "ServiceNow",
+      "sector": "企业软件与商业平台",
+      "products": [
+        "IT 服务管理与企业工作流"
+      ]
+    },
+    {
+      "symbol": "APP",
+      "name": "AppLovin",
+      "sector": "企业软件与商业平台",
+      "products": [
+        "广告技术与投放优化"
+      ]
+    },
+    {
+      "symbol": "SHOP",
+      "name": "Shopify",
+      "sector": "企业软件与商业平台",
+      "products": [
+        "电商建站、支付与商家服务"
+      ]
+    },
+    {
+      "symbol": "ADBE",
+      "name": "Adobe",
+      "sector": "企业软件与商业平台",
+      "products": [
+        "创意、文档与生成式内容工具"
+      ]
+    },
+    {
+      "symbol": "TEAM",
+      "name": null,
+      "sector": "企业软件与商业平台",
+      "products": [
+        "研发协作与知识管理"
+      ]
+    },
+    {
+      "symbol": "WDAY",
+      "name": "Workday",
+      "sector": "企业软件与商业平台",
+      "products": [
+        "人力资源与财务软件"
+      ]
+    },
+    {
+      "symbol": "INTU",
+      "name": "Intuit",
+      "sector": "企业软件与商业平台",
+      "products": [
+        "财税、记账与小企业软件"
+      ]
+    },
+    {
+      "symbol": "TSLA",
+      "name": "特斯拉",
+      "sector": "机器人与自动化",
+      "products": [
+        "人形机器人项目"
+      ]
+    },
+    {
+      "symbol": "TER",
+      "name": "泰瑞达",
+      "sector": "机器人与自动化",
+      "products": [
+        "测试与老化设备",
+        "协作机器人",
+        "自主移动机器人 AMR",
+        "半导体测试设备"
+      ]
+    },
+    {
+      "symbol": "HSAI",
+      "name": "禾赛",
+      "sector": "机器人与自动化",
+      "products": [
+        "激光雷达与感知部件"
+      ]
+    },
+    {
+      "symbol": "RKLB",
+      "name": "火箭实验室",
+      "sector": "商业航天与卫星",
+      "products": [
+        "火箭发射与发射服务",
+        "卫星平台与航天器系统"
+      ]
+    },
+    {
+      "symbol": "ASTS",
+      "name": "AST SpaceMobile",
+      "sector": "商业航天与卫星",
+      "products": [
+        "手机直连卫星与通信星座"
+      ]
+    },
+    {
+      "symbol": "LUNR",
+      "name": "Intuitive Machines",
+      "sector": "商业航天与卫星",
+      "products": [
+        "月球着陆器、任务与月面服务"
+      ]
+    },
+    {
+      "symbol": "PL",
+      "name": "Planet Labs",
+      "sector": "商业航天与卫星",
+      "products": [
+        "遥感影像、地理数据与分析"
+      ]
+    },
+    {
+      "symbol": "RDW",
+      "name": "Redwire",
+      "sector": "商业航天与卫星",
+      "products": [
+        "卫星平台与航天器系统",
+        "航天部件、载荷与空间基础设施"
+      ]
+    },
+    {
+      "symbol": "LMT",
+      "name": "洛克希德马丁",
+      "sector": "航空航天与国防供应链",
+      "products": [
+        "军用飞机、导弹与综合防务系统"
+      ]
+    },
+    {
+      "symbol": "NOC",
+      "name": "诺斯罗普格鲁曼",
+      "sector": "航空航天与国防供应链",
+      "products": [
+        "军用飞机、导弹与综合防务系统"
+      ]
+    },
+    {
+      "symbol": "RTX",
+      "name": "RTX",
+      "sector": "航空航天与国防供应链",
+      "products": [
+        "航空发动机、航空电子与防空系统"
+      ]
+    },
+    {
+      "symbol": "BA",
+      "name": "波音",
+      "sector": "航空航天与国防供应链",
+      "products": [
+        "民用飞机与航空服务"
+      ]
+    },
+    {
+      "symbol": "HON",
+      "name": "霍尼韦尔",
+      "sector": "航空航天与国防供应链",
+      "products": [
+        "航空电子与辅助动力"
+      ]
+    },
+    {
+      "symbol": "HWM",
+      "name": "Howmet Aerospace",
+      "sector": "航空航天与国防供应链",
+      "products": [
+        "航空结构件、铸件与紧固件"
+      ]
+    },
+    {
+      "symbol": "KTOS",
+      "name": "Kratos",
+      "sector": "航空航天与国防供应链",
+      "products": [
+        "无人系统与训练/测试平台"
+      ]
+    },
+    {
+      "symbol": "LHX",
+      "name": "L3Harris",
+      "sector": "航空航天与国防供应链",
+      "products": [
+        "通信、传感器与空间系统"
+      ]
+    }
+  ],
+  "industries": [
+    {
+      "id": "ai_chip",
+      "label": "AI 产业链",
+      "stages": [
+        {
+          "id": "demand",
+          "title": "资本开支与真实需求",
+          "summary": "云厂、模型公司与企业客户先决定花多少钱、买多少容量，以及这些容量最终由谁使用。",
+          "bottleneck": "CAPEX 增长必须被云收入、使用量和商业化回报消化。",
+          "companyIds": [
+            "alphabet",
+            "microsoft",
+            "aws",
+            "meta",
+            "oracle"
+          ]
+        },
+        {
+          "id": "materials",
+          "title": "材料与半导体设备",
+          "summary": "硅晶圆、光刻胶、工艺材料和制造设备把设计变成具有良率的先进节点晶圆。",
+          "bottleneck": "纯度、客户认证、设备交付和制程良率决定扩产速度。",
+          "companyIds": [
+            "shin-etsu",
+            "tokyo-ohka",
+            "entegris",
+            "asml",
+            "amat",
+            "kla",
+            "sumco",
+            "kanto-denka",
+            "resonac",
+            "jiangfeng",
+            "huate-gas",
+            "yajike",
+            "lam-research",
+            "tel",
+            "naura",
+            "amec",
+            "acm-research",
+            "hwatsing"
+          ]
+        },
+        {
+          "id": "compute",
+          "title": "芯片设计、HBM 与存储",
+          "summary": "GPU / ASIC 的架构选择与 HBM、服务器 DRAM、SSD 产品方案共同决定系统性能；它们仍需晶圆制造、封装与测试才能成为可交付模块。",
+          "bottleneck": "GPU 交付、HBM 良率与传统存储周期需要同时观察。",
+          "companyIds": [
+            "nvidia",
+            "amd",
+            "broadcom",
+            "marvell",
+            "sk-hynix",
+            "micron",
+            "intel",
+            "aws",
+            "alphabet",
+            "meta",
+            "arm",
+            "cambricon",
+            "hygon",
+            "samsung",
+            "sandisk"
+          ]
+        },
+        {
+          "id": "integration",
+          "title": "晶圆代工与先进封装",
+          "summary": "先进制程完成计算 Die，CoWoS、ABF 基板和测试再把计算芯片与 HBM 组合成可交付模块。",
+          "bottleneck": "先进封装产能、基板、良率和测试可能卡在晶圆之后。",
+          "companyIds": [
+            "tsmc",
+            "ajinomoto",
+            "ibiden",
+            "ase",
+            "jcet",
+            "intel",
+            "smic",
+            "shinko",
+            "nan-ya-pcb",
+            "tfme"
+          ]
+        },
+        {
+          "id": "network",
+          "title": "网络与光互联",
+          "summary": "交换芯片、SerDes、NIC、光器件和 800G / 1.6T 模块让成千上万颗加速器协同工作。",
+          "bottleneck": "交换容量、光源良率、模块升级与网络软件需要同步。",
+          "companyIds": [
+            "broadcom",
+            "marvell",
+            "arista",
+            "coherent",
+            "lumentum",
+            "nvidia",
+            "celestica",
+            "axt",
+            "aaoi",
+            "sivers"
+          ]
+        },
+        {
+          "id": "facility",
+          "title": "服务器、液冷与电力",
+          "summary": "服务器、机架、液冷、UPS、配电和可用机房把零部件变成真正通电、联网并可交付的容量。",
+          "bottleneck": "机架功率密度、变压器、并网和 Time-to-Power 决定上线时间。",
+          "companyIds": [
+            "supermicro",
+            "dell",
+            "vertiv",
+            "eaton",
+            "equinix",
+            "shennan",
+            "suhuan",
+            "inspur",
+            "hpe",
+            "celestica",
+            "nvidia",
+            "applied-digital",
+            "iren",
+            "core-scientific",
+            "envicool",
+            "modine",
+            "ge-vernova",
+            "quanta-services",
+            "duke-energy",
+            "southern",
+            "nextera",
+            "constellation",
+            "vistra",
+            "nrg",
+            "oklo",
+            "nuscale",
+            "bloom-energy",
+            "fluence"
+          ]
+        },
+        {
+          "id": "application",
+          "title": "云、数据、Agent 与 ROI",
+          "summary": "云服务、企业数据、Agent 和软件工作流把基础设施转成收入、效率与更好的用户体验。",
+          "bottleneck": "使用量、ARPU、客户留存和现金流必须覆盖折旧与运营成本。",
+          "companyIds": [
+            "microsoft",
+            "aws",
+            "alphabet",
+            "oracle",
+            "snowflake",
+            "palantir",
+            "servicenow",
+            "mongodb",
+            "salesforce",
+            "datadog",
+            "cloudflare",
+            "crowdstrike",
+            "palo-alto",
+            "meta",
+            "applovin",
+            "adobe",
+            "apple",
+            "qualcomm",
+            "tesla",
+            "arm"
+          ]
+        }
+      ],
+      "members": [
+        {
+          "id": "shin-etsu",
+          "name": "信越化学",
+          "symbol": "4063.T",
+          "role": "信越化学在 AI 链路中提供300mm 硅晶圆、先进制程材料，把上游产能转成下游可用供给。",
+          "products": [
+            "300mm 硅晶圆",
+            "先进制程材料"
+          ],
+          "riskWatch": [
+            "主要客户削减晶圆开工",
+            "替代材料通过关键客户认证",
+            "新增产能令供需持续转松"
+          ]
+        },
+        {
+          "id": "sumco",
+          "name": "SUMCO 胜高",
+          "symbol": "3436.T",
+          "role": "SUMCO 胜高在 AI 链路中提供300mm 硅晶圆，把上游产能转成下游可用供给。",
+          "products": [
+            "300mm 硅晶圆"
+          ],
+          "riskWatch": [
+            "主要客户削减晶圆开工",
+            "替代材料通过关键客户认证",
+            "新增产能令供需持续转松"
+          ]
+        },
+        {
+          "id": "kanto-denka",
+          "name": "关东电化工业",
+          "symbol": "4047.T",
+          "role": "关东电化工业在 AI 链路中提供超纯刻蚀与清洗气体，把上游产能转成下游可用供给。",
+          "products": [
+            "超纯刻蚀与清洗气体"
+          ],
+          "riskWatch": [
+            "主要客户削减晶圆开工",
+            "替代材料通过关键客户认证",
+            "新增产能令供需持续转松"
+          ]
+        },
+        {
+          "id": "tokyo-ohka",
+          "name": "东京应化",
+          "symbol": "4186.T",
+          "role": "东京应化在 AI 链路中提供EUV/ArF 光刻胶，把上游产能转成下游可用供给。",
+          "products": [
+            "EUV/ArF 光刻胶"
+          ],
+          "riskWatch": [
+            "主要客户削减晶圆开工",
+            "替代材料通过关键客户认证",
+            "新增产能令供需持续转松"
+          ]
+        },
+        {
+          "id": "entegris",
+          "name": "Entegris",
+          "symbol": "ENTG",
+          "role": "Entegris在 AI 链路中提供高纯工艺材料、过滤与化学品输送，把上游产能转成下游可用供给。",
+          "products": [
+            "高纯工艺材料",
+            "过滤与化学品输送"
+          ],
+          "riskWatch": [
+            "主要客户削减晶圆开工",
+            "替代材料通过关键客户认证",
+            "新增产能令供需持续转松"
+          ]
+        },
+        {
+          "id": "resonac",
+          "name": "Resonac",
+          "symbol": "4004.T",
+          "role": "Resonac在 AI 链路中提供CMP 材料、先进封装材料，把上游产能转成下游可用供给。",
+          "products": [
+            "CMP 材料",
+            "先进封装材料"
+          ],
+          "riskWatch": [
+            "主要客户削减晶圆开工",
+            "替代材料通过关键客户认证",
+            "新增产能令供需持续转松"
+          ]
+        },
+        {
+          "id": "jiangfeng",
+          "name": "江丰电子",
+          "symbol": "300666.SZ",
+          "role": "江丰电子在 AI 链路中提供高纯溅射靶材，把上游产能转成下游可用供给。",
+          "products": [
+            "高纯溅射靶材"
+          ],
+          "riskWatch": [
+            "主要客户削减晶圆开工",
+            "替代材料通过关键客户认证",
+            "新增产能令供需持续转松"
+          ]
+        },
+        {
+          "id": "huate-gas",
+          "name": "华特气体",
+          "symbol": "688268.SH",
+          "role": "华特气体在 AI 链路中提供电子特种气体，把上游产能转成下游可用供给。",
+          "products": [
+            "电子特种气体"
+          ],
+          "riskWatch": [
+            "主要客户削减晶圆开工",
+            "替代材料通过关键客户认证",
+            "新增产能令供需持续转松"
+          ]
+        },
+        {
+          "id": "yajike",
+          "name": "雅克科技",
+          "symbol": "002409.SZ",
+          "role": "雅克科技在 AI 链路中提供ALD/CVD 前驱体，把上游产能转成下游可用供给。",
+          "products": [
+            "ALD/CVD 前驱体"
+          ],
+          "riskWatch": [
+            "主要客户削减晶圆开工",
+            "替代材料通过关键客户认证",
+            "新增产能令供需持续转松"
+          ]
+        },
+        {
+          "id": "asml",
+          "name": "阿斯麦",
+          "symbol": "ASML",
+          "role": "阿斯麦在 AI 链路中提供EUV/High-NA EUV 光刻系统，把上游产能转成下游可用供给。",
+          "products": [
+            "EUV/High-NA EUV 光刻系统"
+          ],
+          "riskWatch": [
+            "晶圆厂连续下调资本开支",
+            "订单取消或验收明显推迟",
+            "本土或替代设备显著夺取份额"
+          ]
+        },
+        {
+          "id": "amat",
+          "name": "应用材料",
+          "symbol": "AMAT",
+          "role": "应用材料在 AI 链路中提供沉积、刻蚀与 CMP 设备，把上游产能转成下游可用供给。",
+          "products": [
+            "沉积、刻蚀与 CMP 设备"
+          ],
+          "riskWatch": [
+            "晶圆厂连续下调资本开支",
+            "订单取消或验收明显推迟",
+            "本土或替代设备显著夺取份额"
+          ]
+        },
+        {
+          "id": "lam-research",
+          "name": "泛林半导体",
+          "symbol": "LRCX",
+          "role": "泛林半导体在 AI 链路中提供刻蚀与沉积设备，把上游产能转成下游可用供给。",
+          "products": [
+            "刻蚀与沉积设备"
+          ],
+          "riskWatch": [
+            "晶圆厂连续下调资本开支",
+            "订单取消或验收明显推迟",
+            "本土或替代设备显著夺取份额"
+          ]
+        },
+        {
+          "id": "kla",
+          "name": "科磊",
+          "symbol": "KLAC",
+          "role": "科磊在 AI 链路中提供过程控制与良率检测，把上游产能转成下游可用供给。",
+          "products": [
+            "过程控制与良率检测"
+          ],
+          "riskWatch": [
+            "晶圆厂连续下调资本开支",
+            "订单取消或验收明显推迟",
+            "本土或替代设备显著夺取份额"
+          ]
+        },
+        {
+          "id": "tel",
+          "name": "东京电子",
+          "symbol": "8035.T",
+          "role": "东京电子在 AI 链路中提供涂胶显影与晶圆设备，把上游产能转成下游可用供给。",
+          "products": [
+            "涂胶显影与晶圆设备"
+          ],
+          "riskWatch": [
+            "晶圆厂连续下调资本开支",
+            "订单取消或验收明显推迟",
+            "本土或替代设备显著夺取份额"
+          ]
+        },
+        {
+          "id": "naura",
+          "name": "北方华创",
+          "symbol": "002371.SZ",
+          "role": "北方华创在 AI 链路中提供刻蚀、沉积与热处理设备，把上游产能转成下游可用供给。",
+          "products": [
+            "刻蚀、沉积与热处理设备"
+          ],
+          "riskWatch": [
+            "晶圆厂连续下调资本开支",
+            "订单取消或验收明显推迟",
+            "本土或替代设备显著夺取份额"
+          ]
+        },
+        {
+          "id": "amec",
+          "name": "中微公司",
+          "symbol": "688012.SH",
+          "role": "中微公司在 AI 链路中提供等离子体刻蚀设备，把上游产能转成下游可用供给。",
+          "products": [
+            "等离子体刻蚀设备"
+          ],
+          "riskWatch": [
+            "晶圆厂连续下调资本开支",
+            "订单取消或验收明显推迟",
+            "本土或替代设备显著夺取份额"
+          ]
+        },
+        {
+          "id": "acm-research",
+          "name": "盛美上海",
+          "symbol": "688082.SH",
+          "role": "盛美上海在 AI 链路中提供晶圆清洗与电镀设备，把上游产能转成下游可用供给。",
+          "products": [
+            "晶圆清洗与电镀设备"
+          ],
+          "riskWatch": [
+            "晶圆厂连续下调资本开支",
+            "订单取消或验收明显推迟",
+            "本土或替代设备显著夺取份额"
+          ]
+        },
+        {
+          "id": "hwatsing",
+          "name": "华海清科",
+          "symbol": "688120.SH",
+          "role": "华海清科在 AI 链路中提供CMP 设备，把上游产能转成下游可用供给。",
+          "products": [
+            "CMP 设备"
+          ],
+          "riskWatch": [
+            "晶圆厂连续下调资本开支",
+            "订单取消或验收明显推迟",
+            "本土或替代设备显著夺取份额"
+          ]
+        },
+        {
+          "id": "nvidia",
+          "name": "英伟达",
+          "symbol": "NVDA",
+          "role": "提供通用 AI 加速、互联和机架级平台，是算力预算向下传导的核心入口之一。",
+          "products": [
+            "AI GPU",
+            "NVLink",
+            "NIC/DPU",
+            "机架级系统"
+          ],
+          "riskWatch": [
+            "多家核心客户同步削减加速器订单",
+            "产品延期且竞品持续夺取份额",
+            "算力需求增长但定价和毛利持续下降"
+          ]
+        },
+        {
+          "id": "amd",
+          "name": "超威半导体",
+          "symbol": "AMD",
+          "role": "以 GPU、CPU 和开放软件栈提供 AI 计算的第二供应路线。",
+          "products": [
+            "Instinct GPU",
+            "EPYC CPU",
+            "ROCm"
+          ],
+          "riskWatch": [
+            "GPU 客户验证无法转成量产订单",
+            "软件迁移成本长期不降",
+            "服务器 CPU 份额反转"
+          ]
+        },
+        {
+          "id": "intel",
+          "name": "英特尔",
+          "symbol": "INTC",
+          "role": "英特尔在 AI 链路中提供服务器 CPU、AI 加速器、晶圆代工，把上游产能转成下游可用供给。",
+          "products": [
+            "服务器 CPU",
+            "AI 加速器",
+            "晶圆代工"
+          ],
+          "riskWatch": [
+            "主要客户缩减订单",
+            "产品迭代或软件生态落后",
+            "供给过快增长压低价格与毛利"
+          ]
+        },
+        {
+          "id": "arm",
+          "name": "ARM Holdings",
+          "symbol": "ARM",
+          "role": "ARM Holdings在 AI 链路中提供CPU 架构与 IP，把上游产能转成下游可用供给。",
+          "products": [
+            "CPU 架构与 IP"
+          ],
+          "riskWatch": [
+            "主要客户缩减订单",
+            "产品迭代或软件生态落后",
+            "供给过快增长压低价格与毛利"
+          ]
+        },
+        {
+          "id": "broadcom",
+          "name": "博通",
+          "symbol": "AVGO",
+          "role": "连接定制 AI 芯片与以太网交换两条利润池。",
+          "products": [
+            "定制 AI ASIC",
+            "交换芯片",
+            "SerDes"
+          ],
+          "riskWatch": [
+            "关键 ASIC 项目延期或取消",
+            "交换芯片份额下降",
+            "客户自研能力降低外部价值量"
+          ]
+        },
+        {
+          "id": "marvell",
+          "name": "Marvell",
+          "symbol": "MRVL",
+          "role": "为定制计算和高速电/光互联提供 ASIC、SerDes 与 DSP。",
+          "products": [
+            "定制 AI ASIC",
+            "SerDes",
+            "光互连 DSP"
+          ],
+          "riskWatch": [
+            "主要定制项目推迟",
+            "高速互联升级放缓",
+            "竞争使内容价值量或毛利下降"
+          ]
+        },
+        {
+          "id": "sk-hynix",
+          "name": "SK海力士",
+          "symbol": "000660.KS",
+          "role": "提供紧贴加速器的 HBM，并同时参与服务器 DRAM 与持久存储供给。",
+          "products": [
+            "HBM",
+            "服务器 DRAM",
+            "企业级 NAND/SSD"
+          ],
+          "riskWatch": [
+            "HBM 供给增速持续超过需求",
+            "DRAM 合同价和库存同步转弱",
+            "关键客户认证或份额丢失"
+          ]
+        },
+        {
+          "id": "micron",
+          "name": "美光科技",
+          "symbol": "MU",
+          "role": "横跨 HBM、服务器 DRAM 和企业级 SSD，连接结构性 AI 需求与存储周期。",
+          "products": [
+            "HBM",
+            "服务器 DRAM",
+            "企业级 SSD"
+          ],
+          "riskWatch": [
+            "客户库存重新累积",
+            "原厂大举扩产且合同价持续转弱",
+            "HBM 产品节奏或认证落后"
+          ]
+        },
+        {
+          "id": "tsmc",
+          "name": "台积电",
+          "symbol": "TSM",
+          "role": "把 GPU、CPU 与 ASIC 设计转成先进晶圆，并通过 CoWoS 整合计算芯片和 HBM。",
+          "products": [
+            "先进制程晶圆代工",
+            "CoWoS 先进封装"
+          ],
+          "riskWatch": [
+            "先进计算客户普遍下修投片",
+            "CoWoS 供需持续转松",
+            "先进节点技术或良率差距明显收窄"
+          ]
+        },
+        {
+          "id": "smic",
+          "name": "中芯国际",
+          "symbol": "688981.SH",
+          "role": "中芯国际在 AI 链路中提供晶圆代工，把上游产能转成下游可用供给。",
+          "products": [
+            "晶圆代工"
+          ],
+          "riskWatch": [
+            "主要客户缩减订单",
+            "产品迭代或软件生态落后",
+            "供给过快增长压低价格与毛利"
+          ]
+        },
+        {
+          "id": "cambricon",
+          "name": "寒武纪",
+          "symbol": "688256.SH",
+          "role": "寒武纪在 AI 链路中提供AI 加速芯片，把上游产能转成下游可用供给。",
+          "products": [
+            "AI 加速芯片"
+          ],
+          "riskWatch": [
+            "主要客户缩减订单",
+            "产品迭代或软件生态落后",
+            "供给过快增长压低价格与毛利"
+          ]
+        },
+        {
+          "id": "hygon",
+          "name": "海光信息",
+          "symbol": "688041.SH",
+          "role": "海光信息在 AI 链路中提供服务器 CPU、DCU 加速器，把上游产能转成下游可用供给。",
+          "products": [
+            "服务器 CPU",
+            "DCU 加速器"
+          ],
+          "riskWatch": [
+            "主要客户缩减订单",
+            "产品迭代或软件生态落后",
+            "供给过快增长压低价格与毛利"
+          ]
+        },
+        {
+          "id": "ibiden",
+          "name": "揖斐电",
+          "symbol": "4062.T",
+          "role": "揖斐电在 AI 链路中提供FC-BGA/ABF 封装基板，把上游产能转成下游可用供给。",
+          "products": [
+            "FC-BGA/ABF 封装基板"
+          ],
+          "riskWatch": [
+            "先进封装需求明显降速",
+            "扩产导致交期和价格持续回落",
+            "关键客户转向其他封装路线"
+          ]
+        },
+        {
+          "id": "shinko",
+          "name": "新光电气",
+          "symbol": "6967.T",
+          "role": "新光电气在 AI 链路中提供FC-BGA 封装基板，把上游产能转成下游可用供给。",
+          "products": [
+            "FC-BGA 封装基板"
+          ],
+          "riskWatch": [
+            "先进封装需求明显降速",
+            "扩产导致交期和价格持续回落",
+            "关键客户转向其他封装路线"
+          ]
+        },
+        {
+          "id": "nan-ya-pcb",
+          "name": "南亚PCB",
+          "symbol": "8046.TW",
+          "role": "南亚PCB在 AI 链路中提供ABF 封装基板，把上游产能转成下游可用供给。",
+          "products": [
+            "ABF 封装基板"
+          ],
+          "riskWatch": [
+            "先进封装需求明显降速",
+            "扩产导致交期和价格持续回落",
+            "关键客户转向其他封装路线"
+          ]
+        },
+        {
+          "id": "ajinomoto",
+          "name": "味之素",
+          "symbol": "2802.T",
+          "role": "味之素在 AI 链路中提供ABF 介电膜，把上游产能转成下游可用供给。",
+          "products": [
+            "ABF 介电膜"
+          ],
+          "riskWatch": [
+            "先进封装需求明显降速",
+            "扩产导致交期和价格持续回落",
+            "关键客户转向其他封装路线"
+          ]
+        },
+        {
+          "id": "ase",
+          "name": "ASE 日月光",
+          "symbol": "3711.TW",
+          "role": "ASE 日月光在 AI 链路中提供先进封装、芯片测试，把上游产能转成下游可用供给。",
+          "products": [
+            "先进封装",
+            "芯片测试"
+          ],
+          "riskWatch": [
+            "先进封装需求明显降速",
+            "扩产导致交期和价格持续回落",
+            "关键客户转向其他封装路线"
+          ]
+        },
+        {
+          "id": "jcet",
+          "name": "长电科技",
+          "symbol": "600584.SH",
+          "role": "长电科技在 AI 链路中提供2.5D/扇出封装、芯片测试，把上游产能转成下游可用供给。",
+          "products": [
+            "2.5D/扇出封装",
+            "芯片测试"
+          ],
+          "riskWatch": [
+            "先进封装需求明显降速",
+            "扩产导致交期和价格持续回落",
+            "关键客户转向其他封装路线"
+          ]
+        },
+        {
+          "id": "tfme",
+          "name": "通富微电",
+          "symbol": "002156.SZ",
+          "role": "通富微电在 AI 链路中提供CPU/GPU 封装测试，把上游产能转成下游可用供给。",
+          "products": [
+            "CPU/GPU 封装测试"
+          ],
+          "riskWatch": [
+            "先进封装需求明显降速",
+            "扩产导致交期和价格持续回落",
+            "关键客户转向其他封装路线"
+          ]
+        },
+        {
+          "id": "shennan",
+          "name": "深南电路",
+          "symbol": "002916.SZ",
+          "role": "深南电路在 AI 链路中提供AI 服务器高速 PCB，把上游产能转成下游可用供给。",
+          "products": [
+            "AI 服务器高速 PCB"
+          ],
+          "riskWatch": [
+            "先进封装需求明显降速",
+            "扩产导致交期和价格持续回落",
+            "关键客户转向其他封装路线"
+          ]
+        },
+        {
+          "id": "suhuan",
+          "name": "沪电股份",
+          "symbol": "002463.SZ",
+          "role": "沪电股份在 AI 链路中提供AI 服务器与交换机 PCB，把上游产能转成下游可用供给。",
+          "products": [
+            "AI 服务器与交换机 PCB"
+          ],
+          "riskWatch": [
+            "先进封装需求明显降速",
+            "扩产导致交期和价格持续回落",
+            "关键客户转向其他封装路线"
+          ]
+        },
+        {
+          "id": "supermicro",
+          "name": "超微电脑",
+          "symbol": "SMCI",
+          "role": "超微电脑在 AI 链路中提供AI 服务器、机架级系统、液冷集成，把上游产能转成下游可用供给。",
+          "products": [
+            "AI 服务器",
+            "机架级系统",
+            "液冷集成"
+          ],
+          "riskWatch": [
+            "大型 AI 园区持续延期",
+            "客户从扩建转向消化既有容量",
+            "收入增长但毛利和现金转换持续恶化"
+          ]
+        },
+        {
+          "id": "dell",
+          "name": "戴尔科技",
+          "symbol": "DELL",
+          "role": "戴尔科技在 AI 链路中提供AI 服务器、机架与企业存储，把上游产能转成下游可用供给。",
+          "products": [
+            "AI 服务器",
+            "机架与企业存储"
+          ],
+          "riskWatch": [
+            "大型 AI 园区持续延期",
+            "客户从扩建转向消化既有容量",
+            "收入增长但毛利和现金转换持续恶化"
+          ]
+        },
+        {
+          "id": "inspur",
+          "name": "浪潮信息",
+          "symbol": "000977.SZ",
+          "role": "浪潮信息在 AI 链路中提供AI 服务器、液冷服务器，把上游产能转成下游可用供给。",
+          "products": [
+            "AI 服务器",
+            "液冷服务器"
+          ],
+          "riskWatch": [
+            "大型 AI 园区持续延期",
+            "客户从扩建转向消化既有容量",
+            "收入增长但毛利和现金转换持续恶化"
+          ]
+        },
+        {
+          "id": "arista",
+          "name": "阿里斯塔网络",
+          "symbol": "ANET",
+          "role": "把交换芯片、网络操作系统与整机组合成大规模 AI 以太网。",
+          "products": [
+            "数据中心交换机",
+            "网络操作系统"
+          ],
+          "riskWatch": [
+            "AI 网络升级停滞",
+            "大客户资本开支转弱",
+            "竞争导致份额或毛利持续下降"
+          ]
+        },
+        {
+          "id": "vertiv",
+          "name": "Vertiv",
+          "symbol": "VRT",
+          "role": "从液冷到 UPS、PDU 和母线，把高密度 AI 机架接入可运行的数据中心。",
+          "products": [
+            "Cold Plate",
+            "CDU",
+            "UPS/PDU/Busway"
+          ],
+          "riskWatch": [
+            "高密度机架部署延期",
+            "订单转负或取消增加",
+            "扩产后价格与毛利持续承压"
+          ]
+        },
+        {
+          "id": "envicool",
+          "name": "英维克",
+          "symbol": "002837.SZ",
+          "role": "英维克在 AI 链路中提供Cold Plate、CDU、数据中心温控，把上游产能转成下游可用供给。",
+          "products": [
+            "Cold Plate",
+            "CDU",
+            "数据中心温控"
+          ],
+          "riskWatch": [
+            "大型 AI 园区持续延期",
+            "客户从扩建转向消化既有容量",
+            "收入增长但毛利和现金转换持续恶化"
+          ]
+        },
+        {
+          "id": "modine",
+          "name": "Modine Manufacturing",
+          "symbol": "MOD",
+          "role": "Modine Manufacturing在 AI 链路中提供数据中心精密冷却，把上游产能转成下游可用供给。",
+          "products": [
+            "数据中心精密冷却"
+          ],
+          "riskWatch": [
+            "大型 AI 园区持续延期",
+            "客户从扩建转向消化既有容量",
+            "收入增长但毛利和现金转换持续恶化"
+          ]
+        },
+        {
+          "id": "equinix",
+          "name": "Equinix",
+          "symbol": "EQIX",
+          "role": "Equinix在 AI 链路中提供数据中心托管、互联与可用电力容量，把上游产能转成下游可用供给。",
+          "products": [
+            "数据中心托管",
+            "互联与可用电力容量"
+          ],
+          "riskWatch": [
+            "大型 AI 园区持续延期",
+            "客户从扩建转向消化既有容量",
+            "收入增长但毛利和现金转换持续恶化"
+          ]
+        },
+        {
+          "id": "aws",
+          "name": "亚马逊 AWS",
+          "symbol": "AMZN",
+          "role": "既是 AI 产业链的资本开支买方，也是把 GPU 与自研芯片容量卖给客户的云平台。",
+          "products": [
+            "AWS AI 云服务",
+            "Trainium/Inferentia",
+            "AI 基础设施容量"
+          ],
+          "riskWatch": [
+            "云 AI 订单和使用量持续降速",
+            "CAPEX 增长但收入与利用率不跟",
+            "自由现金流压力长期无法改善"
+          ]
+        },
+        {
+          "id": "microsoft",
+          "name": "微软",
+          "symbol": "MSFT",
+          "role": "把企业与开发者需求转成数据中心资本开支，再通过云服务和软件订阅回收投入。",
+          "products": [
+            "Azure AI 云服务",
+            "Copilot",
+            "企业 AI 平台"
+          ],
+          "riskWatch": [
+            "云 AI 订单与使用量同步降速",
+            "CAPEX 高增但商业化指标长期不跟",
+            "企业续费或 Copilot 付费转弱"
+          ]
+        },
+        {
+          "id": "alphabet",
+          "name": "Alphabet",
+          "symbol": "GOOGL",
+          "role": "同时充当算力买家、ASIC 设计者、云服务卖家和广告 ROI 验证者。",
+          "products": [
+            "Google Cloud AI",
+            "TPU",
+            "AI 广告与搜索"
+          ],
+          "riskWatch": [
+            "云需求和广告商业指标同时转弱",
+            "CAPEX 扩张未带来容量利用率提升",
+            "AI 查询成本长期快于收入增长"
+          ]
+        },
+        {
+          "id": "meta",
+          "name": "Meta Platforms",
+          "symbol": "META",
+          "role": "用广告现金流购买算力，再用推荐质量、用户时长和广告转化验证回报。",
+          "products": [
+            "AI 推荐与广告",
+            "MTIA",
+            "大规模 AI 基础设施"
+          ],
+          "riskWatch": [
+            "广告与参与度不再响应 AI 投入",
+            "CAPEX 上升但收入增速持续下滑",
+            "自研计算项目长期不能形成效率优势"
+          ]
+        },
+        {
+          "id": "oracle",
+          "name": "甲骨文",
+          "symbol": "ORCL",
+          "role": "把大型 AI 合同转成数据中心建设，同时用数据库和云服务形成商业化入口。",
+          "products": [
+            "OCI AI 基础设施",
+            "Oracle Database",
+            "企业 AI 服务"
+          ],
+          "riskWatch": [
+            "大型合同延期或取消",
+            "基础设施投入长期无法转成收入",
+            "融资和现金流压力迫使扩建降速"
+          ]
+        },
+        {
+          "id": "samsung",
+          "name": "三星电子",
+          "symbol": "005930.KS",
+          "role": "提供从 HBM 到持久存储的多层数据介质，并影响行业整体供给。",
+          "products": [
+            "HBM",
+            "服务器 DRAM",
+            "企业级 SSD/NAND"
+          ],
+          "riskWatch": [
+            "HBM 认证继续落后",
+            "传统存储库存和供给同时上升",
+            "合同价与毛利持续走弱"
+          ]
+        },
+        {
+          "id": "sandisk",
+          "name": "SanDisk",
+          "symbol": "SNDK",
+          "role": "承接 HBM 和 DRAM 之外的大容量持久数据层。",
+          "products": [
+            "企业级 SSD",
+            "NAND 闪存"
+          ],
+          "riskWatch": [
+            "企业 SSD 需求不及扩产",
+            "NAND 库存持续上升",
+            "价格下降快于成本改善"
+          ]
+        },
+        {
+          "id": "axt",
+          "name": "AXT",
+          "symbol": "AXTI",
+          "role": "位于激光器和光子器件上游，把高纯化合物半导体材料做成可进入外延与器件工艺的晶圆衬底。",
+          "products": [
+            "InP 衬底",
+            "GaAs 衬底",
+            "Ge 衬底"
+          ],
+          "riskWatch": [
+            "AI 光互联订单长期不能转成出货",
+            "新增产能认证或良率持续落后",
+            "核心客户需求反转且其他终端无法消化供给"
+          ]
+        },
+        {
+          "id": "sivers",
+          "name": "Sivers Semiconductors",
+          "symbol": "SIVE.ST",
+          "role": "为 CPO 光引擎提供连续波高功率激光，缩短交换芯片附近光学系统对分散光源的集成路径。",
+          "products": [
+            "高功率 DFB 激光阵列",
+            "External Laser Source",
+            "CPO 光源"
+          ],
+          "riskWatch": [
+            "合作项目长期停留在样品阶段",
+            "客户认证或量产反复延期",
+            "良率、可靠性或客户集中使订单无法形成可持续出货"
+          ]
+        },
+        {
+          "id": "coherent",
+          "name": "Coherent",
+          "symbol": "COHR",
+          "role": "把激光材料、光器件和模块送入 800G、1.6T 及后续高速互联。",
+          "products": [
+            "InP 材料与激光器",
+            "VCSEL",
+            "硅光",
+            "高速光模块"
+          ],
+          "riskWatch": [
+            "带宽升级或光端口增速停滞",
+            "主要客户去库存",
+            "扩产导致价格和毛利持续下降"
+          ]
+        },
+        {
+          "id": "lumentum",
+          "name": "Lumentum",
+          "symbol": "LITE",
+          "role": "为可插拔光模块和更集成的光学架构提供关键光源与器件。",
+          "products": [
+            "DFB/EML 激光器",
+            "高功率激光",
+            "高速光模块",
+            "CPO 光源"
+          ],
+          "riskWatch": [
+            "1.6T 部署明显延期",
+            "客户集中引发订单大幅波动",
+            "替代光源路线压低内容价值量"
+          ]
+        },
+        {
+          "id": "aaoi",
+          "name": "Applied Optoelectronics",
+          "symbol": "AAOI",
+          "role": "把光芯片和器件集成为可插拔数据中心光模块。",
+          "products": [
+            "800G/1.6T 光模块",
+            "光器件"
+          ],
+          "riskWatch": [
+            "大客户订单下修或丢失",
+            "新产品认证延后",
+            "价格竞争使毛利长期下降"
+          ]
+        },
+        {
+          "id": "hpe",
+          "name": "慧与",
+          "symbol": "HPE",
+          "role": "把加速器、网络和存储整合成企业可采购、部署和维护的系统。",
+          "products": [
+            "AI 服务器",
+            "机架系统",
+            "企业网络与服务"
+          ],
+          "riskWatch": [
+            "订单不能转成收入",
+            "收入增长但毛利持续恶化",
+            "客户转向其他系统平台"
+          ]
+        },
+        {
+          "id": "celestica",
+          "name": "Celestica",
+          "symbol": "CLS",
+          "role": "承接云客户与设备商的系统设计和规模制造，把零部件转成可交付硬件。",
+          "products": [
+            "AI 服务器平台",
+            "网络交换硬件",
+            "制造与供应链服务"
+          ],
+          "riskWatch": [
+            "核心项目削减或延期",
+            "供应链和良率拖累交付",
+            "客户集中导致订单快速反转"
+          ]
+        },
+        {
+          "id": "eaton",
+          "name": "伊顿",
+          "symbol": "ETN",
+          "role": "把电从电网侧安全、可靠地变换并送到机架。",
+          "products": [
+            "UPS",
+            "PDU",
+            "Busway",
+            "变压器",
+            "800VDC 配电"
+          ],
+          "riskWatch": [
+            "数据中心项目延期导致订单取消",
+            "电气设备供需持续转松",
+            "新配电架构采用显著低于预期"
+          ]
+        },
+        {
+          "id": "ge-vernova",
+          "name": "GE Vernova",
+          "symbol": "GEV",
+          "role": "在机房外侧增加可发电、可变电和可输送的基础设施。",
+          "products": [
+            "发电设备",
+            "变压与变电设备",
+            "输电技术"
+          ],
+          "riskWatch": [
+            "电力项目大面积取消或延期",
+            "长周期设备订单转弱",
+            "扩产使价格和交期迅速正常化"
+          ]
+        },
+        {
+          "id": "quanta-services",
+          "name": "Quanta Services",
+          "symbol": "PWR",
+          "role": "执行电网扩建和园区接电，是从订单到可用 MW 的工程环节。",
+          "products": [
+            "输电工程",
+            "变电站建设",
+            "并网与电气施工"
+          ],
+          "riskWatch": [
+            "项目取消或许可长期停滞",
+            "客户资本开支下调",
+            "成本超支持续侵蚀利润"
+          ]
+        },
+        {
+          "id": "constellation",
+          "name": "Constellation Energy",
+          "symbol": "CEG",
+          "role": "提供已经运行、可持续输出的电力资产，而非等待新核电项目建成。",
+          "products": [
+            "现有核电容量",
+            "长期电力供应"
+          ],
+          "riskWatch": [
+            "机组运行或监管出现重大不利变化",
+            "区域电力供需明显转松",
+            "大型数据中心合同取消"
+          ]
+        },
+        {
+          "id": "vistra",
+          "name": "Vistra",
+          "symbol": "VST",
+          "role": "在数据中心负荷增长地区提供可调度和稳定发电。",
+          "products": [
+            "现有发电容量",
+            "零售与批发电力"
+          ],
+          "riskWatch": [
+            "区域供给增长快于负荷",
+            "电价和容量价格持续转弱",
+            "重大机组或监管风险"
+          ]
+        },
+        {
+          "id": "nrg",
+          "name": "NRG Energy",
+          "symbol": "NRG",
+          "role": "把区域电力需求增长转成发电和零售业务机会。",
+          "products": [
+            "现有发电容量",
+            "零售电力"
+          ],
+          "riskWatch": [
+            "区域电力需求低于预期",
+            "价格与利润率持续走弱",
+            "监管或竞争改变零售经济性"
+          ]
+        },
+        {
+          "id": "nextera",
+          "name": "NextEra Energy",
+          "symbol": "NEE",
+          "role": "通过受监管网络和能源项目承接长期负荷增长。",
+          "products": [
+            "受监管供电",
+            "电网投资",
+            "可再生能源与储能"
+          ],
+          "riskWatch": [
+            "监管回报下调",
+            "负荷预测明显下降",
+            "融资成本或项目延期破坏经济性"
+          ]
+        },
+        {
+          "id": "duke-energy",
+          "name": "Duke Energy",
+          "symbol": "DUK",
+          "role": "规划并建设区域电力系统，以监管允许回报承接新增负荷。",
+          "products": [
+            "受监管供电",
+            "输配电网络",
+            "发电资产"
+          ],
+          "riskWatch": [
+            "大型负荷取消",
+            "监管不批准关键投资",
+            "成本和利率使资本计划回报恶化"
+          ]
+        },
+        {
+          "id": "southern",
+          "name": "Southern Company",
+          "symbol": "SO",
+          "role": "以长期公用事业投资为区域数据中心提供电力基础。",
+          "products": [
+            "受监管供电",
+            "发电资产",
+            "输配电网络"
+          ],
+          "riskWatch": [
+            "负荷项目取消或迁出",
+            "监管回报恶化",
+            "大型项目成本和进度持续失控"
+          ]
+        },
+        {
+          "id": "oklo",
+          "name": "Oklo",
+          "symbol": "OKLO",
+          "role": "尝试提供可部署在负荷附近的长期稳定电源，当前更接近远期项目资产。",
+          "products": [
+            "先进小型反应堆项目",
+            "未来长期电力供应"
+          ],
+          "riskWatch": [
+            "许可或项目时间表反复后移",
+            "融资缺口扩大",
+            "客户取消或单位发电成本失去竞争力"
+          ]
+        },
+        {
+          "id": "nuscale",
+          "name": "NuScale Power",
+          "symbol": "SMR",
+          "role": "以模块化核电为未来稳定电源提供一条可能路线。",
+          "products": [
+            "SMR 技术与项目"
+          ],
+          "riskWatch": [
+            "项目取消或商业化反复延期",
+            "成本显著高于替代电源",
+            "融资和供应链无法落地"
+          ]
+        },
+        {
+          "id": "bloom-energy",
+          "name": "Bloom Energy",
+          "symbol": "BE",
+          "role": "在负荷附近发电，把 Time-to-Power 变成可购买的基础设施方案。",
+          "products": [
+            "现场燃料电池发电",
+            "微电网电源"
+          ],
+          "riskWatch": [
+            "项目延期或客户取消",
+            "燃料与运维成本侵蚀优势",
+            "电网接入改善削弱时间价值"
+          ]
+        },
+        {
+          "id": "fluence",
+          "name": "Fluence Energy",
+          "symbol": "FLNC",
+          "role": "提高供电灵活性和可再生能源可用性，补充持续负荷的电力系统。",
+          "products": [
+            "电网级储能系统",
+            "储能软件"
+          ],
+          "riskWatch": [
+            "项目取消或验收延迟",
+            "成本下降不能转成利润",
+            "市场规则降低储能收益"
+          ]
+        },
+        {
+          "id": "applied-digital",
+          "name": "Applied Digital",
+          "symbol": "APLD",
+          "role": "把电网连接和土地转成可租用的 AI/HPC 容量。",
+          "products": [
+            "已获电力的数据中心园区",
+            "HPC 托管容量"
+          ],
+          "riskWatch": [
+            "客户取消或合同不具可融资性",
+            "项目延期和成本超支",
+            "租金不足以覆盖资本成本"
+          ]
+        },
+        {
+          "id": "iren",
+          "name": "IREN",
+          "symbol": "IREN",
+          "role": "尝试把原有电力密集型资产升级为更高规格的 AI 基础设施。",
+          "products": [
+            "已获电力容量",
+            "AI 云与数据中心园区"
+          ],
+          "riskWatch": [
+            "AI 客户或项目不能落地",
+            "改造成本和工期失控",
+            "算力租赁收入覆盖不了资本成本"
+          ]
+        },
+        {
+          "id": "core-scientific",
+          "name": "Core Scientific",
+          "symbol": "CORZ",
+          "role": "把已有电力和园区资源重新配置为 AI/HPC 容量。",
+          "products": [
+            "已获电力容量",
+            "HPC 数据中心托管"
+          ],
+          "riskWatch": [
+            "合同取消或客户信用恶化",
+            "改造延期或成本超支",
+            "HPC 回报不再高于原有用途和资本成本"
+          ]
+        },
+        {
+          "id": "palantir",
+          "name": "Palantir",
+          "symbol": "PLTR",
+          "role": "把模型接入企业真实数据和决策流程，是基础设施走向生产效率的一座桥。",
+          "products": [
+            "企业数据平台",
+            "AI 应用与工作流"
+          ],
+          "riskWatch": [
+            "AI 试点不能转成生产合同",
+            "客户扩张或续费明显转弱",
+            "收入增长无法支撑交付成本和估值"
+          ]
+        },
+        {
+          "id": "servicenow",
+          "name": "ServiceNow",
+          "symbol": "NOW",
+          "role": "让 AI 从回答问题走向执行有权限、有记录的企业任务。",
+          "products": [
+            "企业 Agent",
+            "数字工作流",
+            "AI 助手"
+          ],
+          "riskWatch": [
+            "AI 采用不能转成增购",
+            "Agent 准确率或治理阻碍生产部署",
+            "续费和大客户扩张持续下降"
+          ]
+        },
+        {
+          "id": "salesforce",
+          "name": "Salesforce",
+          "symbol": "CRM",
+          "role": "在最靠近收入和客服的业务流程中验证 Agent 是否能提高效率与转化。",
+          "products": [
+            "CRM 数据与应用",
+            "企业 Agent",
+            "AI 销售与客服"
+          ],
+          "riskWatch": [
+            "Agent 使用不产生净新增收入",
+            "席位减少快于 AI 消费增长",
+            "客户留存和 RPO 持续走弱"
+          ]
+        },
+        {
+          "id": "snowflake",
+          "name": "Snowflake",
+          "symbol": "SNOW",
+          "role": "把分散的企业数据整理为模型和 Agent 可以可靠调用的数据层。",
+          "products": [
+            "云数据平台",
+            "数据治理与共享",
+            "AI 数据服务"
+          ],
+          "riskWatch": [
+            "客户消费持续放缓",
+            "AI 工作负载不能带来新增使用",
+            "竞争压低价格或数据平台份额"
+          ]
+        },
+        {
+          "id": "mongodb",
+          "name": "MongoDB",
+          "symbol": "MDB",
+          "role": "为 AI 原生应用提供可编程、可扩展的在线数据层。",
+          "products": [
+            "开发者数据库",
+            "向量检索",
+            "AI 应用数据层"
+          ],
+          "riskWatch": [
+            "Atlas 消费持续降速",
+            "AI 应用选择其他数据层",
+            "价格竞争或云平台替代压缩利润"
+          ]
+        },
+        {
+          "id": "datadog",
+          "name": "Datadog",
+          "symbol": "DDOG",
+          "role": "让越来越复杂的 AI 基础设施和 Agent 具备可测量、可排错和可控成本的运行层。",
+          "products": [
+            "云可观测性",
+            "日志与应用监控",
+            "LLM/AI 可观测性"
+          ],
+          "riskWatch": [
+            "云与 AI 工作负载增长但监控消费不跟",
+            "客户优化用量导致持续降速",
+            "平台竞争压缩留存和价格"
+          ]
+        },
+        {
+          "id": "cloudflare",
+          "name": "Cloudflare",
+          "symbol": "NET",
+          "role": "把 AI 应用放到靠近用户的网络边缘，同时提供连接和安全边界。",
+          "products": [
+            "边缘计算",
+            "应用与网络安全",
+            "AI 开发与推理服务"
+          ],
+          "riskWatch": [
+            "开发平台使用不能转成付费",
+            "网络成本快于收入增长",
+            "安全或边缘份额持续流失"
+          ]
+        },
+        {
+          "id": "applovin",
+          "name": "AppLovin",
+          "symbol": "APP",
+          "role": "把模型能力直接转成广告效果和客户预算。",
+          "products": [
+            "AI 广告匹配",
+            "移动广告变现",
+            "广告 ROI 平台"
+          ],
+          "riskWatch": [
+            "广告主 ROI 或留存下降",
+            "增长主要来自不可持续的流量或定价",
+            "平台政策与竞争削弱分发能力"
+          ]
+        },
+        {
+          "id": "adobe",
+          "name": "Adobe",
+          "symbol": "ADBE",
+          "role": "验证 AI 能否提高创作效率、使用频率和软件 ARPU，而不削弱原有护城河。",
+          "products": [
+            "生成式创意 AI",
+            "创意与文档工作流",
+            "企业内容平台"
+          ],
+          "riskWatch": [
+            "AI 使用不产生增购或留存改善",
+            "原生工具持续侵蚀核心用户",
+            "生成成本和版权风险压缩利润"
+          ]
+        },
+        {
+          "id": "crowdstrike",
+          "name": "CrowdStrike",
+          "symbol": "CRWD",
+          "role": "保护使用 AI 的员工、设备、身份和云工作负载。",
+          "products": [
+            "终端安全",
+            "身份保护",
+            "云与 AI 安全"
+          ],
+          "riskWatch": [
+            "模块采用和续费持续下降",
+            "重大可靠性事件造成长期客户流失",
+            "平台化无法维持竞争和利润"
+          ]
+        },
+        {
+          "id": "palo-alto",
+          "name": "Palo Alto Networks",
+          "symbol": "PANW",
+          "role": "为数据中心、云工作负载、应用和 Agent 提供跨层安全控制。",
+          "products": [
+            "网络安全",
+            "云原生安全",
+            "安全运营与 AI 防护"
+          ],
+          "riskWatch": [
+            "平台化折扣不能带来长期扩张",
+            "云安全或安全运营份额下滑",
+            "续费与现金流持续转弱"
+          ]
+        },
+        {
+          "id": "apple",
+          "name": "苹果",
+          "symbol": "AAPL",
+          "role": "把低延迟、隐私敏感和高频推理带到消费设备，并用生态分发 AI 能力。",
+          "products": [
+            "端侧 AI",
+            "自研 CPU/GPU/NPU",
+            "设备与服务入口"
+          ],
+          "riskWatch": [
+            "AI 功能不能改善换机或使用",
+            "端侧模型体验持续落后",
+            "开发者和用户采用不足"
+          ]
+        },
+        {
+          "id": "qualcomm",
+          "name": "高通",
+          "symbol": "QCOM",
+          "role": "为多类终端提供本地 AI 计算和连接能力。",
+          "products": [
+            "端侧 AI SoC",
+            "NPU",
+            "汽车与 IoT 计算平台"
+          ],
+          "riskWatch": [
+            "端侧 AI 不推动换机或内容价值",
+            "主要 OEM 转向自研或竞品",
+            "开发工具和模型适配落后"
+          ]
+        },
+        {
+          "id": "tesla",
+          "name": "特斯拉",
+          "symbol": "TSLA",
+          "role": "连接云端训练、端侧实时推理和汽车这一移动计算平台。",
+          "products": [
+            "车端 AI 推理",
+            "自动驾驶计算",
+            "训练基础设施"
+          ],
+          "riskWatch": [
+            "产品能力和商业化持续后移",
+            "安全或监管限制显著收紧",
+            "AI 投入不能改善收入、利润或用户价值"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "memory",
+      "label": "存储产业链",
+      "stages": [
+        {
+          "id": "hbm",
+          "title": "HBM",
+          "summary": "HBM 把多层 DRAM Die 垂直堆叠，并通过超宽接口紧贴 GPU 或 ASIC，优先解决带宽而不是长期保存。",
+          "bottleneck": "堆叠良率、客户认证、先进封装与单卡容量同步决定可交付量。",
+          "companyIds": [
+            "sk-hynix",
+            "micron",
+            "samsung-memory",
+            "advantest",
+            "disco",
+            "besi",
+            "tsmc",
+            "ibiden",
+            "ase",
+            "nvidia",
+            "amd",
+            "broadcom",
+            "supermicro",
+            "aws"
+          ]
+        },
+        {
+          "id": "dram",
+          "title": "DRAM",
+          "summary": "DRAM 为 CPU、数据库和系统进程提供大容量工作区，在访问速度、容量和成本之间取得平衡。",
+          "bottleneck": "原厂产能配置、模组验证、接口速率与供给纪律共同影响价格和交付。",
+          "companyIds": [
+            "micron",
+            "sk-hynix",
+            "samsung-memory",
+            "nanya",
+            "cxmt",
+            "rambus",
+            "kingston",
+            "smart-global",
+            "ase",
+            "amkor",
+            "jcet",
+            "supermicro",
+            "dell",
+            "hpe",
+            "aws",
+            "microsoft",
+            "oracle"
+          ]
+        },
+        {
+          "id": "nand",
+          "title": "NAND / SSD",
+          "summary": "NAND 以更低的单位容量成本长期保存数据；加入控制器、固件与接口后，才成为服务器可以可靠使用的 SSD。",
+          "bottleneck": "3D 层数、刻蚀良率、控制器固件、耐久性和库存周期决定产品价值。",
+          "companyIds": [
+            "kioxia",
+            "sandisk",
+            "micron",
+            "samsung-memory",
+            "sk-hynix",
+            "silicon-motion",
+            "phison",
+            "marvell",
+            "kingston",
+            "pure-storage",
+            "netapp",
+            "dell",
+            "aws",
+            "snowflake",
+            "mongodb",
+            "datadog"
+          ]
+        },
+        {
+          "id": "nor",
+          "title": "NOR",
+          "summary": "NOR 保存 BIOS、BMC 与控制器固件，容量不大，却必须在上电第一刻可靠读取并支持长期供货。",
+          "bottleneck": "可靠性、长期认证、成熟制程供给与固件兼容性比单纯容量更重要。",
+          "companyIds": [
+            "winbond",
+            "macronix",
+            "marvell",
+            "phison",
+            "supermicro",
+            "dell",
+            "hpe",
+            "aws",
+            "microsoft",
+            "oracle"
+          ]
+        }
+      ],
+      "members": [
+        {
+          "id": "shin-etsu",
+          "name": "信越化学",
+          "symbol": "4063.T",
+          "role": "为DRAM、NAND和控制器晶圆制造提供基础衬底。",
+          "products": [
+            "300mm硅晶圆",
+            "高纯硅材料"
+          ],
+          "riskWatch": [
+            "存储厂长期削减晶圆投入",
+            "新增供给持续超过需求",
+            "关键客户转向替代供应商"
+          ]
+        },
+        {
+          "id": "sumco",
+          "name": "SUMCO 胜高",
+          "symbol": "3436.T",
+          "role": "向存储晶圆厂提供量产所需的高质量硅衬底。",
+          "products": [
+            "300mm硅晶圆",
+            "半导体级硅晶圆"
+          ],
+          "riskWatch": [
+            "客户持续去库存",
+            "行业产能明显过剩",
+            "高端晶圆认证或良率长期落后"
+          ]
+        },
+        {
+          "id": "kanto-denka",
+          "name": "关东电化工业",
+          "symbol": "4047.T",
+          "role": "为存储晶圆的刻蚀、沉积和腔室清洗提供工艺气体。",
+          "products": [
+            "刻蚀气体",
+            "清洗气体",
+            "高纯氟化物"
+          ],
+          "riskWatch": [
+            "关键工艺被替代化学体系取代",
+            "客户晶圆利用率长期下降",
+            "认证或供货稳定性出现问题"
+          ]
+        },
+        {
+          "id": "tokyo-ohka",
+          "name": "东京应化",
+          "symbol": "4186.T",
+          "role": "帮助存储晶圆在多道光刻步骤中形成精细且可重复的图形。",
+          "products": [
+            "光刻胶",
+            "显影液",
+            "光刻配套材料"
+          ],
+          "riskWatch": [
+            "关键节点认证失败",
+            "客户转向替代材料体系",
+            "存储制程投入长期收缩"
+          ]
+        },
+        {
+          "id": "entegris",
+          "name": "Entegris",
+          "symbol": "ENTG",
+          "role": "控制存储制造中的颗粒和金属污染，保障重复工艺的良率。",
+          "products": [
+            "高纯化学品",
+            "过滤与污染控制",
+            "材料输送系统"
+          ],
+          "riskWatch": [
+            "单位晶圆材料用量持续下降",
+            "客户内制或替代供应扩大",
+            "质量事件影响认证"
+          ]
+        },
+        {
+          "id": "resonac",
+          "name": "Resonac",
+          "symbol": "4004.T",
+          "role": "支持存储晶圆平坦化及后段封装界面和互连。",
+          "products": [
+            "CMP材料",
+            "封装材料",
+            "电子化学材料"
+          ],
+          "riskWatch": [
+            "材料认证持续延期",
+            "客户改用替代方案",
+            "存储与先进封装需求同时收缩"
+          ]
+        },
+        {
+          "id": "jiangfeng",
+          "name": "江丰电子",
+          "symbol": "300666.SZ",
+          "role": "为存储芯片金属互连、电极和阻挡层沉积提供高纯靶材。",
+          "products": [
+            "铜溅射靶材",
+            "钽/钛靶材",
+            "铝靶材"
+          ],
+          "riskWatch": [
+            "认证进度停滞",
+            "关键客户采购份额下降",
+            "新工艺显著降低靶材使用强度"
+          ]
+        },
+        {
+          "id": "huate-gas",
+          "name": "华特气体",
+          "symbol": "688268.SH",
+          "role": "向存储晶圆厂持续供应多道前道工艺所需的电子特气。",
+          "products": [
+            "刻蚀气体",
+            "清洗气体",
+            "沉积工艺气体"
+          ],
+          "riskWatch": [
+            "核心客户产能利用率长期下滑",
+            "关键产品认证失败",
+            "质量或供应事件造成份额流失"
+          ]
+        },
+        {
+          "id": "yajike",
+          "name": "雅克科技",
+          "symbol": "002409.SZ",
+          "role": "为存储器介质层、电极和阻挡层的薄膜沉积提供前驱体。",
+          "products": [
+            "ALD前驱体",
+            "CVD前驱体",
+            "半导体功能材料"
+          ],
+          "riskWatch": [
+            "新材料认证延期",
+            "沉积路线改变导致用量下降",
+            "主要客户采购份额持续减少"
+          ]
+        },
+        {
+          "id": "asml",
+          "name": "阿斯麦",
+          "symbol": "ASML",
+          "role": "提供DRAM微缩、NAND外围逻辑和存储控制器制造所需的图形化能力。",
+          "products": [
+            "EUV光刻系统",
+            "DUV光刻系统",
+            "计算光刻与服务"
+          ],
+          "riskWatch": [
+            "存储节点升级长期放缓",
+            "客户持续推迟设备接收",
+            "替代图形化方案显著分流"
+          ]
+        },
+        {
+          "id": "amat",
+          "name": "应用材料",
+          "symbol": "AMAT",
+          "role": "覆盖存储晶圆多道材料工程步骤，支持三维堆叠和节点微缩。",
+          "products": [
+            "薄膜沉积设备",
+            "刻蚀设备",
+            "离子注入设备",
+            "CMP设备"
+          ],
+          "riskWatch": [
+            "客户大幅削减晶圆设备投入",
+            "关键工艺份额被替代",
+            "新设备认证长期延迟"
+          ]
+        },
+        {
+          "id": "lam-research",
+          "name": "泛林半导体",
+          "symbol": "LRCX",
+          "role": "形成3D NAND垂直通道和DRAM高纵横比结构。",
+          "products": [
+            "高深宽比刻蚀设备",
+            "薄膜沉积设备",
+            "晶圆清洗设备"
+          ],
+          "riskWatch": [
+            "3D NAND层数升级停滞",
+            "刻蚀份额持续流失",
+            "客户利用率和设备投入同步走弱"
+          ]
+        },
+        {
+          "id": "kla",
+          "name": "科磊",
+          "symbol": "KLAC",
+          "role": "在高成本后续工序前识别存储晶圆缺陷并控制良率。",
+          "products": [
+            "缺陷检测设备",
+            "工艺量测设备",
+            "良率管理软件"
+          ],
+          "riskWatch": [
+            "客户减少检测强度",
+            "关键节点检测能力落后",
+            "工艺控制份额持续下降"
+          ]
+        },
+        {
+          "id": "tel",
+          "name": "东京电子",
+          "symbol": "8035.T",
+          "role": "为DRAM和NAND提供覆盖广泛的前道晶圆工艺设备。",
+          "products": [
+            "涂胶显影设备",
+            "刻蚀设备",
+            "沉积设备",
+            "清洗设备"
+          ],
+          "riskWatch": [
+            "主要客户长期延后扩产",
+            "关键工艺份额下降",
+            "新平台无法进入量产"
+          ]
+        },
+        {
+          "id": "advantest",
+          "name": "爱德万测试",
+          "symbol": "6857.T",
+          "role": "验证HBM、DRAM、NAND和控制器的速度、功耗与可靠性。",
+          "products": [
+            "存储自动测试设备",
+            "SoC测试设备",
+            "测试接口与软件"
+          ],
+          "riskWatch": [
+            "测试强度未随产品升级提高",
+            "主要客户转向替代平台",
+            "设备利用率长期下降"
+          ]
+        },
+        {
+          "id": "teradyne",
+          "name": "泰瑞达",
+          "symbol": "TER",
+          "role": "在量产阶段筛选存储器和控制器并保障出货质量。",
+          "products": [
+            "半导体自动测试系统",
+            "Flash与控制器测试方案",
+            "测试软件"
+          ],
+          "riskWatch": [
+            "关键设计导入未进入量产",
+            "客户测试资本开支持续下滑",
+            "平台竞争力明显减弱"
+          ]
+        },
+        {
+          "id": "disco",
+          "name": "迪思科",
+          "symbol": "6146.T",
+          "role": "将存储晶圆减薄并切割成适合HBM堆叠或传统封装的Die。",
+          "products": [
+            "晶圆切割设备",
+            "晶圆研磨设备",
+            "晶圆减薄耗材"
+          ],
+          "riskWatch": [
+            "HBM与先进封装扩产长期放缓",
+            "替代切割工艺显著渗透",
+            "薄化良率或认证落后"
+          ]
+        },
+        {
+          "id": "besi",
+          "name": "百士半导体",
+          "symbol": "BESI.AS",
+          "role": "为HBM和多Die存储封装提供高精度贴装与键合能力。",
+          "products": [
+            "Die Attach设备",
+            "倒装设备",
+            "混合键合设备"
+          ],
+          "riskWatch": [
+            "混合键合量产持续推迟",
+            "主流封装路线改用替代设备",
+            "客户扩产计划取消"
+          ]
+        },
+        {
+          "id": "sk-hynix",
+          "name": "SK海力士",
+          "symbol": "000660.KS",
+          "role": "为 AI 加速器、服务器与 SSD 提供核心存储 Die。",
+          "products": [
+            "HBM",
+            "服务器DRAM",
+            "NAND Flash"
+          ],
+          "riskWatch": [
+            "客户库存持续累积",
+            "扩产长期快于位元需求",
+            "价格与毛利率连续走弱"
+          ]
+        },
+        {
+          "id": "micron",
+          "name": "美光科技",
+          "symbol": "MU",
+          "role": "横跨高带宽、工作内存和持久化存储三层需求。",
+          "products": [
+            "HBM",
+            "服务器DRAM",
+            "NAND Flash",
+            "企业级SSD组件"
+          ],
+          "riskWatch": [
+            "HBM认证或量产延后",
+            "客户库存反转上升",
+            "供给增长显著超过需求"
+          ]
+        },
+        {
+          "id": "samsung-memory",
+          "name": "三星电子",
+          "symbol": "005930.KS",
+          "role": "以大规模综合产能影响多个存储品类的供需平衡。",
+          "products": [
+            "HBM",
+            "DRAM",
+            "NAND Flash",
+            "企业SSD"
+          ],
+          "riskWatch": [
+            "先进产品认证持续落后",
+            "大幅扩产造成价格压力",
+            "高端产品组合持续恶化"
+          ]
+        },
+        {
+          "id": "kioxia",
+          "name": "铠侠",
+          "symbol": "285A.T",
+          "role": "向控制器、SSD和数据中心存储提供非易失性介质。",
+          "products": [
+            "3D NAND",
+            "企业级SSD介质",
+            "客户端闪存"
+          ],
+          "riskWatch": [
+            "库存长期高位",
+            "位元成本改善停滞",
+            "价格下跌快于成本下降"
+          ]
+        },
+        {
+          "id": "sandisk",
+          "name": "闪迪",
+          "symbol": "SNDK",
+          "role": "把NAND制造能力连接到企业、客户端与嵌入式存储产品。",
+          "products": [
+            "NAND Flash",
+            "企业级SSD组件",
+            "闪存产品"
+          ],
+          "riskWatch": [
+            "企业级需求持续低于供给",
+            "库存与价格同步恶化",
+            "制造成本失去竞争力"
+          ]
+        },
+        {
+          "id": "nanya",
+          "name": "南亚科技",
+          "symbol": "2408.TW",
+          "role": "向服务器、PC和终端模组提供工作内存颗粒。",
+          "products": [
+            "通用DRAM",
+            "服务器DRAM",
+            "低功耗DRAM"
+          ],
+          "riskWatch": [
+            "新制程爬坡持续延误",
+            "价格跌破成本改善速度",
+            "客户库存长期偏高"
+          ]
+        },
+        {
+          "id": "winbond",
+          "name": "华邦电子",
+          "symbol": "2344.TW",
+          "role": "为工业、网络和嵌入式系统提供长生命周期利基存储。",
+          "products": [
+            "特种DRAM",
+            "NOR Flash",
+            "SLC NAND"
+          ],
+          "riskWatch": [
+            "利基市场价格持续承压",
+            "客户转向替代器件",
+            "产能利用率长期偏低"
+          ]
+        },
+        {
+          "id": "macronix",
+          "name": "旺宏电子",
+          "symbol": "2337.TW",
+          "role": "为网络、工业和嵌入式设备提供代码与非易失存储。",
+          "products": [
+            "NOR Flash",
+            "NAND Flash",
+            "ROM"
+          ],
+          "riskWatch": [
+            "核心客户去库存长期化",
+            "价格下降超过成本改善",
+            "新产品认证停滞"
+          ]
+        },
+        {
+          "id": "cxmt",
+          "name": "长鑫存储",
+          "symbol": null,
+          "role": "为本土模组和系统厂商提供基础DRAM供给。",
+          "products": [
+            "DRAM",
+            "服务器内存颗粒",
+            "终端内存颗粒"
+          ],
+          "riskWatch": [
+            "良率长期无法改善",
+            "产品代际差距扩大",
+            "主要客户认证持续延迟"
+          ]
+        },
+        {
+          "id": "silicon-motion",
+          "name": "慧荣科技",
+          "symbol": "SIMO",
+          "role": "用控制器与固件把NAND颗粒转化为可管理的系统存储。",
+          "products": [
+            "客户端SSD控制器",
+            "企业SSD控制器",
+            "嵌入式存储控制器"
+          ],
+          "riskWatch": [
+            "关键客户转向自研",
+            "新接口产品延期",
+            "控制器份额持续下降"
+          ]
+        },
+        {
+          "id": "phison",
+          "name": "群联电子",
+          "symbol": "8299.TW",
+          "role": "提供控制器、固件和参考设计的一体化SSD方案。",
+          "products": [
+            "SSD控制器",
+            "固件",
+            "企业级SSD参考方案"
+          ],
+          "riskWatch": [
+            "企业级认证持续延期",
+            "主要客户流失",
+            "库存与价格压力同步扩大"
+          ]
+        },
+        {
+          "id": "rambus",
+          "name": "Rambus",
+          "symbol": "RMBS",
+          "role": "保障处理器、主板和高速DRAM之间的协议与信号完整性。",
+          "products": [
+            "DDR内存接口IP",
+            "内存缓冲芯片",
+            "安全IP"
+          ],
+          "riskWatch": [
+            "新标准采用放缓",
+            "客户自研替代",
+            "设计导入未转化为量产"
+          ]
+        },
+        {
+          "id": "marvell",
+          "name": "Marvell",
+          "symbol": "MRVL",
+          "role": "把SSD和存储节点接入服务器及云数据路径。",
+          "products": [
+            "数据中心SSD控制器",
+            "存储加速芯片",
+            "高速互连芯片"
+          ],
+          "riskWatch": [
+            "云客户削减部署",
+            "定制项目延期",
+            "控制器份额持续下降"
+          ]
+        },
+        {
+          "id": "ase",
+          "name": "ASE 日月光",
+          "symbol": "3711.TW",
+          "role": "将存储Die与控制器转化为可交付器件。",
+          "products": [
+            "存储封装",
+            "先进多Die封装",
+            "成品测试"
+          ],
+          "riskWatch": [
+            "先进产线利用率持续下降",
+            "关键客户内制替代",
+            "良率长期低于目标"
+          ]
+        },
+        {
+          "id": "amkor",
+          "name": "安靠科技",
+          "symbol": "AMKR",
+          "role": "承接存储器与控制器从裸Die到封装成品的制造。",
+          "products": [
+            "晶圆级封装",
+            "倒装封装",
+            "SiP",
+            "成品测试"
+          ],
+          "riskWatch": [
+            "扩产后利用率长期偏低",
+            "客户订单转移",
+            "新封装认证持续延期"
+          ]
+        },
+        {
+          "id": "jcet",
+          "name": "长电科技",
+          "symbol": "600584.SH",
+          "role": "连接晶圆制造与模组、服务器和终端系统。",
+          "products": [
+            "存储封装",
+            "控制器封装",
+            "封装测试服务"
+          ],
+          "riskWatch": [
+            "高端产品导入停滞",
+            "利用率与价格持续下行",
+            "关键客户流失"
+          ]
+        },
+        {
+          "id": "kingston",
+          "name": "金士顿科技",
+          "symbol": null,
+          "role": "把DRAM、NAND和控制器组装成可直接部署的模组。",
+          "products": [
+            "服务器内存模组",
+            "SSD",
+            "嵌入式存储"
+          ],
+          "riskWatch": [
+            "库存损失扩大",
+            "服务器需求持续走弱",
+            "供应商或客户集中风险上升"
+          ]
+        },
+        {
+          "id": "smart-global",
+          "name": "SMART Global Holdings",
+          "symbol": "SGH",
+          "role": "为服务器、网络和工业系统提供验证后的专用内存。",
+          "products": [
+            "企业级内存模组",
+            "专用存储方案",
+            "长期供货服务"
+          ],
+          "riskWatch": [
+            "客户项目取消",
+            "模组毛利持续收缩",
+            "设计导入未进入量产"
+          ]
+        },
+        {
+          "id": "tsmc",
+          "name": "台积电",
+          "symbol": "TSM",
+          "role": "把GPU/ASIC与多堆HBM集成为可交付的AI加速器。",
+          "products": [
+            "CoWoS先进封装",
+            "先进制程晶圆",
+            "2.5D集成"
+          ],
+          "riskWatch": [
+            "AI客户大幅削减投片",
+            "先进封装长期出现闲置",
+            "替代封装路线显著分流"
+          ]
+        },
+        {
+          "id": "ibiden",
+          "name": "揖斐电",
+          "symbol": "4062.T",
+          "role": "承载GPU、ASIC与存储控制器封装，并把高速信号和电源连接到系统板。",
+          "products": [
+            "FC-BGA封装基板",
+            "ABF高密度基板",
+            "先进封装载板"
+          ],
+          "riskWatch": [
+            "大尺寸基板认证持续延期",
+            "先进封装需求显著放缓",
+            "客户转向替代基板供应商"
+          ]
+        },
+        {
+          "id": "nvidia",
+          "name": "英伟达",
+          "symbol": "NVDA",
+          "role": "以GPU平台消耗HBM并把内存带宽转化为AI算力。",
+          "products": [
+            "数据中心GPU",
+            "NVLink互连",
+            "机架级AI平台"
+          ],
+          "riskWatch": [
+            "云厂CAPEX与GPU订单同步下调",
+            "软件生态迁移加速",
+            "系统毛利持续恶化"
+          ]
+        },
+        {
+          "id": "amd",
+          "name": "超威半导体",
+          "symbol": "AMD",
+          "role": "连接HBM、服务器DRAM与云端异构计算需求。",
+          "products": [
+            "Instinct GPU",
+            "EPYC CPU",
+            "ROCm软件",
+            "数据中心平台"
+          ],
+          "riskWatch": [
+            "大客户项目取消",
+            "软件迁移成本长期不降",
+            "产品迭代持续落后"
+          ]
+        },
+        {
+          "id": "broadcom",
+          "name": "博通",
+          "symbol": "AVGO",
+          "role": "把定制计算芯片、HBM和网络互连整合进超大规模云平台。",
+          "products": [
+            "定制AI ASIC",
+            "交换芯片",
+            "SerDes与高速互连"
+          ],
+          "riskWatch": [
+            "主要定制项目取消或延期",
+            "云客户资本开支持续下调",
+            "互连与ASIC份额明显流失"
+          ]
+        },
+        {
+          "id": "supermicro",
+          "name": "超微电脑",
+          "symbol": "SMCI",
+          "role": "把计算、内存、SSD、网络与散热组件集成为可部署系统。",
+          "products": [
+            "AI服务器",
+            "GPU机架",
+            "存储服务器"
+          ],
+          "riskWatch": [
+            "订单取消或延期",
+            "库存和应收持续快于收入",
+            "毛利率长期恶化"
+          ]
+        },
+        {
+          "id": "dell",
+          "name": "戴尔科技",
+          "symbol": "DELL",
+          "role": "采购内存和SSD并向企业及云客户交付完整系统。",
+          "products": [
+            "PowerEdge服务器",
+            "企业存储阵列",
+            "AI基础设施"
+          ],
+          "riskWatch": [
+            "企业订单持续下滑",
+            "低毛利硬件占比失控",
+            "库存周转显著恶化"
+          ]
+        },
+        {
+          "id": "hpe",
+          "name": "慧与科技",
+          "symbol": "HPE",
+          "role": "将服务器内存、SSD和高速互连交付到企业与混合云环境。",
+          "products": [
+            "ProLiant服务器",
+            "高性能计算",
+            "企业存储",
+            "混合云"
+          ],
+          "riskWatch": [
+            "订单积压持续下降",
+            "订阅转型未改善现金流",
+            "系统竞争力弱化"
+          ]
+        },
+        {
+          "id": "pure-storage",
+          "name": "Pure Storage",
+          "symbol": "PSTG",
+          "role": "把NAND、控制器和软件整合成高性能共享存储。",
+          "products": [
+            "全闪存阵列",
+            "企业数据平台",
+            "存储订阅服务"
+          ],
+          "riskWatch": [
+            "新增容量和订阅增速持续放缓",
+            "客户转向公有云原生存储",
+            "毛利率恶化"
+          ]
+        },
+        {
+          "id": "netapp",
+          "name": "NetApp",
+          "symbol": "NTAP",
+          "role": "连接本地存储与公有云数据服务。",
+          "products": [
+            "文件/块/对象存储",
+            "跨云数据管理",
+            "企业存储软件"
+          ],
+          "riskWatch": [
+            "全闪存份额持续下降",
+            "云服务增长停滞",
+            "续约和毛利率同步转弱"
+          ]
+        },
+        {
+          "id": "aws",
+          "name": "亚马逊 AWS",
+          "symbol": "AMZN",
+          "role": "大规模采购服务器内存和SSD，并将容量转化为按需云服务。",
+          "products": [
+            "S3对象存储",
+            "EBS块存储",
+            "云数据库",
+            "AI计算实例"
+          ],
+          "riskWatch": [
+            "云与AI需求同步放缓",
+            "CAPEX削减且容量闲置",
+            "单位经济性持续恶化"
+          ]
+        },
+        {
+          "id": "microsoft",
+          "name": "微软",
+          "symbol": "MSFT",
+          "role": "把内存与存储基础设施提供给企业软件、数据库和AI工作负载。",
+          "products": [
+            "Azure Blob Storage",
+            "Azure Disk",
+            "云数据库",
+            "AI基础设施"
+          ],
+          "riskWatch": [
+            "AI使用未转化为收入",
+            "CAPEX与折旧持续快于云增长",
+            "企业订单明显放缓"
+          ]
+        },
+        {
+          "id": "alphabet",
+          "name": "Alphabet",
+          "symbol": "GOOGL",
+          "role": "以云和内部AI平台消耗HBM、DRAM与分层存储。",
+          "products": [
+            "Google Cloud Storage",
+            "BigQuery",
+            "云数据库",
+            "AI基础设施"
+          ],
+          "riskWatch": [
+            "云订单与AI使用同步减速",
+            "资本开支无法带来收入增长",
+            "供给长期闲置"
+          ]
+        },
+        {
+          "id": "oracle",
+          "name": "甲骨文",
+          "symbol": "ORCL",
+          "role": "把数据库与云存储需求传导到服务器、内存和SSD采购。",
+          "products": [
+            "OCI对象/块存储",
+            "Oracle Database",
+            "AI云基础设施"
+          ],
+          "riskWatch": [
+            "合同取消或持续延期",
+            "资本开支远超交付进度",
+            "自由现金流压力长期扩大"
+          ]
+        },
+        {
+          "id": "snowflake",
+          "name": "Snowflake",
+          "symbol": "SNOW",
+          "role": "把对象存储与计算资源转化为可查询和治理的企业数据服务。",
+          "products": [
+            "云数据仓库",
+            "数据湖平台",
+            "AI数据服务"
+          ],
+          "riskWatch": [
+            "消费增长持续放缓",
+            "净留存长期下降",
+            "AI功能未形成额外用量"
+          ]
+        },
+        {
+          "id": "mongodb",
+          "name": "MongoDB",
+          "symbol": "MDB",
+          "role": "承载应用和AI Agent的在线数据，并持续消耗云内存与SSD。",
+          "products": [
+            "文档数据库",
+            "Atlas云数据库",
+            "向量检索"
+          ],
+          "riskWatch": [
+            "Atlas用量长期放缓",
+            "客户迁往替代数据库",
+            "AI工作负载未带来增量消费"
+          ]
+        },
+        {
+          "id": "datadog",
+          "name": "Datadog",
+          "symbol": "DDOG",
+          "role": "存储并分析系统与AI服务产生的大量遥测数据。",
+          "products": [
+            "基础设施监控",
+            "日志管理",
+            "应用性能监控",
+            "AI可观测性"
+          ],
+          "riskWatch": [
+            "客户优化用量持续压低增长",
+            "多产品采用停滞",
+            "存储成本侵蚀毛利"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "robotics",
+      "label": "机器人产业链",
+      "stages": [
+        {
+          "id": "vision",
+          "title": "视觉与多模态感知",
+          "summary": "相机、3D 视觉、激光雷达与红外传感器把物理世界变成深度、轮廓、姿态与语义信息。",
+          "bottleneck": "低光、遮挡、反光和高速运动会同时挑战精度与时延。",
+          "companyIds": [
+            "hesai",
+            "robosense",
+            "orbbec",
+            "hikvision",
+            "keyence",
+            "ruichuang",
+            "mech-mind"
+          ]
+        },
+        {
+          "id": "brain",
+          "title": "大脑与控制",
+          "summary": "具身模型负责理解环境与任务，运动控制器把目标拆成关节轨迹，并持续根据传感器反馈修正动作。",
+          "bottleneck": "泛化能力、实时性、安全边界和数据闭环缺一不可。",
+          "companyIds": [
+            "mech-mind",
+            "tesla-optimus",
+            "figure-ai",
+            "boston-dynamics",
+            "kepler",
+            "inovance",
+            "estun"
+          ]
+        },
+        {
+          "id": "motion",
+          "title": "电机与执行器",
+          "summary": "伺服电机、驱动器和一体化执行器把电流转换成可控运动，是机器人输出力量与速度的肌肉。",
+          "bottleneck": "功率密度、效率、温升、重量和成本需要同时平衡。",
+          "companyIds": [
+            "inovance",
+            "hechuan",
+            "kinco",
+            "leisai",
+            "estun",
+            "northern-rare-earth",
+            "jccc",
+            "zhenghai-magnet"
+          ]
+        },
+        {
+          "id": "joints",
+          "title": "关节与精密传动",
+          "summary": "减速器、轴承和丝杠把高速旋转变成高扭矩、低背隙的关节运动，并承担整机载荷。",
+          "bottleneck": "寿命、背隙、重复定位精度、噪声和批量一致性决定可用性。",
+          "companyIds": [
+            "harmonic-drive",
+            "leaderdrive",
+            "nabtesco",
+            "shuanghuan",
+            "schaeffler",
+            "nsk",
+            "thk"
+          ]
+        },
+        {
+          "id": "hands",
+          "title": "灵巧手与力觉触觉",
+          "summary": "力 / 力矩、触觉与末端控制形成接触反馈，灵巧手再把反馈变成抓、捏、旋拧等精细动作。",
+          "bottleneck": "耐久性、标定漂移、体积、布线和手部自由度决定精细操作上限。",
+          "companyIds": [
+            "ati",
+            "keli-sensing",
+            "minxin",
+            "keyence",
+            "fourier",
+            "ubtech",
+            "unitree"
+          ]
+        },
+        {
+          "id": "body",
+          "title": "骨架、材料与热管理",
+          "summary": "结构材料承担冲击和载荷，轻量化降低每次动作的能耗，热管理则保护电机、驱动器和电池持续工作。",
+          "bottleneck": "强度、重量、成本、散热和可制造性之间存在持续权衡。",
+          "companyIds": [
+            "guang-wei",
+            "baosteel",
+            "sanhua",
+            "schaeffler",
+            "nsk",
+            "thk"
+          ]
+        },
+        {
+          "id": "power",
+          "title": "电池、电源与续航",
+          "summary": "电池包、BMS、功率分配与充电系统决定续航、峰值功率、安全和整机重量，是商业落地的隐性约束。",
+          "bottleneck": "能量密度、峰值放电、热安全、循环寿命与快速补能互相制约。",
+          "companyIds": [
+            "tesla-optimus",
+            "ubtech",
+            "unitree",
+            "fourier",
+            "agibot",
+            "sanhua"
+          ]
+        },
+        {
+          "id": "platform",
+          "title": "整机平台与场景落地",
+          "summary": "整机厂完成系统集成、安全认证与量产，工厂和仓储客户再用稼动率、节拍和人工替代价值验证回报。",
+          "bottleneck": "可靠工时、部署成本、售后运维和真实 ROI 决定订单能否复制。",
+          "companyIds": [
+            "ubtech",
+            "unitree",
+            "fourier",
+            "agibot",
+            "fanuc",
+            "abb",
+            "kuka",
+            "siasun",
+            "efort",
+            "geekplus",
+            "quicktron",
+            "hai-robotics",
+            "standard-robots"
+          ]
+        }
+      ],
+      "members": [
+        {
+          "id": "northern-rare-earth",
+          "name": "北方稀土",
+          "symbol": "600111.SH",
+          "role": "提供伺服电机所需的高性能永磁材料",
+          "products": [
+            "高性能钕铁硼磁材"
+          ],
+          "riskWatch": [
+            "电机路线或磁材用量发生变化"
+          ]
+        },
+        {
+          "id": "jccc",
+          "name": "中科三环",
+          "symbol": "000970.SZ",
+          "role": "提供伺服电机所需的高性能永磁材料",
+          "products": [
+            "高性能钕铁硼磁材"
+          ],
+          "riskWatch": [
+            "电机路线或磁材用量发生变化"
+          ]
+        },
+        {
+          "id": "zhenghai-magnet",
+          "name": "正海磁材",
+          "symbol": "300224.SZ",
+          "role": "提供伺服电机所需的高性能永磁材料",
+          "products": [
+            "高性能钕铁硼磁材"
+          ],
+          "riskWatch": [
+            "电机路线或磁材用量发生变化"
+          ]
+        },
+        {
+          "id": "schaeffler",
+          "name": "舍弗勒",
+          "symbol": "SHA.XETRA",
+          "role": "为旋转关节和直线运动提供支撑与精密定位",
+          "products": [
+            "精密轴承",
+            "直线导轨 / 丝杠"
+          ],
+          "riskWatch": [
+            "批量一致性或寿命不达标"
+          ]
+        },
+        {
+          "id": "nsk",
+          "name": "NSK 日本精工",
+          "symbol": "6471.T",
+          "role": "为旋转关节和直线运动提供支撑与精密定位",
+          "products": [
+            "精密轴承",
+            "直线导轨 / 丝杠"
+          ],
+          "riskWatch": [
+            "批量一致性或寿命不达标"
+          ]
+        },
+        {
+          "id": "thk",
+          "name": "THK",
+          "symbol": "6481.T",
+          "role": "为旋转关节和直线运动提供支撑与精密定位",
+          "products": [
+            "精密轴承",
+            "直线导轨 / 丝杠"
+          ],
+          "riskWatch": [
+            "批量一致性或寿命不达标"
+          ]
+        },
+        {
+          "id": "guang-wei",
+          "name": "光威复材",
+          "symbol": "300699.SZ",
+          "role": "为连杆和骨架提供轻量、高强度结构材料",
+          "products": [
+            "碳纤维复合材料"
+          ],
+          "riskWatch": [
+            "轻量化价值无法覆盖成本"
+          ]
+        },
+        {
+          "id": "baosteel",
+          "name": "宝钢股份",
+          "symbol": "600019.SH",
+          "role": "为关节壳体、轴承和骨架提供高强度材料",
+          "products": [
+            "特种钢",
+            "精密结构材料"
+          ],
+          "riskWatch": [
+            "材料溢价与机器人需求不匹配"
+          ]
+        },
+        {
+          "id": "sanhua",
+          "name": "三花智控",
+          "symbol": "002050.SZ",
+          "role": "提供结构、流体或热管理相关精密部件",
+          "products": [
+            "精密结构件",
+            "热管理组件"
+          ],
+          "riskWatch": [
+            "机器人业务停留在小批试样"
+          ]
+        },
+        {
+          "id": "nabtesco",
+          "name": "纳博特斯克",
+          "symbol": "6268.T",
+          "role": "为高载荷关节提供高刚性减速与扭矩放大",
+          "products": [
+            "RV 减速器"
+          ],
+          "riskWatch": [
+            "关节传动路线变化或良率不足"
+          ]
+        },
+        {
+          "id": "harmonic-drive",
+          "name": "哈默纳科",
+          "symbol": "6324.T",
+          "role": "为轻量关节提供紧凑、低背隙传动",
+          "products": [
+            "谐波减速器"
+          ],
+          "riskWatch": [
+            "替代传动路线加速渗透"
+          ]
+        },
+        {
+          "id": "leaderdrive",
+          "name": "绿的谐波",
+          "symbol": "688017.SH",
+          "role": "为轻量关节提供紧凑、低背隙传动",
+          "products": [
+            "谐波减速器"
+          ],
+          "riskWatch": [
+            "替代传动路线加速渗透"
+          ]
+        },
+        {
+          "id": "shuanghuan",
+          "name": "双环传动",
+          "symbol": "002472.SZ",
+          "role": "为高载荷关节提供高刚性减速与扭矩放大",
+          "products": [
+            "RV 减速器"
+          ],
+          "riskWatch": [
+            "关节传动路线变化或良率不足"
+          ]
+        },
+        {
+          "id": "inovance",
+          "name": "汇川技术",
+          "symbol": "300124.SZ",
+          "role": "提供机器人关节的电机、驱动与闭环控制",
+          "products": [
+            "伺服电机",
+            "伺服驱动器",
+            "关节模组"
+          ],
+          "riskWatch": [
+            "整机降本压力侵蚀价值量"
+          ]
+        },
+        {
+          "id": "hechuan",
+          "name": "禾川科技",
+          "symbol": "688320.SH",
+          "role": "提供机器人关节的电机、驱动与闭环控制",
+          "products": [
+            "伺服电机",
+            "伺服驱动器",
+            "关节模组"
+          ],
+          "riskWatch": [
+            "整机降本压力侵蚀价值量"
+          ]
+        },
+        {
+          "id": "kinco",
+          "name": "步科股份",
+          "symbol": "688160.SH",
+          "role": "把轨迹规划转换为确定性的电机控制信号",
+          "products": [
+            "运动控制器",
+            "驱动器"
+          ],
+          "riskWatch": [
+            "软硬件接口无法形成稳定闭环"
+          ]
+        },
+        {
+          "id": "leisai",
+          "name": "雷赛智能",
+          "symbol": "002979.SZ",
+          "role": "把轨迹规划转换为确定性的电机控制信号",
+          "products": [
+            "运动控制器",
+            "驱动器"
+          ],
+          "riskWatch": [
+            "软硬件接口无法形成稳定闭环"
+          ]
+        },
+        {
+          "id": "estun",
+          "name": "埃斯顿",
+          "symbol": "002747.SZ",
+          "role": "提供机器人关节的电机、驱动与闭环控制",
+          "products": [
+            "伺服电机",
+            "伺服驱动器",
+            "关节模组"
+          ],
+          "riskWatch": [
+            "整机降本压力侵蚀价值量"
+          ]
+        },
+        {
+          "id": "hesai",
+          "name": "禾赛科技",
+          "symbol": "HSAI",
+          "role": "为移动与人形机器人提供距离和空间轮廓",
+          "products": [
+            "激光雷达"
+          ],
+          "riskWatch": [
+            "纯视觉或其他传感路线替代"
+          ]
+        },
+        {
+          "id": "robosense",
+          "name": "速腾聚创",
+          "symbol": "2498.HK",
+          "role": "为移动与人形机器人提供距离和空间轮廓",
+          "products": [
+            "激光雷达"
+          ],
+          "riskWatch": [
+            "纯视觉或其他传感路线替代"
+          ]
+        },
+        {
+          "id": "orbbec",
+          "name": "奥比中光",
+          "symbol": "688322.SH",
+          "role": "输出深度、点云与抓取定位信息",
+          "products": [
+            "3D 相机",
+            "深度视觉模组"
+          ],
+          "riskWatch": [
+            "现场稳定性不足或标定成本过高"
+          ]
+        },
+        {
+          "id": "hikvision",
+          "name": "海康威视",
+          "symbol": "002415.SZ",
+          "role": "提供工业检测、定位与装配引导",
+          "products": [
+            "工业相机",
+            "视觉系统"
+          ],
+          "riskWatch": [
+            "硬件同质化压低利润"
+          ]
+        },
+        {
+          "id": "keyence",
+          "name": "基恩士",
+          "symbol": "6861.T",
+          "role": "提供位置、视觉或接触相关的精密测量",
+          "products": [
+            "工业传感器"
+          ],
+          "riskWatch": [
+            "传感器用量或价值量低于预期"
+          ]
+        },
+        {
+          "id": "ati",
+          "name": "ATI Industrial Automation",
+          "symbol": null,
+          "role": "测量接触力和力矩，让操作形成反馈闭环",
+          "products": [
+            "六维力 / 力矩传感器"
+          ],
+          "riskWatch": [
+            "力觉数据未能提升任务成功率"
+          ]
+        },
+        {
+          "id": "minxin",
+          "name": "敏芯股份",
+          "symbol": "688286.SH",
+          "role": "提供小型化惯性、压力或触觉感知",
+          "products": [
+            "MEMS 传感器"
+          ],
+          "riskWatch": [
+            "机器人需求占比长期偏低"
+          ]
+        },
+        {
+          "id": "ruichuang",
+          "name": "睿创微纳",
+          "symbol": "688002.SH",
+          "role": "补充低光、温度和热成像信息",
+          "products": [
+            "红外探测器",
+            "热成像模组"
+          ],
+          "riskWatch": [
+            "应用范围难以扩展"
+          ]
+        },
+        {
+          "id": "keli-sensing",
+          "name": "柯力传感",
+          "symbol": "603662.SH",
+          "role": "测量接触力和力矩，让操作形成反馈闭环",
+          "products": [
+            "六维力 / 力矩传感器"
+          ],
+          "riskWatch": [
+            "力觉数据未能提升任务成功率"
+          ]
+        },
+        {
+          "id": "fanuc",
+          "name": "发那科",
+          "symbol": "6954.T",
+          "role": "集成机械、电气与控制，交付成熟工业工位",
+          "products": [
+            "工业机器人",
+            "控制器",
+            "自动化单元"
+          ],
+          "riskWatch": [
+            "制造业 CAPEX 和稼动率持续走弱"
+          ]
+        },
+        {
+          "id": "abb",
+          "name": "ABB",
+          "symbol": "ABB",
+          "role": "集成机械、电气与控制，交付成熟工业工位",
+          "products": [
+            "工业机器人",
+            "控制器",
+            "自动化单元"
+          ],
+          "riskWatch": [
+            "制造业 CAPEX 和稼动率持续走弱"
+          ]
+        },
+        {
+          "id": "kuka",
+          "name": "库卡",
+          "symbol": null,
+          "role": "集成机械、电气与控制，交付成熟工业工位",
+          "products": [
+            "工业机器人",
+            "控制器",
+            "自动化单元"
+          ],
+          "riskWatch": [
+            "制造业 CAPEX 和稼动率持续走弱"
+          ]
+        },
+        {
+          "id": "ubtech",
+          "name": "优必选",
+          "symbol": "9880.HK",
+          "role": "集成通用本体、控制与具身软件，验证多任务场景",
+          "products": [
+            "人形机器人",
+            "关节模组",
+            "具身软件"
+          ],
+          "riskWatch": [
+            "试点无法转为规模部署"
+          ]
+        },
+        {
+          "id": "unitree",
+          "name": "宇树科技",
+          "symbol": null,
+          "role": "集成通用本体、控制与具身软件，验证多任务场景",
+          "products": [
+            "人形机器人",
+            "关节模组",
+            "具身软件"
+          ],
+          "riskWatch": [
+            "试点无法转为规模部署"
+          ]
+        },
+        {
+          "id": "fourier",
+          "name": "傅利叶智能",
+          "symbol": null,
+          "role": "集成通用本体、控制与具身软件，验证多任务场景",
+          "products": [
+            "人形机器人",
+            "关节模组",
+            "具身软件"
+          ],
+          "riskWatch": [
+            "试点无法转为规模部署"
+          ]
+        },
+        {
+          "id": "agibot",
+          "name": "智元机器人",
+          "symbol": null,
+          "role": "集成通用本体、控制与具身软件，验证多任务场景",
+          "products": [
+            "人形机器人",
+            "关节模组",
+            "具身软件"
+          ],
+          "riskWatch": [
+            "试点无法转为规模部署"
+          ]
+        },
+        {
+          "id": "siasun",
+          "name": "新松机器人",
+          "symbol": "300024.SZ",
+          "role": "集成机械、电气与控制，交付成熟工业工位",
+          "products": [
+            "工业机器人",
+            "控制器",
+            "自动化单元"
+          ],
+          "riskWatch": [
+            "制造业 CAPEX 和稼动率持续走弱"
+          ]
+        },
+        {
+          "id": "efort",
+          "name": "埃夫特",
+          "symbol": "688165.SH",
+          "role": "集成机械、电气与控制，交付成熟工业工位",
+          "products": [
+            "工业机器人",
+            "控制器",
+            "自动化单元"
+          ],
+          "riskWatch": [
+            "制造业 CAPEX 和稼动率持续走弱"
+          ]
+        },
+        {
+          "id": "tesla-optimus",
+          "name": "特斯拉 Optimus",
+          "symbol": "TSLA",
+          "role": "把模型、控制和整机结合，探索通用物理任务",
+          "products": [
+            "具身智能平台",
+            "人形机器人"
+          ],
+          "riskWatch": [
+            "演示能力无法形成客户 ROI"
+          ]
+        },
+        {
+          "id": "figure-ai",
+          "name": "Figure AI",
+          "symbol": null,
+          "role": "把模型、控制和整机结合，探索通用物理任务",
+          "products": [
+            "具身智能平台",
+            "人形机器人"
+          ],
+          "riskWatch": [
+            "演示能力无法形成客户 ROI"
+          ]
+        },
+        {
+          "id": "boston-dynamics",
+          "name": "Boston Dynamics",
+          "symbol": null,
+          "role": "提供运动、视觉、仿真或机器人管理软件",
+          "products": [
+            "机器人软件平台",
+            "视觉与调度软件"
+          ],
+          "riskWatch": [
+            "软件无法脱离项目制交付"
+          ]
+        },
+        {
+          "id": "geekplus",
+          "name": "极智嘉",
+          "symbol": null,
+          "role": "以自主移动系统提升仓储搬运与拣选效率",
+          "products": [
+            "仓储 AMR",
+            "调度系统"
+          ],
+          "riskWatch": [
+            "项目定制和运维成本吞噬回报"
+          ]
+        },
+        {
+          "id": "quicktron",
+          "name": "快仓智能",
+          "symbol": null,
+          "role": "以自主移动系统提升仓储搬运与拣选效率",
+          "products": [
+            "仓储 AMR",
+            "调度系统"
+          ],
+          "riskWatch": [
+            "项目定制和运维成本吞噬回报"
+          ]
+        },
+        {
+          "id": "hai-robotics",
+          "name": "海柔创新",
+          "symbol": null,
+          "role": "以自主移动系统提升仓储搬运与拣选效率",
+          "products": [
+            "仓储 AMR",
+            "调度系统"
+          ],
+          "riskWatch": [
+            "项目定制和运维成本吞噬回报"
+          ]
+        },
+        {
+          "id": "standard-robots",
+          "name": "斯坦德机器人",
+          "symbol": null,
+          "role": "连接工位与物料流，完成车间内柔性搬运",
+          "products": [
+            "工厂 AMR",
+            "复合机器人"
+          ],
+          "riskWatch": [
+            "工厂改造成本阻碍复制"
+          ]
+        },
+        {
+          "id": "mech-mind",
+          "name": "梅卡曼德",
+          "symbol": null,
+          "role": "提供运动、视觉、仿真或机器人管理软件",
+          "products": [
+            "机器人软件平台",
+            "视觉与调度软件"
+          ],
+          "riskWatch": [
+            "软件无法脱离项目制交付"
+          ]
+        },
+        {
+          "id": "kepler",
+          "name": "开普勒机器人",
+          "symbol": null,
+          "role": "把模型、控制和整机结合，探索通用物理任务",
+          "products": [
+            "具身智能平台",
+            "人形机器人"
+          ],
+          "riskWatch": [
+            "演示能力无法形成客户 ROI"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "commercial_space",
+      "label": "航天产业链",
+      "stages": [
+        {
+          "id": "demand",
+          "title": "任务需求与订单",
+          "summary": "政府航天、国防采购、卫星运营商和科研任务先定义轨道、载荷、时间与可靠性要求，随后形成总包、卫星和发射订单。",
+          "bottleneck": "预算节奏、项目审批、任务变更和验收节点决定订单何时转成收入。",
+          "companyIds": [
+            "lockheed-martin",
+            "northrop-grumman",
+            "boeing",
+            "l3harris",
+            "spacex",
+            "rocket-lab"
+          ]
+        },
+        {
+          "id": "materials",
+          "title": "材料与关键部件",
+          "summary": "高温合金、钛合金、复合材料、连接器、阀门与高可靠电子器件必须在重量极低的同时承受极端环境。",
+          "bottleneck": "认证周期、批次一致性、良率和长交期让小部件也可能卡住整项任务。",
+          "companyIds": [
+            "howmet",
+            "ati",
+            "carpenter",
+            "hexcel",
+            "microchip",
+            "teledyne",
+            "honeywell",
+            "heico",
+            "curtiss-wright",
+            "rtx"
+          ]
+        },
+        {
+          "id": "propulsion",
+          "title": "发动机与推进系统",
+          "summary": "主发动机负责离地与加速，上面级和卫星推进负责入轨、变轨与姿态控制；推力、效率、复用与可靠性决定任务边界。",
+          "bottleneck": "燃烧稳定、热防护、制造节拍和试车验证是最难压缩的环节。",
+          "companyIds": [
+            "spacex",
+            "l3harris",
+            "rocket-lab",
+            "blue-origin",
+            "northrop-grumman",
+            "bwxt"
+          ]
+        },
+        {
+          "id": "spacecraft",
+          "title": "卫星平台与任务载荷",
+          "summary": "卫星平台提供电源、热控、姿态和通信，任务载荷负责成像、通信、导航或科学探测，两者共同决定在轨价值。",
+          "bottleneck": "功耗、重量、抗辐射、热控和在轨寿命必须在发射前一次设计正确。",
+          "companyIds": [
+            "lockheed-martin",
+            "northrop-grumman",
+            "boeing",
+            "rocket-lab",
+            "spacex",
+            "redwire",
+            "mda-space",
+            "microchip",
+            "teledyne",
+            "honeywell",
+            "rtx",
+            "planet",
+            "blacksky",
+            "spire"
+          ]
+        },
+        {
+          "id": "launch",
+          "title": "火箭与发射服务",
+          "summary": "发射商整合火箭、发射场、任务设计、保险与监管许可，最终交付的是轨道、时间窗口与任务成功率。",
+          "bottleneck": "发射节奏、可靠性、天气、监管与产能共同决定可交付次数。",
+          "companyIds": [
+            "spacex",
+            "rocket-lab",
+            "ula",
+            "blue-origin",
+            "firefly",
+            "arianespace"
+          ]
+        },
+        {
+          "id": "orbit",
+          "title": "在轨基础设施与深空服务",
+          "summary": "空间站、机械臂、在轨制造、月球着陆器与中继网络把航天从一次发射扩展成持续服务市场。",
+          "bottleneck": "任务频率低、验证成本高、回款里程碑长，商业模式仍依赖稳定锚定客户。",
+          "companyIds": [
+            "redwire",
+            "intuitive-machines",
+            "mda-space",
+            "rocket-lab",
+            "firefly",
+            "axiom-space",
+            "voyager",
+            "maxar"
+          ]
+        },
+        {
+          "id": "ground",
+          "title": "地面站、天线与用户终端",
+          "summary": "地面站完成测控和数据下传，网关与用户终端再把卫星容量接入云、运营商、政府和终端设备。",
+          "bottleneck": "频谱、天线覆盖、终端成本、网络调度和网络安全共同决定服务质量。",
+          "companyIds": [
+            "viasat",
+            "spacex",
+            "gilat",
+            "kratos",
+            "comtech",
+            "echostar",
+            "l3harris",
+            "iridium"
+          ]
+        },
+        {
+          "id": "applications",
+          "title": "通信、遥感与导航应用",
+          "summary": "卫星通信出售连接与容量，遥感公司出售影像和分析，导航公司把定位能力嵌入农业、交通、国防和消费设备。",
+          "bottleneck": "利用率、客户获取成本、终端渗透、续约率和单位容量价格决定回报。",
+          "companyIds": [
+            "spacex",
+            "ast-spacemobile",
+            "iridium",
+            "globalstar",
+            "viasat",
+            "echostar",
+            "planet",
+            "blacksky",
+            "spire",
+            "trimble",
+            "garmin"
+          ]
+        }
+      ],
+      "members": [
+        {
+          "id": "spacex",
+          "name": "SpaceX",
+          "symbol": null,
+          "role": "以 Falcon、Dragon、Starlink 与 Starship 覆盖发射、运输、卫星制造和通信运营。",
+          "products": [
+            "Falcon 9 / Heavy",
+            "Dragon",
+            "Starlink",
+            "Starship"
+          ],
+          "riskWatch": [
+            "关键任务或产品验证连续失败",
+            "主要客户长期延期或取消项目",
+            "现金消耗或产能问题影响交付"
+          ]
+        },
+        {
+          "id": "rocket-lab",
+          "name": "Rocket Lab",
+          "symbol": "RKLB",
+          "role": "同时提供 Electron 发射、Neutron 开发、Photon 平台以及大量卫星部件。",
+          "products": [
+            "Electron",
+            "Neutron",
+            "Photon",
+            "太阳翼与星载部件"
+          ],
+          "riskWatch": [
+            "关键任务或产品验证连续失败",
+            "主要客户长期延期或取消项目",
+            "现金消耗或产能问题影响交付"
+          ]
+        },
+        {
+          "id": "lockheed-martin",
+          "name": "洛克希德·马丁",
+          "symbol": "LMT",
+          "role": "承接政府与国防大型航天任务，交付卫星平台、载荷、深空探测器并参与 ULA。",
+          "products": [
+            "军用与民用卫星",
+            "深空探测器",
+            "任务系统",
+            "ULA 权益"
+          ],
+          "riskWatch": [
+            "关键任务或产品验证连续失败",
+            "主要客户长期延期或取消项目",
+            "现金消耗或产能问题影响交付"
+          ]
+        },
+        {
+          "id": "northrop-grumman",
+          "name": "诺斯罗普·格鲁曼",
+          "symbol": "NOC",
+          "role": "覆盖卫星、导弹预警、固体火箭推进、空间结构和任务系统。",
+          "products": [
+            "卫星平台",
+            "固体推进器",
+            "空间结构",
+            "任务载荷"
+          ],
+          "riskWatch": [
+            "关键任务或产品验证连续失败",
+            "主要客户长期延期或取消项目",
+            "现金消耗或产能问题影响交付"
+          ]
+        },
+        {
+          "id": "boeing",
+          "name": "波音",
+          "symbol": "BA",
+          "role": "提供通信卫星、载人飞船、空间站系统并与洛克希德共同拥有 ULA。",
+          "products": [
+            "通信卫星平台",
+            "Starliner",
+            "空间站系统",
+            "ULA 权益"
+          ],
+          "riskWatch": [
+            "关键任务或产品验证连续失败",
+            "主要客户长期延期或取消项目",
+            "现金消耗或产能问题影响交付"
+          ]
+        },
+        {
+          "id": "l3harris",
+          "name": "L3Harris",
+          "symbol": "LHX",
+          "role": "通过 Aerojet Rocketdyne 和自身业务提供火箭发动机、传感载荷、通信与地面任务系统。",
+          "products": [
+            "火箭发动机",
+            "空间载荷",
+            "通信系统",
+            "地面任务系统"
+          ],
+          "riskWatch": [
+            "关键任务或产品验证连续失败",
+            "主要客户长期延期或取消项目",
+            "现金消耗或产能问题影响交付"
+          ]
+        },
+        {
+          "id": "rtx",
+          "name": "RTX",
+          "symbol": "RTX",
+          "role": "通过 Raytheon 和 Collins Aerospace 为航天与导弹任务提供传感器、电子和关键子系统。",
+          "products": [
+            "任务传感器",
+            "航天电子",
+            "通信与导航组件",
+            "热管理部件"
+          ],
+          "riskWatch": [
+            "关键任务或产品验证连续失败",
+            "主要客户长期延期或取消项目",
+            "现金消耗或产能问题影响交付"
+          ]
+        },
+        {
+          "id": "blue-origin",
+          "name": "Blue Origin",
+          "symbol": null,
+          "role": "开发 New Glenn、BE 系列发动机和月球着陆系统。",
+          "products": [
+            "New Glenn",
+            "BE-4",
+            "New Shepard",
+            "Blue Moon"
+          ],
+          "riskWatch": [
+            "关键任务或产品验证连续失败",
+            "主要客户长期延期或取消项目",
+            "现金消耗或产能问题影响交付"
+          ]
+        },
+        {
+          "id": "ula",
+          "name": "联合发射联盟",
+          "symbol": null,
+          "role": "由波音和洛克希德·马丁共同拥有，向政府与商业客户提供 Vulcan 等发射服务。",
+          "products": [
+            "Vulcan",
+            "Atlas V 任务服务",
+            "任务集成"
+          ],
+          "riskWatch": [
+            "关键任务或产品验证连续失败",
+            "主要客户长期延期或取消项目",
+            "现金消耗或产能问题影响交付"
+          ]
+        },
+        {
+          "id": "firefly",
+          "name": "Firefly Aerospace",
+          "symbol": "FLY",
+          "role": "提供 Alpha 发射、Elytra 轨道飞行器与 Blue Ghost 月球着陆任务。",
+          "products": [
+            "Alpha",
+            "Elytra",
+            "Blue Ghost"
+          ],
+          "riskWatch": [
+            "关键任务或产品验证连续失败",
+            "主要客户长期延期或取消项目",
+            "现金消耗或产能问题影响交付"
+          ]
+        },
+        {
+          "id": "arianespace",
+          "name": "Arianespace",
+          "symbol": null,
+          "role": "运营欧洲 Ariane 与 Vega 系列商业和政府发射任务。",
+          "products": [
+            "Ariane 6 发射服务",
+            "Vega C 发射服务"
+          ],
+          "riskWatch": [
+            "关键任务或产品验证连续失败",
+            "主要客户长期延期或取消项目",
+            "现金消耗或产能问题影响交付"
+          ]
+        },
+        {
+          "id": "howmet",
+          "name": "Howmet Aerospace",
+          "symbol": "HWM",
+          "role": "提供高温合金部件、结构件与紧固系统，进入发动机和飞行器供应链。",
+          "products": [
+            "高温合金部件",
+            "钛结构件",
+            "航空航天紧固件"
+          ],
+          "riskWatch": [
+            "关键任务或产品验证连续失败",
+            "主要客户长期延期或取消项目",
+            "现金消耗或产能问题影响交付"
+          ]
+        },
+        {
+          "id": "ati",
+          "name": "ATI",
+          "symbol": "ATI",
+          "role": "生产面向航天发动机与结构的钛、镍基和特种合金。",
+          "products": [
+            "钛合金",
+            "镍基高温合金",
+            "特种金属板材"
+          ],
+          "riskWatch": [
+            "关键任务或产品验证连续失败",
+            "主要客户长期延期或取消项目",
+            "现金消耗或产能问题影响交付"
+          ]
+        },
+        {
+          "id": "carpenter",
+          "name": "Carpenter Technology",
+          "symbol": "CRS",
+          "role": "提供高性能特种合金与增材制造粉末，用于高温和高可靠部件。",
+          "products": [
+            "特种合金",
+            "增材制造粉末",
+            "高温材料"
+          ],
+          "riskWatch": [
+            "关键任务或产品验证连续失败",
+            "主要客户长期延期或取消项目",
+            "现金消耗或产能问题影响交付"
+          ]
+        },
+        {
+          "id": "hexcel",
+          "name": "Hexcel",
+          "symbol": "HXL",
+          "role": "提供碳纤维、预浸料和蜂窝材料，用于轻量结构与整流罩。",
+          "products": [
+            "碳纤维",
+            "预浸料",
+            "蜂窝夹芯"
+          ],
+          "riskWatch": [
+            "关键任务或产品验证连续失败",
+            "主要客户长期延期或取消项目",
+            "现金消耗或产能问题影响交付"
+          ]
+        },
+        {
+          "id": "microchip",
+          "name": "Microchip",
+          "symbol": "MCHP",
+          "role": "提供空间级抗辐射处理器、FPGA、存储、接口和功率器件。",
+          "products": [
+            "抗辐射 FPGA",
+            "空间级处理器",
+            "航天存储",
+            "功率与接口器件"
+          ],
+          "riskWatch": [
+            "关键任务或产品验证连续失败",
+            "主要客户长期延期或取消项目",
+            "现金消耗或产能问题影响交付"
+          ]
+        },
+        {
+          "id": "teledyne",
+          "name": "Teledyne",
+          "symbol": "TDY",
+          "role": "提供空间成像传感器、任务电子和卫星通信子系统。",
+          "products": [
+            "空间成像器",
+            "红外探测器",
+            "抗辐射电子",
+            "通信子系统"
+          ],
+          "riskWatch": [
+            "关键任务或产品验证连续失败",
+            "主要客户长期延期或取消项目",
+            "现金消耗或产能问题影响交付"
+          ]
+        },
+        {
+          "id": "honeywell",
+          "name": "霍尼韦尔",
+          "symbol": "HON",
+          "role": "提供惯性导航、控制、传感和面向高可靠任务的航天电子。",
+          "products": [
+            "惯性测量单元",
+            "导航与控制",
+            "航天传感器",
+            "抗辐射电子"
+          ],
+          "riskWatch": [
+            "关键任务或产品验证连续失败",
+            "主要客户长期延期或取消项目",
+            "现金消耗或产能问题影响交付"
+          ]
+        },
+        {
+          "id": "heico",
+          "name": "HEICO",
+          "symbol": "HEI",
+          "role": "通过多家子公司提供航天电子、连接器、电源和高可靠部件。",
+          "products": [
+            "航天电子",
+            "连接器",
+            "电源与微波部件"
+          ],
+          "riskWatch": [
+            "关键任务或产品验证连续失败",
+            "主要客户长期延期或取消项目",
+            "现金消耗或产能问题影响交付"
+          ]
+        },
+        {
+          "id": "curtiss-wright",
+          "name": "Curtiss-Wright",
+          "symbol": "CW",
+          "role": "提供阀门、作动器、传感与高可靠嵌入式计算组件。",
+          "products": [
+            "阀门与作动器",
+            "嵌入式计算",
+            "传感与控制"
+          ],
+          "riskWatch": [
+            "关键任务或产品验证连续失败",
+            "主要客户长期延期或取消项目",
+            "现金消耗或产能问题影响交付"
+          ]
+        },
+        {
+          "id": "bwxt",
+          "name": "BWX Technologies",
+          "symbol": "BWXT",
+          "role": "参与空间核电源与核热推进等长期技术路线。",
+          "products": [
+            "空间核电源",
+            "核热推进技术",
+            "特种核组件"
+          ],
+          "riskWatch": [
+            "关键任务或产品验证连续失败",
+            "主要客户长期延期或取消项目",
+            "现金消耗或产能问题影响交付"
+          ]
+        },
+        {
+          "id": "redwire",
+          "name": "Redwire",
+          "symbol": "RDW",
+          "role": "提供太阳翼、结构、相机、导航与在轨制造等空间基础设施产品。",
+          "products": [
+            "可展开太阳翼",
+            "空间结构",
+            "在轨制造",
+            "导航与相机"
+          ],
+          "riskWatch": [
+            "关键任务或产品验证连续失败",
+            "主要客户长期延期或取消项目",
+            "现金消耗或产能问题影响交付"
+          ]
+        },
+        {
+          "id": "mda-space",
+          "name": "MDA Space",
+          "symbol": "MDA",
+          "role": "提供卫星系统、数字天线和 Canadarm 系列空间机器人。",
+          "products": [
+            "卫星平台",
+            "数字卫星天线",
+            "空间机器人"
+          ],
+          "riskWatch": [
+            "关键任务或产品验证连续失败",
+            "主要客户长期延期或取消项目",
+            "现金消耗或产能问题影响交付"
+          ]
+        },
+        {
+          "id": "intuitive-machines",
+          "name": "Intuitive Machines",
+          "symbol": "LUNR",
+          "role": "提供月球载荷交付、着陆器与月球数据中继服务。",
+          "products": [
+            "Nova-C 着陆器",
+            "月球载荷服务",
+            "月球通信中继"
+          ],
+          "riskWatch": [
+            "关键任务或产品验证连续失败",
+            "主要客户长期延期或取消项目",
+            "现金消耗或产能问题影响交付"
+          ]
+        },
+        {
+          "id": "axiom-space",
+          "name": "Axiom Space",
+          "symbol": null,
+          "role": "运营商业载人任务并开发未来商业空间站基础设施。",
+          "products": [
+            "商业载人任务",
+            "空间站舱段",
+            "舱外服系统"
+          ],
+          "riskWatch": [
+            "关键任务或产品验证连续失败",
+            "主要客户长期延期或取消项目",
+            "现金消耗或产能问题影响交付"
+          ]
+        },
+        {
+          "id": "voyager",
+          "name": "Voyager Technologies",
+          "symbol": "VOYG",
+          "role": "通过 Starlab 等项目布局商业空间站和任务基础设施。",
+          "products": [
+            "Starlab",
+            "空间系统",
+            "国防技术"
+          ],
+          "riskWatch": [
+            "关键任务或产品验证连续失败",
+            "主要客户长期延期或取消项目",
+            "现金消耗或产能问题影响交付"
+          ]
+        },
+        {
+          "id": "maxar",
+          "name": "Maxar Space Systems",
+          "symbol": null,
+          "role": "提供大型卫星平台、太阳能电推进架构与空间机器人技术。",
+          "products": [
+            "大型卫星平台",
+            "电推进平台",
+            "空间机器人"
+          ],
+          "riskWatch": [
+            "关键任务或产品验证连续失败",
+            "主要客户长期延期或取消项目",
+            "现金消耗或产能问题影响交付"
+          ]
+        },
+        {
+          "id": "viasat",
+          "name": "Viasat",
+          "symbol": "VSAT",
+          "role": "运营卫星通信网络并提供航空、海事、政府连接和地面终端。",
+          "products": [
+            "卫星宽带",
+            "航空与海事连接",
+            "政府通信",
+            "地面终端"
+          ],
+          "riskWatch": [
+            "关键任务或产品验证连续失败",
+            "主要客户长期延期或取消项目",
+            "现金消耗或产能问题影响交付"
+          ]
+        },
+        {
+          "id": "iridium",
+          "name": "铱星通信",
+          "symbol": "IRDM",
+          "role": "运营全球 LEO 星座，向海事、航空、政府和物联网客户提供可靠连接。",
+          "products": [
+            "卫星语音",
+            "物联网连接",
+            "航空海事服务",
+            "PNT 辅助能力"
+          ],
+          "riskWatch": [
+            "关键任务或产品验证连续失败",
+            "主要客户长期延期或取消项目",
+            "现金消耗或产能问题影响交付"
+          ]
+        },
+        {
+          "id": "globalstar",
+          "name": "Globalstar",
+          "symbol": "GSAT",
+          "role": "运营移动卫星服务并向消费设备和物联网场景提供卫星连接能力。",
+          "products": [
+            "移动卫星服务",
+            "紧急通信",
+            "物联网",
+            "频谱资产"
+          ],
+          "riskWatch": [
+            "关键任务或产品验证连续失败",
+            "主要客户长期延期或取消项目",
+            "现金消耗或产能问题影响交付"
+          ]
+        },
+        {
+          "id": "ast-spacemobile",
+          "name": "AST SpaceMobile",
+          "symbol": "ASTS",
+          "role": "建设面向标准手机的低轨宽带星座，并与移动运营商合作提供覆盖。",
+          "products": [
+            "直连手机卫星宽带",
+            "运营商批发合作"
+          ],
+          "riskWatch": [
+            "关键任务或产品验证连续失败",
+            "主要客户长期延期或取消项目",
+            "现金消耗或产能问题影响交付"
+          ]
+        },
+        {
+          "id": "planet",
+          "name": "Planet Labs",
+          "symbol": "PL",
+          "role": "运营高频地球观测星座，向政府和商业客户出售影像与分析产品。",
+          "products": [
+            "每日地球影像",
+            "高分辨率影像",
+            "遥感数据平台"
+          ],
+          "riskWatch": [
+            "关键任务或产品验证连续失败",
+            "主要客户长期延期或取消项目",
+            "现金消耗或产能问题影响交付"
+          ]
+        },
+        {
+          "id": "blacksky",
+          "name": "BlackSky",
+          "symbol": "BKSY",
+          "role": "结合小卫星星座与分析平台，提供高频成像和地理空间情报。",
+          "products": [
+            "高频遥感影像",
+            "地理空间情报",
+            "任务调度平台"
+          ],
+          "riskWatch": [
+            "关键任务或产品验证连续失败",
+            "主要客户长期延期或取消项目",
+            "现金消耗或产能问题影响交付"
+          ]
+        },
+        {
+          "id": "spire",
+          "name": "Spire Global",
+          "symbol": "SPIR",
+          "role": "运营小卫星网络，提供气象、船舶、航空和空间态势数据。",
+          "products": [
+            "气象数据",
+            "船舶 AIS",
+            "航空 ADS-B",
+            "空间服务"
+          ],
+          "riskWatch": [
+            "关键任务或产品验证连续失败",
+            "主要客户长期延期或取消项目",
+            "现金消耗或产能问题影响交付"
+          ]
+        },
+        {
+          "id": "gilat",
+          "name": "Gilat",
+          "symbol": "GILT",
+          "role": "提供卫星网络平台、网关、调制解调器和移动通信终端。",
+          "products": [
+            "卫星网关",
+            "调制解调器",
+            "移动与航空终端"
+          ],
+          "riskWatch": [
+            "关键任务或产品验证连续失败",
+            "主要客户长期延期或取消项目",
+            "现金消耗或产能问题影响交付"
+          ]
+        },
+        {
+          "id": "kratos",
+          "name": "Kratos",
+          "symbol": "KTOS",
+          "role": "提供卫星地面系统、射频测试和面向国防任务的软件定义能力。",
+          "products": [
+            "卫星地面系统",
+            "任务软件",
+            "射频测试",
+            "国防航天系统"
+          ],
+          "riskWatch": [
+            "关键任务或产品验证连续失败",
+            "主要客户长期延期或取消项目",
+            "现金消耗或产能问题影响交付"
+          ]
+        },
+        {
+          "id": "comtech",
+          "name": "Comtech",
+          "symbol": "CMTL",
+          "role": "提供卫星调制解调器、放大器、网络与位置技术。",
+          "products": [
+            "卫星调制解调器",
+            "射频放大器",
+            "网络与定位系统"
+          ],
+          "riskWatch": [
+            "关键任务或产品验证连续失败",
+            "主要客户长期延期或取消项目",
+            "现金消耗或产能问题影响交付"
+          ]
+        },
+        {
+          "id": "echostar",
+          "name": "EchoStar / Hughes",
+          "symbol": "SATS",
+          "role": "通过 Hughes 等业务提供卫星宽带、网络平台、网关和企业用户终端。",
+          "products": [
+            "卫星宽带",
+            "HughesNet",
+            "卫星终端",
+            "网关与网络平台"
+          ],
+          "riskWatch": [
+            "关键任务或产品验证连续失败",
+            "主要客户长期延期或取消项目",
+            "现金消耗或产能问题影响交付"
+          ]
+        },
+        {
+          "id": "trimble",
+          "name": "Trimble",
+          "symbol": "TRMB",
+          "role": "把卫星导航与高精度定位嵌入农业、建筑、测绘和运输工作流。",
+          "products": [
+            "GNSS 接收机",
+            "高精度定位服务",
+            "行业软件"
+          ],
+          "riskWatch": [
+            "关键任务或产品验证连续失败",
+            "主要客户长期延期或取消项目",
+            "现金消耗或产能问题影响交付"
+          ]
+        },
+        {
+          "id": "garmin",
+          "name": "Garmin",
+          "symbol": "GRMN",
+          "role": "将卫星导航和通信能力嵌入航空、海事、户外与可穿戴设备。",
+          "products": [
+            "航空航电",
+            "海事导航",
+            "户外卫星通信",
+            "GNSS 设备"
+          ],
+          "riskWatch": [
+            "关键任务或产品验证连续失败",
+            "主要客户长期延期或取消项目",
+            "现金消耗或产能问题影响交付"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuclear_fuel",
+      "label": "核电产业链",
+      "stages": [
+        {
+          "id": "demand",
+          "title": "电力需求与政策入口",
+          "summary": "数据中心、先进制造、电气化和电网可靠性要求共同抬高全天候清洁电力价值；长期购电协议、容量市场和政策支持把需求转成投资信号。",
+          "bottleneck": "负荷预测可能高估，合同价格、并网条件和政策持续性决定需求能否真正落地。",
+          "companyIds": [
+            "microsoft",
+            "amazon",
+            "alphabet",
+            "meta",
+            "constellation",
+            "talen",
+            "duke-energy"
+          ]
+        },
+        {
+          "id": "uranium",
+          "title": "铀资源与初级加工",
+          "summary": "矿山通过露天、地下或原地浸出开采铀，并加工成 U3O8 黄饼；资源品位、许可、复产速度与长期合同决定可用供给。",
+          "bottleneck": "新矿从发现到投产周期很长，地缘、许可、资本开支和复产爬坡会让名义资源无法及时成为交付量。",
+          "companyIds": [
+            "cameco",
+            "kazatomprom",
+            "nexgen",
+            "uranium-energy",
+            "denison",
+            "energy-fuels",
+            "paladin",
+            "boss-energy",
+            "ur-energy"
+          ]
+        },
+        {
+          "id": "fuel",
+          "title": "转化、浓缩与核燃料",
+          "summary": "黄饼先转成 UF6，再通过浓缩提高 U-235 比例，随后制成燃料芯块、燃料棒和组件；先进堆还可能需要 HALEU。",
+          "bottleneck": "转化和浓缩产能高度集中，认证、运输、库存与地缘替代通常比矿山扩产更慢。",
+          "companyIds": [
+            "cameco",
+            "centrus",
+            "silex",
+            "orano",
+            "urenco",
+            "westinghouse",
+            "framatome",
+            "bwxt",
+            "lightbridge"
+          ]
+        },
+        {
+          "id": "reactor",
+          "title": "反应堆与核岛系统",
+          "summary": "燃料组件在堆芯内释放热量，控制棒和冷却剂管理反应性，一回路与安全系统把热量稳定送往蒸汽系统并控制风险。",
+          "bottleneck": "设计许可、首堆工程、核级供应链与安全验证决定项目能否从概念跨到可复制建造。",
+          "companyIds": [
+            "westinghouse",
+            "ge-vernova",
+            "bwxt",
+            "nuscale",
+            "oklo",
+            "rolls-royce",
+            "terrapower",
+            "x-energy",
+            "terrestrial-energy",
+            "holtec",
+            "nano-nuclear"
+          ]
+        },
+        {
+          "id": "equipment",
+          "title": "关键设备、常规岛与工程建设",
+          "summary": "蒸汽轮机和发电机把热量变成电力，核级泵阀、管道、仪控与 EPC 团队则把数十万个部件装成可许可、可维护的电站。",
+          "bottleneck": "核级认证、长周期锻件、熟练工人、现场返工与项目管理是成本和工期的核心变量。",
+          "companyIds": [
+            "ge-vernova",
+            "bwxt",
+            "curtiss-wright",
+            "flowserve",
+            "crane",
+            "doosan",
+            "mirion",
+            "amentum",
+            "fluor",
+            "jacobs",
+            "atkinsrealis"
+          ]
+        },
+        {
+          "id": "generation",
+          "title": "电站运营与稳定发电",
+          "summary": "运营商负责换料、检修、监管合规和电力销售；高容量因子、延寿许可与有利电价让现役资产持续产生稳定电量和现金流。",
+          "bottleneck": "非计划停堆、检修成本、监管要求、电价机制与退役决策直接改变资产回报。",
+          "companyIds": [
+            "constellation",
+            "vistra",
+            "talen",
+            "duke-energy",
+            "southern",
+            "entergy",
+            "pseg",
+            "dominion",
+            "nextera",
+            "edf"
+          ]
+        },
+        {
+          "id": "grid",
+          "title": "并网、电网与终端负荷",
+          "summary": "变压器和开关设备先把电压升高，输电网络完成跨区域配送，数据中心配电与冷却再把电转成可用算力。",
+          "bottleneck": "变压器交期、并网队列、输电容量、区域电价和数据中心接入进度可能让发电与终端需求错配。",
+          "companyIds": [
+            "ge-vernova",
+            "eaton",
+            "abb",
+            "schneider",
+            "quanta",
+            "siemens-energy",
+            "hitachi",
+            "vertiv",
+            "microsoft",
+            "amazon",
+            "alphabet",
+            "meta"
+          ]
+        },
+        {
+          "id": "lifecycle",
+          "title": "乏燃料、维护与全生命周期",
+          "summary": "运营期需要持续换料、检测和部件更换，乏燃料要经历冷却、运输、贮存或再处理，最终还包括退役与场址修复。",
+          "bottleneck": "政策路线、长期责任、公众接受度、专用设施许可与资金准备决定闭环成本。",
+          "companyIds": [
+            "orano",
+            "bwxt",
+            "holtec",
+            "veolia",
+            "energysolutions",
+            "westinghouse",
+            "framatome",
+            "atkinsrealis"
+          ]
+        }
+      ],
+      "members": [
+        {
+          "id": "cameco",
+          "name": "Cameco",
+          "symbol": "CCJ",
+          "role": "横跨铀矿、转化与核燃料服务，是全球核燃料链的重要综合供应方；加拿大主挂牌代码为 CCO。",
+          "products": [
+            "U3O8",
+            "铀长期合同",
+            "UF6 转化",
+            "Westinghouse 权益"
+          ],
+          "riskWatch": [
+            "复产持续低于计划",
+            "长期价格与签约量同步转弱"
+          ]
+        },
+        {
+          "id": "kazatomprom",
+          "name": "哈萨克原子能工业",
+          "symbol": "KAP.L",
+          "role": "依靠哈萨克斯坦低成本原地浸出矿山提供全球重要铀产量。",
+          "products": [
+            "U3O8",
+            "ISR 产能",
+            "长期供应合同"
+          ],
+          "riskWatch": [
+            "持续产量缺口",
+            "出口或治理风险显著上升"
+          ]
+        },
+        {
+          "id": "nexgen",
+          "name": "NexGen Energy",
+          "symbol": "NXE",
+          "role": "代表大型高品位新矿开发弹性，价值依赖许可、融资与建设兑现。",
+          "products": [
+            "Rook I / Arrow 铀项目",
+            "高品位资源"
+          ],
+          "riskWatch": [
+            "许可长期延迟",
+            "资本开支大幅上修"
+          ]
+        },
+        {
+          "id": "uranium-energy",
+          "name": "Uranium Energy",
+          "symbol": "UEC",
+          "role": "以美国本土 ISR 与项目储备承接供应安全和复产主题。",
+          "products": [
+            "美国 ISR 铀产能",
+            "实物铀库存",
+            "加拿大项目"
+          ],
+          "riskWatch": [
+            "产量爬坡落后",
+            "持续稀释且缺乏交付增长"
+          ]
+        },
+        {
+          "id": "denison",
+          "name": "Denison Mines",
+          "symbol": "DNN",
+          "role": "尝试把 ISR 应用于高品位加拿大铀矿，代表技术与开发弹性；加拿大主挂牌代码为 DML。",
+          "products": [
+            "Wheeler River 项目",
+            "铀资源",
+            "项目开发"
+          ],
+          "riskWatch": [
+            "ISR 技术或成本假设未兑现"
+          ]
+        },
+        {
+          "id": "energy-fuels",
+          "name": "Energy Fuels",
+          "symbol": "UUUU",
+          "role": "拥有美国铀加工基础设施，同时布局稀土等关键矿物；加拿大主挂牌代码为 EFR。",
+          "products": [
+            "U3O8",
+            "White Mesa Mill",
+            "稀土产品"
+          ],
+          "riskWatch": [
+            "多项目资本分散且核心产量不足"
+          ]
+        },
+        {
+          "id": "paladin",
+          "name": "Paladin Energy",
+          "symbol": "PDN.AX",
+          "role": "通过纳米比亚 Langer Heinrich 矿山复产提供非传统主产区供应。",
+          "products": [
+            "U3O8",
+            "矿山复产产能"
+          ],
+          "riskWatch": [
+            "连续无法达到复产目标"
+          ]
+        },
+        {
+          "id": "boss-energy",
+          "name": "Boss Energy",
+          "symbol": "BOE.AX",
+          "role": "以澳大利亚 Honeymoon ISR 项目提供铀产量增长。",
+          "products": [
+            "U3O8",
+            "ISR 复产"
+          ],
+          "riskWatch": [
+            "爬坡停滞或成本持续超预期"
+          ]
+        },
+        {
+          "id": "ur-energy",
+          "name": "Ur-Energy",
+          "symbol": "URG",
+          "role": "以美国本土 ISR 生产和合同交付参与核燃料安全主题；加拿大主挂牌代码为 URE。",
+          "products": [
+            "Lost Creek U3O8",
+            "Shirley Basin 项目"
+          ],
+          "riskWatch": [
+            "复产成本和产量长期失配"
+          ]
+        },
+        {
+          "id": "centrus",
+          "name": "Centrus Energy",
+          "symbol": "LEU",
+          "role": "美国本土浓缩与 HALEU 商业化的重要参与者。",
+          "products": [
+            "浓缩铀供应",
+            "HALEU 示范产能",
+            "燃料技术服务"
+          ],
+          "riskWatch": [
+            "扩产无法融资",
+            "先进堆需求持续后移"
+          ]
+        },
+        {
+          "id": "silex",
+          "name": "Silex Systems",
+          "symbol": "SLX.AX",
+          "role": "通过 GLE 推进激光同位素分离商业化，代表潜在的新型浓缩与铀回收产能。",
+          "products": [
+            "SILEX 激光分离技术",
+            "GLE 铀回收与浓缩路线",
+            "LEU+ / HALEU 潜在能力"
+          ],
+          "riskWatch": [
+            "技术或许可里程碑长期延误"
+          ]
+        },
+        {
+          "id": "orano",
+          "name": "Orano",
+          "symbol": null,
+          "role": "覆盖从矿端到浓缩、物流和再处理的综合核燃料循环。",
+          "products": [
+            "铀转化",
+            "浓缩服务",
+            "燃料循环服务",
+            "乏燃料再处理"
+          ],
+          "riskWatch": [
+            "重大设施长期停运或政策路线逆转"
+          ]
+        },
+        {
+          "id": "urenco",
+          "name": "Urenco",
+          "symbol": null,
+          "role": "在欧洲和美国运营大型离心浓缩设施。",
+          "products": [
+            "浓缩服务 SWU",
+            "LEU",
+            "先进燃料能力"
+          ],
+          "riskWatch": [
+            "扩建推迟且客户转向其他来源"
+          ]
+        },
+        {
+          "id": "westinghouse",
+          "name": "西屋电气",
+          "symbol": null,
+          "role": "提供大型反应堆设计、燃料和现役机组长期服务，由 Brookfield 与 Cameco 控股。",
+          "products": [
+            "AP1000",
+            "eVinci 微堆",
+            "核燃料组件",
+            "电站服务"
+          ],
+          "riskWatch": [
+            "新项目成本工期失控或订单不转化"
+          ]
+        },
+        {
+          "id": "framatome",
+          "name": "Framatome",
+          "symbol": null,
+          "role": "服务多种堆型的燃料、设备、仪控和长期维护需求。",
+          "products": [
+            "燃料组件",
+            "核岛设备",
+            "仪控",
+            "维护服务"
+          ],
+          "riskWatch": [
+            "质量或交付问题持续影响客户项目"
+          ]
+        },
+        {
+          "id": "bwxt",
+          "name": "BWX Technologies",
+          "symbol": "BWXT",
+          "role": "拥有高门槛核级制造能力，覆盖国防核、民用组件和先进反应堆。",
+          "products": [
+            "核反应堆组件",
+            "特种燃料",
+            "微堆",
+            "核服务"
+          ],
+          "riskWatch": [
+            "重大项目延期或核级质量问题"
+          ]
+        },
+        {
+          "id": "lightbridge",
+          "name": "Lightbridge",
+          "symbol": "LTBR",
+          "role": "开发面向现有与先进反应堆的金属核燃料，仍处商业化前阶段。",
+          "products": [
+            "Lightbridge Fuel",
+            "燃料设计许可"
+          ],
+          "riskWatch": [
+            "验证长期延期或资金不足"
+          ]
+        },
+        {
+          "id": "ge-vernova",
+          "name": "GE Vernova",
+          "symbol": "GEV",
+          "role": "横跨核岛技术、动力转换和电网，是热量变成电并送入电网的综合设备平台。",
+          "products": [
+            "BWRX-300",
+            "沸水堆服务",
+            "汽轮发电机",
+            "电网设备"
+          ],
+          "riskWatch": [
+            "先进堆项目不转化或设备执行恶化"
+          ]
+        },
+        {
+          "id": "nuscale",
+          "name": "NuScale Power",
+          "symbol": "SMR",
+          "role": "开发模块化轻水反应堆，商业价值依赖新客户、融资和首个项目落地。",
+          "products": [
+            "NuScale Power Module",
+            "SMR 电站设计"
+          ],
+          "riskWatch": [
+            "客户项目取消或无法融资"
+          ]
+        },
+        {
+          "id": "oklo",
+          "name": "Oklo",
+          "symbol": "OKLO",
+          "role": "尝试以小型先进堆和售电模式服务数据中心、工业与偏远负荷。",
+          "products": [
+            "Aurora powerhouse",
+            "长期电力服务",
+            "燃料回收愿景"
+          ],
+          "riskWatch": [
+            "许可或燃料长期延误",
+            "非约束性意向无法转化"
+          ]
+        },
+        {
+          "id": "rolls-royce",
+          "name": "Rolls-Royce Holdings",
+          "symbol": "RR.L",
+          "role": "通过旗下 SMR 业务推进工厂化、标准化核电，同时拥有长期核动力工程能力。",
+          "products": [
+            "标准化压水堆 SMR",
+            "核动力工程"
+          ],
+          "riskWatch": [
+            "选型落败或首项目持续后移"
+          ]
+        },
+        {
+          "id": "terrapower",
+          "name": "TerraPower",
+          "symbol": null,
+          "role": "把先进反应堆与储热结合，目标是同时提供稳定电量和灵活功率。",
+          "products": [
+            "Natrium 反应堆",
+            "熔盐储能系统"
+          ],
+          "riskWatch": [
+            "燃料或项目里程碑持续推迟"
+          ]
+        },
+        {
+          "id": "x-energy",
+          "name": "X-energy",
+          "symbol": "XE",
+          "role": "开发高温气冷 SMR 与配套 TRISO 燃料，面向电力和工业蒸汽；2026 年起以 XE 独立上市。",
+          "products": [
+            "Xe-100",
+            "TRISO-X 燃料"
+          ],
+          "riskWatch": [
+            "首项目、燃料产能或融资长期延误"
+          ]
+        },
+        {
+          "id": "terrestrial-energy",
+          "name": "Terrestrial Energy",
+          "symbol": "IMSR",
+          "role": "开发一体化熔盐反应堆，面向电力和高温工业热；属于仍需许可、首堆和燃料路径验证的开发期平台。",
+          "products": [
+            "IMSR",
+            "高温工业热",
+            "模块化核电系统"
+          ],
+          "riskWatch": [
+            "许可或融资长期延误",
+            "意向项目无法进入 FID"
+          ]
+        },
+        {
+          "id": "holtec",
+          "name": "Holtec International",
+          "symbol": null,
+          "role": "横跨先进堆、乏燃料贮存、退役与现役设备服务。",
+          "products": [
+            "SMR-300",
+            "干式贮存系统",
+            "核电退役",
+            "热交换设备"
+          ],
+          "riskWatch": [
+            "项目许可或成本控制持续恶化"
+          ]
+        },
+        {
+          "id": "nano-nuclear",
+          "name": "NANO Nuclear Energy",
+          "symbol": "NNE",
+          "role": "处于早期的微型反应堆开发商，代表高弹性、高技术与融资风险路线。",
+          "products": [
+            "微堆概念",
+            "核燃料运输与服务愿景"
+          ],
+          "riskWatch": [
+            "长期缺少工程验证或融资高度稀释"
+          ]
+        },
+        {
+          "id": "curtiss-wright",
+          "name": "Curtiss-Wright",
+          "symbol": "CW",
+          "role": "为现役与新建核电提供高认证壁垒的流体控制、仪控和备件。",
+          "products": [
+            "核级阀门与泵",
+            "反应堆仪控",
+            "电站服务"
+          ],
+          "riskWatch": [
+            "质量问题或核电订单持续下降"
+          ]
+        },
+        {
+          "id": "flowserve",
+          "name": "Flowserve",
+          "symbol": "FLS",
+          "role": "为核电站和其他能源设施提供关键流体控制设备及全寿命服务。",
+          "products": [
+            "核电泵",
+            "控制阀",
+            "密封与售后服务"
+          ],
+          "riskWatch": [
+            "项目延期与成本超支持续侵蚀利润"
+          ]
+        },
+        {
+          "id": "crane",
+          "name": "Crane Company",
+          "symbol": "CR",
+          "role": "通过高规格阀门与组件进入核电和其他关键流程工业。",
+          "products": [
+            "核级阀门",
+            "流体控制组件",
+            "工程材料"
+          ],
+          "riskWatch": [
+            "核级业务订单持续弱化"
+          ]
+        },
+        {
+          "id": "doosan",
+          "name": "斗山能源",
+          "symbol": "034020.KS",
+          "role": "具备大型核电主设备和重型锻造能力，并参与全球新建与 SMR 供应链。",
+          "products": [
+            "核岛主设备",
+            "大型锻件",
+            "蒸汽轮机",
+            "SMR 模块"
+          ],
+          "riskWatch": [
+            "全球新建订单持续延期"
+          ]
+        },
+        {
+          "id": "mirion",
+          "name": "Mirion Technologies",
+          "symbol": "MIR",
+          "role": "为核电站、燃料设施和退役现场提供辐射测量、安全监控及数字保护系统。",
+          "products": [
+            "辐射探测",
+            "人员剂量监测",
+            "数字反应堆保护",
+            "核电仪控"
+          ],
+          "riskWatch": [
+            "大型项目延期或核业务订单持续转弱"
+          ]
+        },
+        {
+          "id": "amentum",
+          "name": "Amentum",
+          "symbol": "AMTM",
+          "role": "为政府和商业核设施提供工程、项目管理及环境服务。",
+          "products": [
+            "核工程",
+            "项目管理",
+            "环境与退役服务"
+          ],
+          "riskWatch": [
+            "重大合同损失或执行亏损"
+          ]
+        },
+        {
+          "id": "fluor",
+          "name": "Fluor",
+          "symbol": "FLR",
+          "role": "拥有大型复杂项目管理能力，并为先进反应堆与核设施提供工程支持；其 NuScale 持股已于 2026 年退出。",
+          "products": [
+            "EPC 服务",
+            "项目管理",
+            "先进堆工程支持"
+          ],
+          "riskWatch": [
+            "核电项目不转化或遗留项目亏损扩大"
+          ]
+        },
+        {
+          "id": "jacobs",
+          "name": "Jacobs",
+          "symbol": "J",
+          "role": "在核设施和复杂基础设施中提供前端设计、咨询及项目管理。",
+          "products": [
+            "设计咨询",
+            "项目管理",
+            "核设施服务"
+          ],
+          "riskWatch": [
+            "核心核业务被处置或订单持续转弱"
+          ]
+        },
+        {
+          "id": "atkinsrealis",
+          "name": "AtkinsRéalis",
+          "symbol": "ATRL.TO",
+          "role": "覆盖 CANDU 技术、新建、延寿翻新和退役的全生命周期核工程。",
+          "products": [
+            "CANDU 技术",
+            "延寿与翻新",
+            "核工程",
+            "退役服务"
+          ],
+          "riskWatch": [
+            "大型项目延期或合同风险上升"
+          ]
+        },
+        {
+          "id": "constellation",
+          "name": "Constellation Energy",
+          "symbol": "CEG",
+          "role": "运营美国最大的核电机队之一，以市场化售电和长期合同承接全天候清洁电力需求。",
+          "products": [
+            "核电电量",
+            "容量",
+            "长期清洁电力合同",
+            "机组延寿 / 重启"
+          ],
+          "riskWatch": [
+            "重大非计划停堆或合同经济性恶化"
+          ]
+        },
+        {
+          "id": "vistra",
+          "name": "Vistra",
+          "symbol": "VST",
+          "role": "以多元发电和零售电组合参与电价、容量和数据中心负荷增长。",
+          "products": [
+            "核电与其他发电",
+            "容量",
+            "零售电",
+            "储能"
+          ],
+          "riskWatch": [
+            "电价和容量收入下行且停机增加"
+          ]
+        },
+        {
+          "id": "talen",
+          "name": "Talen Energy",
+          "symbol": "TLN",
+          "role": "拥有大型核电资产并处于数据中心共址和电网规则讨论的前沿。",
+          "products": [
+            "Susquehanna 核电",
+            "电力与容量",
+            "数据中心供电"
+          ],
+          "riskWatch": [
+            "共址模式受限且电价走弱"
+          ]
+        },
+        {
+          "id": "duke-energy",
+          "name": "Duke Energy",
+          "symbol": "DUK",
+          "role": "运营核电并通过受监管规划扩建发电和电网以服务区域负荷。",
+          "products": [
+            "核电",
+            "受监管电力",
+            "输配电投资"
+          ],
+          "riskWatch": [
+            "监管回收受阻或资本成本显著上升"
+          ]
+        },
+        {
+          "id": "southern",
+          "name": "Southern Company",
+          "symbol": "SO",
+          "role": "通过 Vogtle 新机组展示美国大型核电新建的成本、工期与长期资产价值。",
+          "products": [
+            "核电",
+            "天然气与电力",
+            "受监管基础设施"
+          ],
+          "riskWatch": [
+            "重大运行问题或监管回报削弱"
+          ]
+        },
+        {
+          "id": "entergy",
+          "name": "Entergy",
+          "symbol": "ETR",
+          "role": "运营核电并服务美国南部工业与数据中心潜在负荷增长。",
+          "products": [
+            "核电",
+            "受监管电力",
+            "输配电"
+          ],
+          "riskWatch": [
+            "监管或运行风险持续抬升"
+          ]
+        },
+        {
+          "id": "pseg",
+          "name": "PSEG",
+          "symbol": "PEG",
+          "role": "通过核电权益和受监管电网同时连接发电资产与终端负荷。",
+          "products": [
+            "核电权益",
+            "输配电",
+            "容量"
+          ],
+          "riskWatch": [
+            "核电政策支持逆转或重大停堆"
+          ]
+        },
+        {
+          "id": "dominion",
+          "name": "Dominion Energy",
+          "symbol": "D",
+          "role": "在全球重要数据中心市场承担发电和电网扩建，并运营核电资产。",
+          "products": [
+            "核电",
+            "受监管电力",
+            "输电与配电"
+          ],
+          "riskWatch": [
+            "负荷延期或监管回收明显弱化"
+          ]
+        },
+        {
+          "id": "nextera",
+          "name": "NextEra Energy",
+          "symbol": "NEE",
+          "role": "以受监管公用事业和清洁能源组合运营核电及大规模电力基础设施。",
+          "products": [
+            "核电",
+            "可再生能源",
+            "受监管电力",
+            "输电"
+          ],
+          "riskWatch": [
+            "资本成本与监管压力持续侵蚀回报"
+          ]
+        },
+        {
+          "id": "edf",
+          "name": "法国电力集团",
+          "symbol": null,
+          "role": "由法国政府全资拥有，运营全球大型核电机队并推进 EPR 项目。",
+          "products": [
+            "核电运营",
+            "EPR 反应堆",
+            "电力销售",
+            "核工程"
+          ],
+          "riskWatch": [
+            "机队可用率长期低迷或项目持续超支"
+          ]
+        },
+        {
+          "id": "eaton",
+          "name": "Eaton",
+          "symbol": "ETN",
+          "role": "把电网电力安全分配到数据中心和工业负荷。",
+          "products": [
+            "开关设备",
+            "UPS",
+            "母线",
+            "数据中心配电"
+          ],
+          "riskWatch": [
+            "订单和积压同时转弱"
+          ]
+        },
+        {
+          "id": "abb",
+          "name": "ABB",
+          "symbol": "ABBN",
+          "role": "提供从电站辅助系统到工业和数据中心配电的电气化产品；美国 ADR 在 OTC 以 ABBNY 交易。",
+          "products": [
+            "开关设备",
+            "电机与驱动",
+            "自动化",
+            "电力控制"
+          ],
+          "riskWatch": [
+            "订单转弱且价格能力下降"
+          ]
+        },
+        {
+          "id": "schneider",
+          "name": "施耐德电气",
+          "symbol": "SU.PA",
+          "role": "把电力转换为数据中心和工业设施可管理、可监控的供电能力。",
+          "products": [
+            "中低压配电",
+            "UPS",
+            "数据中心基础设施",
+            "能源管理软件"
+          ],
+          "riskWatch": [
+            "数据中心资本开支明显转弱"
+          ]
+        },
+        {
+          "id": "quanta",
+          "name": "Quanta Services",
+          "symbol": "PWR",
+          "role": "建设把新发电和大型负荷接入电网所需的输配电基础设施。",
+          "products": [
+            "输电线路",
+            "变电站",
+            "并网工程",
+            "电力基础设施服务"
+          ],
+          "riskWatch": [
+            "公用事业资本计划下修或执行恶化"
+          ]
+        },
+        {
+          "id": "siemens-energy",
+          "name": "西门子能源",
+          "symbol": "ENR.DE",
+          "role": "为核电常规岛及输电网络提供动力转换和电网设备。",
+          "products": [
+            "蒸汽轮机",
+            "发电机",
+            "变压器",
+            "电网技术"
+          ],
+          "riskWatch": [
+            "项目质量或保证成本重新恶化"
+          ]
+        },
+        {
+          "id": "hitachi",
+          "name": "日立制作所",
+          "symbol": "6501.T",
+          "role": "通过 Hitachi Energy 和 GE Hitachi 连接电网设备、数字系统与核能技术。",
+          "products": [
+            "变压器与高压设备",
+            "电网软件",
+            "核能合资技术"
+          ],
+          "riskWatch": [
+            "电网积压和项目利润率显著恶化"
+          ]
+        },
+        {
+          "id": "vertiv",
+          "name": "Vertiv",
+          "symbol": "VRT",
+          "role": "在电网之后，把可用电力和冷却能力转化为可以上线的高密度算力。",
+          "products": [
+            "UPS",
+            "配电",
+            "液冷与热管理",
+            "机房基础设施"
+          ],
+          "riskWatch": [
+            "数据中心上电和订单持续延期"
+          ]
+        },
+        {
+          "id": "microsoft",
+          "name": "微软",
+          "symbol": "MSFT",
+          "role": "通过大规模数据中心负荷与长期清洁电力采购影响发电和电网投资。",
+          "products": [
+            "云计算",
+            "AI 基础设施",
+            "长期电力采购"
+          ],
+          "riskWatch": [
+            "AI 资本开支回报长期低于预期"
+          ]
+        },
+        {
+          "id": "amazon",
+          "name": "亚马逊",
+          "symbol": "AMZN",
+          "role": "AWS 的园区负荷、共址探索和先进核能支持影响电力供给规划。",
+          "products": [
+            "云计算",
+            "AI 基础设施",
+            "电力采购"
+          ],
+          "riskWatch": [
+            "数据中心项目取消或上电显著延后"
+          ]
+        },
+        {
+          "id": "alphabet",
+          "name": "Alphabet",
+          "symbol": "GOOGL",
+          "role": "以云和 AI 负荷推动全天候清洁电力与先进核能采购探索。",
+          "products": [
+            "云计算",
+            "AI 模型",
+            "清洁电力采购"
+          ],
+          "riskWatch": [
+            "项目意向长期无法转成实际电量"
+          ]
+        },
+        {
+          "id": "meta",
+          "name": "Meta Platforms",
+          "symbol": "META",
+          "role": "训练和推荐系统形成大规模持续负荷，并通过电力采购影响区域供给。",
+          "products": [
+            "AI 基础设施",
+            "社交平台",
+            "长期电力需求"
+          ],
+          "riskWatch": [
+            "资本开支削减或项目延期"
+          ]
+        },
+        {
+          "id": "veolia",
+          "name": "Veolia",
+          "symbol": "VIE.PA",
+          "role": "通过专业环境与远程处理能力参与核设施维护、废物和退役。",
+          "products": [
+            "核设施清理",
+            "废物处理",
+            "机器人远程作业",
+            "环境修复"
+          ],
+          "riskWatch": [
+            "重大项目成本超支"
+          ]
+        },
+        {
+          "id": "energysolutions",
+          "name": "EnergySolutions",
+          "symbol": null,
+          "role": "提供核设施退役、废物处理、运输和处置等后端服务。",
+          "products": [
+            "核设施退役",
+            "废物处理与处置",
+            "运输服务"
+          ],
+          "riskWatch": [
+            "许可受阻或退役项目严重超支"
+          ]
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "from": "micron",
+      "to": "nvidia",
+      "label": "产品采用",
+      "product": "HBM3E → NVIDIA H200",
+      "date": "2024-02-26",
+      "url": "https://investors.micron.com/news/press-release/2024/Micron-Commences-Volume-Production-of-Industry-Leading-HBM3E-Solution-to-Accelerate-the-Growth-of-AI-02-26-2024/default.aspx"
+    },
+    {
+      "from": "tsmc",
+      "to": "nvidia",
+      "label": "制造与先进封装",
+      "product": "先进制程与 3DFabric",
+      "date": "2022-11-08",
+      "url": "https://www.tsmc.com/english/news-events/blog-article-20221108"
+    },
+    {
+      "from": "supermicro",
+      "to": "nvidia",
+      "label": "系统集成",
+      "product": "AI 服务器 / 机架集成 Blackwell GPU",
+      "date": "2024-03-19",
+      "url": "https://www.supermicro.com/en/pressreleases/supermicro-grows-ai-optimized-product-portfolio-new-generation-systems-and-rack"
+    },
+    {
+      "from": "nvidia",
+      "to": "alphabet",
+      "label": "公开披露的部署关系",
+      "product": "Google Cloud 部署 NVIDIA GPU（未披露采购金额）",
+      "date": "2025-10-29",
+      "url": "https://abc.xyz/investor/events/event-details/2025/2025-Q3-Earnings-Call-2025-4OI4Bac_Q9/default.aspx"
+    },
+    {
+      "from": "sk-hynix",
+      "to": "nvidia",
+      "label": "产品采用 / 协作",
+      "product": "HBM3E → NVIDIA 加速计算平台",
+      "date": "2023-08-21",
+      "url": "https://news.skhynix.com/en/sk-hynix-develops-worlds-best-performing-hbm3e/"
+    },
+    {
+      "from": "asml",
+      "to": "tsmc",
+      "label": "光刻设备与技术合作",
+      "product": "High NA EUV / 大尺寸光罩路线",
+      "date": "2026-09-08",
+      "url": "https://investor.asml.com/news-releases/news-release-details/asml-and-tsmc-announce-initiative-pioneer-industry-transition-large-format-photomasks-high-na-euv"
+    },
+    {
+      "from": "nvidia",
+      "to": "microsoft",
+      "label": "云厂部署",
+      "product": "Azure 采用 Grace Blackwell GB200",
+      "date": "2024-03-18",
+      "url": "https://news.microsoft.com/source/2024/03/18/microsoft-and-nvidia-announce-major-integrations-to-accelerate-generative-ai-for-enterprises-everywhere-2/"
+    },
+    {
+      "from": "nvidia",
+      "to": "microsoft",
+      "label": "云实例上线",
+      "product": "Azure ND GB200 V6 / GB200 NVL72",
+      "date": "2025-03-18",
+      "url": "https://azure.microsoft.com/en-us/blog/microsoft-and-nvidia-accelerate-ai-development-and-performance/"
+    },
+    {
+      "from": "amd",
+      "to": "microsoft",
+      "label": "云厂部署",
+      "product": "Azure ND MI300X ← Instinct MI300X",
+      "date": "2023-11-15",
+      "url": "https://ir.amd.com/news-events/press-releases/detail/1169/amd-brings-new-ai-and-compute-capabilities-to-microsoft-customers"
+    },
+    {
+      "from": "amd",
+      "to": "microsoft",
+      "label": "公开披露的工作负载采用",
+      "product": "MI300X 支撑部分 Azure OpenAI 工作负载",
+      "date": "2024-05-21",
+      "url": "https://www.amd.com/en/newsroom/press-releases/2024-5-21-amd-instinct-mi300x-accelerators-power-microsoft-a.html"
+    },
+    {
+      "from": "dell",
+      "to": "nvidia",
+      "label": "系统集成",
+      "product": "Dell AI Factory / PowerEdge + Blackwell",
+      "date": "2024-03-18",
+      "url": "https://investors.delltechnologies.com/news-events/press-releases/detail/163/dell-offers-complete-nvidia-powered-ai-factory-solutions-to-help-global-enterprises-accelerate-ai-adoption"
+    },
+    {
+      "from": "arista",
+      "to": "nvidia",
+      "label": "网络协同",
+      "product": "AI 数据中心交换机与 NVIDIA NIC/服务器协同",
+      "date": "2024-05-29",
+      "url": "https://investors.arista.com/Communications/Press-Releases-and-Events/Press-Release-Detail/2024/Arista-Delivers-Holistic-AI-Solutions-in-Collaboration-with-NVIDIA/default.aspx"
+    },
+    {
+      "from": "vertiv",
+      "to": "nvidia",
+      "label": "供电与液冷参考架构",
+      "product": "GB200 NVL72 电力 / 液冷蓝图",
+      "date": "2024-10-15",
+      "url": "https://www.vertiv.com/en-us/about/news-and-events/corporate-news/vertiv-codevelops-with-nvidia-complete-power-and-cooling-blueprint-for--nvidia-gb200-nvl72-platform/"
+    },
+    {
+      "from": "nvidia",
+      "to": "oracle",
+      "label": "云厂部署",
+      "product": "OCI Supercluster / Blackwell GPU",
+      "date": "2024-09-11",
+      "url": "https://www.oracle.com/news/announcement/ocw24-oracle-offers-first-zettascale-cloud-computing-cluster-2024-09-11/"
+    },
+    {
+      "from": "nvidia",
+      "to": "meta",
+      "label": "数据中心平台部署",
+      "product": "Meta Grand Teton ← NVIDIA Hopper",
+      "date": "2022-10-18",
+      "url": "https://blogs.nvidia.com/blog/meta-grand-teton/"
+    },
+    {
+      "from": "nvidia",
+      "to": "aws",
+      "label": "云实例部署",
+      "product": "Amazon EC2 P5 ← NVIDIA H100",
+      "date": "2023-07-26",
+      "url": "https://aws.amazon.com/blogs/aws/new-amazon-ec2-p5-instances-powered-by-nvidia-h100-tensor-core-gpus-for-accelerating-generative-ai-and-hpc-applications/"
+    },
+    {
+      "from": "equinix",
+      "to": "nvidia",
+      "label": "托管与交付",
+      "product": "Equinix Private AI with NVIDIA DGX",
+      "date": "2024-01-24",
+      "url": "https://investor.equinix.com/news-events/press-releases/detail/1028/equinix-announces-fully-managed-service-for-nvidia-dgx-ai"
+    },
+    {
+      "from": "tsmc",
+      "to": "broadcom",
+      "label": "先进封装协作",
+      "product": "CoWoS 2X reticle interposer",
+      "date": "2020-03-03",
+      "url": "https://pr.tsmc.com/english/news/2026"
+    },
+    {
+      "from": "tsmc",
+      "to": "amd",
+      "label": "制造与 3D 封装",
+      "product": "3DFabric / SoIC 支撑 MI300",
+      "date": "2023-09-27",
+      "url": "https://pr.tsmc.com/english/news/3070"
+    },
+    {
+      "from": "ibiden",
+      "to": "tsmc",
+      "label": "基板生态协作",
+      "product": "先进封装基板 / Substrate Design Tech",
+      "date": "2023-09-27",
+      "url": "https://pr.tsmc.com/english/news/3070"
+    },
+    {
+      "from": "sk-hynix",
+      "to": "tsmc",
+      "label": "HBM 与先进封装协同",
+      "product": "HBM3 / HBM3E 进入 CoWoS 等封装生态",
+      "date": "2023-09-27",
+      "url": "https://pr.tsmc.com/english/news/3070"
+    },
+    {
+      "from": "micron",
+      "to": "tsmc",
+      "label": "HBM 与先进封装协同",
+      "product": "HBM3 / HBM3E 进入 CoWoS 等封装生态",
+      "date": "2023-09-27",
+      "url": "https://pr.tsmc.com/english/news/3070"
+    },
+    {
+      "from": "lumentum",
+      "to": "nvidia",
+      "label": "硅光生态伙伴",
+      "product": "高功率激光器 → Spectrum-X Photonics",
+      "date": "2025-03-18",
+      "url": "https://investor.lumentum.com/financial-news-releases/news-details/2025/Lumentum-Selected-as-an-NVIDIA-Silicon-Photonics-Ecosystem-Partner-to-Advance-AI-Networking-at-Scale/default.aspx"
+    },
+    {
+      "from": "coherent",
+      "to": "nvidia",
+      "label": "光学战略合作",
+      "product": "下一代数据中心光学技术",
+      "date": "2026-03-02",
+      "url": "https://www.coherent.com/news/press-releases/nvidia-and-coherent-announce-strategic-partnership"
+    },
+    {
+      "from": "eaton",
+      "to": "nvidia",
+      "label": "供电架构协作",
+      "product": "AI 数据中心 HVDC / 电力基础设施",
+      "date": "2025-07-15",
+      "url": "https://www.eaton.com/us/en-us/company/news-insights/news-releases/2025/eaton-accelerates-data-center-infrastrructure-in-ai-era-with-nvidia.html"
+    },
+    {
+      "from": "broadcom",
+      "to": "alphabet",
+      "label": "定制 ASIC 供应",
+      "product": "Google TPU 多代定制芯片",
+      "date": "2026-04-06",
+      "url": "https://investors.broadcom.com/static-files/c906d370-921b-4bc2-bb7b-57877dfcf1ae"
+    },
+    {
+      "from": "micron",
+      "to": "nvidia",
+      "label": "平台产品协作",
+      "product": "数据中心到边缘内存进入 NVIDIA 平台",
+      "date": "2025-03-18",
+      "url": "https://investors.micron.com/news/press-release/2025/Micron-Innovates-From-the-Data-Center-to-the-Edge-With-NVIDIA-03-18-2025/default.aspx"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "version": 2,
+  "skill": "25c2d6fd915aec4056881c583c45dcda90e1df3073e6e90ef38f70d735aaaca8",
+  "plan": {
+    "route": "/mcp",
+    "scene": "tool",
+    "reference": "app/questions/page.tsx",
+    "files": [
+      "app/mcp/page.tsx",
+      "app/mcp/workbench.tsx",
+      "app/mcp/mcp.module.css"
+    ],
+    "focus": "用户想从一个提问框查两站。先看数据和日期、再读教程与行情报道，来源缺失时保留已查到的内容。",
+    "action": "用四个真实跨站问句试查，展开报告期和链接、切换匹配章节，追问后重新查询；接入与复制仍独立。",
+    "palette": "沿用纸白与灰蓝输入区、品牌蓝操作，绿色连接、浅金风险提示和深色变量维持原有主次。",
+    "artwork": "沿用 AI 立体图标、蓝色书本与外链图标，目录和表格保留原题名与数据关系，不新增位图。",
+    "mobile": "手机先输入问题和看数据状态，再单列看有来源的新闻和教程，局部表格滑动，长题适配 320 与 390 像素。",
+    "secondReference": "app/tools/page.tsx"
+  },
+  "observations": {
+    "hierarchy": "首屏保留输入框和查资料按钮，桌面两列展示六个联查问题。点击后先显示按来源区分的数据，再浏览文章与资金地图。",
+    "colors": "主操作与当前分类使用品牌蓝，服务状态为绿色，报告期和跨日差异的风险提示在浅色与深色下均可读。",
+    "graphics": "复用笔记本、持仓与基金图标，表格明确标识本季股数、变化、收盘日与净值日，外链保留来源说明。",
+    "responsive": "核对了 320、390、768 像素和桌面宽度，手机问题分组换为两行，联查结果单列，513100 跨日与同日数据可分别阅读，页面无横向溢出。",
+    "interaction": "实际点击两站联查原问，查看巴菲特季度披露、英伟达财报和折溢价历史。继续读到 C2C 教程第四、第五节，检查地图、链接、客户端选择与配置复制。",
+    "comparison": "与问答中心和工具页对照，保留简短页头、左侧主题图标和蓝色主操作。结果区把时间与来源放在对应数据旁，教程放在试问区下方。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 1000,
+      "hash": "0cc74d502ae9408ba247a186a3047ad13004f8fe45eb79d521f641da2bd84417"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "ba73b643e9669900539497ff62720c38d6f3d5b28ad0c9401f263ddd37ebefc1"
+    },
+    "dark": {
+      "width": 1280,
+      "height": 960,
+      "hash": "da40cec8f161057e924d7e5b4df9efd6619c4827faa91ab4b28972722f5796b7"
+    }
+  },
+  "files": {
+    "app/mcp/page.tsx": "b812734a88e40c87941785b3f8737bc80a950ed5aee10ba7bc65e336579db258",
+    "app/mcp/workbench.tsx": "d6a5f228afcdaebe4db7aaad7f5b50b09792d040453191819f9970266bb52b37",
+    "app/mcp/mcp.module.css": "5004ca9062c784a17bd55e63301eac2ba58e5b269add877b5a511499560d35ea"
+  }
+}

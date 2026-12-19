@@ -182,6 +182,7 @@ export default function ToolsPage() {
       <DirectoryIntro
         title="投资工具箱"
         icon={articleCategoryIcons.index}
+        actions={<Link href="/mcp">接入 Wise Invest MCP <ArrowRight size={16} aria-hidden /></Link>}
         meta={`${toolCategories.length} 个分类 · ${totalTools} 个工具`}
         description={availableTools === totalTools ? "测算复利、仓位和交易成本，查看市场数据。" : `${availableTools} 个工具可立即使用`}
       />

@@ -36,6 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/platforms`, priority: 0.9, changeFrequency: "weekly" as const },
     { url: `${baseUrl}/platforms/questions`, priority: 0.8, changeFrequency: "weekly" as const },
     { url: siteConfig.url("/questions") },
+    { url: siteConfig.url("/mcp"), priority: 0.8, changeFrequency: "monthly" as const },
     ...questionTopics.map(({ slug }) => ({ url: siteConfig.url(`/questions/${slug}`) })),
     { url: `${baseUrl}/tools`, priority: 0.9, changeFrequency: "weekly" as const },
     { url: `${baseUrl}/tweets`, priority: 0.8, changeFrequency: "daily" as const },

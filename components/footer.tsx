@@ -13,7 +13,7 @@ import vipEntry from "./vip-entry.module.css";
 const learningColumns = [
   [
     ["新手入门", "/start"], ["学习路线", "/roadmap"], ["文章目录", "/articles"], ["市场日历", "/market-calendar"], ["我的市场手记", "/daily"], ["产品平台", "/platforms"],
-    ["投资工具", "/tools"],
+    ["投资工具", "/tools"], ["MCP 接入", "/mcp"],
   ],
   [
     ["产品福利指南", "/get"], ["福利中心", "/perk"], ["财富中心", "/wealth"], ["VIP 中心", "/vip"],

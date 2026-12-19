@@ -44,7 +44,9 @@
     "fix": "./fix-startup.sh",
     "kill-ports": "lsof -ti:3000,3010 | xargs kill -9 2>/dev/null || true",
     "postinstall": "prisma generate",
-    "article:routes": "node scripts/sync-article-routes.mjs"
+    "article:routes": "node scripts/sync-article-routes.mjs",
+    "mcp:sync": "node scripts/mcp-market-catalog.mjs && node scripts/mcp-holders.mjs && node scripts/mcp-news-catalog.mjs && node scripts/mcp-learning-catalog.mjs && node scripts/mcp-pdf-text.mjs",
+    "mcp:check": "node scripts/mcp-market-catalog.mjs --check && node scripts/mcp-holders.mjs --check && node scripts/mcp-news-catalog.mjs --check && node scripts/mcp-learning-catalog.mjs --check && node scripts/mcp-pdf-text.mjs --check && node --test tests/mcp-*.test.mjs"
   },
   "engines": {
     "node": ">=18.0.0",
@@ -52,6 +54,7 @@
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.11.3",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "@prisma/adapter-pg": "^7.10.0",
     "@prisma/client": "^7.10.0",
     "@radix-ui/react-dialog": "^1.0.5",
@@ -84,7 +87,8 @@
     "rss-parser": "^3.13.0",
     "sonner": "^2.0.7",
     "tailwind-merge": "^2.2.0",
-    "yahoo-finance2": "^3.11.2"
+    "yahoo-finance2": "^3.11.2",
+    "zod": "^3.25.76"
   },
   "devDependencies": {
     "@types/node": "^20",

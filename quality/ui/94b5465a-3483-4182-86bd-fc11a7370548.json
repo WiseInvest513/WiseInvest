@@ -1,0 +1,54 @@
+{
+  "version": 2,
+  "skill": "25c2d6fd915aec4056881c583c45dcda90e1df3073e6e90ef38f70d735aaaca8",
+  "plan": {
+    "route": "/mcp",
+    "scene": "tool",
+    "reference": "app/tools/page.tsx",
+    "files": [
+      "app/mcp/page.tsx",
+      "app/mcp/workbench.tsx",
+      "app/mcp/mcp.module.css",
+      "components/footer.tsx",
+      "app/tools/page.tsx"
+    ],
+    "focus": "首屏标题与接入地址明确用途，左列按研究任务选择工具，右列给出具体提问与参数、运行结果、日期和出处。",
+    "action": "复制连接地址为接入主操作，按需试查真实结果，教程切换客户端后复制配置并核验工具数。",
+    "palette": "复用主站灰蓝背景、白纸、墨色标题与品牌蓝主操作，目录采用浅色语义图标，深色沿用站点变量。",
+    "artwork": "使用现有 AI 分类立体小图标和 Lucide 对应业务线性图标，输出区按数据来源呈现真实状态。",
+    "mobile": "手机保留地址与示例操作，将工具选择折起为可展开目录，参数和代码可局部滚动，单列接入步骤与排错说明。",
+    "secondReference": "app/questions/page.tsx"
+  },
+  "observations": {
+    "hierarchy": "首屏先看到 Wise Invest MCP、免费、免登录、只读和服务地址，选中共同持仓后可以直接运行两家机构对比，不必先读配置。",
+    "colors": "白底工具区采用蓝色选中线和深蓝操作按钮。深色实拍里标题和地址保持清楚，连接成功用绿色文字和勾选图标共同表达。",
+    "graphics": "复用 AI 分类的电脑图标。持仓、ETF、公司和日历各有业务图标，窄屏省去重复图示，查询结果的权重通过表格逐行对照。",
+    "responsive": "实拍 1440、1280、930、390 和 320 像素。手机切换为下拉目录，参数说明收起后 390 像素宽首屏可运行示例。配置和数据长行在内部滚动，页面无横向溢出。",
+    "interaction": "从投资工具箱和页脚进入，复制地址，切换四种客户端并核对复制内容。运行 12 个工具各两种示例，检查共同持仓表、财报表、完整 JSON、参数报错与恢复，手机切换定投能返回结果。",
+    "comparison": "沿用投资工具箱的 DirectoryIntro 与问答中心目录逻辑。此处左列选择工具、右列同时试用与查来源，接入教程在下方按客户端切换，减少跳转。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 1000,
+      "hash": "19219099d5eed3c8222a886615200b271c4cee8a2eb93edd83872b58116010ed"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "19a13a43b9185e5992acbfffb87e41c82db0ddc97b5f7dc5c81d86d0d14425e6"
+    },
+    "dark": {
+      "width": 1280,
+      "height": 960,
+      "hash": "47bceff9a3b5137a2bf72dfb8bb2a64cc394b154ed49a49eb8280e7e0b0d590d"
+    }
+  },
+  "files": {
+    "app/mcp/page.tsx": "693f54b574e6bc8dcd274ef73a9d6accb48b49adbb763d9bb3ff676fd315c0fe",
+    "app/mcp/workbench.tsx": "48320fa11a69168e51da351cc50330d21e6cb232b1d2e0fb559b602a44335a36",
+    "app/mcp/mcp.module.css": "7eb8d2742d9393a39b93ddb76c283e19d196982c5ade82d7275bc2165a1625d9",
+    "components/footer.tsx": "ea147d70f5d98873538c8b22b6fb83cf7b934b964e8c760af0889fba559f68e8",
+    "app/tools/page.tsx": "191527ee37ca095e4bafe721317ec70d9c8c30c743497ba1db2e507806ecd458"
+  }
+}

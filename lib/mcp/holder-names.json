@@ -1,0 +1,322 @@
+[
+  {
+    "id": "buffett",
+    "fund": true,
+    "names": [
+      "巴菲特",
+      "buffett",
+      "伯克希尔",
+      "沃伦·巴菲特",
+      "Berkshire Hathaway",
+      "Warren Buffett"
+    ]
+  },
+  {
+    "id": "duan",
+    "fund": true,
+    "names": [
+      "段永平",
+      "duan",
+      "H&H International",
+      "H&H International Investment, LLC",
+      "Duan Yongping"
+    ]
+  },
+  {
+    "id": "lilu",
+    "fund": true,
+    "names": [
+      "李录",
+      "lilu",
+      "喜马拉雅资本",
+      "Himalaya Capital Management LLC",
+      "Li Lu"
+    ]
+  },
+  {
+    "id": "cathie",
+    "fund": true,
+    "names": [
+      "凯茜·伍德",
+      "伍德",
+      "cathie",
+      "ARK Invest",
+      "ARK Investment Management LLC",
+      "Cathie Wood"
+    ]
+  },
+  {
+    "id": "duquesne",
+    "fund": true,
+    "names": [
+      "德鲁肯米勒",
+      "duquesne",
+      "Duquesne",
+      "Stan Druckenmiller",
+      "Duquesne Family Office",
+      "druckenmiller",
+      "斯坦·德鲁肯米勒"
+    ]
+  },
+  {
+    "id": "bridgewater",
+    "fund": true,
+    "names": [
+      "达利欧",
+      "bridgewater",
+      "桥水基金",
+      "Ray Dalio",
+      "Bridgewater Associates",
+      "dalio",
+      "瑞·达利欧"
+    ]
+  },
+  {
+    "id": "soros",
+    "fund": true,
+    "names": [
+      "索罗斯",
+      "soros",
+      "索罗斯基金",
+      "George Soros",
+      "Soros Fund Management",
+      "乔治·索罗斯"
+    ]
+  },
+  {
+    "id": "pershing",
+    "fund": true,
+    "names": [
+      "阿克曼",
+      "pershing",
+      "Pershing Square",
+      "Bill Ackman",
+      "Pershing Square Inc.",
+      "ackman",
+      "比尔·阿克曼"
+    ]
+  },
+  {
+    "id": "burry",
+    "fund": true,
+    "names": [
+      "迈克尔·伯里",
+      "伯里",
+      "burry",
+      "Scion Asset Management",
+      "Scion Asset Management LLC",
+      "Michael Burry"
+    ]
+  },
+  {
+    "id": "appaloosa",
+    "fund": true,
+    "names": [
+      "Appaloosa",
+      "appaloosa",
+      "David Tepper",
+      "Appaloosa Management",
+      "tepper",
+      "大卫·泰珀"
+    ]
+  },
+  {
+    "id": "tigerglobal",
+    "fund": true,
+    "names": [
+      "Tiger Global",
+      "tigerglobal",
+      "Chase Coleman",
+      "Tiger Global Management",
+      "coleman",
+      "蔡斯·科尔曼"
+    ]
+  },
+  {
+    "id": "thirdpoint",
+    "fund": true,
+    "names": [
+      "Third Point",
+      "thirdpoint",
+      "Dan Loeb",
+      "Third Point LLC",
+      "loeb",
+      "丹·勒布"
+    ]
+  },
+  {
+    "id": "baupost",
+    "fund": true,
+    "names": [
+      "Baupost",
+      "baupost",
+      "Baupost Group",
+      "Seth Klarman",
+      "klarman",
+      "塞思·克拉曼"
+    ]
+  },
+  {
+    "id": "citadel",
+    "fund": true,
+    "names": [
+      "Citadel",
+      "citadel",
+      "Ken Griffin",
+      "Citadel Advisors"
+    ]
+  },
+  {
+    "id": "gates",
+    "fund": true,
+    "names": [
+      "盖茨基金",
+      "gates",
+      "Bill Gates",
+      "Gates Foundation Trust"
+    ]
+  },
+  {
+    "id": "hhlr",
+    "fund": true,
+    "names": [
+      "高瓴资本",
+      "hhlr",
+      "张磊",
+      "HHLR Advisors"
+    ]
+  },
+  {
+    "id": "greenwoods",
+    "fund": true,
+    "names": [
+      "景林资产",
+      "greenwoods",
+      "蒋锦志",
+      "Greenwoods Asset Management"
+    ]
+  },
+  {
+    "id": "coatue",
+    "fund": true,
+    "names": [
+      "Coatue Management",
+      "coatue",
+      "Coatue",
+      "Philippe Laffont"
+    ]
+  },
+  {
+    "id": "lonepine",
+    "fund": true,
+    "names": [
+      "Lone Pine Capital",
+      "lonepine",
+      "Lone Pine",
+      "Stephen Mandel"
+    ]
+  },
+  {
+    "id": "situational",
+    "fund": true,
+    "names": [
+      "Leopold Aschenbrenner",
+      "situational",
+      "Situational Awareness",
+      "Situational Awareness LP"
+    ]
+  },
+  {
+    "id": "renaissance",
+    "fund": true,
+    "names": [
+      "文艺复兴科技",
+      "renaissance",
+      "Jim Simons",
+      "Renaissance Technologies LLC"
+    ]
+  },
+  {
+    "id": "millennium",
+    "fund": true,
+    "names": [
+      "千禧管理",
+      "millennium",
+      "Israel Englander",
+      "Millennium Management LLC"
+    ]
+  },
+  {
+    "id": "viking",
+    "fund": true,
+    "names": [
+      "Viking Global",
+      "viking",
+      "Ole Andreas Halvorsen",
+      "Viking Global Investors LP"
+    ]
+  },
+  {
+    "id": "pelosi",
+    "fund": false,
+    "names": [
+      "南希·佩洛西",
+      "佩洛西",
+      "pelosi"
+    ]
+  },
+  {
+    "id": "crenshaw",
+    "fund": false,
+    "names": [
+      "丹·克伦肖",
+      "克伦肖",
+      "crenshaw"
+    ]
+  },
+  {
+    "id": "khanna",
+    "fund": false,
+    "names": [
+      "罗·卡纳",
+      "卡纳",
+      "khanna"
+    ]
+  },
+  {
+    "id": "vance",
+    "fund": false,
+    "names": [
+      "JD·万斯",
+      "万斯",
+      "vance"
+    ]
+  },
+  {
+    "id": "tuberville",
+    "fund": false,
+    "names": [
+      "汤米·图伯维尔",
+      "图伯维尔",
+      "tuberville"
+    ]
+  },
+  {
+    "id": "munger",
+    "fund": false,
+    "names": [
+      "查理·芒格",
+      "芒格",
+      "munger"
+    ]
+  },
+  {
+    "id": "thiel",
+    "fund": false,
+    "names": [
+      "彼得·泰尔",
+      "泰尔",
+      "thiel"
+    ]
+  }
+]

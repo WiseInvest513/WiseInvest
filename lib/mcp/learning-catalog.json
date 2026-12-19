@@ -1,0 +1,694 @@
+[
+  {
+    "id": "etf-basics",
+    "path": "/learn/etf",
+    "course": "从零读懂 ETF",
+    "updated": null,
+    "title": "买一份 ETF，买到的是什么？",
+    "shortTitle": "认识 ETF",
+    "summary": "ETF 是交易所交易基金。买入的是基金份额，份额价值会随基金实际持有的资产变动。",
+    "text": "ETF 是交易所交易基金。买入的是基金份额，份额价值会随基金实际持有的资产变动。\n指数负责度量一组证券的表现。跟踪指数的 ETF 按基金文件载明的目标投资，管理费、复制方式及交易成本都可能让结果偏离指数。交易所上的成交价也会随供需变化，和单位净值各有自己的用途。\n基金、指数与净值\n这三个词可能同时出现在产品页上，先看清它们各自描述的是什么。\nETF · 在交易所挂牌买卖的基金，所持资产以基金文件和披露为准。\n指数 · 按规则衡量一组证券表现的指标，例如纳斯达克 100 或标普 500。\n单位净值 · 基金扣除负债后的净资产，按基金份额折算得到的每份价值。\n分清指数与 ETF\n通过券商买入一份指数 ETF，实际买到了什么？\n选项 · 基金跟踪的指数点位\n选项 · 这只基金的一份份额\n选项 · 基金持仓中每家公司的股票各一股\n解析 · 通过券商成交的是 ETF 份额。指数是一种度量指标，基金以自身的持仓提供相关资产暴露。\n• 说出 ETF 份额、指数点位和基金净值分别表示什么\n• 打开一则基金资料，找到投资目标与基金代码\n• 核对基金是跟踪指数还是主动管理",
+    "links": [
+      {
+        "title": "查看 Investor.gov 的 ETF 基础说明",
+        "url": "https://www.investor.gov/introduction-investing/investing-basics/investment-products/mutual-funds-and-exchange-traded-2"
+      },
+      {
+        "title": "ETF 如何运作？",
+        "url": "https://www.wise-invest.org/articles/etf/fund-mechanics"
+      }
+    ]
+  },
+  {
+    "id": "etf-index",
+    "path": "/learn/etf",
+    "course": "从零读懂 ETF",
+    "updated": null,
+    "title": "用成分和权重看懂纳指与标普",
+    "shortTitle": "理解指数",
+    "summary": "指数规则决定纳入哪些公司，以及每家公司对指数涨跌有多大影响。",
+    "text": "指数规则决定纳入哪些公司，以及每家公司对指数涨跌有多大影响。\n纳斯达克 100 覆盖符合规则的纳斯达克上市大型非金融企业。标普 500 采用另一套美国大型公司选样规则。两者可能同时持有部分大公司，比较时要连同权重和行业分布一起看。持有两只追踪不同指数的基金，分散程度仍取决于最终资产暴露。\n• 找到两种指数所采用的成分筛选规则\n• 比较行业和头部成分权重\n• 核对共同持仓及持仓所对应的报告日期",
+    "links": [
+      {
+        "title": "在 ETF 百科比较纳指与标普",
+        "url": "https://www.wise-etf.com/etf/encyclopedia"
+      },
+      {
+        "title": "纳指与标普有什么区别？",
+        "url": "https://www.wise-invest.org/articles/etf/nasdaq-100-vs-sp500"
+      }
+    ]
+  },
+  {
+    "id": "etf-compare",
+    "path": "/learn/etf",
+    "course": "从零读懂 ETF",
+    "updated": null,
+    "title": "同一个指数，基金也会不一样",
+    "shortTitle": "比较产品",
+    "summary": "先用基金代码和份额核对产品身份，再把可比较的字段排在一起。",
+    "text": "先用基金代码和份额核对产品身份，再把可比较的字段排在一起。\n跟踪相同指数的基金，可能有不同的币种、费用、成立日期和跟踪表现。看费率要区分持续费用和交易时发生的成本。比较收益要用同一期间、同一币种并对齐分红口径，不能把一只产品的净值回报与另一只的市场成交价涨幅直接比较。\n• 核对基金代码、份额类别和跟踪标的\n• 记录持续费用及自己所用渠道的交易成本\n• 只在时间、币种和分红口径一致时比较回报",
+    "links": [
+      {
+        "title": "用 WiseTicks 比较基金与 ETF",
+        "url": "https://www.wise-etf.com/tools?view=compare"
+      },
+      {
+        "title": "跟踪同一个指数，基金有什么区别？",
+        "url": "https://www.wise-invest.org/articles/etf/nasdaq-sp500-fund-selection"
+      }
+    ]
+  },
+  {
+    "id": "etf-cost",
+    "path": "/learn/etf",
+    "course": "从零读懂 ETF",
+    "updated": null,
+    "title": "区分成交价、净值和估值",
+    "shortTitle": "看净值与溢价",
+    "summary": "场内溢价是成交价格相对参考净值的偏离。比较前先确认两者的单位、币种和时间。",
+    "text": "场内溢价是成交价格相对参考净值的偏离。比较前先确认两者的单位、币种和时间。\n单位净值是基金公布的每份资产净值，场内价格由交易形成。跨境 ETF 的最新官方净值可能对应更早的海外交易日，持仓估值又会受到披露覆盖率、行情与汇率的影响。分开核对数据时点，才能理解溢价显示的是哪一种偏离。\n• 核对交易报价时间和净值所属日期\n• 分清官方净值、参考净值和持仓估值\n• 把交易费与折溢价变动分别记入成本记录",
+    "links": [
+      {
+        "title": "查看 QDII 估值口径",
+        "url": "https://www.wise-etf.com/qdii"
+      },
+      {
+        "title": "限购、溢价与净值，怎么看？",
+        "url": "https://www.wise-invest.org/articles/etf/qdii-premiums"
+      }
+    ]
+  },
+  {
+    "id": "etf-buy",
+    "path": "/learn/etf",
+    "course": "从零读懂 ETF",
+    "updated": null,
+    "title": "场内成交与场外申购怎么看",
+    "shortTitle": "核对购买路径",
+    "summary": "先确认自己能用的账户和渠道，再核对产品代码、价格规则与最新业务状态。",
+    "text": "先确认自己能用的账户和渠道，再核对产品代码、价格规则与最新业务状态。\n境内场内 ETF 通过证券账户在交易所成交，成交条件取决于报价和订单。场外指数基金或 ETF 联接基金按产品和渠道规则办理申购赎回，确认净值、限额和到账时间各有约定。境外 ETF 涉及账户资格、资金路径和币种，核对实际条件后再判断是否适用。\n• 明确路径对应的账户、币种和份额代码\n• 区分场内报价成交和场外净值确认\n• 在公告及实际销售渠道核对当期业务状态和费用",
+    "links": [
+      {
+        "title": "比较 WiseTicks 的三类购买路径",
+        "url": "https://www.wise-etf.com/guide"
+      },
+      {
+        "title": "查看场外 QDII 申购额度",
+        "url": "https://www.wise-etf.com/today/qdii-limits"
+      },
+      {
+        "title": "购买纳指和标普，有哪些方式？",
+        "url": "https://www.wise-invest.org/articles/etf/nasdaq-100-investment-options"
+      }
+    ]
+  },
+  {
+    "id": "etf-review",
+    "path": "/learn/etf",
+    "course": "从零读懂 ETF",
+    "updated": null,
+    "title": "写下目标、回撤边界与复核条件",
+    "shortTitle": "复核持有计划",
+    "summary": "把指数选择、资金安排和能接受的波动写进自己的复核记录。",
+    "text": "把指数选择、资金安排和能接受的波动写进自己的复核记录。\n当产品持仓变化或几只基金出现较多重叠时，重新检查持有目标是否仍然成立。历史回撤和恢复时间能说明过去经历过什么，未来表现仍有不确定性。定期核对产品的跟踪目标、费用和自己的资金需求，记录维持或调整的理由。\n• 写下一句基金在组合里承担的作用\n• 看一次历史回撤的跌幅和持续时间\n• 约定下次复核的日期、数据来源和判断条件\n从看收益榜，到看明白产品\n买到的是具体产品。先弄清它投资于什么，再看报价、费用和持有期间可能遇到的变化。\n常见的起点\n看近期收益 → 按名称找基金 → 忽略成本和日期\n短期涨幅容易看见，指数覆盖、持仓重叠和购买时的真实条件需要额外核对。\n在 WiseTicks 的学习路线\n认识指数与资产 → 比较产品和成本 → 选择路径并复核\n从一个熟悉的指数一路找到具体的基金份额，留下能复核的产品与成本记录。\n从看懂指数到比较、购买和持有\n学完站内基础课，可以到 Wise Invest 看纳指与标普的完整系列。三篇实操教程分别讲如何比较产品、核对购买路径和写下长期持有计划。",
+    "links": [
+      {
+        "title": "用 ETF 百科查看历史回撤",
+        "url": "https://www.wise-etf.com/etf/encyclopedia"
+      },
+      {
+        "title": "如何开始自己的长期投资计划？",
+        "url": "https://www.wise-invest.org/articles/etf/index-portfolio-review"
+      },
+      {
+        "title": "前往 Wise Invest 查看完整系列",
+        "url": "https://www.wise-invest.org/articles/series/nasdaq-investing"
+      },
+      {
+        "title": "跟踪同一个指数，基金有什么区别？",
+        "url": "https://www.wise-invest.org/articles/etf/nasdaq-sp500-fund-selection"
+      },
+      {
+        "title": "购买纳指和标普，有哪些方式？",
+        "url": "https://www.wise-invest.org/articles/etf/nasdaq-100-investment-options"
+      }
+    ]
+  },
+  {
+    "id": "stocks-market",
+    "path": "/learn/stocks",
+    "course": "从零读懂美股",
+    "updated": null,
+    "title": "一股代表什么？",
+    "shortTitle": "认识市场",
+    "summary": "美股是在美国股票市场交易的股票。买入一股，意味着你持有了这家公司的一小部分权益。",
+    "text": "美股是在美国股票市场交易的股票。买入一股，意味着你持有了这家公司的一小部分权益。\n股价是市场当下对这份权益的定价。公司经营的变化和投资者预期都会影响它。先认出屏幕上的数字指什么，才知道要去查公司财报、指数规则，还是基金持仓。\n先分清三个概念\n股票、指数和 ETF 常常出现在同一个行情页面，看到它们时要核对的信息各不一样。\n股票 · 代表一家公司的部分所有权，持有后会承担这家公司的经营风险和股价波动。\n指数 · 按规则选出一组证券并衡量整体表现。标普 500 和纳斯达克 100 是两种不同的观察口径。\nETF · 可以在交易所买卖的基金。跟踪指数的 ETF 通常让投资者间接持有一篮子资产，也有费用和价格波动。\n认一张公司的股票名片\n以下哪一项是苹果普通股的交易代码？\n选项 · Apple Inc.\n选项 · AAPL\n选项 · Nasdaq\n解析 · AAPL 是交易代码，Apple Inc. 是公司名称，Nasdaq 是上市交易所。\n• 能用自己的话说出买一股意味着什么\n• 能解释个股价格和指数点位分别表示什么\n• 打开一只 ETF，找到它的跟踪目标和持仓",
+    "links": [
+      {
+        "title": "查看苹果 10-K 封面",
+        "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm"
+      },
+      {
+        "title": "站内练习：比较纳指与标普",
+        "url": "https://www.wise-etf.com/etf/encyclopedia"
+      }
+    ]
+  },
+  {
+    "id": "stocks-company",
+    "path": "/learn/stocks",
+    "course": "从零读懂美股",
+    "updated": null,
+    "title": "用公开资料认识一家公司",
+    "shortTitle": "读懂公司",
+    "summary": "从一家公司做什么、谁愿意付钱开始，再用财报核对自己的理解。",
+    "text": "从一家公司做什么、谁愿意付钱开始，再用财报核对自己的理解。\n先找公司介绍或年报里的业务说明，弄清它卖什么、卖给谁。接着分开看收入、利润和经营现金流。收入回答卖了多少，利润反映收入扣除相关成本费用等项目后的结果，经营现金流记录日常经营带来的现金流入与流出。\n• 写下一句公司如何赚钱的解释\n• 找到收入、利润和经营现金流对应的报告期\n• 从财报记录一个风险和下季度要核对的问题",
+    "links": [
+      {
+        "title": "SEC 年报入门",
+        "url": "https://www.sec.gov/answers/reada10k.htm"
+      }
+    ]
+  },
+  {
+    "id": "stocks-buy",
+    "path": "/learn/stocks",
+    "course": "从零读懂美股",
+    "updated": null,
+    "title": "以前怎么买，现在多了哪些入口？",
+    "shortTitle": "购买路径",
+    "summary": "常见的美股路径是银行入金，再用券商账户下单。现在也有支持稳定币入金的证券服务，以及跟踪股票价格的代币化产品。",
+    "text": "常见的美股路径是银行入金，再用券商账户下单。现在也有支持稳定币入金的证券服务，以及跟踪股票价格的代币化产品。\n这些路径同时存在。先看自己想持有股票、基金份额还是股票代币，再比较账户条件、入金方式和费用。\n券商账户买美股\n常见方式 · 银行入金\n股票或 ETF 份额，持仓记在证券账户。\n选券商、完成开户 · 例如盈透、嘉信；先核对资格、账户类型与交易权限。\n按指引入金 · 核对同名汇款、收款资料与币种，必要时换汇，确认可用资金。\n搜代码、读订单 · 例如 AAPL；核对产品、价格、数量和费用，成交后查看持仓。\n买 QQQ 等 ETF 持有的是基金份额；买个股则持有对应公司的股票权益。\n稳定币入金证券账户\n另一种入金方式 · 已有稳定币\n通过证券账户交易美股；以 BIT 的美股服务为例。\n单独开通证券账户 · 完成证券开户与身份审核，已有加密账户不代表已经开通。\n核对充值与证券划转 · 按支持的币种和网络转入 USDT / USDC，再确认证券端可用资金。\n进入美股页面下单 · 搜索股票代码，核对订单；成交与持仓在证券账户查看。\n变化在入金入口。证券服务主体、托管结构、股东权益和收费仍要逐项看清。\n股票代币与链上产品\n另一种产品 · 先看持有权利\n与股票价格相关的代币化产品，具体权利取决于发行条款。\n确认发行方与产品 · 核对对应股票、发行主体、底层资产及持有人权利。\n选择支持的交易渠道 · 核对服务地区、账户要求；使用钱包时还要核对网络和合约。\n核对报价和退出方式 · 看价差、费用、流动性，以及能否转出或赎回，再读订单。\n例如 xStocks 不赋予底层股票所有权或投票权；不能把股票代币当作券商里的正股。\n以下是路径说明。是否可开户、支持哪些产品和资金渠道，需按本人所在地与平台当前条款核对。\n• 确认买到的是证券还是代币化产品\n• 核对本人所在地、开户资格和服务条款\n• 分别核对入金、交易与退出费用",
+    "links": [
+      {
+        "title": "看券商开户与购买教程",
+        "url": "https://www.wise-invest.org/articles/series/us-stock-zero-to-one"
+      },
+      {
+        "title": "IBKR 开户与交易指引",
+        "url": "https://www.interactivebrokers.com/en/accounts/welcome-individuals.php"
+      },
+      {
+        "title": "看 BIT 开户与入金图解",
+        "url": "https://www.wise-invest.org/articles/broker/YgNQGO57"
+      },
+      {
+        "title": "BIT 产品与开户说明",
+        "url": "https://www.bit.com/helpcenter/articles/13558154"
+      },
+      {
+        "title": "查看链上美股与产品区别",
+        "url": "https://www.wise-etf.com/onchain"
+      },
+      {
+        "title": "xStocks 持有人权利说明",
+        "url": "https://www.kraken.com/legal/xstocks"
+      },
+      {
+        "title": "比较美股购买渠道",
+        "url": "https://www.wise-etf.com/tools?view=paths&category=stocks"
+      },
+      {
+        "title": "算一笔美股交易成本",
+        "url": "https://www.wise-etf.com/tools?view=stocks"
+      }
+    ]
+  },
+  {
+    "id": "stocks-start",
+    "path": "/learn/stocks",
+    "course": "从零读懂美股",
+    "updated": null,
+    "title": "分清银行与券商账户",
+    "shortTitle": "认识账户",
+    "summary": "认识资金在哪里收付、订单在哪里提交、成交后持仓在哪里查看。",
+    "text": "认识资金在哪里收付、订单在哪里提交、成交后持仓在哪里查看。\n银行账户主要负责资金收付，证券账户用来下单和持有证券。券商可能提供现金账户和保证金账户。保证金账户允许借款交易，涉及额外成本和亏损风险。比较前先核对本人是否符合开户条件，再看费用、可交易产品和账户规则。\n• 分清银行账户和证券账户各自的用途\n• 在券商的官方说明里核对居住地和账户条件\n• 找到账户类型、收费项目及支持产品的说明",
+    "links": [
+      {
+        "title": "美股投资流程入门",
+        "url": "https://www.wise-invest.org/articles/domestic/mIBTWi7b"
+      },
+      {
+        "title": "美资券商对比",
+        "url": "https://www.wise-invest.org/articles/broker/MSUuI0Ln"
+      }
+    ]
+  },
+  {
+    "id": "stocks-funding",
+    "path": "/learn/stocks",
+    "course": "从零读懂美股",
+    "updated": null,
+    "title": "看懂一笔钱从汇出到可用",
+    "shortTitle": "理解入金",
+    "summary": "把入金拆成汇出、入账和资金可用三个状态，逐步核对。",
+    "text": "把入金拆成汇出、入账和资金可用三个状态，逐步核对。\n银行显示汇出成功，资金可能仍在转账途中。券商显示入账后，账面余额、可交易资金和可提款资金也可能不同。用官方入金说明核对收款资料、币种、手续费和预计处理时间，再了解各状态在账户里如何显示。\n• 在官方页面辨认收款资料与支持币种\n• 分清汇款费用与货币换汇成本\n• 能分别找到汇出凭证、入账记录和可用资金",
+    "links": [
+      {
+        "title": "香港银行账户怎么选",
+        "url": "https://www.wise-invest.org/articles/bank/OmOzlPII"
+      },
+      {
+        "title": "资金入账与结算",
+        "url": "https://www.wise-invest.org/articles/domestic/QKEIghQr"
+      }
+    ]
+  },
+  {
+    "id": "stocks-trading",
+    "path": "/learn/stocks",
+    "course": "从零读懂美股",
+    "updated": null,
+    "title": "用一张示例订单理解交易",
+    "shortTitle": "读懂订单",
+    "summary": "从报价时间、买卖方向、数量和订单类型开始，再去读成交明细。",
+    "text": "从报价时间、买卖方向、数量和订单类型开始，再去读成交明细。\n限价买单设定可接受的最高买入价，限价卖单设定可接受的最低卖出价。价格触及设定值，订单仍可能因为可成交数量或排队而没有成交。订单已提交、部分成交、全部成交是不同状态，每笔实际成交价和费用要从成交记录核对。\n• 指出订单上的交易代码、买卖方向、数量和价格条件\n• 分辨已提交、部分成交和全部成交\n• 从成交记录找到实际价格、数量和费用",
+    "links": [
+      {
+        "title": "账户余额与购买力",
+        "url": "https://www.wise-invest.org/articles/domestic/oe62xl0g"
+      },
+      {
+        "title": "第一笔美股订单",
+        "url": "https://www.wise-invest.org/articles/domestic/8iSauzix"
+      },
+      {
+        "title": "美股期权入门",
+        "url": "https://www.wise-etf.com/learn/options"
+      }
+    ]
+  },
+  {
+    "id": "stocks-review",
+    "path": "/learn/stocks",
+    "course": "从零读懂美股",
+    "updated": null,
+    "title": "把下一次财报变成复盘机会",
+    "shortTitle": "持续复盘",
+    "summary": "留下一页有来源、有日期的观察笔记，等新财报公布后对照更新。",
+    "text": "留下一页有来源、有日期的观察笔记，等新财报公布后对照更新。\n在财报日历里找到一家企业和发布时段，分清预计日程与已确认安排。把想核对的一项经营指标和一个风险记下来。新财报发布后对照上一份报告，标出确实变了什么，以及哪些问题还缺证据。\n• 记下公司、财报日期、时区和确认状态\n• 写下自己下次会核对的一项经营指标\n• 把已经核实的结果记进同一份观察笔记\n从看行情，到有依据地做判断\n第一次打开行情页，最显眼的是股价、涨跌幅和热门新闻。把学习顺序换一下，就能知道每条信息应该用来回答什么问题。\n常见的起点\n看到热门股票 → 只看价格涨跌 → 想直接下单\n只看涨跌，容易漏掉生意做得怎么样、价格反映了什么预期，以及交易实际花了多少钱。\n在 WiseTicks 的学习路线\n认识市场和公司 → 厘清资金与规则 → 练习下单与复盘\n每一步留下一项能核对的东西，例如一页公司笔记、一份费用清单，或一张读得懂的订单。\n从 0 到 1 购买美股\n学完站内基础课，接下来到 Wise Invest 看实操。从准备券商账户、核对资金到账，到读懂第一笔订单，可以按顺序学，也可以直接打开正在卡住的一步。",
+    "links": [
+      {
+        "title": "站内练习：使用美股财报日历",
+        "url": "https://www.wise-etf.com/stocks/earnings"
+      },
+      {
+        "title": "美股 IPO 日历与上市历史",
+        "url": "https://www.wise-etf.com/ipo/us"
+      },
+      {
+        "title": "前往 Wise Invest 查看完整系列",
+        "url": "https://www.wise-invest.org/articles/series/us-stock-zero-to-one"
+      },
+      {
+        "title": "美资券商对比",
+        "url": "https://www.wise-invest.org/articles/broker/MSUuI0Ln"
+      },
+      {
+        "title": "资金入账与结算",
+        "url": "https://www.wise-invest.org/articles/domestic/QKEIghQr"
+      },
+      {
+        "title": "第一笔美股订单",
+        "url": "https://www.wise-invest.org/articles/domestic/8iSauzix"
+      }
+    ]
+  },
+  {
+    "id": "crypto-start",
+    "path": "/learn/crypto",
+    "course": "从零读懂加密资产",
+    "updated": null,
+    "title": "分清加密资产、网络与保管方式",
+    "shortTitle": "认识资产",
+    "summary": "一行 BTC、ETH 或 USDT 余额背后，有资产、记录它的网络，以及控制这笔资产的人。",
+    "text": "一行 BTC、ETH 或 USDT 余额背后，有资产、记录它的网络，以及控制这笔资产的人。\nBTC 是比特币网络的原生资产，ETH 是以太坊的原生资产。USDT 是以追踪美元价值为目标的稳定币，可以在多个网络发行，各版本需要按网络和合约识别。平台内的余额由平台记账。自行保管时，钱包用私钥签署链上操作，公链上的交易可通过区块浏览器核对。\n先分清三种对象\n资产决定你持有什么，网络决定交易如何记录，保管方式决定谁能发起操作。\n加密资产 · BTC、ETH、USDT 各有自己的用途、价格风险及发行方式。相同简称的代币也需要核对具体身份。\n区块链网络 · 链上交易由选定网络验证并记录。核对转账时，要用对应网络的交易记录。\n资产保管 · 平台账户与自托管钱包的控制和恢复方式各有不同。先弄清谁持有能签署交易的私钥。\n分清钱包的三项信息\n接收一笔链上资产时，可以向发送方提供哪项钱包信息？\n选项 · 钱包助记词\n选项 · 对应网络的收款地址\n选项 · 账户私钥\n解析 · 向发送方提供收款地址并告知正确的网络，接收方要求备注时也要核对。助记词与私钥可以控制资产，必须保密。\n• 区分比特币网络、以太坊和各自的原生资产\n• 核对代币简称、所在网络和合约标识\n• 说清余额记录在交易平台还是区块链上",
+    "links": [
+      {
+        "title": "查看以太坊钱包说明",
+        "url": "https://ethereum.org/wallets/"
+      },
+      {
+        "title": "BTC、ETH 与 USDT 入门",
+        "url": "https://www.wise-invest.org/articles/crypto/UOMdQwU3"
+      },
+      {
+        "title": "入金前的账户安全与恢复",
+        "url": "https://www.wise-invest.org/articles/crypto/kYI0KszR"
+      }
+    ]
+  },
+  {
+    "id": "crypto-security",
+    "path": "/learn/crypto",
+    "course": "从零读懂加密资产",
+    "updated": null,
+    "title": "确认谁能操作账户、谁能帮助恢复",
+    "shortTitle": "保护账户",
+    "summary": "平台登录保护与自托管钱包备份各有用途。先识别账户类型，再讨论怎么保护和恢复。",
+    "text": "平台登录保护与自托管钱包备份各有用途。先识别账户类型，再讨论怎么保护和恢复。\n交易平台账户依靠登录与验证方式保护，具体恢复流程由平台规定。常见的自托管钱包由用户掌握私钥，许多钱包会提供恢复助记词。助记词及私钥属于机密。独立核对官方网址，遇到索取助记词、验证码或要求远程控制的消息，停止操作并从已核实的官方入口了解情况。\n• 独立核对访问的官方网站和账户恢复入口\n• 知道多因素验证保护平台登录，助记词用于恢复常见自托管钱包\n• 能识别索取助记词、验证码或要求远程控制的消息",
+    "links": [
+      {
+        "title": "以太坊安全与防骗说明",
+        "url": "https://ethereum.org/security/"
+      }
+    ]
+  },
+  {
+    "id": "crypto-buy",
+    "path": "/learn/crypto",
+    "course": "从零读懂加密资产",
+    "updated": null,
+    "title": "买 BTC、ETH，可以从哪里开始？",
+    "shortTitle": "购买路径",
+    "summary": "交易平台现货是常见入口；已有链上资产，也可以通过钱包连接去中心化交易所兑换支持的资产。",
+    "text": "交易平台现货是常见入口；已有链上资产，也可以通过钱包连接去中心化交易所兑换支持的资产。\n两种方式长期并存：平台负责账户记账，钱包兑换由自己确认链上交易。先认清资金放在哪里，再看如何买入和保管。\n通过交易平台买入\n平台现货 · BTC / ETH\n平台账户中的现货资产余额；可否提币及支持网络另行核对。\n选平台、保护账户 · 比较币安、OKX 等平台的适用条件，完成身份审核和安全设置。\n入金并确认可用余额 · 使用本人可用的法币或加密资产渠道；需要时从资金账户划转到交易账户。\n进入现货、核对成交 · 例如 BTC/USDT、ETH/USDT；检查未启用借币或杠杆，填价格与数量，查看成交及费用。\n入金只是准备资金，现货买单成交才换成目标资产。需要自己保管时，再学习提币。\n通过钱包兑换\n链上兑换 · 已有钱包资产\n所选网络上的资产，由自己的钱包控制；例如以太坊上的 ETH。\n准备钱包和网络费 · 选择支持的网络，准备要兑换的资产，并预留该网络的 Gas。\n连接并核对兑换 · 从已核实的官方入口连接 DEX，核对代币合约、授权额度和最少收到数量。\n确认交易、查询到账 · 看清网络费后签署，在对应区块浏览器确认交易状态和钱包余额。\n以太坊上的封装 BTC 等代币不等于比特币主网原生 BTC，不能仅凭简称判断资产。\n平台可交易某个币，不等于本人所在地可注册或使用该服务。入金与提币方式以账户实际支持范围为准。\n• 确认使用现货交易还是钱包兑换\n• 核对平台服务地区或钱包所在网络\n• 分别计算交易费用、提币费与网络费用",
+    "links": [
+      {
+        "title": "看第一笔现货买卖教程",
+        "url": "https://www.wise-invest.org/articles/crypto/ma48m64c"
+      },
+      {
+        "title": "OKX 现货操作说明",
+        "url": "https://www.okx.com/help/cryptocurrency-trading-app-web"
+      },
+      {
+        "title": "先看钱包准备与收发教程",
+        "url": "https://www.wise-invest.org/articles/crypto/EglOot9G"
+      },
+      {
+        "title": "以太坊官方兑换步骤",
+        "url": "https://ethereum.org/guides/how-to-swap-tokens/"
+      },
+      {
+        "title": "比较加密购买渠道",
+        "url": "https://www.wise-etf.com/tools?view=paths&category=crypto"
+      },
+      {
+        "title": "算现货与提币成本",
+        "url": "https://www.wise-etf.com/tools?view=crypto"
+      },
+      {
+        "title": "继续学转账与保管",
+        "url": "https://www.wise-etf.com/learn/crypto#crypto-wallet"
+      }
+    ]
+  },
+  {
+    "id": "crypto-trading",
+    "path": "/learn/crypto",
+    "course": "从零读懂加密资产",
+    "updated": null,
+    "title": "分清入金、可用余额与现货交易",
+    "shortTitle": "理解入金",
+    "summary": "入金记录、现货余额和买卖订单各有含义。先检查余额在哪里、何时可用，再去读订单。",
+    "text": "入金记录、现货余额和买卖订单各有含义。先检查余额在哪里、何时可用，再去读订单。\n入金将资金或资产转到平台账户，现货买卖使用账户里可用的某种资产换取另一种。付款或转出确认、平台入账、可用余额更新是不同状态。先核对本人适用的规则与平台服务范围。课程用公开资料和示例认识这些状态。\n• 指出一项入金记录的币种、金额和处理状态\n• 分别找到入账记录、实际到账和可用余额\n• 说清入金费用、换汇成本与成交费用分别发生在哪一步",
+    "links": [
+      {
+        "title": "C2C 付款与到账核对",
+        "url": "https://www.wise-invest.org/articles/crypto/mk7xplfU"
+      },
+      {
+        "title": "第一笔现货买卖",
+        "url": "https://www.wise-invest.org/articles/crypto/ma48m64c"
+      }
+    ]
+  },
+  {
+    "id": "crypto-order",
+    "path": "/learn/crypto",
+    "course": "从零读懂加密资产",
+    "updated": null,
+    "title": "读懂交易对、订单状态与实际成本",
+    "shortTitle": "读懂订单",
+    "summary": "以 BTC/USDT 为例，BTC 是交易的资产，USDT 是报价单位。",
+    "text": "以 BTC/USDT 为例，BTC 是交易的资产，USDT 是报价单位。\n现货订单提交后可能尚未成交、部分成交或全部成交。限价单允许设定价格条件，仍可能没有成交。复核时看成交均价、实际数量和手续费。若再发生提币，将平台收取的提币费用与直接在链上发送时的网络费用分别记账。\n• 指出交易对里被买卖的资产和报价单位\n• 分清挂单、部分成交、全部成交与撤单\n• 从示例里核对成交均价、成交量和费用币种",
+    "links": [
+      {
+        "title": "站内练习：拆分现货与提币成本",
+        "url": "https://www.wise-etf.com/tools?view=crypto"
+      }
+    ]
+  },
+  {
+    "id": "crypto-wallet",
+    "path": "/learn/crypto",
+    "course": "从零读懂加密资产",
+    "updated": null,
+    "title": "核对转账网络、收款信息与钱包备份",
+    "shortTitle": "转账与保管",
+    "summary": "先读接收端要求，再核对发送端。把发送记录、链上状态和余额更新分开看。",
+    "text": "先读接收端要求，再核对发送端。把发送记录、链上状态和余额更新分开看。\n读取接收端的支持币种及网络，逐项核对地址和必要的备注字段（Memo 或 Tag）。有交易哈希后，可以在对应网络的区块浏览器查看链上状态。接收方仍可能需要等待确认或内部记账。已确认的转账通常无法撤回，资料不匹配时先停止操作。\n• 确认两端的币种、网络、完整地址和必要备注一致\n• 在对应网络里辨认交易哈希与链上状态\n• 分清钱包恢复资料、收款地址与平台登录凭据",
+    "links": [
+      {
+        "title": "第一次转币与到账检查",
+        "url": "https://www.wise-invest.org/articles/crypto/oWHIVCLt"
+      },
+      {
+        "title": "钱包创建、备份与收发",
+        "url": "https://www.wise-invest.org/articles/crypto/EglOot9G"
+      }
+    ]
+  },
+  {
+    "id": "crypto-review",
+    "path": "/learn/crypto",
+    "course": "从零读懂加密资产",
+    "updated": null,
+    "title": "用记录复盘成本、到账与风险",
+    "shortTitle": "复盘与防骗",
+    "summary": "把一次模拟操作拆成报价、成交、费用、转出和到账五项，找出差额来自哪里。",
+    "text": "把一次模拟操作拆成报价、成交、费用、转出和到账五项，找出差额来自哪里。\n给各项记录标记时间、币种和来源，核对到手数量或账户差额。报价变化、费用扣减和到账延迟需要分别解释。用真实记录核对联系人和付款指令，对保证收益、催促转账或假冒客服代为找回资金的消息保持警惕。\n• 从订单和收款记录分别找出成交额、费用与净到账\n• 给行情和记录注明时间及出处\n• 知道哪些信息可以核对，哪些凭据需要保密\n从看币价，到看懂资产怎么进出\n一张涨跌榜能告诉你价格变了多少。理解一笔操作，还需要核对账户、订单、费用和实际到账。\n常见的起点\n看热门币种 → 只盯买入报价 → 凭页面提示判断到账\n只记价格和订单状态，容易混淆平台余额、链上记录与实际可用资金。\n在 WiseTicks 的学习路线\n认识资产和账户 → 核对订单与费用 → 读链上记录并复盘\n练习后能解释余额在哪里、费用怎样影响到账，以及遇到异常时先查哪一条记录。\n从 0 到 1 练习加密操作\n学完站内基础课，接下来到 Wise Invest 看完整教程。沿着账户保护、现货订单和转账查账三个主题对照练习，也可以直接打开想深入的一步。",
+    "links": [
+      {
+        "title": "站内练习：查看加密资产行情",
+        "url": "https://www.wise-etf.com/crypto?view=market"
+      },
+      {
+        "title": "FTC 加密资产防骗说明",
+        "url": "https://consumer.ftc.gov/articles/what-know-about-cryptocurrency-scams"
+      },
+      {
+        "title": "前往 Wise Invest 查看完整系列",
+        "url": "https://www.wise-invest.org/articles/series/crypto-basics"
+      },
+      {
+        "title": "入金前的账户安全与恢复",
+        "url": "https://www.wise-invest.org/articles/crypto/kYI0KszR"
+      },
+      {
+        "title": "第一笔现货买卖",
+        "url": "https://www.wise-invest.org/articles/crypto/ma48m64c"
+      },
+      {
+        "title": "第一次转币与到账检查",
+        "url": "https://www.wise-invest.org/articles/crypto/oWHIVCLt"
+      }
+    ]
+  },
+  {
+    "id": "options-start",
+    "path": "/learn/options",
+    "course": "美股期权入门",
+    "updated": "2026-12-08",
+    "title": "美股期权是什么？先分清 Call 和 Put",
+    "shortTitle": "合约的五个字段",
+    "summary": "买股票会立刻持有股份。买入期权是先付一笔权利金，获得有期限的权利。买入 Call（看涨期权）有权按行权价买入标的，买入 Put（看跌期权）有权按行权价卖出标的。",
+    "text": "买股票会立刻持有股份。买入期权是先付一笔权利金，获得有期限的权利。买入 Call（看涨期权）有权按行权价买入标的，买入 Put（看跌期权）有权按行权价卖出标的。\n用虚构股票 SUN 做例子。当前股价 $100，这张 Call 的行权价是 $105，还有 30 天到期。若按每股 $5 买入一张，先付 $500 权利金，获得以每股 $105 买入 100 股 SUN 的权利。若行权，另付 $10,500 股票款。美股标准股票期权通常一张对应 100 股，拆股、并购等公司行动后要重新核对乘数和交割品。\n一行期权报价要读出三件事\n先确认买方拥有什么权利，再找行权条件，最后把报价换算成整张合约金额。\nCall 与 Put · Call 买方拥有买入权利，Put 买方拥有卖出权利。卖方收到指派时按合约履约。\n行权价与到期日 · 行权价是执行合约时使用的价格，到期日决定权利何时终止。\n权利金与乘数 · 以每股 $5 成交、乘数为 100 的一张合约为例，权利金共 $500。\n读出 MOON 合约的两笔现金\n假设买入两张 45 天后到期、行权价 $65 的 MOON Call，每股权利金 $2.40，乘数 100。未计费用，买入合约先付多少？\n选项 · $240\n选项 · $480\n选项 · $13,000\n解析 · 两张合计对应 200 股，先付 $2.40 × 200 = $480。若日后两张都行权，再按 $65 买入 200 股，支付 $13,000 股票款。\n• 找出 SUN 合约的标的、类型、到期日、行权价和交割数量。\n• 改动到期日或行权价时，确认它已经是另一份合约。\n• 分别写出买入合约的权利金，以及日后行权所需的股票款。",
+    "links": [
+      {
+        "title": "SEC 投资者公告：期权入门",
+        "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-63"
+      }
+    ]
+  },
+  {
+    "id": "options-follow-along",
+    "path": "/learn/options",
+    "course": "美股期权入门",
+    "updated": "2026-12-08",
+    "title": "期权链怎么看？跟做一笔模拟交易",
+    "shortTitle": "怎么看期权链",
+    "summary": "期权链列出同一个标的可选的 Call 和 Put。先核对标的和到期日，再找行权价和合约类型，最后看同一行的买价（Bid）、卖价（Ask）和最近成交（Last）。",
+    "text": "期权链列出同一个标的可选的 Call 和 Put。先核对标的和到期日，再找行权价和合约类型，最后看同一行的买价（Bid）、卖价（Ask）和最近成交（Last）。\n在虚构的 SUN 期权链上，选 30 天后到期的一栏，找到行权价 $105 的 Call。买价 $4.70、卖价 $5.00，两者相差每股 $0.30。假设一张合约按卖价买入，又立即按买价卖出，支出 $500、收回 $470，未计费用就亏 $30。\n模拟期权链上的一行报价，SUN $105 Call，30 天后到期\n看到的字段 | 每股报价 | 这个数字怎么读\n买价（Bid） | $4.70 | 市场买方当前的最高报价，卖出时用来判断可能成交的价格\n卖价（Ask） | $5.00 | 市场卖方当前的最低报价，买入时用来估算可能的成本\n最近成交（Last） | $4.85 | 上一笔实际成交价，可能早于当前买卖报价\n教学报价假设一张对应 100 股，买卖时均按显示价格成交。真实报价和可成交数量会变化，实际成交以券商回报为准。\n• 按标的、到期日、行权价和类型定位到同一张合约。\n• 分别用买价、卖价换算整张合约金额，算出假设的买卖价差成本。\n• 下单前看当前买卖报价。成交后核对实际成交价和张数。",
+    "links": [
+      {
+        "title": "打开模拟期权链选合约",
+        "url": "https://www.wise-etf.com/learn/options#options-exam"
+      },
+      {
+        "title": "Fidelity：券商期权链字段与报价",
+        "url": "https://www.fidelity.com/products/atbt/help/ActiveTraderTools_Option_Chain_Help.html"
+      },
+      {
+        "title": "OIC：从开仓到期权结算",
+        "url": "https://www.optionseducation.org/news/understanding-the-life-cycle-of-an-option-trade"
+      },
+      {
+        "title": "Cboe：SPY ETF 与 SPX 指数期权规格",
+        "url": "https://www.cboe.com/tradable-products/product-comparison"
+      }
+    ]
+  },
+  {
+    "id": "options-payoff",
+    "path": "/learn/options",
+    "course": "美股期权入门",
+    "updated": "2026-12-08",
+    "title": "期权盈亏怎么算？先算到期价值",
+    "shortTitle": "期权盈亏与回本价",
+    "summary": "按每股 $5 买入上一课的 SUN $105 Call。到期股价 $104 是价外（OTM），$105 是平值（ATM），这两个价位的到期价值都为零，净亏 $500。涨到 $108 已是价内（ITM），每张到期值 $300，扣掉权利金仍亏 $200。涨到 $110 时仍是价内，此时才刚好回本。",
+    "text": "按每股 $5 买入上一课的 SUN $105 Call。到期股价 $104 是价外（OTM），$105 是平值（ATM），这两个价位的到期价值都为零，净亏 $500。涨到 $108 已是价内（ITM），每张到期值 $300，扣掉权利金仍亏 $200。涨到 $110 时仍是价内，此时才刚好回本。\n买入一张期权的到期净盈亏 =（每股到期价值 − 每股权利金）× 合约乘数。Call 的价内是股价高于行权价，Put 刚好相反，股价低于行权价才价内。若换成同样行权价和权利金的 Put，到期股价 $95 时，每张到期值 $1,000，净赚 $500，回本价 $100。以上每张按 100 股计算，忽略费用。\n买入期权的到期盈亏公式\n买入方向 | 每股到期价值 | 到期回本股价\nCall（看涨期权） | 到期股价 − 行权价，最低为零 | 行权价 + 每股权利金\nPut（看跌期权） | 行权价 − 到期股价，最低为零 | 行权价 − 每股权利金\n期权到期前卖出平仓时，把实际卖出价减去实际买入价，再乘合约乘数并扣除费用。剩余时间和隐含波动率也会影响平仓报价。\n• 把到期股价依次改成 $104、$105、$108、$110，核对价内外状态、到期价值与净盈亏。\n• 保留 $105 行权价，把到期股价改为 $95，比较 Call 和 Put 每张的内在价值。\n• 练习 WAVE 的虚构合约。行权价 $85、到期股价 $92，分别算出 Call 和 Put 的内在价值，再在演示里核对。此题只比较内在价值。",
+    "links": [
+      {
+        "title": "OIC：买入看涨期权的到期盈亏",
+        "url": "https://www.optionseducation.org/strategies/all-strategies/long-call"
+      },
+      {
+        "title": "OIC：买入看跌期权的到期盈亏",
+        "url": "https://www.optionseducation.org/strategies/all-strategies/long-put"
+      },
+      {
+        "title": "OIC：报价为什么会变",
+        "url": "https://www.optionseducation.org/optionsoverview/options-pricing"
+      }
+    ]
+  },
+  {
+    "id": "options-orders",
+    "path": "/learn/options",
+    "course": "美股期权入门",
+    "updated": "2026-12-08",
+    "title": "权利金报价 $5，为什么要付 $500？",
+    "shortTitle": "权利金与平仓",
+    "summary": "每股报价乘以乘数和张数，才是权利金总额。买入、卖出平仓与行权各有现金流。",
+    "text": "每股报价乘以乘数和张数，才是权利金总额。买入、卖出平仓与行权各有现金流。\n以每股 $5 买入一张 SUN Call 要付 $500，若以每股 $7 卖出平仓，收回 $700，忽略费用时盈利 $200。若选择行权接收 100 股，则另外按 $105 的行权价支付 $10,500，原来的 $500 仍计入总成本。平仓要找到相同系列的合约，再核对实际成交。委托未成交时，原头寸仍在。\n给 PINE 的一笔期权交易做账\n假设以每股 $3.60 买入两张行权价 $90 的 PINE Call，再以每股 $5.10 全部卖出平仓。乘数 100，未计费时净利润是多少？\n选项 · $720\n选项 · $300\n选项 · $1,020\n解析 · 开仓付 $3.60 × 100 × 2 = $720，平仓收 $5.10 × 100 × 2 = $1,020，两者相差 $300。若另设两张均行权的情景，股票款为 $90 × 200 = $18,000，需另行支付。\n• 用 PINE 的两张 Call 算出开仓支出和平仓收入。\n• 设想两张都行权，单独计算按 $90 买入 200 股的股票款。\n• 用成交单核对合约系列、实际成交张数、价格和手续费。",
+    "links": [
+      {
+        "title": "复习 Wise Invest 的股票报价与订单状态",
+        "url": "https://www.wise-invest.org/articles/domestic/8iSauzix"
+      }
+    ]
+  },
+  {
+    "id": "options-settlement",
+    "path": "/learn/options",
+    "course": "美股期权入门",
+    "updated": "2026-12-08",
+    "title": "期权到期怎么办？平仓、行权与指派",
+    "shortTitle": "权利、义务与指派",
+    "summary": "买方有行权权利，卖方被指派时有履约义务。合约规格决定账户交付证券还是现金。",
+    "text": "买方有行权权利，卖方被指派时有履约义务。合约规格决定账户交付证券还是现金。\nSUN 到期股价若为 $108，$105 Call 虽然净亏 $200，但仍价内。若该仓位未平，合约可能按适用规则自动行权。行权后要再付 $10,500 并接收 100 股，股票持仓会继续随股价变动。行权条件看合约规格，具体处理、指令截止和资金要求需向券商核对。\n到期前按顺序核对三件事\n先核对什么 | 回到账户确认什么\n1. 平仓成交了吗？ | 平仓单提交后查看成交回报和剩余张数。未成交的部分仍有到期风险。\n2. 到期会如何处理？ | 核对自动行权规则、券商受理行权或放弃行权的截止时间，以及资金不足时的处理。\n3. 交割后持有什么？ | 实物交割中，Call 买方行权后按行权价买入股票；Put 买方行权后按行权价卖出股票。卖方被指派就履行对应义务。\n股票与 ETF 期权通常交割股票或份额，SPX 等指数期权按规格现金结算。美式期权也可能提前行权或指派。无保护卖出 Call 的亏损理论上无上限，卖出 Put 的损失可能远超过收到的权利金。\n两张 STAR Put 的指派成本\n假设卖出开仓两张 STAR Put，行权价 $45、每股收 $1.80、乘数 100。到期股价 $30，两张均被指派。需要支付多少交割价款？\n选项 · $360\n选项 · $6,000\n选项 · $9,000\n解析 · 按 $45 买入 200 股要付 $9,000。此时股票值 $6,000，先前还收到 $360 权利金，未计费用的经济损失为 $9,000 − $6,000 − $360 = $2,640。\n• 说清卖出开仓和卖出平仓分别怎样改变持仓数量。\n• 用 STAR 情景分别核对需要交割的股数、交割现金与经济损失。\n• 查清合约的行权规则、交割类型，以及券商的指令截止时间和资金要求。",
+    "links": [
+      {
+        "title": "OIC：行权规则与账户要求",
+        "url": "https://www.optionseducation.org/referencelibrary/faq/options-exercise"
+      },
+      {
+        "title": "OIC：卖方指派与交割",
+        "url": "https://www.optionseducation.org/referencelibrary/faq/options-assignment"
+      },
+      {
+        "title": "Cboe：比较 SPY 与 SPX 的结算方式",
+        "url": "https://www.cboe.com/tradable-products/product-comparison"
+      }
+    ]
+  },
+  {
+    "id": "options-pricing",
+    "path": "/learn/options",
+    "course": "美股期权入门",
+    "updated": "2026-12-08",
+    "title": "股价涨了，为什么 Call 反而跌了？",
+    "shortTitle": "财报与隐含波动率",
+    "summary": "把权利金拆成内在价值和外在价值，再解释为什么财报前后的股价与期权报价会分开走。",
+    "text": "把权利金拆成内在价值和外在价值，再解释为什么财报前后的股价与期权报价会分开走。\n这组独立的 SUN 教学报价观察同一张行权价 $105 的 Call。股价从 $104 升到 $107 后，内在价值增加 $2，外在价值却减少 $3.10，所以权利金下跌 $1.10。隐含波动率（IV）是在给定股价、行权价、剩余期限、股息和利率等输入后，从期权报价反推的模型参数，描述市场价格隐含的波动幅度。财报揭晓后，一个不确定事件已经过去，IV 可能回落，剩余期限也缩短了。要单独估计这些因素的影响，需要选定模型和基准输入。\n同一张 SUN $105 Call 的财报前后对照\n项目 | 财报前 | 财报后 | 变化\n标的股价 | $104 | $107 | +$3\n每股权利金 | $4.20 | $3.10 | −$1.10\n每股内在价值 | $0 | $2.00 | +$2.00\n每股外在价值 | $4.20 | $1.10 | −$3.10\n虚构报价。若两次都按示例价格成交，一张合约的费用前平仓损失为 $110。观察报价时要先比较同一合约，并区分中间价与实际可成交价。\n给这张 Call 的变动做拆账\n按表中价格买入再平仓，哪组金额能解释一张合约为什么亏 $110？\n选项 · 内在价值增加 $200，外在价值减少 $310\n选项 · 内在价值增加 $300，外在价值减少 $410\n选项 · 内在价值增加 $200，外在价值减少 $110\n解析 · 财报前股价低于行权价，内在价值为零。财报后每股内在价值为 $107 − $105 = $2，外在价值为 $3.10 − $2 = $1.10。外在价值原来是 $4.20，因此一张的变化为 ($2 − $3.10) × 100 = −$110，未计费用。\n• 用权利金减内在价值，分别算出财报前和财报后的外在价值。\n• 把每股变化乘 100，换算为一张示例合约的账面变化。\n• 复盘真实报价时，核对到期日、行权价、报价时间和买卖价差，再看 IV 的变化。",
+    "links": [
+      {
+        "title": "阅读 OIC 的财报波动率案例",
+        "url": "https://www.optionseducation.org/news/the-crush-is-real"
+      },
+      {
+        "title": "OIC｜隐含波动率与历史波动率",
+        "url": "https://www.optionseducation.org/advancedconcepts/volatility-the-greeks"
+      }
+    ]
+  },
+  {
+    "id": "options-greeks",
+    "path": "/learn/options",
+    "course": "美股期权入门",
+    "updated": "2026-12-08",
+    "title": "用 Greeks 拆出股价、时间和波动率的影响",
+    "shortTitle": "Greeks 敏感度",
+    "summary": "从一组独立的假设敏感度出发，把股价上涨、一天流逝和 IV 下跌对每股权利金的影响分别算出来。",
+    "text": "从一组独立的假设敏感度出发，把股价上涨、一天流逝和 IV 下跌对每股权利金的影响分别算出来。\nDelta 给出股价小幅变化时权利金的初始斜率，Gamma 描述股价移动后斜率怎样改变。沿这段股价变化把斜率修正计入，二阶项就是一半 Gamma 乘股价变化的平方。这里把 Theta 记作一天过去时的权利金变化，Vega 按 IV 变化一个百分点计。固定利率、预期股息与其他输入并相加各项，样例约跌 $0.30／股，乘数 100 时约跌 $30。\n局部近似练习，股价 +$2、IV −10 个百分点、过 1 天\n敏感度 | 单位与假设值 | 每股贡献\nDelta | 股价每变 $1，权利金约变 $0.45 | +$0.90\nGamma | 股价每涨 $1，Delta 约增加 0.04 | +$0.08\nTheta | 过 1 天，权利金约变 −$0.08 | −$0.08\nVega | IV 每升 1 个百分点，权利金约变 $0.12 | −$1.20\n合计 | 四项加总，按初始参数近似 | −$0.30\n这是单独的教学假设。财报后的真实报价需要重新观察。距离到期很近、股价大幅跳动或 IV 大幅变化时，敏感度会变动，固定参数相加的误差可能较大。\n• 把 IV 由 40% 降至 30% 记成 −10 个百分点，再算 Vega 项。\n• 把 IV 变化调到零，比较此时股价和时间两部分的净作用。\n• 先保留每股单位再乘 100，最后区分近似价变与实际成交盈亏。",
+    "links": [
+      {
+        "title": "OIC｜Greeks 的单位与边界",
+        "url": "https://www.optionseducation.org/advancedconcepts/volatility-the-greeks"
+      },
+      {
+        "title": "OIC｜Vega 与波动率的百分点",
+        "url": "https://www.optionseducation.org/advancedconcepts/vega"
+      }
+    ]
+  },
+  {
+    "id": "options-spread",
+    "path": "/learn/options",
+    "course": "美股期权入门",
+    "updated": "2026-12-08",
+    "title": "少付 $200，为什么要交出一部分上涨收益？",
+    "shortTitle": "看涨价差的代价",
+    "summary": "继续用虚构的 SUN。把单买一张 $105 Call，与买入这张 Call 同时卖出一张同到期的 $115 Call 对照。看涨价差降低开仓成本，也给到期收益加上上限。",
+    "text": "继续用虚构的 SUN。把单买一张 $105 Call，与买入这张 Call 同时卖出一张同到期的 $115 Call 对照。看涨价差降低开仓成本，也给到期收益加上上限。\n买入 $105 Call 付 $500，卖出 $115 Call 收 $200，组合开仓净支出 $300。到期股价不高于 $105 时，两张合约的内在价值都是零，组合亏 $300。股价在 $105 和 $115 之间时，组合只从低行权价那张 Call 获得内在价值，在 $108 回本。股价达到 $115 后，两张合约的内在价值之差固定为每股 $10，扣掉净权利金后，组合到期净利最多 $700。\n同样看涨，两种持仓的到期净盈亏\n到期股价 | 单买 $105 Call | 卖出 $115 Call | 两腿合计\n$100 | −$500 | +$200 | −$300\n$108 | −$200 | +$200 | $0\n$110 | $0 | +$200 | +$200\n$115 | +$500 | +$200 | +$700\n$125 | +$1,500 | −$800 | +$700\n教学示例，美元计。每腿 1 张、乘数 100，两腿持有至同一到期日并按到期内在价值核算，忽略交易费用。中间一列只拆解组合中卖出腿的贡献。\n单买 Call 什么时候追平价差？\n两种持仓都持有到期，忽略费用。在哪个到期股价，两者净利相等，并且股价再涨时单买 Call 会领先？\n选项 · $110\n选项 · $115\n选项 · $117\n解析 · 价差的净利从 $115 开始固定为 $700。单买 Call 的到期盈亏是「股价减 $105，再减每股权利金 $5」乘以 100。要赚 $700，股价需到 $117。到期在 $115 时，价差仍比单买 Call 多赚 $200。\n• 把两腿的成交价分别落到账本上，核对净支出。$300 是示例净成本，实际净价会受买卖价差和成交情况影响。\n• 检查两腿标的、到期日、合约乘数和交割物是否一致，数量是否匹配。仅一腿成交，或者合约规格不匹配，到期结果就会变。\n• 短 Call 可能提前被指派，长 Call 不会因此自动行权。到期股价接近 $115 时，盘后变化、券商行权时限与指派结果可能留下单边股票仓位。",
+    "links": [
+      {
+        "title": "OIC：看涨借方价差",
+        "url": "https://www.optionseducation.org/strategies/all-strategies/bull-call-spread-debit-call-spread"
+      },
+      {
+        "title": "OCC：标准化期权风险披露",
+        "url": "https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document"
+      }
+    ]
+  },
+  {
+    "id": "options-portfolio",
+    "path": "/learn/options",
+    "course": "美股期权入门",
+    "updated": "2026-12-08",
+    "title": "持有同样 100 股，Put 和备兑 Call 分别改了什么？",
+    "shortTitle": "保护性 Put 与备兑 Call",
+    "summary": "假设每股 $100 买入 100 股 SUN。单独持有股票、另买一张 $95 Put 付 $300、备兑卖出一张 $110 Call 收 $300，三种持仓都按各自开仓的现金收支核算。",
+    "text": "假设每股 $100 买入 100 股 SUN。单独持有股票、另买一张 $95 Put 付 $300、备兑卖出一张 $110 Call 收 $300，三种持仓都按各自开仓的现金收支核算。\n保护性 Put 的净成本是 $10,300，在期权有效期内给持有人按 $95 卖出 100 股的权利。期权到期且保护得到实现时，组合价值至少 $9,500，最大损失 $800，盈亏平衡价 $103。备兑 Call 的净成本是 $9,700，权利金只缓冲最初每股 $3 的下跌，盈亏平衡价 $97。到期股价超过 $110 时，上涨收益封顶在 $1,300。若股票跌至零，备兑组合仍亏 $9,700。\n同样 100 股，三种持仓的到期净盈亏\n到期股价 | 单持股票 | 股票 + 保护性 Put | 股票 + 备兑 Call\n$80 | −$2,000 | −$800 | −$1,700\n$100 | $0 | −$300 | +$300\n$125 | +$2,500 | +$2,200 | +$1,300\n教学示例，美元计。假设均按给定价格成交且持有至期权到期，价内期权按行权或履约计算，忽略交易费用、股息和税费。\n把下跌情景再往下推\n若股价到期跌到 $60，持有 100 股的这两种组合，保护性 Put 和备兑 Call 分别亏多少？\n选项 · Put 亏 $800，备兑 Call 亏 $300\n选项 · Put 亏 $800，备兑 Call 亏 $3,700\n选项 · Put 亏 $4,300，备兑 Call 亏 $3,700\n解析 · 股票先亏 $4,000。$95 Put 的到期价值是 ($95 − $60) × 100 = $3,500，再减已付 $300，合计亏 $800。$110 Call 到期没有内在价值，备兑一方只有先前收到的 $300 来抵股票亏损，合计亏 $3,700。\n• 在 $80 和 $125 两个情景各算一次。先记股票盈亏，再加 Put 的到期价值或扣掉 Call 的到期履约差额，最后记回权利金。\n• 把 Put 的保护期限与股票实际持有期限分开核对。到期后继续持股，旧合约的卖出权已经结束。\n• 备兑的 100 股用于满足交割义务。卖出部分股票、保留空头 Call，或美式期权提前被指派，都会改变组合的持仓和风险。\n用同一张示例合约练两遍\n先把合约和到期现金流算对，再回到到期前，读懂报价变化与交割风险。\n第一遍：读条款、算到期盈亏\n读标的和到期日 → 算一张的权利金 → 算到期回本价\n用 SUN 的 $105 行权价、每股 $5 权利金和每张 100 股的乘数，算清到期股价 $108 时为什么亏 $200（忽略费用）。\n第二遍：核对未到期头寸\n看剩余时间和 IV → 核对行权与交割 → 确认平仓成交\n财报后即使股价小幅上涨，隐含波动率回落也可能让 Call 报价下跌。到期前按可成交的权利金估算平仓结果，再核对账户是否还有头寸。\n继续读定价与风险\n先用书里的定价框架复盘本页案例，再用 OCC 风险披露核对行权、保证金和交割条件。课程里的公司、价格和期限均为教学假设。",
+    "links": [
+      {
+        "title": "OIC：保护性 Put",
+        "url": "https://www.optionseducation.org/strategies/all-strategies/protective-put-married-put"
+      },
+      {
+        "title": "OIC：备兑 Call",
+        "url": "https://www.optionseducation.org/strategies/all-strategies/covered-call-buy-write"
+      },
+      {
+        "title": "查看 OCC 期权风险披露",
+        "url": "https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document"
+      },
+      {
+        "title": "《期权36课》",
+        "url": "https://www.tup.tsinghua.edu.cn/bookscenter/book_07853101.html"
+      },
+      {
+        "title": "《期权波动率与定价》",
+        "url": "https://www.mheducation.com/highered/mhp/product/option-volatility-pricing-advanced-trading-strategies-techniques-2nd-edition.html"
+      },
+      {
+        "title": "补读股票报价与订单基础",
+        "url": "https://www.wise-invest.org/articles/domestic/8iSauzix"
+      }
+    ]
+  }
+]
