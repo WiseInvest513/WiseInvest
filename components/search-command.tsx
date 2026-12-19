@@ -2,6 +2,7 @@
 
 import { useMemo, useState, useEffect, useRef } from "react";
 import {
+  BotMessageSquare,
   Calculator,
   TrendingUp,
   Coins,
@@ -248,6 +249,11 @@ const quickItems: SearchItem[] = [
     id: "quick-calendar", label: "市场关注日历", href: "/market-calendar",
     description: "按北京时间查询宏观数据和美股财报日程",
     group: "常用入口", icon: CalendarDays, searchText: "投资日历 经济日历 财报日历", priority: 60,
+  },
+  {
+    id: "quick-mcp", label: "AI 助手", href: "/mcp",
+    description: "直接提问查资料，或通过 Wise Invest MCP 接入自己的 AI",
+    group: "常用入口", icon: BotMessageSquare, searchText: "AI助手 智能助手 MCP 接入 在线试问", priority: 93,
   },
 ];
 

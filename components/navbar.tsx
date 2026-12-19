@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link, { useLinkStatus } from "next/link";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
-import { Sparkles, Calendar as CalendarIcon, Menu, X, Search, UserCircle, Crown, MessageCircleMore } from "lucide-react";
+import { BotMessageSquare, Sparkles, Calendar as CalendarIcon, Menu, X, Search, UserCircle, Crown, MessageCircleMore } from "lucide-react";
 import { AccountMenu } from "@/components/account-menu";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { WiseWordmark } from "@/components/wise-wordmark";
@@ -50,6 +50,7 @@ const navItemsAfter = [
 ];
 
 const navTextClass = "font-sans text-sm font-medium leading-5 tracking-normal";
+const assistantHint = "查教程、ETF 溢价和机构持仓";
 
 export function Navbar() {
   const [communityOpen, setCommunityOpen] = useState(false);
@@ -121,14 +122,14 @@ export function Navbar() {
         <div className="pointer-events-auto flex h-12 w-full max-w-[1400px] items-center rounded-2xl border border-slate-200/70 bg-slate-50/95 px-3 shadow-md shadow-slate-300/30 backdrop-blur-xl dark:border-slate-700/60 dark:bg-slate-800/95 dark:shadow-slate-950/60">
 
           {/* Logo */}
-          <Link href="/" aria-label="Wise Invest 首页" data-site-brand prefetch={true} className="flex items-center gap-2 px-2 shrink-0 max-[479px]:gap-1.5 max-[479px]:px-0">
+          <Link href="/" aria-label="Wise Invest 首页" data-site-brand prefetch={true} className="flex min-w-0 items-center gap-2 px-2 max-[519px]:mr-2 max-[479px]:px-0">
             <img
               src="/wise-invest-icon.svg?v=orbit-c1"
               alt=""
               aria-hidden="true"
-              className="h-7 w-7 shrink-0 rounded-[7px] max-[360px]:h-6 max-[360px]:w-6"
+              className="hidden min-[480px]:block h-7 w-7 shrink-0 rounded-[7px]"
             />
-            <WiseWordmark />
+            <WiseWordmark className={styles.wordmark} />
           </Link>
 
           <div className="w-px h-5 bg-slate-200 dark:bg-slate-700 mx-2 shrink-0 hidden xl:block" />
@@ -199,6 +200,18 @@ export function Navbar() {
                 <MessageCircleMore size={16} aria-hidden="true" />加入群聊
               </button>
             </div>
+            <Link
+              href="/mcp"
+              prefetch={false}
+              className={styles.assistant}
+              aria-label="AI 助手"
+              aria-current={isActive("/mcp") ? "page" : undefined}
+              title={assistantHint}
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              <BotMessageSquare size={17} aria-hidden="true" />
+              <span>AI<span className="max-[359px]:hidden"> 助手</span></span>
+            </Link>
             <button
               className={cn(styles.tool, "inline-flex xl:hidden")}
               onClick={() => setMobileMenuOpen(v => !v)}
@@ -228,6 +241,11 @@ export function Navbar() {
       {mobileMenuOpen && (
         <div id="mobile-navigation" className="xl:hidden fixed top-[64px] left-0 right-0 z-40 mx-3 mt-1 max-h-[calc(100dvh-80px)] overflow-y-auto rounded-2xl border border-slate-200/70 dark:border-slate-700/60 bg-white/95 dark:bg-slate-800/95 backdrop-blur-xl shadow-lg">
           <div className="py-2">
+            <Link href="/mcp" prefetch={false} className={styles.assistantMenu}
+              aria-current={isActive("/mcp") ? "page" : undefined} onClick={() => setMobileMenuOpen(false)}>
+              <BotMessageSquare size={19} aria-hidden="true" />
+              <span>AI 助手<small>{assistantHint}</small></span>
+            </Link>
             {navItemsBefore.map(item => (
               <Link
                 key={item.href}

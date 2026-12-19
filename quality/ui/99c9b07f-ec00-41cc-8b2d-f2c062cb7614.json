@@ -1,0 +1,52 @@
+{
+  "version": 2,
+  "skill": "25c2d6fd915aec4056881c583c45dcda90e1df3073e6e90ef38f70d735aaaca8",
+  "plan": {
+    "route": "/mcp",
+    "scene": "tool",
+    "reference": "app/tools/page.tsx",
+    "files": [
+      "components/navbar.tsx",
+      "components/navbar.module.css",
+      "components/search-command.tsx",
+      "app/mcp/workbench.tsx"
+    ],
+    "focus": "在搜索旁认出 AI 助手，进入后直接提问查教程和行情，了解原始资料与自己的 AI 综合回答的区别。",
+    "action": "从顶栏或搜索结果直达原有试问区，查看命中资料和出处。接入我的 AI 通过页内链接进入配置，浏览器可以返回。",
+    "palette": "沿用白色导航与深墨文字，助手用小面积品牌蓝和淡蓝选中态，试问区以查资料为主要操作。",
+    "artwork": "用对话机器人线性图标标识入口，试问页沿用 AI 分类图标，说明和搜索结果不加装饰图。",
+    "mobile": "先保留导航的品牌、会员、菜单和账户，窄屏压缩助手入口，菜单中给出完整名称和用途。首屏直接看到问题输入与查资料按钮。",
+    "secondReference": "components/directory-intro.tsx"
+  },
+  "observations": {
+    "hierarchy": "桌面在加入群聊和搜索之间看到 AI 助手，点入后先看到免费、免登录和只读说明，试问框已填入「ETF 溢价怎么看？」，下方列出五组示例。",
+    "colors": "顶栏由品牌蓝字和浅蓝选中背景标识助手，查资料按钮为蓝底白字，服务已连接用绿字和勾号。深色下入口文字、资料说明和焦点轮廓清晰。",
+    "graphics": "桌面入口用小号对话机器人，手机顶栏保留文字，展开菜单里有同一图标与用途。页面继续用 AI 分类图标，示例按内容分色。",
+    "responsive": "1440 与 390 下标题和试问框都在首屏，手机文字标识保留，查资料排到输入下方。320 深色下顶栏简写 AI，展开菜单首行可见完整名称和单行提示，未出现横滚。",
+    "interaction": "键盘从投资工具箱顶栏打开 /mcp，手机验证顶栏直达和菜单关闭。全站搜索 AI助手、AI 助手、MCP 都命中同一入口。ETF 溢价检索显示章节、问答及行情链接，OKX 转到 Bitget 命中对应教程。点接入我的 AI 定位到配置，切换 Claude Code 后可以返回。",
+    "comparison": "与投资工具箱同宽实拍对照，保留 DirectoryIntro 图标、简介、右侧操作和手机上下排布。助手首屏紧跟提问框和原始资料说明，工具箱对应位置按分类展示工具，便于两种任务分别直达。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "hash": "0024bf2d56f29996e2fd23096dcd3bb80c377ef61c5cf01346c2b0a7d92341c7"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "0cb5d7412de220fb2e4253501b4d233738636f7c18b66dc6ff60df77f01bb0f8"
+    },
+    "dark": {
+      "width": 1440,
+      "height": 900,
+      "hash": "f9346f2c9b6d20fd22cff3791fc67014576e6f8fbd6241c456d9ca145f0c1218"
+    }
+  },
+  "files": {
+    "components/navbar.tsx": "4ef755936ced03f862026303533c4c6b199fcc07b1e3e23cefb0d6360d57f8ce",
+    "components/navbar.module.css": "75ba5d0d78dfafd54f3279b78514719540bbc7c0c1956a8fab189a9ec70a4075",
+    "components/search-command.tsx": "57a69cf9288513af473fcdea88e0c3cc1790d5de6bf3663ef37295b92b6388bc",
+    "app/mcp/workbench.tsx": "059bc31c9dd40451dce9e14ab72e1410f0d7f70fbe0ef32196fb8f8cea7bf924"
+  }
+}

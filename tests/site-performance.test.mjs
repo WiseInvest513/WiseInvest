@@ -186,6 +186,15 @@ test('navbar panels are deferred until requested and retain state after closing'
   assert.equal(panels.has('EventCalendar'), false, 'the market calendar no longer loads from the global navigation');
   assert.equal(nodes(tree).some(node => node.props?.title === '重要事件日历'), false);
 
+  const assistant = nodes(tree).find(node => node.props?.['aria-label'] === 'AI 助手');
+  assert.equal(assistant.props.href, '/mcp');
+  assert.equal(assistant.props.prefetch, false, 'defer the assistant workbench until requested');
+  nodes(tree).find(node => node.props?.['aria-controls'] === 'mobile-navigation').props.onClick();
+  const menu = nodes(render()).find(node => node.props?.id === 'mobile-navigation');
+  nodes(menu).find(node => node.props?.href === '/mcp').props.onClick();
+  tree = render();
+  assert.equal(nodes(tree).some(node => node.props?.id === 'mobile-navigation'), false);
+
   const search = panels.get('SearchCommand');
   assert.ok(search);
   assert.equal(typeof search.options.loading, 'function');

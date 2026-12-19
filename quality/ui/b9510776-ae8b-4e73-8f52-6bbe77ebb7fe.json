@@ -1,0 +1,50 @@
+{
+  "version": 2,
+  "skill": "25c2d6fd915aec4056881c583c45dcda90e1df3073e6e90ef38f70d735aaaca8",
+  "plan": {
+    "route": "/mcp",
+    "scene": "tool",
+    "reference": "app/tools/page.tsx",
+    "files": [
+      "app/mcp/page.tsx",
+      "app/mcp/workbench.tsx",
+      "app/mcp/mcp.module.css"
+    ],
+    "focus": "首次进入时先识别 Wise Invest MCP 服务地址，默认用一句可复制的 Codex 指令完成接入引导，接着核对带出处的提问效果。",
+    "action": "复制指令到客户端后按提示核实接入，切换三个问题并对比回答，用相同问题查询原始资料，页尾展开 MCP 常见问题。",
+    "palette": "保留白纸与浅蓝画布，品牌蓝只强调当前客户端与复制主操作，比较图左边用灰色、右边用蓝色区分资料来源。",
+    "artwork": "沿用 AI 主题图与客户端小图标，用可切换的左右对照图展示同一问题的普通回答和结合两站资料的回答，提供可查出处。",
+    "mobile": "先展示地址和操作，客户端选择换行，完整指令可复制。对比区在窄屏先显示接入前再显示接入后，原有试问和常见问题放在下方。",
+    "secondReference": "app/learning-page.tsx"
+  },
+  "observations": {
+    "hierarchy": "首屏先是「接入你的 AI」、MCP 服务地址和客户端选择。默认显示能发给 Codex 的整句话，手动配置折叠。第二步才展示示例，网页试查后是十条 MCP 常见问题。",
+    "colors": "浅蓝底承载接入指令，品牌蓝实心按钮只用于复制给 Codex，复制地址与查看示例为次级文字。对比图左侧中性灰、右侧淡蓝，深色模式下标题、引用和控件仍有区分。",
+    "graphics": "保留 AI 分类图标。两栏之间用箭头表示同一问题接入前后的回答差异，右栏给出具体例子和出处。切换英伟达、纳指、资金安全时问题、回答和来源一同变化。",
+    "responsive": "1440 桌面能同时看到接入操作与首组左右对照。390 手机首屏看到完整指令和主操作，320 下长地址自然换行，客户端两列排列。手机图由上往下读，平板和深色模式没有横向溢出。",
+    "interaction": "校验四个客户端的复制文本和正式网址，临时 Codex 配置可读回服务。三个示例点「查看这题的资料」后均返回对应结果，网页查询失败可重试。核对手动配置展开、页面锚点、键盘打开常见问题。",
+    "comparison": "对照同宽的投资工具箱，保留图标、横向简介、浅色边界和手机顺序。这里把地址与客户端合在简介下方，避免点击后再跳转。借用学习页按顺序解释问题的处理，在示例处提供双栏对读和实际检索。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "hash": "f97eeb6d8a016908644508e2ab81e28236d8b682dd02fea4fa011aae2ecd1d3d"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "0582e3017b1c40e00b8ce359673ff9188bcde3770a781385556c43b1172e0d18"
+    },
+    "dark": {
+      "width": 1440,
+      "height": 900,
+      "hash": "0b7263214d71512b5af958a475c2c641ae827b9a597bffb3fba00283c85449ff"
+    }
+  },
+  "files": {
+    "app/mcp/page.tsx": "6c59280ec917705f3d8c6ae8cfa7994103646be77a3915229bafacf9e3462114",
+    "app/mcp/workbench.tsx": "97fef0933f0d353caac54bef836af287f5a1e5a98c8f97976eac394f5a923b07",
+    "app/mcp/mcp.module.css": "d5e1136fccb3a003cc32651d38504f00024bb8c3860759bafb905a4f327941b9"
+  }
+}

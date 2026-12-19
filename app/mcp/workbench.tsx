@@ -166,7 +166,6 @@ const groupIds = [
   ["get_company", "compare_companies", "get_industry_chain", "get_crypto_market", "get_market_calendar", "get_market_news"],
   ["calculate_investment", "search_wise", "search_wealth_library"],
 ];
-const firstQuestion = "2026 年有哪些出入金方式？C2C 安不安全？";
 const localHref = (url: string) => url.replace(/^https:\/\/www\.wise-invest\.org\//, "/");
 const external = { target: "_blank", rel: "noopener noreferrer" };
 function Reference({ title, url }: { title: string; url: string }) {
@@ -354,9 +353,83 @@ function samplesFor(index: number, catalog: Tool[]): Sample[] {
   });
 }
 
-function Questions({ catalog, protocol }: { catalog: Tool[]; protocol: string }) {
+const comparisons = [
+  {
+    id: "nvidia", label: "英伟达下跌", icon: ChartNoAxesCombined,
+    question: "英伟达最近为什么下跌？请对照财报和快讯，标明日期，区分事实和推测。",
+    general: "可能是市场情绪转弱，也可能是投资者担心估值偏高。可以关注下一份财报。",
+    headline: "历史示例 · 营收增长，毛利率却下滑",
+    answer: "英伟达在 2024 年 8 月 28 日披露，季度营收环比增长 15%，但 GAAP 毛利率从 78.4% 降到 75.1%。投资者可能担心盈利空间收窄。要判断最近的跌因，还得核对这次下跌前的财报和快讯。",
+  },
+  {
+    id: "nasdaq", label: "投资纳斯达克", icon: Layers3,
+    question: "我想投资纳斯达克 100，场外基金和场内 ETF 怎么选？请对照申购限额和溢价，注明日期。",
+    general: "可以考虑跟踪纳斯达克 100 的指数基金。场内交易方便，场外适合定投，选择时比较费率和风险。",
+    headline: "场外看能买多少，场内看多付多少",
+    answer: "场外看对应份额的渠道限额和更新日。场内以 513100 为例，假设同日净值 1 元、收盘价 1.05 元，溢价就是 5%，买 1,000 份比净值多付 50 元。若价格与净值日期不同，要标明是跨日比较。",
+  },
+  {
+    id: "safety", label: "资金安全", icon: ShieldCheck,
+    question: "C2C 卖币时，买家发了转账截图，我的银行账户还没到账。现在能放币吗？该怎么核实？",
+    general: "交易时要留意资金安全，选择信誉良好的交易对手，保存聊天记录，有问题及时联系客服。",
+    headline: "只有截图，先别放币",
+    answer: "以 OKX 的卖单为例，买家标记「已付款」后，先打开自己的银行 App 查实际入账，再核对金额和付款人姓名。未到账或姓名不符，保留订单和聊天记录，在原订单内申请协助。",
+  },
+] as const;
+
+type ComparisonSources = Record<(typeof comparisons)[number]["id"], { title: string; url: string }[]>;
+
+function Examples({ sources, onTry, disabled }: {
+  sources: ComparisonSources; onTry: (query: string) => void; disabled: boolean;
+}) {
+  const [selected, select] = useState(0);
+  const example = comparisons[selected];
+  return <section id="examples" className={styles.compare}>
+    <div className={styles.heading}>
+      <h2><span className={styles.step}>2</span>接入后，可以这样问</h2>
+      <div className={styles.topics} role="group" aria-label="选择提问场景">
+        {comparisons.map(({ id, label, icon: Icon }, i) => <button key={id} type="button"
+          aria-pressed={selected === i} onClick={() => select(i)}>
+          <Icon size={16} aria-hidden />{label}
+        </button>)}
+      </div>
+    </div>
+    <div className={styles.questionLine}>
+      <MessagesSquare size={19} aria-hidden />
+      <p>{example.question}</p>
+      <CopyButton text={"请用 Wise Invest MCP 查一下，" + example.question + "请附上资料出处。"} label="复制问题" />
+    </div>
+    <figure aria-live="polite" className={styles.figure}>
+      <div className={styles.comparison}>
+        <div className={styles.before}>
+          <h3><MessagesSquare size={17} aria-hidden />接入前<span>一般回答</span></h3>
+          <p>{example.general}</p>
+        </div>
+        <span className={styles.bridge} aria-hidden><ArrowRight size={16} /></span>
+        <div className={styles.after}>
+          <h3><PlugZap size={17} aria-hidden />接入后<span>结合 Wise 资料</span></h3>
+          <strong>{example.headline}</strong>
+          <p>{example.answer}</p>
+          <div className={styles.sources}>
+            {sources[example.id].map(source => <Reference key={source.url} {...source} />)}
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <small>同一问题的回答示例，实际结果取决于所用模型和可查资料。</small>
+        <button className={styles.quiet} type="button" disabled={disabled} onClick={() => onTry(example.question)}>
+          查看这题的资料 <ArrowDown size={15} aria-hidden />
+        </button>
+      </figcaption>
+    </figure>
+  </section>;
+}
+
+function Questions({ catalog, protocol, sources, failed, onRetry }: {
+  catalog: Tool[]; protocol: string; sources: ComparisonSources; failed: boolean; onRetry: () => void;
+}) {
   const [index, select] = useState(0);
-  const [query, setQuery] = useState(firstQuestion);
+  const [query, setQuery] = useState("ETF 溢价怎么看？");
   const [result, setResult] = useState<{ value: ToolResult; research: boolean }>();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -386,14 +459,26 @@ function Questions({ catalog, protocol }: { catalog: Tool[]; protocol: string })
       if (pending.current === controller) setBusy(false);
     }
   }
-  return <section id="tools" className={styles.stage}>
+  return <>
+  <Examples sources={sources} onTry={ask} disabled={!protocol} />
+  <section id="tools" className={styles.stage}>
+    <div className={styles.heading}>
+      <h2><FileSearch size={19} aria-hidden />在网页试查资料</h2>
+      <div className={styles.status}>
+        <button type="button" onClick={onRetry} disabled={!protocol && !failed} data-ok={!!protocol}
+          title="重新检查网页查询服务" aria-live="polite">
+          {protocol ? <CircleCheck size={15} aria-hidden /> : <RefreshCw size={14} aria-hidden />}
+          {protocol ? "网页查询可用" : failed ? "网页查询异常，点击重试" : "正在检查网页查询…"}
+        </button>
+      </div>
+    </div>
     <form ref={form} onSubmit={e => { e.preventDefault(); void ask(query); }}>
       <div className={styles.heading}>
-        <h2><MessagesSquare size={20} aria-hidden />试着问一句</h2>
+        <label htmlFor="wise-query">输入问题，或选下方示例</label>
         <CopyButton text={query.trim()} label="复制提问" />
       </div>
       <div className={styles.ask}>
-        <textarea aria-label="你的问题" value={query} rows={2} maxLength={240}
+        <textarea id="wise-query" aria-label="你的问题" value={query} rows={2} maxLength={240}
           placeholder="输入问题，例如券商开户要准备哪些材料？"
           onKeyDown={e => {
             if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
@@ -409,7 +494,7 @@ function Questions({ catalog, protocol }: { catalog: Tool[]; protocol: string })
           {busy ? "查询中…" : "查资料"}
         </button>
       </div>
-      <small>这里展示两站查到的原始资料，接入 AI 后可让它综合回答。请勿输入账号、证件号或验证码。</small>
+      <small>这里直接显示检索结果和出处，完整回答由你接入的 AI 整理。请勿输入账号、证件号或验证码。</small>
     </form>
     {error && <p className={styles.error} role="alert">{error}</p>}
     <div aria-live="polite" aria-busy={busy}>
@@ -417,7 +502,7 @@ function Questions({ catalog, protocol }: { catalog: Tool[]; protocol: string })
     </div>
     <div className={styles.group}>
       <div className={styles.heading}>
-        <h2><CirclePlay size={20} aria-hidden />可以这样问</h2>
+        <h3><CirclePlay size={18} aria-hidden />更多提问示例</h3>
         <div className={styles.examples} role="group" aria-label="示例问题分类">
           {groups.map((g,i) => <button type="button" key={g} aria-pressed={i === index} onClick={() => select(i)}>{g}</button>)}
         </div>
@@ -430,7 +515,8 @@ function Questions({ catalog, protocol }: { catalog: Tool[]; protocol: string })
         </button>)}
       </div>
     </div>
-  </section>;
+  </section>
+  </>;
 }
 
 const clients = [
@@ -463,50 +549,68 @@ const clients = [
 function Setup({ endpoint }: { endpoint: string }) {
   const [index, select] = useState(0);
   const client = clients[index];
-  const code = endpoint ? client.config(endpoint) : "";
-  const test = "请用 Wise Invest 查一下，" + firstQuestion + "请附上教程、资金地图和适用条件。";
-  return <section id="setup" className={styles.setup}>
-    <div className={styles.heading}>
-      <h2><BookOpen size={21} aria-hidden />接入教程</h2>
-      <a target="_blank" rel="noopener noreferrer" href={client.docs}>{client.name} 官方文档 <ArrowUpRight size={14} aria-hidden /></a>
-    </div>
-    <div className={styles.address}>
-      <PlugZap size={18} aria-hidden /><span>服务地址</span><code>{endpoint || "/api/mcp"}</code>
-      <CopyButton text={endpoint} label="复制地址" primary />
-    </div>
-    <div className={styles.tabs} role="group" aria-label="选择客户端">
-      {clients.map(({ name, icon: Icon },i) => <button key={name} type="button" aria-pressed={i === index} onClick={() => select(i)}>
-        <Icon size={16} aria-hidden />{name}
-      </button>)}
-    </div>
-    <div className={styles.guide}>
-      <div>
-        <h3><span>1</span>添加 {client.name} 配置</h3>
-        <p>{client.step}</p>
-        <div className={styles.code}>
-          <div><code>{client.path}</code><CopyButton text={code} label={index === 1 ? "复制命令" : "复制配置"} /></div>
-          <pre>{code || "正在读取服务地址…"}</pre>
+  const isCodex = client.name === "Codex";
+  const instruction = `请把 ${endpoint} 作为 Streamable HTTP 服务接入 Codex，命名为 wise-invest，保留其他 MCP 配置，并验证能否调用 search_wise。`;
+  const command = "codex mcp add wise-invest --url " + endpoint;
+  return <section id="setup" aria-label="接入 Wise Invest MCP">
+    <DirectoryIntro title="AI 助手" icon={articleCategoryIcons.ai} meta="Wise Invest MCP"
+      description="用自己的 AI 查 Wise Invest 教程和 WiseTicks 数据。免费只读，无需密钥。">
+      <div className={styles.setup}>
+        <div className={styles.heading}>
+          <h2><span className={styles.step}>1</span>接入你的 AI</h2>
+          <a href="#examples">看提问示例 <ArrowDown size={15} aria-hidden /></a>
+        </div>
+        <div className={styles.address}>
+          <span><PlugZap size={16} aria-hidden />MCP 服务地址</span>
+          <code>{endpoint}</code>
+          <CopyButton text={endpoint} label="复制地址" />
+        </div>
+        <div className={styles.tabs} role="group" aria-label="选择客户端">
+          {clients.map(({ name, icon: Icon },i) => <button key={name} type="button" aria-pressed={i === index} onClick={() => select(i)}>
+            <Icon size={16} aria-hidden />{name}
+          </button>)}
+        </div>
+        <div key={client.name} className={styles.guide}>
+          {isCodex && <>
+            <h3>把这句话发给 Codex</h3>
+            <div className={styles.instruction}>
+              <p>{instruction}</p>
+              <CopyButton text={instruction} label="复制给 Codex" primary />
+            </div>
+            <p className={styles.verify}><CircleCheck size={16} aria-hidden />
+              <span>配置后新建对话，发送下方示例。看到 <code>search_wise</code> 返回资料，就接入成功了。</span>
+            </p>
+          </>}
+          <details open={!isCodex}>
+            <summary>{isCodex ? "手动接入 Codex" : client.name + " 接入步骤"}</summary>
+            {isCodex && <>
+              <p>已安装 Codex CLI 时，可以在终端执行这条命令。也可以直接编辑配置文件，两种方式任选其一。</p>
+              <div className={styles.code}>
+                <div><code>终端</code><CopyButton text={command} label="复制命令" /></div>
+                <pre>{command}</pre>
+              </div>
+            </>}
+            <p>{client.step}</p>
+            <div className={styles.code}>
+              <div><code>{client.path}</code><CopyButton text={client.config(endpoint)} label={client.name === "Claude Code" ? "复制命令" : "复制配置"} /></div>
+              <pre>{client.config(endpoint)}</pre>
+            </div>
+            <p>{client.verify}首次调用时，按客户端提示确认工具权限。</p>
+          </details>
+          <a className={styles.docs} {...external} href={client.docs}>{client.name} 官方文档 <ArrowUpRight size={14} aria-hidden /></a>
         </div>
       </div>
-      <div>
-        <h3><span>2</span>确认工具已启用</h3>
-        <p>{client.verify}首次调用时，按客户端提示确认工具权限。</p>
-        <h3><span>3</span>发送第一条提问</h3>
-        <p>{test}</p>
-        <div className={styles.check}><CopyButton text={test} label="复制测试问题" /><small>看回答是否列出相关教程、风险和出处。</small></div>
-      </div>
-    </div>
+    </DirectoryIntro>
   </section>;
 }
 
-export function Workbench({ catalog }: { catalog: Tool[] }) {
-  const [endpoint, setEndpoint] = useState("");
+export function Workbench({ catalog, endpoint, sources }: {
+  catalog: Tool[]; endpoint: string; sources: ComparisonSources;
+}) {
   const [retry, setRetry] = useState(0);
   const [connection, setConnection] = useState("");
   const [failed, setFailed] = useState(false);
-  const local = /^http[s]?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:|\/)/.test(endpoint);
   useEffect(() => {
-    setEndpoint(window.location.origin + "/api/mcp");
     setFailed(false);
     setConnection("");
     const abort = new AbortController();
@@ -525,18 +629,8 @@ export function Workbench({ catalog }: { catalog: Tool[] }) {
   }, [retry]);
 
   return <>
-    <DirectoryIntro title="Wise Invest MCP" icon={articleCategoryIcons.ai} meta="免费 · 免登录 · 只读"
-      description="连接一次，查 Wise Invest 教程和资金地图，核对 WiseTicks 行情与持仓。"
-      actions={<a href="#setup"><PlugZap size={17} aria-hidden />接入我的 AI <ArrowDown size={15} aria-hidden /></a>} />
-    <div className={styles.status}>
-      <button type="button" onClick={() => setRetry(n => n + 1)} disabled={!connection && !failed} data-ok={!!connection}
-        title="重新检查服务连接" aria-live="polite">
-        {connection ? <CircleCheck size={15} aria-hidden /> : <RefreshCw size={14} aria-hidden />}
-        {connection ? "服务已连接" : failed ? "连接异常，点击重试" : "正在检查连接…"}
-      </button>
-      {local && <small>本机预览，仅同一台电脑可连接</small>}
-    </div>
-    <Questions catalog={catalog} protocol={connection} />
     <Setup endpoint={endpoint} />
+    <Questions catalog={catalog} protocol={connection} sources={sources}
+      failed={failed} onRetry={() => setRetry(n => n + 1)} />
   </>;
 }
