@@ -218,24 +218,25 @@ export const channelBenefitPolicies: Record<string, ChannelBenefitPolicy[]> = {
   // Add only verified monthly extras here; the permanent rebate is combined automatically.
   "Binance 币安": [], Bitget: [], "OKX 欧易": [], Gate: [],
   "致富证券": [{
-    id: "chief-2026-12", updatedAt: "2026-12-06", startsOn: "2026-12-01", endsOn: "2026-12-31",
+    id: "chief-2026-12", updatedAt: "2026-12-21", startsOn: "2026-12-01", endsOn: "2026-12-31",
     wealth: {
       term: "short", mode: "入金留存",
-      condition: "开户后 30 天内净入金 1 万或 10 万港币，留存 30 天",
-      reward: "约 HK$388 / 1,288", rewardNote: "券面值",
+      condition: "开户后 30 天内净入金 1 万港币，留存 30 天，三个市场各满 10 笔有效交易",
+      reward: "最高 HK$888", rewardNote: "1 万档股票现金券",
       tiers: [
-        { label: "仅开户", value: "约 HK$100", detail: "活动期内符合条件的个人新客成功开户，获得一张约 100 港币的股票券。" },
-        { label: "净入金 1 万港币", value: "约 HK$388", detail: "开户股票券约 100 港币，加上 88 港币入金券和 200 港币留存券。须留存 30 天。" },
-        { label: "净入金 10 万港币", value: "约 HK$1,288", detail: "足额留存 30 天并满足两档条件，入金券 88 + 300，留存券 200 + 600，另加约 100 港币开户股票券。" },
+        { label: "开户礼", value: "约 HK$100", detail: "12 月符合条件的新客成功开立个人投资账户，可获一张 SpaceX 股票券。下列各档单算股票现金券，均未计入开户礼。" },
+        { label: "净入金 1 万港币", value: "HK$288–888", detail: "入金券 88 港币，留存 30 天再得 200 港币。美股、港股、美股期权各自满 10 笔有效交易，每项加 200 港币。达标一项合计 488，两项 688，三项 888。另有约 100 港币开户股票券。" },
+        { label: "净入金 10 万港币", value: "HK$1,188–1,788", detail: "满足两档入金和 30 天留存条件，累计入金券 388 港币、留存券 800 港币。三类交易全部达标可再得 600 港币，开户股票券另计。" },
       ],
     },
     sourceLabel: "致富官方开户活动", sourceHref: "https://www.chiefgroup.com.hk/cn/account/Index",
     benefits: {
       title: "12 月迎新奖励", period: "2026.12.01—12.31",
-      summaryText: "开户后 30 天内净入金 1 万港币并留存 30 天，三项券合计约 HK$388",
+      summaryText: "开户后 30 天内净入金 1 万港币并留存 30 天得 HK$288，加上三个市场各 10 笔有效交易，合计最高 HK$888 股票现金券",
       items: [
-        { value: "约 HK$388", label: "1 万港币档", condition: "活动期开户，30 天内净入金 1 万港币并留存 30 天：约 100 股票券＋88 入金券＋200 留存券。" },
+        { value: "最高 HK$888", label: "1 万港币档股票现金券", condition: "开户后 30 天内净入金 1 万港币得 88，留存 30 天再得 200。美股、港股、美股期权各满 10 笔有效交易，每项加 200 港币，三项可叠加。" },
       ],
+      note: "新客另享约 100 港币开户股票券。交易任务截至 2027 年 1 月 31 日 23:59。",
       detailsHref: `${decemberArticle}#h-2`,
     },
   }],

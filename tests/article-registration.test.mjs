@@ -169,12 +169,29 @@ test('Chief invitations use the same code in the catalogs, copy button, benefits
 test('Chief December card features the 10,000 HKD tier and voucher breakdown', () => {
   const html = render({ title: '注册 致富证券 账户', syncChannel: true });
   const section = plainText(benefitSection(html));
-  assert.match(section, /约 HK\$388/);
+  assert.match(section, /最高 HK\$888.*1 万港币档股票现金券/);
   assert.doesNotMatch(section, /HK\$1,288|Wise 渠道美股权益/);
   assert.match(section, /30 天内净入金.*留存 30 天/);
-  assert.match(section, /100 股票券.*88 入金券.*200 留存券/);
+  assert.match(section, /净入金 1 万港币得 88.*留存 30 天再得 200/);
+  assert.match(section, /美股、港股、美股期权各满 10 笔有效交易.*每项加 200 港币.*三项可叠加/);
+  assert.match(section, /另享约 100 港币开户股票券.*2027 年 1 月 31 日 23:59/);
   assert.equal(benefitItems(html).length, 1);
   assert.doesNotMatch(section, /英伟达|留存 60 天/);
+});
+
+test('Chief welcome offer separates the opening voucher from 1万 tier trading rewards', () => {
+  const policy = channelBenefitPolicies['致富证券'].find(p => p.id === 'chief-2026-12');
+  const tier = policy.wealth.tiers.find(t => t.label === '净入金 1 万港币');
+  assert.equal(tier.value, 'HK$288–888');
+  const guide = fs.readFileSync(path.join(root, 'content/articles/broker/致富/zhifu.md'), 'utf8');
+  const rewards = guide.split('## 四、')[1].split('## 五、')[0];
+  for (const markets of [0, 1, 2, 3]) {
+    const amount = 88 + 200 + markets * 200;
+    assert.ok(rewards.replaceAll('**', '').includes(`| ${markets * 200} 港币 | ${amount} 港币 |`));
+  }
+  assert.match(rewards, /988 港币/);
+  assert.match(rewards, /chief-december-original\.jpg/);
+  assert.doesNotMatch(guide, /7\.webp|英伟达股票奖赏|留存.{0,3}60 天/);
 });
 
 test('Ant Bank Macau invitation card uses exclusive invitation copy after March 2026 gift samples expired', () => {
@@ -268,14 +285,14 @@ test('published OKX and Bybit text and channel links use the confirmed WISE6666 
 
 test('Shanghai admission deadlines expire without changing existing participants’ task windows', () => {
   assert.equal(channelBenefitDate(new Date('2026-12-31T16:00:00Z')), '2027-01-01');
-  assert.match(getChannelBenefits('致富证券', new Date('2026-12-31T15:59:59Z')).summaryText, /388/);
+  assert.match(getChannelBenefits('致富证券', new Date('2026-12-31T15:59:59Z')).summaryText, /288.*888/);
   const after = getChannelBenefits('致富证券', new Date('2026-12-31T16:00:00Z'));
-  assert.doesNotMatch(JSON.stringify(after.items), /388|1288/);
+  assert.doesNotMatch(JSON.stringify(after.items), /288|388|888|1288/);
   assert.match(after.period, /结束/);
   assert.match(after.note, /已参与者按原活动规则/);
   assert.match(getChannelBenefits('BIT', new Date('2027-01-03T15:59:59Z')).summaryText, /1,500/);
   assert.doesNotMatch(JSON.stringify(getChannelBenefits('BIT', new Date('2027-01-03T16:00:00Z')).items), /1,500/);
-  assert.doesNotMatch(JSON.stringify(getChannelBenefits('致富证券', new Date('2026-11-30T04:00:00Z'))), /388/);
+  assert.doesNotMatch(JSON.stringify(getChannelBenefits('致富证券', new Date('2026-11-30T04:00:00Z'))), /288|388|888/);
 });
 
 test('monthly archives stay on their version while evergreen cards move to the new policy', () => {
@@ -345,7 +362,7 @@ test('one monthly exchange update reaches the brand card, both catalogs and foot
 
 test('December cards each show one curated reward and a partner-specific VIP application', () => {
   const cases = [
-    ['致富证券', 'chief-securities', '约 HK$388'],
+    ['致富证券', 'chief-securities', '最高 HK$888'],
     ['腾达证券', 'tengda-securities', '1／2／4 股'],
     ['复星证券', 'fosun-securities', 'HK$188'],
     ['BIT', 'bit-securities', '$50／100／200'],
