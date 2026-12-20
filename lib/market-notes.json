@@ -2620,5 +2620,154 @@
       }
     ],
     "recordedAt": "2026-12-19T00:49:14.736Z"
+  },
+  {
+    "date": "2026-12-21",
+    "event": "纳斯达克100指数年度调仓后首次开盘",
+    "stage": "preview",
+    "slug": "nasdaq-100-rebalance-2026",
+    "author": "WiseInvest",
+    "tags": [
+      "宏观",
+      "纳斯达克100",
+      "QQQ",
+      "Anthropic",
+      "CoreWeave"
+    ],
+    "title": "纳指 100 调仓前，CoreWeave 将被调出，涨幅为何反超 Anthropic？",
+    "summary": "完整名单公布后的一周，CoreWeave 涨了 36.22%，比即将加入的 Anthropic 多涨 8.74 个百分点。把两只股票和一笔 1 万美元的 QQQ 放在一起看，周一该核对哪些数字？",
+    "intro": "哈喽大家好，我是 Wise。\n\n北京时间 12 月 21 日晚 10 点半，纳斯达克 100 指数将迎来年度调仓后的第一次常规开盘。新名单在开盘前生效。如果你持有跟踪这个指数的 ETF，比如景顺的 QQQ，这次换股会给你带来一个新问题。以后 Anthropic 每涨跌 1%，你的账户会跟着变动多少？\n\n我先翻了两家公司的股价。只看 12 月 18 日星期五，新加入的 Anthropic 涨得更多。把起点往前挪到完整名单公布前的收盘，跑在前面的却是即将调出的 CoreWeave。为什么换一个起点，结论就反过来了？",
+    "sections": [
+      {
+        "heading": "名单公布后，哪一天拉开了两只股票的差距？",
+        "paragraphs": [
+          "美东时间 12 月 16 日星期三，两只股票的周内涨幅换了次序。当天 CoreWeave（CRWV）从前一日的 41.24 美元涨到 47.16 美元，涨幅 14.35%。同一天，Anthropic（ANT）只涨了 1.69%。到周五，ANT 当天涨了 12.78%，CRWV 涨了 7.56%。这一天 ANT 追回了部分差距，全周仍落后 8.74 个百分点。",
+          "我把起点放在美东 12 月 11 日收盘，因为纳斯达克当天晚上 8 点才发布完整名单。到 18 日收盘，CRWV 从 40.75 美元涨到 55.51 美元，ANT 从 121.64 美元涨到 155.07 美元，QQQ 从 640.57 美元涨到 677.90 美元。按同一段时间算，两只股票都跑赢了基金。",
+          "这里有个容易忽略的时间差。早在 12 月 3 日，纳斯达克就单独宣布 ANT 将按快速纳入规则进指数。到完整名单公布时，市场已经有一周多的时间消化这件事。用 11 日作起点，能比较两只股票这一周的表现，却会漏掉 ANT 刚获确认时的交易。"
+        ]
+      },
+      {
+        "heading": "调出指数，为什么仍然有人愿意买？",
+        "paragraphs": [
+          "我的一个猜想是，有些投资者更在意 CoreWeave 能否借到钱，把签下的算力订单变成收入。12 月 14 日，CoreWeave 宣布落实一笔 43 亿美元的贷款额度，有长期客户合同支持，公司可以分期提款。",
+          "公司披露这笔融资的隐含收益率为 7.4%，比三季度末全部债务的加权平均成本 7.9% 低了 0.5 个百分点。对于借钱建算力设施的企业，能否以较低的成本把项目建完，直接影响交付后能留下多少钱。新贷款按浮动利率计价，提款也有先后，这半个百分点只说明两种融资成本的差距，已有债务还按各自的条款付息。",
+          "这给了我一个值得跟进的解释，但当天 CRWV 收盘还跌了 2.94%，两天后才大涨。同期 QQQ 也在反弹。要验证融资条件是否真的改善，我会翻下一份财报，查实际提款、整体债务成本和利息支出。即使平均利率下降，借款增加也可能让公司付出更多利息。"
+        ]
+      },
+      {
+        "heading": "持有 1 万美元 QQQ，换掉五家公司影响有多大？",
+        "paragraphs": [
+          "先拿一份能复算的旧持仓做个实验。景顺向美国证交会提交的年报显示，2026 年 9 月 30 日 QQQ 净资产约 5,003.14 亿美元。这次将调出的 ALNY、CRWV、DXCM、MCHP 和 ODFL，当时合计约 38.49 亿美元。两数相除，每 1 万美元 QQQ 里约有 76.93 美元投在这五家，其中 CRWV 占 16.73 美元。",
+          "假设只让这五只股票同时上涨 10%，其他持仓不动，基金里这 1 万美元就增加约 7.69 美元。换个情景，只有英伟达涨 1%，同一笔钱反而增加约 8.35 美元。原因很简单，当时每 1 万美元里，英伟达一家就占了约 834.63 美元。",
+          "这份旧账只用来说明权重如何放大或缩小个股波动。此后股价和基金规模都变了，拿 76.93 美元推算12 月 18 日卖了多少钱，或者猜它会全部转给 ANT，都会算错。"
+        ]
+      },
+      {
+        "heading": "周一怎么查 QQQ 对人工智能的投资变多了没有？",
+        "paragraphs": [
+          "和 ANT 一起调入的还有通用汽车、希尔顿、金佰利和 Medline。五家公司各占多少，要看指数的加权规则。以自由流通股较少的股票为例，纳斯达克会比较合资格上市股份的市值和自由流通市值的三倍，取较小值参与加权。拿新闻里的公司总市值直接算占比，容易把能分到的权重算高。",
+          "我会在景顺官网找到 QQQ 的全部持仓，记下表头的持仓日期，找出换仓前后两份名单。先查 ANT 的权重，再乘上自己的 QQQ 市值。假如权重是 1%，每 1 万美元里就有 100 美元投在 ANT，它涨 1% 就为这笔持仓贡献约 1 美元。这里的 1% 只是演算假设，新权重要等基金披露后再填。",
+          "我还会把 ANT、CRWV、英伟达和 AMD 这四家放在一起，对照换仓前后的合计权重。假如两家芯片股的权重下降，抵消了 ANT 加入与 CRWV 退出带来的净增加，我就会收回“这次换股提高了组合对这几家 AI 公司的依赖”这个判断。四家公司只代表我跟踪的一小部分人工智能业务。",
+          "周一开盘时，基金可能已经买过了。跟踪指数的基金可以借助周五的收盘集合竞价，按统一收盘价完成部分交易。嘉信的美股 QQQ 资料还把 12 月 21 日列为除息日。复盘时我会先核对分红，再把周五收盘到周一开盘、周一开盘到收盘分开比较。这样才能看清，最初的价差在正常交易中有没有延续。"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "纳斯达克年度调仓公告",
+        "url": "https://www.nasdaq.com/press-release/nasdaq-announces-annual-reconstitution-nasdaq-100-indexr-2026-12-12"
+      },
+      {
+        "name": "纳斯达克 12 月 3 日快速纳入公告",
+        "url": "https://ir.nasdaq.com/news-releases/news-release-details/anthropic-pbc-join-nasdaq-100-indexr-inclusion-coincide-annual"
+      },
+      {
+        "name": "纳斯达克指数规则问答第 2、3 节",
+        "url": "https://indexes.nasdaq.com/docs/2026_NDX_Changes_FAQ.pdf"
+      },
+      {
+        "name": "Stock Analysis · CRWV 收盘价",
+        "url": "https://stockanalysis.com/stocks/crwv/history/"
+      },
+      {
+        "name": "Stock Analysis · ANT 历史收盘价",
+        "url": "https://stockanalysis.com/stocks/ant/history/"
+      },
+      {
+        "name": "Stock Analysis · QQQ 历史收盘价",
+        "url": "https://stockanalysis.com/etf/qqq/history/"
+      },
+      {
+        "name": "CoreWeave 12 月 14 日融资公告",
+        "url": "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Closes-4-3-Billion-Investment-Grade-Financing-Facility-Further-Capitalizing-on-the-Strength-of-its-Contracted-Customer-Demand/default.aspx"
+      },
+      {
+        "name": "景顺 QQQ 年报持仓表及净资产（SEC）",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067839/000119312526488043/8df522241e0b31c.htm"
+      },
+      {
+        "name": "景顺 QQQ 基金持仓与跟踪目标",
+        "url": "https://www.invesco.com/qqq-etf/en/about.html"
+      },
+      {
+        "name": "纳斯达克收盘集合竞价说明",
+        "url": "https://www.nasdaq.com/products/north-american-markets/nasdaq-stock-market/closing-cross"
+      },
+      {
+        "name": "纳斯达克常规交易时段",
+        "url": "https://www.nasdaq.com/market-activity/stock-market-holiday-schedule"
+      },
+      {
+        "name": "嘉信美股 QQQ 分配日历",
+        "url": "https://www.schwab.wallst.com/Prospect/Research/etfs/summary.asp?symbol=qqq.o"
+      }
+    ],
+    "visual": {
+      "title": "纳指100调仓",
+      "period": "2026年12月11日至18日",
+      "heading": "调仓生效前一周，谁涨得更多？",
+      "unit": "%",
+      "caption": "比较美东 12 月 11 日和 18 日常规收盘价，不计分红。三组价格来自 Stock Analysis，文末分列行情链接。",
+      "source": 3,
+      "afterSection": 1,
+      "rows": [
+        {
+          "label": "拟调出CRWV",
+          "value": 36.22
+        },
+        {
+          "label": "拟调入ANT",
+          "value": 27.48
+        },
+        {
+          "label": "基金 QQQ",
+          "value": 5.83
+        }
+      ]
+    },
+    "secondVisual": {
+      "title": "持仓权重试算",
+      "period": "按 2026 年 9 月末持仓试算",
+      "heading": "一万美元的 QQQ 能多赚多少？",
+      "unit": "美元",
+      "caption": "假设持有 1 万美元 QQQ，只有图示股票上涨，其他价格不变。五家指这次拟调出的公司，包含 CRWV。三种假设各自独立。",
+      "source": 7,
+      "afterSection": 3,
+      "rows": [
+        {
+          "label": "英伟达涨1%",
+          "value": 8.35
+        },
+        {
+          "label": "五家涨10%",
+          "value": 7.69
+        },
+        {
+          "label": "CRWV涨10%",
+          "value": 1.67
+        }
+      ]
+    },
+    "recordedAt": "2026-12-20T15:06:40.562Z"
   }
 ]
