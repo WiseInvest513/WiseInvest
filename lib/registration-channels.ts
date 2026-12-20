@@ -1,10 +1,13 @@
 import { getArticleRoute } from "./article-routes";
+
+const chiefPromoCode = "NG2595";
+
 // Public registration identity. Rewards live in registration-benefits.ts;
 // VIP approval requirements remain in the authenticated membership system.
 export const registrationChannels = {
   galaxy: { name: "银河证券", kind: "broker", iconSrc: "/images/capital-flow/china-galaxy.jpeg", tutorial: getArticleRoute({ id: "galaxy-etf-guide" }) },
   tengda: { name: "腾达证券", kind: "broker", iconSrc: "/images/capital-flow/tengda.jpeg", tutorial: getArticleRoute({ id: "tengda-broker" }), code: "XDG74RHG", registration: "https://gigamoney.app.wbrks.com/session/login?app_id=winner&org_id=1&account_channel=hk_winner&channel=kol&invite-code=XDG74RHG" },
-  chief: { name: "致富证券", kind: "broker", iconSrc: "/images/capital-flow/chief.jpeg", tutorial: getArticleRoute({ id: "zhifu" }), code: "HN7787", registration: "https://service.chiefgroup.com.hk/account-open/login?PromoCode=HN7787" },
+  chief: { name: "致富证券", kind: "broker", iconSrc: "/images/capital-flow/chief.jpeg", tutorial: getArticleRoute({ id: "zhifu" }), code: chiefPromoCode, registration: `https://service.chiefgroup.com.hk/account-open/login?PromoCode=${chiefPromoCode}` },
   fosun: { name: "复星证券", kind: "broker", iconSrc: "/images/capital-flow/fosun.jpeg", tutorial: getArticleRoute({ id: "futu-broker" }), code: "AGVPK3", registration: "https://h5.fotechwealth.com/pages/startAccount.html?channel=030005&aeCode=B2&invitationCode=AGVPK3&langType=zhCn" },
   bbae: { name: "BBAE", kind: "broker", iconSrc: "/images/registration/bbae.jpg", tutorial: getArticleRoute({ id: "BBAE" }), code: "stiibsmu3" },
   bit: { name: "BIT", kind: "broker", iconSrc: "/images/registration/bit.jpeg", tutorial: getArticleRoute({ id: "bit-account-guide" }), code: "WISE666", registration: "https://invest.matrixport.com/newRegister/cn?invite_code=WISE666" },

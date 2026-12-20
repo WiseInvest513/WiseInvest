@@ -1,4 +1,5 @@
 {
+  "referralUpdate": "致富证券邀请码与链接已按站方要求更新为 NG2595，原审阅时间和历史活动条件保留。",
   "auditedAt": "2026-11-05",
   "method": "逐篇提取现有文章与站内福利配置；图片福利另附证据。未联网核验活动现行有效性。",
   "records": [
@@ -1137,17 +1138,17 @@
       "registrationLinks": [],
       "inviteCodes": [
         {
-          "code": "HN7787",
+          "code": "NG2595",
           "line": 60,
-          "context": "**2、** 然后选择输入自己的手机号进行注册，记得填写邀请码：`HN7787`，记得如果开户的话一定要填写哦，有我找官方绑定的最新福利赠送给大家！",
+          "context": "**2、** 然后选择输入自己的手机号进行注册，记得填写邀请码：`NG2595`，记得如果开户的话一定要填写哦，有我找官方绑定的最新福利赠送给大家！",
           "originalLine": 61
         }
       ],
       "benefits": [
         {
-          "text": "**2、** 然后选择输入自己的手机号进行注册，记得填写邀请码：`HN7787`，记得如果开户的话一定要填写哦，有我找官方绑定的最新福利赠送给大家！",
+          "text": "**2、** 然后选择输入自己的手机号进行注册，记得填写邀请码：`NG2595`，记得如果开户的话一定要填写哦，有我找官方绑定的最新福利赠送给大家！",
           "line": 60,
-          "context": "**2、** 然后选择输入自己的手机号进行注册，记得填写邀请码：`HN7787`，记得如果开户的话一定要填写哦，有我找官方绑定的最新福利赠送给大家！",
+          "context": "**2、** 然后选择输入自己的手机号进行注册，记得填写邀请码：`NG2595`，记得如果开户的话一定要填写哦，有我找官方绑定的最新福利赠送给大家！",
           "originalLine": 61
         },
         {
@@ -1172,7 +1173,7 @@
       "siteComparison": [
         {
           "source": "app/perk/data.ts:663",
-          "value": "664: title: \"致富证券\",\n666: benefit: \"使用邀请码开户，享专属开户流程与活动支持\",\n668: highlightValue: \"专属\",\n669: code: \"HN7787\",\n670: registerLink: \"https://service.chiefgroup.com.hk/account-open/login?PromoCode=HN7787\",",
+          "value": "664: title: \"致富证券\",\n666: benefit: \"使用邀请码开户，享专属开户流程与活动支持\",\n668: highlightValue: \"专属\",\n669: code: \"NG2595\",\n670: registerLink: \"https://service.chiefgroup.com.hk/account-open/login?PromoCode=NG2595\",",
           "note": "代码一致；正文未给直接注册链接，福利页PromoCode链接可补；当前只写专属开户支持。"
         }
       ],
@@ -1189,7 +1190,7 @@
         }
       ],
       "auditNote": "仅整理现有稿件与本地福利页，不代表活动目前有效；审计日期 2026-11-05。",
-      "proposalSummary": "HN7787；旧图4月迎新，正文与图片入金时限冲突，当前福利先待确认。",
+      "proposalSummary": "NG2595；旧图4月迎新，正文与图片入金时限冲突，当前福利先待确认。",
       "statusLabel": "有邀请信息",
       "key": "zhifu:致富证券",
       "articleUpdatedAt": "2026-11-05"
@@ -7905,8 +7906,8 @@
         "cards": [
           {
             "title": "注册 致富证券 账户",
-            "href": "https://service.chiefgroup.com.hk/account-open/login?PromoCode=HN7787",
-            "code": "HN7787",
+            "href": "https://service.chiefgroup.com.hk/account-open/login?PromoCode=NG2595",
+            "code": "NG2595",
             "codeLabel": "邀请码",
             "line": 61,
             "section": "三、注册教程"

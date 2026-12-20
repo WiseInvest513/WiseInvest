@@ -135,8 +135,39 @@ test('Tengda December card features the share reward and its retention condition
   assert.match(html, /data-copy="XDG74RHG"/);
 });
 
+test('Chief invitations use the same code in the catalogs, copy button, benefits and article links', () => {
+  const chief = getRegistrationChannel('chief');
+  assert.equal(chief.code, 'NG2595');
+  assert.equal(chief.registration, `https://service.chiefgroup.com.hk/account-open/login?PromoCode=${chief.code}`);
+  const { perkSections } = load('app/perk/data.ts');
+  const products = perkSections.flatMap(section => section.subcategories.flatMap(sub => sub.products ?? []));
+  for (const id of ['chief-securities', 'chief-securities-ipo']) {
+    const product = products.find(item => item.id === id);
+    assert.equal(product.code, chief.code);
+    assert.equal(product.registerLink, chief.registration);
+  }
+  const legacy = load('lib/perks-data.ts').perks.find(item => item.id === 'chief-securities');
+  assert.equal(legacy.code, chief.code);
+  assert.equal(legacy.link, chief.registration);
+  const { articleRegistrationBenefits } = load('lib/registration-benefits.ts');
+  assert.ok(articleRegistrationBenefits[chief.name].items.some(item => item.condition.includes(chief.code)));
+  for (const file of [
+    'broker/致富/zhifu.md',
+    'index/qqq-buying-walkthrough/index.md',
+    'offers/december-2026-account-rewards/december-2026-account-rewards.md',
+  ]) {
+    const markdown = fs.readFileSync(path.join(root, 'content/articles', file), 'utf8');
+    const card = markdown.split('\n').map(parseRegistrationCallout).find(item => item?.title === '注册 致富证券 账户');
+    assert.equal(card?.code, chief.code, file);
+    assert.equal(card.href, chief.registration, file);
+    const html = render(card);
+    assert.ok(html.includes(`data-copy="${chief.code}"`), file);
+    assert.ok(html.includes(`href="${chief.registration}"`), file);
+  }
+});
+
 test('Chief December card features the 10,000 HKD tier and voucher breakdown', () => {
-  const html = render({ title: '注册 致富证券 账户', code: 'HN7787' });
+  const html = render({ title: '注册 致富证券 账户', syncChannel: true });
   const section = plainText(benefitSection(html));
   assert.match(section, /约 HK\$388/);
   assert.doesNotMatch(section, /HK\$1,288|Wise 渠道美股权益/);

@@ -29,25 +29,26 @@
   },
   {
     "order": 23,
-    "caption": "致富通下载、注册与推荐码 HN7787 原始截图。推荐码在注册信息下方填写，身份类型按本人真实资料选择。",
+    "caption": "致富通下载、注册与推荐码 NG2595 示意图。推荐码在注册信息下方填写，身份类型按本人真实资料选择。",
     "originalFile": "/Users/balala/Persona/AIViedo/视频号/纳指投资系列/视频项目/QQQ购买方式/图片/致富邀请码.jpeg",
     "sourceCopy": "/Users/balala/Persona/Blog/MyBlog/assets/source-images/qqq-buying-walkthrough/screenshots/23-chief-invitation.jpeg",
     "webFile": "/images/articles/qqq-buying-walkthrough/23-chief-invitation.webp",
     "width": 1200,
     "height": 675,
-    "bytes": 129446,
+    "bytes": 168022,
     "redacted": false,
     "redaction": null,
     "originalSha256": "4cb94d03c0b4e7ad281e54502150fecca0e027a29e5294c40320befc3a22a5ce",
-    "webSha256": "16e16b55c63186a34882149198c69cbfb9947dd2f9b647788adaa26473ca6bbc",
+    "sourceCopySha256": "369a1bd5546da5154fa7a0fc20672978ee41efa1dd1b41a074c441799914faa2",
+    "webSha256": "7a5d64e256369bbb32fef9706816d1370632b2f704f9f5f5be6e3df3098d1019",
     "originalAliases": [],
     "referralCodes": [
-      "HN7787"
+      "NG2595"
     ],
-    "currentCode": null,
+    "currentCode": "NG2595",
     "observations": [
       "App Store 搜索致富通。",
-      "注册时在推荐码（可选）栏填写 HN7787。",
+      "项目副本与网页图已更新推荐码标注，在推荐码（可选）栏填写 NG2595。",
       "后续身份选择、资料填写、身份核实和风险披露步骤。"
     ],
     "cautions": [

@@ -1,3 +1,4 @@
+import { registrationChannels } from "./registration-channels";
 import type { WealthTerm } from "./wealth";
 
 export type RegistrationBenefits = {
@@ -65,7 +66,7 @@ export const articleRegistrationBenefits: Record<string, RegistrationBenefits> =
   "腾达证券": exclusiveInvitationBenefits,
   "致富证券": {
     title: "Wise 开户权益", summaryText: "入金等值 1 万港币，解锁美股免佣",
-    items: [{ value: "免佣", label: "美股交易", condition: "填写 HN7787，入金等值 HK$10,000；平台费与其他费用另计。" }],
+    items: [{ value: "免佣", label: "美股交易", condition: `填写 ${registrationChannels.chief.code}，入金等值 HK$10,000；平台费与其他费用另计。` }],
   },
   "复星证券": {
     title: "Wise 开户权益", summaryText: "入金等值 1 万港币，解锁免佣",

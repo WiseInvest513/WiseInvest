@@ -5,7 +5,7 @@ slug: account-rewards-2026-12
 title: 2026 年 12 月限时福利：致富、复星、腾达、BIT、BBAE 与海妖怎么领
 categoryId: offers
 articleType: comparison
-authoringVersion: 1
+authoringVersion: 2
 summary: 把六家平台的免佣、股票券、现金卡与渠道奖励分开算：需要转入多少资金、留多久、做哪些交易，以及奖励到账后能怎样使用。
 date: 2026-12-03
 guideAudience: 准备在 12 月开港美股账户，想比较实际奖励与资金占用的人 | 已经关注 Wise 开户教程，想集中查看本月活动和渠道福利的读者
@@ -93,7 +93,7 @@ readTime: 18
 
 准备开户时，先确认邀请关系。我们原有 Wise 渠道的等值 1 万港币入金美股免佣，与本月这些迎新任务分别核对；免佣减免的只是交易佣金，平台费和其他费用照收。
 
-> [注册 致富证券 账户](https://service.chiefgroup.com.hk/account-open/login?PromoCode=HN7787) · 邀请码：**HN7787** · 福利：政策 chief-2026-12
+> [注册 致富证券 账户](https://service.chiefgroup.com.hk/account-open/login?PromoCode=NG2595) · 邀请码：**NG2595** · 福利：政策 chief-2026-12
 
 [2026 致富证券怎么开户？申请步骤与入金奖励怎么领](/articles/cross-border/chief-securities-account){card}
 

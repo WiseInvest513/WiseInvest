@@ -5,7 +5,7 @@ slug: nasdaq-100-buying-guide
 title: 2026 纳斯达克从 0 到 1 购买教程：开户、入金、下单与费用图解
 categoryId: index
 articleType: tutorial
-authoringVersion: 1
+authoringVersion: 2
 summary: 从支付宝、银河到港美券商与稳定币渠道，逐步看开户、填写邀请码、领取渠道优惠、入金和买入。保留原始操作图，并把银河领取方式、复星与致富填码、BBAE 注册等步骤直接放在本篇。
 date: 2026-11-13
 updated: 2026-12-11
@@ -209,15 +209,15 @@ Wise 对接的银河渠道方案是：**ETF / LOF 万 0.5，即 0.005%，每笔 
 
 ![复星的 QQQ 行情与开户入口：底部仍显示“开户”，它只表示入口还在，开户或交易尚未完成。](/images/articles/qqq-buying-walkthrough/11-fosun-qqq-quote.webp)
 
-### 致富：在推荐码栏填写 HN7787，再完成开户
+### 致富：在推荐码栏填写 NG2595，再完成开户
 
 接下来再看看致富证券。可以从[致富官方软件下载页](https://www.chiefgroup.com.hk/cn/account/download-software)获取 App。下面原图中叫**“致富通”**，官网说明新版名称为**“致富证券”**，所以现在看到的名称和旧图可能不同。
 
-打开 App，进入注册，填写本人手机号、验证码等资料，展开**“推荐码（可选）”**，填写 **HN7787**。这个位置要在提交注册之前检查，一路点下一步会把它跳过去。
+打开 App，进入注册，填写本人手机号、验证码等资料，展开**“推荐码（可选）”**，填写 **NG2595**。这个位置要在提交注册之前检查，一路点下一步会把它跳过去。
 
-> [注册 致富证券 账户](https://service.chiefgroup.com.hk/account-open/login?PromoCode=HN7787) · 邀请码：**HN7787** · 福利：同步最新政策
+> [注册 致富证券 账户](https://service.chiefgroup.com.hk/account-open/login?PromoCode=NG2595) · 邀请码：**NG2595** · 福利：同步最新政策
 
-![致富原始注册图：从 App 下载、手机号注册，到推荐码 HN7787 和身份资料填写；旧图 App 名称为“致富通”。](/images/articles/qqq-buying-walkthrough/23-chief-invitation.webp)
+![致富注册步骤示意图：从 App 下载、手机号注册，到推荐码 NG2595 和身份资料填写；旧图 App 名称为“致富通”。](/images/articles/qqq-buying-walkthrough/23-chief-invitation.webp)
 
 注册之后，继续完成证券开户：按真实情况选择身份类型，填写地址、职业、税务等资料，进行身份核实、阅读风险披露，提交审核。**注册成功和证券账户审核通过，是前后两步。**
 
