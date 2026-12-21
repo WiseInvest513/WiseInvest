@@ -2986,5 +2986,114 @@
       }
     ],
     "recordedAt": "2026-12-21T14:48:18.752Z"
+  },
+  {
+    "date": "2026-12-21",
+    "event": "纳斯达克100指数年度调仓后首次开盘",
+    "stage": "review",
+    "title": "收盘时差距缩小了一半，Anthropic 追回来了吗？",
+    "summary": "收盘后日线显示，Anthropic 低开 2.91%，早盘快照为 2.86%。它与 CoreWeave 的涨跌幅差距从 6.13 个百分点缩至 3.07 个百分点，主要因为 CoreWeave 高开后转跌。",
+    "window": "美东 2026 年 12 月 18 日 16:00 至 21 日 16:00，另比较 21 日 09:30 至 16:00 的常规交易（北京时间 12 月 21 日 22:30 至 22 日 05:00）",
+    "sections": [
+      {
+        "heading": "开盘时相差六个多百分点，收盘时为什么只剩一半？",
+        "paragraphs": [
+          "到北京时间 12 月 22 日早上 5 点，Anthropic（ANT）收在 148.50 美元，较上周五跌了 4.24%。CoreWeave（CRWV）收在 54.86 美元，跌了 1.17%。两只股票的涨跌幅差距缩小了约一半，主要因为原来领先的 CRWV 从开盘到收盘跌得更多。",
+          "**先更正开盘数据。** 上文标题和第一张图保留了开盘时的行情快照。当时 Stock Analysis 显示 ANT 开盘价为 150.64 美元，收盘后日线列为 150.56 美元，与 MarketWatch 一致。按周五收盘价 155.07 美元重算，ANT 低开 2.91%，比快照中的 2.86% 多跌约 0.05 个百分点。CRWV 高开 3.22%，两者差距由 6.08 修正为 6.13 个百分点。",
+          "从各自的开盘价算到收盘，ANT 跌了 1.37%，CRWV 跌了 4.26%，同期 QQQ 跌了 0.28%。所以，拿周五收盘作起点，CRWV 到周一收盘仍领先 3.07 个百分点。要是周一开盘才买，两只都亏，反倒是买 ANT 的人亏得少。",
+          "ANT 盘中最低到过 136.66 美元，一度把周五的涨幅全部吐回去，收盘又比这个低点高了 11.84 美元。路透采访的盈透证券首席策略师指出，周五很大一部分涨幅集中在收盘前的十到十五分钟。这个时间点支持部分买盘提前到来的解释，连续上涨后的获利卖出也可能放大周一的回落。仅凭股价，我仍然分不出多少交易来自跟踪指数的基金。"
+        ]
+      },
+      {
+        "heading": "把十家公司都算进去，调入组还领先吗？",
+        "paragraphs": [
+          "收盘时已经反过来了。我把五只调入股、五只调出股各自按相对上周五的涨跌幅排序。调入组排在中间的是金佰利，跌 0.23%。调出组排在中间的是 Alnylam，涨约 0.52%。调入组从开盘领先变成收盘落后约 0.76 个百分点，差值按未取整的涨跌幅计算。",
+          "十只股票中有八只的开盘价与早盘快照不同。按收盘后的日线重算，第一张图里调入组的开盘中位数从 +0.33% 改为 +1.08%，调出组从 −0.66% 改为 −0.59%。调入组的领先幅度也从 0.99 修正为 1.67 个百分点。Alnylam 的开盘价为 171.77 美元，比周五低 0.60 美元。调出组里只有 CRWV 高开，收盘时却只有它下跌。"
+        ]
+      },
+      {
+        "heading": "QQQ 每份只涨了九美分，持有人赚了多少？",
+        "paragraphs": [
+          "QQQ 上周五收在 677.90 美元，周一收在 677.99 美元，价格涨幅约 0.01%。持有 10 份，市值增加 0.90 美元。享有这次分红的人另有约 11.81 美元税前分配待收。合计约 12.71 美元，按周五市值算，含息回报从开盘时的约 0.47% 降至收盘的约 0.19%。",
+          "再回到那 1 万美元。沿用景顺 12 月 18 日的旧权重，假设五只调出股都留着，按更新后的开盘价合计拖累约 0.23 美元，比早盘估算的 0.12 美元多了 0.11 美元。到收盘，五只合计反而贡献约 0.27 美元，其中 CRWV 拖累约 0.14 美元。",
+          "这几角钱只回答了保留旧仓会怎样。新买入的股票和其他持仓的权重变化，都会影响换股的实际结果。收盘后我查到的景顺日表，持仓日期仍是 12 月 18 日。等新表列出 ANT，再把它和 CRWV、英伟达、AMD 的权重相加，跟原来的 9.5984% 比较。合计占比没有提高，我就会撤回对这四家公司集中度上升的猜想。"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "纳斯达克年度调仓公告",
+        "url": "https://www.nasdaq.com/press-release/nasdaq-announces-annual-reconstitution-nasdaq-100-indexr-2026-12-12"
+      },
+      {
+        "name": "Stock Analysis · ANT 历史行情",
+        "url": "https://stockanalysis.com/stocks/ant/history/"
+      },
+      {
+        "name": "Stock Analysis · CRWV 历史行情",
+        "url": "https://stockanalysis.com/stocks/crwv/history/"
+      },
+      {
+        "name": "Stock Analysis · QQQ 历史行情",
+        "url": "https://stockanalysis.com/etf/qqq/history/"
+      },
+      {
+        "name": "景顺 QQQ 每日持仓表",
+        "url": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/QQQ/holdings/fund?idType=ticker&interval=daily&productType=ETF"
+      },
+      {
+        "name": "嘉信 · 美股 QQQ 除息日与季度分配",
+        "url": "https://www.schwab.wallst.com/Research/Public/stocks/summary/?symbol=qqq"
+      },
+      {
+        "name": "MarketWatch · ANT 开盘价",
+        "url": "https://www.marketwatch.com/investing/stock/ant"
+      },
+      {
+        "name": "路透 · Anthropic 纳入当日交易观察",
+        "url": "https://www.aol.com/articles/anthropic-poised-fall-first-day-105622000.html"
+      },
+      {
+        "name": "Stock Analysis · GM 历史行情",
+        "url": "https://stockanalysis.com/stocks/gm/history/"
+      },
+      {
+        "name": "Stock Analysis · MDLN 历史行情",
+        "url": "https://stockanalysis.com/stocks/mdln/history/"
+      },
+      {
+        "name": "Stock Analysis · HLT 历史行情",
+        "url": "https://stockanalysis.com/stocks/hlt/history/"
+      },
+      {
+        "name": "Stock Analysis · KMB 历史行情",
+        "url": "https://stockanalysis.com/stocks/kmb/history/"
+      },
+      {
+        "name": "Stock Analysis · DXCM 历史行情",
+        "url": "https://stockanalysis.com/stocks/dxcm/history/"
+      },
+      {
+        "name": "Stock Analysis · MCHP 历史行情",
+        "url": "https://stockanalysis.com/stocks/mchp/history/"
+      },
+      {
+        "name": "Stock Analysis · ALNY 历史行情",
+        "url": "https://stockanalysis.com/stocks/alny/history/"
+      },
+      {
+        "name": "Stock Analysis · ODFL 历史行情",
+        "url": "https://stockanalysis.com/stocks/odfl/history/"
+      },
+      {
+        "name": "MarketWatch · Alnylam 开盘价",
+        "url": "https://www.marketwatch.com/investing/stock/alny"
+      },
+      {
+        "name": "纳斯达克常规交易时段",
+        "url": "https://www.nasdaq.com/market-activity/stock-market-holiday-schedule"
+      }
+    ],
+    "recordedAt": "2026-12-21T21:37:42.743Z"
   }
 ]
