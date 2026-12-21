@@ -3,9 +3,9 @@ import { existsSync } from "node:fs";
 import test from "node:test";
 import { loadTsModule as load } from "./helpers/load-ts-module.mjs";
 
-const { wealthMethods, getWealthSearchLinks } = load("lib/wealth-methods.ts");
+const { wealthMethods, getWealthDirectoryItems, getWealthSearchLinks } = load("lib/wealth-methods.ts");
 const { wealthMindset, wealthGuides } = load("lib/wealth-catalog.ts");
-const { wealthStatus, selectWealthItems, wealthTerms, wealthTopics } = load("lib/wealth.ts");
+const { wealthFeatures, wealthHref, wealthStatus, selectWealthItems, wealthTerms, wealthTopics } = load("lib/wealth.ts");
 const { getSearchResults } = load("lib/site-search.ts");
 const { channelBenefitPolicies } = load("lib/registration-benefits.ts");
 const { getAllArticles, getArticleRoute } = load("lib/articles.ts");
@@ -13,6 +13,37 @@ const { resolveArticleReadingLocation } = load("lib/article-reading-location.ts"
 const now = Date.parse("2026-12-13T12:00:00+08:00");
 const search = (q, topic = "") => selectWealthItems(wealthMethods, topic, q, now);
 const contest = wealthMethods.find(item => item.id === "kraken-apac-2026-12");
+
+test("the December pair has two distinct destinations and no duplicate rows", () => {
+  const at = Date.parse("2026-12-21T12:00:00+08:00");
+  const directory = getWealthDirectoryItems(at);
+  const rows = selectWealthItems(directory, "", "", at);
+  const picks = wealthFeatures(rows, at);
+  assert.deepEqual(picks.map(item => item.id), ["chief-2026-12", "kraken-channel-2026-12"]);
+  assert.deepEqual(rows.slice(0, 2), picks);
+  assert.equal(new Set(rows.map(item => item.id)).size, rows.length);
+  const [chief, kraken] = picks;
+  assert.equal(wealthHref(chief), "/wealth/chief-2026-12");
+  assert.equal(chief.reward, "最高 HK$888");
+  assert.match(chief.rewardNote, /股票现金券/);
+  assert.equal(kraken.reward, "10 USDC");
+  assert.match(kraken.condition, /100 USDC.*100 USDC/);
+  assert.equal(kraken.deadline, undefined);
+  assert.equal(wealthHref(kraken), "/perk/crypto#product-kraken");
+  assert.equal(kraken.channelOffer.vipHref, "/vip/apply?partner=kraken");
+  assert.deepEqual(selectWealthItems(directory, "exchange", "海妖 入金", at), [kraken]);
+  assert.deepEqual(selectWealthItems(directory, "broker", "", at), selectWealthItems(wealthMethods, "broker", "", at));
+});
+
+test("the pair retires when the lead ends without promoting another offer or an old Kraken campaign", () => {
+  const at = Date.parse("2026-12-31T15:59:59.999Z");
+  const directory = getWealthDirectoryItems(at);
+  assert.equal(wealthFeatures(directory, at).length, 2);
+  assert.deepEqual(wealthFeatures(directory, at + 1), []);
+  assert.deepEqual(wealthFeatures(wealthMethods, now), []);
+  const before = Date.parse("2026-12-02T15:59:59Z");
+  assert.deepEqual(wealthFeatures(getWealthDirectoryItems(before), before), []);
+});
 
 test("Shanghai end dates include the last second and each campaign closes independently", () => {
   assert.equal(wealthStatus(contest, Date.parse("2026-12-03T10:59:59Z")), "upcoming");

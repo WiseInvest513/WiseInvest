@@ -32,10 +32,24 @@ export type WealthItem = {
   start?: number;
   end?: number;
   deadline?: string;
+  channelOffer?: { vipHref?: string };
 };
 
 export function wealthHref(item: WealthItem) {
-  return item.topic === "mindset" ? item.href : "/wealth/" + item.id;
+  return item.topic === "mindset" || item.channelOffer ? item.href : "/wealth/" + item.id;
+}
+
+// One editorial pair per issue. Never promote a different offer just because it expires next.
+export const wealthFeaturedIds: readonly [string, string] = ["chief-2026-12", "kraken-channel-2026-12"];
+
+export function wealthFeatures(items: WealthItem[], now: number): WealthItem[] {
+  const [lead, secondary] = wealthFeaturedIds.map(id => items.find(item => item.id === id));
+  const available = (item: WealthItem) => {
+    const status = wealthStatus(item, now);
+    return status === "active" || (item.channelOffer && status === "guide");
+  };
+  return lead && secondary && lead !== secondary && available(lead) && available(secondary)
+    ? [lead, secondary] : [];
 }
 
 export function wealthShareText(item: WealthItem, now: number) {
@@ -68,7 +82,7 @@ export function wealthStatus(item: WealthItem, now: number) {
 }
 
 export function selectWealthItems(items: WealthItem[], topic: string, query: string, now: number, term = "") {
-  return items.filter(item => (!topic || topic === item.topic) && (!term || item.term === term) && matchesWealthItem(item, query))
+  const results = items.filter(item => (!topic || topic === item.topic) && (!term || item.term === term) && matchesWealthItem(item, query))
     .sort((a, b) => {
       const rank = { active: 0, guide: 1, upcoming: 2, ended: 3 };
       const status = wealthStatus(a, now);
@@ -77,4 +91,7 @@ export function selectWealthItems(items: WealthItem[], topic: string, query: str
       if (status === "upcoming") return (a.start ?? 0) - (b.start ?? 0);
       return ((a.end ?? 0) - (b.end ?? 0)) * (status === "ended" ? -1 : 1);
     });
+  if (topic || term || query.trim()) return results;
+  const featured = wealthFeatures(results, now);
+  return featured.length ? [...featured, ...results.filter(item => !featured.includes(item))] : results;
 }

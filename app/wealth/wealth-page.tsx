@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/config";
 import { wealthGuides, wealthMindset } from "@/lib/wealth-catalog";
-import { wealthMethods } from "@/lib/wealth-methods";
+import { getWealthDirectoryItems } from "@/lib/wealth-methods";
 import { wealthSections } from "@/lib/wealth-seo";
 import { wealthHref, selectWealthItems, wealthStatus, type WealthSection } from "@/lib/wealth";
 import { WealthBrowser } from "./wealth-browser";
@@ -29,7 +29,7 @@ export async function WealthPage({ section, searchParams }: WealthPageProps & { 
   const filtered = isFiltered(await searchParams);
   const now = Date.now();
   const methods = section === "methods";
-  const items = methods ? wealthMethods : wealthMindset;
+  const items = methods ? getWealthDirectoryItems(now) : wealthMindset;
   const links = selectWealthItems(items, "", "", now).filter(item => wealthStatus(item, now) !== "ended");
   const schema = {
     "@context": "https://schema.org", "@type": "CollectionPage",

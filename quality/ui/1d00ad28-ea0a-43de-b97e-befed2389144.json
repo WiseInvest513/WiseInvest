@@ -1,0 +1,50 @@
+{
+  "version": 2,
+  "skill": "25c2d6fd915aec4056881c583c45dcda90e1df3073e6e90ef38f70d735aaaca8",
+  "plan": {
+    "route": "/wealth",
+    "scene": "benefits",
+    "reference": "app/home-benefits.tsx",
+    "files": [
+      "app/wealth/wealth-page.tsx",
+      "app/wealth/wealth-browser.tsx",
+      "app/wealth/wealth.module.css"
+    ],
+    "focus": "财富方式默认首屏只展示两项推荐，左侧致富证券突出一万港币档最高股票现金券金额及条件，右侧 Kraken 海妖说明邀请任务和免费申请 Wise VIP 的区别。其他活动按原有规则排列。",
+    "action": "点致富查看档位和领取步骤，点海妖直达合作渠道条件，另设携带海妖平台的 VIP 申请入口。筛选和搜索时展示实际结果，已过期的活动移出推荐。",
+    "palette": "白色卡片放在灰蓝底色上，金色星标与蓝色主操作突出致富，淡紫色配海妖标志，奖励用红色，会员申请用金色皇冠和文字。",
+    "artwork": "沿用致富和海妖原有注册图标和玻璃背景，主推图形更大并居右，文字区留出完整金额、单位和资格说明的空间。",
+    "mobile": "窄屏按致富、海妖、其他活动依次排列，缩小右侧标志。两项奖励和 VIP 申请可以直接看到，长句按条件换行，320 宽检查单位及操作。",
+    "secondReference": "app/perk/[section]/page.tsx"
+  },
+  "observations": {
+    "hierarchy": "1440 宽首行左侧 704 像素的致富主推先显示最高 HK$888 和一万港币档股票现金券，右侧 476 像素的海妖精选显示 10 USDC 和 VIP 核验要求。五条其他活动在下方等宽并排。",
+    "colors": "蓝灰底配白色内容区，两笔奖励用一致的红色。致富的蓝色主按钮比海妖的文字链接醒目，金色星标与皇冠分别指示主推和会员申请，深色下金额与条件清晰。",
+    "graphics": "沿用致富和海妖的真实标志，右侧玻璃背景渐隐。致富图形大于海妖，手机上缩到标题侧面，图标没有压住金额、任务或操作。",
+    "responsive": "实拍 1440、1024、768、390、320 宽度。手机按致富、海妖、更多机会顺序排列，320 下 USDC 和对应数字同排，390 深色首屏能看到两项条件与会员入口。全部视口无整页横滚。",
+    "interaction": "键盘进入致富活动详情，海妖领取条件跳至交易所福利页海妖卡片，会员入口预选 Kraken 并显示提交 UID 核验。逐次返回后顺序不变。分类、搜索、无结果、清空、类型筛选、最新排序、刷新和财富思维切换均已核对。",
+    "comparison": "与 1440 和 390 宽券商福利页对照，保留入口蓝色和会员金色，奖励及门槛紧邻。这里用首排宽窄两块表达主次，手机先列两项再展示更多机会，减少用户寻找当期两项福利的步骤。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 920,
+      "hash": "d2b132a4a8ede321623b21ae5b70096c0c1d61d6616f10fd8fa69d3ae9b55c06"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "f6500ffde9397abd8dbdd83ef6bb1b8ac98680f99d5839bbf7aed33a8e52a4e9"
+    },
+    "dark": {
+      "width": 390,
+      "height": 844,
+      "hash": "20ae67f1205569587639711e753e88b6ec2a76aab7c5ff38d5e62590dfdef6c5"
+    }
+  },
+  "files": {
+    "app/wealth/wealth-page.tsx": "fce715f4853fe139bc956b324ee676365163ee2304b9c7ec1e0dd860acf0aa43",
+    "app/wealth/wealth-browser.tsx": "d7667d253c6e1351dd9d3805c1e3ef51f84e435529b08a4934a34a856b52c58b",
+    "app/wealth/wealth.module.css": "a29029b0ca399a0670a652eecf88ba79e7d881c4a3106804f0b4c9b77ed22190"
+  }
+}

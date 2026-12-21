@@ -4,9 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
-import { ArrowRight, ArrowUpRight, Bell, Calculator, ChevronRight, CircleDollarSign, Clock3, RotateCcw, Search, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Bell, Calculator, ChevronRight, CircleDollarSign, Clock3, Crown, LayoutGrid, RotateCcw, Search, Sparkles, Star, X } from "lucide-react";
 import { ProtectedContentLink } from "@/components/content-access-gate";
-import { selectWealthItems, wealthHref, wealthStatus, wealthTerms, wealthTopics, type WealthItem, type WealthSection } from "@/lib/wealth";
+import { selectWealthItems, wealthFeatures, wealthHref, wealthStatus, wealthTerms, wealthTopics, type WealthItem, type WealthSection } from "@/lib/wealth";
 import type { wealthGuides } from "@/lib/wealth-catalog";
 import styles from "./wealth.module.css";
 
@@ -18,6 +18,7 @@ function EntryLink({ item, children, className }: { item: WealthItem; children: 
 
 function Deadline({ item, now }: { item: WealthItem; now: number }) {
   const status = wealthStatus(item, now);
+  if (item.channelOffer) return <span>截止日未公布</span>;
   if (!item.deadline) return <span>按项目开放</span>;
   if (status === "ended") return <span>已结束</span>;
   const date = status === "upcoming" ? item.startsOn! : item.deadline;
@@ -29,15 +30,48 @@ function Deadline({ item, now }: { item: WealthItem; now: number }) {
   </time>;
 }
 
+function BrandArt({ item }: { item: WealthItem }) {
+  return item.artwork
+    ? <Image src={item.artwork} alt="" fill sizes="(min-width: 960px) 390px, 50vw" className={styles.photo} />
+    : <span className={styles.mark}><Image src={item.image} alt="" width={120} height={120} unoptimized /></span>;
+}
+
+function OfferCondition({ item }: { item: WealthItem }) {
+  const text = (item.condition ?? item.description).replace(/(\d) (USDC|USDG|港币|美元)/g, "$1\u00a0$2");
+  return <p>{text.split(/(?<=[，、])/u).map((phrase, i) => <span key={i}>{phrase}</span>)}</p>;
+}
+
+function FeaturedOffer({ item, now, lead }: { item: WealthItem; now: number; lead: boolean }) {
+  const topic = wealthTopics.find(t => t.id === item.topic);
+  const vipHref = item.channelOffer?.vipHref;
+  return <article className={`${styles.card} ${styles.feature}`}
+    data-feature={lead ? "lead" : "secondary"} data-brand={item.channel ?? item.id} data-opportunity={item.id}>
+    <div className={styles.featureArt} aria-hidden="true"><BrandArt item={item} /></div>
+    <div className={styles.featureHead}>
+      <span className={styles.pick}>{lead ? <><Star size={14} fill="currentColor" />本期主推</> : <><Sparkles size={14} />同期精选</>}</span>
+      <span>{topic?.name}</span>
+    </div>
+    <h3>{item.title}</h3>
+    <div className={styles.payout}><strong>{item.reward}</strong><small>{item.rewardNote}</small></div>
+    <OfferCondition item={item} />
+    {vipHref && <p className={styles.memberNote}>提交 UID，核验通过后加入 Wise VIP。</p>}
+    <div className={styles.featureFoot}>
+      <Link className={styles.featureLink} href={wealthHref(item)} aria-label={item.title + "，查看领取条件"}>
+        查看领取条件 <ArrowRight size={15} />
+      </Link>
+      {vipHref ? <Link className={styles.apply} href={vipHref} prefetch={false}><Crown size={15} />免费申请 VIP</Link>
+        : <Deadline item={item} now={now} />}
+    </div>
+  </article>;
+}
+
 function ProductCard({ item, now }: { item: WealthItem; now: number }) {
   const sector = wealthTopics.find(t => t.id === item.topic)?.sector;
   const status = wealthStatus(item, now);
   return <Link href={wealthHref(item)} className={styles.card} data-status={status}
     data-brand={item.channel ?? item.id} data-opportunity={item.id}>
     <div className={styles.visual}>
-      {item.artwork
-        ? <Image src={item.artwork} alt="" fill sizes="(min-width: 960px) 390px, 50vw" className={styles.photo} />
-        : <span className={styles.mark}><Image src={item.image} alt="" width={120} height={120} unoptimized /></span>}
+      <BrandArt item={item} />
       <span className={styles.sector}>{sector}{item.term && <span>{wealthTerms[item.term]}</span>}</span>
     </div>
     <div className={styles.body}>
@@ -46,7 +80,7 @@ function ProductCard({ item, now }: { item: WealthItem; now: number }) {
         <span className={styles.shortTitle}>{item.cardTitle ?? item.title}</span>
         <ArrowRight size={16} aria-hidden="true" />
       </h3>
-      <p>{item.condition ?? item.description}</p>
+      <OfferCondition item={item} />
       <div className={styles.payout}>
         <strong>{item.reward}</strong>
         {status !== "guide" && <small>{item.rewardNote}</small>}
@@ -147,6 +181,8 @@ export function WealthBrowser({ section, items, now, guides }: {
   const current = results.filter(item => wealthStatus(item, clock) !== "ended");
   const ended = results.slice(current.length);
   if (newest) current.sort((a,b) => (b.start ?? 0) - (a.start ?? 0));
+  const picks = methods && !topic && !term && !query.trim() && !newest ? wealthFeatures(current, clock) : [];
+  const remaining = picks.length ? current.filter(item => !picks.includes(item)) : current;
   const focus = topic || (results.length && results.every(item => item.topic === results[0].topic) ? results[0].topic : "all");
   const guideKey = focus === "broker" || focus === "exchange" ? focus : focus === "participate" || focus === "build" ? "web3" : "all";
   const list = (entries: WealthItem[]) => <ul className={methods ? styles.grid : styles.essays}>{entries.map(item => <Entry item={item} now={clock} key={item.id} />)}</ul>;
@@ -185,7 +221,13 @@ export function WealthBrowser({ section, items, now, guides }: {
           </form>
         </div>
         {methods && <span role="status" className="sr-only">{current.length} 条</span>}
-        {list(current)}
+        {picks.length > 0 && <div className={styles.highlights} role="group" aria-label="本期推荐">
+          {picks.map((item, index) => <FeaturedOffer key={item.id} item={item} now={clock} lead={index === 0} />)}
+        </div>}
+        {picks.length > 0 && remaining.length > 0 ? <section className={styles.more}>
+          <h2><LayoutGrid size={18} aria-hidden="true" />更多机会</h2>
+          {list(remaining)}
+        </section> : list(remaining)}
         {ended.length > 0 && <details key={query + topic + term} open={Boolean(query || !current.length)}>
           <summary data-list-lift="row">已结束的活动（{ended.length}）</summary>{list(ended)}
         </details>}

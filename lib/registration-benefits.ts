@@ -341,10 +341,15 @@ export function channelBenefitDate(now: Date = new Date()): string {
   return new Date(now.getTime() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
 }
 
+// Select by start date first, including expired policies so an older offer never resurfaces.
+export function latestStartedChannelPolicy(name: string, today: string): ChannelBenefitPolicy | undefined {
+  const started = (channelBenefitPolicies[name] ?? []).filter(policy => policy.startsOn <= today);
+  return started.sort((a, b) => b.startsOn.localeCompare(a.startsOn) || b.updatedAt.localeCompare(a.updatedAt))[0];
+}
+
 export function getChannelBenefits(name: string, now: Date = new Date()): RegistrationBenefits | undefined {
   const today = channelBenefitDate(now);
-  const started = (channelBenefitPolicies[name] ?? []).filter(policy => policy.startsOn <= today);
-  const previous = started.sort((a, b) => b.startsOn.localeCompare(a.startsOn) || b.updatedAt.localeCompare(a.updatedAt))[0];
+  const previous = latestStartedChannelPolicy(name, today);
   if (previous && (!previous.endsOn || previous.endsOn >= today)) return policyBenefits(name, previous);
   const base = baseChannelBenefits(name);
   if (!previous) return base;

@@ -1,8 +1,9 @@
 import { getArticleRoute } from "./article-routes";
+import { getProductVipApplyHref } from "./article-vip-invitation";
 import { platforms } from "./platforms";
-import { channelBenefitPolicies } from "./registration-benefits";
+import { channelBenefitDate, channelBenefitPolicies, latestStartedChannelPolicy } from "./registration-benefits";
 import { registrationChannels } from "./registration-channels";
-import { matchesWealthItem, wealthTopics, type WealthItem } from "./wealth";
+import { matchesWealthItem, wealthFeaturedIds, wealthTopics, type WealthItem } from "./wealth";
 
 // The end is inclusive. Use the platform's exact time when one is published.
 function windowInShanghai(start: string, end: string) {
@@ -83,11 +84,29 @@ export const wealthMethods: WealthItem[] = [
   },
 ];
 
+// Only the explicitly selected invitation belongs in the directory. It has no published
+// closing date, so link to the partner offer without creating a dated campaign or sitemap URL.
+export function getWealthDirectoryItems(now: number): WealthItem[] {
+  const channel = registrationChannels.kraken;
+  const policy = latestStartedChannelPolicy(channel.name, channelBenefitDate(new Date(now)));
+  if (!policy || policy.endsOn || !wealthFeaturedIds.includes(policy.id)) return wealthMethods;
+  const { benefits } = policy;
+  const reward = benefits.items.find(item => item.label === "邀请奖励");
+  if (!benefits.summaryText || !reward?.value) return wealthMethods;
+  return [...wealthMethods, {
+    id: policy.id, channel: "kraken", topic: channel.kind, title: channel.name + " · 注册礼",
+    cardTitle: "海妖 · 注册礼", image: channel.iconSrc, href: "/perk/crypto#product-kraken",
+    channelOffer: { vipHref: getProductVipApplyHref(channel.name) },
+    mode: "渠道邀请", description: benefits.summaryText, condition: reward.condition,
+    reward: reward.value, rewardNote: "Wise 渠道奖励", keywords: "注册 入金 交易 会员 VIP " + reward.label,
+  }];
+}
+
 // Search the same public catalog as the page. A specific task opens its filtered results.
 export function getWealthSearchLinks(query: string) {
   const term = query.trim();
   const specific = /短线|长线|累计交易|入金留存|活动|返现|开户礼|奖励|入金券|现金券|悬赏|接单|项目|资助|交易赛|交易量|成交量|刷量|抽奖|grant|bounty/i.test(term);
-  const matches = specific ? wealthMethods.filter(item => matchesWealthItem(item, term)) : [];
+  const matches = specific ? getWealthDirectoryItems(Date.now()).filter(item => matchesWealthItem(item, term)) : [];
   const topics = matches.length ? wealthTopics.filter(topic => matches.some(item => item.topic === topic.id)) : wealthTopics;
   return [
     { id: "wealth-center", group: "常用入口" as const, label: "财富中心", href: "/wealth", description: "财富方式 · 查找赚钱机会，核对参与成本", searchText: "怎么赚钱 如何赚钱 赚钱方法 赚钱方式 赚钱机会 赚钱策略 赚钱的方式" },
