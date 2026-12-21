@@ -2769,5 +2769,222 @@
       ]
     },
     "recordedAt": "2026-12-20T15:06:40.562Z"
+  },
+  {
+    "date": "2026-12-21",
+    "event": "纳斯达克100指数年度调仓后首次开盘",
+    "stage": "result",
+    "author": "WiseInvest",
+    "tags": [
+      "宏观",
+      "纳斯达克100",
+      "QQQ",
+      "Anthropic",
+      "CoreWeave"
+    ],
+    "title": "纳指 100 换股，Anthropic 低开 2.86%，持有 QQQ 受多大影响？",
+    "summary": "新加入的五家公司里，只有 Anthropic 低开。被调出的 CoreWeave 却高开 3.22%。拿 1 万美元 QQQ 算一遍，看看这两只股票能影响多少钱。",
+    "intro": "哈喽大家好，我是 Wise。\n\n北京时间 12 月 21 日晚 10 点半，纳斯达克 100 指数按新名单开盘。刚加入的 Anthropic（ANT）比上周五收盘低了 2.86%，刚离开的 CoreWeave（CRWV）反倒高了 3.22%。两只股票一来一去，差了 6.08 个百分点。\n\n景顺的 QQQ 是跟踪这个指数的 ETF。持有 1 万美元 QQQ，难道就因为这次换股少赚了 608 美元？这个算法相当于假设你把整整一万美元从 CoreWeave 换到了 Anthropic。我翻出景顺的持仓表，先看了一个很容易被忽略的数字。按换股前披露的比例，这一万美元里，投在 CoreWeave 上的只有 11.66 美元。",
+    "sections": [
+      {
+        "heading": "其他八家公司也都调入就跌、调出就涨吗？",
+        "paragraphs": [
+          "多数公司的表现正好相反。把这次调入的五家公司按开盘涨跌幅排队，Anthropic 排在最后。再把调出的五家公司排一遍，CoreWeave 排在最前。单挑这两家，刚好挑出了两组里相距最远的一对。",
+          "我把每只股票美东 12 月 21 日的开盘价，跟 18 日的常规收盘价做了比较。新成员里，医疗用品公司 Medline 高开 2.01%，通用汽车高开 1.72%，希尔顿高开 0.33%，金佰利高开 0.22%。排在正中间的是希尔顿。",
+          "调出的公司里，除了 CoreWeave，只有 Alnylam 高开，开盘价比周五收盘多了 1 美分。其余三只里，微芯科技（MCHP）低开 1.52%，货运公司 Old Dominion（ODFL）低开 1.02%，排在这组中间的 DexCom（DXCM）低开 0.66%。",
+          "按两组的中位数算，调入组反而领先约 0.99 个百分点。每组只有五只，这个结果足以说明两只热门股有多特殊，拿它预测下一次调仓就太早了。真要算基金赚了多少，每家公司还得按它在基金里占的比例算。"
+        ]
+      },
+      {
+        "heading": "Anthropic 加入指数，为什么开盘反而跌了？",
+        "paragraphs": [
+          "我更倾向于先看周五收盘价有多高。Anthropic 上周四收在 137.50 美元，周五一天就涨了 17.57 美元，收在 155.07 美元。周一开在 150.64 美元，回吐了 4.43 美元。换句话说，周五每涨 4 美元，周一开盘大约退回去 1 美元。跟周四收盘比，它仍然涨了 9.56%。",
+          "基金什么时候买很关键。纳斯达克早在 12 月 3 日就单独公布了 Anthropic 的入选消息，12 月 11 日公布完整名单。跟踪指数的基金有时间准备，也可以在周五收盘集合竞价时按统一的收盘价成交。等到周一第一笔交易，部分买盘可能已经结束。",
+          "周五这只股票全天成交约 5.66 亿股，是周四的 4.17 倍。这说明那天换手很活跃。成交量里也有短线交易者，单凭这个数字看不出基金买了多少。另一种解释是，连续上涨后，一些持有人愿意先卖出兑现利润。如果周五放大的成交主要发生在盘中，收盘竞价又很平淡，我就会降低对基金集中换仓这个解释的信心。"
+        ]
+      },
+      {
+        "heading": "如果还持有 CoreWeave，一万美元能多赚多少？",
+        "paragraphs": [
+          "把换出的那笔钱留在 CoreWeave，和留成现金相比，开盘时约多 38 美分。景顺每日持仓表的业务日期是 12 月 18 日，仍列有 CoreWeave，权重为 0.11661%。把 1 万美元乘以这个比例，再乘以它从 55.51 美元涨到 57.30 美元的涨幅，就得到了这个数。",
+          "同样的算法放到英伟达身上，结果差得很远。它在这份表里占 5.65%，开盘涨幅只有 2.69%，折算下来却能贡献约 15.21 美元。另一家芯片公司 AMD 占 3.83%，低开 1.27%，会抵消约 4.86 美元。",
+          "我还把另外四只调出股也算了一遍。它们合起来会拖累约 50 美分，扣掉 CoreWeave 带来的 38 美分，五只股票合计反而少了约 12 美分。这里假设周五的旧仓位一直放到周一开盘，方便衡量换掉这五家公司到底涉及多少钱。基金实际还买了新的股票，也会调整留在指数里的公司。"
+        ]
+      },
+      {
+        "heading": "换股后，QQQ 投在这四家 AI 公司的钱变多了吗？",
+        "paragraphs": [
+          "还得等景顺更新持仓。我会先找 ANT 这一行。假设它在新表中占 1%，每 1 万美元 QQQ 就对应 100 美元的 Anthropic。按这次开盘跌幅算，这部分会少约 2.86 美元。这里的 1% 用来演算，写稿时我查到的景顺日表还没列出它的新权重。",
+          "前瞻里我选了四家公司来跟踪。按 12 月 18 日的表，英伟达、AMD 和 CoreWeave 合计占 9.5984%，当时还没有 Anthropic。换算成钱，原来每 1 万美元里约有 960 美元投在这几家公司。",
+          "新表出来后，仍按 1 万美元换算，把这四个代码对应的金额加起来，没持有的按零算。哪怕买进了 Anthropic，只要两家芯片股减掉的金额足够大，合计仍可能低于 960 美元。出现这种情况，我就会收回这次换股让组合更依赖这几家公司的猜想。这笔账只衡量四家公司的直接持股。股价变化也会改变权重，想知道基金经理到底买了多少，还得对照前后两期每份基金对应的持股数量。"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "纳斯达克年度调仓公告",
+        "url": "https://www.nasdaq.com/press-release/nasdaq-announces-annual-reconstitution-nasdaq-100-indexr-2026-12-12"
+      },
+      {
+        "name": "景顺 QQQ 每日持仓表",
+        "url": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/QQQ/holdings/fund?idType=ticker&interval=daily&productType=ETF"
+      },
+      {
+        "name": "Stock Analysis · ANT 历史行情",
+        "url": "https://stockanalysis.com/stocks/ant/history/"
+      },
+      {
+        "name": "Stock Analysis · CRWV 历史行情",
+        "url": "https://stockanalysis.com/stocks/crwv/history/"
+      },
+      {
+        "name": "纳斯达克 12 月 3 日快速纳入公告",
+        "url": "https://ir.nasdaq.com/news-releases/news-release-details/anthropic-pbc-join-nasdaq-100-indexr-inclusion-coincide-annual"
+      },
+      {
+        "name": "纳斯达克收盘集合竞价说明",
+        "url": "https://www.nasdaq.com/products/north-american-markets/nasdaq-stock-market/closing-cross"
+      },
+      {
+        "name": "景顺 QQQ 基金持仓与跟踪目标",
+        "url": "https://www.invesco.com/qqq-etf/en/about.html"
+      },
+      {
+        "name": "Stock Analysis · MDLN 历史行情",
+        "url": "https://stockanalysis.com/stocks/mdln/history/"
+      },
+      {
+        "name": "Stock Analysis · GM 历史行情",
+        "url": "https://stockanalysis.com/stocks/gm/history/"
+      },
+      {
+        "name": "Stock Analysis · HLT 历史行情",
+        "url": "https://stockanalysis.com/stocks/hlt/history/"
+      },
+      {
+        "name": "Stock Analysis · KMB 历史行情",
+        "url": "https://stockanalysis.com/stocks/kmb/history/"
+      },
+      {
+        "name": "Stock Analysis · ALNY 历史行情",
+        "url": "https://stockanalysis.com/stocks/alny/history/"
+      },
+      {
+        "name": "Stock Analysis · DXCM 历史行情",
+        "url": "https://stockanalysis.com/stocks/dxcm/history/"
+      },
+      {
+        "name": "Stock Analysis · ODFL 历史行情",
+        "url": "https://stockanalysis.com/stocks/odfl/history/"
+      },
+      {
+        "name": "Stock Analysis · MCHP 历史行情",
+        "url": "https://stockanalysis.com/stocks/mchp/history/"
+      },
+      {
+        "name": "Stock Analysis · NVDA 历史行情",
+        "url": "https://stockanalysis.com/stocks/nvda/history/"
+      },
+      {
+        "name": "Stock Analysis · AMD 历史行情",
+        "url": "https://stockanalysis.com/stocks/amd/history/"
+      }
+    ],
+    "visual": {
+      "title": "纳指100换股",
+      "period": "2026年12月21日开盘",
+      "heading": "这两只股票能代表各自那一组吗？",
+      "unit": "%",
+      "caption": "美东 12 月 21 日开盘相对 18 日常规收盘的价格变化。两组各五只，分别排序取中间值。十只股票的行情链接见文末。",
+      "source": 2,
+      "afterSection": 1,
+      "rows": [
+        {
+          "label": "调入 ANT",
+          "value": -2.86
+        },
+        {
+          "label": "调入组中位数",
+          "value": 0.33
+        },
+        {
+          "label": "调出 CRWV",
+          "value": 3.22
+        },
+        {
+          "label": "调出组中位数",
+          "value": -0.66
+        }
+      ]
+    },
+    "secondVisual": {
+      "title": "旧仓位试算",
+      "period": "2026年12月18日收盘至21日开盘",
+      "heading": "每万美元旧持仓，谁影响最大？",
+      "unit": "美元",
+      "caption": "假设持有 1 万美元 QQQ，沿用景顺 12 月 18 日权重，逐只乘以开盘涨跌幅。三项独立列示，未计其他持仓与基金分红。",
+      "source": 1,
+      "afterSection": 3,
+      "rows": [
+        {
+          "label": "英伟达",
+          "value": 15.21
+        },
+        {
+          "label": "AMD",
+          "value": -4.86
+        },
+        {
+          "label": "CRWV",
+          "value": 0.38
+        }
+      ]
+    },
+    "recordedAt": "2026-12-21T14:48:18.752Z"
+  },
+  {
+    "date": "2026-12-21",
+    "event": "纳斯达克100指数年度调仓后首次开盘",
+    "stage": "reaction",
+    "window": "美东 2026 年 12 月 18 日 16:00 常规收盘至 21 日 09:30 开盘",
+    "title": "QQQ 高开 0.30%，把除息算进去差多少？",
+    "summary": "美股 QQQ 上周五收在 677.90 美元，周一开在 679.91 美元。对享有本次分红的持有人，加上每份 1.18121 美元税前分配，这段回报约为 0.47%。",
+    "sections": [
+      {
+        "heading": "为什么行情软件上的涨幅和自己算的有差别？",
+        "paragraphs": [
+          "周五收盘到周一开盘，QQQ 每份市价多了 2.01 美元。用周五原始收盘价 677.90 美元作分母，价格涨幅约为 0.30%。同一时段，ANT 低开 2.86%，CRWV 高开 3.22%。单看价格，前者落后基金约 3.15 个百分点，后者领先约 2.93 个百分点，差值按未取整的涨跌幅计算。",
+          "嘉信把 12 月 21 日列为美股 QQQ 的除息日。假设上周五收盘前已经买入并持有 10 份，周一开盘时市值增加了 20.10 美元，另有约 11.81 美元税前分红待收。两项加起来约 31.91 美元，除以上周五的 6,779 美元，约为 0.47%。在周一开盘才买入的人没有这笔分红。",
+          "这段变化跨了一个周末，单靠开盘价很难把调仓的影响单独算出来。上周 CoreWeave 还宣布了一笔 43 亿美元的融资，市场也在评估它的交付能力。我会等北京时间 12 月 22 日早上 5 点收盘，再用周五收盘作同一起点复算，并单看周一开盘以后的表现。如果 ANT 在常规交易中追回差距，我就会把这 6.08 个百分点看作开盘时的短暂分化。"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "Stock Analysis · QQQ 历史行情",
+        "url": "https://stockanalysis.com/etf/qqq/history/"
+      },
+      {
+        "name": "嘉信 · 美股 QQQ 除息日与季度分配",
+        "url": "https://www.schwab.wallst.com/Research/Public/stocks/summary/?symbol=qqq"
+      },
+      {
+        "name": "Stock Analysis · ANT 历史行情",
+        "url": "https://stockanalysis.com/stocks/ant/history/"
+      },
+      {
+        "name": "Stock Analysis · CRWV 历史行情",
+        "url": "https://stockanalysis.com/stocks/crwv/history/"
+      },
+      {
+        "name": "CoreWeave 12 月 14 日融资公告",
+        "url": "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Closes-4-3-Billion-Investment-Grade-Financing-Facility-Further-Capitalizing-on-the-Strength-of-its-Contracted-Customer-Demand/default.aspx"
+      },
+      {
+        "name": "纳斯达克常规交易时段",
+        "url": "https://www.nasdaq.com/market-activity/stock-market-holiday-schedule"
+      }
+    ],
+    "recordedAt": "2026-12-21T14:48:18.752Z"
   }
 ]
