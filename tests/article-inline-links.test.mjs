@@ -31,6 +31,13 @@ new Function('require', 'module', 'exports', compiled)(name => {
 }, module, module.exports);
 const { renderInline } = module.exports;
 
+test('chapter references stay in the current tab alongside ordinary external links', () => {
+  const html = renderToStaticMarkup(renderInline('[转到入金](#h-4)'));
+  assert.match(html, /href="#h-4"/);
+  assert.doesNotMatch(html, /target=|rel=/);
+  assert.match(renderToStaticMarkup(renderInline('[官网](https://www.kraken.com/)')), /target="_blank" rel="noopener noreferrer"/);
+});
+
 test('URL-valued Markdown labels render a single anchor without hydration-breaking nesting', () => {
   const url = 'https://appleid.apple.com/account';
   const html = renderToStaticMarkup(renderInline(`**注册地址**：[${url}](${url})`));

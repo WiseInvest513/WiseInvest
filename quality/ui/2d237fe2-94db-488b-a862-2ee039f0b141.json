@@ -1,0 +1,54 @@
+{
+  "version": 2,
+  "skill": "25c2d6fd915aec4056881c583c45dcda90e1df3073e6e90ef38f70d735aaaca8",
+  "plan": {
+    "route": "/platforms/binance",
+    "scene": "directory",
+    "reference": "app/platforms/platform-detail.tsx",
+    "files": [
+      "app/platforms/platform-referral.tsx",
+      "components/article-registration-card.tsx",
+      "components/article-vip-footer.tsx",
+      "components/copy-text-button.tsx",
+      "components/exchange-registration-link.tsx"
+    ],
+    "focus": "读者在交易所专题和正文邀请卡核对邀请码，并找到主教程和注册网址。",
+    "action": "按原操作顺序复制邀请码、打开专属注册页或阅读教程，仅复制成功和真实注册外链点击参与匿名统计。",
+    "palette": "保留站点蓝色主操作、白底深色字和绿色复制反馈，沿用邀请卡现有品牌配色。",
+    "artwork": "保留平台标志、复制和外跳图标，统计功能不新增装饰或入口。",
+    "mobile": "保持窄屏邀请码可见和复制按钮位置，去注册与阅读入口能正常换行，深色模式反馈仍清楚。",
+    "secondReference": "components/article-registration-card.module.css"
+  },
+  "observations": {
+    "hierarchy": "桌面第一眼读到「币安 Binance」，右侧邀请码和「去注册」「看注册教程」并列，下方保留「你现在想做什么？」。",
+    "colors": "专题深蓝按钮强调注册，白底蓝字区分教程与复制。正文邀请卡沿用币安黄色，深色专题的按钮和邀请码仍清晰。",
+    "graphics": "品牌标志在产品名左侧，复制图标在邀请码右侧，外跳箭头紧贴注册文字。正文淡色大标识没有遮到渠道说明。",
+    "responsive": "390 和 320 像素下先读品牌说明，再看到完整邀请码和两个并排入口，均无横向滚动。390 深色下强调区与正文边界清楚。",
+    "interaction": "离线拦截统计与外站。模拟复制失败无事件，复制成功显示「已复制」。点击「看注册教程」进入 /articles/crypto/binance-register#h-1，正文和文末外链各记录一次，返回后回到币安专题。",
+    "comparison": "同屏宽对照产品专题与文章注册卡，专题右栏延续蓝色独立按钮，正文仍是品牌黄色邀请卡。新增统计属性未插入可见元素，文末教程和专属注册继续并排。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 860,
+      "hash": "593398cc3d9f8260ad1deec5496aaa4f437645e2a5c61385f61126466ce70b3c"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 860,
+      "hash": "a57f031ffa06f90688f3f3bb1b848f722d0eac119173edc9eb2c24fb03f72146"
+    },
+    "dark": {
+      "width": 390,
+      "height": 860,
+      "hash": "3126d0cde36417b04b4eaa2b4eead74d592af3fa2e657976d7f97ae38d9a433e"
+    }
+  },
+  "files": {
+    "app/platforms/platform-referral.tsx": "b592b5248194ea61d05a5952a16a9f16c081673a939e11807d08c1d0eb159641",
+    "components/article-registration-card.tsx": "3fae9238af1f9bfe1256b0fa4986d504ec8a699a2874d924df7b609bd32e9098",
+    "components/article-vip-footer.tsx": "83c17e94e8796b73e84b5acb0f4a99a70cd2d02eb717e55dc340da982b5f954c",
+    "components/copy-text-button.tsx": "9489b3bb0e4d751b630f92ac434a6f4cc955886b918b63d84f6ddf2cba29e1b3",
+    "components/exchange-registration-link.tsx": "41f47864289397ab631292173b2922c310f6de8cac1f834210f4315e43737380"
+  }
+}

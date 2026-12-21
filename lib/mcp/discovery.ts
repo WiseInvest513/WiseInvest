@@ -1,6 +1,7 @@
 import { getArticleRoute } from "@/lib/article-routes";
 import { getArticleSeriesMemberships } from "@/lib/article-series";
 import { authors } from "@/lib/anthology/catalog";
+import { guideIntent } from "@/lib/guide-intent";
 import { containsName, matchPlatformNames, normalizeProductTerm, platformNames } from "@/lib/platform-identities";
 import { getPlatformSearchText, platforms } from "@/lib/platforms";
 import { WISE } from "./core";
@@ -168,13 +169,19 @@ function literalHits(prompt: string) {
   const phrase = quote?.[1] ?? prompt;
   const terms = tokens(normalize(phrase));
   if (!quote && terms.size < 6) return [];
-  const { postings } = index ??= buildIndex();
+  const { postings, articles } = index ??= buildIndex();
   let rarest: Passage[] | undefined;
   for (const token of terms) {
     const list = postings.get(token);
     if (list && (!rarest || list.length < rarest.length)) rarest = list;
   }
-  return (rarest ?? []).filter(p => normalizeProductTerm(p.matchText).includes(phrase))
+  return (rarest ?? []).filter(p => {
+    const text = normalizeProductTerm(p.matchText);
+    if (!text.includes(phrase)) return false;
+    // An inline link repeats another guide's title. A partial query like
+    // "Bitget 邀请码在哪填" should find that guide before articles citing it.
+    return quote || text === phrase || !articles.some(a => a.hit.title === p.matchText);
+  })
     .map(p => sectionHit(p.chapter, p));
 }
 
@@ -188,6 +195,13 @@ function rank(prompt: string, focus?: Focus) {
     rest = rest.replaceAll(name, " ");
   }
   const namedMap = brands.length > 0 && /资金地图/.test(prompt);
+  // Expand a stand-alone product question without rewriting quoted passages
+  // or treating a specific risk (e.g. C2C 靠谱吗) as a platform review.
+  if (brands.length === 1) {
+    rest = rest.trim()
+      .replace(/^(?:交易所)?\s*(?:靠不靠谱|靠谱吗?|可不可靠)[?？]?$/, "可靠")
+      .replace(/^(?:交易所)?\s*(?:评价|测评|怎么样)[?？]?$/, "评测");
+  }
   const words = namedMap ? [] : keywords(rest);
   if (!brands.length && !words.length) return [];
   const phrase = words.join("");
@@ -197,7 +211,14 @@ function rank(prompt: string, focus?: Focus) {
     /^[a-z0-9]/.test(w) ? (" " + text + " ").includes(" " + w + " ") : text.includes(w));
   const catalogue = index ??= buildIndex();
   const body = searchBody(catalogue, words, prompt, focus?.mention);
-  return catalogue.articles.flatMap(({ hit, title, headline, abstract, chapters, sections, tags, topic }) => {
+  // Short product tasks share the site's verified routes. Keep richer prompts,
+  // literal amounts, cross-domain questions and funding maps on full-text search.
+  const task = rest.trim().replace(/\d+\s*(天|年)/g, "");
+  const direct = !focus && !namedMap && task.length <= 18 && !/\d{2}|失败|被骗|风控|冻结|申诉|护照|拒绝|不放币|没放币/.test(task)
+    && brands.some(p => p.categoryId === "exchanges" || p.categoryId === "cards")
+    ? guideIntent(prompt, brands) : undefined;
+  const ranked = catalogue.articles.flatMap(({ hit, title, headline, abstract, chapters, sections, tags, topic }) => {
+    if (direct?.exclude?.includes(hit.id)) return [];
     if (focus?.topic && !topic?.startsWith(focus.topic)) return [];
     if (focus?.symbol && companyResearch.get(focus.symbol) !== hit.id) return [];
     if (focus?.subject && !containsName(headline + " " + chapters, focus.subject)) return [];
@@ -269,6 +290,14 @@ function rank(prompt: string, focus?: Focus) {
     const item = best ? sectionHit(best, body.hits.get(best)?.passage) : { ...hit };
     return [{ item, score }];
   }).sort((a, b) => b.score - a.score).map(row => row.item);
+  if (!direct?.articleId) return ranked;
+  const route = catalogue.articles.find(article => article.hit.id === direct.articleId);
+  if (!route) return ranked;
+  const anchor = direct.chapter;
+  const chapter = anchor && route.sections.find(s => s.url.endsWith(anchor));
+  const match = ranked.find(row => row.id === direct.articleId);
+  const first = chapter ? sectionHit(chapter, body.hits.get(chapter)?.passage) : match ?? route.hit;
+  return [first, ...ranked.filter(row => row.id !== direct.articleId)];
 }
 
 // Reuse the same ticker, name and industry directory as the market tools.

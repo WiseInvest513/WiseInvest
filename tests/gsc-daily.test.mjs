@@ -54,6 +54,7 @@ test('只读定稿数据按真实日期跨夏令时比较，快照保存全量�
   assert.equal(result.最近7天.本期.起止, '2024-03-06 至 2024-03-12');
   assert.equal(result.最近28天.对照期.起止, '2024-01-17 至 2024-02-13');
   assert.equal(result.最近7天.变化.点击, -4);
+  assert.ok(result.主推交易所.最近7天.分组.kraken);
   assert.equal(result.候选.网页[0].点击变化, -4);
   assert.ok(result.候选.网页[1].原因.includes('排名第4至15'));
   assert.equal(result.候选.搜索词[1].点击变化, null);
@@ -126,6 +127,9 @@ test('离线周报复用最新定稿快照，不导出搜索词、不联网、�
   const text = await weeklyReport(config);
   assert.match(text, /Wise Invest 搜索周报 · 2026-12-17/);
   assert.match(text, /2026-12-11 至 2026-12-17/);
+  assert.match(text, /主推交易所近 7 天/);
+  for (const name of ['币安 Binance', 'OKX 欧易', 'Bitget 交易所', 'Bybit 交易所', 'Kraken 海妖', 'Gate 交易所'])
+    assert.ok(text.split('## 本周优先检查')[0].includes('| ' + name + ' |'), name);
   assert.match(text, /产品与主教程核对清单/);
   assert.doesNotMatch(text, /示例词|新增词|example.org/);
   assert.equal(await readFile(data.快照, 'utf8'), before);

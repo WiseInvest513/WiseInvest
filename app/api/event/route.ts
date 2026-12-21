@@ -1,3 +1,5 @@
+import { exchangePayload } from "@/lib/exchange-event-payload";
+
 const liveHosts = new Set(["wise-invest.org", "www.wise-invest.org"]);
 const siteId = "s_f2poxl46";
 const maxEventBytes = 65536; // Fetch keepalive limit used by the browser SDK.
@@ -81,7 +83,7 @@ export async function POST(request: Request) {
   const parsed = await readEvent(request);
   if (typeof parsed === "number") return reply(parsed);
   const { raw, event } = parsed;
-  if (event.s !== siteId || typeof event.n !== "string" || !event.n || typeof event.u !== "string"
+  if (event.s !== siteId || typeof event.n !== "string" || typeof event.u !== "string"
     || !URL.canParse(event.u) || new URL(event.u).origin !== origin) return reply(400);
 
   const page = protectAddress(event.u);
@@ -89,7 +91,18 @@ export async function POST(request: Request) {
   const props = event.p && typeof event.p === "object" ? event.p as Record<string, unknown> : undefined;
   const target = protectAddress(props?.url);
   let body = raw;
-  if (page !== event.u || referrer !== event.r || target !== props?.url) {
+  if (event.n === "") {
+    // The quality SDK pairs an unnamed interaction with the pageview via q.
+    // Forward only the origin and SDK identifiers, never page details or form data.
+    const id = /^[a-f0-9]{32}$/;
+    if (event.i !== 1 || event.u !== origin || typeof event.q !== "string" || !id.test(event.q)) return reply(400);
+    const v = typeof event.v === "string" && id.test(event.v) ? event.v : undefined;
+    body = JSON.stringify({ s: siteId, n: "", u: origin, q: event.q, i: 1, v });
+  } else if (event.n.startsWith("exchange_")) {
+    const payload = exchangePayload(event, new URL(event.u));
+    if (!payload) return reply(400);
+    body = JSON.stringify(payload);
+  } else if (page !== event.u || referrer !== event.r || target !== props?.url) {
     event.u = page;
     event.r = referrer;
     if (props && target !== props.url) props.url = target;

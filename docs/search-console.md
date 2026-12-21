@@ -34,6 +34,7 @@ npm run seo:gsc -- inspect --page 'https://www.wise-invest.org/platforms/binance
 - 运行 `npm run seo:gsc -- connect`，在 Invest 中打开终端给出的本机链接，选择站点所有者。只同意查看 Search Console 数据。授权服务只监听本机回环地址，15 分钟超时，核验权限和站点后才在专用目录保存 `session.json`。此后每次请求自动换取短期访问令牌。Google [测试应用刷新授权](https://developers.google.com/identity/protocols/oauth2#expiration)通常约 7 天到期。失效后重新连接。不会自动变更应用的发布状态。
 - `daily` 按最新定稿日期生成 `daily/YYYY-MM-DD.json`，目录权限 700，快照权限 600。同一天再次运行会识别同一份数据或 Google 的修订。结果包含最新日对比上周同日、近 7 天及近 28 天对比前期。优先复查有展示但点击率低、排名 4 至 15 或出现点击下滑的页面和词。候选规则只用于排查，不能作为更改内容的唯一依据。
 - `主站复盘` 复用这些明细。文章按本地网址注册表归并正式地址和旧址，保留其中来自旧址的展示与点击。跨域、静态资源和网址参数不会另占候选位。7 天与 28 天各列最多五个高展示低点击页面、点击下降页面和仍有旧址展示的页面。日期不全、网页明细截断或某期没有该页记录时，点击变化留空。网页行之和无法替代域名汇总。
+- `主推交易所` 按六个品牌及跨平台教程拆分。用 `daily` 检查主要搜索词实际到达的页面，查看最近 7 天新出现的词与页面组合、积分和活动查询。用 `weekly` 离线查看六家专题、注册、邀请码、评测与手续费页近 7 天的展示和点击，周报不列原始查询。站内复制与注册外跳见[注册意向核对说明](exchange-conversions.md)。
 - 券商福利从 2026-12-19 核对线上版本后的首个完整太平洋日观察。时间标记用于区分新旧窗口，无法判定 Google 何时展示了某个标题。先看 7 天，再看 28 天。用 `report --page … --devices` 核对两期设备构成，必要时加 `--query` 固定同一搜索词。设备未返回时保留空缺。站内点击、申请成功和奖励领取另需证据。
 - 读不到 API 时，仅在上述账号下打开 [网站搜索表现](https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3Awise-invest.org)，记录真实覆盖时间。可使用中文单期 Excel 导出，通过 `npm run seo:export -- --performance 导出.xlsx --out 仓库外新文件.md` 做离线归一，依赖 Python 3 和 openpyxl。网页与查询需在控制台分别筛选交叉确认，切勿用历史导出代替当日查询。
 

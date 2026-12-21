@@ -67,7 +67,7 @@ export function validateGuide(meta, { peers = [] } = {}) {
 }
 
 /** Load trusted project modules for the Node editorial checks, including their real JSON imports. */
-export function createArticleModuleLoader(root) {
+export function createArticleModuleLoader(root, read = file => fs.readFileSync(path.join(root, file))) {
   const projectRoot = fs.realpathSync(root);
   const cache = new Map();
   function load(relative) {
@@ -78,10 +78,10 @@ export function createArticleModuleLoader(root) {
     const loadedModule = { exports: {} };
     cache.set(filename, loadedModule);
     if (filename.endsWith('.json')) {
-      loadedModule.exports = JSON.parse(fs.readFileSync(filename, 'utf8'));
+      loadedModule.exports = JSON.parse(read(local).toString());
       return loadedModule.exports;
     }
-    const code = ts.transpileModule(fs.readFileSync(filename, 'utf8'), {
+    const code = ts.transpileModule(read(local).toString(), {
       compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, esModuleInterop: true },
     }).outputText;
     new Function('require', 'module', 'exports', code)(name => {
@@ -222,7 +222,7 @@ export function validateArticle({ raw, file, root, peers = [], strict = false, r
   for (const line of prose.split('\n')) {
     const card = config.parseRegistrationCallout(line);
     if (!card) {
-      if (/^>\s*(?:\[)?(?:注册|开通|申请|领取|使用)\s/.test(line) && / · (?:邀请码|优惠码|邀请链接)/.test(line)) issues.push(issue('invitation.syntax', '邀请卡格式无法识别，需使用统一的注册/申请/使用引用行。', undefined, editorial));
+      if (/^\s*(?:>\s*\[?(?:注册|开通|申请|领取|使用)|\[注册)\s/.test(line) && / · (?:邀请码|优惠码|邀请链接)/.test(line)) issues.push(issue('invitation.syntax', '邀请卡格式无法识别，需使用统一的注册/申请/使用引用行。', undefined, editorial));
       continue;
     }
     const brand = config.getRegistrationBrand(card.href, card.title);

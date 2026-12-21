@@ -64,7 +64,9 @@ test('BIT, Bitget and Bybit stay separate from roadmap through directory, site s
       assert.deepEqual(searchPlatforms(query).map(item => item.slug), [slug], query);
       assert.deepEqual(slugs(query), [slug], query);
       const result = getSearchResults([...items, ...rows], query);
-      assert.equal(result.items[0].platformSlug, slug, query);
+      const registration = query.includes('注册');
+      if (registration) assert.equal(result.items[0].articleId, tutorial, query);
+      assert.equal(result.items[registration ? 1 : 0].platformSlug, slug, query);
       assert.equal(result.items.find(item => item.articleId)?.articleId, tutorial, query);
     }
   }
@@ -135,6 +137,63 @@ const searchCatalog = [...productItems, ...guides.map(article => ({
   searchText: article.categoryId, group: '文章教程', priority: 70,
 }))];
 
+function checkTask(query, expected, heading) {
+  const result = getSearchResults(searchCatalog, query);
+  assert.equal(result.items[0]?.articleId, expected, query);
+  assert.equal(result.groups[0].direct, true, query);
+  const [article] = filterArticleLibrary(guides, { query });
+  assert.equal(article?.id, expected, query);
+  if (heading) assert.match(resolveArticleReadingLocation(article.content, result.intent.chapter).heading, heading, query);
+}
+
+for (const [brand, slug, main, eligibility, existing, deposit, withdrawal] of [
+  ['币安', 'binance', 'biance-guide', 'binance-mainland-eligibility', 'binance-referral', 'binance-first-deposit', 'crypto-selling-and-cashout'],
+  ['欧易', 'okx', 'okx-guide', 'okx-mainland-eligibility', 'okx-bybit-missing-referral-code', 'okx-c2c-buy-usdt', 'crypto-selling-and-cashout'],
+  ['Bitget', 'bitget', 'bitget-exchange', 'bitget-review', 'bitget-referral', 'bitget-exchange', 'bitget-exchange'],
+  ['Gate.io', 'gate', 'gate-exchange-guide', 'gate-review', 'gate-referral-code', 'gate-exchange-guide', 'gate-exchange-guide'],
+  ['Bybit', 'bybit', 'bybit-guide', 'bybit-review', 'okx-bybit-missing-referral-code', 'bybit-deposit-eligibility', 'bybit-guide'],
+  ['海妖', 'kraken', 'kraken-guide', 'kraken-review', 'kraken-referral-code', 'kraken-guide', 'kraken-bank-withdrawal'],
+]) {
+  test('交易所品牌、资格、注册、邀请码、补绑和资金路径 · ' + brand, () => {
+    assert.equal(getSearchResults(searchCatalog, brand).items[0]?.platformSlug, slug);
+    checkTask(brand + ' 评测', slug + '-review');
+    checkTask(brand + ' 靠谱吗', slug + '-review', /安全|可靠/);
+    checkTask(brand + ' 大陆可以注册吗', eligibility, eligibility.endsWith('review') && /大陆|适合谁/);
+    checkTask(brand + ' 注册教程', main, /注册/);
+    checkTask(brand + ' 邀请码', slug + '-referral-code');
+    checkTask(brand + ' 邀请码在哪填', slug + '-referral-code', /填|输入/);
+    checkTask(brand + ' 老用户补绑邀请码', existing, existing.endsWith('-code') && /漏填|已注册|注册后/);
+    checkTask(brand + ' 手续费', slug + '-fee');
+    checkTask(brand + ' 入金', deposit, deposit === main && /转入|转进|入金/);
+    checkTask(brand + ' 提现', withdrawal, withdrawal === main && /转出|提币/);
+  });
+}
+
+test('钱包、卡片、认证失败、奖励和余额使用各自的教程', () => {
+  checkTask('Bitget Wallet Card 邀请码', 'bitget-vcard', /Wallet Card 怎么一步步申请/);
+  checkTask('Bybit 卡邀请码', 'bybit-vcard', /开虚拟卡/);
+  checkTask('Gate Card 邀请码', 'Gate-vcard', /申请 Gate Card/);
+  checkTask('欧易 Web3 钱包手续费', 'okx-fee', /Web3 钱包/);
+  checkTask('Kraken Wallet 注册', 'kraken-review', /Kraken Wallet/);
+  checkTask('币安 Web3 钱包', 'biance-guide', /哪种账户/);
+  checkTask('Gate Wallet 邀请码', 'gate-review', /Gate Wallet/);
+  checkTask('币安 KYC 失败', 'kyc-failed');
+  checkTask('币安地址认证', 'binance-mainland-eligibility', /地址证明/);
+  checkTask('Bitget 注册奖励', 'bitget-signup-reward-status');
+  checkTask('Bybit UTA 可转余额', 'bitget-bybit-uta-balances');
+  checkTask('Bitget 与 Bybit UTA 对比', 'bitget-vs-bybit-uta');
+  checkTask('OKX 链上充值', 'crypto-transfer-basics', /收款端/);
+  checkTask('OKX 充值 BTC', 'crypto-transfer-basics', /收款端/);
+  checkTask('欧易 邀请码可以补吗', 'okx-bybit-missing-referral-code', /OKX 已注册/);
+  checkTask('币安 老账户忘记密码', 'crypto-account-security');
+  checkTask('海妖 返佣', 'kraken-referral-code', /返佣比例/);
+  checkTask('欧易 C2C 安全吗', 'crypto-c2c-freeze');
+  checkTask('欧易 注册完怎么查邀请人', 'okx-referral-code', /怎么查 OKX 邀请人/);
+  checkTask('Bybit 联盟码怎么查', 'bybit-referral-code', /在哪查联盟码/);
+  checkTask('Bitget 查上级', 'bitget-referral', /上级邀请人/);
+  checkTask('币安 查上级', 'binance-referral', /上级邀请人/);
+});
+
 for (const [query, expected, heading] of [
   ['币安', 'platform-binance'], ['BINANCE', 'platform-binance'], ['BIT', 'platform-bit'],
   ['Bitget', 'platform-bitget'], ['Bybit', 'platform-bybit'], ['Bitget Wallet Card', 'platform-bitget-wallet-card'],
@@ -145,6 +204,9 @@ for (const [query, expected, heading] of [
   ['Bybit 忘填邀请码', 'okx-bybit-missing-referral-code', /Bybit 注册后/],
   ['海妖提现', 'kraken-bank-withdrawal'], ['Kraken 提现到 iFAST', 'kraken-bank-withdrawal', /iFAST 收欧元/],
   ['海妖提现到众安', 'kraken-bank-withdrawal', /众安收美元/],
+  ['海妖注册认证', 'kraken-guide'], ['Kraken Pro 充值', 'kraken-guide'],
+  ['Kraken 交易所评测', 'kraken-review'], ['海妖靠谱吗', 'kraken-review'],
+  ['海妖邀请码', 'kraken-referral-code'], ['Kraken 手续费', 'kraken-fee'],
   ['众安转到复星证券', 'ifas-fuxing', /众安入金/], ['iFAST 汇款到复星', 'ifas-fuxing', /ifast 入金/i],
   ['SafePal 入金盈透', 'safepal-za-ibkr-funding', /SafePal 路径/],
   ['众安汇款至 IBKR', 'safepal-za-ibkr-funding', /众安路径/],

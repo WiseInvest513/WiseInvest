@@ -8,7 +8,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   BookOpen, Clock, Calendar,
-  ArrowRight, Menu, CheckCircle2, ShieldCheck, LockKeyhole,
+  ArrowDown, ArrowRight, Menu, CheckCircle2, ShieldCheck, LockKeyhole,
   Bookmark, BookmarkCheck, Compass, Layers3,
   ArrowUpRight, ClipboardList, Info, ListTree,
 } from "lucide-react";
@@ -17,6 +17,7 @@ import { articleCategoryIcons } from "@/lib/article-icons";
 import { extractArticleBodyFaqs, type ArticleFaqItem, type ArticleListItem } from "@/lib/articles";
 import { cn } from "@/lib/utils";
 import { extractToc, renderInline, renderMarkdown, genUid, type ChapterExtra } from "@/lib/article-renderer";
+import { getArticleShortcuts } from "@/lib/article-learning-links";
 import { splitArticleLead } from "@/lib/article-lead";
 import { ArticleExportButton } from "@/components/article-export-button";
 import { ArticleShareButton } from "@/components/article-share-button";
@@ -382,7 +383,6 @@ export function ArticlesContent({
     if (initialArticle?.id === selectedArticleId) return initialArticle;
     return allArticles.find(a => a.id === selectedArticleId) ?? null;
   }, [allArticles, initialArticle, selectedArticleId]);
-  const titleParts = selectedArticle?.title.match(/^(.+?[？?])(\s*)(\S.*)$/u);
   const selectedArticleHref = useMemo(
     () => selectedArticle ? getArticleHref(selectedArticle) : "",
     [selectedArticle]
@@ -597,11 +597,15 @@ export function ArticlesContent({
     };
   }), [allArticles]);
   const mapSeriesLink = useCallback((href: string) => {
-    if (!seriesContext) return href;
+    if (!seriesContext || href.startsWith("#")) return href;
     const { series, reading } = seriesContext;
     const stageId = reading.stages[reading.currentStageIndex]?.id;
     return addSeriesReturnContext(resolveSeriesResource(href, series, stageId, initialMapRouteId).href, reading.returnTo);
   }, [seriesContext, initialMapRouteId]);
+  const shortcuts = selectedArticle && !effectiveLockedContent ? getArticleShortcuts(selectedArticle.id, toc, allArticles) : [];
+  const titleParts = selectedArticle?.title.match(/^(.+?[？?])(\s*)(\S.*)$/u);
+  const tutorialTitle = shortcuts.length && selectedArticle?.title.includes("教程：")
+    ? selectedArticle.title.split(/(?<=教程：|、)/u) : undefined;
   const visibleLead = effectiveLockedContent ? "" : articleLead;
   const { renderedLead, renderedContent } = useMemo(() => {
     // Only the visible lead and body share first mentions, in reading order.
@@ -739,11 +743,20 @@ export function ArticlesContent({
               </div>
               <header className={readingStyles.header}>
                 <h1 className="text-xl md:text-[28px] font-bold text-slate-900 dark:text-white leading-snug mb-3 md:mb-4 tracking-tight">
-                  {titleParts ? <><span>{titleParts[1]}</span>{titleParts[2]}<span>{titleParts[3]}</span></> : selectedArticle.title}
+                  {tutorialTitle ? tutorialTitle.map((part, index) => <span key={index}>{part}</span>)
+                    : titleParts ? <><span>{titleParts[1]}</span>{titleParts[2]}<span>{titleParts[3]}</span></> : selectedArticle.title}
                 </h1>
                 <p className="text-sm md:text-base text-slate-500 dark:text-slate-400 leading-relaxed mb-4 md:mb-5 border-l-2 border-slate-200 dark:border-slate-700 pl-4">
                   {selectedArticle.summary}
                 </p>
+                {shortcuts.length > 0 && (
+                  <nav data-reading-chrome className={readingStyles.shortcuts} aria-label="快速阅读">
+                    {shortcuts.map(({ label, href }) => href.startsWith("#")
+                      ? <a key={href} href={href}>{label}<ArrowDown size={13} aria-hidden /></a>
+                      : <Link key={href} href={mapSeriesLink(href)} prefetch={false}>{label}<ArrowRight size={13} aria-hidden /></Link>
+                    )}
+                  </nav>
+                )}
                 <div data-reading-chrome className="flex flex-wrap items-center gap-5 text-xs text-slate-500 dark:text-slate-300 pb-5 md:pb-7 border-b border-slate-100 dark:border-slate-800">
                   <span className="flex items-center gap-1.5"><Calendar className="w-3.5 h-3.5" />{selectedArticle.updated && "发布 "}<time dateTime={selectedArticle.date}>{selectedArticle.date}</time></span>
                   {selectedArticle.updated && <span>更新 <time dateTime={selectedArticle.updated}>{selectedArticle.updated}</time></span>}

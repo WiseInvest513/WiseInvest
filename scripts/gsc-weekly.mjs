@@ -3,6 +3,7 @@ import { lstat, readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { collectPages, searchFollowup } from './gsc-followup.mjs';
+import { exchangeTargets } from './gsc-pages.mjs';
 import { beijingDate, buildReport, readPlatforms } from './platform-review.mjs';
 import { createArticleModuleLoader } from './lib/article-validation.mjs';
 
@@ -28,6 +29,31 @@ function candidates(title, rows, action) {
     ]), ''];
 }
 
+function exchangeTable(products, pages, complete) {
+  const tasks = ['专题', '注册', '邀请码', '评测', '手续费'];
+  const urls = new Map();
+  for (const [url, { brand, task }] of exchangeTargets()) {
+    if (!tasks.includes(task)) continue;
+    if (!urls.has(brand)) urls.set(brand, new Map());
+    urls.get(brand).set(task, url);
+  }
+  return [
+    '## 主推交易所近 7 天', '',
+    '各页按展示 / 点击列出，点击数字可打开对应页面。旧网址合并到正式页。— 表示缺少明细。注册列统计注册教程的搜索表现，实际注册人数请核对渠道后台。', '',
+    '| 产品 | ' + tasks.join(' | ') + ' |', '|---|' + '---:|'.repeat(tasks.length),
+    ...Array.from(urls, ([brand, targets]) => {
+      const product = products.items.find(item => item.slug === brand);
+      const cells = tasks.map(task => {
+        const url = targets.get(task);
+        const row = complete && pages.get(url);
+        return row ? link(row.展示 + ' / ' + row.点击, url) : '—';
+      });
+      return '| ' + [label(product?.name ?? brand), ...cells].join(' | ') + ' |';
+    }), '',
+    ...(!complete ? ['本周页面明细不完整，暂不列出分项数字。', ''] : []),
+  ];
+}
+
 export function formatWeekly(snapshot, products) {
   const report = searchFollowup(snapshot);
   const week = report.近7天;
@@ -51,6 +77,7 @@ export function formatWeekly(snapshot, products) {
     '| 周期 | 有数据天数 | 点击 | 展示 | 点击率 | 平均排名 |', '|---|---:|---:|---:|---:|---:|',
     ...[snapshot.week, snapshot.lastWeek, snapshot.month, snapshot.lastMonth].map(totals), '',
     '7 天' + (week.可比 ? '可比较' : '暂停对比') + '，28 天' + (month.可比 ? '可比较' : '暂停对比') + '。' + report.观察, '',
+    ...exchangeTable(products, pages, complete),
     '## 本周优先检查的页面', '', report.口径, '',
     ...candidates('展示多、点击少', week.高展示低点击, '对照当前落地页和真实查询，先核对标题承诺、首屏答案和下一步入口。'),
     ...candidates('合并新旧网址后点击仍下降', week.点击下降, '固定查询和设备，再核对排名、展示和标题有没有同时变化。'),

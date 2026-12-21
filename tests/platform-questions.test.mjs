@@ -18,7 +18,7 @@ const render = async params => renderToStaticMarkup(await page.default(props(par
 test('the question library includes every profile and guide exactly once, with stable anchors and real routes', () => {
   const byId = new Map(entries.map(item => [item.id, item]));
   assert.equal(byId.size, entries.length);
-  assert.equal(entries.length, platforms.length + platformCollections.flatMap(c => c.guides).length);
+  assert.equal(entries.length, platforms.length + platforms.filter(p => p.invitationFaq).length + platformCollections.flatMap(c => c.guides).length);
   for (const p of platforms) {
     const entry = byId.get('product-' + p.slug);
     assert.equal(entry.question, platformProfiles[p.slug].question);
@@ -36,6 +36,25 @@ test('the question library includes every profile and guide exactly once, with s
   }
 });
 
+test('six invitation questions point to their own exchange guides and are searchable with Chinese and English aliases', () => {
+  for (const [slug, alias] of Object.entries({ binance: '币安', okx: '欧易', bitget: 'Bitget', bybit: 'Bybit', kraken: '海妖', gate: 'Gate.io' })) {
+    const product = platforms.find(p => p.slug === slug);
+    const guide = product.invitationFaq;
+    const entry = entries.find(item => item.id === 'invitation-' + slug);
+    assert.equal(entry.question, guide.question);
+    assert.equal(entry.answer, guide.answer);
+    assert.equal(entry.productHref, getPlatformHref(slug));
+    assert.equal(entry.tutorial, getArticleRoute({ id: slug + '-referral-code' }));
+    for (const term of [alias + '邀请码', slug + ' 邀请码']) {
+      const items = searchPlatformQuestions(term, 'exchanges').groups.flatMap(group => group.entries);
+      assert.ok(items.includes(entry), term);
+    }
+    for (const id of [guide.articleId, product.featuredGuide.articleId]) {
+      assert.ok(product.sections.some(section => !section.shared && section.articleIds.includes(id)), id);
+    }
+  }
+});
+
 test('question search combines aliases, product categories and question text, prioritizing a direct match', () => {
   const ids = (...args) => searchPlatformQuestions(...args).groups.flatMap(group => group.entries.map(item => item.id));
   assert.equal(ids('StarryBlu')[0], 'product-starryblu');
@@ -46,8 +65,8 @@ test('question search combines aliases, product categories and question text, pr
   assert.ok(!ids('BIT').includes('product-bitget'));
   assert.ok(ids('汇款附言').includes('guide-us-brokers-bank-broker-funding-details'));
   const other = searchPlatformQuestions('海妖', 'banks');
-  assert.deepEqual(ids('海妖'), ['product-kraken','guide-crypto-exchanges-kraken-review']);
-  assert.equal(other.total, 2);
+  assert.deepEqual(ids('海妖'), ['product-kraken','invitation-kraken','guide-crypto-exchanges-kraken-review']);
+  assert.equal(other.total, 3);
   assert.equal(other.count, 0);
   assert.equal(ids('海妖交易所')[0], 'product-kraken');
   assert.equal(ids('币安交易所')[0], 'product-binance');
@@ -87,6 +106,6 @@ test('query variants use the same canonical and noindex, and filtered HTML refle
   assert.match(html, /id="product-kraken"/);
   assert.doesNotMatch(html, /id="product-binance"/);
   const empty = await render({ q: '海妖', topic: 'banks' });
-  assert.match(empty, /查看其他类别的 2 个匹配问题/);
+  assert.match(empty, /查看其他类别的 3 个匹配问题/);
   assert.doesNotMatch(empty, /FAQPage/);
 });

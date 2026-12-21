@@ -99,8 +99,8 @@ export const platformProfiles: Record<string, PlatformProfile> = {
     answer: "卡片另有发卡地区、居住地和资料要求。先确认所属站点与卡片版本，再看申请页的资格说明。交易账户的认证结果只对应已完成的那项审核。",
   },
   kraken: {
-    description: "海妖交易所（Kraken）的普通版和 Kraken Pro 共用一个账号。普通版可以快速买卖，Pro 版可以查看订单簿和设置限价单。转入 USDC 要核对区块链网络，提取美元或欧元则要核对银行收款渠道。",
-    audience: "想查 Kraken 银行出入金记录，或需要对照众安、iFAST 收款资料的人。",
+    description: "海妖（Kraken）是一家加密资产交易所。普通版和 Kraken Pro 共用一个账号，前者可直接买卖，后者可看订单簿、挂限价单。想卖出后提到银行，先查本人账户支持的币种、提现通道和费用。",
+    audience: "想了解海妖的优缺点、注册时核对邀请码，或查众安美元和 iFAST 欧元到账记录的人。",
     question: "Kraken 提现显示成功，为什么银行还没有这笔钱？",
     answer: "法币提现显示 Success，表示 Kraken 已把提款交给资金服务商，收款行可能仍在处理。可用提现参考号、币种和金额向平台与收款行查询，最终到账金额看银行流水。",
   },
@@ -108,7 +108,7 @@ export const platformProfiles: Record<string, PlatformProfile> = {
     description: "Gate 是一家加密货币交易所，可用于管理数字资产和查看现货订单。交易所账户、链上钱包与 Gate Card 有各自的资金记录，交易手续费和卡片消费费用也要分开看。",
     audience: "想区分 Gate 的注册邀请、提币记录和同品牌卡片服务的人。",
     question: "Gate 交易所邀请码和 Gate Card 推荐码能混用吗？",
-    answer: "两者对应不同的申请流程。注册交易所时看账户邀请信息，申请卡片时单独看卡片推荐栏。已经注册的账户能否补填，需要让平台客服核对。",
+    answer: "同一位推荐人在 Gate 交易所和 Gate Card 使用相同的代码。两边独立记录邀请关系、计算奖励。注册时查交易所的邀请信息，申请卡片时再核对卡片推荐栏。老账户漏填时，请原站点客服核查。",
   },
   "hsbc-hk": {
     description: "汇丰香港的 HSBC One 是综合理财账户，可集中管理储蓄、转账等银行服务。汇丰香港和汇丰中国分别管理各自的账户，开户材料、结存要求和收费规则也要分开看。",

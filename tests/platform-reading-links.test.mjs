@@ -41,11 +41,19 @@ test('所有产品页的阅读卡片使用正式地址，正文仅返回有专�
   const expected = new Map(articles.map(article => [article.id, []]));
   const { getProductVipApplyHref } = load('lib/article-vip-invitation.ts');
   const { getRegistrationChannel } = load('lib/registration-channels.ts');
-  for (const { slug, sections, channelId } of platforms) {
+  for (const { slug, sections, channelId, featuredGuide, invitationFaq } of platforms) {
     const html = renderToStaticMarkup(await page.default({ params: Promise.resolve({ slug }) }));
     assert.equal((html.match(/data-vip-benefits-card="platform"/g) ?? []).length, 1, slug);
     assert.doesNotMatch(html, /上次核对/);
     assert.ok(html.indexOf('id="platform-faq"') < html.indexOf('data-vip-benefits-card'), slug);
+    if (invitationFaq) {
+      const hero = html.split('</header>')[0];
+      for (const id of [slug + '-review', invitationFaq.articleId, featuredGuide.articleId]) {
+        assert.ok(hero.includes('href="' + routes.get(id) + '"'), slug + ' 首屏 → ' + id);
+      }
+      assert.ok(html.includes(invitationFaq.question) && html.includes(invitationFaq.answer));
+      assert.ok(hero.includes('/platforms/crypto-exchanges'));
+    }
     const href = channelId && getProductVipApplyHref(getRegistrationChannel(channelId).name);
     assert.deepEqual([...html.matchAll(/href="(\/vip\/apply[^"]*)"/g)].map(m => m[1]), [href ? href + '#application' : '/vip/apply'], slug);
     const links = [...html.matchAll(/href="(\/articles\/[^"#?]+)/g)].map(match => match[1]);

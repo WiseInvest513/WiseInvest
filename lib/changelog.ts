@@ -3,8 +3,8 @@ import { getTicksHref } from "./home-journeys";
 
 export const CHANGELOG_PATH = "/changelog";
 
-// Through 8b66529f. First-parent, non-merge commits since 2026-01-01 in Beijing time.
-export const changelogCommitSnapshot = { count: 382, through: "2026-12-19" };
+// Through 7bccba49. First-parent, non-merge commits since 2026-01-01 in Beijing time.
+export const changelogCommitSnapshot = { count: 388, through: "2026-12-21" };
 
 export const changelogLabels = {
   site: "主站改版",
@@ -58,6 +58,23 @@ export function formatChangelogDate(date: string, includeYear = true) {
 // Increment the minor number for a selected milestone and the patch number for a maintenance release.
 // Keep records in reverse date order. Dates and commits describe the work, not deployment timestamps.
 export const changelogEntries: readonly ChangelogEntry[] = [
+  {
+    slug: "2026-12-21-exchange-guides",
+    date: "2026-12-21",
+    kind: "learning",
+    title: "六家交易所教程可以直达注册、入金和手续费说明",
+    navigationTitle: "交易所专题与快捷阅读",
+    version: "1.15.0",
+    track: "main",
+    summary: "币安、Bitget、OKX、Gate、Bybit 和海妖的专题新增常见问题和实操入口。42 篇教程加入快速阅读，老用户可以直接查邀请关系、到账记录和费用。",
+    changes: [
+      { type: "improvement", title: "按自己遇到的问题找教程", description: "在站内搜索或 AI 助手里问“欧易怎么买 USDT”“Bitget 地址证明怎么交”，可以找到对应教程。进入品牌专题后，还能查看评测、比较同类产品。", link: { href: "/platforms/crypto-exchanges", label: "对比六家交易所" } },
+      { type: "feature", title: "从文章开头跳到要看的步骤", description: "42 篇教程各有 4 个快捷入口。比如读海妖教程时，可以直接看身份认证、充值入金、银行提现或邀请码，读完再接着查同一平台的相关操作。", link: { href: getArticleRoute({ id: "kraken-guide" }), label: "查看海妖教程" } },
+      { type: "fix", title: "邀请码可以直接复制", description: "修复部分教程只显示文字、没有复制按钮的问题。Gate 保留邀请码和站内注册指引。Bybit 教程补充了老账户的补填条件，Gate 教程说明了交易所与卡片如何分别记录邀请关系。", link: { href: "/platforms/questions", label: "按品牌查问答" } },
+      { type: "improvement", title: "区分当期福利和已结束的活动", description: "财富中心集中展示致富证券与海妖的合作条件。致富证券可按入金档位核对迎新券，海妖的注册任务与 VIP 申请分开说明。已结束的 12 月抽奖和交易赛保留规则供参与者回查。", link: { href: "/wealth", label: "查看财富中心" } },
+      { type: "improvement", title: "分开统计复制和注册点击", description: "复制邀请码成功、点击外部注册链接分别计数。两种操作都不计作注册成功。首次互动和原来的页面浏览关联，减少重复统计。" },
+    ],
+  },
   {
     slug: "2026-12-19-search-and-video",
     date: "2026-12-19",

@@ -1,6 +1,8 @@
 import { getRegistrationChannelByBrand } from "@/lib/registration-channels";
 import { getRegistrationVipApplyHref } from "@/lib/article-vip-invitation";
 import { ArrowUpRight, Crown } from "lucide-react";
+import { ExchangeRegistrationLink } from "@/components/exchange-registration-link";
+import { exchangeAction } from "@/lib/exchange-events";
 import { CopyTextButton } from "@/components/copy-text-button";
 import { getRegistrationBrand } from "@/lib/registration-brands";
 import { resolveRegistrationBenefits, getRegistrationBenefitSnapshot } from "@/lib/registration-benefits";
@@ -21,6 +23,8 @@ export function ArticleRegistrationCard({
   asOf,
 }: Omit<RegistrationCallout, "codeLabel"> & { codeLabel?: RegistrationCallout["codeLabel"]; asOf?: Date }) {
   const brand = getRegistrationBrand(suppliedHref, title, asOf);
+  const tracking = codeLabel === "邀请码" && !/wallet|card|钱包|卡/i.test(title)
+    ? exchangeAction(brand?.name, "article") : undefined;
   const vipHref = getRegistrationVipApplyHref(brand?.name, title, codeLabel);
   const product = brand ? getRegistrationChannelByBrand(brand.name) : undefined;
   const channel = syncChannel ? product : undefined;
@@ -58,11 +62,12 @@ export function ArticleRegistrationCard({
             {code ? <div className={cn(styles.codeBox, "rounded-lg border bg-white dark:bg-slate-950/50")}>
               <span className={cn(styles.codeLabel, "text-slate-500 dark:text-slate-400")}>{codeLabel}</span>
               <code className={cn(styles.code, "select-all font-mono font-bold text-slate-950 dark:text-slate-100")}>{code}</code>
-              <CopyTextButton value={code} className={styles.copyButton}>
+              <CopyTextButton value={code} tracking={tracking} className={styles.copyButton}>
                 <span className={styles.copyLabel}>复制</span><span className="sr-only">{codeLabel}</span>
               </CopyTextButton>
             </div> : null}
-            {href ? <a
+            {href ? <ExchangeRegistrationLink
+              tracking={tracking}
               href={href}
               target="_blank"
               rel="sponsored noopener noreferrer"
@@ -70,7 +75,7 @@ export function ArticleRegistrationCard({
             >
               {code ? codeLabel === "优惠码" ? "使用优惠码" : "邀请码链接进行注册" : "通过邀请链接注册"}
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </a> : null}
+            </ExchangeRegistrationLink> : null}
           </div>
         </div>
         <section className={styles.benefits} aria-label={benefitTitle}>

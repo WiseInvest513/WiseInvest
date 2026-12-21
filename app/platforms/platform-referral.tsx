@@ -2,6 +2,8 @@ import Link from "next/link";
 import { ArrowUpRight, BookOpen, Download, Gift } from "lucide-react";
 import type { Platform } from "@/lib/platforms";
 import type { PlatformInvitation } from "@/lib/platform-invitation";
+import { ExchangeRegistrationLink } from "@/components/exchange-registration-link";
+import { exchangeAction } from "@/lib/exchange-events";
 import { CopyTextButton } from "@/components/copy-text-button";
 import { exclusiveInvitationBenefits, getChannelBenefits } from "@/lib/registration-benefits";
 import { getRegistrationChannel, type ChannelId } from "@/lib/registration-channels";
@@ -30,6 +32,7 @@ export function PlatformStart({ platform, invitation, tutorialHref, tutorialLabe
   audience: string;
 }) {
   const { code, registration } = invitation ?? {};
+  const tracking = exchangeAction(platform.slug, "platform");
   const isStarry = platform.slug === "starryblu";
   const action = platform.categoryId.endsWith("-brokers") || platform.categoryId === "banks" ? "去开户"
     : platform.categoryId === "cards" ? "去申请" : "去注册";
@@ -39,16 +42,16 @@ export function PlatformStart({ platform, invitation, tutorialHref, tutorialLabe
     {code && <div className={styles.codeBox}>
       <span>邀请码</span>
       <code>{code}</code>
-      <CopyTextButton value={code} className={styles.copyButton}>复制<span className="sr-only">邀请码</span></CopyTextButton>
+      <CopyTextButton value={code} tracking={tracking} className={styles.copyButton}>复制<span className="sr-only">邀请码</span></CopyTextButton>
     </div>}
     {invitation && <p className={styles.hint}>
       {code ? codeInstructions[platform.slug] ?? "在申请页面核对邀请码，确认无误后再提交。"
         : "通过邀请链接办理，打开后先核对邀请信息。"}
     </p>}
     <div className={styles.actions}>
-      {registration ? <a className={styles.primary} href={registration} target="_blank" rel="sponsored noopener noreferrer">
+      {registration ? <ExchangeRegistrationLink tracking={tracking} className={styles.primary} href={registration} target="_blank" rel="sponsored noopener noreferrer">
         {action}<ArrowUpRight size={16} aria-hidden="true" />
-      </a> : isStarry && <a className={styles.primary} href={starryApp} target="_blank" rel="noopener noreferrer">
+      </ExchangeRegistrationLink> : isStarry && <a className={styles.primary} href={starryApp} target="_blank" rel="noopener noreferrer">
         <Download size={15} aria-hidden="true" />下载 iOS 版
       </a>}
       <Link className={showExternal ? styles.secondary : styles.primary} href={tutorialHref} prefetch={false}>

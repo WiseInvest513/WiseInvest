@@ -1,17 +1,19 @@
 ---
 id: bybit-guide
-seoTitle: Bybit 大陆还能注册吗？账户资格、Bybit Card 与入金
+seoTitle: 2026 Bybit 大陆还能注册吗？账户资格、Bybit Card 与入金
 slug: bybit-register
 guideAudience: 正在查本人能否注册 Bybit，或想弄清交易所账户和 Bybit Card 各自资格的读者 | 已有合资格的账户，准备链上转入或需要核对原邀请关系的读者
 guideOutcomes: 按居住地、服务实体和产品核对账户与卡资格 | 从身份认证、链上充值记录和成交明细核对操作结果 | 在账户信息里先查原邀请关系，再判断能否申请补填 Affiliate 码
 guidePrepare: 先查实际居住地对应的 Bybit 站点和服务要求。符合资格后备好本人证件及安全验证方式，已有账户准备转币时再核对本人转出账户和实时充值地址。
-guideStatus: 2026-12-10 复核服务地区、注册、卡片和补码的官方说明。旧图用于认识界面，活动数字是历史记录；本人当前是否能注册、入金或开卡，要在对应站点分别核对。
+guideStatus: 2026 年 12 月 21 日核对了全球站的服务地区和联盟码补填条件。12 月 10 日核对过注册与卡片流程。旧图用于认识界面，活动数字是历史记录。
 title: 2026 Bybit 还能注册吗？资格、入金与活动规则怎么核对
 categoryId: crypto
 date: 2026-05-02
-updated: 2026-12-10
+updated: 2026-12-21
 readTime: 25
 summary: 按实际居住地和服务实体查 Bybit 注册资格，再单独核对 Bybit Card。已有账户可直接查 USDT 入金、身份状态和 Affiliate 补码条件。
+articleType: tutorial
+authoringVersion: 2
 ---
 
 **实际居住在中国大陆或香港的读者，Bybit 全球站将两地列入了服务受限地区。** 身在其他地区，先根据真实居住地找到适用站点，再查认证要求和所需功能。已有账户的读者，可以从[链上入账](#h-5)或[邀请关系与补码资格](#h-19)继续。[Bybit 全球站服务限制说明](https://www.bybit.com/en/help-center/article/Service-Restricted-Countries)
@@ -20,7 +22,7 @@ summary: 按实际居住地和服务实体查 Bybit 注册资格，再单独核�
 
 先从本次注册页的条款认清提供服务的实体。官网引导你前往区域站时，以该站点显示的开户条件、可用证件和产品权限为准。页面提示实际居住地不可用时，先停止申请。交易账户和 Bybit Card 有各自的申请规则，卡片资格从对应站点的帮助页核对。
 
-例如，注册页按实际居住地把你引到区域站，下一步要在那个站点核对条款和认证要求。即使交易账户身份认证已通过，仍须检查卡片申请页的资格。Bybit 在针对欧洲经济区和瑞士的卡服务说明中就分别列出了全球站与 Bybit EU 的账户和申请流程。[官方注册指南](https://www.bybit.com/en/help-center/article/How-to-register-an-account) · [Bybit Card 官方 FAQ](https://www.bybit.com/en/help-center/article/FAQ-Bybit-Card-General-Inquiries) · [区域卡片服务说明](https://www.bybit.com/en/help-center/article/FAQ-Changes-to-Bybit-Card-Services-in-the-EEA-CH-region)
+[Bybit 的海外华人指南](https://www.bybit.com/zh-MY/learn/bybit-guide/how-to-trade-on-bybit-overseas-chinese)讨论的是住在中国境外、且居住地不在受限范围内的用户。举个例子，两个人都持有中国大陆签发的护照，一个住在上海，另一个长期住在海外。前者受全球站的地区限制，后者要查当地站点是否提供服务、是否接受这本护照。即使交易账户身份认证已通过，仍须检查卡片申请页的资格。Bybit 在针对欧洲经济区和瑞士的卡服务说明中就分别列出了全球站与 Bybit EU 的账户和申请流程。[官方注册指南](https://www.bybit.com/en/help-center/article/How-to-register-an-account) · [Bybit Card 官方 FAQ](https://www.bybit.com/en/help-center/article/FAQ-Bybit-Card-General-Inquiries) · [区域卡片服务说明](https://www.bybit.com/en/help-center/article/FAQ-Changes-to-Bybit-Card-Services-in-the-EEA-CH-region)
 
 Bybit 的交易、赚币与活动入口也分别核对。现货是两种资产之间的买卖，合约涉及保证金与杠杆，赚币产品则有各自的期限、计息和退出条件。
 
@@ -54,6 +56,11 @@ Bybit 的交易、赚币与活动入口也分别核对。现货是两种资产�
 
 <!-- wise-vip-invitation -->
 ## 四、链上入金要怎样检查结果？
+
+如果你用的是以前注册的账户，先查当前的居住资料、认证状态和充值权限。以前生成过地址，只能说明那次打开过充值页。
+
+[2026 年中国大陆还能用 Bybit 入金吗？旧账户怎么查？](/articles/crypto/bybit-deposit-eligibility){card}
+
 原教程演示的是**从另一个交易所链上转入 USDT**，不是 C2C 买币。先在本人 Bybit 账户取得实时充值信息，再到转出账户操作，反过来做就没有地址可填。网络与地址、以及币安转出端对照：
 1. **在 Bybit 收款。** 在 App 的资产页点“充值”，选择加密货币，搜索 USDT。选两边都支持的网络后，才会显示该网络的收款地址。旧例用过 BSC；请在本次充值页读取地址、最低充值额和所需确认数，若该币另要求 Memo/Tag，也一起复制。
 2. **在原平台发送。** 打开本人转出平台的提币页，选同一资产和网络，粘贴刚取得的地址，核对地址及实际送达数量。若手续费从提币数量内扣，预计送达也要达到接收端最低额。保存提币记录，广播后可查 TxID。
@@ -103,21 +110,19 @@ Bybit 的交易、赚币与活动入口也分别核对。现货是两种资产�
 
 [第一次买币去哪？大陆资格、手续费对比与交易所入口怎么选](/articles/crypto/choose-an-exchange){card}
 
-## 八、Bybit 常见问题 FAQ
+## 八、关于 Bybit 还有哪些常见问题？
 ### 1️⃣、Bybit 还能注册吗？大陆可以吗？
-2026 年 12 月 10 日核对，Bybit 全球站的限制说明列有中国大陆和香港。其他地区的读者可按第一节确认实际居住地、对应站点与产品权限。官方说明，虚报所在地或居住地可能导致终止账户。[Bybit 服务限制说明](https://www.bybit.com/en/help-center/article/Service-Restricted-Countries)
+2026 年 12 月 21 日核对，Bybit 全球站的限制说明列有中国大陆和香港。其他地区的读者可按第一节确认实际居住地、对应站点与产品权限。官方说明，虚报所在地或居住地可能导致终止账户。[Bybit 服务限制说明](https://www.bybit.com/en/help-center/article/Service-Restricted-Countries)
 ### 2️⃣、Bybit 官方怎么下载？
 从 [Bybit 官方下载页](https://www.bybit.com/en/download)选择设备，再核对应用商店显示的开发者。下载入口不可用时，回第一节确认实际居住地对应的服务实体。
-### 3️⃣、bybit理财、新手高年化是稳定收益吗？
-不是。回第六节：展示年化要换算成实际占用天数和额度，旧记录里的「555%」只是限额、限期条件下的历史示例；还要看赎回限制和产品风险。邀请返佣、新手任务和赚币年化分开算。阅读年化的方法可对照 Bitget 教程文末的赚币图解，但两所产品规则不同，对方的数字在这里对不上。
+### 3️⃣、Bybit 理财里的新手高年化是稳定收益吗？
+新手年化通常有额度和计息天数限制。看第六节的历史示例，300U 按 555% 年化计息两天，单利约为 9.12U。再看奖励用什么币发、何时能赎回、这两天本金承担了什么风险。交易返佣按符合条件的手续费计算，和这笔利息分开查。
 ### 4️⃣、邀请码忘了填，能补吗？
-**先查原绑定，再分普通邀请与联盟邀请。** 2026-12-10 核对时，[Bybit 账户 FAQ](https://www.bybit.com/en/help-center/article/FAQ-Account-Settings)不支持普通推荐码注册后补加或更换；另有专门的 [Affiliate 码补填说明](https://www.bybit.com/en/help-center/article/How-to-Add-and-Check-Registered-Affiliate-Code)，限定注册 **14 天内**、尚未绑定任何 Affiliate 或推荐人的**主账户**。它只接受 Affiliate 码，不接受普通用户的 Referral 码，也不适用于做市或机构账户。
+**先查原绑定，再分普通邀请与联盟邀请。** 2026 年 12 月 21 日核对时，[Bybit 账户 FAQ](https://www.bybit.com/en/help-center/article/FAQ-Account-Settings)不支持普通推荐码注册后补加或更换；另有专门的 [Affiliate 码补填说明](https://www.bybit.com/en/help-center/article/How-to-Add-and-Check-Registered-Affiliate-Code)，限定注册 **14 天内**、尚未绑定任何 Affiliate 或推荐人的**主账户**。它只接受 Affiliate 码，不接受普通用户的 Referral 码，也不适用于做市或机构账户。
 在网页头像菜单进入 **Account → Account Info**，先查看已登记的 Affiliate 信息。部分联盟会隐藏 ID，页面看不到具体编号时，绑定可能仍然存在，可回查最初注册来源。满足上述条件时，官方页面才提供 **Join an Affiliate’s Community**：填联盟码与原因，阅读说明后申请，再回 Account Info 核对结果。没有入口或提示不符合资格时，停止按新注册流程重试。
-地区和原账户的邀请关系都会影响申请。提交前，先向官方客服核实自己的账户能否使用 WISE6666，绑定后能否取消或更换。请保留原账户，使用本人证件。Bybit Card 的邀请规则只适用于对应的卡产品。
-如果想继续理解跨交易所转账和活动的区别，可以阅读：
+**联盟码一旦补填成功，已登记的邀请码就无法取消或更换。** 如果想填 WISE6666，提交前先向 Bybit 客服核对本人账户是否符合条件、页面显示的推荐人是否正确。保留原账户和客服答复。Bybit Card 的邀请规则只适用于对应的卡产品。
 
-[2026 币安注册与使用教程：从开户认证、入金到第一次现货买币](/articles/crypto/binance-register){card}
-[2026 Bitget 怎么注册和入金？从身份认证、转入 USDT 到第一笔现货订单](/articles/crypto/bitget-register){card}
+[2026 OKX、Bybit 忘填邀请码，老账户还能补吗？](/articles/crypto/okx-bybit-missing-referral-code){card}
 
 原教程的补充图片保留在[网盘资料](https://pan.quark.cn/s/58e380db5375?pwd=JhAm)。
 

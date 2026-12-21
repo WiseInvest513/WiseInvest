@@ -95,7 +95,16 @@ export function PlatformDetail({ platform, profile, mainHref, invitation, sectio
   const applyHref = channel && getProductVipApplyHref(channel.name);
   const category = getPlatformCategory(platform.categoryId);
   const benefitSource = platform.channelId ?? (platform.slug === "starryblu" && invitation?.code ? "starryblu" : undefined);
-  const overview = sections.flatMap(section => section.articles).find(article => article.id === platform.slug + "-review");
+  const lessons = sections.flatMap(section => section.articles);
+  const overview = lessons.find(article => article.id === platform.slug + "-review");
+  const isKraken = platform.slug === "kraken";
+  const { invitationFaq, featuredGuide } = platform;
+  const referral = invitationFaq && lessons.find(article => article.id === invitationFaq.articleId);
+  const featured = featuredGuide && lessons.find(article => article.id === featuredGuide.articleId);
+  // Keep stock literacy and archived offers in the full directory.
+  const tasks = platform.categoryId === "exchanges"
+    ? sections.filter(section => !["stocks", "offers"].includes(section.id)).slice(0, 4)
+    : sections;
   const parent = getParentCollection(platform);
   const wallet = getBrandWallet(platform);
   const launchHref = isBinance ? `${mainHref}#h-1` : mainHref;
@@ -114,7 +123,9 @@ export function PlatformDetail({ platform, profile, mainHref, invitation, sectio
         <p>{profile.description}</p>
         {invitation && <p className={styles.audience}><strong>适合谁</strong>{profile.audience}</p>}
         <div className={styles.shortcuts}>
-          {overview && <Link href={getArticleRoute(overview)} prefetch={false}>{isBinance ? "币安是什么？" : "产品详解"}</Link>}
+          {overview && <Link href={getArticleRoute(overview)} prefetch={false}>{isBinance ? "币安是什么？" : isKraken ? "海妖优缺点" : "产品详解"}</Link>}
+          {referral && <Link href={getArticleRoute(referral)} prefetch={false}>邀请码怎么填</Link>}
+          {featured && <Link href={getArticleRoute(featured)} prefetch={false}>{featuredGuide.label}</Link>}
           {platform.slug === "starryblu" && <Link href={getArticleRoute({ id: "starryblu-vs-wise" })} prefetch={false}>与 Wise 有什么区别？</Link>}
           {parent && <Link href={getComparisonHref(parent, platform)} prefetch={false}>同类产品对比</Link>}
           <a href="#platform-tutorials">按问题查教程</a>
@@ -129,7 +140,7 @@ export function PlatformDetail({ platform, profile, mainHref, invitation, sectio
     <nav className={styles.taskNav} aria-labelledby="reading-route">
       <h2 className={styles.heading} id="reading-route">你现在想做什么？</h2>
       <div className={styles.taskStrip}>
-        {sections.map(section => {
+        {tasks.map(section => {
           const { Icon, tone } = getTaskAppearance(section, platform.categoryId);
           const title = isBinance && section.id === "registration" ? "注册与安全" : section.title;
           return <a href={`#${section.id}`} key={section.id} className={styles.task} data-tone={tone} data-list-lift="tile">
@@ -205,6 +216,11 @@ export function PlatformDetail({ platform, profile, mainHref, invitation, sectio
               <h3 id="platform-faq" className={styles.heading}>常见问题</h3>
               <h4>{profile.question}</h4>
               <p>{profile.answer}</p>
+              {referral && <>
+                <h4>{invitationFaq.question}</h4>
+                <p>{invitationFaq.answer}</p>
+                <p><Link className={styles.textLink} href={getArticleRoute(referral)} prefetch={false}>查看邀请码教程<ArrowRight size={14} aria-hidden /></Link></p>
+              </>}
               <Link className={styles.textLink} href={`/platforms/questions#product-${platform.slug}`} prefetch={false}>查看产品问答<ArrowRight size={14} aria-hidden /></Link>
               {review && review.sources.length > 0 && <details className={styles.review}>
                 <summary>资料来源</summary>

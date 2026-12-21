@@ -749,6 +749,45 @@
   line-height: 1.72;
 }
 
+.shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.shortcuts a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 4px 12px;
+  border: 1px solid var(--sample-blue-line);
+  border-radius: 8px;
+  background: var(--sample-blue-tint);
+  color: var(--sample-blue-ink);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.shortcuts a:is(:hover, :focus-visible) {
+  border-color: currentColor;
+  color: var(--sample-link);
+}
+
+@media (max-width: 640px) {
+  .shortcuts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .shortcuts a {
+    min-height: 38px;
+    padding-inline: 4px;
+  }
+}
+
 .editorialReader .header > div {
   gap: 6px 14px;
   padding-top: 9px;
@@ -1208,6 +1247,11 @@
 
   .editorialReader .body {
     --reading-body-font-size: 16px;
+  }
+
+  /* Keep in-page links below the mobile site and chapter bars. */
+  .editorialReader .body :is(h1, h2, h3, h4)[id^="h-"] {
+    scroll-margin-top: 128px;
   }
 
   .editorialReader .body > :is(h1, h2) ~ :is(h1, h2) {

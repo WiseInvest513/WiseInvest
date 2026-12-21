@@ -1,5 +1,5 @@
 import { getArticleRoute } from "./article-routes";
-import { containsName, matchPlatformNames, normalizeProductTerm } from "./platform-identities";
+import { containsName, matchPlatformNames, normalizeProductTerm, platformNames } from "./platform-identities";
 import { getFeaturedCollection } from "./platform-navigation";
 import { platformProfiles } from "./platform-profiles";
 import { getPlatformHref, getPlatformSearchText, platformCategories, platforms } from "./platforms";
@@ -17,15 +17,23 @@ export function questionsHref(q: string, topic?: string) {
 // home. Keep the guide's article ID in the anchor to survive editorial reordering.
 export const questionGroups = platformCategories.map(category => {
   const collection = getFeaturedCollection(category.id);
-  const products = platforms.filter(p => p.categoryId === category.id).map(product => {
+  const products = platforms.filter(p => p.categoryId === category.id).flatMap(product => {
     const { question, answer } = platformProfiles[product.slug];
-    return {
+    const entry = {
       id: `product-${product.slug}`, question, answer,
       label: product.name, icon: product.icon,
       productHref: getPlatformHref(product.slug),
       tutorial: getArticleRoute({ id: product.mainArticleId }),
       searchText: normalizeProductTerm([product.slug, getPlatformSearchText(product), question, answer].join(" ")),
     };
+    const faq = product.invitationFaq;
+    if (!faq) return [entry];
+    const aliases = platformNames(product).map(name => name + "邀请码");
+    return [entry, {
+      ...entry, id: "invitation-" + product.slug, question: faq.question, answer: faq.answer,
+      tutorial: getArticleRoute({ id: faq.articleId }),
+      searchText: normalizeProductTerm([getPlatformSearchText(product), ...aliases, faq.question, faq.answer].join(" ")),
+    }];
   });
   const guides = collection?.guides.map(({ question, answer, articleId }) => ({
     id: `guide-${collection.slug}-${articleId}`, question, answer,

@@ -28,7 +28,7 @@ function production(t) {
 
 test("same-origin script returns only JavaScript from the fixed SDK and ignores client credentials", async (t) => {
   const fetch = t.mock.method(globalThis, "fetch", async (url, options) => {
-    assert.equal(url, "https://a7s.ai/js/a7s.js");
+    assert.equal(url, "https://a7s.ai/js/a7s-quality.js");
     assert.equal(options.credentials, "omit");
     assert.equal(options.redirect, "error");
     assert.deepEqual([...new Headers(options.headers)], []);
@@ -47,6 +47,25 @@ test("same-origin script returns only JavaScript from the fixed SDK and ignores 
 
   fetch.mock.mockImplementation(async () => new Response("<html>error</html>", { headers: { "content-type": "text/html" } }));
   assert.equal((await GET()).status, 502);
+});
+
+test("quality markers share the page identifier and are not counted as another pageview", async (t) => {
+  production(t);
+  const q = "0123456789abcdef0123456789abcdef";
+  const view = { ...event, q, f: 2 };
+  const interaction = { s: event.s, n: "", u: origin, q, i: 1, v: "a".repeat(32) };
+  const sent = [];
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    assert.equal(url, "https://a7s.ai/api/event");
+    sent.push(JSON.parse(options.body));
+    return new Response(null, { status: 204 });
+  });
+  assert.equal((await POST(request(view))).status, 204);
+  assert.equal((await POST(request({ ...interaction, p: { extra: "discard" }, r: origin + "/login" }))).status, 204);
+  for (const invalid of [{ i: 0 }, { q: "" }, { q: "invalid" }, { u: event.u }, { s: "wrong-site" }]) {
+    assert.equal((await POST(request({ ...interaction, ...invalid }))).status, 400);
+  }
+  assert.deepEqual(sent, [view, interaction]);
 });
 
 test("browser event retains campaign, hash route and event data while removing credentials", async (t) => {

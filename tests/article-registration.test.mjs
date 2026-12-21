@@ -52,6 +52,33 @@ function benefitSection(html) {
 }
 const benefitItems = html => [...benefitSection(html).matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map(match => plainText(match[1]));
 
+test('the six referral guides each render one copyable exchange code with the correct channel', () => {
+  for (const slug of ['binance', 'bitget', 'okx', 'gate', 'bybit', 'kraken']) {
+    const source = fs.readFileSync(path.join(root, 'content/articles/crypto', slug + '-referral-code/index.md'), 'utf8');
+    const cards = source.split('\n').map(parseRegistrationCallout).filter(Boolean);
+    assert.equal(cards.length, 1, slug);
+    const html = render(cards[0]);
+    const expected = slug === 'bybit' ? { code: 'WISE6666', registration: 'https://partner.bybit.com/b/WISE6666' } : getRegistrationChannel(slug);
+    assert.ok(html.includes('data-copy="' + expected.code + '"'), slug);
+    assert.doesNotMatch(html, /同步最新政策/);
+    if (expected.registration) {
+      assert.ok(html.includes('href="' + expected.registration + '"'), slug);
+      assert.match(html, /rel="sponsored noopener noreferrer"/);
+    } else {
+      assert.match(html, /App 注册页面/);
+      assert.doesNotMatch(html, /gate\.com\/share\//);
+    }
+  }
+});
+
+test('standalone invitation compatibility does not promote prose or incomplete links to cards', () => {
+  const link = '[注册 Gate 账户](https://www.gate.com/)';
+  for (const line of [link, link + ' · 邀请码：**ABC**', link + ' · 邀请链接 · 福利：同步最新政策',
+    '点击' + link + ' · 邀请码：**ABC** · 福利：同步最新政策', link + ' · 优惠码：**ABC** · 福利：活动']) {
+    assert.equal(parseRegistrationCallout(line), undefined);
+  }
+});
+
 test('every published invitation card has an explicit brand and a nonempty local icon', () => {
   const directory = path.join(root, 'content/articles');
   const files = fs.readdirSync(directory, { recursive: true }).filter(file => /\.mdx?$/.test(file));

@@ -1,0 +1,52 @@
+{
+  "version": 2,
+  "skill": "25c2d6fd915aec4056881c583c45dcda90e1df3073e6e90ef38f70d735aaaca8",
+  "plan": {
+    "route": "/articles/crypto/kraken-register",
+    "scene": "reading",
+    "reference": "app/articles/article-tags.tsx",
+    "files": [
+      "components/article-learning-context.tsx",
+      "lib/article-renderer.tsx",
+      "app/articles/articles-content.tsx",
+      "app/articles/article-reading.module.css"
+    ],
+    "focus": "读者从海妖评测或注册教程进站，先读摘要，按目标直达章节，再从学习进度找到同一产品的下一篇。",
+    "action": "在摘要下选择目标，点击单个章节或教程。独立系列保留章节顺序，表格章节链接留在当前页。",
+    "palette": "沿用正文金边标题卡，品牌蓝小字与浅底边线，深色使用既有阅读变量。",
+    "artwork": "复用阅读区箭头和现有封面，无新插图，不新增大图卡或标识。",
+    "mobile": "手机入口保持紧凑，窄屏两列折行，检查章节定位、标题断行与点击范围。",
+    "secondReference": "components/article-learning-context.module.css"
+  },
+  "observations": {
+    "hierarchy": "注册教程标题按语义换行，摘要后直接可选注册认证、充值入金、银行提现与邀请码，再显示日期、专题和标签。",
+    "colors": "快捷入口用阅读区蓝色边线和浅底，与标签行的小色块有别。深色下文字和箭头均能分辨。",
+    "graphics": "复用现有目录、箭头与分类小图标，动作按钮没有占据正文的大图。",
+    "responsive": "桌面四个入口一行。390 像素手机两行两列，320 像素也无横向溢出。点击后标题在手机固定目录下方。",
+    "interaction": "实点充值入金到银行入金章节、邀请码到独立教程，评测接注册、费用接提现。活动导语查中奖邮件、查排名都能在原页定位。",
+    "comparison": "对照 article-tags 的字号和 article-learning-context 的进度区，保留系列下一篇顺序与正文两侧目录，独立任务链接置于摘要下。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "hash": "8c87d8bd90b2af215df606ae8314275ee2532a7e5c33d5603304a2ff54922e12"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "228951f5367db91636b47f71524a52a24cd307fe1827ff9f7dd75af2c45886a8"
+    },
+    "dark": {
+      "width": 390,
+      "height": 844,
+      "hash": "21ba82c32a1dcbd11fdcfcdc0088c319545d1dd1193c52a637ef9f7401d70684"
+    }
+  },
+  "files": {
+    "components/article-learning-context.tsx": "4320c25851ee2dcc50e0c259a432e626f8060c178c3b3832642991becbeae195",
+    "lib/article-renderer.tsx": "051ef2a2d8ad7778f6f56c08a646121a30e5baaf8bb5781e8a7ca1931dadd6d7",
+    "app/articles/articles-content.tsx": "166d44ee4445c9795937890ddc8f56050d953b4ca6d6a6286115c34aed4ad353",
+    "app/articles/article-reading.module.css": "5dde5cab610a0045b063fbd38f571267aebca5a73c8d5d42d4c0a0f8cb30d860"
+  }
+}

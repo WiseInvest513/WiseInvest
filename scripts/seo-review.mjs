@@ -159,7 +159,7 @@ export async function review({live, port, test = testGroup, checkSite = deployme
     无脚本浏览器: await browser(live ? origin : localOrigin(port), publicCatalog(load)),
   }));
   await step('P0 历史文章内链', () => ({
-    ...test(['platform-reading-links', 'article-link-card', 'article-inline-links', 'article-access-short-links',
+    ...test(['platform-reading-links', 'article-registration', 'article-learning-links', 'article-link-card', 'article-inline-links', 'article-access-short-links',
       'article-slug-routes', 'article-route-dispatch', 'content-upgrade-v2']),
     有品牌回链的文章: backlinks.length, 品牌回链: backlinks.reduce((a,b) => a+b, 0), 分类回链: guides.length,
   }));

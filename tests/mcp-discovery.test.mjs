@@ -38,6 +38,42 @@ test("long funding questions cover both directions and keep the separate C2C ris
   assert.ok(!ids("券商出金").includes(directions[1]));
 });
 
+test("Kraken product questions lead to the matching review, account or bank guide", () => {
+  for (const q of ["海妖靠谱吗？", "Kraken 靠不靠谱", "Kraken 评价", "海妖交易所测评"]) {
+    assert.equal(ids(q, 1)[0], "kraken-review", q);
+  }
+  assert.match(findGuides("海妖靠谱吗？", 1)[0].sectionTitle, /可靠/);
+  assert.match(findGuides("海妖注册", 1)[0].sectionTitle, /注册与实名认证/);
+  assert.match(findGuides("海妖怎么入金", 1)[0].sectionTitle, /银行入金/);
+  assert.equal(ids("海妖邀请码", 1)[0], "kraken-referral-code");
+  assert.equal(ids("Kraken 手续费", 1)[0], "kraken-fee");
+  assert.equal(ids("海妖提现到银行卡", 1)[0], "kraken-bank-withdrawal");
+  assert.match(findGuides("美股出金", 1)[0].sectionTitle, /卖出.*T\+1/);
+});
+
+test("exchange tasks lead to the same public article and chapter as site search", () => {
+  const { guideIntent } = load("lib/guide-intent.ts");
+  const { matchSearchPlatforms } = load("lib/site-search.ts");
+  const tasks = ["评测", "靠谱吗", "注册认证", "大陆能注册吗", "邀请码在哪填", "老用户补绑邀请码", "手续费", "充值", "提现"];
+  for (const prompt of [
+    ...["币安", "OKX", "Bitget", "Gate", "Bybit", "Kraken"].flatMap(brand => tasks.map(task => brand + " " + task)),
+    "Bitget Wallet Card 邀请码", "Gate 卡邀请码", "Bybit 卡邀请码", "Kraken Wallet 注册",
+    "OKX 转 Bitget 没到账", "Bitget 与 Bybit UTA 对比", "Bybit 14 天没填邀请码",
+    "海妖提现到众安", "Kraken 提现到 iFAST", "OKX 充值 BTC", "币安 老账户忘记密码",
+  ]) {
+    const target = guideIntent(prompt, matchSearchPlatforms(prompt));
+    const hits = findGuides(prompt);
+    assert.equal(hits[0]?.id, target.articleId, prompt);
+    assert.equal(hits.filter(row => row.id === target.articleId).length, 1, prompt);
+    if (target.chapter) {
+      assert.equal(new URL(hits[0].url).hash, target.chapter, prompt);
+      assert.equal(articleChapters(hits[0].id).find(s => s.section === hits[0].section)?.url, hits[0].url, prompt);
+    }
+    if (hits[0].matchText !== undefined) verifyExcerpt(hits[0]);
+  }
+  assert.ok(!ids("Bitget 转到 OKX").includes("okx-to-bitget-usdt"));
+});
+
 test("C2C safety, payment disputes and buying USDT lead to distinct guides", () => {
   for (const q of ["C2C 安不安全？", "P2P 靠谱吗？", "币安 C2C 转账会不会冻卡"]) {
     const [first] = findGuides(q);

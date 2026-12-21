@@ -33,6 +33,8 @@ export type Platform = {
   description: string;
   note: string;
   topicTitle?: string;
+  featuredGuide?: { articleId: string; label: string };
+  invitationFaq?: { articleId: string; question: string; answer: string };
   mainArticleId: string;
   sections: PlatformSection[];
   related?: string[];
@@ -148,6 +150,9 @@ export const platforms: Platform[] = [
       section("transfer-basics", "转入前检查", "核对币种、网络、地址和转账手续费。", ["crypto-transfer-basics", "usdt-transfer-fees"], true),
     ], related: ["bit", "biyapay"] },
   { slug: "binance", name: "币安 Binance", aliases: ["币安", "Binance", "Biance"], categoryId: "exchanges", icon: channelIcon("binance"), channelId: "binance", mainArticleId: "biance-guide", seriesId: "binance",
+    featuredGuide: { articleId: "binance-first-deposit", label: "第一次入金" },
+    invitationFaq: { articleId: "binance-referral-code", question: "币安邀请码在旧截图里少了一位，怎么核对？",
+      answer: "旧图用来找填写位置。从币安专题复制邀请码，粘贴后对照完整字符，尤其留意最后一位数字。已注册的账户先查原有邀请关系。" },
     description: "从注册、入金到第一笔现货交易，也可以直接查邀请码、手续费和到账。",
     note: "先分清币安交易所账户与 Web3 钱包；以下教程分别说明操作范围。",
     sections: [
@@ -158,6 +163,10 @@ export const platforms: Platform[] = [
       section("transfer-basics", "转账与出金", "查网络、核对到账", exchangeBasics().articleIds, true),
     ], related: ["okx", "bitget", "kraken", "gate"] },
   { slug: "okx", name: "OKX 欧易", aliases: ["OKEx", "欧易"], categoryId: "exchanges", icon: channelIcon("okx"), channelId: "okx", mainArticleId: "okx-guide",
+    topicTitle: "交易所注册与认证、邀请码和 C2C 买币教程",
+    featuredGuide: { articleId: "okx-c2c-buy-usdt", label: "C2C 买 USDT" },
+    invitationFaq: { articleId: "okx-referral-code", question: "欧易 OKX 邀请码和邮箱验证码分别填在哪？",
+      answer: "在注册表单展开邀请信息，核对邀请方的代码。邮箱收到的数字填在邮箱验证步骤。注册后查邀请人时，注意区分自己分享给朋友的代码。" },
     description: "跟着欧易教程完成注册认证、C2C 买 USDT 和现货买币，再学习转账、卖出与到账核对。",
     note: "OKX 交易所与 OKX Web3 钱包分别使用；邀请关系、账户余额和操作流程不能直接套用。",
     sections: [
@@ -168,6 +177,10 @@ export const platforms: Platform[] = [
       section("security", "账户安全与平台比较", "验证器、账户保护与平台选择。", ["crypto-account-security", "crypto-buying-platforms"], true),
     ], related: ["binance", "bitget", "gate"] },
   { slug: "bitget", name: "Bitget 交易所", aliases: ["Bitget", "币记"], categoryId: "exchanges", icon: channelIcon("bitget"), channelId: "bitget", mainArticleId: "bitget-exchange",
+    topicTitle: "注册认证、地址证明、邀请码与充值教程",
+    featuredGuide: { articleId: "bitget-proof-of-address", label: "地址证明怎么交" },
+    invitationFaq: { articleId: "bitget-referral-code", question: "Bitget 邀请码被手机自动改成大写怎么办？",
+      answer: "还在注册页时，清空输入框，重新复制并核对首字母和末尾空格。已经提交的，先查账户里登记的邀请信息，再看漏填或填错的处理步骤。" },
     description: "了解 Bitget 交易所的注册认证、USDT 入金和现货订单；已有账户可单独查看邀请码换绑与核对教程。",
     note: "Bitget 交易所与 Bitget Wallet Card 是独立产品，本页的交易所邀请关系不等于钱包卡资格。",
     sections: [
@@ -178,7 +191,10 @@ export const platforms: Platform[] = [
       exchangeBasics(),
     ], related: ["bitget-wallet-card", "binance", "okx"] },
   { slug: "bybit", name: "Bybit 交易所", aliases: ["Bybit"], categoryId: "exchanges", icon: "/images/capital-flow/bybit.jpeg", mainArticleId: "bybit-guide",
-    topicTitle: "注册资格、入金与手续费",
+    topicTitle: "注册资格、邀请码、入金和统一账户余额",
+    featuredGuide: { articleId: "bybit-deposit-eligibility", label: "核对入金资格" },
+    invitationFaq: { articleId: "bybit-referral-code", question: "Bybit 邀请码已经填过，注册后怎么查？",
+      answer: "登录注册时使用的账户，在网页端的账户信息里查已登记的联盟码。如果找不到记录，先核对登录邮箱和站点，再按教程检查补填条件。" },
     description: "新用户先查 Bybit 注册资格。已有账户可直接查看充值条件、统一交易账户余额、邀请关系和手续费。",
     note: "按实际居住地与服务实体核对服务范围。Bybit Card 的申请资格与交易所账户分开查看。",
     sections: [
@@ -187,16 +203,24 @@ export const platforms: Platform[] = [
       section("referral", "邀请码与手续费", "区分新用户填码、已有账户补码和实际扣费。", ["bybit-referral-code", "okx-bybit-missing-referral-code", "bybit-fee"]),
     ], related: ["bybit-card", "bitget", "okx"] },
   { slug: "kraken", name: "Kraken 海妖", aliases: ["海妖", "Kraken Pro", "海妖 Pro", "海妖Pro"], categoryId: "exchanges", icon: channelIcon("kraken"), channelId: "kraken", mainArticleId: "kraken-guide",
-    description: "从 Kraken Pro 注册认证、稳定币与银行入金，读到提现至众安和 iFAST；再分别了解收款账户的准备。",
+    featuredGuide: { articleId: "kraken-bank-withdrawal", label: "银行提现教程" },
+    invitationFaq: { articleId: "kraken-referral-code", question: "海妖 Kraken 邀请码填好后，还要看什么？",
+      answer: "提交前核对注册页上的代码和权益说明。已有账户可先查看邀请记录。判断自己参加了哪项活动时，再查活动名称、时间和任务进度。" },
+    description: "海妖 Kraken 交易所评测、Kraken Pro 注册认证与邀请码教程，附交易手续费、众安美元和 iFAST 欧元提现实例。",
     note: "交易所余额、法币提现和银行入账是三个环节；能否使用某条通道要核对本人账户、币种和服务地区。",
     sections: [
-      section("registration", "注册、入金与银行提现", "综合教程包含众安美元与 iFAST 欧元提现的操作说明。", ["kraken-guide", "kraken-review", "kraken-bank-withdrawal"]),
-      section("referral", "邀请码与费用", "区分渠道返佣、交易费与提现成本。", ["kraken-referral-code", "kraken-fee"]),
-      section("offers", "2026 年 12 月活动", "按活动日期核对抽奖、交易赛与新人任务。", ["kraken-december-2026", "december-2026-account-rewards"]),
-      section("receiving", "准备接收资金的账户", "配套阅读众安与 iFAST 账户教程；银行规则与交易所规则分别核对。", ["zhongan-intro", "ifast-guide"], true),
+      section("registration", "注册与入金", "先看优缺点，再按图完成认证和充值。", ["kraken-review", "kraken-guide"]),
+      section("referral", "邀请码与手续费", "查填码位置、邀请关系和实际扣费。", ["kraken-referral-code", "kraken-fee"]),
+      section("funding", "银行提现与到账", "对照众安美元和 iFAST 欧元提现实例。", ["kraken-bank-withdrawal"]),
+      section("receiving", "准备收款账户", "查众安和 iFAST 的收款资料。", ["zhongan-intro", "ifast-guide"], true),
       exchangeBasics(),
+      section("offers", "2026 年 12 月活动记录", "抽奖和亚太交易赛已结束，可回查当期规则。", ["kraken-december-2026", "december-2026-account-rewards"]),
     ], related: ["za-bank", "ifast", "binance"] },
   { slug: "gate", name: "Gate 交易所", aliases: ["Gate.io", "芝麻开门"], categoryId: "exchanges", icon: channelIcon("gate"), channelId: "gate", mainArticleId: "gate-exchange-guide",
+    topicTitle: "芝麻开门注册、邀请码、链上充值与现货教程",
+    featuredGuide: { articleId: "gate-fee", label: "手续费怎么查" },
+    invitationFaq: { articleId: "gate-referral-code", question: "Gate 邀请码在选完居住地后消失了怎么办？",
+      answer: "先核对当前站点和注册表单。展开邀请信息，检查是否带入原来的代码。若表单留空且允许填写，再粘贴交易所邀请码，核对受邀人权益后提交。" },
     description: "先核对 Gate 交易所服务资格，再学习注册、链上转入 USDT、现货成交与转出记录。卡片申请另有独立入口。",
     note: "Gate 交易所、Gate Wallet 与 Gate Card 不能当作同一个账户产品；本页聚焦交易所。",
     sections: [

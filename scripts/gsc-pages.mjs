@@ -7,6 +7,27 @@ const { getArticleIdByPath, getArticleRoute } = load('lib/article-routes.ts');
 const { platforms, getPlatformHref } = load('lib/platforms.ts');
 const origin = 'https://www.wise-invest.org';
 
+// Resolve the same published IDs and URLs that readers see. Shared lessons
+// get one joint row instead of crediting two exchanges with the same click.
+export function exchangeTargets() {
+  const { exchangeLearningIds } = load('lib/article-learning-links.ts');
+  const { getPlatformsForArticle } = load('lib/platforms.ts');
+  const targets = new Map();
+  for (const product of platforms.filter(p => p.invitationFaq)) {
+    targets.set(origin + getPlatformHref(product.slug), { brand: product.slug, task: '专题' });
+  }
+  for (const id of exchangeLearningIds) {
+    const products = getPlatformsForArticle(id).filter(p => p.invitationFaq);
+    if (!products.length) continue;
+    const [p] = products;
+    const brand = products.length > 1 ? '跨平台' : p.slug;
+    const task = id === p.mainArticleId ? '注册' : id === p.invitationFaq.articleId ? '邀请码'
+      : id === p.slug + '-review' ? '评测' : id === p.slug + '-fee' ? '手续费' : '实操';
+    targets.set(origin + getArticleRoute({ id }), { brand, task });
+  }
+  return targets;
+}
+
 export function classify(url) {
   const u = new URL(url);
   const raw = { url, query: !!u.search, anchor: !!u.hash, key: url };

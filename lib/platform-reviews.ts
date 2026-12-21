@@ -128,10 +128,12 @@ export const platformReviews: Record<string, PlatformReview> = {
     ],
   },
   gate: {
-    checkedAt: "2026-12-14",
-    scope: "Gate 现货账户的当前委托、历史委托和成交记录查询",
+    checkedAt: "2026-12-21",
+    scope: "Gate 服务地区、现货订单记录、交易所与 Gate Card 的邀请关系及计奖区别",
     sources: [
-      { label: "Gate 现货订单查询指南", url: "https://www.gate.com/help/trade/spot/16559/how-to-query-the-accomplice-record" },
+      { label: "Gate 现货订单查询指南", url: "https://www.gate.com/help/guide/deposit_withdrawa/16559" },
+      { label: "Gate Card 邀请规则", url: "https://www.gate.com/zh/help/gatecard/basics/100948/gate-card-referral-program" },
+      { label: "受限地区说明", url: "https://www.gate.com/zh/help/guide/faq/40959/restricted-locations?category=guide" },
     ],
   },
   safepal: {
@@ -177,11 +179,14 @@ export const platformReviews: Record<string, PlatformReview> = {
     ],
   },
   kraken: {
-    checkedAt: "2026-12-14",
-    scope: "Kraken 与 Kraken Pro 的登录方式及法币提现 Success 的含义",
+    checkedAt: "2026-12-21",
+    scope: "Kraken 与 Pro 账户、身份验证材料、标准现货费率、法币提现状态及 Pro 邀请入口",
     sources: [
       { label: "Kraken 各版本对照", url: "https://support.kraken.com/articles/14984895395092-which-kraken-platform-is-best-for-me-?mode=consumerapp" },
+      { label: "身份验证材料", url: "https://support.kraken.com/articles/201352206-verification-level-requirements" },
+      { label: "Kraken Pro 费率表", url: "https://www.kraken.com/pro/fees" },
       { label: "Kraken 存取款状态说明", url: "https://support.kraken.com/articles/360000382543-what-does-the-status-of-my-deposit-or-withdrawal-mean-?mode=consumerapp" },
+      { label: "Kraken Pro 邀请流程", url: "https://support.kraken.com/articles/kraken-pro-app-referrals" },
     ],
   },
   "gate-card": {
@@ -192,24 +197,31 @@ export const platformReviews: Record<string, PlatformReview> = {
     ],
   },
   bitget: {
-    checkedAt: "2026-12-14",
-    scope: "经典账户升级至统一交易账户的条件与可用保证金的计算",
+    checkedAt: "2026-12-21",
+    scope: "Bitget 服务地区、链上充值网络、统一交易账户升级条件和可用保证金",
     sources: [
+      { label: "中国大陆地区服务公告", url: "https://www.bitget.com/asia/support/articles/4413139123353" },
+      { label: "受限地区条款", url: "https://www.bitget.com/terms/legal/12560603875153" },
+      { label: "链上充值说明", url: "https://www.bitget.com/support/articles/12560603811800" },
       { label: "Bitget 统一交易账户常见问题", url: "https://www.bitget.com/support/articles/12560603895768" },
     ],
   },
   bybit: {
-    checkedAt: "2026-12-14",
-    scope: "统一交易账户（UTA）的资产页面、交易范围与可用保证金",
+    checkedAt: "2026-12-21",
+    scope: "Bybit 全球站服务地区、普通推荐码与联盟码补填条件、统一交易账户可用余额",
     sources: [
+      { label: "全球站受限地区", url: "https://www.bybit.com/en/help-center/article/Service-Restricted-Countries" },
+      { label: "账户与普通推荐码", url: "https://www.bybit.com/en/help-center/article/FAQ-Account-Settings" },
+      { label: "联盟码的登记与补填限制", url: "https://www.bybit.com/en/help-center/article/How-to-Add-and-Check-Registered-Affiliate-Code" },
       { label: "Bybit 统一交易账户资产说明", url: "https://www.bybit.com/en/help-center/article/Unified-Trading-Account-Asset-Page" },
     ],
   },
   okx: {
-    checkedAt: "2026-12-14",
-    scope: "资金账户划转至交易账户及未成交限价单对现货余额的占用",
+    checkedAt: "2026-12-21",
+    scope: "欧易普通邀请任务、资金账户划转和未成交限价单对现货余额的占用",
     sources: [
       { label: "欧易现货资产可用性说明", url: "https://www.okx.com/zh-hans/help/why-cant-we-sell-spot-assets" },
+      { label: "欧易普通邀请计划", url: "https://www.okx.com/help/what-is-okx-referral-program" },
     ],
   },
   ibkr: {
@@ -250,9 +262,11 @@ export const platformReviews: Record<string, PlatformReview> = {
     ],
   },
   binance: {
-    checkedAt: "2026-12-14",
-    scope: "币安现货账户与自托管钱包的区别",
+    checkedAt: "2026-12-21",
+    scope: "币安身份认证资料、现货手续费查询、交易所与自托管钱包的区别",
     sources: [
+      { label: "币安个人身份认证说明", url: "https://www.binance.com/zh-CN/support/faq/detail/360027287111" },
+      { label: "币安现货手续费查询", url: "https://www.binance.com/zh-CN/support/faq/detail/e85d6e703b874674840122196b89780a" },
       { label: "币安入门指南", url: "https://www.binance.com/zh-CN/academy/articles/binance-beginner-s-guide" },
       { label: "一文读懂币安钱包", url: "https://www.binance.com/zh-CN/academy/articles/what-is-binance-web3-wallet-and-how-does-it-work" },
     ],

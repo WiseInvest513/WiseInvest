@@ -10,6 +10,20 @@ const { getArticleIdByPath } = load('lib/article-routes.ts');
 const detail = load('app/changelog/[slug]/page.tsx');
 const sitemap = load('app/sitemap.ts').default().map(entry => entry.url);
 
+test('六家交易所版本保留专题、注册教程、问答和财富中心入口', async () => {
+  const release = changelogEntries.find(item => item.version === '1.15.0');
+  assert.equal(release.date, '2026-12-21');
+  assert.equal(release.track, 'main');
+  const html = renderToStaticMarkup(await detail.default({ params: Promise.resolve({ slug: release.slug }) }));
+  const paths = release.changes.flatMap(item => item.link?.href ?? []);
+  assert.ok(paths.some(path => getArticleIdByPath(path) === 'kraken-guide'));
+  for (const path of ['/platforms/crypto-exchanges', '/platforms/questions', '/wealth']) assert.ok(paths.includes(path));
+  for (const path of paths) {
+    assert.ok(html.includes('href="' + path + '"'), path);
+    assert.ok(sitemap.includes(siteConfig.url(path)), path);
+  }
+});
+
 test('更新历史首页默认展示最新主线版本，站点地图保留每个历史版本', () => {
   const home = load('app/changelog/page.tsx');
   const latest = changelogEntries.find(item => item.track === 'main');

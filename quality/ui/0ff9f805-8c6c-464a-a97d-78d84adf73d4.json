@@ -1,0 +1,48 @@
+{
+  "version": 2,
+  "skill": "25c2d6fd915aec4056881c583c45dcda90e1df3073e6e90ef38f70d735aaaca8",
+  "plan": {
+    "route": "/articles/crypto/okx-referral-code",
+    "scene": "reading",
+    "reference": "components/article-registration-card.tsx",
+    "files": [
+      "lib/article-renderer.tsx",
+      "components/article-learning-context.tsx"
+    ],
+    "focus": "进入六家交易所的注册与邀请码文章后，能从摘要直达目标，看到真实邀请码与所属品牌的后续教程。",
+    "action": "在正文注册步骤中复制该交易所的邀请码，保留渠道真实入口。全部读完后不跳到其他品牌。",
+    "palette": "复用原三栏邀请卡品牌色和阅读区深浅主题，续读沿用原色阶。",
+    "artwork": "沿用既有品牌图标、右侧淡色同品牌图与原封面，不加大图。",
+    "mobile": "手机保留复制、注册链接和适用条件，验证 390 像素与窄屏，无横向溢出。",
+    "secondReference": "components/article-learning-context.module.css"
+  },
+  "observations": {
+    "hierarchy": "在正文注册说明后就能看到本品牌注册卡，复制区与注册链接靠近，下面的 VIP 资格与手续费返佣分开。",
+    "colors": "明亮背景中深色注册按钮与蓝色 VIP 入口层级有别，深色页面保留清晰的注册码和分隔线。",
+    "graphics": "复用注册卡品牌图标和右侧浅色图案，小屏图案靠右下，不盖住邀请码、操作或条件文字。",
+    "responsive": "1440 下品牌、福利与浅色图案横排，390 与 320 下信息依次堆叠，实测复制按钮和正文后续章节均可访问。",
+    "interaction": "六家邀请码教程逐一核对复制的字符串与品牌，站内返回同一产品，注册外链只验证链接目标和属性，未实际提交注册。",
+    "comparison": "与现有币安、OKX 卡片对照，无引号的邀请行也使用共享展示，保留邀请码在操作步骤的位置，完成课程后不再引到无关主题。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 910,
+      "hash": "cec333d20823c29968d922c1c7eca48e68ffeff5581c5f81b0f058953fa6736a"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "cb656641dc80894bc61dfcd1ce82fdf6cc118c535977ade2c9edf1c8daa4f6af"
+    },
+    "dark": {
+      "width": 390,
+      "height": 844,
+      "hash": "64dabeca37e5ae6e548ea4c87d0e001fe04adea0098729938697dfcc5ec4f580"
+    }
+  },
+  "files": {
+    "lib/article-renderer.tsx": "1f8b5e91de96b83f1a69996291ff97e4c68b19de949444768deebc54e157fd29",
+    "components/article-learning-context.tsx": "e44f1fa937dbe163143b0da45ab7a630e9f68ca5239ed2441d2346d1821f49ec"
+  }
+}

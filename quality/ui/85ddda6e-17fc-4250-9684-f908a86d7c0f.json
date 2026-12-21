@@ -1,0 +1,46 @@
+{
+  "version": 2,
+  "skill": "25c2d6fd915aec4056881c583c45dcda90e1df3073e6e90ef38f70d735aaaca8",
+  "plan": {
+    "route": "/platforms/okx",
+    "scene": "directory",
+    "reference": "app/platforms/platform-collection.tsx",
+    "files": [
+      "app/platforms/platform-detail.tsx"
+    ],
+    "focus": "从六家交易所的产品介绍进入对应的评测、邀请码与专属操作教程，保留分类横向对比和注册。",
+    "action": "先选择账户问题，直接进入对应品牌的实操，已有用户可从填码入口找到关系核对步骤。",
+    "palette": "沿用平台页现有的蓝色快捷链接和分组色，不额外加色。",
+    "artwork": "复用阅读区箭头和现有封面，无新插图，不新增大图卡或标识。",
+    "mobile": "短链接顺序自然换行，保留原有邀请码、注册和阅读按钮，检查 390px 宽度。",
+    "secondReference": "app/platforms/platform-referral.tsx"
+  },
+  "observations": {
+    "hierarchy": "桌面先读产品名称、类型和适用范围，旁边直接看到邀请码及注册和教程入口。下方分四个任务继续学习。",
+    "colors": "亮色下浅蓝面板配蓝色主操作，暗色下深蓝邀请区与深灰介绍分离，三种产品标签仍可读。",
+    "graphics": "复用各自品牌小图标，欧易的黑白方形标识靠近标题，未用半屏大背景或文章封面。",
+    "responsive": "在 1440 双列下看清介绍与邀请面板，390 和 320 宽时改为上下排列，链接自然换行，主操作没有撑出边界。",
+    "interaction": "实测六家产品页进入各自邀请问答和教程，复制动作在测试剪贴板核对代码；Gate 保留站内指引，另外五家检查目标和 sponsored 标识。",
+    "comparison": "与原专题和既有海妖页对照，保留面包屑、品牌标签和按问题查教程，首屏增加当前品牌的评测、邀请码与实操入口。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 910,
+      "hash": "4e7544dd0794451ee6d1475ae3ae97f6fa8a3aa01b3da362f8cb5fee827d7631"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "5e5cb572ab264366af925a3a67e151b21d9ae5c17ca55baa84248e26eae02cf3"
+    },
+    "dark": {
+      "width": 390,
+      "height": 844,
+      "hash": "e0cc770928d1df9a4c007fd4b1b47a56cc9cdd024c00051cf3b086063c0d8c69"
+    }
+  },
+  "files": {
+    "app/platforms/platform-detail.tsx": "a30face49a5e3537a8d571b815a42e7e69770c928dae66e5d9c99607bad05b19"
+  }
+}

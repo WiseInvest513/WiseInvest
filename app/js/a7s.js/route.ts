@@ -2,7 +2,8 @@ export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
-    const sdk = await fetch("https://a7s.ai/js/a7s.js", {
+    // Keep one same-origin script for both the site and the OAuth consent page.
+    const sdk = await fetch("https://a7s.ai/js/a7s-quality.js", {
       redirect: "error",
       credentials: "omit",
       cache: "no-store",

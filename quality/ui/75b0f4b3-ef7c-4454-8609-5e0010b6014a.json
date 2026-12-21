@@ -1,0 +1,46 @@
+{
+  "version": 2,
+  "skill": "25c2d6fd915aec4056881c583c45dcda90e1df3073e6e90ef38f70d735aaaca8",
+  "plan": {
+    "route": "/platforms/kraken",
+    "scene": "directory",
+    "reference": "app/platforms/platform-detail.tsx",
+    "files": [
+      "app/platforms/platform-detail.tsx"
+    ],
+    "focus": "让海妖专题在首屏就能读到评测、邀请码说明和银行提现教程，12 月活动放在最后。",
+    "action": "沿用平台的文字快捷入口，直接进入对应的海妖教程，保留复制邀请码的操作。",
+    "palette": "沿用平台页现有的蓝色快捷链接和分组色，不额外加色。",
+    "artwork": "复用阅读区箭头和现有封面，无新插图，不新增大图卡或标识。",
+    "mobile": "短链接顺序自然换行，保留原有邀请码、注册和阅读按钮，检查 390px 宽度。",
+    "secondReference": "app/platforms/platform-referral.tsx"
+  },
+  "observations": {
+    "hierarchy": "专题左侧是品牌定位与教程链接，右侧邀请码、注册与教程按钮。第一排四个任务涵盖注册、费用、提现和收款账户。",
+    "colors": "沿用浅色专题右栏和蓝色主操作，深色时保留浅色字、边线和品牌分类色。",
+    "graphics": "品牌标志维持小尺寸，问题入口使用原分类图标，文章缩略图只在下方教程里出现。",
+    "responsive": "桌面简介与邀请码并排，手机上下排布，390 像素下六个链接自然换行，注册和教程仍然并列。",
+    "interaction": "从专题点击海妖优缺点到评测，再点注册教程进入注册文章。邀请码说明和提现链接指向对应教程，复制控件位置保留。",
+    "comparison": "与平台详情和 platform-referral 的原有两栏对照，沿用复制和去注册操作，历史活动放在长期教程后。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "hash": "28c479d8d17dc7adcf5d55a22c9901a4f6b87a2da72fbc5bff2309c5e1f64968"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "2de6530e3ae0e5f53a0bfdcfd29deb854d759b136ae192c4577a54d0e23dd669"
+    },
+    "dark": {
+      "width": 390,
+      "height": 844,
+      "hash": "511fddbc504235fd7b804c0400477555edc643977ab3026ec6147d00d910a5f3"
+    }
+  },
+  "files": {
+    "app/platforms/platform-detail.tsx": "805ac092989c65841b209a24de1ebb612114aa2ce48359a00744fbbca1889ab3"
+  }
+}

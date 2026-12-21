@@ -1,4 +1,6 @@
 import { getProductVipApplyHref } from "@/lib/article-vip-invitation";
+import { ExchangeRegistrationLink } from "@/components/exchange-registration-link";
+import { exchangeAction } from "@/lib/exchange-events";
 import Image from "next/image";
 import { getChannelBenefits } from "@/lib/registration-benefits";
 import { getRegistrationChannel, type ChannelId, type RegistrationChannel } from "@/lib/registration-channels";
@@ -42,9 +44,12 @@ function PartnerRow({ partner }: { partner: RegistrationChannel }) {
           <a href={partner.tutorial} target="_blank" rel="noopener noreferrer" aria-label={`${partner.name} ${exchange ? "注册" : "开户"}教程`}>
             <BookOpen size={13} aria-hidden="true" />{exchange ? "注册教程" : "开户教程"}
           </a>
-          <a className={styles.register} href={partner.registration ?? partner.tutorial} target="_blank" rel="noopener noreferrer" aria-label={`${partner.name} ${partner.registration ? "专属注册" : exchange ? "注册指引" : "开户指引"}`}>
+          <ExchangeRegistrationLink tracking={partner.registration ? exchangeAction(partner.name, "footer") : undefined}
+            className={styles.register} href={partner.registration ?? partner.tutorial} target="_blank"
+            rel={partner.registration ? "sponsored noopener noreferrer" : "noopener noreferrer"}
+            aria-label={`${partner.name} ${partner.registration ? "专属注册" : exchange ? "注册指引" : "开户指引"}`}>
             {partner.registration ? "专属注册" : exchange ? "注册指引" : "开户指引"}<ArrowUpRight size={13} aria-hidden="true" />
-          </a>
+          </ExchangeRegistrationLink>
           {vipHref && <a className={`${styles.partnerApply} ${vipEntry.cta} ${vipEntry.motion}`} href={vipHref} aria-label={`${VIP_JOIN_LABEL}（通过${partner.name}账户）`}><Crown size={13} aria-hidden="true" />{VIP_JOIN_LABEL}</a>}
         </div>
       </div>

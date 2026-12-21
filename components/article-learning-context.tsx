@@ -6,6 +6,7 @@ import { ArrowRight, BookOpen, Layers } from "lucide-react";
 import type { ReadingRecord } from "@/lib/account-reading";
 import { fetchAccountReadingProgress } from "@/lib/article-reading-progress-client";
 import { articleUrlRegistry, getArticleRoute } from "@/lib/article-routes";
+import { getProductContinuationIds } from "@/lib/article-learning-links";
 import type { SeriesReadingState } from "@/lib/article-series";
 import { getArticleTaxonomy, getCategoryArticles } from "@/lib/article-taxonomy";
 import type { ArticleSeries } from "@/lib/article-library";
@@ -21,6 +22,7 @@ type LearningGroup = {
   description: string;
   href: string;
   articles: ReadingLink[];
+  continuations?: ReadingLink[];
 };
 
 function getLearningGroups(
@@ -39,6 +41,12 @@ function getLearningGroups(
     const categoryArticles = getCategoryArticles(published, node.id)
       .sort((a, b) => (entryOrder.get(a.id) ?? entryOrder.size) - (entryOrder.get(b.id) ?? entryOrder.size))
       .map(({ id, title }) => ({ id, title, href: getArticleRoute({ id }) }));
+    // Keep the category totals intact when a task leads to another category.
+    const productPath = getProductContinuationIds(articleId);
+    const continuations = productPath.flatMap(id => {
+      const article = published.find(item => item.id === id);
+      return article ? [{ id, title: article.title, href: getArticleRoute(article) }] : [];
+    });
     if (categoryArticles.length > 0) groups.push({
       type: "category",
       label: topic.standalonePage ? domain.title : "文章分类",
@@ -46,6 +54,7 @@ function getLearningGroups(
       href: node.entryPath,
       description: node.description,
       articles: categoryArticles,
+      continuations: productPath.length ? continuations : undefined,
     });
   }
 
@@ -155,7 +164,9 @@ export function ArticleLearningContext({ articleId, articles, seriesContext }: {
           const done = group.articles.length - uncompleted.length;
           const currentIndex = group.articles.findIndex(({ id }) => id === articleId);
           const following = isSeries && group.articles.slice(currentIndex + 1).find(({ id }) => !completed?.has(id));
-          const next = following || ((!isSeries || completed) && uncompleted.find(({ id }) => id !== articleId));
+          const next = following || group.continuations?.find(({ id }) => !completed?.has(id))
+            || ((isSeries ? completed : !group.continuations) && uncompleted.find(({ id }) => id !== articleId));
+          const companion = next && !isSeries && !group.articles.some(({ id }) => id === next.id);
           return (
             <div key={group.type} className={styles.group} data-learning-group={group.type}>
               <span className={styles.icon} aria-hidden="true"><Icon size={16} /></span>
@@ -167,7 +178,7 @@ export function ArticleLearningContext({ articleId, articles, seriesContext }: {
                   {completed ? <span>已完成 <b>{done}</b> 篇<span aria-hidden="true"> · </span>剩余 <b>{uncompleted.length}</b> 篇</span> : <span>已发布 <b>{group.articles.length}</b> 篇</span>}
                 </div>
                 {next && <Link href={next.href} prefetch={false} className={styles.next}>
-                  <span>{isSeries ? (following ? "下一篇" : "接着补读") : "同类续读"}</span>
+                  <span>{isSeries ? (following ? "下一篇" : "接着补读") : companion ? "配套阅读" : "同类续读"}</span>
                   <b>{next.title}</b>
                   <ArrowRight size={14} aria-hidden="true" />
                 </Link>}

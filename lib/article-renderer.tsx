@@ -81,11 +81,12 @@ export function renderInline(text: string, allowLinks = true, mapHref?: (href: s
     const destination = migratedSiteLink(href);
     const useTitle = destination && (!label || label === href || migratedSiteLink(label)?.title === destination.title);
     const children = useTitle ? destination.title : label ? renderInline(label, false) : href;
-    const external = destination?.external ?? true;
+    const resolvedHref = destination?.href ?? mapHref?.(href) ?? href;
+    const external = destination?.external ?? !href.startsWith("#");
     return (
       <a
         key={key++}
-        href={destination?.href ?? mapHref?.(href) ?? href}
+        href={resolvedHref}
         target={external ? "_blank" : undefined}
         rel={external ? "noopener noreferrer" : undefined}
         className="[overflow-wrap:anywhere] text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors"
@@ -235,17 +236,15 @@ export function renderMarkdown(content: string, toc: { id: string; text: string;
       continue;
     }
 
-    // blockquote
+    const registration = parseRegistrationCallout(trimmed);
+    if (registration) {
+      const brand = getRegistrationBrand(registration.href, registration.title);
+      adjacentRegistrationHref = getRegistrationVipApplyHref(brand?.name, registration.title, registration.codeLabel);
+      elements.push(<ArticleRegistrationCard key={k++} {...registration} />);
+      i++; continue;
+    }
+
     if (trimmed.startsWith("> ")) {
-      const registration = parseRegistrationCallout(trimmed);
-      if (registration) {
-        const brand = getRegistrationBrand(registration.href, registration.title);
-        adjacentRegistrationHref = getRegistrationVipApplyHref(brand?.name, registration.title, registration.codeLabel);
-        elements.push(
-          <ArticleRegistrationCard key={k++} {...registration} />
-        );
-        i++; continue;
-      }
       elements.push(
         <blockquote key={k++} className="my-5 pl-5 border-l-4 border-amber-400 bg-amber-50/50 dark:bg-amber-900/10 py-3 pr-4 rounded-r-lg text-slate-600 dark:text-slate-400 italic">
           {renderText(trimmed.slice(2))}
