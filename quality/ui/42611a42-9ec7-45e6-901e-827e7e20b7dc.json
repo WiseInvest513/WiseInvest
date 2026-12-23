@@ -1,0 +1,56 @@
+{
+  "version": 2,
+  "skill": "25c2d6fd915aec4056881c583c45dcda90e1df3073e6e90ef38f70d735aaaca8",
+  "plan": {
+    "route": "/daily",
+    "scene": "editorial",
+    "reference": "app/market-calendar/calendar-content.tsx",
+    "files": [
+      "app/daily/[slug]/page.tsx",
+      "app/daily/[slug]/post.tsx",
+      "app/daily/release-comparison.tsx",
+      "app/daily/release-comparison.module.css",
+      "app/articles/article-page.tsx",
+      "app/articles/quota-link.tsx"
+    ],
+    "focus": "读者先在日报或单篇前瞻对照北京时间、前值、市场预期和结果，在两篇基金教程读到限购时直达当天的额度与变更。",
+    "action": "在数据旁核对来源与更新时间，从限购段落打开 WiseTicks 的同类基金额度与恢复申购记录，返回后保留阅读上下文。",
+    "palette": "复用主站阅读区浅蓝纸面与主题色，已公布的实际值用深墨粗体，蓝色仅用于查阅和来源，缺数据用次级文字。",
+    "artwork": "复用时钟和外链小图标提示发布时间和可核对的来源，数据列用语义表格承载，不另配装饰插图。",
+    "mobile": "手机按数据期、北京时间、指标，再到来源的次序阅读，数据表局部滚动，查额度入口文字自然断行。",
+    "secondReference": "app/home-weekly-market.tsx"
+  },
+  "observations": {
+    "hierarchy": "日报和单篇手记的头部下面先展示时间及四列数据，再读手记、历史公布结果或完整日程。两篇基金教程在限购段落后各放一个站内查询入口。",
+    "colors": "桌面与夜间均沿用日历蓝色表头，已公布数据用粗体，待核实和日期用辅助色。实测深色来源和正文相邻区域可区分。",
+    "graphics": "公布时间用时钟，来源和两篇文章的跨站链接用外链箭头，查询入口用日历小图标，未额外绘制大封面。",
+    "responsive": "在 1440、390 和 320 像素宽度查看四列值、时区和来源换行，手机无页面横向溢出。390 像素的两篇教程均可正常阅读整段和操作文字。",
+    "interaction": "实点两篇文章到 5555 的额度查询页，普通教程进入全部产品，纳指教程选中纳斯达克。按代码过滤恢复申购并实点基金详情。核过独立手记与当日日程、桌面和手机及深色。",
+    "comparison": "沿用市场日历的日期说明和首页市场内容的蓝色阅读层级，数据同表展示。基金 CTA 位于对应段落旁，保留既有正文宽度及侧栏。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "hash": "c6aa4a40b08de0ce8a64b8cf725a431e6c14ed43ace567fffd0fb9661197583a"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "45e978ab9483cad67cff14018eed4cf1e1f727b4ca682973486a71529343289d"
+    },
+    "dark": {
+      "width": 1440,
+      "height": 900,
+      "hash": "318f9c861c30abe6645eca78c94dab5a5cc8ac82f437e8d0f347ef0bbb90bd88"
+    }
+  },
+  "files": {
+    "app/daily/[slug]/page.tsx": "4e45a3563867531e2f33aec4af821a459143050ed7be05e02bcef697b0eae5a7",
+    "app/daily/[slug]/post.tsx": "4a5373445f0327ff8218b0cdd50515cbbe7ce2df723158faab8ea2c4efc43112",
+    "app/daily/release-comparison.tsx": "483e084a0da8bd4fb8d9a16b6b2f5e61b6929b14e23c2309add73692bb9e0ee9",
+    "app/daily/release-comparison.module.css": "6e47e98ef1459833f20533c55355aa00d85f1a529ecba76abf4358e8b6c50401",
+    "app/articles/article-page.tsx": "33ab387223681297f4e4664dce29c68d1681ee7fd7dfb0e0c175a118b1c60526",
+    "app/articles/quota-link.tsx": "bb19952b1e25fcb425ea8c79993a2c6d3d39ca686178059cdca23d9eadb5f20f"
+  }
+}

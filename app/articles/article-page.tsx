@@ -19,6 +19,7 @@ import { getArticleMarketLinks } from "@/lib/market-article-links";
 import { articleQuestions } from "@/lib/learning-links";
 import { getArticleVideo } from "@/lib/article-videos";
 import { ArticleVideo } from "@/components/article-video";
+import { quotaLink } from "./quota-link";
 
 // Anonymous browsers get a metered trial; signed-in readers get the full article.
 
@@ -156,10 +157,10 @@ export async function renderArticlePage(
           readingTrial: true,
         } : undefined}
         initialArticleId={article.id}
-        initialChapterExtra={clip && {
+        initialChapterExtra={clip ? {
           heading: clip.heading, after: clip.after,
           content: <ArticleVideo key={clip.youtubeId} clip={clip} />,
-        }}
+        } : !readingLocked ? quotaLink(article.id) : undefined}
         initialArticles={allArticles.map(toArticleListItem)}
         initialCategoryId={article.categoryId}
         initialFaqs={articleFaqs}

@@ -14,6 +14,7 @@ import { indicatorSlug } from "@/lib/market-subjects";
 import { questionTopics } from "@/lib/question-topics";
 import { DailyPost, postMetadata } from "./post";
 import { MarketSwitch } from "../../market-switch";
+import { ReleaseComparison } from "../release-comparison";
 import { NoteSection } from "../note-section";
 import { previousPriceReport } from "@/lib/market-history";
 import { EventList, shortDate, weekday } from "../../market-calendar/event-list";
@@ -123,6 +124,7 @@ export default async function MarketDaily({ params }: Props) {
               {events.length > 3 && <a href="#schedule">完整日程 <ChevronRight size={13} /></a>}
             </nav>
           </header>
+          <ReleaseComparison events={events} />
           {stories.map(story => <NoteSection key={story.event.id} story={story} />)}
           {releases.length > 0 && (
             <section className={styles.releases}>

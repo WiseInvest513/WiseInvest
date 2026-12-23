@@ -18,6 +18,7 @@ import { findQuestionSlug } from "@/lib/question-keywords";
 import { getDailyQuestions } from "./daily-questions";
 import { QuestionReader } from "./question-reader";
 import { DailyRelated } from "./related";
+import { ReleaseComparison } from "../release-comparison";
 import { DailyBody } from "./daily-body";
 import reading from "../../articles/article-reading.module.css";
 import calendar from "../../market-calendar/market-calendar.module.css";
@@ -129,6 +130,7 @@ export function DailyPost({ story }: { story: MarketStory }) {
               <span>{stages[latest.stage]}</span>
             </div>
           </header>
+          <ReleaseComparison events={[event]} />
           <div className={reading.pane + " " + styles.paper}>
             <DailyBody text={body} />
             {preview && <details className={styles.preview}>

@@ -10,6 +10,7 @@ const modules = new Map();
 let viewerTier = null;
 let identityReads = 0;
 let failIdentity = false;
+let readingLocked = false;
 const ArticlesContent = () => null;
 const jsx = (type, props) => ({ type, props });
 
@@ -33,7 +34,8 @@ function loadModule(relativePath) {
     if (name.endsWith('article-taxonomy-data.json')) return { __esModule: true, default: JSON.parse(fs.readFileSync(new URL('../lib/article-taxonomy-data.json', import.meta.url), 'utf8')) };
     if (name.endsWith('content-plans.json')) return { __esModule: true, default: JSON.parse(fs.readFileSync(new URL('../lib/content-plans.json', import.meta.url), 'utf8')) };
 
-    if (name === "@/lib/article-reading-meter-server") return { requiresReadingRegistration: async () => false };
+    if (name === "@/lib/article-reading-meter-server") return { requiresReadingRegistration: async () => readingLocked };
+    if (name === 'lucide-react') return { ArrowUpRight: () => null, CalendarDays: () => null };
     if (name === 'fs') return fs;
     if (name === 'path') return path;
     if (name === 'next/cache') return { unstable_cache: (callback) => callback };
@@ -150,6 +152,27 @@ test('unmetered guests receive complete SSR articles while the list API contains
   }
   assert.equal(identityReads, 0, 'public reading must not depend on auth/session availability');
   failIdentity = false;
+});
+
+test('quota links belong to their original paragraphs and stay out of the locked preview', async () => {
+  for (const [id,query] of [['etf-premium-nav',''], ['nasdaq-investment-guide','?index=nasdaq']]) {
+    const article = articles.find(item => item.id === id);
+    const render = async () => {
+      const tree = await page.default({ params:pageParams(article) });
+      return tree.props.children.find(child => child.type === ArticlesContent).props.initialChapterExtra;
+    };
+    const extra = await render();
+    assert.ok(article.content.includes(extra.heading));
+    assert.ok(article.content.indexOf(extra.after) > article.content.indexOf(extra.heading));
+    const destination = new URL(extra.content.props.children.props.href);
+    assert.equal(destination.pathname + destination.search, '/today/qdii-limits' + query);
+    try {
+      readingLocked = true;
+      assert.equal(await render(), undefined);
+    } finally {
+      readingLocked = false;
+    }
+  }
 });
 
 test('members and VIP readers receive the same full body as guests', async () => {
