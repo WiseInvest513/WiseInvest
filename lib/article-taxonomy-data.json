@@ -1912,6 +1912,14 @@
       "routeMigrationId": "five-pillar-url-v2-2026-12-08"
     },
     {
+      "articleId": "kraken-ink-points",
+      "domainId": "crypto",
+      "topicId": "crypto-exchanges",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "crypto",
+      "routeCategory": "crypto"
+    },
+    {
       "articleId": "kraken-guide",
       "domainId": "crypto",
       "topicId": "crypto-exchanges",

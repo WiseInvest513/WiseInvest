@@ -1,0 +1,48 @@
+{
+  "version": 2,
+  "skill": "3243d1a73717d0cca935384a8684a4bee9c6c3713dd6bfbbdb442869210f9410",
+  "plan": {
+    "route": "/wealth/kraken-ink-points",
+    "scene": "benefits",
+    "reference": "app/wealth/wealth-browser.tsx",
+    "files": [
+      "app/wealth/[id]/page.tsx",
+      "app/wealth/[id]/detail.module.css"
+    ],
+    "focus": "读者在看完海妖操作后判断签到是否要交易，首先看到每日签到免费、无需下单，再对照其他三种方式的成本。",
+    "action": "点查看签到图解回到第二步和原始截图，支持浏览器后退。其他方式条件直接展开比较。",
+    "palette": "免费结论用绿色和大字，图解用品牌蓝，三行对照用白底深墨，兑换提醒用浅金，兼容深色。",
+    "artwork": "用日历勾选标识签到，交易、钱包、加成分别使用同尺寸线性图标，沿用原步骤配图。",
+    "mobile": "手机免费结论优先，三项的成本与名称同排，说明另起一行，检查 320 宽长句与图解锚点。",
+    "secondReference": "app/wealth/[id]/activity.tsx"
+  },
+  "observations": {
+    "hierarchy": "免费无需下单先于领取方法，接着三行直接对照交易、持有和 Boosts，末尾分开列出兑换与返佣。",
+    "colors": "深色以绿底托出签到结论，橙字标出参与条件，蓝色图解入口和浅金提示各自可辨。",
+    "graphics": "桌面日历勾选对应签到，双向箭头、钱包和闪电分别识别其他三项。手机去掉大日历，原始签到截图仍在第二步。",
+    "responsive": "390 和 320 宽标题均可单行完整显示，成本同排靠右，说明在下一行，开发环境左下角调试标志浮在页面上。",
+    "interaction": "四个视口键盘聚焦图解入口后按回车，第二步在视口顶部下方约 110 像素，后退能返回原地址。",
+    "comparison": "沿用财富精选强调核心信息的方式。其他福利仍切换档位，签到区展开全部条件，图解入口接回实际操作。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 960,
+      "hash": "83f8041f588cfc6985fda0c596db669f87845aa16958e671ae717d8dc266b851"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "cc2facfbe61526bc272e456aa186ebbefc028fa99ef4accc1ba134d6fe0d3c97"
+    },
+    "dark": {
+      "width": 1200,
+      "height": 920,
+      "hash": "66a447d674aee1d284d07676149f4543a651bee9ea07b948e21e55f83db96a4f"
+    }
+  },
+  "files": {
+    "app/wealth/[id]/page.tsx": "a20b4420e499b278fe5ff6a2e83f987fcd1013e155b15b00e65f0edabe8a4eef",
+    "app/wealth/[id]/detail.module.css": "1df6a0c1ce1653eced8ee5cb3c54b6768b07259b9683722d891750b22b744858"
+  }
+}

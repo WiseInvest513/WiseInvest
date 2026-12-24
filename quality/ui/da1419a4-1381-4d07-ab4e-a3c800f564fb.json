@@ -1,0 +1,48 @@
+{
+  "version": 2,
+  "skill": "3243d1a73717d0cca935384a8684a4bee9c6c3713dd6bfbbdb442869210f9410",
+  "plan": {
+    "route": "/wealth/chief-2026-12",
+    "scene": "benefits",
+    "reference": "app/wealth/wealth-browser.tsx",
+    "files": [
+      "app/wealth/[id]/page.tsx",
+      "app/wealth/[id]/detail.module.css"
+    ],
+    "focus": "统一海妖宽屏，首屏同步阅读宁愿保留完整长标题的项目介绍和教程，再对照操作与对应配图。无图以操作和条件并排。",
+    "action": "按步骤看配图并放大返回，选择奖励档位查看对应条件，原文直达实际章节，过期只读。",
+    "palette": "保留主站白底墨字与浅金寄语、蓝色教程，绿底签到结论和费用提示同屏对照。",
+    "artwork": "单张使用完整操作图，双图显示步骤编号，按横竖比例排布，沿用 ArticleImage 查看大图；无图右侧承接条件与入口。",
+    "mobile": "窄屏按原顺序展示说明和截图，保留资金档位、过期状态和长标题，检查 320 与 390 宽度。",
+    "secondReference": "app/learning-page.tsx"
+  },
+  "observations": {
+    "hierarchy": "BIT 在左边展示条件和寄语，右边分别展示活动原文与任务核对，下面四步对照两张图，档位紧接图解。",
+    "colors": "结束的亚太赛深色页保留当期推荐、截止时间与历史规则，蓝色档位可区分，白底奖项表保留原貌。",
+    "graphics": "BIT 两张竖图并排标步骤，注册礼横图上下排，海妖积分桌面图保持 560 像素宽，悬赏无图直接显示条件和项目入口。",
+    "responsive": "12 项在 1440、1280 深色、390 和 320 下共 48 个页面未横向溢出，注册礼在手机的邮箱和认证图紧跟各自步骤。",
+    "interaction": "桌面逐图点击放大阅读后用 Escape 返回，测试多档选择切换。手机点击 16 个站内文章与教程链接，海妖积分到第五章，xStocks 到第四章。",
+    "comparison": "参照财富卡片的条件层级和学习页左右对照，海妖原先的单图布局扩展到双图、三步和无图页面，窄屏保留操作顺序。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 1950,
+      "hash": "07692d20a7091f6f1fac68b682a8548566f1a0c837380572d2f9d0e25f16b8d7"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 3776,
+      "hash": "c9c9575983fb1c7c0e90ca861a1db0c1ddaacd059842cd29021a0d7f202fd9ab"
+    },
+    "dark": {
+      "width": 1280,
+      "height": 1887,
+      "hash": "a6716fb0dce77156033e94c9ba67e1b2857986f963a91bfd617b5a563b3ca0ce"
+    }
+  },
+  "files": {
+    "app/wealth/[id]/page.tsx": "b4d1bc69eb87e31c0587a7e913128dd1a3a4d3de3300f84abdd81eaab73d772b",
+    "app/wealth/[id]/detail.module.css": "64aaa26788042823e39f2164023b1dd11486d7d8aa7127f3ecd0edbfdb3c5f09"
+  }
+}

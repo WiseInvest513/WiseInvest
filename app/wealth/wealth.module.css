@@ -77,8 +77,6 @@
 .sector { position:absolute; left:14px; top:14px; display:flex; align-items:center; gap:7px;
   font-weight:650; font-size:12px; line-height:24px; padding:0 9px; border-radius:7px;
   color:#233452; background:#ffffffea; box-shadow:0 2px 8px #26375b0b; }
-.sector span { display:flex; align-items:center; gap:7px; font-weight:540; }
-.sector span::before { content:""; width:1px; height:11px; background:#c8d0de; }
 .body { display:flex; flex:1; flex-direction:column; padding:16px 19px 14px; }
 .body h3 { display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:18px; line-height:1.4; }
 .shortTitle { display:none; }
@@ -169,14 +167,13 @@
 }
 @media(max-width:620px) {
   .grid { gap:12px; }
-  .filters { width:100%; justify-content:space-between; gap:0; }
+  .filters { width:100%; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2px 6px; }
   .filters button { font-size:12px; min-height:34px; padding:0 6px; }
   .board .toolbar { margin-bottom:12px; }
   .card { border-radius:13px; }
   .visual { aspect-ratio:1.29; }
   .mark { margin-top:17px; height:57%; }
   .sector { left:8px; top:7px; font-size:10px; line-height:20px; padding:0 6px; gap:5px; }
-  .sector span { gap:5px; }
   .body { padding:10px; }
   .body h3 { font-size:14px; }
   .body h3 svg, .fullTitle { display:none; }

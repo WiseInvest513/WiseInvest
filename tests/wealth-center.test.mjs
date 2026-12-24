@@ -29,7 +29,8 @@ test("the December pair has two distinct destinations and no duplicate rows", ()
   assert.equal(kraken.reward, "10 USDC");
   assert.match(kraken.condition, /100 USDC.*100 USDC/);
   assert.equal(kraken.deadline, undefined);
-  assert.equal(wealthHref(kraken), "/perk/crypto#product-kraken");
+  assert.equal(wealthHref(kraken), "/wealth/kraken-channel-2026-12");
+  assert.equal(kraken.href, "/articles/offers/account-rewards-2026-12#h-20");
   assert.equal(kraken.channelOffer.vipHref, "/vip/apply?partner=kraken");
   assert.deepEqual(selectWealthItems(directory, "exchange", "海妖 入金", at), [kraken]);
   assert.deepEqual(selectWealthItems(directory, "broker", "", at), selectWealthItems(wealthMethods, "broker", "", at));
@@ -161,4 +162,96 @@ test("every published activity has comparison or participation details, valid tu
       assert.ok(wealthShareText(item, item.end + 1).includes("本期已结束"));
     }
   }
+});
+
+test("points guides distinguish free claims from wallet holdings and expose searchable entries", () => {
+  const { wealthDetails } = load("lib/wealth-details.ts");
+  for (const [id, query, reward, count] of [
+    ["kraken-ink-points", "海妖签到", "Ink Points", 4],
+    ["xstocks-xpoints", "xStocks积分", "xPoints", 3],
+  ]) {
+    const matches = selectWealthItems(wealthMethods, "points", query, now, "long");
+    assert.deepEqual(matches.map(item => item.id), [id]);
+    const [item] = matches;
+    assert.equal(wealthStatus(item, now), "guide");
+    assert.equal(item.reward, reward);
+    const details = wealthDetails(item);
+    assert.equal(details.tiers.length, count);
+    assert.ok(details.rules.startsWith("https://"));
+    assert.equal(new URL(item.source ? item.href : details.apply).protocol, "https:");
+    const entry = getWealthSearchLinks(query).find(link => link.id === "wealth-points");
+    assert.equal(new URL(entry.href, "https://example.org").searchParams.get("q"), query);
+  }
+});
+
+test("published INK tutorial resolves each guide to its own chapter while preserving project links", () => {
+  const path = "/articles/crypto/kraken-ink-points";
+  const { wealthReading } = load("lib/wealth-reading.ts");
+  const { wealthDetails } = load("lib/wealth-details.ts");
+  for (const [id, hash, chapter] of [["kraken-ink-points", "#h-11", /^五、.*Kraken Pro/], ["xstocks-xpoints", "#h-6", /^四、.*xStocks/]]) {
+    const item = wealthMethods.find(row => row.id === id);
+    assert.match(wealthReading(item).source.heading, chapter);
+    assert.equal(item.href, path + hash);
+    assert.equal(item.source, undefined);
+    assert.match(wealthDetails(item).apply, /^https:\/\//);
+  }
+});
+
+test("illustrated points guides keep a real screenshot next to the relevant action", () => {
+  const { wealthDetails } = load("lib/wealth-details.ts");
+  for (const [id, action, result] of [
+    ["kraken-ink-points", /Claim/, /倒计时/],
+    ["xstocks-xpoints", /持有/, /Dashboard/],
+  ]) {
+    const item = wealthMethods.find(entry => entry.id === id);
+    const { walkthrough, steps } = wealthDetails(item);
+    const { after, src, alt } = walkthrough.image;
+    assert.ok(existsSync("public" + src), src);
+    assert.ok(alt && after > 0 && after < steps.length);
+    assert.match(steps[after - 1][1], action);
+    assert.match(steps.flat().join(" "), result);
+  }
+});
+
+test("every shareable project has a standalone introduction, illustrated steps where available and a named source", () => {
+  const { wealthDetails } = load("lib/wealth-details.ts");
+  const { wealthReading } = load("lib/wealth-reading.ts");
+  const { getWealthProject, wealthProjects } = load("lib/wealth-methods.ts");
+  const seen = new Set();
+  for (const row of wealthProjects) {
+    const item = getWealthProject(row.id);
+    assert.ok(item, row.id);
+    const d = wealthDetails(item);
+    assert.ok(d.intro && d.intro !== item.description && !seen.has(d.intro), item.id);
+    seen.add(d.intro);
+    assert.ok(d.steps.length >= 3 && d.steps.every(([title, detail]) => title && detail.trim()), item.id);
+    const { source, tutorial } = wealthReading(item);
+    if (!item.source) {
+      assert.ok(source?.title && source.heading, item.id);
+      assert.equal(source.href, item.href);
+    } else {
+      assert.ok(d.officialGuide?.title && new URL(d.officialGuide.href).protocol === "https:", item.id);
+    }
+    if (tutorial) assert.ok(tutorial.title && tutorial.heading, item.id);
+    if (item.channel || item.topic === "points") assert.ok(d.images.length && (tutorial || source), item.id);
+    for (const image of d.images) {
+      assert.ok(image.after >= 1 && image.after <= d.steps.length && image.alt, item.id);
+      assert.ok(existsSync("public" + image.src), image.src);
+    }
+  }
+});
+
+test("every project has a participation period, a five-star scale and a distinct Wise note", () => {
+  const { wealthEditorial } = load("lib/wealth-editorial.ts");
+  const { wealthProjects } = load("lib/wealth-methods.ts");
+  const notes = new Set();
+  for (const item of wealthProjects) {
+    assert.ok(Object.hasOwn(wealthTerms, item.term), item.id);
+    const { stars, note } = wealthEditorial[item.id];
+    assert.ok(Number.isInteger(stars) && stars >= 1 && stars <= 5, item.id);
+    assert.ok(note.trim() && !notes.has(note), item.id);
+    notes.add(note);
+  }
+  assert.deepEqual(search("长期签到"), search("长线签到"));
+  assert.deepEqual(search("短期交易赛"), search("短线交易赛"));
 });

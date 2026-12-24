@@ -14,7 +14,7 @@ import { platforms, getPlatformHref } from "@/lib/platforms";
 import { platformCollections } from "@/lib/platform-collections";
 import { questionTopics } from "@/lib/question-topics";
 import { topicLearningPages } from "@/lib/topic-learning";
-import { wealthMethods } from "@/lib/wealth-methods";
+import { wealthProjects } from "@/lib/wealth-methods";
 import { wealthHref } from "@/lib/wealth";
 import { wealthSections } from "@/lib/wealth-seo";
 import { getMarketCalendar, getMarketCalendarWeekPath, getMarketDayPath, marketDays, MARKET_CALENDAR_PATH, MARKET_DAILY_PATH } from "@/lib/market-calendar";
@@ -64,7 +64,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...perkSections.map(({ slug }) => ({ url: siteConfig.url(`/perk/${slug}`) })),
     { url: siteConfig.url("/guide/exchange-referral") },
     { url: siteConfig.url("/vip") },
-    ...wealthMethods.map(item => ({ url: siteConfig.url(wealthHref(item)), priority: 0.65, changeFrequency: "weekly" as const })),
+    ...wealthProjects.map(item => ({ url: siteConfig.url(wealthHref(item)), priority: 0.65, changeFrequency: "weekly" as const })),
     ...Object.values(wealthSections).map(({ path, priority, changeFrequency }) => ({
       url: siteConfig.url(path), priority, changeFrequency,
     })),

@@ -1139,6 +1139,12 @@
     ],
     "storageKey": "/articles/crypto/QWWO6E4L"
   },
+  "kraken-ink-points": {
+    "slug": "kraken-ink-points",
+    "routeCategory": "crypto",
+    "legacyPaths": [],
+    "storageKey": "/articles/crypto/kraken-ink-points"
+  },
   "kraken-referral-code": {
     "slug": "kraken-referral-code",
     "routeCategory": "crypto",

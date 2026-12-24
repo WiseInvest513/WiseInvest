@@ -133,6 +133,7 @@ const rows = [
   "crypto-wallet-permissions|crypto/wallet/security/approvals|连接钱包或签名，会交出什么权限？|用弹窗情景区分连接、授权、消息签名和发送交易。",
   "how-to-buy-bitcoin|crypto/bitcoin/trade/spot|理解比特币以后，具体怎样买入？|对照币安与 Bitget 图解，走通收币、划转、现货买入与成交核对。",
   "kraken-fee|crypto/kraken/fees/costs|Kraken 扣费后还收到返佣，怎么核算这笔净成本？|先分清现货、保证金和合约的费率口径，再用实际成交费用和返佣记录复算。",
+  "kraken-ink-points|crypto/kraken/benefits/rewards|海妖 Ink Points 每天怎么领？|对照 Kraken Pro 签到图，再看 xStocks 持有、借贷和流动性三种积分路径。",
   "kraken-guide|crypto/kraken/register/kyc|海妖 Kraken Pro 怎么注册和实名认证？|从邮箱激活、邀请码和证件审核开始，再对照操作图查充值、银行入金和提现。",
   "kraken-referral-code|crypto/kraken/verify/referrals|Kraken 有几档邀请权益，自己该核对哪一档？|按普通邀请、UID 核验和推广身份分清三档，再检查当前账户的适用条件。",
   "kraken-review|crypto/kraken/learn/accounts|海妖 Kraken 交易所可靠吗，有哪些优缺点？|从账户安全、交易成本和银行通道判断是否适合自己，再看 Kraken 与 Kraken Pro 的区别。",

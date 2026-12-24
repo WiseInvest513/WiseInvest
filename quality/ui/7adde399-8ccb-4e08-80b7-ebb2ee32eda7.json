@@ -1,0 +1,48 @@
+{
+  "version": 2,
+  "skill": "3243d1a73717d0cca935384a8684a4bee9c6c3713dd6bfbbdb442869210f9410",
+  "plan": {
+    "route": "/wealth/kraken-ink-points",
+    "scene": "benefits",
+    "reference": "app/wealth/wealth-browser.tsx",
+    "files": [
+      "app/wealth/[id]/page.tsx",
+      "app/wealth/[id]/detail.module.css"
+    ],
+    "focus": "桌面首屏看到海妖四步与实拍截图，介绍和原文章节并排，减少右栏结束后的空白。",
+    "action": "直接阅读步骤对照原图，点击放大和退出，签到图解回到领取步骤，保留原文章节与分享。",
+    "palette": "保留主站白底墨字与浅金寄语、蓝色教程，绿底签到结论和费用提示同屏对照。",
+    "artwork": "复用完整三幅签到实拍合图，右侧等比展示，与左侧四步对照，不裁图不重复图片。",
+    "mobile": "手机图片仍紧随第二步，第三第四步和成本比较随后，窄屏不压缩字号。",
+    "secondReference": "app/learning-page.tsx"
+  },
+  "observations": {
+    "hierarchy": "1440 宽度首屏左侧四个步骤与右侧三联图底部同在 890 像素内，原文与寄语并排，下方是费用与活动规则。",
+    "colors": "深色桌面蓝色章节链接与浅灰说明分明，原有金色寄语、绿色免费结论仍可辨识。",
+    "graphics": "图解完整保留三联截图，桌面居右和文字对照，手机在第二步下等比显示，点击能进入放大弹窗。",
+    "responsive": "320、390 手机滚动至领取步骤后图片加载完整，1024 平板双栏允许自然滚动，1920 桌面内容宽 1500，均未横向溢出。",
+    "interaction": "桌面和手机点击查看签到图解分别将第二步定位到顶部约 235 与 110 像素，返回后点击图片打开放大层并按 Escape 退出。",
+    "comparison": "沿用财富列表的横向间距与学习页图文并排思路。原详情右栏结束后还有大段空白，现把规则与成本放在同一行，1440 下主内容区域高度减少约 785 像素。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "hash": "9835dec0db8ba63ef33273de80a610bb6606f02dfc729357afeeb267b56fa65a"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "e868cffb7a06d50d253b466e30effa6d48836ac6ca8b1a44bc28b46bff9cc9c7"
+    },
+    "dark": {
+      "width": 1280,
+      "height": 900,
+      "hash": "56612028637fa2c0f9e69ac4dd73c1ccd3cf69d6d6eeafd4abc952dd50472212"
+    }
+  },
+  "files": {
+    "app/wealth/[id]/page.tsx": "0f52e316e3ec0c7fe0094122b6763b0226add4afec34ccedfa8f1c630c222106",
+    "app/wealth/[id]/detail.module.css": "e76c1fe08a636bacdad9d17c7f3c1ce25711f9ff51023b229ee223f0270a142d"
+  }
+}

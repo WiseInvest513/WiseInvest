@@ -804,6 +804,41 @@
       }
     ]
   },
+  "kraken-ink-points": {
+    "mode": "task",
+    "articles": [
+      {
+        "id": "kraken-guide",
+        "label": "账户准备 · 海妖注册与认证",
+        "reason": "还没有 Pro 账户时，按图找到邮箱验证和身份认证入口，完成后再查看 Rewards。"
+      },
+      {
+        "id": "crypto-wallet-permissions",
+        "label": "连接钱包 · 检查签名",
+        "reason": "用钱包查看 xPoints 前，先辨认登录签名和代币授权，确认请求涉及哪些资产。"
+      },
+      {
+        "id": "kraken-fee",
+        "label": "交易前 · 核对成本",
+        "reason": "准备做交易任务时，按实际成交方式计算手续费，分开记录返佣与积分。"
+      },
+      {
+        "id": "kraken-referral-code",
+        "label": "邀请关系 · 核对渠道",
+        "reason": "注册前查邀请码填写位置，已有账户先看如何确认邀请关系和返佣记录。"
+      }
+    ],
+    "series": [
+      {
+        "id": "crypto-basics",
+        "reason": "了解交易所账户、链上资产与转账，分清两种积分分别记录在哪里。"
+      },
+      {
+        "id": "crypto-tools",
+        "reason": "准备参与链上项目时，先练习钱包管理、网络选择和授权检查。"
+      }
+    ]
+  },
   "kraken-guide": {
     "mode": "task",
     "articles": [

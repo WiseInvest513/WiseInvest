@@ -1,0 +1,48 @@
+{
+  "version": 2,
+  "skill": "3243d1a73717d0cca935384a8684a4bee9c6c3713dd6bfbbdb442869210f9410",
+  "plan": {
+    "route": "/wealth/kraken-ink-points",
+    "scene": "learning",
+    "reference": "components/article-image.tsx",
+    "files": [
+      "app/wealth/[id]/page.tsx",
+      "app/wealth/[id]/detail.module.css"
+    ],
+    "focus": "积分详情首先展示签到或连接钱包的步骤，跟随实际操作核对领取结果",
+    "action": "按编号阅读，点击原图查看细节并关闭返回，xStocks 入口紧随准备步骤",
+    "palette": "沿用财富页蓝色编号和主操作，浅色边线区分步骤，说明使用深色自适应文字",
+    "artwork": "复用原文签到三屏和链上三档原图，完整显示，点击使用文章查看器放大",
+    "mobile": "手机单栏先看实操入口和原图，查结果后再比较成本，窄屏允许标题和长链接换行",
+    "secondReference": "app/wealth/[id]/activity.tsx"
+  },
+  "observations": {
+    "hierarchy": "登录后先看「打开奖励页，切到 Ink Points」和「向下滑，领取每日免费积分」，截图紧接领取动作，成本比较后置。",
+    "colors": "浅蓝序号区分步骤，深色下文字和边框可辨，xStocks 邀请入口使用主站蓝色。",
+    "graphics": "海妖原图三栏完整，60 分与累计 9,625 分在图下解释。xPoints 原始截图三种方式和按钮都可放大。",
+    "responsive": "1440 像素保留右侧入口，390 和 320 像素使用单栏，图片占卡内宽度，实测页宽没有溢出。",
+    "interaction": "两页均点击图片，切换放大阅读、原始尺寸和看全图；放大后横向滑到中栏，Esc 关闭后焦点回到原图，点击分类返回积分列表。",
+    "comparison": "复用文章查看器的三种看图方式，针对三栏图加宽放大视图。保留财富详情的成本切换组件，把操作说明放到它前面。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 950,
+      "hash": "ea0a84b5562477205430b70b6bd2335078cb34165d564e21fc37b5961483e017"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "d0b544b410b89369541c040b23263a5eed559f50738c7106fa0cd46115208763"
+    },
+    "dark": {
+      "width": 390,
+      "height": 844,
+      "hash": "a41b5d3c6ae1aee71590f4c1f0c8cb658d4c08eb1cf9b63490008aa4c6f9cca4"
+    }
+  },
+  "files": {
+    "app/wealth/[id]/page.tsx": "1e6aeaf248ef97bebfcc073b3110682d66b3d439c384df57447fac9761ac75db",
+    "app/wealth/[id]/detail.module.css": "2939ab566e75ff201a89b0bd6b83479c1cc1b475f0a6612cdd5f16e000607925"
+  }
+}

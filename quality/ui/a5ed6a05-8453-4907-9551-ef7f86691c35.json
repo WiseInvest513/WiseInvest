@@ -1,0 +1,56 @@
+{
+  "version": 2,
+  "skill": "3243d1a73717d0cca935384a8684a4bee9c6c3713dd6bfbbdb442869210f9410",
+  "plan": {
+    "route": "/wealth",
+    "scene": "benefits",
+    "reference": "app/wealth/[id]/activity.tsx",
+    "files": [
+      "app/wealth/wealth-browser.tsx",
+      "app/wealth/wealth.module.css",
+      "app/wealth/[id]/page.tsx",
+      "app/wealth/[id]/detail.module.css",
+      "app/wealth/project-rating.tsx",
+      "app/wealth/project-rating.module.css"
+    ],
+    "focus": "项目名称旁明确显示参与周期与五颗星推荐程度，详情首屏有项目介绍和 Wise 寄语，金额独立呈现。",
+    "action": "点卡片查看寄语及参与步骤，点图文原文直达海妖第四章或第五章，保留筛选回退。",
+    "palette": "长期用青绿文字浅底，短期用蓝色，项目制用中性，金色星星只表达编辑推荐，深色保持可读。",
+    "artwork": "复用 Lucide Star 和项目原有品牌图，寄语使用小引号图标，五星整行以填充区分。",
+    "mobile": "窄卡标题下独立放周期及星级，手机端保持星星完整，寄语自然换行，长标题保留。",
+    "secondReference": "components/article-link-card.tsx"
+  },
+  "observations": {
+    "hierarchy": "海妖标题下展示长期和五星，简介后是寄语及两条具名教程，桌面首屏可见签到操作和第二步配图。",
+    "colors": "长期用绿色，短期用橙色，深色页的金色实星和空心星区分清晰，寄语保留左侧金线。",
+    "graphics": "两张积分卡保留品牌图标，五个等宽星标分别点亮五颗和三颗，签到图在领取操作后。",
+    "responsive": "390 宽分类为三列两行，积分卡双列，320 宽切换为单列，完整显示星级和项目名称。",
+    "interaction": "手机点击积分原文分别落到第五章和第四章，标题距视口上缘约 128 像素，返回再点账户与钱包教程也定位到对应小节。",
+    "comparison": "沿用财富活动详情的状态与分享按钮，参照站内文章引用保留原文标题，增加章节信息并与操作按钮分开。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 950,
+      "hash": "19d799f5467bc7fd5ef0619079ed5e425fb69295164de48b77a5d019f589204a"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "5eb8ac6773f44a297551e9e30f1003d44d8921dadfed3422e22e505dda3e0f69"
+    },
+    "dark": {
+      "width": 1280,
+      "height": 900,
+      "hash": "c2d99ebe0861108478eca8372b1ced7d85b3472158837d50adb89ecf4e35bac0"
+    }
+  },
+  "files": {
+    "app/wealth/wealth-browser.tsx": "662c78651ec79f716627291c6496a43d4a4378164e6b21b78dc7551200115190",
+    "app/wealth/wealth.module.css": "4abb6a7600d9426e674c9f866fb7ae95c6cb30568683e6f0b3ad8ee57f2b88fd",
+    "app/wealth/[id]/page.tsx": "6dc974185322f32dbbe16725f7907d2f509d0406b42615f8925d4b835507a9b5",
+    "app/wealth/[id]/detail.module.css": "90f9a8da79615c101b00aca60cde086711fd99a441f8d1f3e34d988c7c121f19",
+    "app/wealth/project-rating.tsx": "769e3a760cddfe6eba79c2bc961d2b89e8140c7b61586ae709b168d1c1383454",
+    "app/wealth/project-rating.module.css": "c2c0f4f7e22a8b41d38d54708b76dab4191528c7b9988f09722e76cc4bb867d7"
+  }
+}

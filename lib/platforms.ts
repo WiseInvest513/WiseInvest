@@ -214,7 +214,7 @@ export const platforms: Platform[] = [
       section("funding", "银行提现与到账", "对照众安美元和 iFAST 欧元提现实例。", ["kraken-bank-withdrawal"]),
       section("receiving", "准备收款账户", "查众安和 iFAST 的收款资料。", ["zhongan-intro", "ifast-guide"], true),
       exchangeBasics(),
-      section("offers", "2026 年 12 月活动记录", "抽奖和亚太交易赛已结束，可回查当期规则。", ["kraken-december-2026", "december-2026-account-rewards"]),
+      section("offers", "积分与活动记录", "查看 Ink 签到、xPoints 玩法，或回查已结束的抽奖和亚太交易赛。", ["kraken-ink-points", "kraken-december-2026", "december-2026-account-rewards"]),
     ], related: ["za-bank", "ifast", "binance"] },
   { slug: "gate", name: "Gate 交易所", aliases: ["Gate.io", "芝麻开门"], categoryId: "exchanges", icon: channelIcon("gate"), channelId: "gate", mainArticleId: "gate-exchange-guide",
     topicTitle: "芝麻开门注册、邀请码、链上充值与现货教程",

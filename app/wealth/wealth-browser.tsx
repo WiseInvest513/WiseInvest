@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { ArrowRight, ArrowUpRight, Bell, Calculator, ChevronRight, CircleDollarSign, Clock3, Crown, LayoutGrid, RotateCcw, Search, Sparkles, Star, X } from "lucide-react";
 import { ProtectedContentLink } from "@/components/content-access-gate";
+import { ProjectRating } from "./project-rating";
 import { selectWealthItems, wealthFeatures, wealthHref, wealthStatus, wealthTerms, wealthTopics, type WealthItem, type WealthSection } from "@/lib/wealth";
 import type { wealthGuides } from "@/lib/wealth-catalog";
 import styles from "./wealth.module.css";
@@ -52,6 +53,7 @@ function FeaturedOffer({ item, now, lead }: { item: WealthItem; now: number; lea
       <span>{topic?.name}</span>
     </div>
     <h3>{item.title}</h3>
+    <ProjectRating item={item} />
     <div className={styles.payout}><strong>{item.reward}</strong><small>{item.rewardNote}</small></div>
     <OfferCondition item={item} />
     {vipHref && <p className={styles.memberNote}>提交 UID，核验通过后加入 Wise VIP。</p>}
@@ -72,7 +74,7 @@ function ProductCard({ item, now }: { item: WealthItem; now: number }) {
     data-brand={item.channel ?? item.id} data-opportunity={item.id}>
     <div className={styles.visual}>
       <BrandArt item={item} />
-      <span className={styles.sector}>{sector}{item.term && <span>{wealthTerms[item.term]}</span>}</span>
+      <span className={styles.sector}>{sector}</span>
     </div>
     <div className={styles.body}>
       <h3>
@@ -80,6 +82,7 @@ function ProductCard({ item, now }: { item: WealthItem; now: number }) {
         <span className={styles.shortTitle}>{item.cardTitle ?? item.title}</span>
         <ArrowRight size={16} aria-hidden="true" />
       </h3>
+      <ProjectRating item={item} ended={status === "ended"} />
       <OfferCondition item={item} />
       <div className={styles.payout}>
         <strong>{item.reward}</strong>
@@ -211,8 +214,8 @@ export function WealthBrowser({ section, items, now, guides }: {
                 onChange={e => change(topic, e.target.value)} maxLength={100} />
               {query && <button type="button" aria-label="清空搜索" onClick={() => change(topic, "")}><X size={15} /></button>}
             </label>
-            {methods && <select aria-label="参与类型" value={term} onChange={e => change(topic, query, newest, e.target.value)}>
-              <option value="">全部类型</option>
+            {methods && <select aria-label="参与周期" value={term} onChange={e => change(topic, query, newest, e.target.value)}>
+              <option value="">全部周期</option>
               {Object.entries(wealthTerms).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
             </select>}
             {methods && <select aria-label="排序方式" value={newest ? "new" : "end"} onChange={e => change(topic, query, e.target.value === "new")}>

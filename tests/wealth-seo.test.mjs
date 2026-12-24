@@ -5,7 +5,7 @@ import { createTsLoader } from "./helpers/load-ts-module.mjs";
 const load = createTsLoader({ "./wealth-browser": { WealthBrowser: () => null } });
 const { siteConfig } = load("lib/config.ts");
 const { WealthPage } = load("app/wealth/wealth-page.tsx");
-const { wealthMethods } = load("lib/wealth-methods.ts");
+const { wealthProjects } = load("lib/wealth-methods.ts");
 const { wealthHref, selectWealthItems, wealthStatus } = load("lib/wealth.ts");
 const sitemap = load("app/sitemap.ts").default().map(entry => entry.url);
 const robots = load("app/robots.ts").default();
@@ -16,7 +16,7 @@ const routes = [
 
 test("both landing pages and each individual activity have a unique, crawlable sitemap URL", () => {
   const entries = sitemap.filter(url => new URL(url).pathname.startsWith("/wealth"));
-  const paths = [...routes.map(([, path]) => path), ...wealthMethods.map(wealthHref)];
+  const paths = [...routes.map(([, path]) => path), ...wealthProjects.map(wealthHref)];
   assert.equal(new Set(paths).size, paths.length);
   assert.deepEqual(entries.sort(), paths.map(path => siteConfig.url(path)).sort());
   for (const [, path] of routes) {

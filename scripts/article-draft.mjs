@@ -89,6 +89,7 @@ function singleLine(value, name) {
 function planMeta(plan) {
   return {
     id: plan.id, slug: plan.slug, ...(plan.seoTitle ? { seoTitle: plan.seoTitle } : {}), title: plan.title, categoryId: plan.categoryId, ...(plan.subcategoryId ? { subcategoryId: plan.subcategoryId } : {}),
+    ...(plan.imageLayout === "expanded" ? { imageLayout: "expanded" } : {}),
     articleType: plan.type, authoringVersion: 2, summary: plan.summary, date: plan.date,
     guideAudience: plan.guide.audience.join(' | '), guideOutcomes: plan.guide.outcomes.join(' | '),
     guidePrepare: plan.guide.prepare, guideStatus: plan.guide.status,

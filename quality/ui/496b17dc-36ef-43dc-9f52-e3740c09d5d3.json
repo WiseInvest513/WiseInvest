@@ -1,0 +1,48 @@
+{
+  "version": 2,
+  "skill": "3243d1a73717d0cca935384a8684a4bee9c6c3713dd6bfbbdb442869210f9410",
+  "plan": {
+    "route": "/wealth",
+    "scene": "benefits",
+    "reference": "app/wealth/wealth-browser.tsx",
+    "files": [
+      "app/wealth/[id]/page.tsx",
+      "app/wealth/[id]/detail.module.css"
+    ],
+    "focus": "独立打开详情先说明项目对象、投入与奖励形式，接着显示有标题的来源和对应章节。",
+    "action": "点击原文直达对应章节，按步骤核对奖励或查看历史记录，保留分类返回。",
+    "palette": "白底蓝色文字链接区分教程来源与主操作，历史状态保留时间和文字。",
+    "artwork": "复用活动原图和原文的操作截图，只放对应步骤下方，保留共享图片缩放。",
+    "mobile": "手机先读项目说明与来源，再按步骤和图核对，长标题自然换行，右侧规则和教程随正文下移。",
+    "secondReference": "components/article-link-card.tsx"
+  },
+  "observations": {
+    "hierarchy": "腾达首先解释赠股分两次发放，列出净入资和留存条件，再给出当期原文及入金教程的章节，随后显示股数选项。",
+    "colors": "深色致富页的蓝色标题、灰色章节和红色截止时间可分辨，入口有箭头及明确用途。",
+    "graphics": "注册礼的邮箱注册和身份审核截图在各自步骤下。腾达赠股表、BIT 入金任务示例和海妖积分图在浏览器实测加载并打开阅读。",
+    "responsive": "12 个项目在 1440、390、320 和深色手机的页宽符合视口。320 的复星标题换行，完整保留结束状态和原文章节。",
+    "interaction": "在手机访客窗口点击 14 个本站来源和教程链接，目标标题均定位在导航下约 128 像素，返回恢复项目页。点击图片放大后 Escape 关闭。",
+    "comparison": "对照财富列表的短条件和文章引用卡的真实标题，详情补充原文章节、入金方法和领取记录。手机端入口保留在介绍下面，延伸阅读排在操作之后。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 950,
+      "hash": "aeff76190ba43546b39c7438defcea06d1cc9c256cff70bfde533640da5385e5"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "136f3ebf7c73324bf4e85a9eb4a640f365ba83fba7db0de7710a17f2239f91d1"
+    },
+    "dark": {
+      "width": 390,
+      "height": 844,
+      "hash": "eee857f25bc149c541fcb6869b7b22763ad5e0825b0323346cfcdd7c26587e46"
+    }
+  },
+  "files": {
+    "app/wealth/[id]/page.tsx": "fa78c344c0311db9825cfc55dabd277683687af666b780577105d786a9564be9",
+    "app/wealth/[id]/detail.module.css": "8e20dbdbe446e91a6e266eed9ab3e8b47890598fe1344d435251581a73377ae2"
+  }
+}

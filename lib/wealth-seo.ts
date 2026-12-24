@@ -4,9 +4,9 @@ import type { WealthSection } from "./wealth";
 export const wealthSections = {
   methods: {
     path: "/wealth",
-    title: "财富中心｜交易所活动、券商开户奖励与 Web3 项目参与方式",
-    description: "按平台和截止时间查找交易所活动、券商入金奖励与 Web3 悬赏和项目资助。对照资格、资金留存期和参与成本，算清奖励能剩多少。",
-    keywords: ["财富中心", "交易所活动", "券商开户奖励", "券商入金返现", "Web3 悬赏", "项目资助"],
+    title: "财富中心｜交易所活动、券商奖励、空投与积分及 Web3 项目",
+    description: "按平台和截止时间查找交易所活动、券商入金奖励、空投与积分、Web3 悬赏和项目资助。对照资格、资金留存期和参与成本，算清奖励能剩多少。",
+    keywords: ["财富中心", "空投与积分", "交易所活动", "券商开户奖励", "券商入金返现", "Web3 悬赏", "项目资助"],
     changeFrequency: "daily", priority: 0.8,
   },
   mindset: {
