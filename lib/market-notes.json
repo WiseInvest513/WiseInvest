@@ -3691,5 +3691,123 @@
       }
     ],
     "recordedAt": "2026-12-23T13:49:54.598Z"
+  },
+  {
+    "date": "2026-12-23",
+    "event": "美国11月PCE与核心PCE物价指数、个人收入与支出",
+    "stage": "review",
+    "window": "美东 2026 年 12 月 23 日盘前 08:29 分钟线收盘价至当日 16:00 常规收盘（北京时间 12 月 23 日 21:29 至 24 日 05:00）",
+    "title": "PCE 公布后股债都收复了跌幅，消费股跟上了吗？",
+    "summary": "从公布前算到收盘，SPY 涨约 0.59%，长期美债 ETF（TLT）涨约 0.06%。只看开盘到收盘，可选消费 ETF（XLY）落后 SPY 约 0.75 个百分点。",
+    "sections": [
+      {
+        "heading": "大盘收复了跌幅，可选消费股也跟上了吗？",
+        "paragraphs": [
+          "可选消费股涨得少得多。先把盘前那笔账算完。以美东 08:29 的一分钟线收盘价为起点，公布后十分钟，长期美债 ETF（TLT）和标普 500 ETF（SPY）分别跌了约 0.038% 和 0.095%。到美东 16:00，TLT 从起点的 79.84 美元涨到 79.89 美元，涨约 0.06%。SPY 从 730.1639 美元涨到 734.44 美元，涨约 0.59%。我先前设想的长债回升、股票继续走低的情形没有出现。",
+          "复查时，Yahoo Finance 把 SPY 同一分钟的收盘价显示为 730.14 美元。沿用首次记录便于和盘前手记对照。改用最新报价，头十分钟的跌幅约为 0.09%，到收盘的涨幅仍约为 0.59%。",
+          "再把起点移到两只股票基金都有明确开盘价的 09:30。可选消费 ETF（XLY）从 118.32 美元涨到 118.39 美元，涨约 0.06%。同期 SPY 从 728.51 美元涨到 734.44 美元，涨约 0.81%。这段行情里，可选消费板块落后大盘约 0.75 个百分点。",
+          "利率也没给出明确的宽松信号。美国财政部公布的两年期国债收益率从 12 月 22 日的 4.85% 升到 23 日的 4.86%，上升 1 个基点。这里比的是两天美东 15:30 左右的报价，和长债基金的期限、计时起点都不同。",
+          "我仍倾向于把 11 月的商品消费回升看作补回上月的销量。XLY 还包括汽车、酒店和餐饮企业，当天又有 GDP 和耐用品订单同时公布，拿这个板块一天的涨幅来判断圣诞销量，证据很弱。我更愿意看 12 月商品价格企稳后，家庭能否在储蓄率不再下降的同时继续多买。若两项都做到，我会调高对节后需求的判断。"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "Stock Analysis TLT 开盘与收盘记录",
+        "url": "https://stockanalysis.com/etf/tlt/history/"
+      },
+      {
+        "name": "Stock Analysis SPY 开盘与收盘记录",
+        "url": "https://stockanalysis.com/etf/spy/history/"
+      },
+      {
+        "name": "Stock Analysis XLY 开盘与收盘记录",
+        "url": "https://stockanalysis.com/etf/xly/history/"
+      },
+      {
+        "name": "Yahoo Finance TLT 12 月 23 日盘前分钟线",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/TLT?period1=1798032000&period2=1798033200&interval=1m&includePrePost=true"
+      },
+      {
+        "name": "Yahoo Finance SPY 12 月 23 日盘前分钟线",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=1798032000&period2=1798033200&interval=1m&includePrePost=true"
+      },
+      {
+        "name": "美国财政部 2026 年 12 月国债收益率原表",
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value_month=202612"
+      },
+      {
+        "name": "美国财政部收益率曲线报价时间与方法",
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value_month=202612&type=daily_treasury_yield_curve"
+      },
+      {
+        "name": "道富 XLY 的行业范围",
+        "url": "https://www.ssga.com/us/en/intermediary/etfs/state-street-consumer-discretionary-select-sector-spdr-etf-xly"
+      },
+      {
+        "name": "纽约联储 12 月经济数据发布日程",
+        "url": "https://www.newyorkfed.org/research/calendars/i-dec26.html"
+      }
+    ],
+    "recordedAt": "2026-12-24T04:25:04.188Z"
+  },
+  {
+    "date": "2026-12-23",
+    "event": "美国第三季度GDP第三次估计及企业利润修订",
+    "stage": "review",
+    "window": "美东 2026 年 12 月 23 日盘前 08:29 分钟线收盘价至当日 16:00 常规收盘（北京时间 12 月 23 日 21:29 至 24 日 05:00）",
+    "title": "QQQ 从落后到领先，换成等权重之后还能跑赢吗？",
+    "summary": "GDP 公布前到收盘，QQQ 领先 SPY 约 0.52 个百分点。单看常规交易时段，换成等权重的纳斯达克 100 基金后，领先幅度从约 0.57 缩小到 0.14 个百分点。",
+    "sections": [
+      {
+        "heading": "QQQ 什么时候追了回来，换成等权重结果会怎样？",
+        "paragraphs": [
+          "QQQ 在常规交易时段完成了反超。沿用美东 08:29 的分钟线收盘价，数据公布后十分钟，QQQ 落后 SPY 约 0.09 个百分点。到 09:30 开盘，QQQ 报 668 美元，SPY 报 728.51 美元。和公布前比，前者跌约 0.275%，后者跌约 0.227%，QQQ 仍落后约 0.05 个百分点。",
+          "到 16:00 收盘，QQQ 从公布前的 669.84 美元涨到 677.26 美元，涨约 1.11%。SPY 从 730.1639 美元涨到 734.44 美元，涨约 0.59%。按未取整的涨幅相减，QQQ 领先约 0.52 个百分点。复查时 SPY 的盘前起点显示为 730.14 美元，换用这个数重算，差距保留两位小数仍是 0.52 个百分点。盘前那段相对弱势没有持续到收盘。",
+          "我又换了一只基金做对照。QQQE 跟踪纳斯达克 100 的等权重版本，定期把各家公司的权重调回相近的水平。这样，大公司股价变动对整只基金的影响就小了。",
+          "三只基金都从当天开盘算到收盘，QQQ 涨了约 1.386%，SPY 涨了约 0.814%。QQQE 从 114.12 美元涨到 115.21 美元，涨约 0.955%。按原始价格计算，换成等权重以后，领先 SPY 的幅度从约 0.57 缩到 0.14 个百分点。等权重基金也跑赢了，但优势缩小了约四分之三。",
+          "这让我更在意大公司的表现。指数涨得好，还难以说明各行各业都在追加设备订单。和 GDP、PCE 同时公布的 11 月耐用品初报里，电脑及相关产品新订单环比下降 2.7%。订单金额也可能受降价影响。要改变我对采购需求仍集中在电脑上的判断，我会看下一份 GDP 报告里，电脑以外的设备对增长的贡献能否从三季度的 0.38 个百分点回升，尤其是运输设备能否转为正贡献。"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "Stock Analysis QQQ 开盘与收盘记录",
+        "url": "https://stockanalysis.com/etf/qqq/history/"
+      },
+      {
+        "name": "Stock Analysis SPY 开盘与收盘记录",
+        "url": "https://stockanalysis.com/etf/spy/history/"
+      },
+      {
+        "name": "Stock Analysis QQQE 开盘与收盘记录",
+        "url": "https://stockanalysis.com/etf/qqqe/history/"
+      },
+      {
+        "name": "Yahoo Finance QQQ 12 月 23 日盘前分钟线",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/QQQ?period1=1798032000&period2=1798033200&interval=1m&includePrePost=true"
+      },
+      {
+        "name": "Yahoo Finance SPY 12 月 23 日盘前分钟线",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=1798032000&period2=1798033200&interval=1m&includePrePost=true"
+      },
+      {
+        "name": "Direxion 等权重指数的成分及调整方式",
+        "url": "https://www.direxion.com/product/nasdaq-100-equal-weighted-index-etf"
+      },
+      {
+        "name": "景顺 QQQ 跟踪的纳斯达克 100 指数",
+        "url": "https://www.invesco.com/qqq-etf/en/about.html"
+      },
+      {
+        "name": "美国人口普查局 11 月耐用品初报 CB 26-202 表 1",
+        "url": "https://www.census.gov/manufacturing/m3/adv/pdf/durgd.pdf"
+      },
+      {
+        "name": "纽约联储 12 月经济数据发布日程",
+        "url": "https://www.newyorkfed.org/research/calendars/i-dec26.html"
+      }
+    ],
+    "recordedAt": "2026-12-24T04:25:04.188Z"
   }
 ]
