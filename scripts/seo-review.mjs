@@ -34,15 +34,16 @@ export function inspectPage(html, headers, expected, document = false) {
   if (canonical !== expected || noindex || issues.规范标签数 || issues.缺少初始正文) return issues;
 }
 
-function readingProbes(load) {
-  const { getArticleRoute } = load('lib/article-routes.ts');
+export function readingProbes(load) {
+  const { getArticleRoute, articleUrlRegistry } = load('lib/article-routes.ts');
   const { entries, documentHref } = load('lib/anthology/catalog.ts');
   const series = [
     ['nasdaq-investment-guide', 'series=nasdaq-investing'],
-    ['hsbc-account', 'series=us-stock-zero-to-one'],
+    ['huifeng-register', 'series=us-stock-zero-to-one'],
     ['kraken-guide', 'series=crypto-tools&route=crypto-u-card-consume'],
   ];
   const probes = series.flatMap(([id, query]) => {
+    if (!Object.hasOwn(articleUrlRegistry, id)) throw Error('阅读抽检文章 ID 未登记：' + id);
     const canonical = getArticleRoute({ id });
     return [{ path: canonical, canonical }, { path: canonical + '?' + query, canonical }];
   });

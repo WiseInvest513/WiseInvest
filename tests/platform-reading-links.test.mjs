@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import htmlParser from 'next/dist/compiled/node-html-parser/index.js';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createTsLoader } from './helpers/load-ts-module.mjs';
@@ -103,11 +104,23 @@ test('按实际讲解的产品关联历史教程，通用准备课保留单向�
   checkLinks('crypto-account-security', []);
 });
 
-test('跨平台月度活动链接到实际参加的产品，入口带上活动年月', () => {
+test('跨平台月度活动链接到实际参加的产品，活动卡片标题带上年月', async () => {
   const id = 'december-2026-account-rewards';
   checkLinks(id, ['chief', 'fosun', 'tengda', 'bit', 'bbae', 'kraken']);
-  for (const platform of getPlatformsForArticle(id)) {
-    const section = platform.sections.find(s => s.articleIds.includes(id));
-    assert.match(section.title, /2026 年 12 月/);
+  const page = load('app/platforms/[slug]/page.tsx');
+  const { getArticleRoute } = load('lib/articles.ts');
+  for (const { slug } of getPlatformsForArticle(id)) {
+    const html = renderToStaticMarkup(await page.default({ params: Promise.resolve({ slug }) }));
+    const offers = htmlParser.parse(html).querySelector('section#offers');
+    assert.ok(offers, slug);
+    const titleFor = articleId => offers.querySelector('a[href="' + getArticleRoute({ id: articleId }) + '"] h4')?.text;
+    assert.match(titleFor(id), /2026 年 12 月/, slug);
+    if (slug === 'kraken') {
+      assert.equal(offers.querySelector('h3').text.trim(), '积分与活动记录');
+      assert.match(titleFor('kraken-ink-points'), /INK 积分/);
+      assert.match(titleFor('kraken-december-2026'), /2026 年 12 月/);
+    } else {
+      assert.match(offers.querySelector('h3').text, /2026 年 12 月/, slug);
+    }
   }
 });

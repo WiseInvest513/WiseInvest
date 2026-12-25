@@ -1,6 +1,7 @@
+import { createArticleModuleLoader } from '../scripts/lib/article-validation.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { deployment, inspectPage, review } from '../scripts/seo-review.mjs';
+import { deployment, inspectPage, readingProbes, review } from '../scripts/seo-review.mjs';
 
 test('规范链接必须唯一且在初始 head，脚本中的标签不计入', () => {
   const url = 'https://www.wise-invest.org/articles/etf/demo';
@@ -125,4 +126,14 @@ test('默认只做本地检查，不联网或读写搜索快照', async () => {
   assert.equal(calls, 0);
   assert.deepEqual(result.步骤.map(item => item.项目.slice(0, 2)), ['P0','P0','P1','P1','P1','P2']);
   assert.match(result.步骤.at(-2).状态, /离线/);
+});
+
+test('阅读抽检从已登记的文章 ID 生成普通和系列链接', () => {
+  const load = createArticleModuleLoader(process.cwd());
+  const probes = readingProbes(load);
+  const hsbc = '/articles/cross-border/hsbc-account';
+  assert.deepEqual(probes.filter(p => p.canonical === hsbc).map(p => p.path),
+    [hsbc, hsbc + '?series=us-stock-zero-to-one']);
+  assert.throws(() => readingProbes(path => path === 'lib/article-routes.ts'
+    ? { ...load(path), articleUrlRegistry: {} } : load(path)), /文章 ID 未登记/);
 });

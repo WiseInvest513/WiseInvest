@@ -31,7 +31,7 @@
       "navigationGroup": "primary",
       "order": 3,
       "entryPath": "/articles/categories/crypto",
-      "primaryArticleCount": 74,
+      "primaryArticleCount": 75,
       "iconKey": "crypto"
     },
     {
@@ -316,7 +316,7 @@
       ],
       "standalonePage": true,
       "navigationVisible": true,
-      "primaryArticleCount": 44,
+      "primaryArticleCount": 45,
       "relatedArticleCount": 4,
       "entryPath": "/articles/categories/crypto/exchanges",
       "indexingProposal": "index-after-editorial-and-route-validation",

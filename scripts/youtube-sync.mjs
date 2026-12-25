@@ -74,7 +74,7 @@ const topics = [
   [/盈透|IBKR/i, 'IBKR'], [/SafePal.*出金/i, 'safepal-bank-remittance'],
   [/SafePal.*卡/i, 'safepal-vcard'], [/Bitget.*卡/i, 'bitget-vcard'],
   [/iFast/i, 'ifast-guide'], [/Wise.*注册/i, 'wise-register'], [/众安.*开户|众安.*开卡/, 'zhongan-register'],
-  [/汇丰银行/, 'hsbc-account'], [/WiseInvest|个人投资网站/i, 'web-guide'],
+  [/汇丰银行/, 'huifeng-register'], [/WiseInvest|个人投资网站/i, 'web-guide'],
 ];
 
 export function suggestArticle(title) {

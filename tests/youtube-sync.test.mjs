@@ -119,6 +119,7 @@ test('不会把订阅源中的最近条目当全量，已知历史日期可复�
   assert.deepEqual(rows.map(r=>r.date),['2025-10-12','2025-10-10','2025-10-09']);
   assert.equal(calls.length,3);
   assert.equal(calls.at(-1),origin+'/watch?v='+other+'&hl=en');
+  assert.equal(suggestArticle('汇丰银行开户'), 'huifeng-register');
   assert.equal(suggestArticle('众安开户与盈透转账'),'zhongan-register');
   assert.equal(suggestArticle('Plasma One 入金盈透和嘉信理财'),undefined);
 });

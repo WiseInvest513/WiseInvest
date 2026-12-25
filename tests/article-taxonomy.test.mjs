@@ -18,7 +18,7 @@ const migration = JSON.parse(fs.readFileSync(new URL('../docs/content-upgrade/ur
 
 test('the five focus pillars have the requested order while auxiliary material and frozen article URLs stay separate', () => {
   assert.deepEqual(taxonomy.primaryArticleDomains.map(d=>d.id), ['etf','us-stocks','crypto','cross-border','ai']);
-  assert.deepEqual(taxonomy.primaryArticleDomains.map(d=>d.primaryArticleCount), [20,32,74,58,7]);
+  assert.deepEqual(taxonomy.primaryArticleDomains.map(d=>d.primaryArticleCount), [20,32,75,58,7]);
   assert.deepEqual(taxonomy.auxiliaryArticleDomains.map(d=>d.id), ['offers','site-guides','extended-reading']);
   assert.deepEqual(data.routeMigration, JSON.parse(fs.readFileSync(new URL('../docs/content-upgrade/taxonomy-plan.json', import.meta.url))).routeMigration);
   const approvedById = new Map(migration.articles.map(row => [row.articleId, row]));
@@ -62,7 +62,10 @@ test('SEO work topics can differ from article primary topics without duplicating
 });
 
 test('every real article has one primary topic and preserves identity and series relationships', () => {
-  assert.equal(articles.length, 197);
+  assert.equal(articles.length, 198);
+  const ink = taxonomy.getArticleTaxonomy('kraken-ink-points');
+  assert.equal(ink.domainId, 'crypto');
+  assert.equal(ink.topicId, 'crypto-exchanges');
   assert.deepEqual(articles.map(article => article.id).sort(), Object.keys(registry).sort());
   const newMemberships = {
     'binance-referral': ['binance'],
@@ -115,7 +118,7 @@ test('semantic classification and filters distinguish securities, payment accoun
   const brokerIds = filterArticleLibrary(articles, { taxonomyId: 'cross-border' }).map(a => a.id);
   assert.ok(brokerIds.includes('bank-broker-funding-details'));
   assert.ok(!brokerIds.includes('spacex-how-to-buy'));
-  assert.equal(filterArticleLibrary(articles, { taxonomyId:'crypto' }).length, 74);
+  assert.equal(filterArticleLibrary(articles, { taxonomyId:'crypto' }).length, 75);
   assert.equal(filterArticleLibrary(articles, { taxonomyId:'etf' }).length, 20);
   for (const [id, topicId] of Object.entries({
     'crypto-exchange-app-download': 'crypto-exchanges',
