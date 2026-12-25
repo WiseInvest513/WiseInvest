@@ -777,6 +777,24 @@ export function ArticlesContent({
                 />
               )}
 
+              {selectedArticle.id === "etf-premium-nav" && !effectiveLockedContent && (
+                <nav aria-label="WiseTicks 申购额度工具" data-reading-chrome
+                  className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl bg-blue-50 px-4 py-3 text-sm text-blue-950 dark:bg-blue-950/40 dark:text-blue-100">
+                  <span className="font-semibold">WiseTicks · 场外 QDII</span>
+                  {[
+                    ["查申购额度", ""],
+                    ["查恢复、暂停与限额变化", "?history=changes"],
+                  ].map(([label, query]) => (
+                    <ProtectedContentLink key={label} href={`https://www.wise-etf.com/today/qdii-limits${query}`}
+                      target="_blank" rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-medium text-blue-700 underline underline-offset-4 dark:text-blue-300">
+                      {label}<ArrowUpRight size={14} aria-hidden="true" />
+                    </ProtectedContentLink>
+                  ))}
+                  <span className="text-xs">按代销渠道和记录日期核对</span>
+                </nav>
+              )}
+
               {renderedLead && (
                 <div data-article-lead={selectedArticle?.id} className={cn("mt-6 md:mt-7", readingStyles.body)}>
                   {renderedLead}

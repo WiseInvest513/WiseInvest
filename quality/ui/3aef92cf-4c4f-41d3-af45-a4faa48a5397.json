@@ -1,0 +1,45 @@
+{
+  "version": 2,
+  "skill": "3243d1a73717d0cca935384a8684a4bee9c6c3713dd6bfbbdb442869210f9410",
+  "plan": {
+    "route": "/articles/etf/qdii-premiums",
+    "scene": "reading",
+    "reference": "app/articles/article-next-step.tsx",
+    "files": [
+      "app/articles/articles-content.tsx"
+    ],
+    "focus": "保留限购教程标题与导读，在两者之间提供可核对日期的查询入口",
+    "action": "直接进入 WiseTicks 额度清单或展开代销变化记录，保留原文上下文",
+    "palette": "复用阅读区蓝色链接和浅色底，深色主题沿用共享变量",
+    "artwork": "仅用已有外链箭头辨认跨站跳转，无新图或装饰",
+    "mobile": "标题自然换行，两个短链接按可用空间换行，紧接原导读"
+  },
+  "observations": {
+    "hierarchy": "桌面标题卡下方先显示 WiseTicks 工具行，再进入蓝绿两栏原文导读。",
+    "colors": "浅蓝链接栏在深色模式转为深蓝底和淡蓝文字，链接保留下划线。",
+    "graphics": "两个外链右侧各一个斜箭头，未新增封面或按钮图。",
+    "responsive": "390px 入口按行排列，320px 长标题与变化链接完整，页面宽度没有横向溢出。",
+    "interaction": "核实两个新窗口外链分别指向今日额度和 history=changes，目标页面本地实测直接显示变化记录。",
+    "comparison": "沿用 article-next-step 的外链箭头，首屏用短链接以保留原导读位置和阅读宽度。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1512,
+      "height": 900,
+      "hash": "9bd836b8b6e35adf7e71b4facb6876dd3f25c4ef0d75b3a7f4e7814f02341759"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 900,
+      "hash": "e916dcb20b76e882e9f2251c22fab0a739b3c7c3a6e5b9ce2328b6ebdffb4dd9"
+    },
+    "dark": {
+      "width": 1280,
+      "height": 900,
+      "hash": "0420dd61c6cb8a52e78007e383bbe32b2377c1de376dd0c31b333dd7d7703e33"
+    }
+  },
+  "files": {
+    "app/articles/articles-content.tsx": "084617a7a43e7a4b52544b2ec01416861effb2855960b0cbe083b7194e4f33c6"
+  }
+}
