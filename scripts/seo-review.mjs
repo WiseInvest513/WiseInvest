@@ -174,7 +174,7 @@ export async function review({live, port, test = testGroup, checkSite = deployme
   });
   if (live) await step('P1 频道公开链接', async () => {
     const result = await videos();
-    return result.未在公开列表.length || result.日期变化.length
+    return result.未在公开列表.length || result.日期变化?.length
       ? { ...result, 异常: '在用视频的公开状态或日期变化，需核对' } : result;
   });
   await step('P1 Search Console', () => live ? google(['daily']) : { 状态: '离线模式，未读取 Google' });

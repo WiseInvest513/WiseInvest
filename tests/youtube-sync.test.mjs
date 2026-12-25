@@ -133,3 +133,33 @@ test('检查播放器和外链的实际编号，归档页不得嵌入播放器',
   assert.ok(inspectBody(player,{archivedVideo:'视频标题'}).issue);
   assert.equal(inspectBody(main+'<div data-archived-video>视频标题</div></main>',{archivedVideo:'视频标题'}).issue,undefined);
 });
+
+test('订阅服务故障时独立核验完整上传列表，不替换上一次完整记录', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'wise-youtube-fallback-'));
+  const file = join(directory, 'review.json');
+  const request = async url => url.includes('/feeds/') ? feed(xml) : html(playlist());
+  await syncVideos({ directory, request });
+  const before = await readFile(file, 'utf8');
+  const known = videoData[0].youtubeId;
+  const fallback = async url => {
+    if (url.includes('/feeds/')) return new Response('', {status:503});
+    if (url.includes('/playlist?')) return html(playlist([known, first]));
+    assert.equal(url, origin + '/watch?v=' + first + '&hl=en');
+    return html(`<meta itemprop="datePublished" content="2025-10-08T21:00:00Z">{"channelId":"${owner}","videoId":"${first}","isUnlisted":false}`);
+  };
+  const summary = await syncVideos({directory, request:fallback});
+  assert.equal(summary.日期变化, null);
+  assert.match(summary.提示, /503/);
+  const partial = JSON.parse(await readFile(join(directory, 'review-uploads.json'), 'utf8'));
+  assert.deepEqual(partial.videos.map(v => v.date), [videoData[0].date, '2025-10-09']);
+  for (const status of [403, 429]) {
+    await assert.rejects(syncVideos({directory, request:async url => url.includes('/feeds/')
+      ? new Response('', {status}) : html(playlist())}), new RegExp(String(status)));
+  }
+  await assert.rejects(syncVideos({directory, request:async url => url.includes('/watch?')
+    ? html('no channel') : fallback(url)}), /无法核对/);
+  assert.equal(await readFile(file,'utf8'), before);
+  const recovered = await syncVideos({directory, request});
+  assert.deepEqual(recovered.日期变化, []);
+  assert.equal(recovered.提示, undefined);
+});

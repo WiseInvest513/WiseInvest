@@ -55,7 +55,7 @@ async function readText(path, request) {
     headers: { 'accept-language': 'en-US' },
   });
   if (!response.ok || !/^(?:text\/html|application\/(?:atom\+)?xml|text\/xml)\b/i.test(response.headers.get('content-type') ?? ''))
-    throw Error('公开频道元数据不可用 HTTP ' + response.status);
+    throw Object.assign(Error('公开频道元数据不可用 HTTP ' + response.status), { status: response.status });
   return response.text();
 }
 
@@ -82,8 +82,7 @@ export function suggestArticle(title) {
   return topics.find(([pattern]) => pattern.test(title))?.[1];
 }
 
-export async function readChannel(known, request = fetch) {
-  const uploadsList = parseUploads(await readText('/playlist?list=' + uploads + '&hl=en', request));
+async function readFeedDates(uploadsList, request) {
   const xml = await readText('/feeds/videos.xml?channel_id=' + channel, request);
   if (/<!DOCTYPE/i.test(xml)) throw Error('无效的视频订阅');
   const feed = await new Parser({customFields:{item:['yt:channelId']}}).parseString(xml);
@@ -96,6 +95,21 @@ export async function readChannel(known, request = fetch) {
     dates.set(id, dateInChina(item.isoDate));
   }
 
+  return dates;
+}
+
+async function checkChannel(known, request) {
+  const uploadsList = parseUploads(await readText('/playlist?list=' + uploads + '&hl=en', request));
+  let dates;
+  let warning;
+  try {
+    dates = await readFeedDates(uploadsList, request);
+  } catch (error) {
+    // Never downgrade identity, integrity, rate limit or access failures.
+    if (![500, 502, 503, 504].includes(error.status)) throw error;
+    dates = new Map();
+    warning = 'Atom HTTP ' + error.status + '，已核对完整公开上传列表。已收录日期沿用目录，未重新核实。';
+  }
   const rows = [];
   for (const [youtubeId, title] of uploadsList) {
     let date = dates.get(youtubeId) ?? known.get(youtubeId)?.date;
@@ -109,7 +123,11 @@ export async function readChannel(known, request = fetch) {
     }
     rows.push({ youtubeId, title, date, url: watch(youtubeId) });
   }
-  return rows;
+  return { rows, warning };
+}
+
+export async function readChannel(known, request = fetch) {
+  return (await checkChannel(known, request)).rows;
 }
 
 export async function syncVideos({request = fetch, directory = join(root, '.cache', 'youtube')} = {}) {
@@ -118,7 +136,7 @@ export async function syncVideos({request = fetch, directory = join(root, '.cach
   const { getAllArticles, getArticleRoute } = load('lib/articles.ts');
   const articles = new Map(getAllArticles().map(article => [article.id, getArticleRoute(article)]));
   const known = new Map(videoData.map(video => [video.youtubeId, video]));
-  const rows = await readChannel(known, request);
+  const { rows, warning } = await checkChannel(known, request);
   const publicIds = new Set(rows.map(row => row.youtubeId));
   const results = rows.map(row => {
     const existing = known.get(row.youtubeId);
@@ -134,13 +152,14 @@ export async function syncVideos({request = fetch, directory = join(root, '.cach
     频道: channel, 公开: rows.length, 目录内: results.filter(row => row.path).length,
     待选: results.filter(row => !row.path).map(row => row.youtubeId),
     未在公开列表: [...known.keys()].filter(id => !publicIds.has(id)),
-    日期变化: rows.filter(row => known.has(row.youtubeId) && known.get(row.youtubeId).date !== row.date).map(row => row.youtubeId),
+    日期变化: warning ? null : rows.filter(row => known.has(row.youtubeId) && known.get(row.youtubeId).date !== row.date).map(row => row.youtubeId),
+    ...(warning ? { 提示: warning } : {}),
     教程候选: results.filter(row => row.articleCandidate).length,
   };
   await mkdir(directory, { recursive: true });
   const temp = join(directory, randomUUID() + '.tmp');
   await writeFile(temp, JSON.stringify({ ...summary, videos: results }, null, 2) + '\n', { flag: 'wx', mode: 0o600 });
-  await rename(temp, join(directory, 'review.json'));
+  await rename(temp, join(directory, warning ? 'review-uploads.json' : 'review.json'));
   return summary;
 }
 
