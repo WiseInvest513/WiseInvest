@@ -13,6 +13,8 @@ date: 2026-11-06
 readTime: 16
 summary: 按资金币种、持有权益与账户条件比较人民币基金、境外券商和数字产品；分实体核对长桥、富途、老虎的公开申请要求，避免把证件、居住地和存量户限制混为一谈。
 updated: 2026-12-08
+articleType: comparison
+authoringVersion: 2
 ---
 
 大陆用户选择美股投资路径，先分清自己的资金、目标产品和真实居住情况。人民币基金、境外证券账户与链上产品，拿到的权益和使用条件不同；持内地证件，对应的也是各家实体各自的申请要求。本文于 **2026-12-08** 更新开户条件核对，第四节将新申请与存量账户服务分开，给出长桥、富途、老虎的具体官方入口。先选值得研究的一条路径，再确认本人能否申请和持续使用。
@@ -100,6 +102,60 @@ App 里搜到一个股票代码，只是第一步。真正决定长期体验的�
 
 
 如果你的目标是直接在美国市场买 ETF 或股票，传统券商账户通常是最直观的一条路。账户本身是证券交易账户，资金需要通过平台接受的方式进入，再按账户支持的币种完成交易。
+
+### 大陆居民能申请哪家？美股每笔最低收多少？
+
+下表比较个人账户的美股整股网单。**佣金和平台费均用美元表示，括号内是每笔最低收费。** 例如 0.008/股（0.99）表示每股收 0.008 美元，每笔至少收 0.99 美元。核对日期为 2026 年 12 月 26 日。
+
+| 平台 | 大陆居民开户 | 需海外证明？ | 最低入金 | 佣金（最低） | 平台费（最低） | CRS | 入口 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 复星 | 有条件 | 需（教程） | 网开未列 | 0.15%（20） | 0.0005/股（0.99） | 香港参与 | [教程](/articles/cross-border/fosun-securities-account) · [福利](/perk/broker#product-futu) |
+| 致富 | 有内地案例 | 未限定境外 | 临柜 0 | 0 | 0.008/股（0.99） | 香港参与 | [教程](/articles/cross-border/chief-securities-account) · [福利](/perk/broker#product-chief-securities) |
+| 盈立新加坡 | 有内地案例 | 案例用内地住址 | 0 | 0 | 0.009/股（1.88） | 新加坡参与 | [教程](/articles/cross-border/usmart-sg-account) · [SG 下载](https://www.usmart.sg/download) |
+| 腾达 | 有内地流程 | 清单未列 | 未列 | 0.0049/股（0.99） | 0.005/股（1） | 香港参与 | [教程](/articles/cross-border/tengda-account) · [福利](/perk/broker#product-tengda-securities) |
+| BBAE | 有内地案例 | 按需补住址 | 0 | 0 | 0.0055/股（1） | 美国未参与 | [教程](/articles/cross-border/bbae-account) · [福利](/perk/broker#product-bbae) |
+| 嘉信国际 | 可选中国 | 可用内地证明 | 0 | 0 | 未单列 | 美国未参与 | [教程](/articles/cross-border/schwab-international-account) · [资料](/perk/broker#product-charles-schwab) |
+| 盈透 Pro | 中国在列，另审 | 可能要求 | 0 | 固定 0.005/股（1） | 未单列 | 看签约实体 | [教程](/articles/cross-border/ibkr-account) · [渠道](/perk/broker#product-interactive-brokers) |
+| 第一证券 | 中国在列 | 未限定境外 | 0 | 0 | 未单列 | 美国未参与 | [教程](/articles/cross-border/firstrade-account) · [资料](/perk/broker#product-diyi-securities) |
+| BIT 数字证券 | 美股资格另审 | 查实际住址 | 未列 | 0 | 0.005/股（0.99） | 看开户主体 | [教程](/articles/cross-border/bit-stock-account) · [福利](/perk/broker#product-bit-account-guide) |
+
+“有内地案例”指站内教程记录过内地申请步骤。当前能否受理还要看本人居住地和申请页面。“未列”表示公开材料没写这项要求，最低入金为 0 表示开户无首存门槛。“未单列”表示公开费表没有单列这类网单的平台费。[证监会答问](https://www.csrc.gov.cn/csrc/c100028/c7634328/content.shtml)
+
+### 买 500 美元美股，这一单收多少？
+
+假设每股 50 美元，网上一次买入 10 股，只算佣金和平台费。致富按股算是 10 × 0.008 = 0.08 美元，低于每笔最低收费，实际收 **0.99 美元**。
+
+| 平台 | 普通费率合计 | 享受免佣后 |
+| --- | ---: | ---: |
+| 嘉信国际 | $0 | $0 |
+| 第一证券 | $0 | $0 |
+| 致富 | $0.99 | $0.99 |
+| BIT 数字证券 | $0.99 | $0.99 |
+| BBAE | $1.00 | $1.00 |
+| 盈透 Pro 固定 | $1.00 | — |
+| 盈立新加坡 | $1.88 | $1.88 |
+| 腾达 | $1.99 | **$1.00** |
+| 复星 | $20.99 | **$0.99** |
+
+上面的免佣算例假设平台费仍按公开费表收取，未计交收、监管、换汇和汇款费用。嘉信和第一证券按官网已列收费项目计算。
+
+**对于经常小额买入美股的朋友，每笔最低收费尤其值得关注。** 即使同样享受零佣金，买入 500 美元美股，平台费也可能相差接近一倍。
+
+### 各家开户和渠道福利有什么区别？
+
+- **复星**　官网接受内地身份证，教程中的内地客户页面还要求境外工作或生活证明。可用众安银行 eDDA 入金。邮寄开户用至少 1 万港元的本人港银支票核验身份。Wise 渠道首入等值 1 万港元可解锁免佣。旧教程另列每股 0.0035 美元起、最低 0.99 美元的佣金，平台费约每股 0.005 美元、最低 1 美元。上表采用官网普通网单费率，已开户可在星财富“我的收费”核对本人套餐。[证件](https://www.fosunwealth.hk/zhCn/stock) · [开户指南](https://www.fosunwealth.hk/download/download) · [收费表第 7 页](https://www.fosunwealth.hk/static/download/20260828/d44922a1e56801b6ed5a80f8461e4864.pdf#page=7)
+- **致富**　旧教程用内地身份证和内地银行卡核验身份。现行非香港居民材料另列护照、近三个月住址证明和香港银行资料。临柜无首存要求，遥距开户需从绑定港银转入至少 1 万港元核证。直属客户美股网单已列零佣金，渠道权益另查福利页。平台费上限为成交额的 3%，与最低收费冲突时按最低收费。[开户问答](https://www.chiefgroup.com.hk/hk/cs/accountopen) · [环球证券费表](https://www.chiefgroup.com.hk/hk/securities/us-trading-account)
+- **盈立新加坡**　2025 年 9 月教程演示了用中国身份证填写内地住址。官网列出近三个月住址证明，按币种汇入指定银行。标准户平台费上限为成交额的 1%。渠道说明见教程第三节。站内福利目录将盈立归在港资券商，表中直达新加坡版 App。[开户材料](https://global.usmartsecurities.com/help-key/acctopen) · [入金门槛](https://sg.usmartglobal.com/) · [收款银行](https://www.usmart.sg/help-key/globalshoukuan) · [标准账户费表](https://sg.usmartglobal.com/cn/pricing?feeTab=1)
+- **腾达**　官网内地居民清单列身份证和本人内地银行卡，后者用于核验身份。教程用香港银行 eDDA 转入 1,000 港元做演示。合资格客户净转入等值 1 万港元可获终生免佣卡，激活次日生效。[开户材料](https://gigamoney.com/zh-HK/support/2ycydb5/lr33n0) · [美国市场收费](https://gigamoney.com/zh-CN/pricing) · [免佣规则](https://gigamoney.com/zh-CN/support/misc/commission-free-trading)
+- **BBAE**　教程里的国籍和居住地都选了中国大陆，当前可选地区看 App。MyMarket 现金户可用电汇或符合条件的美国银行 ACH 转账。完成渠道邀请绑定后，入金等值 1 万港元对应 20 美元奖励。平台费上限为成交额的 2%，上限优先。[申请说明](https://www.bbae.com/zh-cn/帮助/账户申请/) · [入金问答](https://www.bbae.com/faq/account-funding/) · [MyMarket 费表](https://www.bbae.com/fees/commission-rates/)
+- **嘉信国际**　居住地选 China 可进入个人账户申请页，官网列出可用的中国户籍居住文件。可按收款指引电汇美元，零佣金适用于美国上市股票和 ETF 普通网单。[个人账户](https://international.schwab.com/open-account-intro/open-account?country=CH&branchCode=EO) · [住址证明](https://international.schwab.com/open-account-step-3CHI) · [电汇](https://international.schwab.com/fund-your-account) · [国际费表](https://international.schwab.com/pricing)
+- **盈透 Pro**　身份证地址与现住址相同时，美国实体可接受同一证件证明两项信息。2025 年 9 月客服曾要求境外工作或生活证明。多币种汇款先建存款通知。选择阶梯计费时，月交易量首 30 万股按每股 0.0035 美元、每笔最低 0.35 美元计算，另计第三方费用。[地区名单](https://www.interactivebrokers.com/en/accounts/open-account-country-list.php) · [官方材料](https://investors.interactivebrokers.com/cn/general/what-you-need-inv.php?menu=A) · [当时采访](https://www.yicai.com/news/102816355.html) · [账户门槛](https://www.interactivebrokers.com/en/accounts/required-minimums.php) · [美股费表](https://www.interactivebrokers.com/en/pricing/commissions-stocks.php)
+- **第一证券**　国际账户名单列有中国。教程演示护照和英文居住地址填写，可用电汇或本人美国银行 ACH 入金。零佣金适用于股票和 ETF 网单。[国际账户](https://www.firstrade.com/accounts/international) · [收费表](https://www.firstrade.com/trading/pricing)
+- **BIT 数字证券**　美股账户独立审核，需六个月内住址证明。公开资料未明确大陆新户能否开通。可用美元电汇或 USDT／USDC 划转，12 月活动首档要求首次入金后 14 天内净入金达 1,500 美元，再留存 30 天。Matrix Gelephu 提供经纪服务，美国券商执行订单。链上股票代币见第七节。[开户材料](https://www.bit.com/helpcenter/articles/14005069) · [入金指南](https://www.bit.com/zh/helpcenter/articles/15859756) · [交易费率图](https://www.bit.com/zh/helpcenter/articles/15897611) · [经纪安排](https://www.bit.com/helpcenter/articles/13558154)
+
+### CRS 到底看哪个地区？
+
+先看协议和月结单上的账户维护机构。香港、新加坡均在中国的 CRS 交换伙伴名单内。美国未加入 CRS，另有 FATCA 等安排。盈透按签约实体判断，BIT 需核对证券账户和资金账户各由谁维护。个人纳税申报还取决于税务居民身份和收入来源。[国家税务总局](https://www.chinatax.gov.cn/aeoi_index.html) · [盈透 CRS 说明](https://www.interactivebrokers.com/support/faq/content/common-reporting-standard-crs-1136191459) · [OECD 报告](https://www.oecd.org/en/publications/peer-review-of-the-automatic-exchange-of-financial-account-information-2025-update_bbf150e4-en/full-report/ensuring-the-effective-implementation-of-the-aeoi-standard-the-monitoring-process-and-results_c1d26c7f.html)
 
 “零佣金”三个字容易带偏方向，长期成本要一起看：
 
