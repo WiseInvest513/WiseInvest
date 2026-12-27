@@ -284,6 +284,17 @@
   min-width: 800px;
 }
 
+/* Fit the broker comparison by using half-width CJK punctuation where supported. */
+[data-article-guide="us-stock-platform-comparison"] ~ .body table:has(th:nth-child(8):last-child) {
+  table-layout: auto;
+  white-space: nowrap;
+  font-feature-settings: "halt";
+
+  & :is(th, td) {
+    padding: 12px 5px;
+  }
+}
+
 .body thead {
   background: var(--reading-head);
 }

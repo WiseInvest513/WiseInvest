@@ -1,0 +1,46 @@
+{
+  "version": 2,
+  "skill": "3243d1a73717d0cca935384a8684a4bee9c6c3713dd6bfbbdb442869210f9410",
+  "plan": {
+    "route": "/articles/cross-border/us-stock-access-from-china",
+    "scene": "reading",
+    "reference": "lib/article-renderer.tsx",
+    "files": [
+      "app/articles/article-reading.module.css"
+    ],
+    "focus": "九家美股账户对比优先看佣金、平台费的每股金额与每笔最低收费，保留表头和第二张算例表。",
+    "action": "在同一行按教程、福利或资料进入对应文章或锚点，浏览器返回后能继续在表内对照。",
+    "palette": "沿用浅色和深色正文的墨色金额、浅色隔行底纹与蓝色文字链接，无新增颜色。",
+    "artwork": "沿用阅读页章节导航图标和无插图的对照表，保留原站点封面和标题。",
+    "mobile": "390 和 320 像素下按平台、开户条件、金额、入口顺序在表格内横滑，整页维持原宽。",
+    "secondReference": "app/articles/articles-content.tsx"
+  },
+  "observations": {
+    "hierarchy": "第一行的复星、0.15%（20）和教程 · 福利可横向直接对应。桌面主栏中能看到完整的九行及下方 500 美元算例标题。",
+    "colors": "浅色表头与隔行微蓝底纹分开数字行，蓝色入口可辨。320 像素深色下佣金和平台费列浅字与暗底分明，边线仍可见。",
+    "graphics": "无新图，保留左侧系列导航图标、手机目录和右侧本篇目录。表头、正文和蓝色文字入口均保留原有字号。",
+    "responsive": "真实文章 1440 像素视口下表格宽 804 像素与容器相等，390 与 320 下 800 像素宽表格在 349 和 283 像素容器中横滑，未撑宽页面。全表金额和链接无换行，FAQ 第七问保留。",
+    "interaction": "聚焦表格后按 Tab 到复星教程。实际依次打开九个教程、八个福利和资料锚点及 SG 下载页，目标可见。关闭新标签后原文仍在第五节。",
+    "comparison": "同页共五张表，沿用文章渲染器的键盘可聚焦横滑区和阅读页的左右栏；仅此八列表按内容分配宽度。500 美元算例仍为三列等宽，复星 20.99 与 0.99 同行。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 980,
+      "hash": "602c95dbe66e09ffa9577cadb613e60661cd82a1328e94c4a254d13b7186c1db"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 850,
+      "hash": "1d04ea97a8e9a86c31316ab95e0d1328155fe1cc4faaa2eefcb353e0a2cd5e89"
+    },
+    "dark": {
+      "width": 320,
+      "height": 850,
+      "hash": "04aecb175bc7745419c071325735818ae6d6b7d106dd30de7594c4cf9dbfc3b0"
+    }
+  },
+  "files": {
+    "app/articles/article-reading.module.css": "a82bbfe5ed2a996bb78c682eb1ea97f5c4bf485eb2a32ab30a1e2d2298c50510"
+  }
+}
