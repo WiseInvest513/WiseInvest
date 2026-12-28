@@ -68,7 +68,8 @@ function readAll(input, read = readArticle) {
     assert.ok(size <= 8000, input.articleId);
     if (!data.nextPage) break;
     args = JSON.parse(JSON.stringify(data.nextPage));
-    assert.deepEqual(args, { ...input, page: data.page + 1 });
+    assert.equal(data.revision, pages[0].data.revision);
+    assert.deepEqual(args, { ...input, page: data.page + 1, revision: data.revision });
   } while (true);
   return { pages, texts };
 }
@@ -89,6 +90,22 @@ function sourceLines(markdown) {
       .trim();
   }).filter(Boolean);
 }
+
+test("public edits invalidate a continuation even if the editor keeps the same dates", () => {
+  const content = "## 一、费用是多少？\n\n" + "原文。".repeat(3200);
+  const input = { articleId: "IBKR" };
+  const first = fixtureReader(content)(input).data;
+  const hidden = fixtureReader(content + "\n<!-- private note -->")(input).data;
+  const revised = fixtureReader(content + "\n\n| 复星 | $20.99 | $0.99 |");
+  const latest = revised(input).data;
+  assert.match(first.revision, /^[a-f0-9]{32}$/);
+  assert.equal(first.revision, hidden.revision);
+  assert.equal(first.updated, latest.updated);
+  assert.notEqual(first.revision, latest.revision);
+  assert.throws(() => revised(first.nextPage), /文章内容已更新/);
+  assert.equal(revised(latest.nextPage).data.revision, latest.revision);
+  assert.equal(revised({ ...input, page: 2 }).data.page, 2);
+});
 
 test("every published article and every individual chapter reconstruct the source across all pages", () => {
   assert.deepEqual(new Set(publicArticles().keys()), new Set(published.map(a => a.id)));

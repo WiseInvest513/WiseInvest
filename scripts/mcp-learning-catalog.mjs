@@ -1,8 +1,10 @@
 // Run after editing public courses in the adjacent WiseTicks checkout.
 // Only static course data is imported, never the protected futures lessons.
 import { readFileSync, writeFileSync } from "node:fs";
-import { LEARN_INDEX_PAGES } from "../../ewxtf/src/learn/learning-index-model.js";
-import { LEARN_HUB_ENTRIES } from "../../ewxtf/src/learn/learning-hub.js";
+import { resolveWiseTicks } from "./lib/mcp-wiseticks.mjs";
+const directory = new URL("src/learn/", resolveWiseTicks());
+const { LEARN_INDEX_PAGES } = await import(new URL("learning-index-model.js", directory));
+const { LEARN_HUB_ENTRIES } = await import(new URL("learning-hub.js", directory));
 
 const publicPaths = new Set(["/learn/etf", "/learn/stocks", "/learn/crypto", "/learn/options"]);
 const ids = new Set();

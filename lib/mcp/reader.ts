@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { splitArticleLead } from "@/lib/article-lead";
 import { getArticleLearningProfile } from "@/lib/article-learning-catalog";
 import { extractToc } from "@/lib/article-reading-location";
@@ -57,8 +58,23 @@ function referencesIn(line: string) {
 type Section = { section: number; title: string; url: string };
 type Chapter = Section & { text: string };
 type Source = { title: string; url: string; articleId?: string };
-type Document = { chapters: Chapter[]; sources: Map<number, Source[]> };
+type Document = {
+  chapters: Chapter[]; sources: Map<number, Source[]>; revision: string;
+  guide: ReturnType<typeof publicGuide>;
+};
 const documents = new Map<string, Document>();
+
+function publicGuide({ guideProfile: guide }: AnyArticle) {
+  return guide && {
+    audience: guide.audience.map(plainArticleText), outcomes: guide.outcomes.map(plainArticleText),
+    prepare: plainArticleText(guide.prepare), status: plainArticleText(guide.status),
+  };
+}
+
+// Stable across deployments. Only the public, filtered view belongs in a revision.
+export function contentRevision(value: unknown) {
+  return createHash("sha256").update(JSON.stringify(value)).digest("hex").slice(0, 32);
+}
 
 // Search and reading share the same ordered text. Keep all visible paragraphs,
 // including fee explanations, examples, tables and links in the last chapter.
@@ -120,9 +136,18 @@ function documentFor(articleId: string) {
   }
   const chapters = headings.map((heading,i) => ({ ...heading, text: blocks[i].join("\n") }))
     .filter(c => c.section !== 0 || c.text);
-  const doc = { chapters, sources };
+  const guide = publicGuide(article);
+  const revision = contentRevision([
+    articleId, url, plainArticleText(article.title), plainArticleText(article.summary), article.date, article.updated,
+    guide, chapters, [...sources],
+  ]);
+  const doc = { chapters, sources, revision, guide };
   documents.set(articleId, doc);
   return doc;
+}
+
+export function articleRevision(articleId: string) {
+  return documentFor(articleId)?.revision;
 }
 
 export function articleChapters(articleId: string): Chapter[] {
@@ -161,7 +186,7 @@ function readingLinks(article: AnyArticle, articles: AnyArticle[]) {
   };
 }
 
-type ReadInput = { articleId: string; section?: number; query?: string; page?: number };
+type ReadInput = { articleId: string; section?: number; query?: string; page?: number; revision?: string };
 
 // Pack complete chapters when possible. For a long chapter, preserve every
 // character across pages, preferring paragraph boundaries to mid-sentence cuts.
@@ -188,11 +213,14 @@ function readingPages(chapters: Chapter[]) {
   return pages;
 }
 
-export function readArticle({ articleId, section, query, page = 1 }: ReadInput) {
+export function readArticle({ articleId, section, query, page = 1, revision }: ReadInput) {
   const articles = publicArticles();
   const article = articles.get(articleId);
   const doc = documentFor(articleId);
   if (!article || !doc) throw new ToolError("找不到已发布的文章，请使用检索返回的文章 ID。");
+  if (revision && revision !== doc.revision) {
+    throw new ToolError("文章内容已更新，请只传 articleId 重新读取最新目录和正文。");
+  }
   const chapters = doc.chapters;
   if (section !== undefined && !chapters.some(s => s.section === section)) {
     throw new ToolError("章节不存在，请按文章目录选择编号。");
@@ -216,23 +244,19 @@ export function readArticle({ articleId, section, query, page = 1 }: ReadInput) 
   const references = refs.filter((ref, i) => refs.findIndex(r => r.url === ref.url) === i);
   const title = plainArticleText(article.title);
   const url = WISE + getArticleRoute(article);
-  const guide = article.guideProfile;
   const profile = getArticleLearningProfile(articleId);
   const sections = articleSections(articleId);
   const scope = section !== undefined ? "section" : query ? "matches" : "article";
-  const nextPage = page < pages.length ? { articleId, section, query, page: page + 1 } : undefined;
+  const nextPage = page < pages.length ? { articleId, section, query, page: page + 1, revision: doc.revision } : undefined;
   const progress = pages.length > 1 ? "，第 " + page + " / " + pages.length + " 页" : "";
   const status = !matches.length ? "未命中正文，请查看目录或用 fullRead 读全文" :
     (scope === "section" ? matches[0].title : scope === "article" ? "全文" : "正文命中 " + matches.length + " 处") + progress;
   return {
     summary: "《" + title + "》" + status + (nextPage ? "，请用 nextPage 继续阅读。" : "。"),
     data: {
-      articleId, title, url, summary: plainArticleText(article.summary), date: article.date, updated: article.updated,
+      articleId, title, url, revision: doc.revision, summary: plainArticleText(article.summary), date: article.date, updated: article.updated,
       directory: profile && { question: plainArticleText(profile.question), solution: plainArticleText(profile.solution) },
-      guide: guide && {
-        audience: guide.audience.map(plainArticleText), outcomes: guide.outcomes.map(plainArticleText),
-        prepare: plainArticleText(guide.prepare), status: plainArticleText(guide.status),
-      },
+      guide: doc.guide,
       scope, page, pageCount: pages.length, nextPage, fullRead: { articleId }, hasIntroduction: chapters[0]?.section === 0,
       introduction, sections, passages, references, ...readingLinks(article, [...articles.values()]),
     },

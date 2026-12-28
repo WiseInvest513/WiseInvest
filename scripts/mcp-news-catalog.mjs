@@ -3,8 +3,9 @@
 import { registerHooks } from "node:module";
 import { readFileSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
+import { resolveWiseTicks } from "./lib/mcp-wiseticks.mjs";
 
-const directory = new URL("../../ewxtf/stocks-preview/", import.meta.url);
+const directory = new URL("stocks-preview/", resolveWiseTicks());
 const destination = new URL("../lib/mcp/news-catalog.json", import.meta.url);
 // Vite permits bare JSON imports. Node 22 requires type=json for the same files.
 const hooks = registerHooks({
@@ -33,3 +34,6 @@ if (process.argv.includes("--check")) {
   writeFileSync(destination, output);
 }
 console.log("WiseTicks PUBLIC_NEWS", items.length, NEWS_FETCHED_AT);
+if (Date.now() - fetched > 86400000) {
+  console.warn("美股快讯源快照已超过 24 小时。目录一致只说明与源文件相同，不能作为实时快讯。");
+}

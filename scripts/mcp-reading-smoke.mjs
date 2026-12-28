@@ -27,6 +27,7 @@ async function fullText(args) {
     assert.equal(data.page, ++page);
     assert.equal(Boolean(data.nextPage), page < data.pageCount);
     document ??= data;
+    assert.equal(data.revision, document.revision);
     if (data.introduction) parts.set(0, (parts.get(0) ?? "") + data.introduction);
     for (const part of data.passages) {
       const before = parts.get(part.section) ?? "";
@@ -52,6 +53,8 @@ async function checkAll() {
       assert.ok(!ids.has(guide.articleId));
       ids.add(guide.articleId);
       const { document, parts, page } = await fullText(guide.read);
+      assert.match(guide.revision, /^[a-f0-9]{32}$/);
+      assert.equal(document.revision, guide.revision);
       const original = articleChapters(guide.articleId).map(c => [c.section, c.text]);
       assert.deepEqual([...parts], original, guide.articleId);
       pages += page;

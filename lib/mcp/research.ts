@@ -1,3 +1,4 @@
+import { eventCatalog, eventIntent, queryEvent } from "./event-query";
 import { z } from "zod";
 import { publicArticles } from "./public-articles";
 import { getArticleRoute } from "@/lib/articles";
@@ -10,10 +11,11 @@ import { authors, normalize } from "@/lib/anthology/catalog";
 import { defineTool, ToolError, WISE, TICKS } from "./core";
 import { companyResearch } from "./markets";
 import { findGuides, isBrokerTransferDelay } from "./discovery";
-import { articleChapters, plainArticleText, readArticle } from "./reader";
+import { articleChapters, articleRevision, contentRevision, plainArticleText, readArticle } from "./reader";
 import { fundingFor } from "./funding";
 import { gather, readStory, relatedStories, resolveQuestion, historicalViews } from "./linked";
 import { findLessons, readLesson } from "./learning";
+import { briefingWindow, marketBrief } from "./briefing";
 import { searchDescription } from "./guidance";
 import { questionEvidence } from "./question-sources";
 
@@ -41,7 +43,7 @@ const mainland = {
   title: "中国人民银行等八部门 · 银发〔2026〕42号",
   url: "https://www.csrc.gov.cn/csrc/c100028/c7614318/content.shtml",
 };
-const kinds = ["all", "article", "product", "question", "story", "page", "map", "catalog", "lesson"] as const;
+const kinds = ["all", "event", "article", "product", "question", "story", "page", "map", "catalog", "lesson"] as const;
 type Kind = typeof kinds[number];
 type Hit = { kind: Kind; title: string; summary: string; url: string; date?: string };
 type Source = { title: string; url: string };
@@ -51,18 +53,23 @@ const uniqueSources = (sources: Source[]) => {
   return [...byUrl.values()];
 };
 
-function catalog(page = 1, limit = 20) {
+function catalog(page = 1, limit = 20, expectedRevision?: string) {
   const articles = [...publicArticles().values()].sort((a, b) => a.id.localeCompare(b.id, "en"));
+  const revision = contentRevision(articles.map(a => [a.id, articleRevision(a.id)]));
+  if (expectedRevision && expectedRevision !== revision) {
+    throw new ToolError("文章目录已更新，请用 kind=catalog 从第一页重新获取。");
+  }
   const pageCount = Math.ceil(articles.length / limit);
   if (page > pageCount) throw new ToolError("目录页码不存在，请使用上次返回的 nextPage。");
   const guides = articles.slice((page - 1) * limit, page * limit).map(article => ({
     articleId: article.id, title: plainArticleText(article.title), url: WISE + getArticleRoute(article),
-    date: article.updated || article.date, read: { articleId: article.id },
+    date: article.updated || article.date, published: article.date, updated: article.updated,
+    revision: articleRevision(article.id), read: { articleId: article.id },
   }));
-  const nextPage = page < pageCount ? { kind: "catalog", limit, page: page + 1 } : undefined;
+  const nextPage = page < pageCount ? { kind: "catalog", limit, page: page + 1, revision } : undefined;
   return {
     summary: `共 ${articles.length} 篇已发表文章，第 ${page} / ${pageCount} 页。用 guides[].read 阅读所选文章。`,
-    data: { total: articles.length, guides, page, pageCount, nextPage },
+    data: { total: articles.length, guides, page, pageCount, nextPage, revision },
     sources: uniqueSources(guides),
   };
 }
@@ -185,7 +192,7 @@ async function research(query: string, kind: Kind, limit: number) {
       title: chapter.title, url: chapter.url, offset, text: found?.matchText ?? chapter.text.slice(0, 220),
     } : undefined;
     return { articleId, title, url: found?.url || url, section: found?.section, sectionTitle: found?.sectionTitle,
-      date, published: article.date, updated: article.updated, summary,
+      date, published: article.date, updated: article.updated, revision: articleRevision(articleId), summary,
       read: { articleId }, readSection: chapter && { articleId, section: chapter.section }, excerpt,
       preparation: opening && prepare ? plainArticleText(prepare) : undefined };
   });
@@ -320,9 +327,11 @@ export const search = defineTool("search_wise", "Wise Invest 与 WiseTicks 文�
   articleId: z.string().regex(/^[a-zA-Z0-9_-]{1,128}$/).optional().describe("来自检索、地图或关联教程的公开文章 ID"),
   section: z.number().int().min(0).max(1024).optional().describe("与 articleId 同传，0 为开篇（如有），章节从 1 开始，优先于 query"),
   page: z.number().int().positive().max(10000).optional().describe("阅读或目录页码，默认 1。按 nextPage 继续"),
-  kind: z.enum(kinds).default("all").describe("通常省略。仅查资金地图用 map，浏览全部文章用 catalog 且省略 query"),
+  revision: z.string().regex(/^[a-f0-9]{32}$/).optional().describe("续页时原样传入 nextPage 中的版本号。版本变化时从首页重读。"),
+  kind: z.enum(kinds).default("all").describe("通常省略。仅查资金地图用 map，浏览全部文章用 catalog 且省略 query。单项指标解释和公布前后追踪用 event，省略 query 可列主题"),
   limit: z.number().int().min(1).max(20).optional(),
-}, { query: "2026 年还有什么方式可以进行资金出入金？C2C 安不安全？" }, ({ query, articleId, lessonId, storyId, section, page, kind, limit }) => {
+}, { query: "2026 年还有什么方式可以进行资金出入金？C2C 安不安全？" }, ({ query, articleId, lessonId, storyId, section, page, kind, limit, revision }) => {
+  if (revision && !articleId && kind !== "catalog") throw new ToolError("版本号仅用于阅读文章或浏览目录。");
   if (lessonId || storyId) {
     if (articleId || (lessonId && storyId) || section !== undefined || query || page || kind !== "all" || limit) {
       throw new ToolError("请单独传入课程或手记的 read 参数。");
@@ -331,17 +340,24 @@ export const search = defineTool("search_wise", "Wise Invest 与 WiseTicks 文�
   }
   if (articleId) {
     if (kind !== "article" && kind !== "all") throw new ToolError("续读时只需文章 ID 和可选的章节编号。");
-    return readArticle({ articleId, section, query, page });
+    return readArticle({ articleId, section, query, page, revision });
   }
   if (section !== undefined) throw new ToolError("请用检索结果里的文章 ID 指定章节。");
   if (kind === "catalog") {
     if (query) throw new ToolError("浏览目录请省略问题，检索正文请用 kind=article。");
-    return catalog(page, limit);
+    return catalog(page, limit, revision);
   }
   if (page !== undefined) throw new ToolError("页码仅用于阅读文章或浏览目录。");
+  if (kind === "event" && !query) return eventCatalog();
   if (!query) throw new ToolError("请提供问题或文章 ID。");
   if (!/[\p{L}\p{N}]/u.test(query)) throw new ToolError("请提供有意义的关键词或问题。");
   const cleaned = query.replace(/^(?:请)?(?:用|使用|查|通过|在)?\s*wise\s*invest(?:\s*mcp)?(?:\s*的)?/i, "").trim();
+  if (kind === "event" || (kind === "all" && eventIntent(cleaned))) return queryEvent(cleaned);
+  const window = kind === "all" && briefingWindow(cleaned);
+  if (window) {
+    const intent = resolveQuestion(cleaned);
+    if (!intent.stock && !intent.author && !intent.coin) return marketBrief(window, limit ?? 6);
+  }
   return research(cleaned || query, kind, limit ?? (kind === "map" ? 7 : 6));
 });
 

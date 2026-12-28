@@ -11,6 +11,7 @@ const channels = {
 };
 type Channel = keyof typeof channels;
 const input = {
+  view: z.enum(["headlines", "recent"]).default("headlines").describe("市场大事用 recent 联查近期标题，只接受 market 和 limit。单独检索用默认模式。"),
   market: z.enum(["all", "us", "crypto"]).default("all"),
   symbol: z.string().trim().regex(/^[a-zA-Z][a-zA-Z0-9.-]{0,9}$/).toUpperCase().optional()
     .describe("美股代码，或加密频道中的 BTC、ETH"),
@@ -114,6 +115,10 @@ async function cryptoNews({ query, symbol, channel = "main" }: Input): Promise<F
 
 async function marketNews(args: Input): Promise<ToolResult> {
   const { market, channel, symbol, limit } = args;
+  if (args.view === "recent") {
+    if (channel || symbol || args.query) throw new ToolError("近期市场背景只支持 market 和 limit，请去掉筛选条件。");
+    return recentNews(market, limit);
+  }
   if (market === "us" && channel) throw new ToolError("频道仅用于 Web3 快讯。");
   const cryptoSymbol = symbol === "BTC" || symbol === "ETH";
   if ((market === "crypto" || channel) && symbol && !cryptoSymbol) throw new ToolError("Web3 仅支持 BTC 或 ETH 代码筛选，可用关键词查其他主题。");
@@ -145,6 +150,69 @@ async function marketNews(args: Input): Promise<ToolResult> {
     asOf: feeds.length === 1 ? feeds[0].fetchedAt : null,
     sources: [...feeds.map(({title,url}) => ({title,url})), ...items.map(({title,url}) => ({ title, url }))],
     warnings,
+  };
+}
+
+// The US endpoint reports age at collection, not an absolute publication time.
+// Keep that precision even across the upstream 30-minute cache.
+export async function recentNews(market: Input["market"], limit: number) {
+  const [us, crypto] = await Promise.all([
+    market !== "crypto" ? ticks<unknown>("/api/news").then(row).catch(() => row(null)) : undefined,
+    market !== "us" ? cryptoNews({market: "crypto", view: "recent", limit}) : undefined,
+  ]);
+  type Item = { title: string; url: string; source: string; market: Market; ageHours?: number; publishedAt?: string };
+  const items: Item[] = [];
+  const seen = new Set<string>();
+  const warnings: string[] = [];
+  const feeds: {market: Market; status: Feed["status"]; source: string; checkedAt?: string | null}[] = [];
+  function add(item: Item) {
+    if (seen.has(item.url) || seen.has(item.title)) return;
+    seen.add(item.url);
+    seen.add(item.title);
+    items.push(item);
+  }
+  if (us) {
+    const valid = rows(us.status==="stale" || us.status==="unavailable" ? [] : us.data).flatMap(item => {
+      const title = text(item.title).slice(0, 400);
+      const url = sourceUrl(item.link);
+      const ageHours = item.age_hours;
+      if (!title || !url || typeof ageHours !== "number" || !Number.isFinite(ageHours) || ageHours < 0) return [];
+      return [{title, url, ageHours}];
+    }).sort((a,b) => a.ageHours - b.ageHours);
+    for (const item of valid) {
+      if (item.ageHours < 23.5) add({...item, market: "us", source: "WiseTicks · Yahoo Finance RSS"});
+    }
+    if (items.length) {
+      feeds.push({market: "us", status: "fresh", source: us.source === "cache" ? "cache" : "RSS"});
+      warnings.push("美股 RSS 的 ageHours 是采集时距发布的约数，上游可缓存 30 分钟。");
+    } else {
+      const backup = stockNews({market: "us", view: "headlines", limit});
+      if (backup.status === "fresh") for (const {title,url,source,publishedAt,datePrecision} of backup.items) {
+        if (!datePrecision && !olderThan(publishedAt,day)) add({market:"us", title,url,source,publishedAt});
+      }
+      feeds.push({market:"us", status:items.length ? "fresh" : valid.length || backup.status==="stale" ? "stale" : "unavailable",
+        source: "快照", checkedAt:backup.fetchedAt});
+      warnings.push(items.length ? "美股 RSS 暂缺近期标题，已使用有时间记录的站内快照。" : "美股快讯暂缺可核实的近期标题，已排除旧快照。");
+    }
+  }
+  if (crypto) {
+    feeds.push({market:"crypto",status:crypto.status,source:crypto.title,checkedAt:crypto.checkedAt});
+    if (crypto.status !== "fresh") warnings.push("加密快讯过期或不可用，未列入近期背景。");
+    else for (const {title,url,source,publishedAt} of crypto.items) {
+      if (!olderThan(publishedAt,day)) add({market:"crypto",title,url,source,publishedAt});
+    }
+  }
+  const selected = items.slice(0, limit);
+  const other = items.find(item => item.market !== selected[0]?.market);
+  if (other && limit >= 2 && !selected.includes(other)) selected[limit - 1] = other;
+  return {
+    summary: selected.length ? "近期快讯仅供背景参考，不能据此判断涨跌原因。" : "暂缺可核实的近期快讯。",
+    data: {feeds, items:selected}, warnings,
+    sources: [
+      ...selected.map(({title,url}) => ({title,url})),
+      ...(us ? [{title:"WiseTicks · 市场快讯",url:TICKS+"/api/news"}] : []),
+      ...(crypto ? [{title:crypto.title,url:crypto.url}] : []),
+    ],
   };
 }
 

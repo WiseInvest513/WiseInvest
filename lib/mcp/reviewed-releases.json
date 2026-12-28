@@ -1,0 +1,37 @@
+[
+  {
+    "title": "JOLTS 职位空缺", "metric": "jolts", "priority": 2,
+    "at": "2027-01-05T10:00:00-05:00", "checkedOn": "2026-12-28",
+    "source": "美国劳工统计局", "url": "https://www.bls.gov/schedule/2027/01_sched.htm"
+  },
+  {
+    "title": "ISM 制造业 PMI", "metric": "pmi", "priority": 2,
+    "at": "2027-01-05T10:00:00-05:00", "checkedOn": "2026-12-28",
+    "source": "ISM", "url": "https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/"
+  },
+  {
+    "title": "ADP 私营部门就业", "metric": "adp", "priority": 2,
+    "at": "2027-01-06T08:15:00-05:00", "checkedOn": "2026-12-28",
+    "source": "ADP", "url": "https://mediacenter.adp.com/2026-12-02-ADP-National-Employment-Report-Private-Sector-Employment-Increased-by-76%2C000-Jobs-in-November"
+  },
+  {
+    "title": "ISM 服务业 PMI", "metric": "pmi", "priority": 2,
+    "at": "2027-01-07T10:00:00-05:00", "checkedOn": "2026-12-28",
+    "source": "ISM", "url": "https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/"
+  },
+  {
+    "title": "美国非农就业报告", "metric": "nfp", "priority": 1,
+    "at": "2027-01-08T08:30:00-05:00", "checkedOn": "2026-12-28",
+    "source": "美国劳工统计局", "url": "https://www.bls.gov/schedule/2027/01_sched.htm"
+  },
+  {
+    "title": "美国消费者价格指数 CPI", "metric": "cpi", "priority": 1,
+    "at": "2027-01-13T08:30:00-05:00", "checkedOn": "2026-12-28",
+    "source": "美国劳工统计局", "url": "https://www.bls.gov/schedule/2027/01_sched.htm"
+  },
+  {
+    "title": "美国生产者价格指数 PPI", "metric": "ppi", "priority": 2,
+    "at": "2027-01-14T08:30:00-05:00", "checkedOn": "2026-12-28",
+    "source": "美国劳工统计局", "url": "https://www.bls.gov/schedule/2027/01_sched.htm"
+  }
+]

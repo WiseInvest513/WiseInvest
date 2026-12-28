@@ -74,6 +74,8 @@ test("plain questions surface the matching Wise chapter first, with the canonica
     const section = (await invoke("search_wise", first.readSection)).result.structuredContent.data;
     assert.equal(section.passages[0].url, first.url);
     assert.equal(section.date, first.published);
+    assert.match(first.revision, /^[a-f0-9]{32}$/);
+    assert.equal(section.revision, first.revision);
     assert.equal(section.updated, first.updated);
     assert.equal(first.date, first.updated || first.published);
   }

@@ -141,10 +141,13 @@ test("the anonymous directory paginates metadata only and every listed article h
     assert.equal(data.total, publicArticles().size);
     assert.ok(data.guides.length <= 11);
     for (const guide of data.guides) {
-      assert.deepEqual(Object.keys(guide).sort(), ["articleId", "date", "read", "title", "url"]);
+      assert.deepEqual(Object.keys(guide).sort(), ["articleId", "date", "published", "read", "revision", "title", "updated", "url"]);
+      assert.equal(guide.date, guide.updated || guide.published);
       assert.ok(!ids.has(guide.articleId));
       ids.add(guide.articleId);
       const article = (await search.run(guide.read)).data;
+      assert.match(guide.revision, /^[a-f0-9]{32}$/);
+      assert.equal(guide.revision, article.revision);
       assert.equal(article.scope, "article");
       assert.equal(article.title, guide.title);
       assert.equal(article.url, guide.url);
@@ -153,6 +156,15 @@ test("the anonymous directory paginates metadata only and every listed article h
     args = data.nextPage;
   }
   assert.deepEqual(ids, new Set(publicArticles().keys()));
+});
+
+test("catalogue continuation detects a deployment change without breaking older page requests", async () => {
+  const { data } = await search.run({ kind: "catalog", limit: 1 });
+  assert.match(data.revision, /^[a-f0-9]{32}$/);
+  assert.equal(data.nextPage.revision, data.revision);
+  await assert.rejects(search.run({ ...data.nextPage, revision: "0".repeat(32) }), /目录已更新/);
+  await assert.rejects(search.run({ query: "开户", revision: data.revision }), /版本号仅用于/);
+  assert.equal((await search.run({ kind: "catalog", page: 2 })).data.revision, data.revision);
 });
 
 test("exact article titles take precedence over a broader intent", async () => {

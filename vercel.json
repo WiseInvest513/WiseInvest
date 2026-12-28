@@ -6,6 +6,7 @@
   "regions": [
     "hkg1"
   ],
+  "crons": [{ "path": "/api/cron/mcp", "schedule": "17 22 * * *" }],
   "headers": [
     {
       "source": "/api/(.*)",

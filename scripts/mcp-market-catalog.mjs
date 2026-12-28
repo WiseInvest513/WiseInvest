@@ -1,8 +1,10 @@
 // Run locally with 'node scripts/mcp-market-catalog.mjs' when the public
 // WiseTicks company or industry directory changes. No network or live quotes.
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { resolveWiseTicks } from "./lib/mcp-wiseticks.mjs";
 
-const source = new URL("../../ewxtf/stocks-preview/", import.meta.url);
+const source = new URL("stocks-preview/", resolveWiseTicks());
+console.log("WiseTicks source", source.href);
 const read = file => readFileSync(new URL(file, source), "utf8");
 const chain = JSON.parse(read("industry-catalog.json"));
 const taxonomy = JSON.parse(read("taxonomy.json"));
@@ -14,8 +16,10 @@ for (const { companies } of chain.industries) {
 
 // Preserve the same Chinese display names as WiseTicks without importing its
 // app, executing the JS files or bundling their news and price snapshots.
-for (const file of ["stock-content.js", "stock-model.js"]) {
-  const literal = read(file).match(/^export const (?:EXTRA_)?NAMES\s*=\s*\{([^}]+)\}/m)?.[1];
+const shared = existsSync(new URL("company-catalog.js", source));
+for (const [key, legacy] of [["NAMES", "stock-content.js"], ["EXTRA_NAMES", "stock-model.js"]]) {
+  const file = shared ? "company-catalog.js" : legacy;
+  const literal = read(file).match(new RegExp("^export const " + key + "\\s*=\\s*\\{([^}]+)\\}", "m"))?.[1];
   if (!literal) throw new Error(`Check the display name format in ${file}`);
   for (const [, symbol, name] of literal.matchAll(/(\w+)\s*:\s*'([^']+)'/g)) names.set(symbol, name);
 }

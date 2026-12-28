@@ -1,6 +1,7 @@
 // Reuse the published directory for name recognition. No positions in this file.
 import { readFileSync, writeFileSync } from "node:fs";
-const index = JSON.parse(readFileSync(new URL("../../ewxtf/public/hold/data/index.json", import.meta.url), "utf8"));
+import { resolveWiseTicks } from "./lib/mcp-wiseticks.mjs";
+const index = JSON.parse(readFileSync(new URL("public/hold/data/index.json", resolveWiseTicks()), "utf8"));
 const holders = [...index.funds, ...index.people].map(({ id, name, aliases, profile }) => {
   if (!/^[a-z0-9-]+$/.test(id)) throw Error("Invalid public holder");
   const short = name.split("·").pop();

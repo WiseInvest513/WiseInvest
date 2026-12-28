@@ -5,6 +5,7 @@ const paths = [
   /^\/hold\/data\/[a-z0-9-]+\.json$/,
   /^\/ipo-data\/(?:us|hk|cn|identity|enrichment)\.json$/,
   /^\/api\/daily-board$/,
+  /^\/api\/news$/,
   /^\/api\/index-history\/(?:NDX|SPX|DJI)$/,
   /^\/api\/crypto\/news\?channel=(?:main|all|cz|elon|earn|binance|korea|pricechange|major|oi)&limit=20(?:&coin=(?:BTC|ETH))?(?:&query=(?:[A-Za-z0-9.+_-]|%[0-9A-F]{2}){1,288})?$/,
   /^\/api\/(?:premium_history|subscription_history)\/\d{6}$/,
