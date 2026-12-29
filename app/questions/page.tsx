@@ -1,3 +1,4 @@
+import { questionShortcuts } from "@/lib/question-shortcuts";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -12,7 +13,7 @@ import { questionTopics } from "@/lib/question-topics";
 import { platformProfiles } from "@/lib/platform-profiles";
 import { getPlatformHref } from "@/lib/platforms";
 import { QuestionSearch } from "./question-search";
-import { FeaturedQuestions } from "./featured-questions";
+import { FeaturedQuestions, MatchedAnswers } from "./featured-questions";
 import { QuestionList } from "./question-list";
 import styles from "./questions.module.css";
 
@@ -100,7 +101,8 @@ export default async function QuestionsPage({ searchParams }: Props) {
         link.kind === "story" || link.kind === "day" || (!result.length && link.href.startsWith("/questions/")) ||
         (link.kind === "guide" && !items.some(item => item.id === link.articleId)))
     : [];
-  const alternatives = !result.length && relatedLinks.length > 0;
+  const quick = q ? questionShortcuts(q, domain?.id) : [];
+  const alternatives = !result.length && (relatedLinks.length > 0 || quick.length > 0);
   const showDomainCounts = !q || items.some(item => item.terms.length > 0);
   const answer = !intro && result.length === 1 && result[0].question === q ? result[0] : undefined;
   const empty = <div className={styles.empty}>
@@ -117,7 +119,7 @@ export default async function QuestionsPage({ searchParams }: Props) {
           <p>从投资入门到跨境账户，先看简答，再读完整教程。</p>
         </div>
       </div>
-      <QuestionSearch query={q} route={href(state)} />
+      <QuestionSearch hasResults={Boolean(result.length || relatedLinks.length || quick.length)} query={q} route={href(state)} />
       <Link className={styles.switch} href={index ? href({ domain: domain?.id, topic: topic?.id }) :
         href({ view: "terms", domain: domain?.id, topic: topic?.id })} prefetch={false}>
         {index ? <><LayoutGrid size={17} aria-hidden />按主题找</> : <><BookOpen size={18} aria-hidden />关键词索引</>}
@@ -131,6 +133,7 @@ export default async function QuestionsPage({ searchParams }: Props) {
         <ChevronLeft size={15} aria-hidden />返回{index ? "关键词索引" : topic?.title ?? domain?.title ?? "精选问答"}
       </Link>}
     </header>
+    {!!quick.length && <MatchedAnswers items={quick} />}
     {featured ? <FeaturedQuestions description={description} /> : index && !term ? <>
       <div className={styles.heading}><h2>关键词索引<small>{words.length} 个词</small></h2>
         {topic && <Link href={href({ domain: domain?.id, topic: topic.id })}>返回{topic.title}</Link>}
@@ -147,7 +150,7 @@ export default async function QuestionsPage({ searchParams }: Props) {
             aria-current={l === (letter ?? "") ? "page" : undefined}>{l || "全部"}</Link>)}
       </nav>
       {!words.length ? empty : <div className={styles.words}>
-        {wordList.visible.map(t => <Link key={t.id} href={termHref(t)} data-domain={t.domain} prefetch={false} data-list-lift="tile">
+        {wordList.visible.map(t => <Link key={t.id} data-question-keyword="" href={termHref(t)} data-domain={t.domain} prefetch={false} data-list-lift="tile">
           {t.product ? <Building2 size={16} aria-hidden /> : <BookOpen size={16} aria-hidden />}{t.label}<small>{t.items.length}</small>
         </Link>)}
       </div>}
@@ -160,12 +163,12 @@ export default async function QuestionsPage({ searchParams }: Props) {
             aria-current={t === topic ? "page" : undefined}>{t.title}</Link>)}
         </nav>
         {result.length > 6 && <nav className={styles.filters} aria-label="相关关键词">
-          <span>按关键词缩小范围</span>{related.slice(0,4).map(t => <Link key={t.id} href={termHref(t)} prefetch={false}>{t.label}</Link>)}
+          <span>按关键词缩小范围</span>{related.slice(0,4).map(t => <Link key={t.id} data-question-keyword="" href={termHref(t)} prefetch={false}>{t.label}</Link>)}
           <Link href={href({ view:"terms", domain: domain.id, topic: topic?.id })}>更多关键词<ArrowRight size={14} aria-hidden /></Link>
         </nav>}
       </>}
       {intro && !!result.length && <Introduction term={intro} matched={matched} />}
-      {alternatives && <h2>与「{q}」相关的内容</h2>}
+      {alternatives && !!relatedLinks.length && <h2>与「{q}」相关的内容</h2>}
       <LearningLinks links={relatedLinks} />
       {answer && <section className={styles.intro} data-domain={answer.domain}>
         <h2>{answer.question}</h2><p>{answer.solution}</p>

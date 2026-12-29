@@ -1,5 +1,6 @@
 "use client";
 
+import { sendProduct } from "@/lib/directory-events";
 import { useState, type ReactNode } from "react";
 import { BookOpen, Copy, ExternalLink, Sparkles, X } from "lucide-react";
 import type { Perks2Product } from "../data";
@@ -13,7 +14,9 @@ const isExternalUrl = (url: string) => (url.startsWith("http://") || url.startsW
 function CopyCodeButton({ code }: { code: string }) {
   const [copied, setCopied] = useState(false);
 
-  const handleCopy = async () => {
+  const handleCopy = async (event: React.MouseEvent<HTMLButtonElement>) => {
+    const button = event.currentTarget;
+    const trusted = event.nativeEvent.isTrusted;
     try {
       await navigator.clipboard.writeText(code);
     } catch {
@@ -24,9 +27,12 @@ function CopyCodeButton({ code }: { code: string }) {
       textarea.style.left = "-9999px";
       document.body.appendChild(textarea);
       textarea.select();
-      document.execCommand("copy");
-      document.body.removeChild(textarea);
+      try {
+        if (!document.execCommand("copy")) return;
+      } catch { return; }
+      finally { textarea.remove(); }
     }
+    if (trusted) sendProduct(button, "copy");
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1200);
   };
@@ -57,14 +63,14 @@ function LinkButton({
 
   if (isExternalUrl(href)) {
     return (
-      <a href={getSafeExternalUrl(href)} target="_blank" rel="noopener noreferrer" className={className}>
+      <a data-perk-action={variant === "dark" ? "register" : "tutorial"} href={getSafeExternalUrl(href)} target="_blank" rel="noopener noreferrer" className={className}>
         {children}
       </a>
     );
   }
 
   return (
-    <ProtectedContentLink href={href} className={className}>
+    <ProtectedContentLink data-perk-action={variant === "dark" ? "register" : "tutorial"} href={href} className={className}>
       {children}
     </ProtectedContentLink>
   );
@@ -128,7 +134,7 @@ export function CexComparisonDialog({ products }: { products: ComparisonProduct[
                 </thead>
                 <tbody>
                   {products.map((product) => (
-                    <tr key={product.id} className="align-top">
+                    <tr data-perk-product={product.id} key={product.id} className="align-top">
                       <td className="border-b border-slate-100 px-3 py-3 dark:border-slate-800">
                         <div className="font-black text-slate-950 dark:text-white">{product.title}</div>
                         <div className={`mt-1 text-xs font-bold ${styles.blueText}`}>{product.recommendationText}</div>

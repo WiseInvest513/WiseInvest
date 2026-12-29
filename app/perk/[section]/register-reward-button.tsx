@@ -21,7 +21,7 @@ export function RegisterRewardButton({
 }) {
   return (
     <a
-      href={href}
+      data-perk-action="register" href={href}
       target="_blank"
       rel="noopener noreferrer"
       className={`flex-1 ${styles.primaryAction}`}

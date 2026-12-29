@@ -1,3 +1,4 @@
+import { DirectoryEvents } from "@/components/directory-events";
 import Image from "next/image";
 import Link from "next/link";
 import { WitnessEntry } from "@/components/witness-entry";
@@ -47,7 +48,7 @@ export const dynamic = "force-dynamic";
 
 function ProductVipLink({ product }: { product: Perks2Product }) {
   if (!product.vipApplyHref) return null;
-  return <Link href={product.vipApplyHref} prefetch={false} aria-label={`${VIP_JOIN_LABEL}，使用${product.title}账户申请`}
+  return <Link data-perk-action="vip" href={product.vipApplyHref} prefetch={false} aria-label={`${VIP_JOIN_LABEL}，使用${product.title}账户申请`}
     className={`${styles.vipLink} ${vipEntry.cta} ${vipEntry.motion}`}>
     <span className={vipEntry.crown} aria-hidden="true"><Crown size={14} /></span>{VIP_JOIN_LABEL}
   </Link>;
@@ -237,7 +238,7 @@ function ProductCard({
     >
       {product.tutorialLink && tutorialIsExternal && (
         <a
-          href={product.tutorialLink}
+          data-perk-action="tutorial" href={product.tutorialLink}
           target="_blank"
           rel="noopener noreferrer"
           className={learningLinkClass}
@@ -248,7 +249,7 @@ function ProductCard({
       )}
       {product.tutorialLink && !tutorialIsExternal && (
         <ProtectedContentLink
-          href={product.tutorialLink}
+          data-perk-action="tutorial" href={product.tutorialLink}
           className={learningLinkClass}
         >
           <BookOpen className="h-4 w-4" />
@@ -276,7 +277,7 @@ function ProductCard({
 
   return (
     <article
-      id={`product-${product.id}`}
+      data-perk-product={product.id} id={`product-${product.id}`}
       className={`${styles.productCard} group relative flex h-full scroll-mt-28 flex-col p-4 md:p-5 ${
         wide ? "min-h-[176px] lg:col-span-2" : "min-h-[244px]"
       }`}
@@ -471,7 +472,7 @@ function CexComparisonTable({ products }: { products: Perks2Product[] }) {
             {products.map((product) => {
               const tutorialIsExternal = product.tutorialLink ? isExternalUrl(product.tutorialLink) : false;
               return (
-                <tr key={product.id} className="align-top">
+                <tr data-perk-product={product.id} key={product.id} className="align-top">
                   <td className="border-b border-slate-100 px-3 py-3 dark:border-slate-800">
                     <div className="font-black text-slate-950 dark:text-white">{product.title}</div>
                     <div className={`${styles.blueText} mt-1 text-xs font-bold`}>{product.recommendationText}</div>
@@ -497,13 +498,13 @@ function CexComparisonTable({ products }: { products: Perks2Product[] }) {
                   <td className="border-b border-slate-100 px-3 py-3 dark:border-slate-800">
                     <div className="flex min-w-[160px] flex-col gap-2">
                       {product.tutorialLink && tutorialIsExternal && (
-                        <a href={product.tutorialLink} target="_blank" rel="noopener noreferrer" className={learningLinkClass}>
+                        <a data-perk-action="tutorial" href={product.tutorialLink} target="_blank" rel="noopener noreferrer" className={learningLinkClass}>
                           <BookOpen className="h-4 w-4" />
                           教程
                         </a>
                       )}
                       {product.tutorialLink && !tutorialIsExternal && (
-                        <ProtectedContentLink href={product.tutorialLink} className={learningLinkClass}>
+                        <ProtectedContentLink data-perk-action="tutorial" href={product.tutorialLink} className={learningLinkClass}>
                           <BookOpen className="h-4 w-4" />
                           教程
                         </ProtectedContentLink>
@@ -811,7 +812,7 @@ export default async function Perks2SectionPage(
     }));
 
   return (
-    <div className={styles.page}>
+    <div className={styles.page} data-directory="perk"><DirectoryEvents area="perk" />
       {shouldShowCexRewardDialog && <CexRewardDialog />}
       <main className={styles.frame}>
         <SectionIntro section={section} />

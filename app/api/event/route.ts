@@ -1,3 +1,4 @@
+import { directoryPayload } from "@/lib/directory-events";
 import { exchangePayload } from "@/lib/exchange-event-payload";
 
 const liveHosts = new Set(["wise-invest.org", "www.wise-invest.org"]);
@@ -46,6 +47,10 @@ function protectAddress(input: unknown): unknown {
   if (typeof input !== "string" || !URL.canParse(input)) return input;
   const url = new URL(input);
   const before = url.href;
+  if (/^\/(questions|perk)(\/|$)/.test(url.pathname)) {
+    url.search = "";
+    url.hash = "";
+  }
   url.username = "";
   url.password = "";
   if (/^\/(?:oauth|api\/auth)(?:\/|$)/i.test(url.pathname)) {
@@ -98,6 +103,10 @@ export async function POST(request: Request) {
     if (event.i !== 1 || event.u !== origin || typeof event.q !== "string" || !id.test(event.q)) return reply(400);
     const v = typeof event.v === "string" && id.test(event.v) ? event.v : undefined;
     body = JSON.stringify({ s: siteId, n: "", u: origin, q: event.q, i: 1, v });
+  } else if (/^(questions|perk)_/.test(event.n)) {
+    const payload = directoryPayload(event.n, new URL(event.u).pathname, event.p);
+    if (!payload) return reply(400);
+    body = JSON.stringify({ s: siteId, n: payload.n, u: origin + payload.path, p: payload.p });
   } else if (event.n.startsWith("exchange_")) {
     const payload = exchangePayload(event, new URL(event.u));
     if (!payload) return reply(400);

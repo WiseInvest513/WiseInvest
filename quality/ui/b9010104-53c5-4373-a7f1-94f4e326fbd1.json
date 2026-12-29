@@ -1,0 +1,50 @@
+{
+  "version": 2,
+  "skill": "3243d1a73717d0cca935384a8684a4bee9c6c3713dd6bfbbdb442869210f9410",
+  "plan": {
+    "route": "/questions",
+    "scene": "directory",
+    "reference": "app/questions/question-list.tsx",
+    "files": [
+      "app/questions/featured-questions.tsx",
+      "app/questions/page.tsx",
+      "app/questions/questions.module.css"
+    ],
+    "focus": "搜索分类后恢复原精选问答和关键词双栏，原问题和简答占首位。",
+    "action": "原答案后跟一到两个上下文动作，查询工具开新页、教程同页，搜索先见对应简答。",
+    "palette": "保留原问题墨色、正文浅墨、动作蓝和类别图标配色，沿用同一浅深模式。",
+    "artwork": "用原有列表图标栏，额度与财报分别用清单和日程图标。",
+    "mobile": "390 与 320 维持图标靠标题、正文占满宽度、操作按链接完整换行，首页不再加一块导航。",
+    "secondReference": "app/questions/question-search.tsx"
+  },
+  "observations": {
+    "hierarchy": "分类线下直接进入精选问答与关键词速查，首条 ETF 选购问题下依次展示答案、对比和查溢价两个动作，取消独立导航区。",
+    "colors": "浅色面板沿用墨色标题和蓝色链接，等待深色主题稳定后手机问题标题颜色为 rgb(231,233,237)，首项分类选择清晰。",
+    "graphics": "原有饼图和交易柱形图保留，恢复申购与财报日历分别沿用图标列展示清单和日历。",
+    "responsive": "桌面1440像素恢复原有双栏，390和320像素单列先显示问题列表，标题自然换行，两个动作并排不遮挡。",
+    "interaction": "桌面和手机各点击六个分散链接再搜索对应完整问题，命中结果首项回答并提供原目标，回车只发一条目标事件。",
+    "comparison": "对照原列表与搜索控件，保留简答和原操作位置，撤掉原六格首屏区域，在相近答案后提供延伸阅读。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 880,
+      "hash": "962680a897e5c61211458ff1e95239f2e927eaa882c97f0fb84344d180551056"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 880,
+      "hash": "0c03617ab36a6f566af12e9876dcabf303fb4af3a15a51258cf17ccb84e82758"
+    },
+    "dark": {
+      "width": 320,
+      "height": 880,
+      "hash": "d556715f412dbd474bc28acc389404c0797873f0fb24470d41837eb5331bf909"
+    }
+  },
+  "files": {
+    "app/questions/featured-questions.tsx": "3f49b6e2a2ebaed1b25e760833b57a8c48253fa143368412a72d47522e142b57",
+    "app/questions/page.tsx": "c0cfb0a5d16dc0d8546fb637b4328372f883636cb552393ae06521bc4b033d00",
+    "app/questions/questions.module.css": "673e3fa08d4126cd528c725b503fd6b38382d16161f6de22b28f888256fd1623"
+  }
+}

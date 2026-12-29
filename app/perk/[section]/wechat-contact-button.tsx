@@ -30,7 +30,7 @@ export function WechatContactButton({
 
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className={className}>
+      <button data-perk-action="contact" type="button" onClick={() => setOpen(true)} className={className}>
         {children}
       </button>
 

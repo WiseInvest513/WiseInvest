@@ -257,20 +257,41 @@ test('each featured question has a visible answer and a crawlable destination ma
   }
   const rows = [...home.matchAll(/<article data-domain="([^"]+)"[^>]*>(.*?)<\/article>/gs)];
   const schema = JSON.parse(home.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
-  assert.equal(rows.length, featuredQuestions.length);
+  const actions = load('lib/question-shortcuts.ts').questionShortcuts('');
+  assert.equal(rows.length, featuredQuestions.length + 2);
+  assert.doesNotMatch(home, /aria-label="问题直达"/);
+  assert.equal((home.match(/data-quick="/g) ?? []).length, actions.length);
+  for (const action of actions) {
+    assert.equal((home.match(new RegExp('data-quick="' + action.id + '"', 'g')) ?? []).length, 1);
+    assert.equal(rows.map(row => row[2]).join('').split('href="' + action.href.replaceAll('&','&amp;') + '"').length, 2);
+    const matches = await render({ q: action.question });
+    assert.equal(matches.match(/data-quick="([^"]+)"/)?.[1], action.id);
+    assert.match(matches, /aria-label="匹配的问答"/);
+  }
   const urls = new Set(load('app/sitemap.ts').default().map(row => row.url));
   const entries = schema.mainEntity.itemListElement;
   assert.equal(entries.length, rows.length);
-  featuredQuestions.forEach(({ term, question, answer, link, href }, i) => {
+  let previous = -1;
+  featuredQuestions.forEach(({ term, question, answer, link, href }) => {
+    const i = rows.findIndex(row => row[2].includes(question));
+    assert.ok(i > previous);
+    previous = i;
     const [,domain, body] = rows[i];
     assert.equal(directory.terms.get(term).domain, domain);
     assert.ok(body.includes(question) && body.includes(answer) && body.includes(link));
     assert.ok(body.includes('href="' + href + '"'));
-    assert.doesNotMatch(body, /href="[^"]*\?/);
+    assert.doesNotMatch(body, /href="\/[^"]*\?/);
     assert.equal(entries[i].name, question);
     assert.equal(entries[i].url, siteConfig.url(href));
     assert.ok(urls.has(entries[i].url), href);
   });
+  for (const id of ['limits','earnings']) {
+    const action = actions.find(a => a.id === id);
+    const i = rows.findIndex(row => row[2].includes(action.question));
+    assert.ok(i >= 0 && rows[i][2].includes(action.answer));
+    assert.equal(entries[i].name, action.question);
+    assert.equal(entries[i].url, action.href);
+  }
   assert.match(home, /关键词速查/);
   assert.match(home, /查找平台/);
 });

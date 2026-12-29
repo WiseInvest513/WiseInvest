@@ -1,0 +1,50 @@
+{
+  "version": 2,
+  "skill": "3243d1a73717d0cca935384a8684a4bee9c6c3713dd6bfbbdb442869210f9410",
+  "plan": {
+    "route": "/questions",
+    "scene": "directory",
+    "reference": "app/questions/featured-questions.tsx",
+    "files": [
+      "app/questions/page.tsx",
+      "app/questions/questions.module.css",
+      "components/directory-events.tsx"
+    ],
+    "focus": "问答中心搜索和分类之后按工具查询、站内教程提供六项直达，搜索只展示匹配项。",
+    "action": "读者查询纳指 ETF 溢价率直接到 WiseTicks 排行；券商查询到原有费率对照文章，导航可返回。",
+    "palette": "沿用浅蓝图标、深墨文字和主题基底，入口低于搜索主操作。",
+    "artwork": "站外查询用外跳小箭头，站内阅读用书本标识，不新增封面。",
+    "mobile": "390 和 320 下保留搜索首位，常用入口两组换行，长字不截断，下方继续原问答。",
+    "secondReference": "app/questions/question-list.tsx"
+  },
+  "observations": {
+    "hierarchy": "问答中心标题、搜索和分类在前，六个具体问题在精选问答上方；首条查溢价率清晰可见。",
+    "colors": "白色面板内以深墨问题和蓝色动作区分层级，320px 深色手机下以浅蓝动作和灰白标题保持对比。",
+    "graphics": "WiseTicks 三项外跳箭头向右上，三项站内教程箭头向右。沿用书本图标，目录未增加装饰封面。",
+    "responsive": "1440px 三列两排，390px 和 320px 手机宽度均为六行，完整显示 ChatGPT 订阅、币安补绑等问句，页面宽度未溢出。",
+    "interaction": "六个入口各触发一条独立事件，真实输入纳指ETF溢价率返回查询工具，空结果可区分，直接带查询参数未记录搜索。",
+    "comparison": "与原精选问答和问题列表相比，保留简答正文与阅读入口，直达区只放完整问句和对应操作，减少查行情前的步骤。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "hash": "2af34dee8cee915e4bf6929de24634a68e3e261c54a5789c6402580919dd45ca"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 900,
+      "hash": "9f01aabd353b0fe272941a57379bc6d5cdd38b20281334651bfdd0af3916d035"
+    },
+    "dark": {
+      "width": 320,
+      "height": 900,
+      "hash": "b536bf7b825064a9e4deee52ccdfb19b763f7f0dff62c81049e4a54ca1059db3"
+    }
+  },
+  "files": {
+    "app/questions/page.tsx": "0b1521b5bb09253374433b657a3ef891da29ee9b63ed921e6dcac38b315e06f0",
+    "app/questions/questions.module.css": "02f901744e035ca7f5ee8f41c139276a8e61dbb15104a4796dd8993175ee2ef4",
+    "components/directory-events.tsx": "a1075f1c929b6b71d4bd80d84f46df5f914df651c4ec55047b7e1d9ed37a0636"
+  }
+}

@@ -238,3 +238,21 @@
 @media(pointer:coarse) {
   .page :is(button,.tiles a,.domains a,.words a,.filters a,.pager a,.answer a,.intro a,.heading a,.extra a,.back) { min-height: 44px; }
 }
+
+/* Keep the original question row clickable. Related actions are sibling links. */
+.answerActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+.highlight { position: relative; }
+.answerActions a:first-child::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
+.answerActions a + a { position: relative; z-index: 1; }
+.answerActions a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.matched { margin-bottom: 18px; }
+.matched > article:first-child { border-top: 0; }
+@media(max-width:760px) {
+  .answerActions { grid-column: 1 / -1; gap: 3px 16px; }
+  .answerActions a { min-height: 32px; }
+}

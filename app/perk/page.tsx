@@ -1,3 +1,4 @@
+import { DirectoryEvents } from "@/components/directory-events";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -109,7 +110,7 @@ export default function PerkPage() {
 
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(perkJsonLd) }} />
-    <div className={styles.page}>
+    <div className={styles.page} data-directory="perk"><DirectoryEvents area="perk" />
       <div className={styles.container}>
         <h1 className={styles.srOnly}>Wise 福利中心</h1>
 

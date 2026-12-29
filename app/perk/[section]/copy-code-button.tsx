@@ -1,5 +1,6 @@
 "use client";
 
+import { sendProduct } from "@/lib/directory-events";
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
 import styles from "./section-intro.module.css";
@@ -7,7 +8,9 @@ import styles from "./section-intro.module.css";
 export function CopyCodeButton({ code, compact = false }: { code: string; compact?: boolean }) {
   const [copied, setCopied] = useState(false);
 
-  const handleCopy = async () => {
+  const handleCopy = async (event: React.MouseEvent<HTMLButtonElement>) => {
+    const button = event.currentTarget;
+    const trusted = event.nativeEvent.isTrusted;
     try {
       if (navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(code);
@@ -22,9 +25,12 @@ export function CopyCodeButton({ code, compact = false }: { code: string; compac
       textarea.style.left = "-9999px";
       document.body.appendChild(textarea);
       textarea.select();
-      document.execCommand("copy");
-      document.body.removeChild(textarea);
+      try {
+        if (!document.execCommand("copy")) return;
+      } catch { return; }
+      finally { textarea.remove(); }
     }
+    if (trusted) sendProduct(button, "copy");
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1600);
   };

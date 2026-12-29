@@ -1,0 +1,64 @@
+{
+  "version": 2,
+  "skill": "3243d1a73717d0cca935384a8684a4bee9c6c3713dd6bfbbdb442869210f9410",
+  "plan": {
+    "route": "/perk/crypto",
+    "scene": "benefits",
+    "reference": "app/perk/[section]/section-intro.module.css",
+    "files": [
+      "app/perk/[section]/cex-comparison-dialog.tsx",
+      "app/perk/[section]/copy-code-button.tsx",
+      "app/perk/[section]/page.tsx",
+      "app/perk/[section]/register-reward-button.tsx",
+      "app/perk/[section]/wechat-contact-button.tsx",
+      "app/perk/overview-controls.tsx",
+      "app/perk/page.tsx",
+      "app/questions/featured-questions.tsx",
+      "app/questions/layout.tsx",
+      "app/questions/question-search.tsx"
+    ],
+    "focus": "保持福利目录及交易所卡片原状，区分对比弹窗和卡片的可操作入口。",
+    "action": "复制成功后记录真实动作，注册外跳仅记录点击，保留用户选择，问答只在主动筛选后统计。",
+    "palette": "沿用原浅色卡面、蓝色操作和深色变量，不添加装饰和额外提示。",
+    "artwork": "保留平台 Logo、复制图标和教程图标，所有事件标识仅留在内部属性。",
+    "mobile": "手机 390 和 320 保持已存在的品牌、福利、操作次序，主站同一代理收集脱敏事件。",
+    "secondReference": "app/questions/question-list.tsx"
+  },
+  "observations": {
+    "hierarchy": "加密福利进入 Bitget 产品后邀请码、手续费返佣和注册操作沿用原有层次，问答页搜索之后才记录命中。",
+    "colors": "浅色时注册为蓝色、原有返佣为红色；窄屏深色保持深底、浅色按钮文案。",
+    "graphics": "交易所图标及原有复制按钮保留，未新增视觉提示或可见控件。",
+    "responsive": "在1440、390和320三种宽度下滚动定位到Bitget，手机保留单列按钮和卡片，实测没有整页横向滚动。",
+    "interaction": "移动及桌面点击各交易所教程和注册、复制按钮；对比行记录与卡片分开，弹窗加载无事件，手动模拟复制失败不新增成功事件。",
+    "comparison": "同原交易所卡片与原问题列表视觉结构，新增统计属性不占尺寸，移动端仍然是先学习、注册再申请VIP。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "hash": "0c6b7700a35a43217e377c46f6049623a3e2f1c9496fa2c233b9a1bd5094c4a1"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 900,
+      "hash": "024d2d1db10c1eee400978e9a1db123f977e4940af6ad47d6f37571b117cd500"
+    },
+    "dark": {
+      "width": 320,
+      "height": 900,
+      "hash": "917dee956a576f0b7058dbab2a788639c7d358179f935b542e709621488049eb"
+    }
+  },
+  "files": {
+    "app/perk/[section]/cex-comparison-dialog.tsx": "8f72d4ecd328314f4502d2643fff79066cd336e368a3a7312765b3988f7a80a7",
+    "app/perk/[section]/copy-code-button.tsx": "c4d9fba399ac887074abfa5581657b76131ec2acd6a3f493a466e57286118bbb",
+    "app/perk/[section]/page.tsx": "ceb976e3762749c08e758859299a1f5a0114300d1324124b8550140b69462209",
+    "app/perk/[section]/register-reward-button.tsx": "dadbca60628b597facee3a3546586b693a501581ec0322ff9d36527f5446f6f3",
+    "app/perk/[section]/wechat-contact-button.tsx": "aa7fd3f42d50ffe7a2bf9ff534d2cb60b0d5ce9707644b2d923766033ba8e577",
+    "app/perk/overview-controls.tsx": "792e84079fbfe354b40a86b084a3815a6b921698e422c1d17ac12ec29f2be390",
+    "app/perk/page.tsx": "8f2c62eb9a69d0077ce4a4977f815f9134106cbf5a3a93791dc491137319a20f",
+    "app/questions/featured-questions.tsx": "0973e1240e0a2db546dd021670f70ab4bf877b87356f2e1d451d0fb921828545",
+    "app/questions/layout.tsx": "0fbb08bcbcf95af3b62bbb1e53f2bbac4f158e1713d89a41f549d8354d904e4f",
+    "app/questions/question-search.tsx": "fd50b45dc4b476618305aaa4940e736d7c3c60c0af7a147a873534bc7bb4ac2e"
+  }
+}
