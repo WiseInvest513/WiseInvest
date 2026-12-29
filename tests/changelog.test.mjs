@@ -121,3 +121,26 @@ test('十二月下旬各日更新的文章、工具和项目入口与站点地�
     }
   }
 });
+
+test('WiseTicks 历史按实际日期补入，主站旧版本、同日次序和工具链接保留', async () => {
+  const { getTicksHref } = load('lib/home-journeys.ts');
+  const display = changelogEntries.filter(entry => entry.date <= '2026-12-29' && entry.date >= '2026-12-04');
+  const records = display.filter(entry => entry.slug === entry.date + '-wiseticks');
+  assert.deepEqual(records.map(row => row.date.slice(-2)), ['29','28','27','25','23','22','20','14','09','07','06','04']);
+  assert.equal(display.find(row => row.version === '1.16.0').slug, '2026-12-29-questions-and-perks');
+  assert.equal(display.find(row => row.version === '1.13.1').slug, '2026-12-19-wiseticks-sources');
+  const compare = new Intl.Collator('en', {numeric:true});
+  for (let i=1;i<display.length;i++) assert.ok(compare.compare(display[i-1].version,display[i].version)>0,display[i].version);
+  const paths = new Set();
+  for (const entry of records) {
+    assert.equal(entry.track,'maintenance');
+    const html = renderToStaticMarkup(await detail.default({ params: Promise.resolve({ slug: entry.slug }) }));
+    assert.ok(html.includes('WiseTicks · '));
+    for (const {link} of entry.changes) if (link) {
+      assert.equal(new URL(link.href).origin,new URL(getTicksHref('/')).origin);
+      assert.ok(html.includes('href="' + link.href.replaceAll('&','&amp;') + '"'),link.href);
+      paths.add(new URL(link.href).pathname);
+    }
+  }
+  for (const target of ['/etf/513300','/today/qdii-limits','/stocks/earnings','/stocks/companies/NVDA','/crypto/btc','/ipo/history','/stocks/macro']) assert.ok(paths.has(target),target);
+});

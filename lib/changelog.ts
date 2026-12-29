@@ -3,8 +3,8 @@ import { getTicksHref } from "./home-journeys";
 
 export const CHANGELOG_PATH = "/changelog";
 
-// Through f746ea2b. First-parent, non-merge commits since 2026-01-01 in Beijing time.
-export const changelogCommitSnapshot = { count: 408, through: "2026-12-29" };
+// Through c7178115. First-parent, non-merge commits since 2026-01-01 in Beijing time.
+export const changelogCommitSnapshot = { count: 409, through: "2026-12-29" };
 
 export const changelogLabels = {
   site: "主站改版",
@@ -41,6 +41,8 @@ type ChangelogEntry = {
   navigationTitle: string;
   version: string;
   track: ChangelogTrack;
+  // Opt in at publication only. Maintenance, backfills and this rollout stay silent.
+  notice?: { important: true; site: "invest" | "ticks"; publishedAt: string };
   summary: string;
   changes: { type: ChangelogType; title: string; description: string; link?: { href: string; label: string } }[];
 };
@@ -56,8 +58,24 @@ export function formatChangelogDate(date: string, includeYear = true) {
 
 // The January launch is v1.0.0. The other display versions organize the public changelog.
 // Increment the minor number for a selected milestone and the patch number for a maintenance release.
+// A fourth component inserts a historical maintenance patch between published versions without renumbering them.
 // Keep records in reverse date order. Dates and commits describe the work, not deployment timestamps.
 export const changelogEntries: readonly ChangelogEntry[] = [
+  {
+    slug: "2026-12-29-version-inbox",
+    date: "2026-12-29",
+    kind: "account",
+    title: "两站的重要版本提醒统一放进 Wise ID 站内信",
+    navigationTitle: "双站重要版本提醒",
+    version: "1.16.1",
+    track: "maintenance",
+    summary: "从下一次重要版本发布开始，所有 Wise ID 账号都能在站内信查看提醒，无需关注特定主题。普通维护继续记在更新历史，本次及更早的版本不补发。",
+    changes: [
+      { type: "feature", title: "两个网站共用一个收件箱", description: "登录后从个人中心打开站内信，查看 Wise Invest 和 WiseTicks 最近 30 天的重要版本。点开消息可以阅读对应版本的更新说明。", link: { href: "/account?panel=inbox", label: "打开站内信" } },
+      { type: "improvement", title: "沿用已有的静音和已读设置", description: "如果已关闭未读提醒，站内信仍保留消息，但不显示未读数量。可以逐条阅读或选择“全部已读”。" },
+      { type: "improvement", title: "日常维护按日期回查", description: "更新历史补充了 WiseTicks 的行情、财报、基金和新股工具变化。普通维护和补登的历史版本不会触发站内提醒。", link: { href: "/changelog/2026-12-29-wiseticks", label: "查看 WiseTicks 工具更新" } },
+    ],
+  },
   {
     slug: "2026-12-29-questions-and-perks",
     date: "2026-12-29",
@@ -75,6 +93,22 @@ export const changelogEntries: readonly ChangelogEntry[] = [
     ],
   },
   {
+    slug: "2026-12-29-wiseticks",
+    date: "2026-12-29",
+    kind: "learning",
+    title: "WiseTicks · ETF 折溢价可以查同组、估价差、看历史",
+    navigationTitle: "WiseTicks · ETF 折溢价对照",
+    version: "1.15.7",
+    track: "maintenance",
+    summary: "在场内 ETF 详情首屏看折溢价和参考日期，再比较同指数产品，或查看过去的收盘记录。",
+    changes: [
+      { type: "improvement", title: "先核对价格和参考值的日期", description: "电脑端详情页在首屏展示已有折溢价。价格与参考值来自不同日期时，会标明跨日参考。", link: { href: getTicksHref("/etf/513300"), label: "查看 513300" } },
+      { type: "feature", title: "同一笔预算能差多少", description: "在同指数、同日期、同口径的产品中查看组内差距。以总支出 1 万元估算折价或溢价金额，未计手续费。", link: { href: getTicksHref("/etf?sort=premium&direction=desc"), label: "查看折溢价排行" } },
+      { type: "feature", title: "把今天的数字放回历史里看", description: "打开“表现与历史”，用同日收盘价和净值查看近 30、90 个交易日的有效样本。样本不足时不计算均值和分位。", link: { href: getTicksHref("/etf/159941"), label: "查看 ETF 详情" } },
+      { type: "improvement", title: "区分打开页面和主动查询", description: "从 Wise Invest 的教程或问答进入工具后，页面到达、有效查询、对比和查看历史分别统计。来源只使用预设分类，不带原站搜索词。" },
+    ],
+  },
+  {
     slug: "2026-12-28-mcp-market-briefing",
     date: "2026-12-28",
     kind: "learning",
@@ -85,6 +119,34 @@ export const changelogEntries: readonly ChangelogEntry[] = [
     summary: "在接入 Wise Invest MCP 的 AI 客户端里，可以按日期把财经日程、相关快讯和市场手记放在一起查。",
     changes: [
       { type: "feature", title: "按日期核对市场消息", description: "例如问“今天有哪些重要经济数据？有没有相关快讯和手记？”可以对照事件时间、消息发布时间和原文，分清哪些数据已经公布。", link: { href: "/mcp#setup", label: "查看 MCP 接入教程" } },
+    ],
+  },
+  {
+    slug: "2026-12-28-wiseticks",
+    date: "2026-12-28",
+    kind: "learning",
+    title: "WiseTicks · 逐只核对代销额度，区分财报数据来源",
+    navigationTitle: "WiseTicks · 额度与财报来源",
+    version: "1.15.5.2",
+    track: "maintenance",
+    summary: "一批额度记录里有新有旧时，按基金代码逐只核对。财报日历保留不同来源各自的采集时间。",
+    changes: [
+      { type: "fix", title: "部分基金没有新记录时保留可核对的值", description: "保留已更新的基金额度。部分或整组数据过期时，按代码逐只比对同一代销渠道的存档，历史金额保留原日期。", link: { href: getTicksHref("/today/qdii-limits"), label: "查询代销额度" } },
+      { type: "improvement", title: "财报备用记录保留原始时间", description: "核对备用记录的来源和日期，优先使用有效的主来源。使用备用记录时，仍按实际取得数据的时间判断新旧。", link: { href: getTicksHref("/stocks/earnings"), label: "查看财报日历" } },
+    ],
+  },
+  {
+    slug: "2026-12-27-wiseticks",
+    date: "2026-12-27",
+    kind: "learning",
+    title: "WiseTicks · 财报日历区分暂无安排和数据待更新",
+    navigationTitle: "WiseTicks · 财报缺项提示",
+    version: "1.15.5.1",
+    track: "maintenance",
+    summary: "财报日程按日期保留有效记录，申购额度总览也更严格地区分不同渠道和工作日。",
+    changes: [
+      { type: "fix", title: "分清哪一天还在等数据", description: "日历分别提示未取得、待更新或使用存档的日期。保留各日已有的有效记录，预计公布时间和实际业绩分开核对。", link: { href: getTicksHref("/stocks/earnings"), label: "查看财报日程" } },
+      { type: "fix", title: "回看额度时核对渠道和工作日", description: "仅当同渠道的前一工作日存档完整、时间较新时，才用它补充额度总览。", link: { href: getTicksHref("/today/qdii-limits"), label: "查看额度总览" } },
     ],
   },
   {
@@ -117,6 +179,21 @@ export const changelogEntries: readonly ChangelogEntry[] = [
     ],
   },
   {
+    slug: "2026-12-25-wiseticks",
+    date: "2026-12-25",
+    kind: "learning",
+    title: "WiseTicks · 用指数简称找 ETF，按变化类型查申购额度",
+    navigationTitle: "WiseTicks · 指数筛选与额度变化",
+    version: "1.15.3.1",
+    track: "maintenance",
+    summary: "场内 ETF 支持用常见指数简称搜索，场外额度记录可以按时间和调整方向筛选。",
+    changes: [
+      { type: "feature", title: "搜“纳指”或“标普”找同类产品", description: "可以用指数简称和快捷选项筛选 ETF。查看折溢价排行时，按相同指数与报价、参考值日期分组。", link: { href: getTicksHref("/etf"), label: "筛选场内 ETF" } },
+      { type: "feature", title: "只看恢复申购或调整限额的产品", description: "可以筛选恢复、暂停、提高或降低额度的记录。遇到代销信息不全时，保留已核实的工作日记录和对应日期。", link: { href: getTicksHref("/today/qdii-limits?history=changes"), label: "筛选额度变化" } },
+      { type: "improvement", title: "查到有效结果才计入统计", description: "主动搜索或筛选后查到有效的新数据，才计为查询成功。仅打开页面或没有匹配结果时不计入。", link: { href: getTicksHref("/tools?view=query&kind=etfs"), label: "打开查询工具" } },
+    ],
+  },
+  {
     slug: "2026-12-25-qdii-changes",
     date: "2026-12-25",
     kind: "learning",
@@ -144,6 +221,20 @@ export const changelogEntries: readonly ChangelogEntry[] = [
     ],
   },
   {
+    slug: "2026-12-23-wiseticks",
+    date: "2026-12-23",
+    kind: "learning",
+    title: "WiseTicks · 查 QDII 额度变更和基金公告，回看历史新股",
+    navigationTitle: "WiseTicks · 额度公告与新股存档",
+    version: "1.15.1.1",
+    track: "maintenance",
+    summary: "在额度查询页核对变化日期和基金公告，过去发行的新股也能从原入口回查。",
+    changes: [
+      { type: "feature", title: "从变化记录查到公告", description: "核对基金代码、变化前后的额度和记录日期。提供公告入口的产品可以继续查生效时间和适用渠道。", link: { href: getTicksHref("/today/qdii-limits"), label: "查询 QDII 额度" } },
+      { type: "fix", title: "保留历史发行页", description: "从新股历史回到已收录的发行资料。上市日期还未核实的记录会与已确认的上市安排区分。", link: { href: getTicksHref("/ipo/history"), label: "回看新股历史" } },
+    ],
+  },
+  {
     slug: "2026-12-23-etf-and-market-data",
     date: "2026-12-23",
     kind: "learning",
@@ -155,6 +246,19 @@ export const changelogEntries: readonly ChangelogEntry[] = [
     changes: [
       { type: "feature", title: "读到限购时直接查额度", description: "纳指投资和 QDII 溢价教程在相关段落加入 WiseTicks 查询入口，方便一边看说明一边核对产品。", link: { href: getArticleRoute({ id: "nasdaq-investment-guide" }), label: "打开纳指投资教程" } },
       { type: "feature", title: "公布值和预期相差多少", description: "相关手记把前值、市场预期和公布值按指标并排列出，尚未公布或有待核实的数字单独标明。", link: { href: "/daily", label: "查看市场手记" } },
+    ],
+  },
+  {
+    slug: "2026-12-22-wiseticks",
+    date: "2026-12-22",
+    kind: "learning",
+    title: "WiseTicks · 区分工具页直接访问和实际互动",
+    navigationTitle: "WiseTicks · 访问与互动统计",
+    version: "1.15.0.1",
+    track: "maintenance",
+    summary: "直接打开公共工具页和进入页面后实际操作可以分开统计。",
+    changes: [
+      { type: "improvement", title: "补齐从外部打开工具的访问统计", description: "改进直接访问和站内切换的统计，排除账户、登录和授权回调等页面。", link: { href: getTicksHref("/tools"), label: "查看投资工具" } },
     ],
   },
   {
@@ -172,6 +276,23 @@ export const changelogEntries: readonly ChangelogEntry[] = [
       { type: "fix", title: "邀请码可以直接复制", description: "修复部分教程只显示文字、没有复制按钮的问题。Gate 保留邀请码和站内注册指引。Bybit 教程补充了老账户的补填条件，Gate 教程说明了交易所与卡片如何分别记录邀请关系。", link: { href: "/platforms/questions", label: "按品牌查问答" } },
       { type: "improvement", title: "区分当期福利和已结束的活动", description: "财富中心集中展示致富证券与海妖的合作条件。致富证券可按入金档位核对迎新券，海妖的注册任务与 VIP 申请分开说明。已结束的 12 月抽奖和交易赛保留规则供参与者回查。", link: { href: "/wealth", label: "查看财富中心" } },
       { type: "improvement", title: "分开统计复制和注册点击", description: "复制邀请码成功、点击外部注册链接分别计数。两种操作都不计作注册成功。首次互动和原来的页面浏览关联，减少重复统计。" },
+    ],
+  },
+  {
+    slug: "2026-12-20-wiseticks",
+    date: "2026-12-20",
+    kind: "learning",
+    title: "WiseTicks · 公司和加密资产有了独立网址，财报海报支持复制",
+    navigationTitle: "WiseTicks · 独立详情与财报海报",
+    version: "1.14.1",
+    track: "maintenance",
+    summary: "可以分享具体公司和加密资产的详情页，查看财报日历时也能复制海报、核对缺失日程。",
+    changes: [
+      { type: "feature", title: "给美股公司资料一个独立网址", description: "从行情进入详情后，可以直接保存或发送该页网址。重新打开时直接查看对应公司。", link: { href: getTicksHref("/stocks/companies/NVDA"), label: "查看英伟达" } },
+      { type: "feature", title: "直接打开比特币详情", description: "比特币和以太坊分别有独立页面，可以按资产回查资料。", link: { href: getTicksHref("/crypto/btc"), label: "查看比特币" } },
+      { type: "fix", title: "日历标出资料来源和缺失日期", description: "公开日历可以直接打开。财报日程有缺项时优先检查缺失日期，并在使用临时存档时说明来源。", link: { href: getTicksHref("/stocks/earnings"), label: "核对日程" } },
+      { type: "feature", title: "把财报海报粘贴到聊天里", description: "生成海报后点“复制图片”。浏览器不支持剪贴板操作时，仍可下载 PNG。", link: { href: getTicksHref("/stocks/earnings"), label: "打开财报海报工具" } },
+      { type: "improvement", title: "分开统计工具操作", description: "打开查询、对比或成本工具，与切换查询方式、请求导出表格分别统计。" },
     ],
   },
   {
@@ -291,6 +412,20 @@ export const changelogEntries: readonly ChangelogEntry[] = [
     ],
   },
   {
+    slug: "2026-12-14-wiseticks",
+    date: "2026-12-14",
+    kind: "learning",
+    title: "WiseTicks · 手机先看 ETF 折溢价和日期，财报页先看日程",
+    navigationTitle: "WiseTicks · 手机行情与财报首屏",
+    version: "1.10.1",
+    track: "maintenance",
+    summary: "手机打开基金列表时优先展示产品及关键数值。直达财报日历时可以先读日程摘要。",
+    changes: [
+      { type: "improvement", title: "在手机首屏核对参考日期", description: "额度页优先展示产品、额度和状态。场内 ETF 页面先显示参考折溢价，详情首屏同时标出价格与净值日期。", link: { href: getTicksHref("/etf"), label: "查看场内 ETF" } },
+      { type: "improvement", title: "先显示财报日程", description: "打开财报日历时先显示已有的日程摘要，复盘和海报预览等内容按需加载。", link: { href: getTicksHref("/stocks/earnings"), label: "打开财报日历" } },
+    ],
+  },
+  {
     slug: "2026-12-14-product-comparison-and-guides",
     date: "2026-12-14",
     kind: "learning",
@@ -384,6 +519,20 @@ export const changelogEntries: readonly ChangelogEntry[] = [
   },
   // cf51839, 8fe5efc
   {
+    slug: "2026-12-09-wiseticks",
+    date: "2026-12-09",
+    kind: "learning",
+    title: "WiseTicks · 行情栏更紧凑，常用资产有了识别图标",
+    navigationTitle: "WiseTicks · 行情栏与资产资料",
+    version: "1.6.1",
+    track: "maintenance",
+    summary: "页面顶部的行情栏减少占用空间，加密资产的行情与相关资料也能接着查阅。",
+    changes: [
+      { type: "improvement", title: "沿行情栏找常看的资产", description: "行情栏加入更易辨认的图标，点开指数或公司可以继续查看资料。", link: { href: getTicksHref("/indices"), label: "打开市场总览" } },
+      { type: "feature", title: "从市场行情查看资产资料", description: "在加密行情中可以查看衍生品指标。合约学习页也增加了配合历史行情的图表练习。", link: { href: getTicksHref("/learn/futures"), label: "查看合约练习" } },
+    ],
+  },
+  {
     slug: "2026-12-07-article-links-and-research",
     date: "2026-12-07",
     kind: "learning",
@@ -399,6 +548,46 @@ export const changelogEntries: readonly ChangelogEntry[] = [
     ],
   },
   // 21f15dc
+  {
+    slug: "2026-12-07-wiseticks",
+    date: "2026-12-07",
+    kind: "learning",
+    title: "WiseTicks · 取消自动群聊邀请",
+    navigationTitle: "WiseTicks · 取消自动群聊弹窗",
+    version: "1.5.3",
+    track: "maintenance",
+    summary: "进入、刷新或切换页面时不再自动弹出加入群聊的提示。",
+    changes: [
+      { type: "removal", title: "需要时再打开群聊二维码", description: "通过“加入群聊”手动打开面板，风险提示和账户登录入口照常保留。", link: { href: getTicksHref("/"), label: "打开 WiseTicks" } },
+    ],
+  },
+  {
+    slug: "2026-12-06-wiseticks",
+    date: "2026-12-06",
+    kind: "learning",
+    title: "WiseTicks · 美国经济数据日历上线",
+    navigationTitle: "WiseTicks · 美国经济数据日历",
+    version: "1.5.2",
+    track: "maintenance",
+    summary: "按日期查看美国经济指标的发布安排，核对预期、公布结果和历史数据。",
+    changes: [
+      { type: "feature", title: "按北京时间查看数据发布安排", description: "在宏观日历中选择日期和指标，打开详情查看已收录的数值与历史记录。", link: { href: getTicksHref("/stocks/macro"), label: "查看美国经济日历" } },
+    ],
+  },
+  {
+    slug: "2026-12-04-wiseticks",
+    date: "2026-12-04",
+    kind: "learning",
+    title: "WiseTicks · 基金、美股、加密行情和学习工具汇入同一站点",
+    navigationTitle: "WiseTicks · 统一行情与工具",
+    version: "1.5.1",
+    track: "maintenance",
+    summary: "原有基金入口继续可用，首页开始统一提供 ETF、美股、加密资产和学习工具导航。",
+    changes: [
+      { type: "release", title: "从同一个首页进入各类市场", description: "从首页进入基金、美股和加密行情，在不同市场之间切换。", link: { href: getTicksHref("/"), label: "打开 WiseTicks 首页" } },
+      { type: "feature", title: "对照场内和场外两种买入方式", description: "在购买路径页比较场内 ETF 和场外基金，接着查额度、费率与成本。", link: { href: getTicksHref("/guide"), label: "查看购买路径" } },
+    ],
+  },
   {
     slug: "2026-11-05-article-library-redesign",
     date: "2026-11-05",

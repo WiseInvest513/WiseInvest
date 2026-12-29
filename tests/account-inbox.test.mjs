@@ -86,3 +86,82 @@ test("a Web3 guide has a publication window, not a campaign deadline", () => {
   assert.equal(guide(get("2026-12-14")).kind, "新指南");
   assert.equal(guide(get("2027-01-15")), undefined);
 });
+
+const changelog = load('lib/changelog.ts');
+const boundary = changelog.changelogEntries.find(r => r.slug === '2026-12-29-version-inbox');
+const publishedAt = '2027-01-02T09:30:00+08:00';
+const futureNow = new Date(publishedAt);
+const example = site => ({
+  ...boundary, slug: '2027-01-02-' + site, date: '2027-01-02', title: site + ' test',
+  notice: { site, important: true, publishedAt }, changes: [{link:{href:'https://foreign.invalid/'}}],
+});
+const futureInbox = entries => createTsLoader({
+  './changelog': { ...changelog, changelogEntries: entries },
+})('lib/account-inbox.ts').getInbox;
+
+test('only opted-in releases after the rollout are shown, without following, for 30 days', () => {
+  assert.ok(boundary);
+  const start = changelog.changelogEntries.indexOf(boundary);
+  assert.ok(changelog.changelogEntries.slice(start).every(r=>!r.notice));
+  assert.equal(getInbox([],[],[],new Set(),false,new Date('2026-12-29T23:59:59+08:00')).messages.length,0);
+  const invest = example('invest'), ticks = example('ticks');
+  const mock = futureInbox([invest, ticks, {...ticks}, {...invest,slug:'2027-01-02-ordinary',notice:undefined},
+    {...invest,slug:'2027-01-02-../wrong'}, example('foreign'),
+    {...invest,slug:'2027-01-02-false',notice:{...invest.notice,important:false}},
+    {...invest,slug:'2027-01-02-old',notice:{...invest.notice,publishedAt:'2026-12-29T09:30:00+08:00'}},
+    boundary,{...invest,slug:'2027-01-02-backfill'}]);
+  const read = (when,muted=false)=>mock([],[],[],new Set(),muted,when);
+  assert.equal(read(new Date(+futureNow-1)).unread,0);
+  assert.equal(read(futureNow).unread,2);
+  assert.deepEqual(read(futureNow).messages.map(m=>[m.key,m.href]),[
+    ['release:invest:2027-01-02-invest','/changelog/2027-01-02-invest'],
+    ['release:ticks:2027-01-02-ticks','/changelog/2027-01-02-ticks'],
+  ]);
+  assert.equal(read(futureNow,true).unread,0);
+  assert.deepEqual(read(futureNow,true).messages,read(futureNow).messages);
+  assert.equal(read(new Date(+futureNow+30*86400000-1)).unread,2);
+  assert.equal(read(new Date(+futureNow+30*86400000)).unread,0);
+  assert.equal(futureInbox([invest])([],[],[],new Set(),false,futureNow).messages.length,0);
+});
+
+test('release inbox is pull-only, authenticated and scoped to the current account for single and all read', async () => {
+  const get = futureInbox([example('invest'),example('ticks'),boundary]);
+  const receipts=[],muted=new Map();
+  let active=null;
+  const db={
+    userTopicFollow:{findMany:()=>[]},userContentItem:{findMany:()=>[]},
+    userInboxRead:{
+      findMany:({where})=>receipts.filter(r=>r.userId===where.userId),
+      createMany:({data,skipDuplicates})=>{assert.equal(skipDuplicates,true);receipts.push(...data)},
+    },
+    userInboxPreference:{
+      findUnique:({where})=>({muted:muted.get(where.userId)??false}),
+      upsert:({where,update})=>muted.set(where.userId,update.muted),
+    },
+  };
+  const api=createTsLoader({
+    '@/auth':{auth:async()=>active&&{user:{id:active,role:'USER'}}},
+    '@/lib/prisma':{isDatabaseConfigured:()=>true,getPrisma:()=>db},
+    '@/lib/articles':{getAllArticles:()=>assert.fail('no topic lookup required')},
+    '@/lib/account-inbox':{getInbox:(a,t,f,r,m)=>get(a,t,f,r,m,futureNow)},
+  })('app/api/account/inbox/route.ts');
+  const url='https://site.invalid/api/account/inbox';
+  const read=async()=>api.GET(new Request(url));
+  const patch=async payload=>api.PATCH(new Request(url,{method:'PATCH',headers:{'content-type':'application/json'},body:JSON.stringify({...payload,userId:'bob'})}));
+  assert.equal((await read()).status,401);
+  active='alice';
+  const {messages}=await (await read()).json(), keys=messages.map(m=>m.key);
+  assert.equal(keys.length,2);
+  assert.deepEqual(receipts,[]);
+  assert.equal((await patch({read:['release:invest:old']})).status,400);
+  assert.equal((await (await patch({read:[keys[0]]})).json()).unread,1);
+  assert.equal((await (await patch({read:keys.slice(1)})).json()).unread,0);
+  assert.deepEqual(receipts.map(r=>r.userId),['alice','alice']);
+  active='bob';
+  assert.equal((await (await read()).json()).unread,2);
+  assert.equal((await (await patch({muted:true})).json()).unread,0);
+  assert.equal((await (await api.GET(new Request(url+'?summary=1'))).json()).unread,0);
+  assert.equal((await (await patch({muted:false})).json()).unread,2);
+  assert.equal((await (await patch({read:keys})).json()).unread,0);
+  assert.deepEqual(receipts.slice(2).map(r=>r.userId),['bob','bob']);
+});
