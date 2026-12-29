@@ -3,8 +3,8 @@ import { getTicksHref } from "./home-journeys";
 
 export const CHANGELOG_PATH = "/changelog";
 
-// Through c7178115. First-parent, non-merge commits since 2026-01-01 in Beijing time.
-export const changelogCommitSnapshot = { count: 409, through: "2026-12-29" };
+// Through 49fcf694. First-parent, non-merge commits since 2026-01-01 in Beijing time.
+export const changelogCommitSnapshot = { count: 410, through: "2026-12-29" };
 
 export const changelogLabels = {
   site: "主站改版",
@@ -106,6 +106,7 @@ export const changelogEntries: readonly ChangelogEntry[] = [
       { type: "feature", title: "同一笔预算能差多少", description: "在同指数、同日期、同口径的产品中查看组内差距。以总支出 1 万元估算折价或溢价金额，未计手续费。", link: { href: getTicksHref("/etf?sort=premium&direction=desc"), label: "查看折溢价排行" } },
       { type: "feature", title: "把今天的数字放回历史里看", description: "打开“表现与历史”，用同日收盘价和净值查看近 30、90 个交易日的有效样本。样本不足时不计算均值和分位。", link: { href: getTicksHref("/etf/159941"), label: "查看 ETF 详情" } },
       { type: "improvement", title: "区分打开页面和主动查询", description: "从 Wise Invest 的教程或问答进入工具后，页面到达、有效查询、对比和查看历史分别统计。来源只使用预设分类，不带原站搜索词。" },
+      { type: "improvement", title: "按月份和日期回看更新", description: "电脑端按月浏览时间线，选中日期查看当期更新。手机上可直接切换日期，以前保存的日期链接仍然有效。", link: { href: getTicksHref("/changelog#2026-12-29"), label: "查看 WiseTicks 更新历史" } },
     ],
   },
   {
