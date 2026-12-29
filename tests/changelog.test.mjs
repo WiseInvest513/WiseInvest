@@ -88,3 +88,36 @@ test('新股和持仓版本分别链接主站服务和 WiseTicks 对应数据页
   const html = renderToStaticMarkup(await detail.default({ params: Promise.resolve({ slug: release.slug }) }));
   for (const path of paths) assert.ok(html.includes('href="' + path.replaceAll('&', '&amp;') + '"'), path);
 });
+
+test('个人中心网站动态可打开更新历史，问答与福利主线保留匿名汇总说明', async () => {
+  const account = createTsLoader({
+    './account-site-updates.module.css': {},
+    '@/lib/account-site-updates': { getAccountSiteUpdates: () => ({
+      recent: [{ kind: 'updated', href: '/questions', title: '问答中心' }], upcoming: [], benefit: null, vip: null,
+    }) },
+  })('app/account/account-site-updates.tsx');
+  const panel = renderToStaticMarkup(account.AccountUpdatesPanel({ copyHref: '/account/invitations#invitation-copy' }));
+  assert.match(panel, /网站动态[\s\S]*href="\/changelog"[^>]*>查看更新历史/);
+  const release = changelogEntries.find(entry => entry.version === '1.16.0');
+  assert.equal(release.date, '2026-12-29');
+  assert.equal(release.track, 'main');
+  const html = renderToStaticMarkup(await detail.default({ params: Promise.resolve({ slug: release.slug }) }));
+  for (const label of ['Gate', 'WEEX', '匿名汇总', '点击注册链接不代表注册或开户成功']) assert.ok(html.includes(label), label);
+  for (const path of ['/questions', '/perk/crypto']) assert.ok(html.includes('href="' + path + '"'));
+});
+
+test('十二月下旬各日更新的文章、工具和项目入口与站点地图一致', async () => {
+  const releases = changelogEntries.filter(item => item.date >= '2026-12-23' && item.date <= '2026-12-29');
+  for (const [i, version] of ['1.15.1', '1.15.2', '1.15.3', '1.15.4', '1.15.5', '1.15.6', '1.16.0'].entries()) {
+    const release = releases.find(item => item.version === version);
+    assert.equal(release.date, '2026-12-' + (23 + i));
+    const html = renderToStaticMarkup(await detail.default({ params: Promise.resolve({ slug: release.slug }) }));
+    for (const {link} of release.changes) if (link) {
+      const [path, hash] = link.href.split('#');
+      assert.ok(html.includes('href="' + link.href + '"'), link.href);
+      assert.ok(sitemap.includes(siteConfig.url(path)), path);
+      if (path.startsWith('/articles/')) assert.ok(getArticleIdByPath(path), path);
+      if (hash === 'h-6') assert.equal(getArticleIdByPath(path), 'us-stock-platform-comparison');
+    }
+  }
+});

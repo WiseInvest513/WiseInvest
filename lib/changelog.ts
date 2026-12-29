@@ -3,8 +3,8 @@ import { getTicksHref } from "./home-journeys";
 
 export const CHANGELOG_PATH = "/changelog";
 
-// Through 7bccba49. First-parent, non-merge commits since 2026-01-01 in Beijing time.
-export const changelogCommitSnapshot = { count: 388, through: "2026-12-21" };
+// Through f746ea2b. First-parent, non-merge commits since 2026-01-01 in Beijing time.
+export const changelogCommitSnapshot = { count: 408, through: "2026-12-29" };
 
 export const changelogLabels = {
   site: "主站改版",
@@ -58,6 +58,105 @@ export function formatChangelogDate(date: string, includeYear = true) {
 // Increment the minor number for a selected milestone and the patch number for a maintenance release.
 // Keep records in reverse date order. Dates and commits describe the work, not deployment timestamps.
 export const changelogEntries: readonly ChangelogEntry[] = [
+  {
+    slug: "2026-12-29-questions-and-perks",
+    date: "2026-12-29",
+    kind: "learning",
+    title: "从问答直达查询工具和教程，福利入口更清楚",
+    navigationTitle: "问答直达与福利入口",
+    version: "1.16.0",
+    track: "main",
+    summary: "在问答中心查纳指 ETF 溢价率、QDII 恢复申购或美股财报日期，可以从简答直接打开对应工具。交易所福利页也分清了教程和注册入口。",
+    changes: [
+      { type: "feature", title: "查数据，直接从答案打开工具", description: "搜“纳指 ETF 溢价率是多少？”后，点开答案里的链接就能看纳指 100 相关产品。搜“哪些 QDII 基金恢复申购？”可以查额度变化，搜美股财报时间可以打开财报日历。", link: { href: "/questions", label: "打开问答中心" } },
+      { type: "improvement", title: "找教程，直接读到需要的步骤", description: "想比较美股券商手续费，可以从问答跳到文章里的九家券商对比表。币安老账户补绑和 ChatGPT 订阅也有对应教程。", link: { href: getArticleRoute({ id: "us-stock-platform-comparison" }) + "#h-6", label: "查看券商费率对比" } },
+      { type: "fix", title: "Gate 看教程，WEEX 去注册", description: "交易所卡片和对比表去掉了指向同一地址的重复按钮。Gate 保留站内注册教程，WEEX 保留前往注册页的入口。", link: { href: "/perk/crypto", label: "查看交易所福利" } },
+      { type: "improvement", title: "了解哪些答案和教程能帮读者继续操作", description: "问答中心区分搜索有无结果，福利页分别统计查看教程、复制成功和点击注册链接。文章按天匿名汇总阅读及后续操作，同一次阅读里反复点同类入口只计一次。点击注册链接不代表注册或开户成功。" },
+    ],
+  },
+  {
+    slug: "2026-12-28-mcp-market-briefing",
+    date: "2026-12-28",
+    kind: "learning",
+    title: "用 MCP 联查财经日程、快讯和市场手记",
+    navigationTitle: "MCP 市场联查",
+    version: "1.15.6",
+    track: "maintenance",
+    summary: "在接入 Wise Invest MCP 的 AI 客户端里，可以按日期把财经日程、相关快讯和市场手记放在一起查。",
+    changes: [
+      { type: "feature", title: "按日期核对市场消息", description: "例如问“今天有哪些重要经济数据？有没有相关快讯和手记？”可以对照事件时间、消息发布时间和原文，分清哪些数据已经公布。", link: { href: "/mcp#setup", label: "查看 MCP 接入教程" } },
+    ],
+  },
+  {
+    slug: "2026-12-27-broker-table",
+    date: "2026-12-27",
+    kind: "learning",
+    title: "美股券商对比表完整显示费率和入口",
+    navigationTitle: "券商表格显示",
+    version: "1.15.5",
+    track: "maintenance",
+    summary: "修正券商对比表中较长的费用说明和链接文字显示不全的问题。",
+    changes: [
+      { type: "fix", title: "看清每家券商的费用和教程入口", description: "在第五节横向查看表格时，可以完整阅读费率、最低收费和各家券商的教程及福利链接。", link: { href: getArticleRoute({ id: "us-stock-platform-comparison" }) + "#h-6", label: "查看第五节对比表" } },
+    ],
+  },
+  {
+    slug: "2026-12-26-broker-fees-and-faq",
+    date: "2026-12-26",
+    kind: "learning",
+    title: "九家美股券商费用对比和开户常见问题",
+    navigationTitle: "九家券商与开户问答",
+    version: "1.15.4",
+    track: "maintenance",
+    summary: "美股开户指南补充九家券商的开户条件、费用和下单算例。香港手机卡、币安注册和用银行卡买 USDT 的教程也补充了常见问题。",
+    changes: [
+      { type: "feature", title: "用同一笔订单比较费用", description: "对照九家券商的收费方式，再看一笔 500 美元网上订单的算例，了解最低收费对小额交易的影响。", link: { href: getArticleRoute({ id: "us-stock-platform-comparison" }) + "#h-6", label: "查看对比和算例" } },
+      { type: "improvement", title: "香港手机卡到了内地怎么用", description: "补充在内地测试短信接收和确认保号条件的方法。", link: { href: getArticleRoute({ id: "hk-phone-number" }), label: "查看手机卡教程" } },
+      { type: "improvement", title: "币安注册前要不要先转钱", description: "按下载、注册和实名的顺序，说明哪些步骤在入金前就能完成。", link: { href: getArticleRoute({ id: "biance-guide" }), label: "查看币安注册教程" } },
+      { type: "improvement", title: "用银行卡怎么买 USDT", description: "补充 C2C 订单的付款步骤和核对事项。", link: { href: getArticleRoute({ id: "crypto-c2c-funding" }), label: "阅读 C2C 教程" } },
+    ],
+  },
+  {
+    slug: "2026-12-25-qdii-changes",
+    date: "2026-12-25",
+    kind: "learning",
+    title: "从 QDII 教程开头查申购额度和变化记录",
+    navigationTitle: "QDII 额度变化",
+    version: "1.15.3",
+    track: "maintenance",
+    summary: "场外基金现在能买多少、最近有没有恢复或暂停申购，在教程开头就能分别查询。",
+    changes: [
+      { type: "improvement", title: "当前额度和变化记录分开查", description: "打开教程，在导读前选择“查申购额度”或“查恢复、暂停与限额变化”，再按代销渠道和记录日期核对。", link: { href: getArticleRoute({ id: "etf-premium-nav" }), label: "打开 QDII 教程" } },
+      { type: "fix", title: "海妖 Ink 教程计入文章分类", description: "加密和交易所分类的文章数量已补上这篇教程。", link: { href: getArticleRoute({ id: "kraken-ink-points" }), label: "阅读海妖 Ink 教程" } },
+    ],
+  },
+  {
+    slug: "2026-12-24-wealth-projects",
+    date: "2026-12-24",
+    kind: "learning",
+    title: "财富中心把项目步骤、配图和条件放在一起",
+    navigationTitle: "财富中心项目详情",
+    version: "1.15.2",
+    track: "maintenance",
+    summary: "项目详情统一展示参与周期、推荐等级和 Wise 寄语，操作步骤配上对应图片和教程入口。",
+    changes: [
+      { type: "improvement", title: "边看步骤边对照操作图", description: "以海妖 Ink 为例，电脑上可以左右对照步骤和插图，手机上图片紧跟对应步骤。需要开户说明时，可从项目页继续看教程。", link: { href: "/wealth/kraken-ink-points", label: "查看海妖 Ink 项目" } },
+    ],
+  },
+  {
+    slug: "2026-12-23-etf-and-market-data",
+    date: "2026-12-23",
+    kind: "learning",
+    title: "ETF 教程新增额度查询，市场手记增加数据对照",
+    navigationTitle: "ETF 额度与宏观数据",
+    version: "1.15.1",
+    track: "maintenance",
+    summary: "两篇 ETF 教程在讲到申购限制时可以直接查额度。涉及宏观数据发布的市场手记增加了前值、市场预期和公布值对照。",
+    changes: [
+      { type: "feature", title: "读到限购时直接查额度", description: "纳指投资和 QDII 溢价教程在相关段落加入 WiseTicks 查询入口，方便一边看说明一边核对产品。", link: { href: getArticleRoute({ id: "nasdaq-investment-guide" }), label: "打开纳指投资教程" } },
+      { type: "feature", title: "公布值和预期相差多少", description: "相关手记把前值、市场预期和公布值按指标并排列出，尚未公布或有待核实的数字单独标明。", link: { href: "/daily", label: "查看市场手记" } },
+    ],
+  },
   {
     slug: "2026-12-21-exchange-guides",
     date: "2026-12-21",
