@@ -1,3 +1,4 @@
+import { articlePayload } from "@/lib/article-action-payload";
 import { directoryPayload } from "@/lib/directory-events";
 import { exchangePayload } from "@/lib/exchange-event-payload";
 
@@ -103,6 +104,10 @@ export async function POST(request: Request) {
     if (event.i !== 1 || event.u !== origin || typeof event.q !== "string" || !id.test(event.q)) return reply(400);
     const v = typeof event.v === "string" && id.test(event.v) ? event.v : undefined;
     body = JSON.stringify({ s: siteId, n: "", u: origin, q: event.q, i: 1, v });
+  } else if (event.n.startsWith("article_")) {
+    const payload = articlePayload(event.n, new URL(event.u).pathname, props);
+    if (!payload) return reply(400);
+    body = JSON.stringify({ s: siteId, n: payload.n, u: origin + payload.path, p: payload.p });
   } else if (/^(questions|perk)_/.test(event.n)) {
     const payload = directoryPayload(event.n, new URL(event.u).pathname, event.p);
     if (!payload) return reply(400);

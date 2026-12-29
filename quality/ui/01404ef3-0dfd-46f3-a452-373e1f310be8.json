@@ -1,0 +1,60 @@
+{
+  "version": 2,
+  "skill": "3243d1a73717d0cca935384a8684a4bee9c6c3713dd6bfbbdb442869210f9410",
+  "plan": {
+    "route": "/perk/crypto",
+    "scene": "benefits",
+    "reference": "app/perk/[section]/section-intro.module.css",
+    "files": [
+      "app/perk/[section]/cex-comparison-dialog.tsx",
+      "app/perk/[section]/page.tsx",
+      "app/articles/articles-content.tsx",
+      "app/articles/article-next-step.tsx",
+      "components/copy-text-button.tsx",
+      "components/directory-events.tsx",
+      "components/site-actions.tsx",
+      "app/layout.tsx"
+    ],
+    "focus": "交易所同目标只留一个有效入口，Gate 指向教程，WEEX 通向原注册页。",
+    "action": "卡片与对比表均按实际目标区分，文章页按当前内容记录后续点击，保留权限及原邀约链接。",
+    "palette": "保留现有操作蓝、浅描边和深色文字层次，唯一教程不使用注册外跳图标。",
+    "artwork": "沿用 BookOpen 教程图标、注册箭头、原品牌标识和文章卡片布局。",
+    "mobile": "手机 390 和 320 保持单列按钮顺序，移除同目标重复项，不改文章标题与图文宽度。",
+    "secondReference": "components/article-vip-footer.tsx"
+  },
+  "observations": {
+    "hierarchy": "Gate 保留去学习、邀请码和免费加入 VIP，WEEX 保留去注册，对比表和卡片同目标均只显示一个链接。",
+    "colors": "浅色交易所卡上保留描边教程及蓝色外跳，深色 320 实拍可见标题、浅字与按钮边界，福利数字维持原红色。",
+    "graphics": "保留平台图标、书本、复制及注册外跳箭头，Gate 唯一教程无注册外跳箭头。",
+    "responsive": "1440 宽度维持双栏对照，390 与 320 实测使用单列，分类及按钮顺序保留，未出现整页横向滚动。",
+    "interaction": "键盘回车与触屏点击在对比表和卡片分别触发唯一目的事件；Bitget 已看到卡片后复制和教程不消耗首个注册外跳。",
+    "comparison": "对照交易所共用区块样式和文章文末 VIP 按钮，保留原有深浅层级及原链接，去掉指向同一地址的第二个动作。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "hash": "1bd0b5b7037d9fc21458ab046158cac24261b4dbbb655a5ffbbfc16dbfc9753a"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 900,
+      "hash": "82add7ede81b18c2138bcab482297e4047bfad2a67ce15147199e393138033a1"
+    },
+    "dark": {
+      "width": 320,
+      "height": 900,
+      "hash": "0a386ca0e097bd9c8de8e9f86d37bdb420bc3588582f949f29e7bfb4ff650a80"
+    }
+  },
+  "files": {
+    "app/perk/[section]/cex-comparison-dialog.tsx": "3e857a6b7554950564ddec18eaa9d5ede9a6fb5c7e6ea0dbe82ada137f929181",
+    "app/perk/[section]/page.tsx": "04c05c0b35702de3daf7da04b4beb7b0937f06a580a809a361f3287350ea3e0a",
+    "app/articles/articles-content.tsx": "00d2080655d98f2f4c9a5beb40ec23087097c76912cd0c635bfbc2df39d9d94b",
+    "app/articles/article-next-step.tsx": "fc632e2cc15ace8670f3f6a3d84775bb6a58cbddf6c8859bdbcc36cb001018cc",
+    "components/copy-text-button.tsx": "8f93242881904bc02b9718849961218ac605d5a8e48c95444bfacb27f478bf2a",
+    "components/directory-events.tsx": "c60fee00df4bc48f6c03751f5f45caf808ad44d7627d7cc8f383fdc09747e413",
+    "components/site-actions.tsx": "3a1b14c49ba6a90c98c99948fe272bf5d9b7598382461f7c681e5be0d6364798",
+    "app/layout.tsx": "1752e699eb8aad766e39647585c45baf45a69764f9a40cad4a39b8dae3bf3a5a"
+  }
+}

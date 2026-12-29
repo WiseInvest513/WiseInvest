@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { shanghaiDay } from "@/lib/site-actions";
 import { sendDirectory, sendProduct } from "@/lib/directory-events";
 
 function questionClick(target: Element, path: string) {
@@ -52,18 +53,19 @@ function perkClick(target: Element, path: string) {
 
 // Only inspect the visible card after a real input, never on mount, focus restoration or prefetched routes.
 function watchCards(root: HTMLElement) {
-  const seen = new Set<string>();
+  const seen = new Map<string, number>();
   let timer: number | undefined;
   function sample() {
     if (document.hidden || document.querySelector('[role="dialog"][aria-modal="true"],[data-state="open"][role="dialog"]')) return;
     for (const card of root.querySelectorAll<HTMLElement>("article[data-perk-product]")) {
       const key = card.dataset.perkProduct!;
-      if (seen.has(key)) continue;
+      const now = Date.now(), start = seen.get(key);
+      if (start && now - start < 1800000 && shanghaiDay(start) === shanghaiDay(now)) continue;
       const rect = card.getBoundingClientRect();
       const top = Math.max(0, rect.top), bottom = Math.min(innerHeight, rect.bottom);
       if (rect.width <= 0 || rect.height <= 0 || bottom - top < Math.min(rect.height, innerHeight) / 2) continue;
       if (!card.contains(document.elementFromPoint(rect.left + rect.width / 2, (top + bottom) / 2))) continue;
-      seen.add(key);
+      seen.set(key, now);
       sendProduct(card, "seen");
     }
   }

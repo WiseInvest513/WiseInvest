@@ -16,7 +16,7 @@ function load(relative){
   if(name==='@/lib/calendar-events.json'||name==='@/lib/market-notes.json')return JSON.parse(fs.readFileSync(path.join(root,name.slice(2)),'utf8'));
   if (name.startsWith('./') && name.endsWith('.json')) return JSON.parse(fs.readFileSync(path.resolve(path.dirname(file), name), 'utf8'));
 
-  if(name==='fs'||name==='path'||name.startsWith('node:'))return nativeRequire(name);
+  if(name==='fs'||name==='path'||name==='lucide-react'||name.startsWith('node:'))return nativeRequire(name);
   if(name==='next/headers')return {cookies:async()=>({get:key=>jar.has(key)?{value:jar.get(key)}:undefined})};
   if(name==='@/lib/identity/content-viewer')return {getContentViewerTier:async()=>tier};
   if(name==='next/server')return {NextResponse:{json:(body,init)=>({body,...init,cookies:{set:(key,value,options)=>{jar.set(key,value);assert.equal(options.httpOnly,true);assert.equal(options.sameSite,'lax')}}})}};

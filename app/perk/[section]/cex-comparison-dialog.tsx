@@ -1,5 +1,6 @@
 "use client";
 
+import { perkTargets } from "@/lib/perk-targets";
 import { sendProduct } from "@/lib/directory-events";
 import { useState, type ReactNode } from "react";
 import { BookOpen, Copy, ExternalLink, Sparkles, X } from "lucide-react";
@@ -159,16 +160,16 @@ export function CexComparisonDialog({ products }: { products: ComparisonProduct[
                       </td>
                       <td className="border-b border-slate-100 px-3 py-3 dark:border-slate-800">
                         <div className="flex min-w-[160px] flex-col gap-2">
-                          {product.tutorialLink && (
+                          {perkTargets(product).tutorial && product.tutorialLink && (
                             <LinkButton href={product.tutorialLink}>
                               <BookOpen className="h-4 w-4" />
                               教程
                             </LinkButton>
                           )}
-                          <LinkButton href={product.registerLink} variant="dark">
+                          {perkTargets(product).register && <LinkButton href={product.registerLink} variant="dark">
                             注册
                             <ExternalLink className="h-4 w-4" />
-                          </LinkButton>
+                          </LinkButton>}
                         </div>
                       </td>
                     </tr>

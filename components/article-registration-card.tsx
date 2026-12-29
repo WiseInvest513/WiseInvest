@@ -67,6 +67,7 @@ export function ArticleRegistrationCard({
               </CopyTextButton>
             </div> : null}
             {href ? <ExchangeRegistrationLink
+              data-article-invite={codeLabel === "邀请码" && /^(注册|申请|开通)\s/.test(title) ? "register" : "offer"}
               tracking={tracking}
               href={href}
               target="_blank"

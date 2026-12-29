@@ -64,7 +64,7 @@ export function ArticleNextStep({ step, mapHref, favoriteHrefs, favoriteBusy, on
         {step.topic && <Link href={step.topic.href} className={styles.textLink}>更多「{step.topic.name}」文章<ArrowRight size={13} aria-hidden="true" /></Link>}
       </div>
       {next ? <article className={styles.featured}>
-        <Link prefetch={false} href={resolve(next.href)} className={styles.featuredLink} aria-label={`阅读：${next.title}`}>
+        <Link prefetch={false} data-article-next href={resolve(next.href)} className={styles.featuredLink} aria-label={`阅读：${next.title}`}>
           <RecommendationMedia key={next.id} article={next} />
           <div className={styles.recommendationCopy}>
             <span className={styles.kicker}><Compass size={14} aria-hidden="true" />{next.label}</span>
@@ -78,7 +78,7 @@ export function ArticleNextStep({ step, mapHref, favoriteHrefs, favoriteBusy, on
             <button type="button" className={styles.save} aria-pressed={saved} disabled={favoriteBusy} onClick={() => onToggleFavorite(next)}>
               {saved ? <BookmarkCheck size={14} aria-hidden="true" /> : <Bookmark size={14} aria-hidden="true" />}{saved ? "已收藏" : "稍后读"}
             </button>
-            <Link prefetch={false} href={resolve(next.href)} className={styles.continue}>继续阅读<ArrowRight size={14} aria-hidden="true" /></Link>
+            <Link prefetch={false} data-article-next href={resolve(next.href)} className={styles.continue}>继续阅读<ArrowRight size={14} aria-hidden="true" /></Link>
           </div>
         </div>
       </article> : <p className={styles.solution}>回到{step.overviewHref ? "系列目录" : "文章中心"}，选择下一篇适合你的内容。</p>}

@@ -3,6 +3,7 @@ import { Inter, Nunito, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { VipCardArrival } from "@/components/vip-card-arrival";
 import { Navbar } from "@/components/navbar";
+import { SiteActions } from "@/components/site-actions";
 import { A7sScripts } from "@/components/a7s-scripts";
 import { Footer } from "@/components/footer";
 import { SiteContent } from "@/components/site-content";
@@ -141,6 +142,7 @@ export default function RootLayout({
           <Analytics />
           <VipCardArrival />
         </ThemeProvider>
+        <SiteActions />
       </body>
     </html>
   );

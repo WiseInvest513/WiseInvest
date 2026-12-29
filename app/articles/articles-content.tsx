@@ -36,6 +36,7 @@ import mobileReadingStyles from "@/components/article-more-actions.module.css";
 import immersiveStyles from "@/components/article-reading-mode.module.css";
 import { ProtectedContentLink, useContentAccessGate } from "@/components/content-access-gate";
 import { WitnessEntry } from "@/components/witness-entry";
+import { ArticleReading } from "@/components/site-actions";
 import { ArticleVipFooter } from "@/components/article-vip-footer";
 import { getArticleVipInvitation, getArticleVipReferences } from "@/lib/article-vip-invitation";
 import { ArticleReleaseCountdown, type ArticleLimitedRelease } from "@/components/article-release-countdown";
@@ -619,7 +620,7 @@ export function ArticlesContent({
   }, [selectedArticle?.imageLayout, selectedArticle?.id, initialArticleId, initialChapterExtra, effectiveLockedContent, visibleLead, articleBody, toc, allArticles, linkedSeries, mapSeriesLink, vipReferences, vipInvitation]);
 
   return (
-    <div className={cn(styles.shell, immersiveStyles.reader, readingStyles.editorialReader)} data-article-reader>
+    <div className={cn(styles.shell, immersiveStyles.reader, readingStyles.editorialReader)} data-article-reader data-source-article={selectedArticle && !isSearching ? selectedArticle.id : undefined}>
       {contentGateDialog}
       {selectedArticle && !isSearching && <ArticleReadingRegistration key={selectedArticle.id} articleId={selectedArticle.id} onLockChange={handleReadingLock} />}
 
@@ -690,6 +691,7 @@ export function ArticlesContent({
             </div>
           ) : selectedArticle && !isSearching ? (
             <article key={selectedArticleId} data-reading-article className={cn("max-w-6xl mx-auto px-4 md:px-8 py-6 md:py-8", immersiveStyles.article)}>
+              {!effectiveLockedContent && <ArticleReading id={selectedArticle.id} />}
               <nav aria-label="文章分类路径" className={styles.taxonomyBreadcrumb}>
                 {readingArtwork && <span className={readingStyles.breadcrumbMark} aria-hidden="true">
                   <Image src={readingArtwork} alt="" width={25} height={25} unoptimized />
@@ -912,7 +914,7 @@ export function ArticlesContent({
                 </section>
               )}
 
-              {!!learningLinks.length && <div data-reading-chrome><LearningLinks links={learningLinks} /></div>}
+              {!!learningLinks.length && <div data-reading-chrome data-article-bottom><LearningLinks links={learningLinks} /></div>}
               {!effectiveLockedContent && <ArticleCompletion key={selectedArticle.id} articleId={selectedArticle.id} bodyRef={readingBodyRef} paneRef={contentRef} />}
               {showNextStep && readingNextStep && (
                 <ArticleNextStep step={readingNextStep} mapHref={mapSeriesLink} favoriteHrefs={favoriteHrefs} favoriteBusy={favoritePending}

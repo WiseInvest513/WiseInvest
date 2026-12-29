@@ -1,0 +1,46 @@
+{
+  "version": 2,
+  "skill": "3243d1a73717d0cca935384a8684a4bee9c6c3713dd6bfbbdb442869210f9410",
+  "plan": {
+    "route": "/articles/crypto/binance-referral-code-changes",
+    "scene": "benefits",
+    "reference": "app/perk/[section]/section-intro.module.css",
+    "files": [
+      "components/article-registration-card.tsx"
+    ],
+    "focus": "沿用正文邀请卡三栏设计，区分支付优惠和开户注册的后续动作，不改变原有入口。",
+    "action": "卡片与对比表均按实际目标区分，文章页按当前内容记录后续点击，保留权限及原邀约链接。",
+    "palette": "保留现有操作蓝、浅描边和深色文字层次，唯一教程不使用注册外跳图标。",
+    "artwork": "沿用 BookOpen 教程图标、注册箭头、原品牌标识和文章卡片布局。",
+    "mobile": "手机 390 和 320 保持单列按钮顺序，移除同目标重复项，不改文章标题与图文宽度。",
+    "secondReference": "components/article-vip-footer.tsx"
+  },
+  "observations": {
+    "hierarchy": "币安注册教程实拍仍在正文开户步骤下展示品牌、邀请码及注册按钮、福利说明，末尾 VIP 操作另列。",
+    "colors": "浅色底金色邀请区及黄色注册按钮仍然可辨，320 深色截图保留亮色按钮与浅色教程标题。",
+    "graphics": "币安标志与右侧浅色水印一致，复制图标紧邻原邀请码，未增加其他图形。",
+    "responsive": "1440 屏保留目录和三栏邀请卡，390 与 320 屏先看品牌，再看福利；复制及注册按钮同排可见。",
+    "interaction": "实际点击复制成功后记录一次，模拟拒绝后不增加计数；截获注册按钮、下一篇、文末 VIP 点击，原邀请参数未改变。",
+    "comparison": "对照文章末尾的同品牌邀请区和正文，保留原有入口样式。只按真实注册和优惠目的区分事件，未修改文章内容。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "hash": "a5d8f9a9ab326850323ea42cc09ca790788163fe405f5358c2ab9b6d97a84ec6"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 900,
+      "hash": "5ad9c7bf4a406288e76d9dd55c72bb39a1196828364cf1ef39dba1f32882ebe3"
+    },
+    "dark": {
+      "width": 320,
+      "height": 900,
+      "hash": "8bff8fabf14d3e1e25855f6b2d2f26e7d7646a072f7e0ceac0f7531bef325b52"
+    }
+  },
+  "files": {
+    "components/article-registration-card.tsx": "740db20e294a444dfd87283f680dd411a94ef443371fafcf6d61ead25f808787"
+  }
+}

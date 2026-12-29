@@ -21,7 +21,9 @@ export function CopyTextButton({
   return (
     <button
       type="button"
-      onClick={async () => {
+      onClick={async event => {
+        const button = event?.currentTarget;
+        const trusted = event?.nativeEvent?.isTrusted;
         try {
           await navigator.clipboard.writeText(value);
         } catch {
@@ -30,6 +32,9 @@ export function CopyTextButton({
         }
         setCopied(true);
         window.setTimeout(() => setCopied(false), 1600);
+        if (trusted && button.closest("[data-reading-article]")) {
+          button.dispatchEvent(new Event("wise:article-copy", { bubbles: true }));
+        }
         if (tracking) trackExchangeCopy(tracking);
       }}
       className={cn(

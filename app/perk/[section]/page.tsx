@@ -1,3 +1,4 @@
+import { perkTargets } from "@/lib/perk-targets";
 import { DirectoryEvents } from "@/components/directory-events";
 import Image from "next/image";
 import Link from "next/link";
@@ -236,7 +237,7 @@ function ProductCard({
         stacked ? `${styles.wideActions} sm:flex-row lg:flex-col lg:border-l lg:border-t-0 lg:pl-3 lg:pt-0` : "sm:flex-row"
       } ${stacked ? "" : "mt-auto"}`}
     >
-      {product.tutorialLink && tutorialIsExternal && (
+      {perkTargets(product).tutorial && product.tutorialLink && tutorialIsExternal && (
         <a
           data-perk-action="tutorial" href={product.tutorialLink}
           target="_blank"
@@ -247,7 +248,7 @@ function ProductCard({
           去学习
         </a>
       )}
-      {product.tutorialLink && !tutorialIsExternal && (
+      {perkTargets(product).tutorial && product.tutorialLink && !tutorialIsExternal && (
         <ProtectedContentLink
           data-perk-action="tutorial" href={product.tutorialLink}
           className={learningLinkClass}
@@ -265,7 +266,7 @@ function ProductCard({
           {product.registerLabel ?? "联系博主"}
           <MessageCircle className="h-4 w-4" />
         </WechatContactButton>
-      ) : (
+      ) : perkTargets(product).register && (
         <RegisterRewardButton
           href={product.registerLink}
           label={product.registerLabel ?? "去注册"}
@@ -497,19 +498,19 @@ function CexComparisonTable({ products }: { products: Perks2Product[] }) {
                   </td>
                   <td className="border-b border-slate-100 px-3 py-3 dark:border-slate-800">
                     <div className="flex min-w-[160px] flex-col gap-2">
-                      {product.tutorialLink && tutorialIsExternal && (
+                      {perkTargets(product).tutorial && product.tutorialLink && tutorialIsExternal && (
                         <a data-perk-action="tutorial" href={product.tutorialLink} target="_blank" rel="noopener noreferrer" className={learningLinkClass}>
                           <BookOpen className="h-4 w-4" />
                           教程
                         </a>
                       )}
-                      {product.tutorialLink && !tutorialIsExternal && (
+                      {perkTargets(product).tutorial && product.tutorialLink && !tutorialIsExternal && (
                         <ProtectedContentLink data-perk-action="tutorial" href={product.tutorialLink} className={learningLinkClass}>
                           <BookOpen className="h-4 w-4" />
                           教程
                         </ProtectedContentLink>
                       )}
-                      <RegisterRewardButton href={product.registerLink} label={product.registerLabel ?? "注册"} />
+                      {perkTargets(product).register && <RegisterRewardButton href={product.registerLink} label={product.registerLabel ?? "注册"} />}
                       <ProductVipLink product={product} />
                     </div>
                   </td>
