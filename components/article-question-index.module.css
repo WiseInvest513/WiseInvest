@@ -1,0 +1,12 @@
+.index { margin-block: 20px; color: var(--sample-ink); }
+.index strong { display: flex; align-items: center; gap: 8px; font-size: 16px; }
+.index svg { color: var(--sample-link); }
+.index ol { margin-top: 8px; list-style: none; }
+.index li { border-bottom: 1px solid var(--sample-line); }
+.index a { display: grid; grid-template-columns: 4.3em 1fr auto; align-items: center; gap: 10px; min-height: 42px; padding-block: 9px; line-height: 1.55; font-size: 15px; }
+.index span { font-variant-numeric: tabular-nums; color: var(--sample-link); font-weight: 600; font-size: 14px; white-space: nowrap; }
+.index a:is(:hover,:focus-visible) { color: var(--sample-link); background: var(--sample-blue-tint); }
+@media (max-width: 540px) {
+  .index a { font-size: 14px; gap: 6px; grid-template-columns: 4em 1fr auto; }
+  .index span { font-size: 13px; }
+}

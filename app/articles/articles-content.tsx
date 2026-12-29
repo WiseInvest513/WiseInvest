@@ -3,6 +3,7 @@ import { getArticleRoute, getArticleIdByPath } from "@/lib/article-routes";
 import { getArticleFavoriteHrefs } from "@/lib/article-favorite-status";
 
 import { useState, useMemo, useEffect, useRef, useCallback } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -16,6 +17,8 @@ import { categories, subcategories, type Article } from "@/lib/articles-data";
 import { articleCategoryIcons } from "@/lib/article-icons";
 import { extractArticleBodyFaqs, type ArticleFaqItem, type ArticleListItem } from "@/lib/articles";
 import { cn } from "@/lib/utils";
+import { ArticleInvestmentPath } from "@/components/article-investment-path";
+import { ArticleQuestionIndex } from "@/components/article-question-index";
 import { extractToc, renderInline, renderMarkdown, genUid, type ChapterExtra } from "@/lib/article-renderer";
 import { getArticleShortcuts } from "@/lib/article-learning-links";
 import { splitArticleLead } from "@/lib/article-lead";
@@ -54,6 +57,22 @@ import { LearningPathLinks, SeriesOverview, SeriesPagination } from "./series-re
 
 type ArticleItem = ArticleListItem & { content?: string };
 const articleSaveId = "article-save";
+
+const ArticleDrawdownHistory = dynamic(() => import("@/components/article-drawdown-history").then(m => m.ArticleDrawdownHistory));
+const ArticleAccountSteps = dynamic(() => import("@/components/article-account-steps").then(m => m.ArticleAccountSteps));
+
+function chapterSupplement(articleId: string) {
+  if (articleId === "etf-historical-drawdowns") {
+    return { heading: "四、纳指历史上跌得最深的几次，分别等了多久？", content: <ArticleDrawdownHistory /> };
+  }
+  const headings: Record<string,string> = {
+    "bit-comparison": "三、入金和长期定投，成本要算哪些？",
+    "claude-how-to-subscribe": "六、提交付款后，怎样确认开通已经完成？",
+    "kraken-guide": "三、USDT／USDC 和银行入金分别怎么操作？",
+  };
+  const heading = Object.hasOwn(headings, articleId) && headings[articleId];
+  return heading ? { heading, content: <ArticleAccountSteps articleId={articleId} /> } : undefined;
+}
 
 interface ArticlesPageProps {
   initialSeriesId?: string;
@@ -137,8 +156,8 @@ function getTopicLinks(article: ArticleItem) {
       { href: "/articles", title: "跨境金融教程", description: "继续阅读港卡、海外银行、券商入金和资金流转路径。" },
     ],
     index: [
-      { href: "https://www.wise-etf.com/today/qdii-limits", title: "WiseETF · 今日额度", description: "按基金代码核对申购额度、开放状态与数据日期。" },
-      { href: "https://www.wise-etf.com/etf?sort=premium&direction=desc", title: "WiseETF · 场内溢价", description: "对照报价、参考净值和时点，继续检查实际产品。" },
+      { href: "https://www.wise-etf.com/today/qdii-limits", title: "WiseTicks · 今日额度", description: "按基金代码核对申购额度、开放状态与数据日期。" },
+      { href: "https://www.wise-etf.com/etf?sort=premium&direction=desc", title: "WiseTicks · 场内溢价", description: "对照报价、参考净值和时点，继续检查实际产品。" },
       { href: "/perk", title: "开户福利与服务", description: "选定购买路径后，按需了解券商和交易所的现有福利。" },
     ],
   };
@@ -614,7 +633,8 @@ export function ArticlesContent({
     const render = (text: string, isLead: boolean) => text ? renderMarkdown(
       text, isLead ? [] : toc, selectedArticle?.imageLayout, allArticles, linkedSeries, mapSeriesLink,
       isLead ? undefined : { references: vipReferences, invitation: vipInvitation }, seen,
-      !isLead && !effectiveLockedContent && selectedArticle?.id === initialArticleId ? initialChapterExtra : undefined
+      !isLead && !effectiveLockedContent && selectedArticle?.id === initialArticleId ? initialChapterExtra : undefined,
+      !isLead && !effectiveLockedContent && selectedArticle ? chapterSupplement(selectedArticle.id) : undefined
     ) : null;
     return { renderedLead: render(visibleLead, true), renderedContent: render(articleBody, false) };
   }, [selectedArticle?.imageLayout, selectedArticle?.id, initialArticleId, initialChapterExtra, effectiveLockedContent, visibleLead, articleBody, toc, allArticles, linkedSeries, mapSeriesLink, vipReferences, vipInvitation]);
@@ -796,6 +816,10 @@ export function ArticlesContent({
                   <span className="text-xs">按代销渠道和记录日期核对</span>
                 </nav>
               )}
+
+              {!effectiveLockedContent && selectedArticle?.id === "nasdaq-sp500-bluebook-guide" && <ArticleQuestionIndex />}
+
+              {!effectiveLockedContent && selectedArticle?.id === "nasdaq-investment-guide" && <ArticleInvestmentPath toc={toc} />}
 
               {renderedLead && (
                 <div data-article-lead={selectedArticle?.id} className={cn("mt-6 md:mt-7", readingStyles.body)}>

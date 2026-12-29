@@ -1,0 +1,18 @@
+.path { margin-block:20px; color:var(--sample-ink); font-size:15px; line-height:1.65; }
+.account,.links,.links a { display:flex; align-items:center; gap:8px; font-weight:600; }
+.path select,.path input { min-width:0; max-width:100%; padding:7px 10px; border:1px solid var(--sample-line); background:var(--sample-paper); color:var(--sample-ink); border-radius:8px; font:inherit; font-weight:400; }
+.account select { flex:1; max-width:320px; }
+.path p { margin:10px 0 4px; }
+.links { flex-wrap:wrap; gap:4px 18px; font-size:14px; }
+.links a { color:var(--sample-link); gap:3px; min-height:34px; }
+.links a:hover { text-decoration:underline; }
+.cost { border-block:1px solid var(--sample-line); padding:12px 0; margin-top:8px; display:grid; grid-template-columns:1fr 1fr 2fr; gap:12px; color:var(--sample-muted); font-size:14px; align-items:center; }
+.cost label { min-width:0; }
+.cost input { display:block; width:100%; margin-top:4px; }
+.cost output { font-variant-numeric:tabular-nums; }
+@media(max-width:660px) {
+  .cost { grid-template-columns:1fr 1fr; gap:8px; }
+  .cost output { grid-column:1/-1; }
+  .path input,.path select { font-size:16px; }
+  .links { gap:2px 10px; }
+}

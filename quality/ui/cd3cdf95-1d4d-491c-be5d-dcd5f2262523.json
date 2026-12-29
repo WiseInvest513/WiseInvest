@@ -1,0 +1,48 @@
+{
+  "version": 2,
+  "skill": "dd2ccff4192458c00f3fe13297b4df0c267fb3e0d214f79d92eb19c9815b7712",
+  "plan": {
+    "route": "/articles/etf/nasdaq-sp500-historical-drawdowns",
+    "scene": "reading",
+    "reference": "app/daily/release-comparison.tsx",
+    "files": [
+      "components/article-drawdown-history.tsx",
+      "components/article-drawdown-history.module.css"
+    ],
+    "focus": "第四章原有前高、最深浮亏、首次回本及曲线完整保留，图底增加一行默认收起的金额示例。",
+    "action": "点击展开后用一万或十万美元两档模拟前高投入，拖动图线或按方向键查看所选交易日示例市值和盈亏并与低点对照。",
+    "palette": "正文白色阅读面和浅分隔线继续使用，选中按钮、折叠提示与现有指数切换保持同一品牌蓝，金额沿用深色模式语义色。",
+    "artwork": "保留美元总收益指数原有逐日曲线和来源，新增内容只用同一总收益指数日收盘点位换算，不新增图片或容器。",
+    "mobile": "保持文章完整可读宽度，窄屏将假设金额选择单独排一行，数字与交易日对齐且完整显示，保留拖动与键盘操作。",
+    "secondReference": "app/articles/article-reading.module.css"
+  },
+  "observations": {
+    "hierarchy": "第四章保留原有逐日曲线、前高、最大浮亏及首次回本，时间轴下默认一行金额示例。点开后可选两档，所选日的市值和盈亏随图联动。",
+    "colors": "深浅主题沿用阅读页底色、品牌蓝和低点提示色。盈亏明确标正负号，选中状态使用内置单选控件。",
+    "graphics": "保留原有逐日折线，未添加任何图片。以收盘点位和固定前高的比例折算至美分，图表旁写明汇率与税费口径。",
+    "responsive": "实看桌面 1440、手机 390、窄屏 320 和深色 412 像素，日期、十万美元示例市值及盈亏在 283 像素宽图表里仍同排完整显示。",
+    "interaction": "实点金额切换、收放和回到低点，方向键检查前高、其次日及首次回本，核对纳指一万美元在低点为 1,712.72。阻断外部请求并确认金额单选无图表切换事件。",
+    "comparison": "沿用日报蓝色图线和文章主栏宽度，新增一行折叠入口，不增加独立卡片，仍可看到下方数据来源与原表。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 980,
+      "hash": "1abe39ef50ea5562465df810e514bb4820649f2d6fd31af6c51340835774ed0e"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 930,
+      "hash": "f4ac69f0a5000c1f12b0339a5c226b21032e9f2ecac635cd3af43dc60c82763a"
+    },
+    "dark": {
+      "width": 412,
+      "height": 940,
+      "hash": "6ef976913d5ff09c0018acb8b88d1edc5d62d3625e39b681540740d3eec4d011"
+    }
+  },
+  "files": {
+    "components/article-drawdown-history.tsx": "9dbb03e7cbf56c68d8de43889bc5d69bbbdff85fc97441d0ea2c5f54d7219823",
+    "components/article-drawdown-history.module.css": "82dbe78eadacaf20be698f5897e72ae8296b1b0c9422a00a0006b53676e9c1b3"
+  }
+}

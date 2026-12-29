@@ -1,0 +1,50 @@
+{
+  "version": 2,
+  "skill": "dd2ccff4192458c00f3fe13297b4df0c267fb3e0d214f79d92eb19c9815b7712",
+  "plan": {
+    "route": "/articles/etf/nasdaq-100-investment-options",
+    "scene": "reading",
+    "reference": "app/articles/quota-link.tsx",
+    "files": [
+      "app/articles/articles-content.tsx",
+      "components/article-investment-path.tsx",
+      "components/article-investment-path.module.css"
+    ],
+    "focus": "按已有账户选路径，用每次投入与费用核对预算占比，保留额度与溢价工具",
+    "action": "选六种资金路径定位原文章节，输入预算和费用本地计算固定费用占比",
+    "palette": "保持原文灰蓝分隔线与深墨文字，链接沿用主站蓝，深色使用同一组语义颜色",
+    "artwork": "沿用章节序号与轻量方向图标，保留原图，不堆叠大卡片",
+    "mobile": "手机首屏显示首个可用操作，按阅读顺序自然换行，链接保留完整语义",
+    "secondReference": "app/book/nasdaq/page.tsx"
+  },
+  "observations": {
+    "hierarchy": "已有账户下拉框与资金渠道对应，单次预算在核对项之后",
+    "colors": "原蓝色文字链接与暗色下浅色表单文字清晰可读",
+    "graphics": "向下箭头定位正文，外链箭头对应独立数据工具",
+    "responsive": "320、390 宽度预算和费用仍并排，账户下拉框没有横向滚动",
+    "interaction": "六个渠道定位对应 H2，1000 预算和 5 固定费用计算 0.50%，零预算显示校验提示",
+    "comparison": "与原额度入口一致沿用蓝色链接，保留正文原入口，在导读前加路径选择"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 1000,
+      "hash": "0bdd7ca9908b4b135cad25e232fc401adafa69f7959e81c4625deb42632d0272"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 1000,
+      "hash": "696995978b07f0706cc135bdc740232184b818a5a678ecc38d14d762e7914e1c"
+    },
+    "dark": {
+      "width": 412,
+      "height": 1000,
+      "hash": "dee1e2e6440ffc5706e1de01436687e0a43a84cb6e138ad766b8800825cfc33e"
+    }
+  },
+  "files": {
+    "app/articles/articles-content.tsx": "e9a4d92d14cb34cf60a21e93fef3a06b51a9d7fa03f45cb8d2b5b9418407f78f",
+    "components/article-investment-path.tsx": "07b6bcad390acfcdc3603fddcc71beb1719f415884b1d3258bb2b20e77717f39",
+    "components/article-investment-path.module.css": "bf17184330c6c1c5244130701b7be7be98dd79efc8e063cb470da1ba52dd84bf"
+  }
+}

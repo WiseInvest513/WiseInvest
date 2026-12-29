@@ -566,14 +566,14 @@ function ETFTab() {
   return (
     <div className="space-y-4">
       <div className="mb-2">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-3">
           <div>
             <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-0.5">ETF 参考手册</h2>
             <p className="text-sm text-slate-400">核心 ETF 的费率、特点与适用场景</p>
           </div>
           <a href="https://www.wise-etf.com" target="_blank" rel="noopener noreferrer"
-            className="flex items-center gap-1 text-xs text-[var(--sample-link)] hover:underline">
-            Wise ETF <ArrowUpRight className="w-3 h-3" />
+            className="flex shrink-0 items-center gap-1 text-xs text-[var(--sample-link)] hover:underline">
+            WiseTicks <ArrowUpRight className="w-3 h-3" />
           </a>
         </div>
       </div>

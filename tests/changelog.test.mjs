@@ -144,3 +144,34 @@ test('WiseTicks 历史按实际日期补入，主站旧版本、同日次序和�
   }
   for (const target of ['/etf/513300','/today/qdii-limits','/stocks/earnings','/stocks/companies/NVDA','/crypto/btc','/ipo/history','/stocks/macro']) assert.ok(paths.has(target),target);
 });
+
+test('六篇教程和市场历史版本可从主站直达，旧版消息策略不变', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { resolveArticleReadingLocation } = load('lib/article-reading-location.ts');
+  const { getTicksHref } = load('lib/home-journeys.ts');
+  const entry = changelogEntries.find(item => item.slug === '2026-12-29-guides-and-market-history');
+  assert.equal(entry.track, 'main');
+  assert.equal(entry.notice, undefined);
+  const html = renderToStaticMarkup(await detail.default({ params: Promise.resolve({ slug: entry.slug }) }));
+  const paths = entry.changes.map(item => item.link.href);
+  for (const href of paths) {
+    assert.ok(html.includes('href="' + href.replaceAll('&', '&amp;') + '"'), href);
+    if (href.startsWith('/')) assert.ok(sitemap.includes(siteConfig.url(href.split('#')[0])), href);
+  }
+  const articles = paths.filter(href => href.startsWith('/articles/'));
+  assert.deepEqual(articles.map(href => getArticleIdByPath(href.split('#')[0])), [
+    'nasdaq-sp500-bluebook-guide', 'nasdaq-investment-guide', 'etf-historical-drawdowns',
+    'bit-comparison', 'claude-how-to-subscribe', 'kraken-guide',
+  ]);
+  for (const [i, path, title] of [
+    [2, 'index/etf-learning/historical-drawdowns.md', '四、纳指历史上跌得最深'],
+    [3, 'broker/BIT/bit-comparison.md', '三、入金和长期定投'],
+    [4, 'ai/claude-how-to-subscribe/claude-how-to-subscribe.md', '六、提交付款后'],
+    [5, 'crypto/Kraken/kraken.md', '三、USDT／USDC'],
+  ]) {
+    const body = readFileSync(new URL('../content/articles/' + path, import.meta.url), 'utf8');
+    assert.ok(resolveArticleReadingLocation(body, articles[i]).heading?.startsWith(title), articles[i]);
+  }
+  for (const path of ['/stocks/macro/pce', '/etf?sort=premium&direction=desc', '/fund/017730', '/changelog#2026-12-29'])
+    assert.ok(paths.includes(getTicksHref(path)), path);
+});

@@ -99,3 +99,16 @@ test('折溢价按指定分母计算，空白、无效和零价格不显示数�
     assert.equal(premiumPercent(s, '1'), null);
   }
 });
+
+test('WiseTicks active tool labels preserve destinations and historical references', () => {
+  const base = 'https://www.wise-etf.com';
+  for (const path of ['/', '/today/qdii-limits', '/etf?sort=premium', '/today/etf-premium']) {
+    const html = renderToStaticMarkup(renderInline('[WiseETF 查询](' + base + path + ')'));
+    assert.ok(html.includes('WiseTicks 查询'));
+    assert.ok(html.includes(path === '/today/etf-premium' ? '/etf?sort=premium&amp;direction=desc' : base + path));
+  }
+  for (const url of [base + '/api/premium_history/159941', base + '.invalid/etf', base + '/etf-old']) {
+    assert.ok(renderToStaticMarkup(renderInline('[WiseETF 历史记录](' + url + ')')).includes('WiseETF 历史记录'));
+  }
+  assert.ok(renderToStaticMarkup(renderInline('过去的 WiseETF')).includes('过去的 WiseETF'));
+});

@@ -1,0 +1,45 @@
+{
+  "version": 2,
+  "skill": "dd2ccff4192458c00f3fe13297b4df0c267fb3e0d214f79d92eb19c9815b7712",
+  "plan": {
+    "route": "/market-calendar/2026-12-21",
+    "scene": "calendar",
+    "reference": "app/home-weekly-market.tsx",
+    "files": [
+      "app/market-calendar/calendar-content.tsx"
+    ],
+    "focus": "周历归档首屏对齐所选周，展示当周首项重点和北京时间",
+    "action": "从首卡查看对应日期的市场日报并返回周历",
+    "palette": "原有白底墨字和分割线，蓝色标出经济数据和链接，暗色沿用主题",
+    "artwork": "沿用首栏时钟、日历及日程分类，不加额外图片",
+    "mobile": "窄屏先看日期和数据，再看来源，保留侧边距和标题自然换行"
+  },
+  "observations": {
+    "hierarchy": "12月21日周历首项重点为纳斯达克100调仓，标题与日期在同一首屏",
+    "colors": "深色实拍保留蓝底白字及黄色时间，和月历浅色选周分开",
+    "graphics": "月历日期标记和29项事件圆环保留，首卡无需增加插图",
+    "responsive": "390宽首项重点在月历上方，320宽日期与标题没有横向溢出",
+    "interaction": "点击查看12月21日市场日报，进入 macro-events-2026-12-21 再返回原周",
+    "comparison": "沿用首页周历的事件与时间层级，归档显示选中周首项重点"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 980,
+      "hash": "7461791f97991658a9e39c7187bfcc8426c1ed516dc16a239d38e2eb41d67da6"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 980,
+      "hash": "19c5b6131291fa1adbd15830f1d8ede59a6391bec9492123c1c32f8d0ef8d428"
+    },
+    "dark": {
+      "width": 412,
+      "height": 980,
+      "hash": "3bfdb2ec9cf8424f4caf3ea2c4a43a3f2c48f7bc1b27a7b31a33022368fd44d7"
+    }
+  },
+  "files": {
+    "app/market-calendar/calendar-content.tsx": "d14501e06797e04b7c5a3f0a67e1c6143737740637bc5f1ea9ebb972c2bd41ab"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "version": 2,
+  "skill": "dd2ccff4192458c00f3fe13297b4df0c267fb3e0d214f79d92eb19c9815b7712",
+  "plan": {
+    "route": "/articles/etf/nasdaq-sp500-historical-drawdowns",
+    "scene": "reading",
+    "reference": "app/daily/release-comparison.tsx",
+    "files": [
+      "components/article-drawdown-history.tsx",
+      "components/article-drawdown-history.module.css"
+    ],
+    "focus": "第四章读者先看到所选事件的最深浮亏和回到前高所用时间，紧跟同一前高口径的逐日曲线。",
+    "action": "切换纳指或标普与四段事件，在图上移动或用键盘逐日查看距前高的变化，原表和阅读目录继续保留。",
+    "palette": "正文中使用原有白色阅读面与深墨字，选中项和总收益曲线用品牌蓝，低点用小面积提醒色并以百分比说明。",
+    "artwork": "美元总收益指数按美东交易日逐点绘线，展示固定前高、最低点、首次收回日期及来源，缺数据不给出假设走势。",
+    "mobile": "保持文章完整可读宽度，窄屏指数与事件选择分排，前高至首次收回日期分列，曲线保持可拖动且不横向溢出。",
+    "secondReference": "app/articles/article-reading.module.css"
+  },
+  "observations": {
+    "hierarchy": "第四章从前高到首次回本图先列出纳指互联网泡沫时期前高、最大浮亏和等待 5,357 天，原稿表格在图后，左右目录结构未变。",
+    "colors": "白底与深色阅读页分别用深蓝和浅蓝线，浮亏、当日标记和日期差异用橙色，指标仍有文字说明。",
+    "graphics": "八段 8,327 个交易日记录绘制一条可切换的总收益曲线。纵轴 0% 对应所选区间前高，标普 2023-12-13 与蓝皮书 12-14 分开列明。",
+    "responsive": "实看 1440、390、320 及深色 412，图表可用宽度 804、349、283、369 像素。原有负数刻度拆行已修复，窄屏事件选项分成两行，日期不与轴标重叠。",
+    "interaction": "四组窗口分别实点两指数、四阶段，以 Home、End 和方向键核对首末及下一日数据，并以触屏点击起点，逐项比对低点日期和跌幅。",
+    "comparison": "沿用日报曲线的蓝色强调和文章单栏宽度，逐日读数在图上方，手机不增加浮层，侧栏、目录与下方原表仍在。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 940,
+      "hash": "3898f98fce13f8abbfee08a3cf2a6558d4806ba99a09642450ce3f0bdf43d0ab"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "9c979f77288973c036a4c8ca9200d5378fc27a2dee0ff25e18d220400ec2d14a"
+    },
+    "dark": {
+      "width": 412,
+      "height": 900,
+      "hash": "bc04c1b2f24bd67947a97c4342f6bd10f3002479ac7897a09dc1d8b1862c11bb"
+    }
+  },
+  "files": {
+    "components/article-drawdown-history.tsx": "7f91b018fb09ea445f6c771033037c1a5c04c515fe8b63ea373b545cedaac1fa",
+    "components/article-drawdown-history.module.css": "854b357923bcab255166b297f87b1cb2448dd19120a7ff54e0ff14b5108b0b78"
+  }
+}

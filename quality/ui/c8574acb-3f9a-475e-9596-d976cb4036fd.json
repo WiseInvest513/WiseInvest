@@ -1,0 +1,47 @@
+{
+  "version": 2,
+  "skill": "dd2ccff4192458c00f3fe13297b4df0c267fb3e0d214f79d92eb19c9815b7712",
+  "plan": {
+    "route": "/daily/us-pce-gdp-2026-12-23",
+    "scene": "calendar",
+    "reference": "app/home-weekly-market.tsx",
+    "files": [
+      "app/daily/[slug]/related.tsx",
+      "app/daily/release-comparison.tsx"
+    ],
+    "focus": "经济数据公布后对照实际值和公布前已留存的明确预期，无前值时明确标注",
+    "action": "从对应数据表打开工具站该项指标详情，查看预期留存时间",
+    "palette": "原有白底墨字和分割线，蓝色标出经济数据和链接，暗色沿用主题",
+    "artwork": "用两条有实测点位的同比折线对照整体和核心变化，不推测缺失月份",
+    "mobile": "窄屏先看日期和数据，再看来源，保留侧边距和标题自然换行"
+  },
+  "observations": {
+    "hierarchy": "PCE 下方 GDP 日历前值、市场预期和公布值均为4.3%，仅强调公布值",
+    "colors": "浅蓝日期横栏在深色背景保持可读，外链与黑白数字分开",
+    "graphics": "PCE 曲线置于表格之前，GDP 独立一项不绘制伪趋势",
+    "responsive": "320、390和412宽 GDP 年化环比拆为两行，三列数值无截断",
+    "interaction": "展开图下13行，核对图下和侧栏两个 PCE 入口均指向指标详情，GDP 表有 BEA 和工具站来源",
+    "comparison": "复用首页日程时间标注，日报分开呈现北京时间12月17日留存和12月23日公布"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 980,
+      "hash": "50f8a2b83b3bdcf2b55dcf2f1a115237d614302256a5dce91e1679121787a36f"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 980,
+      "hash": "d788d37b3b466ccc43fe6f3fe2b13f703d2c058e85fd0fb6efa5483fb89663db"
+    },
+    "dark": {
+      "width": 412,
+      "height": 980,
+      "hash": "4879e795c3d8ca3069874151274009f92067ae8b707aded07cd2b65de24d12d3"
+    }
+  },
+  "files": {
+    "app/daily/[slug]/related.tsx": "2e27ab02852f915967fb79e90286fbee2a684a6d1a915bea248086bcb8d9e315",
+    "app/daily/release-comparison.tsx": "f949c0954431cf9f11a2702d2537b1ec45924a51a24cb5dbfb79ac33f488028b"
+  }
+}

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, Crown, Radio, Star } from "lucide-react";
 import { addDaysToDateKey, type CalendarEvent } from "@/lib/calendar-events";
 import {
-  getMarketCalendar, getMarketCalendarWeekPath, getMarketDayEvents, getDayPriorities,
+  getMarketCalendar, MARKET_CALENDAR_PATH, getMarketCalendarWeekPath, getMarketDayEvents, getDayPriorities,
   getMarketDayPath, getMarketDaySpotlight, getMarketEventLabel, marketDays, marketDayPreviews,
   MARKET_CALENDAR_VIP_URL, type MarketCalendarWeek,
 } from "@/lib/market-calendar";
@@ -58,10 +58,29 @@ function TodayBrief({ today }: { today: string }) {
         {todayLabel}
         {date !== today && <span> · {highlight ? next : "最近收录"} {shortDate(date)}</span>}
       </div>
-      <h3><time dateTime={date}>{event.time}</time> {event.title}</h3>
+      <h3 style={{ textWrap: "balance" }}><time dateTime={date}>{event.time}</time> {event.title}</h3>
       <p>{event.description}</p>
       <Link href={getMarketDayPath(date)} prefetch={false}>
         {date === today ? "阅读今日简报" : "查看 " + shortDate(date) + " 市场日报"}<ArrowRight size={15} />
+      </Link>
+    </section>
+  );
+}
+
+function WeekBrief({ week }: { week: MarketCalendarWeek }) {
+  const event = week.focus[0] ?? week.events[0];
+  const date = event.date;
+  return (
+    <section className={styles.today} aria-labelledby="selected-week-title">
+      <div className={styles.todayHeading}>
+        <h2 id="selected-week-title"><Radio size={19} aria-hidden />{week.focus.length ? "首项重点" : "首项日程"}</h2>
+        <time dateTime={date}>{shortDate(date)} · {weekday(date)}</time>
+      </div>
+      <div className={styles.todayMeta}>{event.category} · 北京时间</div>
+      <h3 style={{ textWrap: "balance" }}><time dateTime={date}>{event.time}</time> {event.title}</h3>
+      <p>{event.description}</p>
+      <Link href={getMarketDayPath(date)} prefetch={false}>
+        查看 {shortDate(date)} 市场日报<ArrowRight size={15} />
       </Link>
     </section>
   );
@@ -227,6 +246,7 @@ export function CalendarContent({ calendar, week, archive = false }: {
           {archive ? <h1>{weekDateLabel(week, true)}市场周历</h1> : <h1 className="sr-only">市场关注日历</h1>}
           <div className={styles.nav}>
             <span>北京时间</span>
+            {archive && <Link href={MARKET_CALENDAR_PATH}>返回市场日历</Link>}
             <a href="#calendar-agenda">一周大事</a>
             <a href="#market-history">历史回顾</a>
             <a href="#calendar-archive">周历归档</a>
@@ -235,7 +255,8 @@ export function CalendarContent({ calendar, week, archive = false }: {
         <WeekActions start={week.start} end={week.end} events={week.events} isHistorical={week.end < calendar.today} />
       </header>
       <div className={styles.dashboard}>
-        <TodayBrief today={calendar.today} />
+        {week.start <= calendar.today && calendar.today <= week.end
+          ? <TodayBrief today={calendar.today} /> : <WeekBrief week={week} />}
         <CalendarGrid days={marketDayPreviews} key={week.start} today={calendar.today} weekStart={week.start} weekEnd={week.end} />
         <WeekOverview week={week} today={calendar.today} />
       </div>

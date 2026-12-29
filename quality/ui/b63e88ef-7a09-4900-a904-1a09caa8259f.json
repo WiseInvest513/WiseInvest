@@ -1,0 +1,48 @@
+{
+  "version": 2,
+  "skill": "dd2ccff4192458c00f3fe13297b4df0c267fb3e0d214f79d92eb19c9815b7712",
+  "plan": {
+    "route": "/articles/etf/nasdaq-sp500-historical-drawdowns",
+    "scene": "reading",
+    "reference": "app/articles/quota-link.tsx",
+    "files": [
+      "app/articles/articles-content.tsx",
+      "lib/article-renderer.tsx"
+    ],
+    "focus": "正文中对应二级标题保持原样，插入该章专属图表和操作核对工具",
+    "action": "在对应章节阅读和查看图表，限制预览和其他章节均不显示",
+    "palette": "保持原文灰蓝分隔线与深墨文字，链接沿用主站蓝，深色使用同一组语义颜色",
+    "artwork": "沿用章节序号与轻量方向图标，保留原图，不堆叠大卡片",
+    "mobile": "手机首屏显示首个可用操作，按阅读顺序自然换行，链接保留完整语义",
+    "secondReference": "app/book/nasdaq/page.tsx"
+  },
+  "observations": {
+    "hierarchy": "第四章标题下呈现从前高到首次回本曲线，原有数据表紧接在下方",
+    "colors": "浅蓝和深色两端主线均可辨认，低点以橙色点和文字显示",
+    "graphics": "按交易日收盘绘制，修复纵轴文字竖排后核对 0 到负90% 四级刻度",
+    "responsive": "320 宽阶段切换自动换行，390 宽一行展示，无横向滚动",
+    "interaction": "切换标普500、2022年调整，最大浮亏为24.49%，首次回本709天；其余三篇均已定位原有章节",
+    "comparison": "与原有额度入口同样保留正文章节和后续步骤，图表分包按文章加载"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 1000,
+      "hash": "9dff38672977191e2d3631fbeb7968ea3d7840eb44af2691a448e077009b1202"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 1000,
+      "hash": "b3d048ca834c2f66bece9d99dc95fcd57a7e7d7d5e6f4e8e35f9ee075b1a2068"
+    },
+    "dark": {
+      "width": 412,
+      "height": 1000,
+      "hash": "d077095ee82a5a0869d40f090ad3fe94a1088bb44c34d4cb5dd6699a743b8ed1"
+    }
+  },
+  "files": {
+    "app/articles/articles-content.tsx": "22b8e42603b8683926e1b94bd39d6548a37880dbe509ab414a4ef9f35b70a5fc",
+    "lib/article-renderer.tsx": "14d756617c6c119a990fb924c96a9084a2252ab89ff83e9ce7cb4e2748c33931"
+  }
+}

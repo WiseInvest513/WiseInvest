@@ -1,0 +1,45 @@
+{
+  "version": 2,
+  "skill": "dd2ccff4192458c00f3fe13297b4df0c267fb3e0d214f79d92eb19c9815b7712",
+  "plan": {
+    "route": "/resources",
+    "scene": "tool",
+    "reference": "app/articles/quota-link.tsx",
+    "files": [
+      "app/resources/page.tsx"
+    ],
+    "focus": "资料中心保留指数基金下的 ETF 参考手册与图表，右侧链接统一品牌名",
+    "action": "在资料中心切换到指数基金后，从 WiseTicks 文字入口直达原工具站",
+    "palette": "保持原文灰蓝分隔线与深墨文字，链接沿用主站蓝，深色使用同一组语义颜色",
+    "artwork": "沿用右上箭头外链图标和 ETF 图表原尺寸，不增加额外品牌图片",
+    "mobile": "手机首屏显示首个可用操作，按阅读顺序自然换行，链接保留完整语义"
+  },
+  "observations": {
+    "hierarchy": "资料库选择指数基金，ETF参考手册右侧显示WiseTicks",
+    "colors": "沿用蓝色文字入口，暗色下保留原背景和白字标题",
+    "graphics": "右上箭头保留，图表没有被新名称遮挡或挤压",
+    "responsive": "320 下手册说明分两行，与右侧完整品牌名留出间隔，390和桌面正常",
+    "interaction": "从比特币切换指数基金，检查工具链接直达原域名首页",
+    "comparison": "与阅读页额度入口均使用同一品牌名，资料库仍保持原有图表并排和手机堆叠"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 960,
+      "hash": "dc7bdd9b1d2d87b1119cd4e56b290cc40c19ffd9b14c623eb9b3dbaa65be2c06"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 960,
+      "hash": "df59b9970949e69a8d84dd746e1779d7d95e8e635287ae5a58ddf776a6d11aa6"
+    },
+    "dark": {
+      "width": 412,
+      "height": 960,
+      "hash": "4be85720b93b10fb19037bb99fe1b86fe746716c92004836a63f6cb0bb96a2f7"
+    }
+  },
+  "files": {
+    "app/resources/page.tsx": "ebaa02390392fba9729640cc801c46c202895d67cdec3df93a23e252dc33d80c"
+  }
+}

@@ -1,3 +1,4 @@
+import { getTicksHref } from "@/lib/home-journeys";
 import Link from "next/link";
 import { VipBenefitsCard } from "@/components/vip-benefits-card";
 import { ArrowUpRight, BookOpen, Building2, ChartNoAxesCombined, ChevronRight } from "lucide-react";
@@ -29,6 +30,7 @@ function Reading({ reading }: { reading: DailyReading }) {
 type Context = ReturnType<typeof getDailyContext>;
 
 function MacroPanel({ macro, explained }: { macro: NonNullable<Context["macro"]>; explained: boolean }) {
+  const pce = macro.prices[0]?.code === "PCE";
   const prices = explained ? macro.prices.filter(price => price.report) : macro.prices;
   return (
     <section className={styles.panel} id="indicators" aria-labelledby="indicator-title">
@@ -63,8 +65,9 @@ function MacroPanel({ macro, explained }: { macro: NonNullable<Context["macro"]>
         </>
       )}
       {!macro.tradingHours && (
-        <a className={styles.tool} href={macroHref} target="_blank" rel="noopener noreferrer">
-          <span>WiseTicks 宏观数据<small>进入后选择「指标与趋势」</small></span>
+        <a className={styles.tool} href={pce ? getTicksHref("/stocks/macro/pce") : macroHref} target="_blank" rel="noopener noreferrer">
+          {pce ? <span>WiseTicks · PCE 数据<small>查看整体与核心 PCE 历史趋势</small></span>
+            : <span>WiseTicks 宏观数据<small>进入后选择「指标与趋势」</small></span>}
           <ArrowUpRight size={17} aria-hidden />
         </a>
       )}

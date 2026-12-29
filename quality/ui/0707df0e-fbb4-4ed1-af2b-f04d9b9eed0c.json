@@ -1,0 +1,48 @@
+{
+  "version": 2,
+  "skill": "dd2ccff4192458c00f3fe13297b4df0c267fb3e0d214f79d92eb19c9815b7712",
+  "plan": {
+    "route": "/articles/cross-border/bit-stock-account-review",
+    "scene": "reading",
+    "reference": "app/articles/quota-link.tsx",
+    "files": [
+      "components/article-account-steps.tsx",
+      "components/article-account-steps.module.css"
+    ],
+    "focus": "BIT 读者直接看到相同投入分四单与一单的费用差额，另两篇按支付或入金状态分流",
+    "action": "核对 BIT 碎股费用、Claude 续费规则或 Kraken 入金限制，原文和阅读进度保留",
+    "palette": "沿用正文金色边线与浅纸色，金额用墨字，官方来源和站内跳转使用阅读蓝色",
+    "artwork": "来源采用原有 Lucide 外链箭头，数字算例直接列公式，不引入新插图",
+    "mobile": "金额和支付入口跟随状态分行阅读，窄屏取消并排列宽，正文与链接自然换行",
+    "secondReference": "components/article-learning-context.tsx"
+  },
+  "observations": {
+    "hierarchy": "BIT 第三章标题下先见 400 美元碎股对照，0.99 与 3.96 美元金额加重，保留下方原表。Claude 第六章和 Kraken 第三章也在标题后。",
+    "colors": "正文上测得浅色背景 rgb(242,245,251)，深色 rgb(20,23,29)，遵循阅读蓝色边线、深浅正文链接。",
+    "graphics": "外部来源各两个带向外箭头，内部章节使用简短文字，原稿图片仍在。",
+    "responsive": "1440 宽正文模块 803px，390 手机 348px，320 手机 282px。三篇模块滚动宽与内容宽一致，金额重点完整。",
+    "interaction": "实点 Kraken 五个入口，逐一定位第二章、加密入金、现金入金、第七章、第四章。六个外链逐个以匿名只读方式核实。",
+    "comparison": "沿用原额度入口的章节内补充块和阅读区的文字层级，桌面左列为情景，手机改为逐段，原教程与奖励独立保留。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 1000,
+      "hash": "aaefaba1bda4c154ef701b673b46ed4a7778dd6ab8de5ecdea710cf5aade54da"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 1000,
+      "hash": "5285a07e7baeffcc1f5d49402c9c5fb529ca3fdc37bc4bb0ffa8cf26c8acb09d"
+    },
+    "dark": {
+      "width": 412,
+      "height": 1000,
+      "hash": "c6c0d7161d6d3f5a623c891acedb2ee96768b680874600b9eaea8093282ea796"
+    }
+  },
+  "files": {
+    "components/article-account-steps.tsx": "e1dd77d25275e58e92e3f9f0e75b33d962642c68650b205eee16a789699123a0",
+    "components/article-account-steps.module.css": "100b8f618b29091535154e082bcb77f92cf74280db5bee3162f96b2e653ca8e4"
+  }
+}

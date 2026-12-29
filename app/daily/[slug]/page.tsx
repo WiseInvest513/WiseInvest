@@ -14,6 +14,7 @@ import { indicatorSlug } from "@/lib/market-subjects";
 import { questionTopics } from "@/lib/question-topics";
 import { DailyPost, postMetadata } from "./post";
 import { MarketSwitch } from "../../market-switch";
+import { comparisonFor, pceBrief } from "@/lib/market-comparison";
 import { ReleaseComparison } from "../release-comparison";
 import { NoteSection } from "../note-section";
 import { previousPriceReport } from "@/lib/market-history";
@@ -45,12 +46,13 @@ function getBrief(slug: string) {
     return getMarketEventLabel(event) + type;
   });
   const label = date.replace("-", "年").replace("-", "月") + "日";
-  const headline = stories.length ? stories.map(({ event, lead }) =>
+  const pce = pceBrief(events);
+  const headline = pce?.headline ?? (stories.length ? stories.map(({ event, lead }) =>
     (event.category === "美股财报" ? getMarketEventLabel(event) + "财报" : event.title) +
     (lead.stage === "preview" ? "前瞻" : "解读")
-  ).join("、") : releases.length ? releases.map(item => item.title).join("，") : topics.join("、");
+  ).join("、") : releases.length ? releases.map(item => item.title).join("，") : topics.join("、"));
   const title = headline + "｜" + label + "市场日报";
-  const description = stories[0]?.lead.summary ?? releases[0]?.summary ?? `${label}重点关注${headline}。当日共收录${events.length}项市场日程。${lead.description}`;
+  const description = pce?.description ?? stories[0]?.lead.summary ?? releases[0]?.summary ?? `${label}重点关注${headline}。当日共收录${events.length}项市场日程。${lead.description}`;
   return { date, events, priorities, stories, releases, label, title, headline, description };
 }
 
@@ -109,13 +111,22 @@ export default async function MarketDaily({ params }: Props) {
             <div className={styles.dateline}>
               <Newspaper size={18} aria-hidden /> 市场日报 <span>·</span> <time dateTime={date}>{label} {weekday(date)}</time>
             </div>
-            <h1>{headline}</h1>
+            <h1 style={subjects.has("pce") ? { display: "block", textWrap: "balance" } : undefined}>
+              {headline.split(/(核心 PCE|Q[1-4] GDP)/).map((part, i) => i % 2
+                ? <span key={i} style={{ display: "inline", whiteSpace: "nowrap" }}>{part}</span> : part)}
+            </h1>
             <div className={styles.meta}>
               {date < today ? "历史记录" : date === today ? "今日关注" : "日程前瞻"} · 北京时间 · 共 {events.length} 项
               {high > 0 && <span><Star size={13} fill="currentColor" aria-hidden />{high} 项重点</span>}
             </div>
             <nav className={styles.shortcuts} aria-label="日报导览">
-              {stories.map(({ event, href }) => <Link key={href} href={href}>{getMarketEventLabel(event)}短文 <ChevronRight size={13} /></Link>)}
+              {stories.map(({ event, href, lead }) => {
+                const metric = subjects.has("pce") && comparisonFor(event)?.metric;
+                const topic = metric === "pce" || metric === "gdp"
+                  ? metric.toUpperCase() + (lead.stage === "preview" ? " 前瞻" : " 解读")
+                  : getMarketEventLabel(event) + "短文";
+                return <Link key={href} href={href} aria-label={topic + " · " + lead.title}>{topic} <ChevronRight size={13} /></Link>;
+              })}
               {questions.map(({ slug, name }) => <Link key={slug} href={"/questions/" + slug} prefetch={false}>
                 {name} 问答 <ChevronRight size={13} aria-hidden />
               </Link>)}

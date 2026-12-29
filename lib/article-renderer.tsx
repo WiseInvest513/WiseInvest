@@ -48,7 +48,7 @@ function renderQuestionText(value: string, seen?: Set<string>) {
 // links and lookalike domains alone, and keep the supported WITNESS sections.
 function migratedSiteLink(href: string) {
   if (href === "https://www.wise-etf.com/today/etf-premium") {
-    return { href: getTicksHref("/etf?sort=premium&direction=desc"), title: "WiseETF 溢价查询", external: true };
+    return { href: getTicksHref("/etf?sort=premium&direction=desc"), title: "WiseTicks 溢价查询", external: true };
   }
   const ticks = /^https?:\/\/(?:www\.)?wise-(hold|ipo)\.com\/?$/i.exec(href);
   if (ticks) {
@@ -78,6 +78,9 @@ export function renderInline(text: string, allowLinks = true, mapHref?: (href: s
   let match: RegExpExecArray | null;
   function link(href: string, label?: string) {
     if (!allowLinks) return <span key={key++}>{label ? renderInline(label, false) : href}</span>;
+    // Only current public tool links. Keep archival text, API citations and image captions intact.
+    if (label && /^https:\/\/www\.wise-etf\.com\/(?:today\/(?:qdii-limits|etf-premium)|etf)?(?:[?#]|$)/.test(href))
+      label = label.replace(/^Wise ?ETF(?=\s|$)/, "WiseTicks");
     const destination = migratedSiteLink(href);
     const useTitle = destination && (!label || label === href || migratedSiteLink(label)?.title === destination.title);
     const children = useTitle ? destination.title : label ? renderInline(label, false) : href;
@@ -112,7 +115,7 @@ export function renderInline(text: string, allowLinks = true, mapHref?: (href: s
 // ─── Markdown Renderer ─────────────────────────────────────
 export type ChapterExtra = { heading: string; after: string; content: React.ReactNode };
 
-export function renderMarkdown(content: string, toc: { id: string; text: string; level: number }[], imageLayout?: string, linkedArticles: readonly ArticleLinkMetadata[] = [], linkedSeries: readonly ArticleSeriesLinkMetadata[] = [], mapHref?: (href: string) => string, vip?: { references?: readonly ArticleVipReference[]; invitation?: VipInvitation | null }, questionSlugs = new Set<string>(), extra?: ChapterExtra) {
+export function renderMarkdown(content: string, toc: { id: string; text: string; level: number }[], imageLayout?: string, linkedArticles: readonly ArticleLinkMetadata[] = [], linkedSeries: readonly ArticleSeriesLinkMetadata[] = [], mapHref?: (href: string) => string, vip?: { references?: readonly ArticleVipReference[]; invitation?: VipInvitation | null }, questionSlugs = new Set<string>(), extra?: ChapterExtra, supplement?: Pick<ChapterExtra, "heading" | "content">) {
   const vipReferences = new Map(vip?.references?.map(reference => [reference.href, reference]));
   const unfoldImages = imageLayout === "expanded" || imageLayout === "full";
   const mapArticleHref = (href: string) => mapHref ? mapHref(canonicalArticleHref(href)) : canonicalArticleHref(href);
@@ -169,6 +172,10 @@ export function renderMarkdown(content: string, toc: { id: string; text: string;
       }[level] ?? "";
       const Tag = `h${level}` as "h1"|"h2"|"h3"|"h4";
       elements.push(<Tag key={k++} id={id} className={cls}>{text}</Tag>);
+      if (level === 2 && supplement?.heading === text) {
+        elements.push(<React.Fragment key="chapter-supplement">{supplement.content}</React.Fragment>);
+        supplement = undefined;
+      }
       i++; continue;
     }
 

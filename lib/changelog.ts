@@ -3,8 +3,8 @@ import { getTicksHref } from "./home-journeys";
 
 export const CHANGELOG_PATH = "/changelog";
 
-// Through 49fcf694. First-parent, non-merge commits since 2026-01-01 in Beijing time.
-export const changelogCommitSnapshot = { count: 410, through: "2026-12-29" };
+// Through 7f01fe19. First-parent, non-merge commits since 2026-01-01 in Beijing time.
+export const changelogCommitSnapshot = { count: 411, through: "2026-12-29" };
 
 export const changelogLabels = {
   site: "主站改版",
@@ -61,6 +61,30 @@ export function formatChangelogDate(date: string, includeYear = true) {
 // A fourth component inserts a historical maintenance patch between published versions without renumbering them.
 // Keep records in reverse date order. Dates and commits describe the work, not deployment timestamps.
 export const changelogEntries: readonly ChangelogEntry[] = [
+  {
+    slug: "2026-12-29-guides-and-market-history",
+    date: "2026-12-29",
+    kind: "learning",
+    title: "从教程查申购额度、看历史回撤，对照经济数据",
+    navigationTitle: "教程与市场数据",
+    version: "1.17.0",
+    track: "main",
+    summary: "六篇教程补充了章节直达、费用试算和操作指引。市场日报可以核对经济数据，WiseTicks 可以比较多只 ETF 的折溢价，查看基金最近 30 天的代销记录。",
+    changes: [
+      { type: "improvement", title: "按问题读纳指和标普蓝皮书", description: "从导读直接跳到指数重叠、持有时间、历史回撤、定投和份额选择等章节。", link: { href: getArticleRoute({ id: "nasdaq-sp500-bluebook-guide" }), label: "按问题找章节" } },
+      { type: "feature", title: "按已有账户查购买渠道", description: "选择账户后查看对应路径，填入预算和单次固定费用，算出费用占比。场内和场外入口分别连接 WiseTicks 溢价与额度查询。", link: { href: getArticleRoute({ id: "nasdaq-investment-guide" }), label: "选择购买渠道" } },
+      { type: "feature", title: "一次回撤要等多久才能回本", description: "切换纳指 100 和标普 500 的历史阶段，查看美元总收益指数从前高到首次回本的变化。金额示例按前高一次投入计算。", link: { href: getArticleRoute({ id: "etf-historical-drawdowns" }) + "#h-3", label: "查看历史回撤" } },
+      { type: "improvement", title: "BIT 钱包到账后怎么查购买力", description: "核对证券账户划转步骤，用碎股订单示例比较小额定投成本。", link: { href: getArticleRoute({ id: "bit-comparison" }) + "#h-11", label: "核对划转与费用" } },
+      { type: "improvement", title: "Claude 续订遇到问题时去哪里查", description: "按订阅渠道核对账单、付款方式和取消续订的入口。", link: { href: getArticleRoute({ id: "claude-how-to-subscribe" }) + "#h-13", label: "查看订阅步骤" } },
+      { type: "improvement", title: "Kraken 开户后找到下一步", description: "根据审核、准备入金或已到账的状态，定位到验证、入金、交易或提现步骤。", link: { href: getArticleRoute({ id: "kraken-guide" }) + "#h-4", label: "查看操作步骤" } },
+      { type: "fix", title: "回看往期周历时显示所选周的日程", description: "首屏与所选周保持一致，从当日事件进入对应日报。", link: { href: "/market-calendar/2026-12-21", label: "查看 12 月 21 日当周" } },
+      { type: "feature", title: "核对 PCE 和 GDP 公布结果", description: "对照整体与核心 PCE 的同比、环比和历史趋势。GDP 标明估计轮次，市场预期只采用公布前可核实的记录。", link: { href: "/daily/us-pce-gdp-2026-12-23", label: "阅读 12 月 23 日日报" } },
+      { type: "feature", title: "WiseTicks 宏观指标按期查历史", description: "从指标页切换时间范围，展开分期数据，核对来源和公布时间。", link: { href: getTicksHref("/stocks/macro/pce"), label: "查看 PCE 历史" } },
+      { type: "feature", title: "WiseTicks 多只 ETF 并排比较", description: "在折溢价排行中选取产品，比较收盘价、净值与历史折溢价。不同日期的参考值分开标注。", link: { href: getTicksHref("/etf?sort=premium&direction=desc"), label: "选择 ETF 对比" } },
+      { type: "feature", title: "WiseTicks 申购记录与公告对照", description: "在基金详情的“申购与交易”中查看最近 30 天的代销记录，区分限额、暂停和缺档。代销观察到恢复的日期与公告生效日分开核对。", link: { href: getTicksHref("/fund/017730"), label: "查看基金申购历史" } },
+      { type: "improvement", title: "区分查看教程和实际使用工具", description: "章节直达、费用试算、图表操作和工具入口按操作类型汇总。统计不记录输入的金额，点击不表示已开户、申购或付款。", link: { href: getTicksHref("/changelog#2026-12-29"), label: "查看 WiseTicks 更新历史" } },
+    ],
+  },
   {
     slug: "2026-12-29-version-inbox",
     date: "2026-12-29",

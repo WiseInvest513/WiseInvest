@@ -1,0 +1,50 @@
+{
+  "version": 2,
+  "skill": "dd2ccff4192458c00f3fe13297b4df0c267fb3e0d214f79d92eb19c9815b7712",
+  "plan": {
+    "route": "/articles/etf/nasdaq-sp500-bluebook",
+    "scene": "reading",
+    "reference": "app/articles/quota-link.tsx",
+    "files": [
+      "app/articles/articles-content.tsx",
+      "components/article-question-index.tsx",
+      "components/article-question-index.module.css"
+    ],
+    "focus": "优先按全文真实问题对照书中具体章节，原导读和阅读入口不动",
+    "action": "点击问题直达蓝皮书同一章节，浏览器返回回到原文",
+    "palette": "保持原文灰蓝分隔线与深墨文字，链接沿用主站蓝，深色使用同一组语义颜色",
+    "artwork": "沿用章节序号与轻量方向图标，保留原图，不堆叠大卡片",
+    "mobile": "手机首屏显示首个可用操作，按阅读顺序自然换行，链接保留完整语义",
+    "secondReference": "app/book/nasdaq/page.tsx"
+  },
+  "observations": {
+    "hierarchy": "标题下方按问题读蓝皮书，首项标普加纳指，是分散还是重复押注",
+    "colors": "深色下章节号和箭头浅蓝，问题为高对比度浅色文字",
+    "graphics": "书本小图标和章节号对齐，未添加大面积插图",
+    "responsive": "390和320宽保留完整问题，长问题换行，没有整页溢出",
+    "interaction": "六个入口实点后分别定位03、06、07、10、14、19章，并可返回导读",
+    "comparison": "相比原书目录保留章节号与书内问题，导读仅列六个常见阅读方向"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 1000,
+      "hash": "014d9c8b13ace304792843b3bd73372b7d50ae138e172ab50b7842e1739ce06a"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 1000,
+      "hash": "e3e2859b309faf5e7e133efd0fdfd4eac14d25ee3a195dbb19045bf626536129"
+    },
+    "dark": {
+      "width": 412,
+      "height": 1000,
+      "hash": "fea909c6430f537177e39d22fb3af2a1e2024d648187578616397048bd84046a"
+    }
+  },
+  "files": {
+    "app/articles/articles-content.tsx": "716e82900430aee5588ac252a763b1b29449495b42d64b69f8d74c3fc38d87d5",
+    "components/article-question-index.tsx": "0318aecdf19f5c348108ecc68c457d6fc126a5a856ac33636733bf02c9c3ce02",
+    "components/article-question-index.module.css": "3cc0dc2975f090f327e0de45fcaeb0dcd0dcc72805d761fe321d5d8cc5089738"
+  }
+}

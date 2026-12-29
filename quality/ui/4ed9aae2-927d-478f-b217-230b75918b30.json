@@ -1,0 +1,49 @@
+{
+  "version": 2,
+  "skill": "dd2ccff4192458c00f3fe13297b4df0c267fb3e0d214f79d92eb19c9815b7712",
+  "plan": {
+    "route": "/daily/us-pce-gdp-2026-12-23",
+    "scene": "calendar",
+    "reference": "app/home-weekly-market.tsx",
+    "files": [
+      "app/daily/[slug]/page.tsx",
+      "app/daily/release-comparison.tsx",
+      "app/daily/release-comparison.module.css"
+    ],
+    "focus": "读者在经济数据公布后先看整体和核心环比、同比与前月的变化",
+    "action": "从数据表复核美国经济分析局原文以及工具站历史趋势",
+    "palette": "原有白底墨字和分割线，蓝色标出经济数据和链接，暗色沿用主题",
+    "artwork": "用两条有实测点位的同比折线对照整体和核心变化，不推测缺失月份",
+    "mobile": "窄屏先看日期和数据，再看来源，保留侧边距和标题自然换行"
+  },
+  "observations": {
+    "hierarchy": "美国11月PCE与Q3 GDP标题后展示四行对照表，右栏直达PCE数据",
+    "colors": "深色下浅蓝和浅橙区分整体和核心，表内粗体强调公布值",
+    "graphics": "蓝实线与橙虚线对照十三个月同比，纵轴数字贴近网格且末月标签完整",
+    "responsive": "390及320宽标题分两行显示，核心PCE与Q3 GDP完整，首屏下方可见折线",
+    "interaction": "展开逐月数据读到13行，右栏及图表下入口均指向 /stocks/macro#pce",
+    "comparison": "与首页市场周历一致保留日期在前，日报把前值和公布值放到长篇解读之前"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 980,
+      "hash": "899078d6cb1142927e799c1d1ca96f3a4206c040c7d8211d84fd61e997f614a2"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 980,
+      "hash": "ebf939e280e491e0f28ba20eb503f9332f46d889fa58aae42e7a9c82ac7da40f"
+    },
+    "dark": {
+      "width": 412,
+      "height": 980,
+      "hash": "02b60911f196a413dba5a4856e58b6ff69f8a9ad7a9b9df3309e017ec74f8874"
+    }
+  },
+  "files": {
+    "app/daily/[slug]/page.tsx": "ac8c9890885b35012ba367583806ac72cc0d51e6988ff69c97d6f55788c6578e",
+    "app/daily/release-comparison.tsx": "c100de90908059558b2907a83d41a109776f8380e6dd59ba7ea7b7daaad0bcee",
+    "app/daily/release-comparison.module.css": "11dad1bbe1a1e9f7f75200a0bbc1d25158548bfb26c146e7077630433714952e"
+  }
+}

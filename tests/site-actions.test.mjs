@@ -150,3 +150,24 @@ test("aggregate writer bounds pending requests, backs off without replay and kee
   assert.equal(pending.length,6);
   assert.deepEqual(await readCounts("2026-12-29"),[]);
 });
+
+test("new reading interactions are bound to a specific article and fixed target", () => {
+  for (const [article, event, target] of [
+    ["nasdaq-sp500-bluebook-guide","book","03"],
+    ["nasdaq-investment-guide","path","calculate"],
+    ["nasdaq-investment-guide","premium","open"],
+    ["nasdaq-investment-guide","limits","open"],
+    ["etf-historical-drawdowns","drawdown","inspect"],
+    ["bit-comparison","bit","transfer"],
+    ["claude-how-to-subscribe","claude","billing"],
+    ["kraken-guide","kraken","verify"],
+  ]) {
+    const entry=registry[article], path="/articles/"+entry.routeCategory+"/"+entry.slug;
+    const n="article_"+event,p={article,placement:"body",target};
+    assert.deepEqual(articlePayload(n,path,{...p,budget:125,href:"private"}),{n,path,p});
+    assert.equal(articlePayload(n,path,{...p,placement:"footer"}),undefined);
+    assert.equal(articlePayload(n,path,{...p,target:"raw"}),undefined);
+    assert.equal(articlePayload(n,path+"/other",p),undefined);
+    assert.equal(articlePayload(n,path,{...p,article:"other"}),undefined);
+  }
+});

@@ -90,6 +90,7 @@ function createHarness(context, tocDepth, articleId = article.id, articleContent
     if (name === '@/lib/article-icons') return loadTsModule('lib/article-icons.ts');
     if (name === '@/lib/article-taxonomy') return loadTsModule('lib/article-taxonomy.ts');
     if (name === 'react/jsx-runtime') return { jsx, jsxs: jsx, Fragment: 'fragment' };
+    if (name === 'next/dynamic') return { __esModule: true, default: () => 'dynamic-article-tool' };
     if (name === 'next/image') return { __esModule: true, default: 'img' };
     if (name === 'next/link') return { __esModule: true, default: 'a' };
     if (name === 'next/navigation') return { usePathname: () => '/articles/broker/fixture', useRouter: () => ({ refresh() {} }) };
@@ -128,11 +129,11 @@ function createHarness(context, tocDepth, articleId = article.id, articleContent
     measured,
     scrolled,
     positions,
-    render() {
+    render(lockedContent) {
       cursor = 0;
       effects = [];
       const selected = { ...article, id: articleId, content: articleContent, tocDepth };
-      const tree = ArticlesContent({ initialArticle: selected, initialArticles: [selected], initialArticleId: selected.id });
+      const tree = ArticlesContent({ lockedContent, initialArticle: selected, initialArticles: [selected], initialArticleId: selected.id });
       nodes(tree, node => node.type === 'section' && node.props['aria-label'] === '文章内容')[0].props.ref.current = readingContainer;
       for (const heading of nodes(tree, node => /^h[1-4]$/.test(node.type) && node.props.id)) {
         headings.set(heading.props.id, {
@@ -265,4 +266,21 @@ test('chapter rules are deduplicated while in-section rules and mobile table reg
   const tableRegion = nodes(tree, node => node.props?.role === 'region' && node.props['aria-label'] === '可横向滑动的对比表');
   assert.equal(tableRegion.length, 1);
   assert.equal(tableRegion[0].props.tabIndex, 0);
+});
+
+test('supplements render once per matching article and stay out of registration previews', t => {
+  const items = [
+    ['nasdaq-sp500-bluebook-guide', 'Component.ArticleQuestionIndex'],
+    ['nasdaq-investment-guide', 'Component.ArticleInvestmentPath'],
+    ['etf-historical-drawdowns', 'dynamic-article-tool', '四、纳指历史上跌得最深的几次，分别等了多久？'],
+    ['bit-comparison', 'dynamic-article-tool', '三、入金和长期定投，成本要算哪些？'],
+    ['claude-how-to-subscribe', 'dynamic-article-tool', '六、提交付款后，怎样确认开通已经完成？'],
+    ['kraken-guide', 'dynamic-article-tool', '三、USDT／USDC 和银行入金分别怎么操作？'],
+  ];
+  for (const [id, type, heading] of items) {
+    const harness = createHarness(t, 2, id, heading ? '## '+heading+'\n示例\n## 其他章节\n正文' : content);
+    assert.equal(nodes(harness.render(), n=>n.type===type).length,1,id);
+    assert.equal(nodes(harness.render({reason:'预览',loginHref:'/register',readingTrial:true}),n=>n.type===type).length,0,id);
+    if (heading) assert.equal(nodes(createHarness(t,2,id).render(),n=>n.type===type).length,0,id);
+  }
 });

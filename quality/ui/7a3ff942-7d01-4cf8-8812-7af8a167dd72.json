@@ -1,0 +1,46 @@
+{
+  "version": 2,
+  "skill": "dd2ccff4192458c00f3fe13297b4df0c267fb3e0d214f79d92eb19c9815b7712",
+  "plan": {
+    "route": "/articles/cross-border/bit-stock-account-review",
+    "scene": "reading",
+    "reference": "app/articles/quota-link.tsx",
+    "files": [
+      "components/article-account-steps.tsx"
+    ],
+    "focus": "在原有算例内写明不足一股的前提，并承接钱包余额到证券账户的真实操作",
+    "action": "从算例定位原教程第四步，向下继续核对证券账户的入账与任务进度",
+    "palette": "保持原文灰蓝分隔线与深墨文字，链接沿用主站蓝，深色使用同一组语义颜色",
+    "artwork": "沿用章节序号与轻量方向图标，保留原图，不堆叠大卡片",
+    "mobile": "手机首屏显示首个可用操作，按阅读顺序自然换行，链接保留完整语义",
+    "secondReference": "app/articles/articles-content.tsx"
+  },
+  "observations": {
+    "hierarchy": "第三章先看每笔不足一股的前提和拆单费用，钱包问题跟在算例下",
+    "colors": "原浅色边线配蓝色文字链接，暗色背景保留划转链接下划线",
+    "graphics": "保留原有分行对照，内部划转教程用文字链接，外部来源保留方向图标",
+    "responsive": "320、390、412像素下划转到证券账户整体换行，桌面宽屏三行标签统一左对齐",
+    "interaction": "电脑与手机实点原教程 h-30，回到第四步 BIT 钱包到账后，再划转到证券账户",
+    "comparison": "沿用原文入金教程的操作顺序，聚焦购买力与任务核对，保留原文对比表"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 1000,
+      "hash": "077fbba2d324e74297a388ef1e7dda4d59916e7296a4a7c1a420b695b0b6c323"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 1000,
+      "hash": "25929b02b632c437dbe1407f854479bf532787bc008073a6b1fb82e40d108c96"
+    },
+    "dark": {
+      "width": 412,
+      "height": 1000,
+      "hash": "1f6ff9fe234fb78fd6fde0a02faaa0ae82008ff18e28727a42834aabfa6a69b9"
+    }
+  },
+  "files": {
+    "components/article-account-steps.tsx": "0ed390aa6a5bc61399d9a6d7b668eef4fb6d570460ea7b47349d19c86ce4cc29"
+  }
+}

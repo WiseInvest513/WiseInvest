@@ -1,0 +1,48 @@
+{
+  "version": 2,
+  "skill": "dd2ccff4192458c00f3fe13297b4df0c267fb3e0d214f79d92eb19c9815b7712",
+  "plan": {
+    "route": "/articles/etf/nasdaq-100-investment-options",
+    "scene": "reading",
+    "reference": "app/articles/quota-link.tsx",
+    "files": [
+      "app/articles/articles-content.tsx",
+      "lib/article-renderer.tsx"
+    ],
+    "focus": "阅读侧栏、正文迁移工具入口统一展示 WiseTicks，保留既有标题、目录和文章层级",
+    "action": "读者用同一品牌识别今日额度与溢价工具，跳转保留原始地址和原有筛选参数。",
+    "palette": "保持原文灰蓝分隔线与深墨文字，链接沿用主站蓝，深色使用同一组语义颜色",
+    "artwork": "沿用章节序号与轻量方向图标，保留原图，不堆叠大卡片",
+    "mobile": "手机首屏显示首个可用操作，按阅读顺序自然换行，链接保留完整语义",
+    "secondReference": "app/book/nasdaq/page.tsx"
+  },
+  "observations": {
+    "hierarchy": "历史图示下方是溢价查询文字链接，阅读侧栏保留今日额度与场内溢价",
+    "colors": "沿用原文蓝色链接，暗色下与正文浅色文字可分辨",
+    "graphics": "章节图片保留拍摄时的旧名，实际工具链接显示 WiseTicks",
+    "responsive": "桌面1440和手机320、390、412实拍，工具名完整无溢出",
+    "interaction": "逐个检查侧栏和正文链接，额度和溢价排序参数均保留，历史 API 引用测试通过",
+    "comparison": "与阅读页额度入口一致使用直接工具链接，书内正文与目录不做改写"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 960,
+      "hash": "92603ebeed35a19f1a9a09413b35f022764b4640c440396ebdc1402771894780"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 960,
+      "hash": "2a135af7ee0fa3236838dc2af0f4defcfda62a0a11a48109b79b4787bcecc83e"
+    },
+    "dark": {
+      "width": 412,
+      "height": 960,
+      "hash": "cef66d2baeefabc37a45a94a3ac9af3bcf9d8e0c047ebec406d54710c5d95e64"
+    }
+  },
+  "files": {
+    "app/articles/articles-content.tsx": "0bf3727fe981dab05aaeea53f935affda69422e249370771ebceeb89df71176a",
+    "lib/article-renderer.tsx": "0ce6ff7bb19ab4e2335defca90a7a9dc9b902c7f556d171a1b95a48739b4286f"
+  }
+}

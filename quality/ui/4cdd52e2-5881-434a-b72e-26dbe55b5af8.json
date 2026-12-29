@@ -1,0 +1,50 @@
+{
+  "version": 2,
+  "skill": "dd2ccff4192458c00f3fe13297b4df0c267fb3e0d214f79d92eb19c9815b7712",
+  "plan": {
+    "route": "/articles/etf/nasdaq-100-investment-options",
+    "scene": "reading",
+    "reference": "app/articles/quota-link.tsx",
+    "files": [
+      "components/site-actions.tsx",
+      "components/article-question-index.tsx",
+      "components/article-investment-path.tsx"
+    ],
+    "focus": "正文保留六篇当前首屏，章节直达和账户工具均原位展示，无新增视觉元素。",
+    "action": "读者点章节、切换购买渠道、操作回撤或前往教程，保持实际去向并只按有效使用分组。",
+    "palette": "保持原文灰蓝分隔线与深墨文字，链接沿用主站蓝，深色使用同一组语义颜色",
+    "artwork": "沿用章节序号与轻量方向图标，保留原图，不堆叠大卡片",
+    "mobile": "手机首屏显示首个可用操作，按阅读顺序自然换行，链接保留完整语义",
+    "secondReference": "app/book/nasdaq/page.tsx"
+  },
+  "observations": {
+    "hierarchy": "标题下已有账户，进入渠道与预算核算，正文顺序不变",
+    "colors": "蓝色工具入口保留，暗色下浅字和表单边框层次可见",
+    "graphics": "保留向下的小箭头跳章、右上箭头打开工具，无新增图形",
+    "responsive": "320与390宽度均无横向溢出，预算费用并排，暗色412保留",
+    "interaction": "双端六篇分别验证真实操作，键盘切换账户和图表方向键，切换目标不改变链接",
+    "comparison": "与原文额度入口一样保留内联蓝字动作，章节仍用书内定位，无新导航层级"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 1000,
+      "hash": "0bdd7ca9908b4b135cad25e232fc401adafa69f7959e81c4625deb42632d0272"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 1000,
+      "hash": "696995978b07f0706cc135bdc740232184b818a5a678ecc38d14d762e7914e1c"
+    },
+    "dark": {
+      "width": 412,
+      "height": 1000,
+      "hash": "dbd7f0be5c80372020732b3bcbc970e17854fc61ddc04f339ca1a91f9d9eb2d2"
+    }
+  },
+  "files": {
+    "components/site-actions.tsx": "d090828c15a84560cbec5c841a4801395f94c171c16518011de994214a7d91a9",
+    "components/article-question-index.tsx": "245432bc22496a8aa4bd838c82e7ab613b116fc3af60e03f607ffc70433a01aa",
+    "components/article-investment-path.tsx": "7f498aff7ac3f46f68ee1c6f30f0fd1b2ed16a2666008a95f24c90bb67fde8b0"
+  }
+}

@@ -72,7 +72,7 @@ const etfProducts: Product[] = [
 ];
 
 const pending: Metric = {
-  value: "待确认", tone: "neutral", snapshotStatus: "unavailable", available: false, historical: false, source: "Wise ETF",
+  value: "待确认", tone: "neutral", snapshotStatus: "unavailable", available: false, historical: false, source: "WiseTicks",
 };
 
 function record(value: unknown): DailyBoardRow {
@@ -118,7 +118,7 @@ function formatFund(row: DailyBoardRow, expectedDate?: string): Metric {
   const date = readDate(channel.as_of);
   const rawStatus = snapshotStatus(channel.snapshot_status);
   const state = rawStatus === "fresh" && (!expectedDate || date !== expectedDate || expectedDate !== shanghaiDay()) ? "stale" : rawStatus;
-  const base: Metric = { ...pending, date, asOf: timestamp(channel.as_of), snapshotStatus: state, source: "Wise ETF · 代销 / 平台展示" };
+  const base: Metric = { ...pending, date, asOf: timestamp(channel.as_of), snapshotStatus: state, source: "WiseTicks · 代销 / 平台展示" };
   if (!date || (state !== "fresh" && state !== "stale")) return base;
   const valid = { ...base, available: state === "fresh", historical: state === "stale" };
 
@@ -147,7 +147,7 @@ function formatEtf(row: DailyBoardRow, expectedDate?: string): Metric {
   const rawStatus = snapshotStatus(row.premium_snapshot_status);
   const aligned = row.premium_alignment === "aligned" || row.premium_alignment === "expected_lag";
   const state = rawStatus === "fresh" && (!expectedDate || date !== expectedDate || !aligned) ? "stale" : rawStatus;
-  const base: Metric = { ...pending, date, navDate, asOf, navAsOf, snapshotStatus: state, source: "Wise ETF · 收盘价对最近披露净值" };
+  const base: Metric = { ...pending, date, navDate, asOf, navAsOf, snapshotStatus: state, source: "WiseTicks · 收盘价对最近披露净值" };
   if (!date || !navDate || navDate > date || (state !== "fresh" && state !== "stale")
     || row.premium_basis !== "market_close_vs_latest_published_nav") return base;
   const premium = finite(row.premium ?? row.premium_pct);
@@ -185,7 +185,7 @@ function toOverview(payload?: unknown) {
     sourceStatus: snapshotStatus(raw.status),
     status: !hasDataset ? "unavailable" : rows.every(row => row.available) ? "fresh"
       : rows.some(row => row.available) ? "partial" : rows.some(row => row.snapshotStatus === "stale") ? "stale" : "unavailable",
-    asOf: readDate(raw.as_of), usingFallback: !hasDataset || !rows.some(row => row.available || row.historical), source: "Wise ETF",
+    asOf: readDate(raw.as_of), usingFallback: !hasDataset || !rows.some(row => row.available || row.historical), source: "WiseTicks",
   });
   const groups = { funds: group(fundData, fundRows, Boolean(funds)), etfs: group(etfData, etfRows, Boolean(etfs)) };
   return {
