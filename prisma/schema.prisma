@@ -655,3 +655,22 @@ model InvitationWithdrawalItem {
   @@id([withdrawalId, invitedUserId])
   @@map("invitation_withdrawal_items")
 }
+
+// Mirrors the independent aggregate table for migration consistency only.
+// Runtime queries use dedicated limited roles, never the Wise ID client.
+model ArticleActionDaily {
+  day      DateTime @db.Date
+  article  String
+  reads    BigInt   @default(0)
+  engaged  BigInt   @default(0)
+  next     BigInt   @default(0)
+  tutorial BigInt   @default(0)
+  tool     BigInt   @default(0)
+  perk     BigInt   @default(0)
+  copy     BigInt   @default(0)
+  register BigInt   @default(0)
+  vip      BigInt   @default(0)
+
+  @@id([day, article])
+  @@map("article_action_daily")
+}

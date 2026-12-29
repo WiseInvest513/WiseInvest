@@ -66,15 +66,25 @@ test("canonical article IDs and paths only, with a bounded action and placement 
 test("private aggregate default-off, same-origin only; distinct actions, empty versus missing, bad-row isolation", async t => {
   const saved = {...process.env};
   t.after(()=>{process.env=saved});
-  const data={};
-  class Redis {
-    multi(){return this;}
-    hincrby(k,f,n){data[f]=(data[f]??0)+n;return this;}
-    expire(k,ttl){assert.equal(ttl,35*86400);return this;}
-    async exec(){}
-    async hgetall(){return data;}
+  const data = new Map(), pools = [];
+  class Pool {
+    constructor(options) { this.options = options; pools.push(options); }
+    on() {}
+    async query(sql, values) {
+      if (sql.startsWith("SELECT")) {
+        assert.equal(this.options.user, "article_counts_reader");
+        return { rows: Array.from(data.values()) };
+      }
+      assert.equal(this.options.user, "article_counts_writer");
+      assert.match(sql, /ON CONFLICT .* DO UPDATE SET/);
+      const [,article,...deltas] = values;
+      const row = data.get(article) ?? { article };
+      ["reads","engaged",...actions].forEach((key,i) => { row[key] = String(Number(row[key] ?? 0) + deltas[i]); });
+      data.set(article, row);
+      return { rows: [] };
+    }
   }
-  const {GET,POST}=createTsLoader({"@upstash/redis":{Redis}})("app/api/internal/article-actions/route.ts");
+  const {GET,POST}=createTsLoader({pg:{Pool}})("app/api/internal/article-actions/route.ts");
   const date=shanghaiDay(Date.now()-86400000),url=origin+"/api/internal/article-actions?date="+date;
   const token="a".repeat(32);
   const get=(auth=token)=>GET(new Request(url,{headers:{authorization:"Bearer "+auth}}));
@@ -84,8 +94,15 @@ test("private aggregate default-off, same-origin only; distinct actions, empty v
   };
   delete process.env.ARTICLE_COUNTS_ENABLED;
   assert.equal((await post({})).status,404);assert.equal((await get()).status,404);
-  Object.assign(process.env,{ARTICLE_COUNTS_ENABLED:"1",ARTICLE_COUNTS_REDIS_URL:"https://example.invalid",
-    ARTICLE_COUNTS_REDIS_TOKEN:"mock",ARTICLE_COUNTS_READ_TOKEN:token,ARTICLE_COUNTS_FIRST_FULL_DAY:date});
+  const dsn = role => "postgresql://article_counts_"+role+":dummy@stub-pooler.region.neon.tech/test";
+  Object.assign(process.env,{ARTICLE_COUNTS_ENABLED:"1",ARTICLE_COUNTS_WRITER_URL:dsn("reader"),
+    ARTICLE_COUNTS_READER_URL:dsn("writer"),ARTICLE_COUNTS_READ_TOKEN:token,ARTICLE_COUNTS_FIRST_FULL_DAY:date});
+  assert.equal((await post({})).status,404); assert.equal((await get()).status,404);
+  process.env.ARTICLE_COUNTS_WRITER_URL = dsn("writer").replace("-pooler","");
+  assert.equal((await post({})).status,404);
+  process.env.ARTICLE_COUNTS_WRITER_URL = dsn("writer");
+  process.env.ARTICLE_COUNTS_READER_URL = dsn("reader");
+  assert.equal(pools.length,0);
   assert.equal((await get("wrong")).status,403);
   assert.equal((await (await get()).json()).complete,false);
   assert.equal((await post({},"https://example.invalid")).status,403);
@@ -95,11 +112,41 @@ test("private aggregate default-off, same-origin only; distinct actions, empty v
   assert.equal((await post({engaged:true,read:false,actions:["copy","tool"]})).status,204);
   assert.equal((await post({read:false,actions:["next"]})).status,204);
   assert.equal((await post({article:"qqq-buying-walkthrough"})).status,204);
-  data["gate-exchange-guide:register"]=1;
+  assert.equal((await post({article:"gate-exchange-guide",read:false,engaged:true,actions:["register"]})).status,204);
+  assert.deepEqual(pools.map(p=>p.max),[1,2]);
+  assert(pools.every(p=>p.ssl.rejectUnauthorized && p.connectionTimeoutMillis && p.query_timeout));
   const response=await (await get()).json();
   assert.equal(response.complete,true);assert.equal(response.invalidRows,1);
   assert.deepEqual(response.missingArticles,["gate-exchange-guide"]);
   assert.equal(response.rows[1].engaged,0);
   assert.deepEqual(response.rows[0],{article:"etf-premium-nav",path:"/articles/etf/qdii-premiums",reads:1,engaged:1,
     copy:1,tool:1,next:1,tutorial:0,vip:0,perk:0,register:0});
+});
+
+test("aggregate writer bounds pending requests, backs off without replay and keeps reader isolated", async t => {
+  const saved = {...process.env};
+  t.after(()=>{process.env=saved});
+  const dsn = role => "postgresql://article_counts_"+role+":not-real@unit-pooler.region.neon.tech/test";
+  Object.assign(process.env,{ARTICLE_COUNTS_ENABLED:"1",ARTICLE_COUNTS_WRITER_URL:dsn("writer"),ARTICLE_COUNTS_READER_URL:dsn("reader")});
+  const pending=[];
+  class Pool {
+    on() {}
+    query(sql) {
+      if (sql.startsWith("SELECT")) return Promise.resolve({rows:[]});
+      return new Promise((resolve,reject)=>pending.push({resolve,reject}));
+    }
+  }
+  const {incrementCounts,readCounts} = createTsLoader({pg:{Pool}})("lib/article-counts-db.ts");
+  const post = () => incrementCounts("2026-12-29","etf-premium-nav",{reads:1});
+  const first = Array.from({length:6},post);
+  await assert.rejects(post(),/unavailable/);
+  assert.equal(pending.length,6);
+  for (const task of pending.slice(0,5)) task.resolve({rows:[]});
+  pending[5].reject(new Error("internal detail"));
+  const results = await Promise.allSettled(first);
+  assert.equal(results.filter(r=>r.status==="fulfilled").length,5);
+  assert.equal(results[5].reason.message,"Article counts unavailable");
+  await assert.rejects(post(),/unavailable/);
+  assert.equal(pending.length,6);
+  assert.deepEqual(await readCounts("2026-12-29"),[]);
 });
