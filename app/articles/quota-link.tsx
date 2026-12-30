@@ -18,7 +18,7 @@ export function quotaLink(articleId: string): ChapterExtra | undefined {
   const anchor = anchors[articleId];
   if (!anchor) return;
   const { heading, after, nasdaq } = anchor;
-  const href = getTicksHref("/today/qdii-limits" + (nasdaq ? "?index=nasdaq" : ""));
+  const href = getTicksHref("/today/qdii-limits" + (nasdaq ? "?index=nasdaq" : "?history=changes&change=resume"));
   return {
     heading, after,
     content: (

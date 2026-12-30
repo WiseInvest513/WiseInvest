@@ -48,6 +48,8 @@ const { questionShortcuts } = loadTsModule('lib/question-shortcuts.ts');
 test('six direct answers share normalized search, destinations, and safe event attributes',()=>{
  const all=questionShortcuts('');
  assert.equal(all.length,6);
+ assert.equal(all.find(item => item.id === 'limits').href,
+   'https://www.wise-etf.com/today/qdii-limits?history=changes&change=resume');
  const variants=['纳指 ＥＴＦ　溢价率？','QDII 申购限额','美股公司财报','美股券商对比','币安 补填邀请码','CHATGPT plus 订阅'];
  for(const [i,row] of all.entries()){
    for(const term of [row.question,variants[i]]) assert.deepEqual(questionShortcuts(term),[row]);

@@ -155,7 +155,7 @@ test('unmetered guests receive complete SSR articles while the list API contains
 });
 
 test('quota links belong to their original paragraphs and stay out of the locked preview', async () => {
-  for (const [id,query] of [['etf-premium-nav',''], ['nasdaq-investment-guide','?index=nasdaq']]) {
+  for (const [id,query] of [['etf-premium-nav','?history=changes&change=resume'], ['nasdaq-investment-guide','?index=nasdaq']]) {
     const article = articles.find(item => item.id === id);
     const render = async () => {
       const tree = await page.default({ params:pageParams(article) });

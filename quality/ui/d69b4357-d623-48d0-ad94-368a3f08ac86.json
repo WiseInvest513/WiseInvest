@@ -1,0 +1,46 @@
+{
+  "version": 2,
+  "skill": "dd2ccff4192458c00f3fe13297b4df0c267fb3e0d214f79d92eb19c9815b7712",
+  "plan": {
+    "route": "/articles/etf/qdii-premiums",
+    "scene": "reading",
+    "reference": "app/articles/articles-content.tsx",
+    "files": [
+      "app/articles/quota-link.tsx"
+    ],
+    "focus": "标题后的全品类入口保持原样，第一章恢复申购卡片直达相应变化记录",
+    "action": "点击正文或问答恢复申购链接打开全部基金恢复记录，首屏原有两个入口仍查普通表和所有变化",
+    "palette": "原有蓝色文字和浅色底，夜间保留深色底与亮蓝色操作字",
+    "artwork": "沿用日历与外跳箭头，原卡片不添加新素材或装饰",
+    "mobile": "小屏按现有阅读顺序直达，文字自然折行且不遮挡底部操作",
+    "secondReference": "app/questions/featured-questions.tsx"
+  },
+  "observations": {
+    "hierarchy": "第一章渠道说明后保留原卡片，首屏两条快捷入口的目标保持原样。",
+    "colors": "浅色蓝色操作文字与浅底可辨，深色卡片标题白色，操作链接亮蓝色。",
+    "graphics": "日历图标居左，原有外跳箭头与操作文案保持同行。",
+    "responsive": "实看 1440、390、320 与暗色 412 宽，窄屏说明折行，卡片和操作均未撑宽页面。",
+    "interaction": "键盘与触屏激活正文卡片、精选问答和搜索结果，拦截核实仅恢复申购的跳转参数及正式域名来源。",
+    "comparison": "文章原日历卡与精选问答文字入口均沿用原样。纳指专属选项保留原索引。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 950,
+      "hash": "53ffaaba011c982fe01c496ebb1f06a91ca299d9c31a94239bfdcd566107a585"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 950,
+      "hash": "b566ce8e7d6ab8b7df639e3c13685d2c5ec942b913fc4bce94caaeabb733edc0"
+    },
+    "dark": {
+      "width": 412,
+      "height": 950,
+      "hash": "10c8c2231ad0b3ca2ab84a670d1dd948f55367ab411b56eb1eaf589eea6f411f"
+    }
+  },
+  "files": {
+    "app/articles/quota-link.tsx": "df2e2994e8ee0aec9ce94e7b0b63da3ac84c2383f6e707f8023bdddaec59114a"
+  }
+}

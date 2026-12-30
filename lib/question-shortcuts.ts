@@ -10,7 +10,7 @@ const shortcuts = [
   },
   {
     id: "limits", question: "哪些 QDII 基金恢复申购？", domain: "etf",
-    href: "https://www.wise-etf.com/today/qdii-limits?history=changes", action: "查申购额度变化",
+    href: "https://www.wise-etf.com/today/qdii-limits?history=changes&change=resume", action: "查申购额度变化",
     answer: "在额度变化记录里找从暂停转为开放或限购的基金，再按基金代码核对份额和生效日期。恢复申购后，每天能买的金额仍可能有限。",
     aliases: ["QDII恢复申购", "QDII限额变化", "QDII基金限购", "哪些基金恢复申购", "纳指限额", "场外基金额度"],
   },
