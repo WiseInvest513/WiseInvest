@@ -62,6 +62,20 @@ export function formatChangelogDate(date: string, includeYear = true) {
 // Keep records in reverse date order. Dates and commits describe the work, not deployment timestamps.
 export const changelogEntries: readonly ChangelogEntry[] = [
   {
+    slug: "2027-01-01-wiseticks",
+    date: "2027-01-01",
+    kind: "learning",
+    title: "WiseTicks · 修复多只场外基金显示相同行情的问题",
+    navigationTitle: "场外基金行情校验",
+    version: "1.17.1",
+    track: "maintenance",
+    summary: "纳指基金按份额核对代码、净值和收益日期。遇到来源异常时，保留能核实的行情和原日期，缺少依据的数值留空。",
+    changes: [
+      { type: "fix", title: "逐只核对基金行情", description: "修复不同代码误用同一只基金数据的问题。申购额度和跟踪误差单独核对，保留有效记录。", link: { href: getTicksHref("/nasdaq"), label: "查看纳指基金" } },
+      { type: "improvement", title: "核对近一年收益", description: "优先采用对应份额同日公布的收益。分红影响累计净值时，缺少公布值就不按累计净值之比推算。同步更新发布检查依赖。", link: { href: getTicksHref("/changelog#2027-01-01"), label: "查看 WiseTicks 更新日志" } },
+    ],
+  },
+  {
     slug: "2026-12-29-guides-and-market-history",
     date: "2026-12-29",
     kind: "learning",
