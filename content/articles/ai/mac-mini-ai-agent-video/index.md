@@ -15,7 +15,7 @@ tocDepth: 2
 guideAudience: 想用 AI Agent 做财经视频、又不想自己反复出镜和录音的人 | 已经在用 Codex，想把选题、配音、数字人、动画和上传串起来的人
 guideOutcomes: 看清 Codex、HyperFrames、IndexTTS2、HeyGen、Mira 和 Skydive 各自负责哪一段 | 知道数字人为什么只做其中几十秒，以及一个月 8 期大概花多少钱 | 分清全自动化和半自动化分别要自己拍板哪几步
 guidePrepare: 准备一台能跑本地配音和剪辑的电脑，以及 ChatGPT / Codex。文中的套餐价格和点数按原文写作时的公开规则，实际以各产品当日页面为准。
-guideStatus: 内容整理自 Wise 2026 年 12 月 29 日发布的 X 长文。原文里的演示视频这次没有放进文章，图文和前后说明都保留了。
+guideStatus: 内容整理自 Wise 2026 年 12 月 29 日发布的 X 长文。演示视频用 B 站播放器放在原文位置，文末附上这期的视频教程。
 ---
 
 <!-- wise-article-lead -->
@@ -46,7 +46,9 @@ guideStatus: 内容整理自 Wise 2026 年 12 月 29 日发布的 X 长文。原
 那上次聊完，我就也在马不停蹄地进行一个测试，我想要去打造一整套的一个自动化做内容的体系，我在经过了周六周末的一个完整的测试之后，也是成功的把这套体系给它打通了。
 打通之后的效果就是如下这个视频所示：
 
-> 原文这里是一段大约 4 分钟的演示视频。这次先只保留图文，视频没有放进文章。
+<iframe src="https://player.bilibili.com/player.html?bvid=BV1KY2FzCEn8&page=1&high_quality=1" height="500"></iframe>
+
+[在 B 站打开付鹏三条曲线这期演示：付鹏说的三条曲线到底是什么意思？我拿英伟达给大家翻译一下](https://www.bilibili.com/video/BV1KY2FzCEn8)
 
 在这个视频里面，大家可以看到这个视频有详细的闭环的文案，有我自己的声音，并且有我自己的一个出镜，并且有丰富的动效，那至少在我这里，其实我觉得是能够打一个 80 分。
 但是我也写了一条帖子讲了这个事情，我说在这个视频里面的话，其实无论是声音的一个制作，还是这个真人的出镜，其实都并不是我本人，
@@ -288,3 +290,9 @@ OK，以上就是我们今天这期教程的全部内容，我相信如果你有
 那同时，大家可以在评论区留个眼，到时候我们第二期内容制作出来之后，我也会在第一时间在评论区给大家进行通知的。
 
 我们就下一期再见了……
+
+如果说大家看文字觉得还学不到位，可以看这期视频教程，跟着详细学一遍。
+
+<iframe src="https://player.bilibili.com/player.html?bvid=BV1f92mzeEjz&page=1&high_quality=1" height="500"></iframe>
+
+[在 B 站打开这期视频教程：剪辑小白也能上手的 AI 自动剪辑教程](https://www.bilibili.com/video/BV1f92mzeEjz)
