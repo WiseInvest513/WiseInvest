@@ -18,7 +18,7 @@ const migration = JSON.parse(fs.readFileSync(new URL('../docs/content-upgrade/ur
 
 test('the five focus pillars have the requested order while auxiliary material and frozen article URLs stay separate', () => {
   assert.deepEqual(taxonomy.primaryArticleDomains.map(d=>d.id), ['etf','us-stocks','crypto','cross-border','ai']);
-  assert.deepEqual(taxonomy.primaryArticleDomains.map(d=>d.primaryArticleCount), [20,32,75,59,7]);
+  assert.deepEqual(taxonomy.primaryArticleDomains.map(d=>d.primaryArticleCount), [20,32,75,59,8]);
   assert.deepEqual(taxonomy.auxiliaryArticleDomains.map(d=>d.id), ['offers','site-guides','extended-reading']);
   assert.deepEqual(data.routeMigration, JSON.parse(fs.readFileSync(new URL('../docs/content-upgrade/taxonomy-plan.json', import.meta.url))).routeMigration);
   const approvedById = new Map(migration.articles.map(row => [row.articleId, row]));
@@ -126,6 +126,7 @@ test('semantic classification and filters distinguish securities, payment accoun
     'w8ben-investor': 'cross-border-preparation',
     'hk-bank-home-remittance': 'cross-border-transfers',
     'gemini-membership': 'ai-subscriptions',
+    'mac-mini-ai-agent-video': 'ai-tools',
   })) assert.equal(taxonomy.getArticleTaxonomy(id).topicId, topicId, id);
   const download = 'crypto-exchange-app-download';
   assert.ok(taxonomy.getCategoryRelatedArticles(articles, 'crypto-security').some(a => a.id === download));
