@@ -2645,6 +2645,14 @@
       ],
       "initialRouteCategory": "cross-border",
       "routeCategory": "cross-border"
+    },
+    {
+      "articleId": "mac-mini-ai-agent-video",
+      "domainId": "ai",
+      "topicId": "ai-tools",
+      "secondaryTopicIds": [],
+      "initialRouteCategory": "ai",
+      "routeCategory": "ai"
     }
   ],
   "legacyCategoryEntries": [

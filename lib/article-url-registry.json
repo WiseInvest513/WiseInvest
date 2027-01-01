@@ -1163,6 +1163,12 @@
     "legacyPaths": [],
     "storageKey": "/articles/crypto/kyc-failed"
   },
+  "mac-mini-ai-agent-video": {
+    "slug": "mac-mini-ai-agent-video",
+    "routeCategory": "ai",
+    "legacyPaths": [],
+    "storageKey": "/articles/ai/mac-mini-ai-agent-video"
+  },
   "magnificent-seven-holdings": {
     "slug": "mags-vs-qqq",
     "routeCategory": "etf",

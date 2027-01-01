@@ -43,6 +43,7 @@ const rows = [
   "chatgpt-how-to-subscribe|ai/chatgpt/subscribe/billing|准备好卡片，还不确定怎么订阅？|跟着教程核对官网付款入口与账单资料，走完结账步骤。",
   "chatgpt-which-card|ai/chatgpt/compare/cardpay|还没选好订阅用的卡？|先按申请资格和支付用途筛选，再找对应的开卡教程。",
   "claude-how-to-subscribe|ai/claude/subscribe/billing|想订阅 Claude，不知道从哪里付款？|分清套餐和付款条件，再按官网步骤填写卡片与账单资料。",
+  "mac-mini-ai-agent-video|ai/chatgpt/use/automation|怎么用 AI Agent 做财经视频？|按 Codex、配音、数字人、选题和上传的顺序，看一台 Mac mini 怎么把流程串起来。",
   "easyclaw-ai-research-system|ai/easyclaw/use/automation|研究资料太多，怎样持续跟踪？|了解选股、公司分析和自动监控如何配合，明确人工核验的环节。",
   "gamsgo-guide|ai/gamsgo/subscribe/subscriptions|第三方订阅便宜，买到的是什么？|先比较独立与共享方案，再检查交付内容和续费安排。",
   "immersive-translate-guide|ai/translate/use/translation|外文网页和视频看起来吃力？|从双语阅读入手，了解字幕与输入框翻译的使用方法。",

@@ -6928,5 +6928,40 @@
         "reason": "先确认银行及券商的签约实体和结单名称，再从本人账户调取真实凭证。"
       }
     ]
+  },
+  "mac-mini-ai-agent-video": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "ai-reading",
+        "reason": "把 AI 工具的使用、订阅和阅读流程放在一起看。"
+      },
+      {
+        "id": "investment-foundations",
+        "reason": "做财经内容前，先把资产、基金和购买方式这些基础概念理清。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "easyclaw-ai-research-system",
+        "label": "AI 投研怎么用",
+        "reason": "如果选题前还要整理财报和跟踪逻辑，可以对照 EasyClaw 的投研流程。"
+      },
+      {
+        "id": "ucard-subscribe-chatgpt",
+        "label": "用 U 卡订阅 AI 产品",
+        "reason": "文中提到用虚拟卡订阅 AI 产品，这里按开卡、充值和官网付款把步骤串起来。"
+      },
+      {
+        "id": "chatgpt-which-card",
+        "label": "订阅前先选卡",
+        "reason": "还没决定用哪张卡付款时，先按申请资格和用途筛选。"
+      },
+      {
+        "id": "chatgpt-how-to-subscribe",
+        "label": "ChatGPT 怎么订阅",
+        "reason": "Codex 跟 ChatGPT 账号走，订阅入口和账单资料可以按这篇核对。"
+      }
+    ]
   }
 }

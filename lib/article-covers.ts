@@ -140,6 +140,11 @@ export const articleCovers: Record<string, { src: string; alt: string; topics: s
     alt: "手机号与 eSIM 怎么选：收短信、旅行流量与工具卡",
     topics: ["手机号", "SIM", "eSIM", "XeSIM", "BeeSIM", "giffgaff", "旅行流量"],
   },
+  "mac-mini-ai-agent-video": {
+    src: "/images/articles/covers/mac-mini-ai-agent-video.webp",
+    alt: "一个人一台 Mac mini，用 AI Agent 做全自动化财经自媒体",
+    topics: ["AI Agent", "Mac mini", "Codex", "财经视频"],
+  },
   "kraken-ink-points": {
     src: "/images/articles/covers/kraken-ink-points.webp",
     alt: "海妖 $INK 积分攻略，Kraken Pro 签到与 xStocks 链上积分",
