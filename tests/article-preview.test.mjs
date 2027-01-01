@@ -35,6 +35,7 @@ function loadModule(relativePath) {
     if (name.endsWith('content-plans.json')) return { __esModule: true, default: JSON.parse(fs.readFileSync(new URL('../lib/content-plans.json', import.meta.url), 'utf8')) };
 
     if (name === "@/lib/article-reading-meter-server") return { requiresReadingRegistration: async () => readingLocked };
+    if (name === '@/components/content-access-gate') return { ProtectedContentLink: 'a' };
     if (name === 'lucide-react') return { ArrowUpRight: () => null, CalendarDays: () => null };
     if (name === 'fs') return fs;
     if (name === 'path') return path;
@@ -173,6 +174,17 @@ test('quota links belong to their original paragraphs and stay out of the locked
       readingLocked = false;
     }
   }
+});
+
+test('historical EPS shortcuts compare other quarters and open the two company earnings tabs', () => {
+  const { EarningsLinks } = loadModule('app/articles/earnings-links.tsx');
+  const [note, links] = EarningsLinks().props.children;
+  assert.match(note.props.children, /其他季度.*实际 EPS.*市场预期/);
+  assert.deepEqual(links.map(({ props }) => [props.children[0], props.href]), [
+    ['美光历史 EPS', 'https://www.wise-etf.com/stocks/companies/MU?tab=earnings'],
+    ['微软历史 EPS', 'https://www.wise-etf.com/stocks/companies/MSFT?tab=earnings'],
+  ]);
+  for (const { props } of links) assert.equal(props.target, '_blank');
 });
 
 test('members and VIP readers receive the same full body as guests', async () => {

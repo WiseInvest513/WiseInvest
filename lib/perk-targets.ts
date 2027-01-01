@@ -4,6 +4,12 @@ export function perkTargets(product: { id: string; tutorialLink?: string | null;
   const same = product.tutorialLink === product.registerLink;
   return {
     tutorial: !!product.tutorialLink && !(same && product.id === "weex"),
-    register: !(same && product.id === "gate"),
+    register: !!product.registerLink && !(same && product.id === "gate"),
   };
+}
+
+// Bank and payment-card rows can carry the same guide in both link slots.
+export function guideOnly(product: { tutorialLink?: string | null; registerLink: string | null }) {
+  return !!product.tutorialLink && product.tutorialLink === product.registerLink &&
+    /^(?:https:\/\/(?:www\.)?wise-invest\.org)?\/articles\//.test(product.tutorialLink);
 }

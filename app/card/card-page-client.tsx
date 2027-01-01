@@ -19,6 +19,9 @@ import {
   Star,
   X,
 } from "lucide-react";
+import { DirectoryEvents } from "@/components/directory-events";
+import { sendProduct } from "@/lib/directory-events";
+import { guideOnly } from "@/lib/perk-targets";
 import styles from "./card.module.css";
 import { ResourceIcon } from "@/components/ui/resource-icon";
 import { cn } from "@/lib/utils";
@@ -88,8 +91,12 @@ function CopyInviteButton({ code }: { code: string }) {
   return (
     <button
       type="button"
-      onClick={async () => {
-        await navigator.clipboard.writeText(code);
+      onClick={async (event) => {
+        const button = event.currentTarget;
+        const trusted = event.nativeEvent.isTrusted;
+        try { await navigator.clipboard.writeText(code); }
+        catch { return; }
+        if (trusted) sendProduct(button, "copy");
         setCopied(true);
         window.setTimeout(() => setCopied(false), 1200);
       }}
@@ -119,11 +126,11 @@ function ScoreStars({ score }: { score?: number }) {
 function ActionLink({
   href,
   children,
-  variant = "light",
+  action = "tutorial",
 }: {
   href: string | null;
   children: ReactNode;
-  variant?: "light" | "dark";
+  action?: "tutorial" | "register";
 }) {
   const resolvedHref = getHref(href);
 
@@ -137,10 +144,11 @@ function ActionLink({
 
   return (
     <a
+      data-perk-action={action}
       href={resolvedHref}
       target="_blank"
       rel="noopener noreferrer"
-      className={variant === "dark" ? styles.primary : styles.button}
+      className={action === "register" ? styles.primary : styles.button}
     >
       {children}
     </a>
@@ -157,7 +165,7 @@ function FeeModal({
   if (!card) return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/35 px-4 py-6 backdrop-blur-sm">
+    <div role="dialog" aria-label="费率详情" aria-modal="true" className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/35 px-4 py-6 backdrop-blur-sm">
       <div className={cn(styles.dialog, "max-h-[calc(100dvh-3rem)] w-full max-w-xl overflow-y-auto")}>
         <div className={cn(styles.dialogHead, "sticky top-0 z-10 flex items-start justify-between gap-4 border-b p-5")}>
           <div className="flex min-w-0 items-center gap-3">
@@ -254,8 +262,9 @@ function CardRow({
   card: VirtualCardProduct;
   onOpenFee: (card: VirtualCardProduct) => void;
 }) {
+  const onlyGuide = guideOnly(card);
   return (
-    <article className={styles.cardRow} data-list-lift="card">
+    <article data-perk-product={card.id} className={styles.cardRow} data-list-lift="card">
       <div className="flex min-w-0 items-center gap-3">
         <ResourceIcon
           url={card.issuerUrl}
@@ -341,15 +350,15 @@ function CardRow({
         费率
       </button>
 
-      <div className="grid grid-cols-2 gap-2 lg:grid-cols-1">
+      <div className={onlyGuide ? "grid" : "grid grid-cols-2 gap-2 lg:grid-cols-1"}>
         <ActionLink href={card.tutorialLink}>
           <BookOpen className="h-3.5 w-3.5" />
-          去学习
+          {onlyGuide ? "查看开卡步骤" : "去学习"}
         </ActionLink>
-        <ActionLink href={card.registerLink} variant="dark">
+        {!onlyGuide && <ActionLink href={card.registerLink} action="register">
           <ExternalLink className="h-3.5 w-3.5" />
           去注册
-        </ActionLink>
+        </ActionLink>}
       </div>
     </article>
   );
@@ -371,7 +380,7 @@ function CardComparisonTable({
   if (!open) return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/35 px-4 py-6 backdrop-blur-sm">
+    <div role="dialog" aria-label="对比卡片" aria-modal="true" className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/35 px-4 py-6 backdrop-blur-sm">
       <section className={cn(styles.dialog, "max-h-[calc(100dvh-3rem)] w-full max-w-6xl overflow-y-auto p-4")}>
         <div className="mb-4 flex flex-col gap-3 border-b border-slate-100 pb-4 dark:border-slate-800 md:flex-row md:items-start md:justify-between">
           <div>
@@ -409,7 +418,7 @@ function CardComparisonTable({
           </thead>
           <tbody>
             {cards.map((card) => (
-              <tr key={card.id} className="align-top">
+              <tr data-perk-product={card.id} key={card.id} className="align-top">
                 <td className="border-b border-slate-100 px-3 py-3 font-black text-slate-950 dark:border-slate-800 dark:text-white">
                   {card.name}
                   <div className="mt-1 text-xs font-bold text-orange-600 dark:text-orange-300">{card.ratingLabel}</div>
@@ -474,7 +483,8 @@ export default function CardPageClient({ comparisonHref }: { comparisonHref: str
   }, [filter, query]);
 
   return (
-    <div className="relative">
+    <div className="relative" data-directory="card">
+      <DirectoryEvents area="card" />
       <main className="relative z-[1] mx-auto max-w-7xl px-4 py-6 md:px-6 md:py-8">
         <section className={styles.hero}>
           <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_25rem] lg:items-end">

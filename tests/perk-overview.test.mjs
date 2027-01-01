@@ -176,7 +176,9 @@ test('every curated/search internal link resolves to an actual section, category
 
 test('product anchors are rendered on product cards and preserve registration/access components', () => {
   const productCard = detailSource.slice(detailSource.indexOf('function ProductCard('), detailSource.indexOf('function ProductSlot('));
-  assert.match(productCard, /<article\s+id=\{`product-\$\{product\.id\}`\}/);
+  const articleTag = productCard.match(/<article\b[^>]*>/)?.[0] ?? '';
+  assert.match(articleTag, /\sid=\{`product-\$\{product\.id\}`\}/);
+  assert.match(articleTag, /\sdata-perk-product=\{product\.id\}/);
   assert.match(productCard, /scroll-mt-/);
   assert.match(productCard, /<RegisterRewardButton[\s\S]*?href=\{product\.registerLink\}/);
   assert.match(detailSource, /section\.slug === "crypto"/);

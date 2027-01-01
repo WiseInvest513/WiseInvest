@@ -4,7 +4,7 @@ export const shanghaiDay = (now: number) => new Date(now + 8 * 3600000).toISOStr
 export function ticksTarget(url: URL) {
   return ["www.wise-etf.com", "wise-etf.com"].includes(url.hostname) &&
     url.protocol === "https:" && !url.port && !url.password && !url.username &&
-    /^\/(?:$|etf(?:\/[0-9]{6})?\/?$|today\/(?:qdii-limits|etf-premium)\/?$|stocks\/earnings\/?$|(?:qdii|qdii-limits|earnings|etf-premium|fund|ipo|crypto|guide|learn|macro|onchain|tools|stocks)(?:\/[a-zA-Z0-9-]+)*\/?$)/.test(url.pathname);
+    /^\/(?:$|nasdaq$|etf(?:\/[0-9]{6})?\/?$|today\/(?:qdii-limits|etf-premium)\/?$|stocks\/earnings\/?$|(?:qdii|qdii-limits|earnings|etf-premium|fund|ipo|crypto|guide|learn|macro|onchain|tools|stocks)(?:\/[a-zA-Z0-9-]+)*\/?$)/.test(url.pathname);
 }
 export function handoff(target: URL, path: string, article?: string) {
   if (!ticksTarget(target)) return;

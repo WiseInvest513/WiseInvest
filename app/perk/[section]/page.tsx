@@ -1,4 +1,4 @@
-import { perkTargets } from "@/lib/perk-targets";
+import { guideOnly, perkTargets } from "@/lib/perk-targets";
 import { DirectoryEvents } from "@/components/directory-events";
 import Image from "next/image";
 import Link from "next/link";
@@ -174,6 +174,8 @@ function ProductCard({
     ? null
     : Math.max(0, Math.min(5, product.recommendation));
   const tutorialIsExternal = product.tutorialLink ? isExternalUrl(product.tutorialLink) : false;
+  const onlyGuide = sectionSlug === "bank" && guideOnly(product);
+  const tutorialLabel = product.id === "icbc-asia" ? "查看见证开户说明" : onlyGuide ? "查看开户教程" : "去学习";
   const isLongCode = (product.code?.length ?? 0) > 10;
   const trustMeta = getProductTrustMeta(product, sectionSlug);
   const codePanel = product.feeDetails ? (
@@ -245,7 +247,7 @@ function ProductCard({
           className={learningLinkClass}
         >
           <BookOpen className="h-4 w-4" />
-          去学习
+          {tutorialLabel}
         </a>
       )}
       {perkTargets(product).tutorial && product.tutorialLink && !tutorialIsExternal && (
@@ -254,7 +256,7 @@ function ProductCard({
           className={learningLinkClass}
         >
           <BookOpen className="h-4 w-4" />
-          去学习
+          {tutorialLabel}
         </ProtectedContentLink>
       )}
       {product.contactWeChat ? (
@@ -266,7 +268,7 @@ function ProductCard({
           {product.registerLabel ?? "联系博主"}
           <MessageCircle className="h-4 w-4" />
         </WechatContactButton>
-      ) : perkTargets(product).register && (
+      ) : !onlyGuide && perkTargets(product).register && (
         <RegisterRewardButton
           href={product.registerLink}
           label={product.registerLabel ?? "去注册"}
@@ -278,7 +280,7 @@ function ProductCard({
 
   return (
     <article
-      data-perk-product={product.id} id={`product-${product.id}`}
+      id={`product-${product.id}`} data-perk-product={product.id}
       className={`${styles.productCard} group relative flex h-full scroll-mt-28 flex-col p-4 md:p-5 ${
         wide ? "min-h-[176px] lg:col-span-2" : "min-h-[244px]"
       }`}
@@ -675,7 +677,7 @@ function EastWestBankBlock({
               </div>
             </div>
 
-            <div className={`${styles.specialRail} p-5 md:p-6`}>
+            <div data-perk-product="east-west-bank" className={`${styles.specialRail} p-5 md:p-6`}>
               <div className={`${styles.statusPill} mb-4`}>
                 联系入口
               </div>
@@ -709,7 +711,7 @@ function EastWestBankBlock({
                 添加个人微信
               </WechatContactButton>
               <Link
-                href={getArticleRoute({ id: "east-west-bank-guide" })}
+                data-perk-action="tutorial" href={getArticleRoute({ id: "east-west-bank-guide" })}
                 className={`${styles.secondaryAction} mt-2 w-full`}
               >
                 <BookOpen className="h-4 w-4" aria-hidden="true" />

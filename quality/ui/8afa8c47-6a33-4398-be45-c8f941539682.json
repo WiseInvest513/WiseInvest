@@ -1,0 +1,52 @@
+{
+  "version": 2,
+  "skill": "3243d1a73717d0cca935384a8684a4bee9c6c3713dd6bfbbdb442869210f9410",
+  "plan": {
+    "route": "/card",
+    "scene": "directory",
+    "reference": "app/perk/[section]/register-reward-button.tsx",
+    "files": [
+      "app/card/card-page-client.tsx",
+      "app/card/card-search-answer.tsx",
+      "app/perk/[section]/page.tsx",
+      "components/directory-events.tsx"
+    ],
+    "focus": "读者先看到产品名称与可执行的开户或学习路径，保留原两栏宽度、标签层级和原筛选。",
+    "action": "同目的地合并为单一教程入口。区分学习、复制和真正的外部申请，工银亚洲保留对应银行的教程。",
+    "palette": "沿用目录底色、蓝色主操作、金色福利标记和既有深色层级。",
+    "artwork": "复用产品图标与书本小图标，有独立外跳目标时保留外跳提示。",
+    "mobile": "保持卡片正文在前，窄屏按钮用完整一行或按原双列布局，不重复入口。",
+    "secondReference": "app/perk/[section]/copy-code-button.tsx"
+  },
+  "observations": {
+    "hierarchy": "Gate Card 的申请步骤和 StarryBlu 的开户教程各保留一个主操作，工银亚洲显示查看见证开户说明。",
+    "colors": "保留蓝色外跳按钮、浅色描边教程与浅金色品牌标记。深色银行卡片用浅色文字标明开户奖励与操作。",
+    "graphics": "产品标识、复制图标和教程图标清晰，只有独立注册入口使用外跳图标。",
+    "responsive": "桌面 U 卡保留横向信息，银行目录保留双栏。手机两类卡片都按单列排列，320 宽未见页面横向溢出。",
+    "interaction": "验证了教程、比较表、帮助和外部申请去向。复制失败没有计数，成功才计数，刷新后重复曝光不累计。",
+    "comparison": "沿用既有复制和奖励按钮的交互，删除同一目标的额外操作后，仍有八个独立 U 卡注册和三个独立银行注册入口。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 950,
+      "hash": "c9fb692843128c535c983f51993685f56f0374375c43d7f511751f5792a45dcc"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "37e3a5d01aec86461a4698416be6b368acbaf8a380f22678af78af3fa3209e00"
+    },
+    "dark": {
+      "width": 412,
+      "height": 900,
+      "hash": "33c9aafd0df84fa74fda4b74067d9eb6dd5edf5fb88856f235606ddb26cf37b7"
+    }
+  },
+  "files": {
+    "app/card/card-page-client.tsx": "1c9b2a4434f98a3c5554b2439d5c0a4f819eb684d6151d100d117b894977e9d3",
+    "app/card/card-search-answer.tsx": "7df3467b18300db9e13ad12451c24536513aa4c8972aafd32681cea605336a90",
+    "app/perk/[section]/page.tsx": "ae1441ea9639c9e2cb43aa3a29f982273372f56fd8a11cc11962ed000732eee1",
+    "components/directory-events.tsx": "1e3305b5202b236cc6553a1aebf1013055588f7f3395b1d029957da23e4010b3"
+  }
+}

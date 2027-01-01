@@ -3,20 +3,22 @@ id: kraken-review
 slug: kraken-review
 seoTitle: Kraken 海妖交易所怎么样？2026 安全性、优缺点与手续费评测
 guideAudience: 想比较海妖、币安与 OKX，关心交易成本和平台托管风险的人 | 准备核对 Kraken 的美元电汇或欧元 SEPA 提现记录的人
-guideOutcomes: 用地区资格、现货费率和收款条件判断海妖是否适合自己 | 区分四个应用的余额，核对本人的资产是否计入某次储备证明 | 对照订单、汇款和银行流水，算出每一段的差额
+guideOutcomes: 用地区资格、现货费率和收款条件判断海妖是否适合自己 | 看懂海妖交易账户和钱包的余额，查清一笔转账到了哪一步 | 核对储备证明、成交回执和银行流水，算清实际到账差额
 guidePrepare: 比较平台时记下交易对、成交金额和自己的费率档。已有提现记录时，另备原始币种、提现编号及收款流水。
-guideStatus: 2026 年 12 月 21 日核对官方费率、储备证明和银行提现说明。地区、账户档位与收款行政策会影响实际费用和可用服务。
+guideStatus: 2027 年 1 月 1 日补充海妖钱包的连接和查账方法。费率、储备证明和银行提现说明沿用 2026 年 12 月 21 日核对的资料，地区与账户条件会影响实际服务。
 title: Kraken 海妖是什么交易所？2026 优缺点与银行通道
 categoryId: crypto
 articleType: concept
 authoringVersion: 2
 date: 2026-12-10
-updated: 2026-12-21
+updated: 2027-01-01
 readTime: 12
-summary: Kraken 海妖能把现货交易和银行提现接在一起，但标准现货起步费率偏高。对照币安和 OKX 的费率，查一笔储备证明，再算 1,000 美元卖出后银行能收到多少。
+summary: 想卖币后提现到同名银行账户，可以看看 Kraken 海妖。它的银行通道有地区限制，Kraken Pro 标准现货的起步费率也偏高。选定报告日期，查自己的余额是否计入储备证明，再用 1,000 美元的卖出示例算算实际到账成本。
 ---
 
 Kraken，中文常叫「海妖」，是一家[成立于 2011 年](https://blog.kraken.com/news/kraken-is-born)的加密资产交易所。**它的长处是能把现货交易和银行收付款放在同一个账户里，短处是 Kraken Pro 标准现货的起步费率偏高，银行通道也挑地区和账户。**
+
+Kraken Pro 里有币，打开海妖钱包却显示 0？[第二节用 100 USDC 举个例子](#h-1)，看看这笔钱还在交易所，还是已经到了钱包。
 
 举个例子。卖出等值 1,000 美元的比特币，按下文三家平台的普通档吃单费率算，海妖收 8 美元，币安和 OKX 的示例各收 1 美元。光看这笔交易，海妖贵了 7 美元。可如果你想把钱收回自己的银行账户，最后还得看卖出后拿到的币种，以及银行实际收到了多少。
 
@@ -50,7 +52,23 @@ Kraken 和 Kraken Pro 用同一套交易账户。Krak 有单独的日常余额�
 
 [Kraken 官方应用说明](https://support.kraken.com/articles/360001332083-kraken-s-official-mobile-apps)写明，已有账户可以直接登录 Pro。部分地区的 Pro 还提供保证金和合约交易，这些产品涉及杠杆和强制平仓风险，权限也与现货不同。
 
-比如你在 Kraken Pro 看到一笔卖出记录，打开 [Krak](https://support.kraken.com/gb/articles/kraken-card-faqs) 却发现日常余额没变，先查交易组合里的入账记录。即便通过 [Kraken Connect](https://support.kraken.com/articles/kraken-connect) 连接了钱包，查链上转账仍要看对应网络。切换到 Pro 也无需重新注册或再填一次邀请码。如果关心原账户的邀请关系，可以单独核对。
+比如你在 Kraken Pro 看到一笔卖出记录，打开 [Krak](https://support.kraken.com/gb/articles/kraken-card-faqs) 却发现日常余额没变，先查交易组合里的入账记录。如果你想查的是海妖钱包里的币，还要看有没有转出记录。
+
+**为什么 Kraken Pro 里有 100 USDC，连上海妖钱包后还是 0？**
+
+假设你的交易账户里有 100 USDC，新建的 Kraken Wallet 里一笔钱都没收过。用同一个账户登录 Kraken 和 Kraken Pro，两边看到的是同一笔 100 USDC。把交易账户连到钱包后，如果只做了连接，这 100 USDC 还在交易所，钱包里显示 0 很正常。
+
+[Kraken 的连接说明](https://support.kraken.com/articles/kraken-connect)把连接和转账分成两步。符合条件的账户连好以后，还得另选支持的资产、网络和收款钱包，核对费用并确认，才会发起转账。
+
+如果你记得自己已经转过，先别再转一遍。我们拿这笔 USDC 对一下两边的记录。
+
+1. 在 Kraken Pro 网页版打开 Portfolio → Spot → Funding transactions，按币种和时间找到那笔转出记录。还在处理中的，先看状态有没有变化。
+2. 点开明细，找到[交易哈希](https://support.kraken.com/articles/9117474833044-how-to-find-a-deposit-or-withdrawal-blockchain-transaction-id-or-hash)。这串编号可以用来查链上记录。平台内部的申请编号留给客服查单用。
+3. 在对应网络的区块浏览器里查这笔交易，核对收款地址、金额和确认情况。再打开钱包，选同一网络，逐位比对收款地址。地址对不上就先停下来，带着交易编号联系官方支持。
+
+[海妖钱包和交易账户的区别](https://support.kraken.com/articles/what-is-the-difference-between-kraken-wallet-and-kraken-exchange)还关系到换手机后怎么找回资产。交易账户可以走平台的账户恢复流程。使用助记词钱包时，助记词由自己保管，平台无法替你找回。用其他方式登录钱包的读者，可以先查[自己用的是哪种钱包](https://support.kraken.com/gb/articles/choose-between-self-custody-and-embedded-wallet)。
+
+切换到 Pro 也无需重新注册或再填一次邀请码。如果关心原账户的邀请关系，可以单独核对。
 
 [2026 Kraken 海妖邀请码怎么填？20%、40% 和 50% 分别给谁？](/articles/crypto/kraken-referral-code){card}
 

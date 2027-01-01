@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { shanghaiDay } from "@/lib/site-actions";
-import { sendDirectory, sendProduct } from "@/lib/directory-events";
+import { priorExposure, sendDirectory, sendProduct } from "@/lib/directory-events";
 
 function questionClick(target: Element, path: string) {
   const summary = target.closest("summary");
@@ -57,10 +57,13 @@ function watchCards(root: HTMLElement) {
   let timer: number | undefined;
   function sample() {
     if (document.hidden || document.querySelector('[role="dialog"][aria-modal="true"],[data-state="open"][role="dialog"]')) return;
-    for (const card of root.querySelectorAll<HTMLElement>("article[data-perk-product]")) {
+    for (const card of root.querySelectorAll<HTMLElement>('article[data-perk-product], [data-perk-product="east-west-bank"]')) {
       const key = card.dataset.perkProduct!;
-      const now = Date.now(), start = seen.get(key);
-      if (start && now - start < 1800000 && shanghaiDay(start) === shanghaiDay(now)) continue;
+      const now = Date.now(), start = seen.get(key) ?? priorExposure(location.pathname, key, now);
+      if (start && start <= now && now - start < 1800000 && shanghaiDay(start) === shanghaiDay(now)) {
+        seen.set(key, start);
+        continue;
+      }
       const rect = card.getBoundingClientRect();
       const top = Math.max(0, rect.top), bottom = Math.min(innerHeight, rect.bottom);
       if (rect.width <= 0 || rect.height <= 0 || bottom - top < Math.min(rect.height, innerHeight) / 2) continue;
@@ -82,7 +85,7 @@ function watchCards(root: HTMLElement) {
   };
 }
 
-export function DirectoryEvents({ area }: { area: "questions" | "perk" }) {
+export function DirectoryEvents({ area }: { area: "questions" | "perk" | "card" }) {
   const path = usePathname() ?? "";
   useEffect(() => {
     const root = document.querySelector<HTMLElement>(`[data-directory="${area}"]`);
@@ -94,12 +97,14 @@ export function DirectoryEvents({ area }: { area: "questions" | "perk" }) {
         else perkClick(e.target, path);
       } catch { /* Do not interfere with clicks. */ }
     }
-    root.addEventListener("click", click, true);
-    root.addEventListener("auxclick", click, true);
-    const stop = area === "perk" && path !== "/perk" ? watchCards(root) : undefined;
+    // The payment-card comparison lives in a portal, the guide below the card list.
+    const listener = area === "card" ? document.body : root;
+    listener.addEventListener("click", click, true);
+    listener.addEventListener("auxclick", click, true);
+    const stop = area !== "questions" && path !== "/perk" ? watchCards(root) : undefined;
     return () => {
-      root.removeEventListener("click", click, true);
-      root.removeEventListener("auxclick", click, true);
+      listener.removeEventListener("click", click, true);
+      listener.removeEventListener("auxclick", click, true);
       stop?.();
     };
   }, [area, path]);

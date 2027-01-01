@@ -110,7 +110,7 @@ function createHarness(context, tocDepth, articleId = article.id, articleContent
     if (name === '@/components/use-article-library-navigation') return { useArticleLibraryNavigation: () => ({ searchQuery: '', setSearchQuery() {}, filterTopic: '', sortOrder: '', onFiltersChange() {} }) };
     if (name === '@/components/content-access-gate') return { ProtectedContentLink: 'a', useContentAccessGate: () => ({ guardHref() {}, dialog: null }) };
     if (name.endsWith('.module.css')) return { __esModule: true, default: new Proxy({}, { get: (_, key) => key }) };
-    if (name.startsWith('@/components/') || ['./article-directory', './article-library', './series-reader', './article-next-step', './article-tags'].includes(name)) {
+    if (name.startsWith('@/components/') || ['./article-directory', './article-library', './series-reader', './article-next-step', './article-tags', './earnings-links'].includes(name)) {
       return new Proxy({}, { get: (_, key) => `Component.${String(key)}` });
     }
     throw new Error(`Unexpected dependency: ${name}`);
@@ -270,6 +270,7 @@ test('chapter rules are deduplicated while in-section rules and mobile table reg
 
 test('supplements render once per matching article and stay out of registration previews', t => {
   const items = [
+    ['earnings-expectations-guide', 'Component.EarningsLinks'],
     ['nasdaq-sp500-bluebook-guide', 'Component.ArticleQuestionIndex'],
     ['nasdaq-investment-guide', 'Component.ArticleInvestmentPath'],
     ['etf-historical-drawdowns', 'dynamic-article-tool', '四、纳指历史上跌得最深的几次，分别等了多久？'],

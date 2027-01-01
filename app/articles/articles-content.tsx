@@ -33,6 +33,7 @@ import { ArticleMoreActions } from "@/components/article-more-actions";
 import { useArticleLibraryNavigation } from "@/components/use-article-library-navigation";
 import { getArticleReadingNextStep } from "@/lib/article-reading-recommendations";
 import { ArticleNextStep, ArticleReadingSidebar } from "./article-next-step";
+import { EarningsLinks } from "./earnings-links";
 import { ArticleTags } from "./article-tags";
 import { toast } from "sonner";
 import mobileReadingStyles from "@/components/article-more-actions.module.css";
@@ -156,7 +157,9 @@ function getTopicLinks(article: ArticleItem) {
       { href: "/articles", title: "跨境金融教程", description: "继续阅读港卡、海外银行、券商入金和资金流转路径。" },
     ],
     index: [
-      { href: "https://www.wise-etf.com/today/qdii-limits", title: "WiseTicks · 今日额度", description: "按基金代码核对申购额度、开放状态与数据日期。" },
+      article.id === "qqq-buying-walkthrough"
+        ? { href: "https://www.wise-etf.com/today/qdii-limits?index=nasdaq", title: "WiseTicks · 纳指额度", description: "核对纳指 100 基金的申购额度、开放状态与数据日期。" }
+        : { href: "https://www.wise-etf.com/today/qdii-limits", title: "WiseTicks · 今日额度", description: "按基金代码核对申购额度、开放状态与数据日期。" },
       { href: "https://www.wise-etf.com/etf?sort=premium&direction=desc", title: "WiseTicks · 场内溢价", description: "对照报价、参考净值和时点，继续检查实际产品。" },
       { href: "/perk", title: "开户福利与服务", description: "选定购买路径后，按需了解券商和交易所的现有福利。" },
     ],
@@ -605,6 +608,31 @@ export function ArticlesContent({
     }
   }, [selectedArticleId, selectedContent, initialSeriesId]);
 
+  useEffect(() => {
+    if (selectedArticleId !== "kraken-review") return;
+    const pane = contentRef.current;
+    const wallet = readingBodyRef.current?.querySelector<HTMLAnchorElement>('a[href="#h-1"]');
+    if (!pane || !wallet) return;
+    // Back restores the window, but desktop scrolls the article in a separate pane.
+    let origin: { url: string; top: number } | undefined;
+    const scrollsInside = () => pane.scrollHeight > pane.clientHeight && getComputedStyle(pane).overflowY === "auto";
+    const remember = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (!window.location.hash && scrollsInside()) origin = { url: window.location.href, top: pane.scrollTop };
+    };
+    const restore = (event: HashChangeEvent) => {
+      if (origin && event.oldURL === wallet.href && event.newURL === origin.url && scrollsInside()) {
+        pane.scrollTop = origin.top;
+      }
+    };
+    wallet.addEventListener("click", remember);
+    window.addEventListener("hashchange", restore);
+    return () => {
+      wallet.removeEventListener("click", remember);
+      window.removeEventListener("hashchange", restore);
+    };
+  }, [selectedArticleId, selectedContent]);
+
   const linkedSeries = useMemo(() => articleSeries.map(series => {
     const reading = getSeriesReadingState(series, allArticles);
     return {
@@ -816,6 +844,8 @@ export function ArticlesContent({
                   <span className="text-xs">按代销渠道和记录日期核对</span>
                 </nav>
               )}
+
+              {!effectiveLockedContent && selectedArticle.id === "earnings-expectations-guide" && <EarningsLinks />}
 
               {!effectiveLockedContent && selectedArticle?.id === "nasdaq-sp500-bluebook-guide" && <ArticleQuestionIndex />}
 

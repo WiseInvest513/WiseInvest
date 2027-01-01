@@ -1,9 +1,12 @@
 import Link from "next/link";
+import { virtualCardProducts } from "./data";
 import styles from "./card.module.css";
 import { getArticleRoute } from "@/lib/article-routes";
 import { createFaqJsonLd, SeoFaqBlock, SeoJsonLd, type SeoFaqItem } from "@/lib/seo-jsonld";
 
 const chatgptFlowHref = getArticleRoute({ id: "ucard-subscribe-chatgpt" });
+
+const tutorialProducts = new Map(virtualCardProducts.filter(card => card.tutorialLink).map(card => [card.tutorialLink, card.id]));
 
 const steps = [
   {
@@ -95,6 +98,8 @@ export function CardSearchAnswer() {
                 {step.links.map((link) => (
                   <Link
                     key={link.href + link.label}
+                    data-perk-product={tutorialProducts.get(link.href)}
+                    data-perk-action={tutorialProducts.has(link.href) ? "tutorial" : undefined}
                     href={link.href}
                     className="text-xs font-medium text-slate-700 underline decoration-slate-300 underline-offset-2 hover:text-blue-700 dark:text-slate-300 dark:decoration-slate-600 dark:hover:text-blue-300"
                   >

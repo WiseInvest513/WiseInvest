@@ -51,6 +51,16 @@ test("only public WiseTicks pages receive fixed attribution; no search, file, AP
   assert.equal(classifyLink(new URL("https://offer.invalid/pay"),origin,"/",false,false),undefined);
 });
 
+test("the Nasdaq buying walkthrough attributes only the exact fee page and preserves the index filter", () => {
+  const dest = "https://www.wise-etf.com";
+  const page = "/articles/etf/nasdaq-100-buying-guide";
+  const target = path => handoff(new URL(dest + path), page, "qqq-buying-walkthrough");
+  assert.equal(target("/nasdaq"), dest + "/nasdaq?wi_from=qqq_buying");
+  assert.equal(target("/today/qdii-limits?index=nasdaq"), dest + "/today/qdii-limits?index=nasdaq&wi_from=qqq_buying");
+  assert.equal(classifyLink(new URL(dest + "/nasdaq"), origin, page, false, false), "tool");
+  for (const path of ["/nasdaq/other", "/nasdaq-100", "/nasdaq.pdf"]) assert.equal(target(path), undefined);
+});
+
 test("canonical article IDs and paths only, with a bounded action and placement set", () => {
   for(const [article,entry] of Object.entries(registry)){
     const path="/articles/"+entry.routeCategory+"/"+entry.slug;

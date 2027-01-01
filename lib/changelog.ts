@@ -62,6 +62,23 @@ export function formatChangelogDate(date: string, includeYear = true) {
 // Keep records in reverse date order. Dates and commits describe the work, not deployment timestamps.
 export const changelogEntries: readonly ChangelogEntry[] = [
   {
+    slug: "2027-01-01-guides",
+    date: "2027-01-01",
+    kind: "learning",
+    title: "海妖钱包查账、纳指基金查询与历史财报",
+    navigationTitle: "教程与查询入口",
+    version: "1.17.2",
+    track: "maintenance",
+    summary: "海妖评测补充一笔钱包查账示例，纳指教程直接打开对应的额度与费率。卡和银行页面合并重复入口，财报教程可查看其他季度。",
+    changes: [
+      { type: "improvement", title: "核对钱包余额", description: "用 100 USDC 说明连接账户后如何查转出记录、交易编号和收款地址。", link: { href: getArticleRoute({ id: "kraken-review" }) + "#h-1", label: "查看查账步骤" } },
+      { type: "improvement", title: "从教程查纳指基金", description: "从购买教程直达已选纳指 100 的申购额度页和基金费率对比。", link: { href: getArticleRoute({ id: "qqq-buying-walkthrough" }) + "#h-1", label: "查看购买教程" } },
+      { type: "fix", title: "合并同一开卡教程的入口", description: "卡片上指向同一篇教程的两个按钮合并为一个，独立的开卡入口继续保留。", link: { href: "/card", label: "查看 U 卡" } },
+      { type: "fix", title: "核对银行开户入口", description: "合并重复的开户指引，修正工银亚洲的见证开户链接。", link: { href: "/perk/bank#product-icbc-asia", label: "查看工银亚洲" } },
+      { type: "improvement", title: "对照历史财报", description: "从财报教程查看美光与微软其他季度的实际每股收益和市场预期。", link: { href: getArticleRoute({ id: "earnings-expectations-guide" }), label: "查看财报教程" } },
+    ],
+  },
+  {
     slug: "2027-01-01-wiseticks",
     date: "2027-01-01",
     kind: "learning",
@@ -73,6 +90,7 @@ export const changelogEntries: readonly ChangelogEntry[] = [
     changes: [
       { type: "fix", title: "逐只核对基金行情", description: "修复不同代码误用同一只基金数据的问题。申购额度和跟踪误差单独核对，保留有效记录。", link: { href: getTicksHref("/nasdaq"), label: "查看纳指基金" } },
       { type: "improvement", title: "核对近一年收益", description: "优先采用对应份额同日公布的收益。分红影响累计净值时，缺少公布值就不按累计净值之比推算。同步更新发布检查依赖。", link: { href: getTicksHref("/changelog#2027-01-01"), label: "查看 WiseTicks 更新日志" } },
+      { type: "improvement", title: "按简称查财报", description: "在财报日历输入“美光”，当月没有排期也可以打开 MU 的历史财报。", link: { href: getTicksHref("/stocks/earnings"), label: "打开财报日历" } },
     ],
   },
   {

@@ -1,5 +1,5 @@
 import { articlePayload } from "@/lib/article-action-payload";
-import { directoryPayload } from "@/lib/directory-events";
+import { directoryApplication, directoryPayload } from "@/lib/directory-events";
 import { exchangePayload } from "@/lib/exchange-event-payload";
 
 const liveHosts = new Set(["wise-invest.org", "www.wise-invest.org"]);
@@ -48,7 +48,7 @@ function protectAddress(input: unknown): unknown {
   if (typeof input !== "string" || !URL.canParse(input)) return input;
   const url = new URL(input);
   const before = url.href;
-  if (/^\/(questions|perk)(\/|$)/.test(url.pathname)) {
+  if (/^\/(questions|perk|card)(\/|$)/.test(url.pathname)) {
     url.search = "";
     url.hash = "";
   }
@@ -116,6 +116,10 @@ export async function POST(request: Request) {
     const payload = exchangePayload(event, new URL(event.u));
     if (!payload) return reply(400);
     body = JSON.stringify(payload);
+  } else if (event.n === "outbound" && typeof props?.url === "string" && URL.canParse(props.url) &&
+      directoryApplication(new URL(event.u).pathname, new URL(props.url))) {
+    // Retain the SDK outbound count separately, without the invitation path or query.
+    body = JSON.stringify({ s: siteId, n: "outbound", u: page });
   } else if (page !== event.u || referrer !== event.r || target !== props?.url) {
     event.u = page;
     event.r = referrer;

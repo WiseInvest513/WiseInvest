@@ -1,0 +1,48 @@
+{
+  "version": 2,
+  "skill": "3243d1a73717d0cca935384a8684a4bee9c6c3713dd6bfbbdb442869210f9410",
+  "plan": {
+    "route": "/articles/crypto/kraken-review",
+    "scene": "reading",
+    "reference": "app/articles/article-next-step.tsx",
+    "files": [
+      "app/articles/articles-content.tsx",
+      "app/articles/earnings-links.tsx"
+    ],
+    "focus": "读者在海妖评测首屏先看到费用和查账入口。财报文章和购买教程沿用现有宽度、摘要和导读，各自只出现相关工具。",
+    "action": "跳到钱包对照后可回到上次阅读位置。纳指打开额度或费率，财报只给解锁正文提供两家公司的历史 EPS。",
+    "palette": "保持原来的链接蓝、正文暖灰和金额表格浅金边，深色沿用阅读页变量。",
+    "artwork": "保留原文封面与图例，财报链接只使用已有的斜箭头图标。",
+    "mobile": "390 和 320 宽下检查中文标题、锚点、手机返回位置和工具换行，表格只在自身区域滑动。",
+    "secondReference": "components/article-investment-path.tsx"
+  },
+  "observations": {
+    "hierarchy": "海妖正文先解释交易所和钱包的关系，再以加粗的 100 USDC 问题引出三个查账步骤。财报两个链接排在标题卡和导读之间。",
+    "colors": "浅色正文的蓝色链接与灰黑色文字有区分，深色背景下的链接和数字列表可读。",
+    "graphics": "表格、目录和已有教程图例保持原来位置，财报链接末尾用小箭头标识站外去向。",
+    "responsive": "桌面两侧目录留在正文外，390 和 320 宽手机上的问句自然折行，纳指入口和财报链接没有撑出页面。",
+    "interaction": "电脑点击与手机点按均能到第二节，后退恢复原阅读位置。纳指费率和额度分别到达指定地址，财报只打开美光和微软对应的季度页。",
+    "comparison": "对照原有下一步推荐和学习路径，正文内沿用短文字链接，未另加重复的工具卡。其他财报文章和 QDII 文章未出现新入口。"
+  },
+  "views": {
+    "desktop": {
+      "width": 1440,
+      "height": 950,
+      "hash": "d2f2c38da1021c870ea6f9ad14c7581be53286c3ddae4bfe9dff0801ec0bdaae"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "hash": "c4d0a2c3ccca78f06611c16d54934bd42e8d65927e5a20e2df17a55be3e21907"
+    },
+    "dark": {
+      "width": 412,
+      "height": 900,
+      "hash": "5e635aae4174b31cd15b6f805a853dd6c25f3584e1bd802d916f583554cc4979"
+    }
+  },
+  "files": {
+    "app/articles/articles-content.tsx": "b403f303298bd75ed16922c0ed9034229606f60222244f8243f739d19c19af45",
+    "app/articles/earnings-links.tsx": "b87d524da544d6087558fd910e7b3637a227247303dfc8189d37c89e218ca6f9"
+  }
+}
