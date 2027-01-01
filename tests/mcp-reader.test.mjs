@@ -79,6 +79,9 @@ function readAll(input, read = readArticle) {
 function sourceLines(markdown) {
   return markdown.replace(/<!--[\s\S]*?-->/g, "").split("\n").map(raw => {
     const line = raw.trim();
+    // A standalone video player has no visible article text. Its adjacent
+    // caption and the ordinary link to the video must still round-trip.
+    if (/^<iframe\b[^>]*>\s*<\/iframe>$/i.test(line)) return "";
     if (/^---$|^\|[-: |]+\|$/.test(line)) return "";
     const card = registration(line);
     const visible = card ? [card.title, card.benefitText].filter(Boolean).join(" · ") : line;

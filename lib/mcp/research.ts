@@ -13,8 +13,12 @@ import { companyResearch } from "./markets";
 import { findGuides, isBrokerTransferDelay } from "./discovery";
 import { articleChapters, articleRevision, contentRevision, plainArticleText, readArticle } from "./reader";
 import { fundingFor } from "./funding";
-import { gather, readStory, relatedStories, resolveQuestion, historicalViews } from "./linked";
-import { findLessons, readLesson } from "./learning";
+import { browseDirectory } from "./directory";
+import { calendar } from "./sources";
+import { library } from "./library";
+import { dataTools, gather, readStory, relatedStories, resolveQuestion, historicalViews } from "./linked";
+import { readingIntent } from "./navigation";
+import { exactLesson, findLessons, readLesson } from "./learning";
 import { briefingWindow, marketBrief } from "./briefing";
 import { searchDescription } from "./guidance";
 import { questionEvidence } from "./question-sources";
@@ -43,7 +47,7 @@ const mainland = {
   title: "中国人民银行等八部门 · 银发〔2026〕42号",
   url: "https://www.csrc.gov.cn/csrc/c100028/c7614318/content.shtml",
 };
-const kinds = ["all", "event", "article", "product", "question", "story", "page", "map", "catalog", "lesson"] as const;
+const kinds = ["all", "event", "article", "product", "question", "story", "page", "map", "catalog", "directory", "lesson"] as const;
 type Kind = typeof kinds[number];
 type Hit = { kind: Kind; title: string; summary: string; url: string; date?: string };
 type Source = { title: string; url: string };
@@ -85,15 +89,25 @@ async function research(query: string, kind: Kind, limit: number) {
   const safety = peer && /安全|风险|靠谱|骗|冻|受限|代付|截图|放币|申诉/.test(compact);
   const resolved = all ? resolveQuestion(query) : undefined;
   const delayed = isBrokerTransferDelay(query);
-  const lessons = (all || kind === "lesson" ? findLessons(query, all ? Math.min(limit, 3) : limit) : [])
-    .map(l => ({ ...l, read: { lessonId: l.id } }));
-  const stories = all || kind === "story" ? relatedStories(query,resolved?.tags ?? [],Math.min(limit,4)) : [];
   const direct = searchQuestions(query);
+  const products = matchSearchPlatforms(query);
+  const exact = (all || kind === "lesson") ? exactLesson(query) : undefined;
+  const articles = publicArticles();
+  const title = normalize(query);
+  const exactArticle = (all || kind === "article") && [...articles.values()].find(a => normalize(a.title) === title);
+  const intent = (all || kind === "article" || kind === "lesson") && !delayed && !peer && !broad && !cashout
+    && !products.length && !direct.exact && !resolved?.calls.length && !exact && !exactArticle ? readingIntent(query, limit) : undefined;
+  const path = intent?.guides ? intent : undefined;
+  const lookup = intent?.withdrawal ? "券商出金" : query;
+  const lessons = (all || kind === "lesson"
+    ? path?.lessons ?? findLessons(lookup, all ? Math.min(limit, 3) : limit) : [])
+    .map(l => ({ ...l, read: { lessonId: l.id } }));
+  const stories = (all || kind === "story") && !intent ? relatedStories(query,resolved?.tags ?? [],Math.min(limit,4)) : [];
   const match = !direct.exact && peer && !direct.items.length ? searchQuestions(safety ? "C2C 安全吗" : "C2C") : direct;
-  const links = searchLearningLinks(query, match);
+  const links = intent ? [] : searchLearningLinks(query, match);
   const topic = questionTopics.find(t => t.term === match.exact?.id);
   const answerLink = topic && questionEvidence(topic, direct.matched);
-  const mapped = all || kind === "map" ? fundingFor(query, 7) : [];
+  const mapped = (all || kind === "map") && !path ? fundingFor(lookup, 7) : [];
   const exchangeFunding = !mapped.length && resolved?.coin && /入金|充值/.test(query) && !peer;
   if (exchangeFunding) {
     const exchange = fundingFor("交易所入金").find(p=>p.id==="exchange");
@@ -101,10 +115,10 @@ async function research(query: string, kind: Kind, limit: number) {
   }
   const routes = mapped.slice(0, all ? Math.min(limit, 3) : limit);
   const otherRoutes = mapped.slice(routes.length).map(({ title, url }) => ({ title, url }));
-  const moreFunding = otherRoutes.length ? { query, kind: "map", limit: mapped.length } : undefined;
+  const moreFunding = otherRoutes.length ? { query: lookup, kind: "map", limit: mapped.length } : undefined;
   const focusedRoute = routes.find(r => (r.source && r.id === "checklist") || r.platformReviews);
   const cryptoOnly = routes.length > 0 && routes.every(r => ["kraken", "wallet", "exchange"].includes(r.id));
-  const ranked = all || kind === "article" ? findGuides(query, 20) : [];
+  const ranked = all || kind === "article" ? path?.guides ?? findGuides(lookup, 20) : [];
   const results = new Map<string, Hit>();
   const ids = new Map<string, string>();
   function add(type: Kind, title: string, href: string, summary = "", date?: string) {
@@ -121,11 +135,13 @@ async function research(query: string, kind: Kind, limit: number) {
     const page = item.sources[0];
     if (page) add("page", page.title, page.url, item.summary, item.asOf ?? undefined);
   }
-  for (const [title, terms, url] of pages) {
+  if (path?.start || exact) {
+    for (const lesson of exact ? [exact] : lessons.slice(0, 1)) add("lesson", lesson.title, lesson.url, lesson.summary);
+  }
+  for (const [title, terms, url] of intent ? [] : pages) {
     const q = normalize(query);
     if (q && (normalize(title + terms).includes(q) || q.includes(normalize(title)))) add("page", title, url);
   }
-  const articles = publicArticles();
   function addGuide(id?: string, exact = false) {
     const item = id && articles.get(id);
     if (!item || (!exact && opening && /补填|补绑|邀请码|返佣/.test(item.title))) return;
@@ -134,9 +150,7 @@ async function research(query: string, kind: Kind, limit: number) {
     add("article", plainArticleText(item.title), path, plainArticleText(item.summary), item.updated || item.date);
   }
   if (all || kind === "article") {
-    const title = normalize(query);
-    const exact = [...articles.values()].find(a => normalize(a.title) === title);
-    if (exact) addGuide(exact.id, true);
+    if (exactArticle) addGuide(exactArticle.id, true);
     // A quoted sentence can mention registration even in a chapter about
     // referrals. Give the original sentence priority over a generic intent.
     const phrase = title.replace(/^[「“"](.+)[」”"]$/, "$1");
@@ -154,7 +168,6 @@ async function research(query: string, kind: Kind, limit: number) {
   if (focusedRoute && !opening && !cashout && !focusedRoute.url.includes("direction=back")) {
     for (const article of focusedRoute.articles.slice(0, 3)) addGuide(article.id);
   }
-  const products = matchSearchPlatforms(query);
   if (delayed) for (const product of products) addGuide(product.mainArticleId);
   for (const guide of ranked.slice(0, opening && !peer ? 4 : 3)) addGuide(guide.id);
   if (exchangeFunding && opening) {
@@ -172,7 +185,7 @@ async function research(query: string, kind: Kind, limit: number) {
   for (const route of mapped) add("map", route.title, route.url, route.summary);
   for (const guide of ranked) addGuide(guide.id);
   if (!cashout) for (const link of links) addGuide(link.articleId);
-  if (!peer || !safety || !ranked.length) for (const row of match.items) addGuide(row.id);
+  if (!intent && (!peer || !safety || !ranked.length)) for (const row of match.items) addGuide(row.id);
   for (const route of routes) if (!route.url.includes("direction=back")) for (const article of route.articles) addGuide(article.id);
 
   for (const l of lessons) add("lesson",l.title,l.url,l.summary);
@@ -202,6 +215,10 @@ async function research(query: string, kind: Kind, limit: number) {
   const warnings: string[] = [...resolved?.warnings ?? []];
   const references: Source[] = [];
   const answers = all || kind === "question";
+  if (all && (path?.start || exact)) {
+    for (const lesson of exact ? [exact] : lessons.slice(0, 1)) notes.push(lesson.summary);
+    if (!exact && guides[0]) notes.push(directory.items.find(i => i.id === guides[0].articleId)?.solution || guides[0].summary);
+  }
   if (all && delayed && guides.length) {
     notes.push("先核对同一笔汇款在银行、中转平台和券商的状态。银行已扣款时，保留币种、金额、附言和交易编号，查明收款方是否收到款项或要求补件，先别重复汇款。");
     if (guides[0].sectionTitle) references.push({ title: guides[0].sectionTitle, url: guides[0].url });
@@ -230,7 +247,7 @@ async function research(query: string, kind: Kind, limit: number) {
     followUps.add("C2C 后银行卡受限，应该找谁核对？");
     followUps.add("买家已付款，卖家还没放币怎么办？");
     references.push(...c2c.sources.map(([title, url]) => ({ title, url })));
-  } else if (answers && !notes.length && (!opening || answerLink) && (match.matched || topic)) {
+  } else if (!intent && answers && !notes.length && (!opening || answerLink) && (match.matched || topic)) {
     notes.push(match.matched?.answer || topic!.answer);
     if (topic && !answerLink) references.push(...topic.sources.slice(0, 2).map(([title, url]) => ({ title, url })));
   }
@@ -247,12 +264,17 @@ async function research(query: string, kind: Kind, limit: number) {
     const lead = directory.items.find(i => i.id === guides[0].articleId);
     notes.push(cashout ? guides[0].summary : lead?.solution || guides[0].summary);
   }
+  if (path?.deposit) warnings.push("请分别核实资金用途与收款账户的要求。资料中的操作示例不能证明这笔转账获准或可用。");
   if (routes.length) warnings.push("资金地图用于核对两端要求。路线、文章更新日和历史案例都无法证明你的账户当前可用。");
   if ((crypto || routes.some(r => r.id === "kraken" || r.id === "exchange" || r.id === "wallet")) && hits.length && kind !== "story" && kind !== "page") {
     warnings.push("涉及中国内地时，境内开展法币与虚拟货币兑换等业务被严格禁止。境外平台的说明不构成在当地可用的依据。");
     references.push(mainland);
   }
-  const clarify = all && (routes.length || peer) && (broad || /如何出金|怎么出金|能用|可用|方式|渠道|银行入金|开户后.*入金/.test(compact))
+  const clarify = intent?.needsTopic
+    ? "你想先了解哪个主题？可以从目录中选一门课程或一个系列。"
+    : all && path?.deposit
+    ? "请先核实收款方、资金来源与用途是否符合银行和券商的要求。只需说明账户类型和币种，不要提供账号或凭证。"
+    : all && (routes.length || peer) && (broad || /如何出金|怎么出金|能用|可用|方式|渠道|银行入金|开户后.*入金/.test(compact))
     ? "你在哪个地区，资金从哪类账户转到哪类账户，涉及什么币种？只需提供类型，无需账号或凭证。" : undefined;
   if (opening && /注册|开户/.test(compact)) {
     for (const guide of guides.slice(0, 2)) {
@@ -298,6 +320,12 @@ async function research(query: string, kind: Kind, limit: number) {
       followUps.add(person+" 最近披露了哪些持仓？");
     }
   }
+  if (intent) {
+    // Offer only navigable, published titles. Don't inherit a question from
+    // a product ranked by a stray word in the original prompt.
+    followUps.clear();
+    for (const row of [...lessons, ...guides]) if (row.title !== hits[0]?.title) followUps.add(row.title);
+  }
   // Citation-only clients need the same deep link as the reader. Keep the
   // canonical article and never displace a leading data, map or Q&A result.
   const firstGuide = hits[0]?.kind === "article" ? guides[0] : undefined;
@@ -305,22 +333,28 @@ async function research(query: string, kind: Kind, limit: number) {
     ? [{ title: firstGuide.sectionTitle, url: firstGuide.url }] : [];
   const linkedHits = answerLink ? hits.flatMap(hit =>
     hit.url === WISE + answerLink.href ? [hit, ...answerLink.sources] : [hit]) : hits;
+  const noMatch = !hits.length && !evidence.length;
+  if (noMatch) followUps.clear();
   const sources = uniqueSources([...primary.flatMap(e=>e.sources), ...chapterSource, ...linkedHits, ...routes, ...references, ...extraSources, ...evidence.flatMap(e=>e.sources)]);
   const summary = available.length ? ["查到"+available.length+"组数据与资料。"+(guides.length ? "可对照下方 "+guides.length+" 篇相关文章。" : ""),
       ...primary.map(e=>e.summary), ...(broad || peer || delayed ? notes : [])].join("\n")
     : !hits.length && evidence.length ? "关联数据暂时缺失，见各来源的查询说明。"
+    : intent?.needsTopic ? "还缺少你想学习的主题。"
     : !hits.length ? "站内暂未找到匹配资料。可以补充产品名、账户类型或具体操作再查。"
     : notes.join("\n") || hits.slice(0, 3).map(h => h.title).join("\n");
   return {
     summary,
     data: { total: results.size, results: hits, guides, evidence, lessons, stories, funding, otherRoutes, moreFunding, clarify,
+      ...(path && { browse: path.browse }),
+      ...(noMatch && { browse: [{ kind: "directory" }], noMatch: true }),
       followUps: [...followUps].filter(q => normalize(q) !== normalize(query)).slice(0, 4) },
-    sources: sources.length ? sources : [{ title: "投资问答中心", url: WISE + "/questions" }],
+    sources: noMatch ? [] : sources,
     warnings,
   };
 }
 
 export const search = defineTool("search_wise", "Wise Invest 与 WiseTicks 文章、教程和数据检索", searchDescription, {
+  collection: z.string().regex(/^(?:series|tag|course):[a-z0-9-]{1,90}$/).optional().describe("仅配合 kind=directory 使用，从 collections[].browse 原样取集合 ID"),
   query: z.string().trim().min(1).max(240).optional().describe("首次传脱敏后的原始问题或关键词，无需加站名。与 articleId 同传时只读匹配章节，读全文请只传 articleId"),
   lessonId: z.string().regex(/^[a-z0-9-]{1,80}$/).optional().describe("WiseTicks 公开课程章节 ID"),
   storyId: z.string().regex(/^[a-z0-9-]{1,128}$/).optional().describe("市场手记 ID"),
@@ -328,9 +362,15 @@ export const search = defineTool("search_wise", "Wise Invest 与 WiseTicks 文�
   section: z.number().int().min(0).max(1024).optional().describe("与 articleId 同传，0 为开篇（如有），章节从 1 开始，优先于 query"),
   page: z.number().int().positive().max(10000).optional().describe("阅读或目录页码，默认 1。按 nextPage 继续"),
   revision: z.string().regex(/^[a-f0-9]{32}$/).optional().describe("续页时原样传入 nextPage 中的版本号。版本变化时从首页重读。"),
-  kind: z.enum(kinds).default("all").describe("通常省略。仅查资金地图用 map，浏览全部文章用 catalog 且省略 query。单项指标解释和公布前后追踪用 event，省略 query 可列主题"),
+  kind: z.enum(kinds).default("all").describe("通常省略。仅查资金地图用 map，两站课程、系列、主题目录用 directory，可用简短 query 筛选。全部文章用 catalog 且省略 query。单项指标解释和公布前后追踪用 event，省略 query 可列主题"),
   limit: z.number().int().min(1).max(20).optional(),
-}, { query: "2026 年还有什么方式可以进行资金出入金？C2C 安不安全？" }, ({ query, articleId, lessonId, storyId, section, page, kind, limit, revision }) => {
+}, { query: "2026 年还有什么方式可以进行资金出入金？C2C 安不安全？" }, ({ query, articleId, lessonId, storyId, section, page, kind, limit, revision, collection }) => {
+  if (kind === "directory") {
+    if (articleId || storyId || lessonId || section !== undefined) throw new ToolError("目录和正文请分开查询。");
+    return browseDirectory({ collection, query, page, limit, revision },
+      [calendar, library, ...dataTools].map(({ name, title }) => ({ name, title })));
+  }
+  if (collection) throw new ToolError("集合仅用于 kind=directory。");
   if (revision && !articleId && kind !== "catalog") throw new ToolError("版本号仅用于阅读文章或浏览目录。");
   if (lessonId || storyId) {
     if (articleId || (lessonId && storyId) || section !== undefined || query || page || kind !== "all" || limit) {

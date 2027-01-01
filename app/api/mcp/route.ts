@@ -23,7 +23,7 @@ function allowed(request: Request) {
 }
 
 function createServer() {
-  const server = new McpServer({ name: "wise-invest", title: "Wise Invest", version: "1.4.0" }, {
+  const server = new McpServer({ name: "wise-invest", title: "Wise Invest", version: "1.5.0" }, {
     instructions: serverInstructions,
   });
   for (const tool of tools) {

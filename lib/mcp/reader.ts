@@ -174,14 +174,14 @@ function readingLinks(article: AnyArticle, articles: AnyArticle[]) {
   const primary = getPrimaryArticleSeries(article.id);
   const state = primary && getSeriesReadingState(primary, articles, article.id);
   const link = (chapter: SeriesReadingState["next"]) =>
-    chapter?.articleId && chapter.href ? { articleId: chapter.articleId, title: plainArticleText(chapter.title), url: WISE + chapter.href } : undefined;
+    chapter?.articleId && chapter.href && publicArticles().has(chapter.articleId) ? { articleId: chapter.articleId, read: { articleId: chapter.articleId }, title: plainArticleText(chapter.title), url: WISE + chapter.href } : undefined;
   return {
     series: primary && state ? {
       id: primary.id, title: plainArticleText(primary.title), url: WISE + state.overviewHref,
       previous: link(state.previous), next: link(state.next),
     } : undefined,
     related: getArticleReadingRecommendations(article, articles).articles.map(a => ({
-      articleId: a.id, title: plainArticleText(a.title), url: WISE + a.href, reason: plainArticleText(a.reason),
+      articleId: a.id, read: { articleId: a.id }, title: plainArticleText(a.title), url: WISE + a.href, reason: plainArticleText(a.reason),
     })),
   };
 }
@@ -258,7 +258,9 @@ export function readArticle({ articleId, section, query, page = 1, revision }: R
       directory: profile && { question: plainArticleText(profile.question), solution: plainArticleText(profile.solution) },
       guide: doc.guide,
       scope, page, pageCount: pages.length, nextPage, fullRead: { articleId }, hasIntroduction: chapters[0]?.section === 0,
-      introduction, sections, passages, references, ...readingLinks(article, [...articles.values()]),
+      introduction, sections, passages,
+      references: references.map(ref => ref.articleId ? { ...ref, read: { articleId: ref.articleId } } : ref),
+      ...readingLinks(article, [...articles.values()]),
     },
     sources: [{ title, url }, ...passages.filter(p => p.url !== url).map(({ title, url }) => ({ title, url })), ...references],
     asOf: article.updated || article.date || null,

@@ -8,6 +8,46 @@ function overview({ id, title, summary, path }: Lesson) {
   return { id, title, summary, url: TICKS + path + "#" + id };
 }
 
+// Build subject names and reading order from the published curriculum. A
+// synonym denotes a subject, never a whole question or a prewritten reply.
+const courses = [...new Set(lessons.map(l => l.course))].map(title => {
+  const subject = title.replace(/^从零读懂|入门$/g, "").trim();
+  const units = lessons.filter(l => l.course === title);
+  return { subject, path: units[0].path, units };
+});
+const subjects = (s: string) => s.normalize("NFKC").toLowerCase()
+  .replace(/美国股票|美國股票/g, "美股").replace(/加密(?:资产|货币)?|数字货币|币圈|crypto\b/g, "加密资产")
+  .replace(/(?:美股)?期权/g, "美股期权").replace(/\s+/g, "");
+
+export function exactSubject(query: string) {
+  const word = subjects(query);
+  return courses.find(c => word === subjects(c.subject));
+}
+
+export function matchCourses(query: string) {
+  const normalized = subjects(query);
+  let rest = normalized;
+  // Prefer the longest label: 美股期权 is its own course.
+  const matches = [...courses].sort((a, b) => b.subject.length - a.subject.length).filter(c => {
+    const word = subjects(c.subject);
+    if (!word || !rest.includes(word)) return false;
+    rest = rest.replaceAll(word, " ");
+    return true;
+  });
+  return matches.sort((a, b) => normalized.indexOf(subjects(a.subject)) - normalized.indexOf(subjects(b.subject)));
+}
+
+export function entryLessons(matches: typeof courses, limit: number) {
+  // One first lesson per subject before any second lessons.
+  return matches.flatMap(m => m.units.slice(0, limit).map((lesson, i) => ({ lesson, i })))
+    .sort((a, b) => a.i - b.i).slice(0, limit).map(({ lesson }) => overview(lesson));
+}
+
+export function exactLesson(query: string) {
+  const hit = lessons.find(l => l.title === query.trim());
+  return hit && overview(hit);
+}
+
 function normalize(text: string) {
   return text.normalize("NFKC").toLowerCase()
     .replace(/纳斯达克|nasdaq|\bndx\b/g, "纳指").replace(/s\s*&\s*p|\bspx\b/g, "标普")
@@ -42,13 +82,12 @@ const index = lessons.map(lesson => {
  * headings are indexed together so a question can be traced to its lesson. */
 export function findLessons(query: string, limit = 4) {
   if (limit < 1) return [];
-  const navigation = new Map([["etf", "etf"], ["美股", "stocks"], ["加密", "crypto"], ["加密资产", "crypto"], ["期权", "options"], ["美股期权", "options"]]);
   const phrase = normalize(query);
   if (/^(?:wiseticks\s*)?(?:学习中心|学习路线|课程目录|全部课程|学习)$/i.test(query.trim())) {
     return lessons.filter((row, i) => row.path !== lessons[i-1]?.path).slice(0, limit).map(overview);
   }
-  const courseName = navigation.get(phrase);
-  if (courseName) return lessons.filter(l => l.path === "/learn/" + courseName).slice(0, limit).map(overview);
+  const course = exactSubject(phrase);
+  if (course) return course.units.slice(0, limit).map(overview);
   if (/^(?:合约|永续合约|合约交易|futures)$/.test(phrase)) return [];
   const terms = [...termsOf(phrase)];
   if (!terms.length) return [];
@@ -72,14 +111,15 @@ function readingLink(link: Lesson["links"][number]) {
   const articleId = getArticleIdByPath(url.pathname);
   const article = articleId && publicArticles().get(articleId);
   if (!article) return;
-  return { title: article.title, url: WISE + getArticleRoute(article), articleId };
+  return { title: article.title, url: WISE + getArticleRoute(article), articleId, read: { articleId } };
 }
 
 export function readLesson(id: string) {
   const position = lessons.findIndex(lesson => lesson.id === id);
   const lesson = lessons[position];
   if (!lesson) throw new ToolError("未找到公开课程，请使用检索结果中的课程章节 ID。");
-  const adjacent = (i: number) => lessons[i]?.path === lesson.path ? overview(lessons[i]) : undefined;
+  const adjacent = (i: number) => lessons[i]?.path === lesson.path
+    ? { ...overview(lessons[i]), read: { lessonId: lessons[i].id } } : undefined;
   const links = lesson.links.map(readingLink).filter(link => !!link);
   const { title, url } = overview(lesson);
   return {

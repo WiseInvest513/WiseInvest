@@ -6,8 +6,11 @@ const updates = "问最新内容时请重新查询。文章的 published、updat
 
 const briefing = "问今天、本周、下周有什么大事，先用 search_wise 传原问。先用白话讲最重要的一件事。沿用 summary 的北京时间、关注星级和原文链接。引用情景和资产影响时保留条件，不能把假设当成实际结果。按 followUps 给出相关追问。用 watch 和 why 说明看点、重要性与可能受影响的市场。区分已过计划时间和已公布结果。单项事件解释或追踪用 kind=event，可带 YYYY-MM-DD。问时间先给日期、时区和核验状态，问概念可用 lesson.example 举例，复盘先给 overview。timeline 中的公布前瞻只代表当时预期。只引用本次匹配的手记和快讯，没有就省略。保留简短缺数提示。";
 
+const navigation = "不熟悉资料时用 kind=directory 浏览两站系列、课程和数据工具，按 browse 打开集合，按 read 读原文。复合问题可按不同目标分别检索。先核对主题与章节，结果不相关或缺资料时改用简短主题词、任务词或目录重查。不要把第一条结果或推荐追问当作结论。条件不足只追问影响答案且用户尚未说明的事项，分清站内资料、外部补查和推断。";
+
 export const serverInstructions = [
   firstLookup,
+  navigation,
   briefing,
   updates,
   "简短提问和复合问题都适用，无需用户点名或选择工具。尊重用户指定的来源和检索范围。首次用 query 传脱敏后的原问，不索取或发送身份、账号和凭证等私密信息。",
@@ -19,6 +22,7 @@ export const serverInstructions = [
 
 export const searchDescription = [
   firstLookup,
+  navigation,
   briefing,
   updates,
   "例如「币安怎么注册」「汇丰怎么开户」。首次只传脱敏原问 query。找教程优先展示 data.guides 的标题、章节链接 url 和日期，相关课程见 lessons。",

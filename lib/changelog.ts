@@ -3,8 +3,8 @@ import { getTicksHref } from "./home-journeys";
 
 export const CHANGELOG_PATH = "/changelog";
 
-// Through 7f01fe19. First-parent, non-merge commits since 2026-01-01 in Beijing time.
-export const changelogCommitSnapshot = { count: 411, through: "2026-12-29" };
+// Through 536ad068. First-parent, non-merge commits since 2026-01-01 in Beijing time.
+export const changelogCommitSnapshot = { count: 427, through: "2027-01-02" };
 
 export const changelogLabels = {
   site: "主站改版",
@@ -61,6 +61,20 @@ export function formatChangelogDate(date: string, includeYear = true) {
 // A fourth component inserts a historical maintenance patch between published versions without renumbering them.
 // Keep records in reverse date order. Dates and commits describe the work, not deployment timestamps.
 export const changelogEntries: readonly ChangelogEntry[] = [
+  {
+    slug: "2027-01-02-mcp-learning",
+    date: "2027-01-02",
+    kind: "learning",
+    title: "在 AI 里查两站课程和教程，接着读下一节",
+    navigationTitle: "MCP 两站学习目录",
+    version: "1.18.0",
+    track: "main",
+    summary: "接入 Wise Invest MCP 后，可以让 AI 按主题找 WiseTicks 课程和主站教程，再从检索结果读到具体章节。",
+    changes: [
+      { type: "feature", title: "从目录选课", description: "想学美股、ETF、期权或加密资产时，可以先让 AI 列出课程，再从第一课往下读。相关主站教程会带上原文入口。", link: { href: "/mcp#setup", label: "查看接入方法" } },
+      { type: "improvement", title: "从问题找到原文", description: "问美股入门时，可以先读股票基础。问券商入金时，可以找到收款要求和资金用途的核对章节。资料不足时，可补充主题再查。", link: { href: "/mcp#tools", label: "到官网试问" } },
+    ],
+  },
   {
     slug: "2027-01-01-guides",
     date: "2027-01-01",

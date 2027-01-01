@@ -1,3 +1,4 @@
+import { getArticleTags } from "@/lib/article-learning-catalog";
 import { getArticleRoute } from "@/lib/article-routes";
 import { getArticleSeriesMemberships } from "@/lib/article-series";
 import { authors } from "@/lib/anthology/catalog";
@@ -73,7 +74,8 @@ function buildIndex() {
     const { id, updated, date } = article;
     const title = plainArticleText(article.title);
     const summary = plainArticleText(article.summary);
-    const labels = getArticleSeriesMemberships(id).map(series =>
+    const memberships = getArticleSeriesMemberships(id);
+    const labels = memberships.map(series =>
       series.chapters.find(chapter => chapter.articleId === id)?.title ?? series.existingArticleTitle);
     const platform = platforms.find(p => p.mainArticleId === id);
     const hit = { id, title, summary: summary.slice(0, 240), url: WISE + getArticleRoute(article), date: updated || date };
@@ -90,6 +92,9 @@ function buildIndex() {
     }
     return {
       hit,
+      facets: getArticleTags(id),
+      starts: memberships.flatMap(s => s.chapters.flatMap((c, i) =>
+        c.articleId === id && c.stageId === "start" ? [i] : [])),
       topic: article.topicId,
       tags: platform ? normalize(getPlatformSearchText(platform)) : "",
       title: normalize(title),
@@ -104,6 +109,28 @@ function buildIndex() {
 
 // Cache only the reader's public catalogue. Query scores live for one call.
 let index: ReturnType<typeof buildIndex> | undefined;
+
+// Broad learning and task requests share the site's editorial facets. Never
+// guess a product from an incidental word in an example or the footer.
+export function facetGuides(subject: string, tasks: string[], limit: number): GuideHit[] {
+  const { articles } = index ??= buildIndex();
+  const label = subject.toLowerCase();
+  const choices = articles.flatMap(a => {
+    const has = (level: string) => a.facets.some(t => t.level === level && t.name.toLowerCase() === label);
+    if (!has("topic") && !has("domain")) return [];
+    if (!a.facets.some(t => tasks.includes(t.id))) return [];
+    const section = a.sections.find(c => c.section > 0 && c.text);
+    if (!section) return [];
+    const score = (a.starts.length ? 4 + 1 / (1 + Math.min(...a.starts)) : 0)
+      + Number(has("topic")) * 2 + Number(!a.tags);
+    return [{ score, section }];
+  });
+  return choices.sort((a,b) => b.score - a.score).slice(0, limit)
+    .map(({ section }) => {
+      const first = passages(section).next();
+      return sectionHit(section, first.done ? undefined : first.value);
+    });
+}
 
 function keywords(prompt: string) {
   const words = normalize(prompt)
