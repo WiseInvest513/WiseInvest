@@ -18,7 +18,7 @@ const migration = JSON.parse(fs.readFileSync(new URL('../docs/content-upgrade/ur
 
 test('the five focus pillars have the requested order while auxiliary material and frozen article URLs stay separate', () => {
   assert.deepEqual(taxonomy.primaryArticleDomains.map(d=>d.id), ['etf','us-stocks','crypto','cross-border','ai']);
-  assert.deepEqual(taxonomy.primaryArticleDomains.map(d=>d.primaryArticleCount), [20,32,75,58,7]);
+  assert.deepEqual(taxonomy.primaryArticleDomains.map(d=>d.primaryArticleCount), [20,32,75,59,7]);
   assert.deepEqual(taxonomy.auxiliaryArticleDomains.map(d=>d.id), ['offers','site-guides','extended-reading']);
   assert.deepEqual(data.routeMigration, JSON.parse(fs.readFileSync(new URL('../docs/content-upgrade/taxonomy-plan.json', import.meta.url))).routeMigration);
   const approvedById = new Map(migration.articles.map(row => [row.articleId, row]));
@@ -62,7 +62,7 @@ test('SEO work topics can differ from article primary topics without duplicating
 });
 
 test('every real article has one primary topic and preserves identity and series relationships', () => {
-  assert.equal(articles.length, 198);
+  assert.equal(articles.length, 200);
   const ink = taxonomy.getArticleTaxonomy('kraken-ink-points');
   assert.equal(ink.domainId, 'crypto');
   assert.equal(ink.topicId, 'crypto-exchanges');
@@ -218,7 +218,9 @@ test('category UI filters actual memberships and renders compact cards, real top
   const rendered=nodes(tree);
   const cards=rendered.filter(n=>n.type==='article-card');
   const primaryIds=new Set(taxonomy.getCategoryArticles(articles,'cross-border').map(a=>a.id));
-  assert.equal(primaryIds.size, 58);
+  assert.equal(primaryIds.size, 59);
+  assert.ok(primaryIds.has('east-west-bank-value-checking'));
+  assert.equal(getArticleRoute({id:'east-west-bank-value-checking'}), '/articles/cross-border/open-ewb');
   assert.deepEqual(cards.filter(c => primaryIds.has(c.props.article.id)).map(c => c.props.article.id).sort(), [...primaryIds].sort());
   assert.ok(cards.every(c=>c.props.variant==='compact'));
   assert.ok(rendered.some(n=>n.type==='a' && n.props.href==='/articles/categories/cross-border/transfers'));

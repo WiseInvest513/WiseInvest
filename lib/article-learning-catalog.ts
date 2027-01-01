@@ -53,6 +53,7 @@ const rows = [
   "bank-fx-transfer-cost|banking/banks/fees/costs|零手续费，真的更便宜吗？|把汇率价差、汇出费和途中扣费放进同一笔预算比较。",
   "east-west-bank-overview|banking/eastwest/learn/accounts|华美银行是什么银行，Velo 和华美中国有什么区别？|核对三种入口、账户签约主体和美国 FDIC 存款保障。",
   "east-west-bank-guide|banking/eastwest/openbank/kyc|在国内申请华美银行，需要准备哪些材料？|提前备齐证件、地址和资产资料，核对费用并通过福利页联系开户。",
+  "east-west-bank-value-checking|banking/eastwest/openbank/costs|华美银行怎么远程开户，首存多少？|分别核对办理服务费和快递费，安排视频见证和寄件，再核对首笔入账与免月费条件。",
   "us-accounts-crs|brokers/crs/learn/tax|CRS 是什么，哪些账户信息可能被交换？|分清金融机构报送、跨境交换、美国税表及个人所得申报。",
   "us-stock-bank-routes|brokers/crs/compare/accounts|美国券商有 CRS 吗，怎么核对 BBAE、嘉信和盈透？|用华美银行和三家券商的协议核对开户实体、出入金和税务记录。",
   "foreign-stock-income-records|brokers/crs/verify/tax|美股股息已经预扣过税，怎么申报和抵免？|从结单与 1042-S 核对税前股息、美国预扣和到账额，再整理抵免凭证。",

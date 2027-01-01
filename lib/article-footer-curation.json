@@ -6824,6 +6824,41 @@
       }
     ]
   },
+  "east-west-bank-value-checking": {
+    "mode": "task",
+    "series": [
+      {
+        "id": "crs-us-accounts",
+        "reason": "从个人支票账户的开户主体查起，弄清银行尽调和个人所得申报各看哪些文件。"
+      },
+      {
+        "id": "us-stock-funding",
+        "reason": "已经有证券账户时，继续核对收款人、同名要求和转账回单。"
+      }
+    ],
+    "articles": [
+      {
+        "id": "bank-fx-transfer-cost",
+        "label": "首存前算净到账",
+        "reason": "先分清汇出行、中间行和收款行怎么收费，再核对实际入账金额。"
+      },
+      {
+        "id": "east-west-bank-guide",
+        "label": "准备地址证明",
+        "reason": "如果银行发来补件通知，按账单种类逐项核对姓名、住址和出具日期。"
+      },
+      {
+        "id": "east-west-bank-overview",
+        "label": "核对账户类型",
+        "reason": "已经开过华美账户的读者可以对照开户文件，确认是哪家机构和哪款产品。"
+      },
+      {
+        "id": "us-accounts-crs",
+        "label": "看懂税务自证",
+        "reason": "收到税务居民身份问卷时，先分清金融账户信息交换和个人报税的区别。"
+      }
+    ]
+  },
   "us-accounts-crs": {
     "mode": "course",
     "series": [

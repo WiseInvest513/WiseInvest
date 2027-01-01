@@ -706,6 +706,14 @@
     "legacyPaths": [],
     "storageKey": "/articles/cross-border/east-west-bank"
   },
+  "east-west-bank-value-checking": {
+    "slug": "open-ewb",
+    "routeCategory": "cross-border",
+    "legacyPaths": [
+      "/articles/cross-border/east-west-value-checking"
+    ],
+    "storageKey": "/articles/cross-border/east-west-value-checking"
+  },
   "easyclaw-ai-research-system": {
     "slug": "easyclaw-stock-research",
     "routeCategory": "ai",

@@ -467,6 +467,11 @@ export const articleCovers: Record<string, { src: string; alt: string; topics: s
     alt: "华美银行开户，材料与费用",
     topics: ["华美银行", "Velo", "银行开户", "地址证明"],
   },
+  "east-west-bank-value-checking": {
+    src: "/images/articles/covers/east-west-bank-value-checking.webp",
+    alt: "华美银行 Value Checking 远程开户，视频见证与签字文件邮寄",
+    topics: ["华美银行", "Value Checking", "远程开户", "视频见证", "首存", "月费"],
+  },
   "us-accounts-crs": {
     src: "/images/articles/covers/us-brokerage-crs.webp",
     alt: "美股账户与 CRS，账户信息与税务居民",
